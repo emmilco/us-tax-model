@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A taxpayer died late in 2025 and the estate paid the decedent's large medical bills in early 2026 for the final return. No health insurance was paid with taxed money and no exception 05 is claimed."
+    irs_text: "i1040sca p. 1: \"Deceased taxpayer. Certain medical expenses paid out of a deceased taxpayer's estate can be claimed on the deceased taxpayer's final return. See Pub. 502 for details.\""
+    why: "The first helper asks only about costs paid in 2025 by you or your spouse. Bills the estate paid after year-end can still go on the final 2025 line 1, but the person filing would truthfully answer no to every helper, so the amount is dropped."
+  - kind: "WIDE"
+    situation: "A filer paid health insurance premiums with after-tax money, but total medical costs including those premiums were not more than 7.5% of AGI."
+    irs_text: "i1040sca p. 1: \"You can deduct only the part of your medical and dental expenses that exceeds 7.5% of the amount of your adjusted gross income\""
+    why: "The insurance helper turns the gate on even though the expenses cannot exceed the floor, so the medical deduction is zero. This costs only extra questions."
+  - kind: "WIDE"
+    situation: "A filer who takes the standard deduction claims exception 05 on Form 5329."
+    irs_text: "i1040sca p. 1: \"If you itemize, you can deduct a part of your medical and dental expenses\""
+    why: "Schedule A line 1 has no effect on a non-itemizer's deduction, yet the gate holds. The amount may still be needed for the exception 05 computation."
+  - kind: "WIDE"
+    situation: "A filer counts costs paid from a tax-free HSA or Archer MSA distribution when judging whether costs exceeded 7.5% of AGI."
+    irs_text: "p969 p. 9: \"You can't deduct qualified medical expenses as an itemized deduction on Schedule A (Form 1040) that are equal to the tax-free distribution from your HSA.\""
+    why: "The gate question does not tell the filer to leave out HSA- or MSA-paid costs, so it may say yes when the net line 1 amount is below the floor. This only adds questions."
+```

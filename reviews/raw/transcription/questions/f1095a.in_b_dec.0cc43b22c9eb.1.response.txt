@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Everyone on the policy enrolled after December 1 (for example, coverage effective December 15, not a birth or adoption date), so the Marketplace correctly put -0- in column B; the premiums were paid, so the filer replaces the zero with an SLCSP amount."
+    source_text: "i1095a p. 3 (spans p. 2–3), Column B: \"If all covered individuals enroll after the first of the month, and no individual's coverage is effective on the date of the individual's birth, adoption, placement in foster care, or on the effective date of a court order, enter -0- in column B for that month.\""
+    why: "The question tells the filer to give the correct premium instead of column B whenever column B is 'zero for a month whose premiums were paid'. Its zero rule only covers a blank column A, and column A here is filled. So a truthful filer enters a positive SLCSP for a month the lines need as zero."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose December premiums were paid reads 'or zero for a month whose premiums were paid by the due date of your return' as an instruction to enter zero, not as a third case where column B needs replacing."
+    source_text: "i8962 p. 14: \"the SLCSP premium reported in Part III, lines 21 through 32, column B, of Form 1095-A may be wrong, left blank, or reported as -0-.\""
+    why: "In the question, 'zero for a month...' comes right after a long parenthetical and repeats the form of the later 'zero if...' clause. A filer could read it either as 'column B shows zero' or 'enter zero'. The two readings give zero versus the correct SLCSP premium for a paid month."
+    bound: ""
+```

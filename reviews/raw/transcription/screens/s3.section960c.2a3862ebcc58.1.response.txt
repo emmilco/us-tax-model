@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has U.S. tax allocable to the U.S. Virgin Islands and must report it on Schedule 3 line 13z using Form 8689, but does not claim a section 960(c) credit."
+    irs_text: "Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid." (i1040gi p. 117, Line 13z)
+    why: "The question asks only about a section 960(c) credit, so a truthful filer with only Form 8689 tax can answer NO; the tool then treats line 14/13z as zero and omits the required amount."
+  - kind: "NARROW"
+    situation: "A filer made the election to defer net income tax attributable to qualified farmland gain and must enter 75% of the Form 1062 net tax liability on Schedule 3 line 13z, but has no section 960(c) credit."
+    irs_text: "If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 ... On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”" (i1040gi p. 117, Line 13z)
+    why: "The screen is limited to section 960(c), so this filer answers NO truthfully; the tool computes zero and ignores the required Form 1062 line 13z amount."

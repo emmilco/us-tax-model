@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer (or spouse) who is a sole proprietor in a home-care business receives Medicaid waiver payments that no one reported on any form, such as a payer below the 1099-NEC reporting threshold. The 1099 helper is $0, so the business question is never asked."
+    irs_text: "i1040gi p. 24, Line 1d: \"Enter your taxable Medicaid waiver payments that were not reported on Form(s) W-2 ... If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts.\""
+    why: "\"These amounts\" means all Medicaid waiver payments not reported on Form W-2, not only those on Form 1099-MISC or 1099-NEC. Unreported business payments therefore never trigger the Schedule C refusal and may end up on line 1d instead."
+```

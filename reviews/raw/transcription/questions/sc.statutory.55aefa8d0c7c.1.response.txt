@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer's Schedule C business includes notary public fees along with other self-employment receipts, such as loan-signing agent fees reported together on the same schedule."
+    source_text: "i1040sc p. 14, Line 31: \"Notary public. Do not enter your net profit from line 31 on Schedule SE (Form 1040), line 2, unless you are required to file Schedule SE (Form 1040) because you have other self-employment income.\""
+    why: "The question asks whether \"this business income\" is notary fees. A filer whose income is only partly notary fees could fairly answer no, because not all of it is, or yes, because some of it is. The notary self-employment treatment the gate screens for applies whenever notary fees are part of line 31. Statutory employee income cannot be mixed in this way (\"You cannot combine these amounts on a single Schedule C\", p. 5), but the instructions give no such separation rule for notary fees."
+    bound: ""
+```

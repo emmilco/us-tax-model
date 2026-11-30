@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - id: sc.line3
+    printed: "3 (sc.line3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr:
+      op: subtract
+      from: sc.line1
+      take: sc.line2
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: sales.zero
+  - id: sc.h_f7206_unused
+    printed: "(helper)"
+    label: "Medical insurance payments not deductible on Schedule 1 (Form 1040), line 17 (Form 7206 premiums less the deduction on line 14)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: sc.f7206_line3
+      take: sc.f7206_line14
+    note: "The i7206 text says any medical insurance payments not deductible on Schedule 1, line 17, can be included as medical expenses on Schedule A, and the line 14 amount is excluded from the Schedule A medical figure. The pages give no printed line for the nondeductible part. Chosen reading: the premiums counted on Form 7206 line 3 (lines 1 and 2) minus the deduction on line 14, floored at zero."
+  - id: sc.f7206_unused_if_uses
+    printed: "(helper)"
+    label: "Health insurance premiums of this business not deducted on Schedule 1, line 17 (zero if no self-employed health insurance is claimed for this business)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.hi_uses, {const: true}]}
+          then: sc.h_f7206_unused
+        - guard: {op: test, eq: [sc.hi_uses, {const: false}]}
+          then: sc.h_zero
+    note: "Interface meaning was inferred from its name and the i7206 'Other coverage' paragraph: the premiums that can carry to Schedule A medical expenses, used only where Form 7206 is completed for this business (sc.hi_uses); otherwise zero."
+```

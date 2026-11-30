@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The person is not the qualifying child of anyone else, and the filer reads the conditional 'If this person meets the conditions to be the qualifying child of another person' as not applying, so they answer 'no'."
+    source_text: "i1040gi p. 19, Step 4: \"Who wasn’t a qualifying child (see Step 1) of any taxpayer for 2025.\""
+    why: "With no other person, the condition is met and the line needs 'yes' (true if no one qualifies). A filer could answer 'no' because there is no such person, and the line would then wrongly report that another taxpayer can claim this person, which blocks the qualifying-relative claim."
+    bound: ""

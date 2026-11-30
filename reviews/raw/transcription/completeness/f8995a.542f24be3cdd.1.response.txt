@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "f8995a.line34"
+    sentences:
+      - quote: "Form 1040, 1040-SR, or 1040-NR filers, your qualified dividends on line 3a, plus your net capital gain."
+        page: "i8995a p. 7"
+      - quote: "If you're not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a."
+        page: "i8995a p. 7"
+      - quote: "If you file Schedule D (Form 1040), your net capital gain is the smaller of Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to your qualified dividends."
+        page: "i8995a p. 7"
+    why_uncovered: "Line 34 just takes qbi.net_capital_gain. Its citations point only to the form and the Part I skip instruction, not to the Line 34 instructions. Nothing shows that line 34 includes the qualified dividends from Form 1040 line 3a. Nothing shows which source is used: line 7a when Schedule D isn't filed, or the smaller of Schedule D line 15 or 16 when it is. Nothing shows the zero floor for when either line is zero or less. The name 'net_capital_gain' suggests the qualified dividends may be left out. No question or refusal covers these rules."
+    effect: "amount"
+```

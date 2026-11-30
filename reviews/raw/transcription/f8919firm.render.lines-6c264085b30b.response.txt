@@ -1,0 +1,4 @@
+lines:
+  - key: "1(f)"
+    status: MATCH
+    reason: "Column (f) reads \"Total wages received with no social security or Medicare tax withholding and not reported on Form W-2\", and lines 1 through 5 say \"Complete a separate line for each firm.\" The restatement gives the same per-firm amount for 2025 as a nonnegative input."

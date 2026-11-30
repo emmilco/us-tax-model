@@ -1,0 +1,365 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s8812
+Title: Schedule 8812 — Credits for Qualifying Children and Other Dependents
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "27" (NonNegDollars): Choose — [helper "On line 16b, is the amount less than $5,100 (fewer than three qualifying children)?" = true → helper "Line 27 with fewer than three qualifying children (zero after a stop at line 12, 16a or 16b)"] [helper "On line 16b, is the amount less than $5,100 (fewer than three qualifying children)?" = false → helper "Line 27 with three or more qualifying children (zero after a stop at line 12, 16a or 16b)"]
+    refusal: when s8812.puerto_rico_if_child is true, cannot complete Schedule 8812 Part II-B for bona fide residents of Puerto Rico. The Puerto Rico path through Part II-B is outside this tool.
+- printed "(CLW B 11)" (NonNegDollars): Choose — [helper "Credit Limit Worksheet B, line 6. On line 2 of this worksheet, is the amount $5,100 or more?" = true → helper "Credit Limit Worksheet B, line 11 when line 2 is $5,100 or more. Zero if line 5 is equal to or more than line 1; otherwise lines 7 through 11"] [helper "Credit Limit Worksheet B, line 6. On line 2 of this worksheet, is the amount $5,100 or more?" = false → helper "Year parameter sales.zero"]
+    reported on this line only for an entry where: Credit Limit Worksheet B is completed (Worksheet A is reached and the conditions for Worksheet B hold) (otherwise the line is left out for that entry)
+    refusal: when s8812.puerto_rico_if_child is true, cannot complete Credit Limit Worksheet B, line 6, for bona fide residents of Puerto Rico. The Puerto Rico path through Credit Limit Worksheet B is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s8812.few_children "On line 16b, is the amount less than $5,100 (fewer than three qualifying children)?" (Bool): line 16b < $5,100 (actc.three_children)
+- s8812.from_part_iia "Line 27 with fewer than three qualifying children (zero after a stop at line 12, 16a or 16b)" (NonNegDollars): Choose — [helper "No stop at line 12, 16a or 16b (Part II-A is completed)" = true → helper "Smaller of line 17 or line 20"] [helper "No stop at line 12, 16a or 16b (Part II-A is completed)" = false → helper "Year parameter sales.zero"]
+- s8812.part_iib_result "Line 27 with three or more qualifying children (zero after a stop at line 12, 16a or 16b)" (NonNegDollars): Choose — [helper "No stop at line 12, 16a or 16b (Part II-A is completed)" = true → helper "With three or more qualifying children, line 17 when line 20 covers it, otherwise the smaller of line 17 or line 26"] [helper "No stop at line 12, 16a or 16b (Part II-A is completed)" = false → helper "Year parameter sales.zero"]
+- s8812.puerto_rico_if_child "Whether you were a bona fide resident of Puerto Rico, asked only with a qualifying child on line 4 (false otherwise, where line 16b and Credit Limit Worksheet B line 2 are zero and the Puerto Rico path changes no amount)" (Bool): Choose — [helper "At least one qualifying child under age 17 with the required social security number (line 4 is more than zero)" = true → helper "Bona fide resident of Puerto Rico (you, or your spouse on a joint return)?"] [helper "At least one qualifying child under age 17 with the required social security number (line 4 is more than zero)" = false → helper "Year parameter s8812.no (false)"]
+- line 12 "Is the amount on line 8 more than the amount on line 11? No. Stop here; you cannot take the credits. Yes. Subtract line 11 from line 8" (a line of this form judged separately) (NonNegDollars): Subtract line 11 from line 8. If zero or less, enter -0-.
+    refusal: when household.ctc_disallowed_claim is true, cannot complete Form 8862 and the CTC, ACTC and ODC disallowance period (Form 8862 may be required). Your EIC, child tax credit, additional child tax credit or credit for other dependents for an earlier year was reduced or disallowed, or you are in a disallowance period; Form 8862 and the disallowance period are outside this tool.
+- line 16b "Number of qualifying children under age 17 with the required social security number x $1,700. If zero, stop here" (a line of this form judged separately) (NonNegDollars): Add dependent.actc_amount over every confirmed dependent entry, within the current person when parent-bound. An unanswered roster is unknown.
+- s8812.clwb_three "Credit Limit Worksheet B, line 6. On line 2 of this worksheet, is the amount $5,100 or more?" (Bool): column (CLW B 2) ≥ $5,100 (actc.three_children)
+- s8812.clwb_11_three "Credit Limit Worksheet B, line 11 when line 2 is $5,100 or more. Zero if line 5 is equal to or more than line 1; otherwise lines 7 through 11" (NonNegDollars): Choose — [helper "Credit Limit Worksheet B, line 6. Line 5 is equal to or more than line 1" = true → helper "Year parameter sales.zero"] [helper "Credit Limit Worksheet B, line 6. Line 5 is equal to or more than line 1" = false → helper "Credit Limit Worksheet B, line 11 when lines 7 through 10 are completed. Subtract line 10 from line 9. If the result is zero or less, enter -0-"]
+- s8812.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- line 1 "Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR" (a line of this form judged separately) (Dollars): Enter the amount from f1040 line 11a.
+- line 5 "Multiply line 4 by $2,200" (a line of this form judged separately) (NonNegDollars): Add dependent.ctc_amount over every confirmed dependent entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 6 "Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number" (a line of this form judged separately) (Count): Add dependent.one over every confirmed dependent entry for which helper "Dependent for the credit for other dependents (Steps 3 and 5)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- line 11 "Multiply line 10 by 5% (0.05)" (a line of this form judged separately) (NonNegDollars): Multiply line 10 by 5% (0.05) (ctc.phaseout_rate).
+- s8812.show_iia "No stop at line 12, 16a or 16b (Part II-A is completed)" (Bool): helper "No stop at line 12 or line 16a" = true and line 16b > $0 (sales.zero)
+- s8812.from_part_iia_figured "Smaller of line 17 or line 20" (NonNegDollars): Enter the smaller of line 17 or line 20.
+- line 17 "Enter the smaller of line 16a or line 16b" (a line of this form judged separately) (NonNegDollars): Enter the smaller of line 16a or line 16b.
+- line 20 "Multiply the amount on line 19 by 15% (0.15) and enter the result" (a line of this form judged separately) (NonNegDollars): Multiply line 19 by 15% (0.15) (actc.rate).
+- s8812.part_iib_figured "With three or more qualifying children, line 17 when line 20 covers it, otherwise the smaller of line 17 or line 26" (NonNegDollars): Choose — [helper "Line 20 is equal to or more than line 17" = true → line 17] [helper "Line 20 is equal to or more than line 17" = false → helper "Smaller of line 17 or line 26"]
+- line 26 "Enter the larger of line 20 or line 25" (a line of this form judged separately) (NonNegDollars): Enter the larger of line 20 or line 25.
+- s8812.has_qualifying_child "At least one qualifying child under age 17 with the required social security number (line 4 is more than zero)" (Bool): line 4 > 0 (a count)
+- s8812.puerto_rico "Bona fide resident of Puerto Rico (you, or your spouse on a joint return)?" (Bool): Input — Were you (or, on a joint return, your spouse) a bona fide resident of Puerto Rico in 2025?
+- s8812.no "Year parameter s8812.no (false)" (Bool): Enter false (s8812.no).
+- line 4 "Number of qualifying children under age 17 with the required social security number" (a line of this form judged separately) (Count): Add dependent.one over every confirmed dependent entry for which helper "Qualifying child for the child tax credit (Step 3)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- line (CLW B 2) "Credit Limit Worksheet B, line 2. Number of qualifying children under age 17 with the required social security number × $1,700" (a line of this form judged separately) (NonNegDollars): Enter the amount from line 16b.
+- s8812.clwb_5_covers "Credit Limit Worksheet B, line 6. Line 5 is equal to or more than line 1" (Bool): column (CLW B 5) ≥ column (CLW B 1)
+- s8812.clwb_11_figured "Credit Limit Worksheet B, line 11 when lines 7 through 10 are completed. Subtract line 10 from line 9. If the result is zero or less, enter -0-" (NonNegDollars): Subtract column (CLW B 10) from column (CLW B 9). If zero or less, enter -0-.
+- line 9 "Enter the amount shown below for your filing status. Married filing jointly—$400,000; all other filing statuses—$200,000" (a line of this form judged separately) (NonNegDollars): Enter single $200,000; mfj $400,000; mfs $200,000; hoh $200,000; qss $200,000 (ctc.threshold).
+- line 10 "Subtract line 9 from line 3. If zero or less, enter -0-. If more than zero and not a multiple of $1,000, enter the next multiple of $1,000" (a line of this form judged separately) (NonNegDollars): Round helper "Line 3 less line 9, before rounding up; zero or less is zero" up to the next multiple of $1,000.
+- s8812.show16b "No stop at line 12 or line 16a" (Bool): helper "Line 12 is more than zero (no stop at line 12)" = true and line 16a > $0 (sales.zero)
+- line 16a "Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit" (a line of this form judged separately) (NonNegDollars): Subtract line 14 from line 12. If zero or less, enter -0-.
+- s8812.earned_covers "Line 20 is equal to or more than line 17" (Bool): line 20 ≥ line 17
+- s8812.from_part_iib "Smaller of line 17 or line 26" (NonNegDollars): Enter the smaller of line 17 or line 26.
+- line (CLW B 1) "Credit Limit Worksheet B, line 1. Enter the amount from Schedule 8812, line 12" (a line of this form judged separately) (NonNegDollars): Enter the amount from line 12.
+- line (CLW B 5) "Credit Limit Worksheet B, line 5. Multiply the amount on line 4 by 15% (0.15) and enter the result" (a line of this form judged separately) (NonNegDollars): Multiply column (CLW B 4) by 15% (0.15) (actc.rate).
+- line (CLW B 9) "Credit Limit Worksheet B, line 9. Add lines 7 and 8" (a line of this form judged separately) (Dollars): Add column (CLW B 7) and column (CLW B 8).
+- line (CLW B 10) "Credit Limit Worksheet B, line 10. 1040 and 1040-SR filers. Enter the total of the amounts from Form 1040, line 27a, and Schedule 3, line 11" (a line of this form judged separately) (NonNegDollars): Add f1040 line 27a and s3 line 11.
+- s8812.show13 "Line 12 is more than zero (no stop at line 12)" (Bool): line 12 > $0 (sales.zero)
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line 11a: "Subtract line 10 from line 9. This is your adjusted gross income"
+- f1040 line 27a: "Earned income credit (EIC)"
+- s3 line 1: "Foreign tax credit"
+- s3 line 11: "Excess social security and tier 1 RRTA tax withheld"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 3 of 9, in reading order =====
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 6
+Add the number of “Credit for other dependents” boxes checked in row (7) of the Dependents section on Form 1040 or 1040-SR (row (6) on Form 1040-NR) and enter the result on line 6.
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 13
+Enter the amount from Credit Limit Worksheet A.
+When completing Credit Limit Worksheet A, you may be instructed to complete Credit Limit Worksheet B if you meet certain conditions. Complete Credit Limit Worksheet B only if you meet all of the following. 1. You are claiming one or more of the following credits. a. Mortgage interest credit, Form 8396. b. Adoption credit, Form 8839. c. Residential clean energy credit, Form 5695, Part I. d. District of Columbia first-time homebuyer credit, Form 8859. 2. You are not filing Form 2555. 3. Line 4 of Schedule 8812 is more than zero.
+Part II-A—Additional Child Tax Credit for All Filers
+If the amount on line 12 is more than line 14, you may be
+able to take the additional child tax credit. Complete your
+TIP
+Form 1040, or Form 1040-SR through line 27a (or Form 1040-NR through line 26). Also, complete Schedule 3, (Form 1040) line 11, before completing Part II-A.
+If you file Form 2555, you cannot claim the additional child tax credit.
+!
+CAUTION
+Bona Fide Residents of Puerto Rico
+If you were a bona fide resident of Puerto Rico, you may be eligible to claim the ACTC if you had at least one qualifying child. You can claim the ACTC in Part II of Form 1040-SS, U.S. Self-Employment Tax Return (Including the Additional Child Tax Credit for Bona Fide Residents of Puerto Rico), instead of Form 1040 or 1040-SR and Schedule 8812 if you aren’t required to file Form 1040 or 1040-SR.
+To determine your ACTC on Schedule 8812, complete Part II-A and II-B as follows. On line 18a, include only earned income
+you reported on Form 1040 or 1040-SR. Don’t include income earned in Puerto Rico, which you exclude from U.S. tax as a bona fide resident of Puerto Rico. On line 21, include all your withheld social security, Medicare, and Additional Medicare taxes, including those taxes withheld by Puerto Rican employers that are shown on Puerto Rico Form(s) 499R-2/W-2PR.
+Generally, you were a bona fide resident of Puerto Rico if, during 2025, you: • Met the presence test, • Did not have a tax home outside of Puerto Rico, and • Did not have a closer connection to the United States or to a foreign country than you have to Puerto Rico.
+For more information on bona fide resident status, see Pub. 570.
+Line 15
+Line 15 has been reserved for future use
+Line 18a
+If you have net earnings from self-employment and you use either optional method to figure those net earnings, use the Earned Income Worksheet, later, to figure the amount to enter on line 18a; otherwise, all other taxpayers can use the Earned Income Chart, later, to figure the amount to enter on line 18a.
+Income excluded under a tax treaty is also excluded from the computation of earned income on line 18a.
+!
+CAUTION
+Line 18b
+Enter on line 18b the total amount of nontaxable combat pay that you (and your spouse if filing jointly) received in 2025. This amount will be reported either on line 1i of Form 1040, or 1040-SR, or should be shown in Form W-2, box 12, with code Q.
+Part II-B—Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+Line 21
+If you are completing Part II-B and your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA tax, use the Additional Medicare Tax and RRTA Tax Worksheet, later, to figure the amount to enter on line 21.
+Withheld social security, Medicare, and Additional
+Medicare taxes should be shown on Form(s) W-2, boxes
+TIP
+4 and 6, and Puerto Rico Form(s) 499R-2/W-2PR, boxes 21 and 23.
+3
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 4 of 9, as laid out =====
+Credit Limit Worksheet A                                                                                                                    Keep for Your Records
+    1.   Enter the amount from line 18 of your Form 1040, 1040–SR, or 1040–NR.                                          ..............              1.
+    2.   Add the following amounts (if applicable) from:
+         Schedule 3, line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           +
+         Schedule 3, line 5b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6d . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6f . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            +
+         Schedule 3, line 6l . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          +
+         Schedule 3, line 6m . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .              +
+                                                                                 Enter the total.           2.
+    3.   Subtract line 2 from line 1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   3.
+         Complete Credit Limit Worksheet B only if you meet all the following.
+         1. You are claiming one or more of the following credits.
+              a. Mortgage interest credit, Form 8396.
+              b. Adoption credit, Form 8839.
+              c. Residential clean energy credit, Form 5695, Part I.
+              d. District of Columbia first-time homebuyer credit, Form
+              8859.
+         2. You are not filing Form 2555.
+         3. Line 4 of Schedule 8812 is more than zero.
+    4.   If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount                                                 4.
+         from Credit Limit Worksheet B. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+    5.   Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13. . . . . . . . . . . . . . . . . . .                                 5.
+
+
+
+
+4
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 5 of 9, as laid out =====
+Credit Limit Worksheet B                                                                                                                      Keep for Your Records
+ Before you begin:                   Complete the Earned Income Worksheet, later, in these instructions.
+                                     1040 and 1040-SR filers. Complete line 27a; Schedule 2, lines 5, 6, and 13; and Schedule 3,
+                                     line 11 of your return if they apply to you.
+                                     1040-NR filers. Complete Schedule 2, lines 5, 6, and 13; and Schedule 3, line 11 of your return if
+                                     they apply to you.
+                               Caution. Use this worksheet only if you meet each of the items discussed under line 3 of Credit Limit
+                               Worksheet A, including that you are not filing Form 2555.
+ 1.   Enter the amount from Schedule 8812, line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.   Number of qualifying children under age 17 with the required social security number: ____ ×
+                                                                                                                                                                 2.
+      $1,700. Enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+      TIP: The number of children you use for this line is the same as the
+      number of children you used for line 4 of Schedule 8812.
+ 3.   Enter your earned income from line 7 of the Earned Income
+      Worksheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+ 4.   Is the amount on line 3 more than $2,500? . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+        No. Leave line 4 blank, enter -0- on line 5, and
+      go to line 6.
+        Yes. Subtract $2,500 from the amount on line 3.
+      Enter the result.
+ 5.   Multiply the amount on line 4 by 15% (0.15) and enter the result . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5.
+ 6.   On line 2 of this worksheet, is the amount $5,100 or more?
+        No. If you are a bona fide resident of Puerto Rico and line 5 above is
+      less than line 1 above, go to line 7. Otherwise, leave lines 7 through 10
+      blank, enter -0- on line 11, and go to line 12.
+         Yes. If line 5 above is equal to or more than line 1 above, leave lines 7
+      through 10 blank, enter -0- on line 11, and go to line 12. Otherwise, go
+      to line 7.
+ 7.   *If your employer withheld or you paid Additional Medicare Tax or Tier 1
+      RRTA taxes, use the Additional Medicare Tax and RRTA Tax Worksheet
+      to figure the amount to enter; otherwise enter the following
+      amounts. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.
+      • Social security tax withheld from Form(s) W-2, box 4,
+            and Puerto Rico Form(s) 499R-2/W-2PR, box 21, and
+      • Medicare tax withheld from Form(s) W-2, box 6, and
+         Puerto Rico Form(s) 499R-2/W-2PR, box 23.
+ 8.   *Enter the total of any amounts from —
+      • Schedule 1, line 15;
+      • Schedule 2, line 5;                                                         . . . . . . . . . . . 8.
+      • Schedule 2, line 6; and
+      • Schedule 2, line 13.
+ 9.   Add lines 7 and 8. Enter the total . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+
+                                                                                                                                                                      5
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 6 of 9, as laid out =====
+Credit Limit Worksheet B—Continued
+10.   1040 and 1040-SR filers. Enter the total of the
+      amounts from Form 1040 or 1040-SR, line 27a, and
+      Schedule 3, line 11.
+      1040-NR filers. Enter the amount from Schedule 3,
+      line 11.                                                                                . . . . . . . . . . . 10.
+11.   Subtract line 10 from line 9. If the result is zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12.   Enter the larger of line 5 or line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13.   Enter the smaller of line 2 or line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14.   Is the amount on line 13 of this worksheet more than the amount on
+      line 1?
+         No. Subtract line 13 from line 1. Enter the result.
+         Yes. Enter -0-.                                                                                                  . . . . . . . . . . . . . . 14.
+      Next, figure the amount of any of the following credits that you are
+      claiming.
+      • Mortgage interest credit, Form 8396.
+      • Adoption credit, Form 8839.
+      • Residential clean energy credit, Form 5695, Part I.
+      • District of Columbia first-time homebuyer credit, Form 8859.
+      Then, go to line 15.
+15.   Enter the total of the amounts from —
+      • Schedule 3, line 5a;
+      • Schedule 3, line 6c;
+      • Schedule 3, line 6g; and
+      • Schedule 3, line 6h.                                                                                              . . . . . . . . . . . . . . 15.
+                                                                                                                                                     Enter this amount on
+                                                                                                                                                     line 4 of Credit Limit
+                                                                                                                                                     Worksheet A.
+* If married filing jointly, include your spouse’s amounts with yours when completing lines 7 and 8.
+
+
+
+
+6
+

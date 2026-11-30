@@ -67,7 +67,7 @@ Fix check: the new sales.correct_basis wording matches i8949 p. 6 ("first use an
 ## Landing round (2026-11-14)
 
 The interview redraft's line-scoped Claude review (pass 446b4cbc7cad) of `sales.route_if_chosen`, ruled by the
-land3-adj5 lane against `.transcription/triage/2025/sales.json` (executable-triage-v2; 1,933 comparisons; not
+land3-adj5 lane against `reviews/raw/transcription/triage/2025/sales.json` (executable-triage-v2; 1,933 comparisons; not
 rebuilt). Rulings in `/tmp/land3-adj5/sales.json`, applied with rule.py.
 
 | family | kind | line | class | evidence | deciding source | reason |
@@ -78,7 +78,7 @@ Counts: 1 representation. Findings: none.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (pass b91cbaa4b1d2; triage `.transcription/triage/2025/sales.json`) and render log (pass 66a0168a22ff). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
+Lane b1-adj-a (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree. Open lines of the Claude transcription log (pass b91cbaa4b1d2; triage `reviews/raw/transcription/triage/2025/sales.json`) and render log (pass 66a0168a22ff). Full ruling text is in the logs and sidecars; rulings files `/tmp/b1-adj-a/<form>.json` (transcription) and `/tmp/b1-adj-a/render/<form>.json` (render), applied with rule.py. The deepseek family is dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ Counts: claude transcription: model error 1; claude render: scope 1. Findings: n
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-f (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the coverage-expansion merge worktree (xint). Claude transcription log, line-scoped pass 60bd5eac256b (sales.digital, sales.one, (e), (g), (h); triage `.transcription/triage/2025/sales.json`, 2,223 comparisons); render log, line-scoped ((e), (g), (h)). Rulings files `/tmp/xadj/f/sales.transcription.json`, `/tmp/xadj/f/sales.render.json`. What changed (x1-digital): the sales.digital refusal left sales.one; boxes G and J joined A and D wherever basis was reported (sales.covered, (e), (g)); box text and cites for Form 1099-DA.
+Lane xadj-f (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the coverage-expansion merge worktree (xint). Claude transcription log, line-scoped pass 60bd5eac256b (sales.digital, sales.one, (e), (g), (h); triage `reviews/raw/transcription/triage/2025/sales.json`, 2,223 comparisons); render log, line-scoped ((e), (g), (h)). Rulings files `/tmp/xadj/f/sales.transcription.json`, `/tmp/xadj/f/sales.render.json`. What changed (x1-digital): the sales.digital refusal left sales.one; boxes G and J joined A and D wherever basis was reported (sales.covered, (e), (g)); box text and cites for Form 1099-DA.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

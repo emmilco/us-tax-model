@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer receiving an annuity as the beneficiary of an employee who died before retiring cannot tell from the question whether to enter their own age or the employee's age."
+    source_text: "i1040gi p. 30, Age (or Combined Ages) at Annuity Starting Date: 'If you are the survivor of a retiree, use the retiree's age on their annuity starting date. ... If you are the beneficiary of an employee who died, see Pub. 575.'"
+    why: "The question covers only the retiree and the retiree's survivor. A beneficiary of an employee who died could read 'your age' as their own age or treat the survivor clause as applying and enter the employee's age. Those ages can fall in different Table 1 brackets, which changes the divisor (360/310/260/210/160)."
+    bound: ""

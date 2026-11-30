@@ -1,0 +1,249 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: div
+Title: Form 1099-DIV — distribution components and scope screening
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- box3 helper "Nondividend distributions/return of capital, box 3" (NonNegDollars): Input — Nondividend distributions/return of capital, box 3 (total of all your Forms 1099-DIV, with your share of amounts paid in someone else's name and any received without a form)
+- box12 helper "Exempt-interest dividends, box 12" (NonNegDollars): Input — Exempt-interest dividends, box 12 (total of all your Forms 1099-DIV, with your share of amounts paid in someone else's name and any received without a form; box 13 amounts are already included)
+- box3_if_dividends helper "Nondividend distributions/return of capital, box 3, when a Form 1099-DIV shows an amount in one of the less common boxes; zero otherwise" (NonNegDollars): Choose — [helper "An amount in box 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13 of any Form 1099-DIV, when you or your spouse owned shares or received a Form 1099-DIV; false otherwise" = true → helper "Nondividend distributions/return of capital, box 3"] [helper "An amount in box 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13 of any Form 1099-DIV, when you or your spouse owned shares or received a Form 1099-DIV; false otherwise" = false → helper "No amount in a box whose condition does not hold"]
+- box12_if_dividends helper "Exempt-interest dividends, box 12, when you or your spouse owned shares or received a Form 1099-DIV; zero otherwise" (NonNegDollars): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = true → helper "Exempt-interest dividends, box 12"] [helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = false → helper "No amount in a box whose condition does not hold"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- div.other_boxes_if_dividends "An amount in box 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13 of any Form 1099-DIV, when you or your spouse owned shares or received a Form 1099-DIV; false otherwise" (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = true → helper "An amount in box 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13 of any Form 1099-DIV"] [helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = false → helper "No answer needed where the question is not asked"]
+- div.zero "No amount in a box whose condition does not hold" (NonNegDollars): Enter $0 (sales.zero).
+- div.any "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" (Bool): Input — In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+

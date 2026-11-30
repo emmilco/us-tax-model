@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A child born in February 2025 is placed with the filer for adoption in July 2025 and lives with the filer from then to year end, which is more than half the time since placement but not more than half the time the child was alive in 2025."
+    source_text: "p503 p. 3: \"a person who was born or died in 2025 is treated as having lived with you for more than half of 2025 if your home was the person's home more than half the time they were alive in 2025\"; question: \"(or, for a person adopted or placed with you in 2025, more than half of the time since the adoption or placement)\""
+    why: "The question's parenthetical tells the filer to measure from placement, so the truthful answer is yes. Line dependent.dc_lived_half then becomes true for the child and dependent care credit, but p503 measures only the time the person was alive in 2025, which gives no."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A person who was both born (or died) in 2025 and adopted or placed in 2025 meets one measure (time alive) but not the other (time since placement)."
+    source_text: "i1040gi p. 15: \"the child must have lived with you for more than half the part of the year the child was alive\" ... \"Similarly, if you adopted the person ... more than half the time since the person was adopted or placed with you in 2025\""
+    why: "The question joins the two measures with \"or\" but presents the adoption measure as a parenthetical exception. A filer could read it as \"use the placement measure only\" or as \"either measure is enough,\" and the two readings give different answers to the one yes/no that both lines use."
+    bound: ""
+```

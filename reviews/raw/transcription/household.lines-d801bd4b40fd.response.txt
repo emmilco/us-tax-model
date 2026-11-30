@@ -1,0 +1,155 @@
+```yaml
+lines:
+  - id: household.h_is_hoh
+    printed: "(helper)"
+    label: "Head of household box checked in the Filing Status section"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "hoh"}]}
+
+  - id: household.h_hoh_test1_count
+    printed: "(helper)"
+    label: "Number of persons for whom Test 1 applies (parent whose main home for all of 2025 you paid over half the cost of keeping up, whom you can claim as a dependent)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test1, {const: true}]}
+
+  - id: household.h_hoh_test2_count
+    printed: "(helper)"
+    label: "Number of persons who lived with you in your home for more than half of the year and qualify under Test 2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test2, {const: true}]}
+
+  - id: household.h_test1_met
+    printed: "(helper)"
+    label: "Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"
+    type: Bool
+    expr: {op: test, gt: [household.h_hoh_test1_count, {const: 0, type: Count}]}
+
+  - id: household.h_test2_met
+    printed: "(helper)"
+    label: "Test 2. You paid over half the cost of keeping up a home in which you lived and in which a qualifying person also lived for more than half of the year"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.home_cost, {const: true}]}
+        - {op: test, gt: [household.h_hoh_test2_count, {const: 0, type: Count}]}
+    note: "Open: the text does not say whether dependent.hoh_test2 already includes the cost-of-home condition. Chose to require household.home_cost here as well, since Test 2 needs the cost of your own home, while Test 1 (a parent's home) does not."
+
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.h_is_hoh, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.unmarried, {const: false}]}
+            - op: test
+              all:
+                - {op: test, eq: [household.h_test1_met, {const: false}]}
+                - {op: test, eq: [household.h_test2_met, {const: false}]}
+    note: "Open: the interface name does not say whether the result applies only when head of household is claimed. Chose: true only when Form 1040 status is head of household and the unmarried test fails or neither Test 1 nor Test 2 applies. It is false for any other filing status."
+
+  - id: household.qss_fails
+    printed: "(helper)"
+    label: "You can check the 'Qualifying surviving spouse' box only if all of the following apply (tests 1 to 5)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "qss"}]}
+        - {op: test, eq: [household.qss_eligible, {const: false}]}
+    note: "Chose: true only when qualifying surviving spouse is claimed and the five tests (household.qss_eligible) are not all met. It is false for any other filing status."
+
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "If you were considered married for part of the year and lived in a community property state, special rules may apply in determining your income and expenses. See Pub. 555"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.married, {const: false}]}
+        - {op: test, eq: [household.cp_married, {const: true}]}
+    note: "Read as: a marriage, while living in a community property state, ended by divorce or legal separation during 2025, on a return that is not joint (the Pub. 555 situation). The gating conditions come first, matching when household.cp_married is asked."
+
+  - id: household.h_conflict_single
+    printed: "(helper)"
+    label: "Single: can be checked only if on December 31, 2025 you were never married, legally separated under a decree, or widowed before January 1, 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "single"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.married, {const: true}]}
+            - {op: test, eq: [household.spouse_died_2025, {const: true}]}
+
+  - id: household.h_conflict_mfj
+    printed: "(helper)"
+    label: "Married filing jointly: you were married at the end of 2025, or your spouse died in 2025 and you didn't remarry in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.married, {const: false}]}
+        - {op: test, eq: [household.spouse_died_2025, {const: false}]}
+
+  - id: household.h_conflict_mfs
+    printed: "(helper)"
+    label: "Married filing separately: check if you are married at the end of 2025 and file a separate return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.married, {const: false}]}
+    note: "Open: Pub. 501 treats a spouse who died in 2025 as making you married for the whole year, but household.spouse_died_2025 is not asked for married filing separately. Chose the Form 1040 instructions' literal test: married at the end of 2025."
+
+  - id: household.h_conflict_hoh
+    printed: "(helper)"
+    label: "If your spouse died during the year, you are considered married for the whole year for filing status purposes (head of household requires being unmarried or considered unmarried)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.h_is_hoh, {const: true}]}
+        - {op: test, eq: [household.spouse_died_2025, {const: true}]}
+
+  - id: household.h_conflict_qss
+    printed: "(helper)"
+    label: "Qualifying surviving spouse: your spouse died in 2023 or 2024 and you didn't remarry before the end of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "qss"}]}
+        - {op: test, eq: [household.married, {const: true}]}
+
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "Check only the filing status that applies to you"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [household.h_conflict_single, {const: true}]}
+        - {op: test, eq: [household.h_conflict_mfj, {const: true}]}
+        - {op: test, eq: [household.h_conflict_mfs, {const: true}]}
+        - {op: test, eq: [household.h_conflict_hoh, {const: true}]}
+        - {op: test, eq: [household.h_conflict_qss, {const: true}]}
+    note: "Read as: the checked filing status contradicts the marital-status facts in the Filing Status instructions and Pub. 501 Marital Status. The rules for a registered domestic partner (household.rdp) and household.credit_disallowed do not determine the filing status in the supplied text, so they are not used. The head of household household tests and the qualifying surviving spouse five tests are left to hoh_fails and qss_fails."
+```

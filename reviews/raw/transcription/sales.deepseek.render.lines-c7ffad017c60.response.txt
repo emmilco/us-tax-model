@@ -1,0 +1,10 @@
+lines:
+  - key: "(e)"
+    status: MATCH
+    reason: "Column (e) instructions require using the basis shown on the broker report when basis was reported to the IRS, and the correct basis when it was not; the restatement makes that choice."
+  - key: "(g)"
+    status: MISMATCH
+    reason: "The restatement adds only a code B basis correction and a code W wash-sale adjustment, but IRS column (g) says 'Enter in this column any necessary adjustments to gain (or loss)' and, for multiple codes, 'enter the net adjustment in column (g),' so it omits other adjustments such as code E selling expenses or option premiums."
+  - key: "(h)"
+    status: MATCH
+    reason: "IRS column (h) says to subtract column (e) from column (d) and then take column (g) adjustments into account; proceeds less basis plus column (g) is that computation."

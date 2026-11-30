@@ -1,0 +1,145 @@
+lines:
+  - key: "persons"
+    status: MATCH
+    reason: "Counts confirmed person entries; the label limits them to you and your spouse if filing jointly."
+  - key: "taxpayers"
+    status: MATCH
+    reason: "Counts entries identified as the taxpayer; consistent with one entry for you."
+  - key: "spouses"
+    status: MATCH
+    reason: "Counts entries identified as the spouse; consistent with spouse only on a joint return."
+  - key: "roster_ok"
+    status: MATCH
+    reason: "Implements one taxpayer entry and a spouse entry exactly for MFJ; the age-16 refusal is a named program-scope check."
+  - key: "roster_bad"
+    status: MATCH
+    reason: "Boolean complement of roster_ok."
+  - key: "hsa_people"
+    status: MATCH
+    reason: "Form 8889 instructions require a separate Form 8889 for each spouse with an HSA."
+  - key: "hsa_both"
+    status: MATCH
+    reason: "Two people with Form 8889 means both spouses have one on a joint roster."
+  - key: "hsa_split_count"
+    status: MATCH
+    reason: "Counts Forms 8889 where the line 6 spouse rule for separate HSAs with family coverage applies."
+  - key: "hsa_agreed_count"
+    status: MATCH
+    reason: "Counts spouse-rule forms using an agreed allocation, as line 6 permits."
+  - key: "hsa_step1_sum"
+    status: MATCH
+    reason: "Sums the per-spouse Step 1 refigured line 5 amounts under the line 6 spouse rule."
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "Sums the per-spouse allocated parts of the Step 1 limit under line 6."
+  - key: "work_ssn_count"
+    status: MATCH
+    reason: "Counts persons whose answer to the valid-for-employment SSN question is yes."
+  - key: "any_work_ssn"
+    status: MATCH
+    reason: "True when at least one person has a valid-for-employment SSN; matches the CTC joint-spouse rule."
+  - key: "eic_ssn_count"
+    status: MATCH
+    reason: "Counts persons with an SSN valid for EIC issued on or before the due date."
+  - key: "all_eic_ssn"
+    status: MATCH
+    reason: "All filer/spouse entries have EIC-valid SSNs when the EIC SSN count equals persons."
+  - key: "under16_count"
+    status: MATCH
+    reason: "Counts person entries under age 16 at the end of 2025; no contrary IRS text is given."
+  - key: "filer_under16"
+    status: MATCH
+    reason: "Boolean count for the program's age-16 entry check."
+  - key: "tin_count"
+    status: MATCH
+    reason: "Counts SSN/ITIN or timely ITIN application, matching the ODC filer TIN question."
+  - key: "all_tin"
+    status: MATCH
+    reason: "All filer/spouse entries have SSN/ITIN or timely ITIN application."
+  - key: "id_count"
+    status: MATCH
+    reason: "Counts person entries with work-valid SSN or SSN/ITIN, as used in the CTC identification helper."
+  - key: "ctc_ssn"
+    status: MISMATCH
+    reason: "The IRS says 'To claim the child tax credit, you must have a valid SSN, which means it must be valid for employment' and 'If your qualifying child didn’t have an SSN valid for employment... you can’t claim the child tax credit for that child'; the restatement allows SSN or ITIN for each other person and does not check the qualifying children."
+  - key: "taxpayer_work_ssn_count"
+    status: MATCH
+    reason: "Counts the taxpayer entry when the work-valid SSN answer is yes."
+  - key: "taxpayer_work_ssn"
+    status: MATCH
+    reason: "Boolean from the taxpayer-only work-valid SSN count."
+  - key: "home_cost"
+    status: MISMATCH
+    reason: "The IRS note says TANF used 'to support another person' is considered support you provided for that person, and amounts in a child's or qualifying person's name are considered paid by the child; the restatement instead treats TANF used for the home as paid by you and refers to any person living in the home."
+  - key: "unmarried"
+    status: MATCH
+    reason: "Restates the HOH considered-unmarried rules, including the spouse-died-in-2025 rule."
+  - key: "married"
+    status: MATCH
+    reason: "Restates the marital-status rules from Pub. 501 and the Form 1040 instructions."
+  - key: "community_property"
+    status: MATCH
+    reason: "Lists exactly the community property states in the IRS text."
+  - key: "hoh_community_property"
+    status: MISMATCH
+    reason: "The IRS says 'If you were considered married for part of the year and lived in a community property state... special rules may apply'; this helper requires married at the end of 2025, missing part-year married HOH filers."
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "Restates the EIC/CTC/ODC prior-disallowance and 2/10-year period questions."
+  - key: "ctc_disallowed_claim"
+    status: MATCH
+    reason: "Uses the Schedule 8812 line 12 condition: line 8 more than line 11 after the prior-disallowance answer."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "Requires prior disallowance, EIC Steps 1-5 passed, and Worksheet A line 6 above zero."
+  - key: "test1_persons"
+    status: MATCH
+    reason: "Counts Test 1 parent cases; IRS Test 1 is the parent test where the parent need not live with you."
+  - key: "test2_persons"
+    status: MISMATCH
+    reason: "IRS Test 2 includes 'Your unmarried qualifying child who isn’t your dependent,' a married qualifying child who isn’t your dependent, and certain divorced/separated-parent children; counting only dependent entries misses those non-dependent Test 2 persons."
+  - key: "test2_absence_persons"
+    status: MISMATCH
+    reason: "The same omission exists for non-dependent Test 2 persons: the IRS Test 2 can turn on a qualifying child who isn’t your dependent, but the restatement counts only dependent entries."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "Identifies the noncounted-absence case when Test 1 is not met and no counted Test 2 person exists."
+  - key: "test1_met"
+    status: MATCH
+    reason: "True when any Test 1 parent qualifies."
+  - key: "test2_met"
+    status: MATCH
+    reason: "True when the home-cost test is met and any Test 2 person qualifies."
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "Unmarried/considered unmarried plus Test 1 or Test 2 matches the HOH requirements."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "Complement of HOH eligibility for a return checked as HOH."
+  - key: "qss_eligible"
+    status: MISMATCH
+    reason: "It tells the filer to answer No if the child was presumed kidnapped, but Pub. 501 says 'You may be eligible to file as a qualifying surviving spouse even if the child... has been kidnapped'; it also repeats the TANF home-cost statement."
+  - key: "qss_fails"
+    status: MATCH
+    reason: "Complement of QSS eligibility for a return checked as QSS."
+  - key: "rdp"
+    status: MATCH
+    reason: "Matches the registered-domestic-partner question for Nevada, Washington, and California."
+  - key: "spouse_died_2025"
+    status: MATCH
+    reason: "Fact question used to apply the spouse-died-in-2025 filing-status rules."
+  - key: "widowed_2025"
+    status: MATCH
+    reason: "Flags single/HOH status when the spouse died in 2025, contrary to the considered-married rule."
+  - key: "cp_married"
+    status: MATCH
+    reason: "Matches the part-year community-property marriage question."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "Combines non-MFJ, community property, not married at end, and part-year CP marriage."
+  - key: "rdp_community_property"
+    status: MATCH
+    reason: "Matches the RDP community-property rule for NV, WA, and CA."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "It omits MFS: the IRS says 'Check the “Married filing separately” box... if you are married at the end of 2025 and file a separate return,' so MFS with married false and no 2025 spouse death is also a conflict."

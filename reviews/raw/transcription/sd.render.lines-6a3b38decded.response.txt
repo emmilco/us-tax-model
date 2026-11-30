@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 is 'Capital gain distributions', and the instructions say to 'Report the total gain (box 2a) on Schedule D, line 13'; the restatement enters box 2a when distributions were received. The $0 screen adds nothing and only refuses unsupported cases such as box 2c section 1202 gain, which it names."
+  - key: "15"
+    status: MATCH
+    reason: "The IRS text says 'Combine lines 8a through 14 in column (h)'. The restatement adds the column (h) totals of lines 8a, 8b, 9 and 10, plus lines 11, 12 and 13, plus line 14, which it holds as a negative loss carryover."
+  - key: "20"
+    status: MATCH
+    reason: "The IRS asks 'Are lines 18 and 19 both zero or blank and you are not filing Form 4952?' The restatement tests line 18 = $0, line 19 = $0, and not filing Form 4952. Blank or skipped lines 18 and 19 are held as zero."
+  - key: "22"
+    status: MATCH
+    reason: "The IRS asks 'Do you have qualified dividends on Form 1040, 1040-SR, or 1040-NR, line 3a?' The restatement tests Form 1040 line 3a > $0. Its gate on ordinary dividends being above zero changes nothing, because 'Qualified dividends are also included in the ordinary dividend total required to be shown on line 3b.'"
+```

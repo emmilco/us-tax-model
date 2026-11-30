@@ -1,0 +1,198 @@
+```yaml
+lines:
+  - id: f1095a.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount entered from this Form 1095-A)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f1095a.h_months
+    printed: "(helper)"
+    label: "Number of months in 2025 (all 12 months, January through December)"
+    type: Count
+    expr: {op: param, ref: ptc.months}
+
+  - id: f1095a.h_b_issue
+    printed: "(helper)"
+    label: "Missing or incorrect SLCSP premium on Form 1095-A: column B is blank or -0-, a change in circumstances was not reported to the Marketplace, or there is reason to believe the Marketplace reported the wrong applicable SLCSP premium"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1095a.b_blank, {const: true}]}
+        - {op: test, eq: [f1095a.b_changed, {const: true}]}
+        - {op: test, eq: [f1095a.b_doubt, {const: true}]}
+
+  - id: f1095a.h_a_pos
+    printed: "(helper)"
+    label: "An enrollment premium is reported (or was paid) in Part III, column A, for each month (enrolled in the qualified health plan)"
+    type: Bool
+    expr: {op: test, gt: [f1095a.mo_a, {const: 0}]}
+    note: "Open: the text requires enrollment 'for all 12 months during 2025' but the interface gives only the same-every-month amount. Chosen reading: enrollment for all 12 months means the same column A amount every month and that amount is more than zero."
+
+  - id: f1095a.annual_ok
+    printed: "(helper)"
+    label: "Full-year coverage with no changes on Form 1095-A, Part III, column A or B (Form 8962 line 10 'Yes' for this policy): enrolled all 12 months, enrollment premium the same every month, and the SLCSP premium (as corrected, where column B is missing or incorrect) the same every month"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1095a.same_months, {const: true}]}
+            - {op: test, eq: [f1095a.h_b_issue, {const: false}]}
+            - {op: test, eq: [f1095a.h_a_pos, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1095a.h_b_issue, {const: true}]}
+            - {op: test, eq: [f1095a.b_fixed_same, {const: true}]}
+            - {op: test, eq: [f1095a.h_a_pos, {const: true}]}
+    note: "Per-policy condition of i8962 Line 10; Form 8962 checks 'Yes' only if it holds for each qualified health plan, which the aggregating form tests. A VOID or superseded form is not entered and is not treated here as blocking line 11."
+
+  - id: f1095a.h_b_use
+    printed: "(helper)"
+    label: "Column B of this Form 1095-A is entered on Form 8962 (the form is not void or superseded, and its column B is counted rather than another same-state form's)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1095a.void, {const: false}]}
+        - {op: test, eq: [f1095a.b_counted, {const: true}]}
+
+  - id: f1095a.b_jan
+    printed: "(helper)"
+    label: "January: monthly applicable SLCSP premium from Form 1095-A, line 21, column B, entered on Form 8962 line 12, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_jan}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_feb
+    printed: "(helper)"
+    label: "February: monthly applicable SLCSP premium from Form 1095-A, line 22, column B, entered on Form 8962 line 13, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_feb}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_mar
+    printed: "(helper)"
+    label: "March: monthly applicable SLCSP premium from Form 1095-A, line 23, column B, entered on Form 8962 line 14, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_mar}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_apr
+    printed: "(helper)"
+    label: "April: monthly applicable SLCSP premium from Form 1095-A, line 24, column B, entered on Form 8962 line 15, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_apr}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_may
+    printed: "(helper)"
+    label: "May: monthly applicable SLCSP premium from Form 1095-A, line 25, column B, entered on Form 8962 line 16, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_may}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_jun
+    printed: "(helper)"
+    label: "June: monthly applicable SLCSP premium from Form 1095-A, line 26, column B, entered on Form 8962 line 17, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_jun}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_jul
+    printed: "(helper)"
+    label: "July: monthly applicable SLCSP premium from Form 1095-A, line 27, column B, entered on Form 8962 line 18, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_jul}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_aug
+    printed: "(helper)"
+    label: "August: monthly applicable SLCSP premium from Form 1095-A, line 28, column B, entered on Form 8962 line 19, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_aug}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_sep
+    printed: "(helper)"
+    label: "September: monthly applicable SLCSP premium from Form 1095-A, line 29, column B, entered on Form 8962 line 20, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_sep}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_oct
+    printed: "(helper)"
+    label: "October: monthly applicable SLCSP premium from Form 1095-A, line 30, column B, entered on Form 8962 line 21, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_oct}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_nov
+    printed: "(helper)"
+    label: "November: monthly applicable SLCSP premium from Form 1095-A, line 31, column B, entered on Form 8962 line 22, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_nov}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.b_dec
+    printed: "(helper)"
+    label: "December: monthly applicable SLCSP premium from Form 1095-A, line 32, column B, entered on Form 8962 line 23, column (b)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.in_b_dec}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+
+  - id: f1095a.h_b_annual
+    printed: "(helper)"
+    label: "Annual applicable SLCSP premium: the monthly column B amount (the same for every month) for all 12 months"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: f1095a.mo_b, count: f1095a.h_months}
+
+  - id: f1095a.line33b
+    printed: "(helper)"
+    label: "Annual applicable SLCSP premium from Form 1095-A, line 33, column B, entered on Form 8962 line 11, column (b) (from only one Form 1095-A per state for the same coverage family)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: true}]}, then: f1095a.h_b_annual}
+        - {guard: {op: test, eq: [f1095a.h_b_use, {const: false}]}, then: f1095a.h_zero}
+    note: "Open: line 33 is the total of lines 21-32, and where column B is missing or incorrect the corrected amount must be used. Line 11 applies only when the (corrected) column B is the same for every month, so the annual amount is taken as 12 times the monthly amount (mo_b), not the total of the per-month inputs. It is zero for a void or superseded form and for a form whose column B is not counted (only one same-state form's column B is entered)."
+```

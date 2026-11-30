@@ -1,0 +1,87 @@
+```yaml
+lines:
+  - id: s179.h_line5_full
+    printed: "(helper)"
+    label: "Dollar limitation for tax year before any married-filing-separately allocation: subtract line 4 from line 1. If zero or less, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.line1, take: s179.line4}
+  - id: s179.h_line5_mfs
+    printed: "(helper)"
+    label: "If you are married filing separately, multiply the total limitation that you would otherwise enter on line 5 by 50% (0.50)."
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s179.h_line5_full, rate: {param: s179.mfs_share}}
+  - id: s179.line5
+    printed: "5"
+    label: "Dollar limitation for tax year. Subtract line 4 from line 1. If zero or less, enter -0-. If married filing separately, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_mfs
+        - guard: {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_full
+    note: "The instructions let spouses filing separately both elect an allocation other than 50%. Pub. 946 says 50% applies to each spouse when the elected percentages do not total 100%. The closed input interface has no question for an elected percentage, so this line always uses the 50% share (s179.mfs_share) for married filing separately. A different elected allocation is not supported and has no screening input to refuse it."
+  - id: s179.h_line5_positive
+    printed: "(helper)"
+    label: "Line 5 is more than zero (if line 5 is zero, skip lines 6 through 11)"
+    type: Bool
+    expr: {op: test, gt: [s179.line5, {const: 0}]}
+  - id: s179.h_zero
+    printed: "(helper)"
+    label: "Zero (no carryover)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s179.line10
+    printed: "10"
+    label: "Carryover of disallowed deduction from line 13 of your 2024 Form 4562"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s179.prior_form, {const: true}]}
+          then: s179.carryover
+        - guard: {op: test, eq: [s179.prior_form, {const: false}]}
+          then: s179.h_zero
+    shown_when: s179.h_line5_positive
+    note: "When line 5 is zero, the instructions say to skip lines 6 through 11 and to enter the carryover from 2024 on line 13. The amount on this line is still computed and feeds line 13, which then equals this carryover because line 9 and line 12 are zero."
+  - id: s179.h_sc_income
+    printed: "(helper)"
+    label: "Total taxable income from any trade or business you (and your spouse, on a joint return) actively conducted, computed without regard to any section 179 expense deduction"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.income179}
+    note: "Read as each person's Schedule C income before the section 179 deduction (person.income179), totaled for both spouses on a joint return. This reading assumes that field excludes wages, working-capital interest, the deduction for one-half of self-employment tax and any NOL deduction. Wages and working-capital interest are added separately on the next line."
+  - id: s179.h_bus_income
+    printed: "(helper)"
+    label: "Business income: trade or business income, plus all wages, salaries, tips, and other compensation earned as an employee (Form 1040, line 1a), plus interest from working capital of your trade or business"
+    type: Dollars
+    expr: {op: sum, of: [s179.h_sc_income, f1040.line1a, s179.wc_interest]}
+  - id: s179.h_bus_income_pos
+    printed: "(helper)"
+    label: "Business income (not less than zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_bus_income, take: {const: 0}}
+  - id: s179.line11
+    printed: "11"
+    label: "Business income limitation. Enter the smaller of business income (not less than zero) or line 5. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_bus_income_pos, s179.line5]}
+    shown_when: s179.h_line5_positive
+  - id: s179.h_line9_plus_10
+    printed: "(helper)"
+    label: "Add lines 9 and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [s179.line9, s179.line10]}
+  - id: s179.line12
+    printed: "12"
+    label: "Section 179 expense deduction. Add lines 9 and 10, but don't enter more than line 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_line9_plus_10, s179.line11]}
+    note: "When line 5 is zero, the instructions say to enter zero on line 12. Line 11 is then zero, because it cannot exceed line 5, so this expression gives zero without a separate branch."
+  - id: s179.line13
+    printed: "13"
+    label: "Carryover of disallowed deduction to 2026. Add lines 9 and 10, less line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_line9_plus_10, take: s179.line12}
+    note: "Line 12 never exceeds lines 9 plus 10, so flooring at zero does not change the result. It is used only to establish that the type is nonnegative."
+```

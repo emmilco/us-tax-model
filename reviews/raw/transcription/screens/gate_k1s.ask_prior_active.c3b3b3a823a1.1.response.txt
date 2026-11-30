@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer filing separately who lived with the spouse during the year has a prior-year unallowed box 2 loss and meets the participation test this year, so the gate holds and the question is asked. The answer cannot matter, because the whole activity goes to Part V."
+    irs_text: "i8582 p. 10, Part IV Caution: \"Married individuals who file separate returns and lived with their spouses at any time during the tax year don't qualify under the active participation rule and must use Part V instead of Part IV.\""
+    why: "The computed condition does not exclude married filing separately with the spouses living together. In that case the prior-year loss goes to Part V column (c) whatever the answer, so asking costs only an extra question."
+```

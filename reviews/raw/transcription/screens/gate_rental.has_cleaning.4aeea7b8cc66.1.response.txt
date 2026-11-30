@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer sees the gate prompt 'For this rental property — Cleaning and maintenance,' which is only a line label, so it is not clear what a yes or no means."
+    irs_text: "i1040se p. 6: \"Enter your rental and royalty expenses for each property in the appropriate column. You can deduct all ordinary and necessary expenses...\""
+    why: "The gate does not ask whether any cleaning and maintenance expense was paid in 2025 for this property. A filer could answer about something else, such as whether the property needs cleaning or whether a tenant does it, and say no despite a deductible payment."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse paid for cleaning or maintenance of the property, but the gate does not mention the spouse."
+    irs_text: "i1040se p. 6: \"Enter your rental and royalty expenses for each property in the appropriate column.\""
+    why: "The gated input asks for 'your share,' but the gate prompt names no payer. A filer might answer only for themselves and say no when only the spouse paid."
+  - kind: "UNCLEAR"
+    situation: "A filer paid for routine upkeep and has to decide whether it is 'maintenance' or a repair that belongs on another line."
+    irs_text: "i1040se p. 6: \"You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees...\""
+    why: "The gate does not say 'not repairs' the way the gated input does. A filer who thinks of their upkeep as repairs could answer no and leave out cleaning or maintenance that belongs on line 7."
+  - kind: "WIDE"
+    situation: "A filer did the cleaning and maintenance personally, or paid for a capital improvement, and answers yes."
+    irs_text: "i1040se p. 6: \"Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements.\""
+    why: "The gate holds even though the IRS text gives no line 7 amount for one's own labor or for capital improvements."
+```

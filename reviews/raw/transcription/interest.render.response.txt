@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "amount"
+    status: MATCH
+    reason: "The Line 1 instructions say to \"Report on line 1 all of your taxable interest,\" \"Include interest from series EE, H, HH, and I U.S. savings bonds,\" and \"Don't report on line 1 any tax-exempt interest.\" Form 1099-INT box 3 shows Treasury interest separately from box 1, so including it per payer is consistent; the nominee and other subtractions apply below the per-payer entries."
+  - key: "penalty"
+    status: MATCH
+    reason: "The 1040 instructions for line 18 say \"The Form 1099-INT or Form 1099-OID you received will show the amount of any penalty you were charged.\" Form 1099-INT box 2 \"Shows interest or principal forfeited because of early withdrawal of time savings. You may deduct this amount to figure your adjusted gross income,\" and nothing in the Schedule B text nets it against line 1 interest."
+```

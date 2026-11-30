@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer (not married filing separately) shares a policy with another tax family, for example after a 2025 divorce or legal separation, or because an enrolled individual is claimed by another taxpayer, so they must complete Form 8962 Part IV. Answering truthfully, they give the full January column C amount from the Form 1095-A, and that full amount goes into line 12(f)."
+    source_text: "i8962 2025 p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "Line 12(f) needs only the allocated share of column C when Part IV applies, but the question asks for the column C amount as printed and applies no allocation percentage. The help refuses married filing separately and 'unsupported items' in general, but it does not name shared-policy allocation, so non-MFS Part IV filers are not clearly screened out."
+    bound: ""
+```

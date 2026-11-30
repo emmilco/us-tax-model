@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives dividends from a mutual fund that holds some U.S. government obligations but does not meet the 50% asset requirement each quarter, or the dividend is not wholly derived from federal obligations."
+    irs_text: "ny_it201i p. 9, Line 28: \"Dividends you received from a regulated investment company (mutual fund) that invests in obligations of the U.S. government and meet the 50% asset requirement each quarter qualify for this subtraction. The portion of the qualifying dividends that may be subtracted is based upon the portion of the taxable income received by the mutual fund that is derived from federal obligations.\""
+    why: "The question asks whether any interest or dividends came from \"a fund that holds them,\" without the 50% asset test or the federal-obligation-portion limit. A filer with a nonqualifying or partly qualifying fund must answer YES and the tool refuses line 28, even though the correct line 28 amount is zero or only a portion."

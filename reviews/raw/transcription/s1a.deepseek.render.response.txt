@@ -1,0 +1,130 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Restatement uses Form 1040 line 11b, as the IRS line directs."
+  - key: "2a"
+    status: MATCH
+    reason: "With no excluded Puerto Rico income, Form 2555, or Form 4563 amounts, line 2a is zero; the refusal covers those excluded cases for lines 2a-2d."
+  - key: "2b"
+    status: MATCH
+    reason: "With no Form 2555, line 2b is zero; the line 2a refusal covers Forms 2555 and 4563 for lines 2a-2d."
+  - key: "2c"
+    status: MATCH
+    reason: "With no Form 2555, line 2c is zero; the line 2a refusal covers Forms 2555 and 4563 for lines 2a-2d."
+  - key: "2d"
+    status: MATCH
+    reason: "With no Form 4563, line 2d is zero; the line 2a refusal covers Forms 2555 and 4563 for lines 2a-2d."
+  - key: "2e"
+    status: MATCH
+    reason: "Adds lines 2a through 2d, as the IRS line directs."
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 1 and 2e, as the IRS line directs."
+  - key: "4a"
+    status: MATCH
+    reason: "Uses Form W-2 box 7 qualified tips with the box 5 caveat and zeroes when there is more than one employer, as the IRS line and instructions direct."
+  - key: "4b"
+    status: MATCH
+    reason: "With no supported Form 4137 amount, line 4b is zero; Form 4137 cases are refused."
+  - key: "4c"
+    status: MATCH
+    reason: "Uses the larger of 4a or 4b for one employer and the multiple-employer worksheet otherwise, as the IRS line directs."
+  - key: "5"
+    status: MATCH
+    reason: "Zero is correct when no trade-or-business tips are supported; the program refuses Schedule C trade-or-business tip cases."
+  - key: "6"
+    status: MATCH
+    reason: "Adds lines 4c and 5, as the IRS line directs."
+  - key: "7"
+    status: MATCH
+    reason: "Enters the smaller of line 6 or $25,000, as the IRS line directs."
+  - key: "8"
+    status: MATCH
+    reason: "Enters the amount from line 3, as the IRS line directs."
+  - key: "9"
+    status: MATCH
+    reason: "Uses $150,000, or $300,000 for married filing jointly, as the IRS line directs."
+  - key: "10"
+    status: MATCH
+    reason: "Subtracts line 9 from line 8 and implements the zero-or-less direction to use line 7 on line 13."
+  - key: "12"
+    status: MATCH
+    reason: "Multiplies the line 11 thousands figure by $100, as the IRS lines 11 and 12 direct."
+  - key: "13"
+    status: MATCH
+    reason: "Computes line 7 less line 12, floored at zero, with line 7 used when MAGI is not above the threshold; MFS, SSN, and business-tip refusals apply."
+  - key: "14a"
+    status: MATCH
+    reason: "Sums qualified overtime compensation includible on line 14a, including the Form W-2 box 1 amount and supported exceptions, as the IRS line and instructions direct."
+  - key: "14b"
+    status: MATCH
+    reason: "Zero is correct when no 1099-NEC or 1099-MISC overtime is supported; nonemployee overtime cases are refused."
+  - key: "14c"
+    status: MATCH
+    reason: "Adds lines 14a and 14b, as the IRS line directs."
+  - key: "15"
+    status: MATCH
+    reason: "Enters the smaller of line 14c or $12,500, or $25,000 if married filing jointly, as the IRS line directs."
+  - key: "16"
+    status: MATCH
+    reason: "Enters the amount from line 3, as the IRS line directs."
+  - key: "17"
+    status: MATCH
+    reason: "Uses $150,000, or $300,000 for married filing jointly, as the IRS line directs."
+  - key: "18"
+    status: MATCH
+    reason: "Subtracts line 17 from line 16 and implements the zero-or-less direction to use line 15 on line 21."
+  - key: "20"
+    status: MATCH
+    reason: "Multiplies the line 19 thousands figure by $100, as the IRS lines 19 and 20 direct."
+  - key: "21"
+    status: MATCH
+    reason: "Computes line 15 less line 20, floored at zero, with line 15 used when MAGI is not above the threshold; MFS, SSN, and business-overtime refusals apply."
+  - key: "23"
+    status: MISMATCH
+    reason: "Line 23 adds column (iii), but the program's column (iii) subtracts only Schedule C interest; IRS column (ii) is 'Deducted on Schedule C, Schedule E, or Schedule F.'"
+  - key: "24"
+    status: MATCH
+    reason: "Enters the smaller of line 23 or $10,000, as the IRS line directs."
+  - key: "25"
+    status: MATCH
+    reason: "Enters the amount from line 3, as the IRS line directs."
+  - key: "26"
+    status: MATCH
+    reason: "Uses $100,000, or $200,000 for married filing jointly, as the IRS line directs."
+  - key: "27"
+    status: MATCH
+    reason: "Subtracts line 26 from line 25 and implements the zero-or-less direction to use line 24 on line 30."
+  - key: "29"
+    status: MATCH
+    reason: "Multiplies the line 28 thousands figure, rounded up as required, by $200."
+  - key: "30"
+    status: MATCH
+    reason: "Computes line 24 less line 29, floored at zero, and uses line 24 when line 27 is zero or less."
+  - key: "31"
+    status: MATCH
+    reason: "Enters the amount from line 3 when the Part V senior conditions are met."
+  - key: "32"
+    status: MATCH
+    reason: "Uses $75,000, or $150,000 for married filing jointly, as the IRS line directs."
+  - key: "33"
+    status: MATCH
+    reason: "Subtracts line 32 from line 31 and implements the zero-or-less direction to enter $6,000 on line 35."
+  - key: "34"
+    status: MATCH
+    reason: "Multiplies line 33 by 6% (0.06); the zero floor implements the line 33 zero-or-less rule."
+  - key: "35"
+    status: MATCH
+    reason: "Subtracts line 34 from $6,000, floored at zero, and enters $6,000 when line 33 is zero or less."
+  - key: "36a"
+    status: MATCH
+    reason: "Enters line 35 for a filer born before January 2, 1961 with a valid SSN, subject to the MFS and decedent refusals."
+  - key: "36b"
+    status: MISMATCH
+    reason: "IRS line 36b applies only 'If you are married filing jointly'; the restatement checks only that the spouse was born before January 2, 1961 and has a valid SSN."
+  - key: "37"
+    status: MATCH
+    reason: "Adds lines 36a and 36b, as the IRS line directs."
+  - key: "38"
+    status: MATCH
+    reason: "Adds lines 13, 21, 30, and 37, as the IRS line directs."

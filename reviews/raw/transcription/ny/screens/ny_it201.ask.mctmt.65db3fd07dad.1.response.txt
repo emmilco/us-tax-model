@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has $30,000 of net earnings allocated to Zone 1 and $30,000 allocated to Zone 2, so the total from New York City plus the nearby counties exceeds $50,000 but neither zone alone exceeds $50,000."
+    irs_text: "If an individual’s net earnings from self-employment allocated to either zone exceed $50,000 for the tax year, then you are subject to the MCTMT." (ny_it201i p. 15)
+    why: "The instructions apply the $50,000 threshold separately to each zone, so lines 54a and 54b should both be zero; the question’s combined “New York City or the nearby counties” wording can make this filer answer YES and trigger an unnecessary refusal."

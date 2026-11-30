@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MISMATCH
+    reason: "The restatement enters the full foreign-source dividends and interest, with no adjustment and no refusal for foreign qualified dividends or capital gain distributions. The instructions require adjusting these before line 1a in some cases: \"multiply your foreign source qualified dividends or capital gain distributions in each separate category by 0.4054 if ... taxed at a rate of 15%, and by 0.5405 if ... taxed at a 20% rate. Include the results on line 1a\" and \"taxed at the 0% rate by not including them on line 1a.\" They may be left unadjusted only under the adjustment exception (for example, foreign QD plus CGD \"less than $20,000\")."
+  - key: "3d"
+    status: MATCH
+    reason: "Line 3d is gross foreign source income of the category, and the instructions say adjusted dividends are included \"without regard to any adjustments.\" Taking the unadjusted dividends and interest from line 1a gives that amount for a dividend/interest column."
+  - key: "3g"
+    status: MATCH
+    reason: "This follows lines 3f and 3g: \"Divide line 3d by line 3e and round off the result to at least four decimal places ... don't enter more than '1'\", then \"Multiply line 3c by line 3f.\" Entering zero when line 3e is not positive is a harmless guard."
+  - key: "4a"
+    status: MATCH
+    reason: "This follows the Worksheet for Home Mortgage Interest: Schedule A line 8e times (gross foreign source income / gross income from all sources, rounded to at least four places). It applies only when gross foreign source income exceeds $5,000; below that, the instructions say you \"can allocate all of your interest expense to U.S. source income.\" It also applies only when deductions are itemized, so there is deductible mortgage interest."
+  - key: "6"
+    status: MISMATCH
+    reason: "The form says \"Add lines 2, 3g, 4a, 4b, and 5,\" but the restatement adds only 3g and 4a. Lines 2 (definitely related expenses), 4b (other interest expense, which \"includes investment interest\" apportioned by an asset method) and 5 (losses) are dropped with no refusal. For example, Schedule A line 9 investment interest, which the program does compute, would change the line 6 value."
+  - key: "7"
+    status: MATCH
+    reason: "Matches the form: \"Subtract line 6 from line 1a.\" The value is signed, so it allows a loss."
+  - key: "(q)"
+    status: MATCH
+    reason: "Column (q) is \"Taxes withheld at source on: Dividends\" in U.S. dollars. The instructions allow 1099-DIV amounts to be entered directly in columns (q) through (u) without converting to foreign currency, and Form 1099-DIV box 7 is \"Foreign tax paid.\""
+  - key: "(s)"
+    status: MATCH
+    reason: "Column (s) is \"Taxes withheld at source on: Interest\" in U.S. dollars. The instructions allow amounts reported on Form 1099-INT to be entered in U.S. dollars in columns (q) through (u)."
+  - key: "(u)"
+    status: MATCH
+    reason: "Column (u) is \"Total foreign taxes paid or accrued (add cols. (q) through (t)).\" The program's columns hold only dividend and interest income, so columns (r) rents and (t) other foreign taxes are zero within its scope, and (q) plus (s) gives the same total."
+```

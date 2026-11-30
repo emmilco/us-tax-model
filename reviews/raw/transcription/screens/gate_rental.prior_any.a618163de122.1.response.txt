@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A loss from this rental was held back on an earlier return but fully used by 2024, so the 2024 Form 8582 Part VII column (c) shows nothing for it; the filer still truthfully answers yes."
+    irs_text: "i8582 p. 10: \"Column (c). Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "The gate asks about any earlier return, but the gated amount comes only from the 2024 Form 8582. A yes here costs a few questions, and the inner 2024 helper then gives zero."
+  - kind: "WIDE"
+    situation: "The only carryover is Worksheet 5-1 excess expenses from a year the unit counted as a home; that year's rental was not a passive activity, so nothing appears on Form 8582 Part VII column (c)."
+    irs_text: "p527 p. 28: \"Renting a dwelling unit that is considered a home isn't a passive activity... The excess expenses that can't be used to offset income from other sources are carried forward to the next year\""
+    why: "The help tells the filer to answer yes for these carried-over costs, which opens the Form 8582 column (c) amount question even though there may be no 8582 amount. Only the Worksheet 5-1 flag can be nonzero in that case."

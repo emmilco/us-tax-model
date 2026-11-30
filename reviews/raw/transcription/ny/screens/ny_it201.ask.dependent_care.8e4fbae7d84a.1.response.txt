@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the filer's spouse paid the qualifying care expenses but the filer personally paid none, so the filer truthfully answers NO to 'care you paid for.'"
+    irs_text: "ny_it216i p. 1: 'The care was provided so you (and your spouse, if you were married) could work or look for work.'"
+    why: "The line 64 test is whether the filer qualifies for the federal credit; the IT-216 guidance includes the spouse's work-related care, but the question asks only about care 'you paid for' and does not say 'you or your spouse.'"
+  - kind: "WIDE"
+    situation: "The filer paid for care that meets the care-related federal tests while looking for work but had no earned income, so the filer does not qualify to claim the federal credit."
+    irs_text: "ny_it201i p. 19, Line 64: 'Would you qualify to claim the federal child and dependent care credit for 2025 (whether or not you actually claimed it)? • If No, you do not qualify for this credit.'"
+    why: "The question asks whether the care would qualify, not whether the filer qualifies to claim the credit; a literal YES would trigger the refusal even though the correct line 64 is zero."

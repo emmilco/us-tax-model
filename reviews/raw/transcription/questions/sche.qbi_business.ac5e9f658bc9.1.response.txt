@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose 2024 Form 8995 listed a rental that was sold before 2025, or that in 2025 neither meets the safe harbor nor is run regularly for profit, must answer Yes under the help and is refused."
+    source_text: "Question help: \"Yes also if your 2024 Form 8995 or 8995-A listed a rental\"; i8995 (2025) p. 1: \"an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you're involved in the activity with continuity and regularity\" and \"Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business\""
+    why: "The gate should hold only when a 2025 rental is a section 162 trade or business or meets the safe harbor. The instructions give no rule that makes last year's form decide this year's status, so the prior-year test counts rentals the gate must not count."
+    bound: ""
+```

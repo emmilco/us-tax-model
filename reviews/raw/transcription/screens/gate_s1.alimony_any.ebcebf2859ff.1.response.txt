@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid or received alimony in 2025 only under a divorce or separation agreement entered into after December 31, 2018, so the gate holds but no gated line has an amount."
+    irs_text: "i1040gi p. 89, Line 2a: \"Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018.\"; p. 95, Line 19a: \"You can't take a deduction for alimony payments you made ... if you entered into your divorce or separation agreement after December 31, 2018\""
+    why: "The gate question does not ask about the agreement date, so post-2018 payers and recipients answer yes. They then answer one extra question, which is harmless by design."
+  - kind: "WIDE"
+    situation: "A filer paid or received alimony in 2023 or 2024 under a pre-2019 agreement, received or paid none in 2025, and has no recapture, so the gate holds with nothing to report for 2025."
+    irs_text: "p504 p. 16: \"You are subject to the recapture rule in the third year if the alimony you pay in the third year decreases by more than $15,000 from the second year or ... decreases significantly from the alimony you pay in the first year.\""
+    why: "The 2023 look-back exists to catch a 2025 recapture whose 3-year period began in 2023. It also catches filers who have neither 2025 alimony nor a recapture, which only costs a few questions."

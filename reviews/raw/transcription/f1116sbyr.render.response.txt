@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "year"
+    status: MATCH
+    reason: "The line 1 instructions say to carry the prior-year Schedule B line 8 amounts into the current year's columns, shifted one column (for example, prior-year column (ii) goes to current-year column (i)). So the ten preceding years for 2025 correspond to columns on the 2024 Schedule B, and identifying the year by that column is consistent with the text."
+  - key: "amount"
+    status: MATCH
+    reason: "The instructions say to 'Enter on line 1 the amounts from the appropriate columns of line 8 of the prior year Schedule B,' and a separate Schedule B is filed per category, so the 2024 line 8 passive-category amount in that year's column matches. The IRS text does not address joint returns, so the 'both spouses' amounts together' clause has no support here, though it does not conflict with the text."
+```

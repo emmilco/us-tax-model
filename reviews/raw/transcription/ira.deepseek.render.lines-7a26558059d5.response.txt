@@ -1,0 +1,46 @@
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "Line 1a asks whether you were covered by a retirement plan; the restatement includes the MFS rule treating you as covered through your spouse when applicable and is limited to cases with traditional IRA contributions."
+  - key: "1b"
+    status: MISMATCH
+    reason: "The IRS line says 'If married filing jointly, was your spouse covered by a retirement plan?' The restatement omits the married-filing-jointly condition and would also be true on a married-filing-separately return when the spouse is covered."
+  - key: "2a"
+    status: MATCH
+    reason: "When lines 2 through 6 are completed, line 2a uses the line 2 amount for your column; when the IRS says to skip lines 2 through 6, zero is a placeholder for the skipped line."
+  - key: "2b"
+    status: MATCH
+    reason: "When lines 2 through 6 are completed, line 2b uses the line 2 amount for the spouse's column; when the IRS says to skip lines 2 through 6, zero is a placeholder for the skipped line."
+  - key: "6a"
+    status: MATCH
+    reason: "Line 6a is the line 5 subtraction from line 2 for your column when line 5 is less than line 2, and zero when none of the contributions are deductible."
+  - key: "6b"
+    status: MATCH
+    reason: "Line 6b is the line 5 subtraction from line 2 for the spouse's column when line 5 is less than line 2, and zero when none of the contributions are deductible."
+  - key: "7a"
+    status: MATCH
+    reason: "Line 7a uses the line 7 amount for your column, including the applicable amount when line 6 is at or above the threshold and the percentage, rounding, and $200 floor when below it."
+  - key: "7b"
+    status: MATCH
+    reason: "Line 7b uses the line 7 amount for the spouse's column, including the applicable amount when line 6 is at or above the threshold and the percentage, rounding, and $200 floor when below it."
+  - key: "(screen) (ira.special)"
+    status: MATCH
+    reason: "The IRS IRA deduction and Pub. 590-A text identify deferred compensation, non-W-2 fellowship or stipend payments, qualified reservist repayments, and difficulty of care payments as special items affecting IRA compensation or limits, so the OR screen matches."
+  - key: "(screen) (ira.deferred_comp)"
+    status: MATCH
+    reason: "The screen tracks the IRS instruction not to include nonqualified deferred compensation or nongovernmental section 457 income included in W-2 box 1 or 1099-NEC box 1 on line 8, and identifies where it should be shown."
+  - key: "(screen) (ira.fellowship)"
+    status: MATCH
+    reason: "Pub. 590-A treats taxable non-tuition fellowship or stipend payments for graduate or postdoctoral study not reported on Form W-2 as taxable compensation for IRA purposes."
+  - key: "(screen) (ira.reservist_repaid)"
+    status: MATCH
+    reason: "The line 20, Form 8606, and Pub. 590-A text treats repayments of qualified reservist distributions as an IRA special case; the scope input asks for that repayment."
+  - key: "(screen) (ira.care_payments)"
+    status: MATCH
+    reason: "Pub. 590-A allows electing to increase the nondeductible IRA contribution limit by difficulty of care payments, which are qualified foster care payments."
+  - key: "12a"
+    status: MATCH
+    reason: "Line 12a is your column's smallest of line 7a, line 10, or line 11a; the program's person.ira_deduction computes that line-12 amount and sums the taxpayer entry."
+  - key: "12b"
+    status: MATCH
+    reason: "Line 12b is the spouse's column's smallest of line 7b, line 10, or line 11b; the program sums the spouse person's line-12 IRA deduction."

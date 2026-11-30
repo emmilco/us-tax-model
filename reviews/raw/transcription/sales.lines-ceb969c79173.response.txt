@@ -1,0 +1,180 @@
+```yaml
+lines:
+  - id: sales.h_basis_reported
+    printed: "(helper)"
+    label: "Transaction reported on Part I with box A or box G checked, or on Part II with box D or box J checked (basis shown and reported to the IRS)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+
+  - id: sales.h_on_8949
+    printed: "(helper)"
+    label: "Transaction is reported in detail on Form 8949 (not aggregated directly on Schedule D, line 1a or 8a, under Exception 1)"
+    type: Bool
+    expr: {op: test, eq: [sales.route, {const: "detail"}]}
+
+  - id: sales.h_g_shown
+    printed: "(helper)"
+    label: "Columns (f) and (g) are completed (a code applies); otherwise leave columns (f) and (g) blank"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_on_8949, {const: true}]}
+        - {op: test, ne: [sales.code, {const: "none"}]}
+
+  - id: sales.h_code_b
+    printed: "(helper)"
+    label: "Code B applies (basis shown on Form 1099-B or Form 1099-DA is incorrect)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "B"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_w
+    printed: "(helper)"
+    label: "Code W applies (nondeductible loss from a wash sale)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "W"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_other
+    printed: "(helper)"
+    label: "A code other than B or W applies (for example E, H, L, M, N, O, Q, R, S, T, X, Y or Z)"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}
+    note: "The tool computes only codes B and W. Any other code is answered as 'other', and the tool refuses columns (g) and (h) rather than writing those adjustments as zero."
+
+  - id: sales.h_aggregate_bad
+    printed: "(helper)"
+    label: "Aggregated on Schedule D line 1a/8a although Exception 1 does not apply (basis not reported, adjustments or codes required, or conditions not confirmed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.route, {const: "aggregate"}]}
+        - op: test
+          any:
+            - {op: test, eq: [sales.aggregate_eligible, {const: false}]}
+            - {op: test, ne: [sales.code, {const: "none"}]}
+            - {op: test, eq: [sales.h_basis_reported, {const: false}]}
+
+  - id: sales.h_zero
+    printed: "(helper)"
+    label: "-0-"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis. For box A, D, G or J, enter the basis shown on Form 1099-B or Form 1099-DA (or substitute statement), even if incorrect; otherwise enter the correct basis"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_basis_reported, {const: true}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.h_basis_reported, {const: false}]}
+          then: sales.correct_basis
+    shown_when: sales.h_on_8949
+    note: "For box A/D/G/J (and the Exception 1 aggregate route, which requires reported basis with no adjustments), column (e) is the reported basis. For box B/E/H/K and C/F/I/L, it is the correct basis ('enter the correct basis in column (e), and enter -0- in column (g)')."
+
+  - id: sales.h_ws3_4
+    printed: "(helper)"
+    label: "Worksheet for Basis Adjustments in Column (g), lines 3 and 4: line 1 (basis shown) minus line 2 (correct basis); positive on line 4, negative on line 3"
+    type: Dollars
+    expr: {op: subtract, from: sales.reported_basis, take: sales.correct_basis}
+
+  - id: sales.h_b_part
+    printed: "(helper)"
+    label: "Code B adjustment: the worksheet amount for box A, D, G or J; -0- for box B, E, H or K; none if code B does not apply"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [sales.h_code_b, {const: true}]}
+              - {op: test, eq: [sales.h_basis_reported, {const: true}]}
+          then: sales.h_ws3_4
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [sales.h_code_b, {const: true}]}
+                - {op: test, eq: [sales.h_basis_reported, {const: true}]}
+          then: sales.h_zero
+
+  - id: sales.h_w_part
+    printed: "(helper)"
+    label: "Code W adjustment: the nondeductible wash sale loss as a positive number (-0- if no part of the loss is from a wash sale)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_code_w, {const: true}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.h_code_w, {const: false}]}
+          then: sales.h_zero
+
+  - id: sales.h_loss
+    printed: "(helper)"
+    label: "Loss on the sale: correct basis minus proceeds (after any code B basis correction)"
+    type: Dollars
+    expr: {op: subtract, from: sales.correct_basis, take: sales.proceeds}
+
+  - id: sales.h_wash_excess
+    printed: "(helper)"
+    label: "Wash sale loss entered is more than the loss on the sale"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_code_w, {const: true}]}
+        - {op: test, gt: [sales.wash_loss, sales.h_loss]}
+
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment. If more than one code is entered in column (f), enter the net adjustment"
+    type: Dollars
+    expr: {op: sum, of: [sales.h_b_part, sales.h_w_part]}
+    refuses:
+      - sales.special
+      - sales.h_code_other
+      - sales.h_aggregate_bad
+      - {when: sales.h_wash_excess, when_known: true}
+    shown_when: sales.h_g_shown
+    note: "Net adjustment for codes B and W. Code B for box A/D/G/J is the worksheet amount: reported basis minus correct basis. Code W adds the nondeductible wash sale loss as a positive number. sales.special is refused because the section 1202 exclusion (code Q) is an adjustment in column (g) that this tool does not compute."
+
+  - id: sales.h_de
+    printed: "(helper)"
+    label: "Subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sales.proceeds, take: sales.e}
+
+  - id: sales.h
+    printed: "(h)"
+    label: "Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sales.h_de, sales.g]}
+    shown_when: sales.h_on_8949
+
+  - id: sales.one
+    printed: "(helper)"
+    label: "One (this transaction counted once)"
+    type: Count
+    expr: {op: param, ref: sales.one}
+    note: "The IRS pages do not define this interface. It is read as a per-entry count of 1, so that other forms can count transactions with sum_over. It is supplied from the year parameter sales.one."
+```

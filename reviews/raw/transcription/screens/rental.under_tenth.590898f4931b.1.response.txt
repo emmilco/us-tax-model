@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose interest, with their spouse's, in the rental was under 10% by value at some point in 2025 must answer YES, but line 21 is just their share of rents minus their share of expenses, which the tool computes correctly whatever their ownership share."
+    irs_text: "f1040se (2025) p. 1, line 21: \"Subtract line 20 from line 3 (rents) and/or 4 (royalties).\" i1040se (2025) p. 4: \"If you own a part interest in a rental real estate property, report only your part of the income and expenses on Schedule E.\""
+    why: "The under-10% rule (i8582 p. 4, \"You aren't considered to actively participate ... if at any time during the tax year your interest ... was less than 10% (by value)\") only limits whether a loss is allowed under the special allowance on Form 8582 and line 22. It does not change line 21. So asking \"did you ... own less than a tenth of it, by value?\" refuses a line the tool gets right, including when the rental shows a profit and passive-loss limits never apply."
+  - kind: "UNCLEAR"
+    situation: "A filer who bought or sold the whole property partway through 2025 owned nothing, and so less than a tenth, for part of the year, and could read the question as requiring YES."
+    irs_text: "i8582 (2025) p. 4: \"if at any time during the tax year your interest (including your spouse's interest) in the activity was less than 10% (by value) of all interests in the activity\""
+    why: "The question \"At any time in 2025, did you (with your spouse) own less than a tenth of it\" and the label \"even briefly\" do not limit the test to the period the filer held an interest. A full owner for part of the year could reasonably answer either way."
+```

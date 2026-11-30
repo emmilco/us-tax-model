@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Advance payments appear on the Forms 1095-A, but household income on line 5 is 100% of the poverty line or more, so the estimate exception has no effect."
+    irs_text: "i8962 p. 9: \"If the amount on line 5 is less than 100%, you can take the PTC if you meet the requirements under Estimated household income at least 100% of the federal poverty line\""
+    why: "The gate checks only whether advance payments were made, not whether income is below the poverty line. Filers above the line may be asked a question that does not matter. The help text (\"Asked because the income on this return is below that line\") suggests the tool also checks income elsewhere."

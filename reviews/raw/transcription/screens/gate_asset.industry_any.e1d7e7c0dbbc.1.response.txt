@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A business that does not produce energy for sale, such as a farm, store or office, places in service energy property like solar panels, a wind turbine or geothermal equipment for its own use."
+    irs_text: "5-year property includes the following. ... • Certain energy property specified in section 168(e)(3)(B)(vi). (i4562 2025 p. 10)"
+    why: "Energy property under section 168(e)(3)(B)(vi) is defined by what the equipment is, not by the owner's industry. The business helper covers only an 'energy producer', and the item helper does not list energy property, so this filer gets a false condition. The item then loses its 5-year classification and any special allowance treatment."
+  - kind: "NARROW"
+    situation: "A business that is not a recycler, such as a retailer or manufacturer, buys balers or compactors used only to collect or distribute recyclable materials."
+    irs_text: "Qualified reuse and recycling property includes any machinery and equipment ... that is used exclusively to collect, distribute, or recycle qualified reuse and recyclable materials. (i4562 2025 p. 6)"
+    why: "The item helper says 'recycling equipment', and a filer could read that as equipment that does the recycling itself, not equipment that only collects or distributes the materials. Such a filer would answer no, so the condition can be false while section 168(m) property exists."
+  - kind: "UNCLEAR"
+    situation: "A company moves gas or steam by pipeline at regulated rates, or a contractor makes initial clearing and grading improvements for gas or electric utility property, and neither sees itself as 'a utility'."
+    irs_text: "15-year property includes ... Initial clearing and grading land improvements for gas utility property. ... 20-year property includes ... Initial clearing and grading land improvements for electric utility transmission and distribution plants. (i4562 2025 p. 10); Exceptions ... Property described in section 168(k)(9)(A) or 168(k)(9)(B) (i4562 2025 p. 7)"
+    why: "'A utility' and 'an energy producer' are undefined. A pipeline transporter, a gas distribution business or the owner of utility land improvements could reasonably answer either way, and the item helper does not list these items."
+  - kind: "WIDE"
+    situation: "A vehicle dealer with floor plan financing whose floor plan interest was not taken into account under section 163(j)(1)(C), or a business that claims no special allowance, still meets the condition."
+    irs_text: "Exceptions. Qualified property does not include: ... • Property described in section 168(k)(9)(A) or 168(k)(9)(B) (i4562 2025 p. 7)"
+    why: "The gate asks about any floor plan financing, but the 168(k)(9)(B) item in the gated question applies only when that interest counted toward the business interest limit and a special allowance is claimed. Extra yes answers are acceptable by design."
+```

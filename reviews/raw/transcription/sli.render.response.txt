@@ -1,0 +1,27 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The IRS line says to enter the total interest paid in 2025 on qualified student loans and \"Don't enter more than $2,500\", which the restatement takes as the smaller of the two. The refusal correctly sends filers who file Form 2555 or 4563, or who exclude Puerto Rico income, to Pub. 970, as the Exception requires."
+  - key: "2"
+    status: MATCH
+    reason: "The IRS line says \"Enter the amount from Form 1040 or 1040-SR, line 9\", which is what the restatement does."
+  - key: "3"
+    status: MISMATCH
+    reason: "The IRS says \"Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25\". The restatement leaves out lines 12 and 14 (both inside \"11 through 20\") and line 23 (Archer MSA deduction), so line 3 is too small whenever any of those has an amount."
+  - key: "4"
+    status: MATCH
+    reason: "The IRS line says \"Subtract line 3 from line 2\", which is what the restatement does."
+  - key: "5"
+    status: MISMATCH
+    reason: "The worksheet gives amounts only for \"Single, head of household, or qualifying surviving spouse—$85,000\" and \"Married filing jointly—$170,000\", and the instructions allow the deduction only if \"Your filing status is any status except married filing separately.\" The restatement gives married filing separately $0 instead of refusing it or setting the deduction to zero. A married-filing-separately filer with line 4 under $15,000 would then get a deduction above zero."
+  - key: "6"
+    status: MATCH
+    reason: "The IRS line says \"Subtract line 5 from line 4\" when the answer is Yes, and the restatement does that. It also computes line 6 when the answer is No, but line 8 is set to zero in that case, so the result does not change."
+  - key: "8"
+    status: MATCH
+    reason: "This follows the IRS lines 6–8: if No, \"enter -0- on line 8\"; if Yes, \"Divide line 6 by $15,000 ($30,000 if married filing jointly)\", round to at least three places, cap at 1.000, and \"Multiply line 1 by line 7\". Rounding to exactly three places is allowed by \"at least three places\", and the floor at 0 never applies because line 6 is positive."
+  - key: "9"
+    status: MATCH
+    reason: "The IRS line says \"Subtract line 8 from line 1\". The added floor at -0- has no effect because line 8 cannot be more than line 1. The married-filing-separately problem is flagged at line 5."
+```

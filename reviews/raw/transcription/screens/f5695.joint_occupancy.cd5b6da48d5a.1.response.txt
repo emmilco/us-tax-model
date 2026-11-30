@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer shares the home with a non-spouse occupant, but no item's aggregate credit exceeds its applicable limit and the overall line 27 and line 29h amounts stay under $1,200 and $2,000 (for example, the other occupant paid nothing), so no line 32a allocation or statement is required."
+    irs_text: 'i5695 p. 3: "If the aggregate credit that would be allowed to all occupants for any item of property exceeds the credit limit below, then you must figure your allocable share of the credit from each property."'
+    why: "The question says to answer Yes whenever a non-spouse occupant shares the home, even if the other person paid nothing or claims no credit. The IRS allocation rule is conditional on the aggregate credit exceeding a property credit limit, so the tool can compute line 30 correctly in this under-limit case."

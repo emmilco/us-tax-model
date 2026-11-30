@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who makes or sells goods reports the raw materials and supplies used in production both on Part III line 38 and in answer to this question, so line 28 also includes amounts already in cost of goods sold on line 4."
+    source_text: "f1040sc (2025) p. 1, line 22: \"Supplies (not included in Part III)\"; p. 2, Part III line 38: \"Materials and supplies\""
+    why: "The question asks for all \"Materials and supplies actually consumed and used in the business during 2025\". It never excludes materials and supplies already counted in cost of goods sold, so a truthful answer counts them twice."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer includes office supplies and postage in this answer and also reports them as office expense on line 18, which line 28 also adds."
+    source_text: "i1040sc (2025) p. 8, Line 18: \"Include on this line your expenses for office supplies and postage.\""
+    why: "The question's phrase \"Materials and supplies ... consumed and used in the business\" covers office supplies. The instructions put these on line 18, so they are counted twice in line 28."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer deducted incidental supplies in 2024 when they were bought, then uses them in 2025 and reports them here as consumed in 2025."
+    source_text: "i1040sc (2025) pp. 8-9, Line 22: \"only to the extent you actually consumed and used them in your business during the tax year (unless you deducted them in a prior tax year)\""
+    why: "The question leaves out the exclusion for supplies already deducted in a prior year. A truthful answer about supplies consumed in 2025 therefore brings in costs that were already deducted."
+    bound: ""
+```

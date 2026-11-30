@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who was self-employed before 2025 (for example a freelancer, independent contractor or gig worker filing Schedule C) elected to expense equipment under section 179, and part of it was disallowed by the business income limit. They may not think of themselves as having 'owned a business'."
+    irs_text: "i4562 p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation\"; Line 11: \"taxable income from any trade or business you actively conducted\""
+    why: "Section 179 applies to any trade or business, including sole self-employment. The scope question asks about owning 'a business', which such a filer could truthfully read as not describing them and answer no. The gate would then drop a real line 10 carryover."
+  - kind: "UNCLEAR"
+    situation: "A filer whose pre-2025 section 179 deduction passed through from an LLC taxed as a partnership might not recognize themselves in 'a share of a partnership'."
+    irs_text: "i4562 p. 5, Line 6, Column (c): \"To report your share of a section 179 expense deduction from a partnership or an S corporation, enter 'from Schedule K-1 (Form 1065)'\""
+    why: "LLC members often do not think of their interest as a partnership share. They could answer no even though a carried-over deduction from the K-1 belongs on line 10."
+  - kind: "WIDE"
+    situation: "A filer who owned a rental or business before 2025 but never elected section 179, or whose deductions were all fully allowed, passes the scope question even though line 10 is zero."
+    irs_text: "i4562 p. 5, Line 10: \"the amount of section 179 property, if any, you elected to expense in previous years that was not allowed\""
+    why: "Owning such property does not by itself create a carryover. The second helper resolves this case, so it costs only one question."
+```

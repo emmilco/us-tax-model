@@ -17,15 +17,15 @@ arithmetic error is not evidence) by giving {"ruling": "...", "drop": true}.
 
 A model of another family (families.py) writes <doc>.<family>.md with <doc>.<family>.rulings.json,
 its fixtures to fixtures/<year>/classm.<family>.json with the family suffixed to each case id, and
-its raw prompts and responses under .classm/ with the same suffix; the Claude log and fixtures are
-untouched.
+its raw prompts and responses under reviews/raw/classm/ (tracked: raw_evidence.py) with the same suffix; the Claude
+log and fixtures are untouched. The jobs file (.classm/jobs.json) and dry-run previews stay in the scratch .classm/.
 """
 import argparse, datetime, hashlib, json, os, re, subprocess, sys
 from fractions import Fraction
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from transcribe import ROOT, manifest, excerpt_for, load_form, review_response  # noqa: E402
+from transcribe import ROOT, preview_path, manifest, excerpt_for, load_form, review_response  # noqa: E402
 from taxyear import YEAR, Y, YEAR_ARGS  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: reviews/ny/<year>/classm/, fixtures/ny/<year>/)
 import families  # noqa: E402
@@ -34,7 +34,7 @@ import subjects  # noqa: E402
 from structured_text import inline, summary  # noqa: E402
 
 JOBS = os.path.join(ROOT, ".classm", "jobs.json")
-RAW = os.path.join(ROOT, ".classm")
+RAW = os.path.join(ROOT, "reviews", "raw", "classm")
 LOGS = str(jurisdiction.ypath("reviews", Y, "classm"))
 # Heap for classm-jobs: it holds every corpus return's full evaluation (2,000 sampled returns and the fixtures that
 # cover the document), about 10 GB on the largest documents (s1, f1040, person) of the 2025 forms.
@@ -504,7 +504,7 @@ def main():
         sha = hashlib.sha256(prompt.encode()).hexdigest()
         print(f"{job['id']}: prompt {len(prompt):,} chars, {len(job['fill'])} lines to fill, {len(job['given']) + len(job['own_inputs'])} amounts given")
         if a.dry_run:
-            with open(base + ".preview.prompt.txt", "w", encoding="utf-8") as f:
+            with open(preview_path(base), "w", encoding="utf-8") as f:
                 f.write(prompt)
             return job['id'], None, None
         text, meta = review_response(prompt, a.model, base, PROMPT_POLICY, a.from_response, SYSTEM, a.reasoning_effort, a.max_output_tokens,

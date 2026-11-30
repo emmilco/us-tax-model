@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A living HSA owner had a deemed distribution in 2025 because of a prohibited transaction or because HSA assets were used as loan security, so the fair market value must be included in line 14a/line 16 even though no owner died in 2025."
+    irs_text: "i8889 (2025) p. 3: “You engaged in any transaction prohibited by section 4975 ... include the fair market value of all assets ... on line 14a”; “You used any portion ... as security for a loan ... include the fair market value of the assets used as security for the loan as income on Schedule 1 (Form 1040), line 8f”; “Any deemed distribution will not be treated as used to pay qualified medical expenses.”"
+    why: "The question only asks whether the owner died in 2025, so a filer with a deemed distribution but a living owner can truthfully answer NO; the tool then computes line 16 from actual distributions and treats the deemed distribution amount as zero."

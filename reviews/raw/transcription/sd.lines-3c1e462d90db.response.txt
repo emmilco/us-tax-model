@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - id: sd.h_zero
+    printed: "(helper)"
+    label: "Zero (no capital gain distributions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sd.distributions_if_dividends
+    printed: "(helper)"
+    label: "Capital gain distributions (Form 1099-DIV, box 2a), when any dividends or other distributions were received"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.any, {const: true}]}
+          then: sd.distributions
+        - guard: {op: test, eq: [div.any, {const: false}]}
+          then: sd.h_zero
+    note: "The supplied pages don't define this interface. The Form 1099-DIV instructions say box 2a shows total capital gain distributions. The catalog question div.any asks whether any dividends or other distributions, including capital gain distributions, were received. I read the interface as the supplied distributions (sd.distributions) when div.any is Yes, and zero when it is No. The IRS text does not fix this gating; it is inferred."
+
+  - id: sd.line13
+    printed: "13"
+    label: "Capital gain distributions. See the instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: sd.distributions_if_dividends}
+    note: "The line 13 instructions say only \"See Capital Gain Distributions, earlier\", and that section is not in the supplied text. From Form 1099-DIV box 2a (\"See How To Report in the Instructions for Schedule D\"), I take the amount to be the total capital gain distributions, held in the supplied input sd.distributions. Any other sources the omitted section may list, such as Form 2439, are not encoded here."
+
+  - id: sd.h_show22
+    printed: "(helper)"
+    label: "Line 22 is reached: line 17 is not Yes (lines 18 through 20 were not completed)"
+    type: Bool
+    expr: {op: test, eq: [sd.line17, {const: false}]}
+    note: "Line 20 says \"Don't complete lines 21 and 22 below\" whichever way it is answered, and line 20 is reached only when line 17 is Yes. Line 16 being a loss or zero, or line 17 being No, sends the filer to line 22. So line 22 is shown exactly when line 17 is false. This assumes sd.line17 is false, not unknown, when line 16 is a loss or zero."
+
+  - id: sd.line22
+    printed: "22"
+    label: "Do you have qualified dividends on Form 1040, 1040-SR, or 1040-NR, line 3a?"
+    type: Bool
+    expr: {op: test, gt: [f1040.line3a, {const: 0}]}
+    shown_when: sd.h_show22
+```

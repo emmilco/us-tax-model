@@ -1,0 +1,46 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: 'IRS line 1 is investment interest expense paid or accrued in 2025; the input restatement matches.'
+  - key: "4a"
+    status: MISMATCH
+    reason: 'IRS line 4a includes ordinary dividends "except Alaska Permanent Fund dividends"; adding f1040 line 3b without that exclusion would include them.'
+  - key: "4g"
+    status: MATCH
+    reason: 'IRS line 4g is the elected amount from lines 4b and 4e; the input restatement matches, with validation in the election helper.'
+  - key: "2"
+    status: MATCH
+    reason: 'IRS line 2 is the 2024 Form 4952 line 7 carryover; choosing that amount or zero matches.'
+  - key: "3"
+    status: MATCH
+    reason: 'IRS line 3 is add lines 1 and 2; restatement matches.'
+  - key: "4b"
+    status: MATCH
+    reason: 'IRS line 4b is qualified dividends included on line 4a; f1040 line 3a provides that amount within the supported slice.'
+  - key: "4c"
+    status: MATCH
+    reason: 'IRS line 4c is subtract line 4b from line 4a; restatement matches, with invalid 4b > 4a refused.'
+  - key: "4d"
+    status: MATCH
+    reason: 'Within the supported slice, Schedule D line 16 gives net gain from the disposition, floored at zero; restatement matches.'
+  - key: "4e"
+    status: MATCH
+    reason: 'IRS line 4e is smaller of line 4d or net capital gain; the QDCGT net-capital-gain helper provides that within the supported slice.'
+  - key: "4f"
+    status: MATCH
+    reason: 'IRS line 4f is subtract line 4e from line 4d; restatement matches.'
+  - key: "4h"
+    status: MATCH
+    reason: 'IRS line 4h adds lines 4c, 4f, and 4g; the validated election helper equals line 4g in supported cases.'
+  - key: "5"
+    status: MATCH
+    reason: 'IRS line 5 is investment expenses; the program supports only zero, refusing cases with deductible investment expenses other than interest.'
+  - key: "6"
+    status: MATCH
+    reason: 'IRS line 6 is subtract line 5 from line 4h, with zero floor; restatement matches.'
+  - key: "7"
+    status: MATCH
+    reason: 'IRS line 7 is subtract line 6 from line 3, with zero floor; restatement matches.'
+  - key: "8"
+    status: MATCH
+    reason: 'IRS line 8 is smaller of line 3 or line 6; the used gate does not change the result in non-used cases.'

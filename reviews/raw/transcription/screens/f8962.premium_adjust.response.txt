@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Marketplace coverage began mid-month, or who had a 2025 premium refunded in 2025, answers YES, and the tool refuses line 25 even though line 25 is only the APTC reported in Form 1095-A column C, which neither adjustment changes."
+    irs_text: "i8962 p. 17, Column (f): \"Enter on lines 12 through 23, column (f), the amount of the monthly APTC reported on Form 1095-A, lines 21 through 32, column C\"; i8962 p. 18, Line 25: \"Enter the amount from line 11(f) or add lines 12(f) through 23(f)\""
+    why: "Both adjustments in the question act only on the monthly credit amount, through enrollment premiums and first-of-month enrollment. They feed column (e) and line 24, not column (f) and line 25. The tool computes line 25 correctly in every YES situation."
+  - kind: "WIDE"
+    situation: "A filer whose 2025 premium refund the Marketplace has already netted out of Form 1095-A column A must answer YES to \"any premiums for a 2025 month of that Marketplace coverage were refunded in 2025\", even though the tool's use of column A as reported is already correct."
+    irs_text: "i8962 p. 4: \"The enrollment premiums are the total amount of the premiums for the month, reduced by any premium amounts for that month that were refunded in 2025 ... Form 1095-A, Part III, column A, reports the enrollment premiums.\""
+    why: "The IRS text says column A reports enrollment premiums, which are defined net of 2025 refunds. A refund already reflected there needs no adjustment by the filer. The question asks only whether a refund happened, not whether column A omits it."
+  - kind: "UNCLEAR"
+    situation: "A filer whose coverage began mid-month cannot tell whether to answer YES when Form 1095-A column A already shows no premium for that partial month, a case the tool already treats correctly."
+    irs_text: "i8962 p. 4: \"Generally, if coverage in a qualified health plan began after the first day of the month, you are not allowed a monthly credit amount for the coverage for that month.\""
+    why: "The question asks only about the start date. It does not ask whether the 1095-A reports a premium or APTC for that month. A filer could reasonably answer either way when the 1095-A already shows nothing for the partial month."
+```

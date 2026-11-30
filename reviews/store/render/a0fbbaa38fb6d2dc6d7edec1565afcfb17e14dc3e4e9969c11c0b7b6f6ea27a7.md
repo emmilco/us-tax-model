@@ -57,7 +57,7 @@ One pass of a review, stored once (tools/transcription/review_store.py); the for
 | reasoning effort | provider default |
 | output token budget | 65536 |
 | subject sha256 | 40398c41a62ad93cedca7505d139c57c6bbaeb58f277b14d8b7e78bc6c5f41b2 |
-| receipt | .transcription/household.deepseek.render.lines-c756fe33737c |
+| receipt | reviews/raw/transcription/household.deepseek.render.lines-c756fe33737c |
 | lines judged | 12 |
 | match / mismatch / unclear / missing | 9 / 3 / 0 / 0 |
 | verdicts for lines not in the form | none |

@@ -1,0 +1,10 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The form says 'Disallowed investment interest expense from 2024 Form 4952, line 7'; the restatement enters that prior-year line 7 amount when a carryforward exists and zero otherwise, with the refusals only narrowing to supported cases."
+  - key: "4h"
+    status: MATCH
+    reason: "The form says 'Investment income. Add lines 4c, 4f, and 4g'; the restatement adds 4c, 4f and the line 4g election (zero when none is entered), and its refusal for an election above lines 4b plus 4e follows the instruction 'don't enter more than the sum of lines 4b and 4e'."
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 is 'allowed deductions, other than interest expense, directly connected with the production of investment income'; the program enters zero but refuses whenever the filer has any deductible investment expense other than interest, so zero is correct within the supported cases."

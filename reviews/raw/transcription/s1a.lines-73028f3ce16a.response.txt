@@ -1,0 +1,76 @@
+```yaml
+lines:
+  - id: s1a.h_zero
+    printed: "(helper)"
+    label: "Zero amount (an amount that is not computed, or a line left blank)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s1a.line4b
+    printed: "4b"
+    label: "Qualified tips included on Form 4137, line 1, row A, column (c). If Form 4137 is not filed, enter -0-"
+    type: NonNegDollars
+    expr: {op: copy, from: s1a.h_zero}
+    note: "Form 4137 is outside the tool's scope. It is screened per person by person.se_screen, item (9), 'tips reported on Form 4137'. The closed interface supplies no Form 4137 amount and no return-level aggregate of that screen, so this line is encoded as the IRS 'If Form 4137 is not filed, enter -0-' case. With more than one employer the IRS also says to enter -0- here. In that case any Form 4137 tips reach line 4c through the multiple-employer worksheet (tipjob.col_c), not this line."
+  - id: s1a.line5
+    printed: "5"
+    label: "Qualified tips received in the course of a trade or business. Qualified tip amount included in Form 1099-NEC, box 1; Form 1099-MISC, box 3; or Form 1099-K, box 1a. Do not enter more than the net profit from the trade or business. If you received qualified tips in the course of more than one trade or business or in more than one occupation, see instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: s1a.h_zero}
+    refuses: [s1.sc_1a]
+    note: "Qualified tips received in a trade or business are screened per Schedule C by sc.tips_ot. The tool does not compute them. The return-level gate s1.sc_1a is read as 'some Schedule C answered sc.tips_ot yes'. When it is true the tool refuses this line. Otherwise no tips were received in a trade or business, and the line is zero."
+  - id: s1a.line14b
+    printed: "14b"
+    label: "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3 (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: s1a.h_zero}
+    refuses: [s1.sc_1a]
+    note: "Qualified overtime reported on Form 1099-NEC or 1099-MISC is screened per Schedule C by sc.tips_ot. The tool does not compute it. The return-level gate s1.sc_1a is read as 'some Schedule C answered sc.tips_ot yes'. When it is true the tool refuses this line. Otherwise no such overtime was received, and the line is zero."
+  - id: s1a.h_spouse_senior_count
+    printed: "(helper)"
+    label: "Number of spouse entries with a valid SSN, born before January 2, 1961, and not dead in 2025 before reaching age 65"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.work_ssn, {const: true}]}
+          - {op: test, eq: [person.died_at_64, {const: false}]}
+          - op: test
+            any:
+              - {op: test, lt: [person.birth_year, {param: age.cut_65}]}
+              - op: test
+                all:
+                  - {op: test, eq: [person.birth_year, {param: age.cut_65}]}
+                  - {op: test, eq: [person.born_jan1, {const: true}]}
+    note: "Valid SSN is read as person.work_ssn (valid for employment and issued before the due date of the return, per 'Valid SSN for No Tax on Tips'). 'Born before January 2, 1961' is read as birth year before 1961, or born in 1961 on January 1. The instructions say a person born before January 2, 1961 who died in 2025 before reaching age 65 does not qualify. That person is excluded through person.died_at_64."
+  - id: s1a.h_spouse_senior
+    printed: "(helper)"
+    label: "The spouse has a valid SSN and was born before January 2, 1961"
+    type: Bool
+    expr: {op: test, gt: [s1a.h_spouse_senior_count, {const: 0, type: Count}]}
+  - id: s1a.h_36b_applies
+    printed: "(helper)"
+    label: "Married filing jointly, and the spouse has a valid SSN and was born before January 2, 1961"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [s1a.h_spouse_senior, {const: true}]}
+  - id: s1a.line36b
+    printed: "36b"
+    label: "If you are married filing jointly, your spouse has a valid social security number (see instructions), and your spouse was born before January 2, 1961, enter the amount from line 35"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.h_36b_applies, {const: true}]}
+          then: s1a.line35
+        - guard: {op: test, eq: [s1a.h_36b_applies, {const: false}]}
+          then: s1a.h_zero
+    note: "The line is always printed. When its conditions are not met, nothing is entered, which is encoded as zero."
+```

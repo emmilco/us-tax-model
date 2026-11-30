@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A U.S. filer contributed property with built-in gain to a domestic partnership that has a related foreign partner, which can require Form 8865 (Code section 721(c)). Because the partnership is domestic, the filer truthfully answers NO."
+    irs_text: "i1040se (2025) p. 9: \"Also, you may have to file Form 8865 if you contributed property with built-in gain to a foreign partnership (or certain domestic partnerships)\""
+    why: "The refusal sends the filer to Form 8865, and the IRS text extends that Form 8865 requirement to certain domestic partnerships. The question asks only whether the partnership itself is foreign, so this filer answers NO and the tool computes the K-1 without flagging the Form 8865 requirement."
+```

@@ -1,0 +1,57 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes the case it ignores. IRS: \"If you have a section 1250 property in Part III of Form 4797 for which you made an entry in Part I of Form 4797 (but not on Form 6252), enter the smaller of line 22 or line 24 of Form 4797 for that property\"; the div refusals cover only 1099-DIV issues, not Form 4797 sales."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is \"the amount from Form 4797, line 26g, for the property for which you made an entry on line 1\". With line 1 at $0 (no property), there is nothing to enter, so $0 agrees with the program's own line 1."
+  - key: "3"
+    status: MATCH
+    reason: "IRS says \"Subtract line 2 from line 1\". Both operands are $0 in the program, so $0 is the same value."
+  - key: "4"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes installment sales. IRS: \"Enter the total unrecaptured section 1250 gain included on line 26 or line 37 of Form(s) 6252 from installment sales of trade or business property held more than 1 year.\""
+  - key: "5"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes K-1 amounts. IRS: \"Enter the total of any amounts reported to you on a Schedule K-1 from a partnership or an S corporation as 'unrecaptured section 1250 gain'.\""
+  - key: "6"
+    status: MATCH
+    reason: "IRS says \"Add lines 3 through 5\". Lines 3 through 5 are all $0 in the program, so $0 is the same value."
+  - key: "7"
+    status: MATCH
+    reason: "IRS says \"Enter the smaller of line 6 or the gain from Form 4797, line 7\". Line 6 is $0 in the program, so the smaller amount is $0, assuming a nonnegative Form 4797 gain."
+  - key: "8"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes Form 4797. IRS: \"Enter the amount, if any, from Form 4797, line 8.\""
+  - key: "9"
+    status: MATCH
+    reason: "IRS says \"Subtract line 8 from line 7. If zero or less, enter -0-.\" Line 7 is $0, so the floored result is $0 whatever line 8 is."
+  - key: "10"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes partnership-interest sales. IRS: \"Enter the amount of any gain from the sale or exchange of an interest in a partnership attributable to unrecaptured section 1250 gain.\""
+  - key: "12"
+    status: MISMATCH
+    reason: "The program always enters $0, and no refusal excludes these dispositions. IRS: \"Enter the total of any unrecaptured section 1250 gain from sales (including installment sales) or other dispositions of section 1250 property held more than 1 year for which you didn't make an entry in Part I of Form 4797.\""
+  - key: "16"
+    status: MISMATCH
+    reason: "The restatement uses only Schedule D line 14. IRS: \"Enter your long-term capital loss carryovers from Schedule D, line 14; and Schedule K-1 (Form 1041), box 11, code D\". The K-1 (Form 1041) carryover is left out and no refusal excludes it."
+  - key: "11"
+    status: MISMATCH
+    reason: "The restatement uses only Form 1099-DIV box 2b. IRS: \"Enter the total of any amounts reported to you as 'unrecaptured section 1250 gain' on a Schedule K-1, Form 1099-DIV, or Form 2439 from an estate, a trust, a real estate investment trust, or a mutual fund ... or in connection with a Form 1099-R\". The other sources are left out and no refusal excludes them."
+  - key: "13"
+    status: MATCH
+    reason: "IRS says \"Add lines 9 through 12\", which is what the restatement does."
+  - key: "14"
+    status: MISMATCH
+    reason: "IRS says \"enter the total of lines 1 through 4 of the 28% Rate Gain Worksheet\", and lines 1 and 3 can be a collectibles \"(loss)\". The line is typed NonNegDollars, so a negative total cannot be represented. The \"Otherwise, enter -0-\" condition is equivalent, since lines 1 through 4 would be zero in that case."
+  - key: "15"
+    status: MATCH
+    reason: "Both the 28% worksheet line 6 and this line say: if Schedule D line 7 is a (loss), enter that loss; otherwise enter -0-. So entering 28% worksheet line 6 gives the same value."
+  - key: "17"
+    status: MATCH
+    reason: "Subtracting the sum of lines 14 through 16 from $0 and flooring at zero is the same as IRS \"Combine lines 14 through 16. If the result is a (loss), enter it as a positive amount. If the result is zero or a gain, enter -0-.\""
+  - key: "18"
+    status: MATCH
+    reason: "IRS says \"Subtract line 17 from line 13. If zero or less, enter -0-.\", which is what the restatement does."
+```

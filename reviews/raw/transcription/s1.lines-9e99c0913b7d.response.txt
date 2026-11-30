@@ -1,0 +1,66 @@
+```yaml
+lines:
+  - id: s1.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount to enter)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: s1.line8g
+    printed: "8g"
+    label: "Alaska Permanent Fund dividends"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.alaska_any, {const: true}]}
+          then: s1.alaska_dividend
+        - guard: {op: test, eq: [s1.alaska_any, {const: false}]}
+          then: s1.h_zero
+    note: "Pub. 525 says to report the dividend as income on line 8g and not to reduce it by any energy relief payment. Read as the dividend amount entered, or zero when no dividend was received."
+  - id: s1.line8i
+    printed: "8i"
+    label: "Prizes and awards"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.winnings_any, {const: true}]}
+          then: s1.prizes
+        - guard: {op: test, eq: [s1.winnings_any, {const: false}]}
+          then: s1.h_zero
+    note: "The line 8i instructions say to enter prizes and awards but to see line 8m for Olympic and Paralympic medals and USOC prize money. The prizes input already leaves those amounts out, so they are not handled here and line 8m is left to its own review."
+  - id: s1.line8r
+    printed: "8r"
+    label: "Scholarship and fellowship grants not reported on Form W-2"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.scholarship_any, {const: true}]}
+          then: s1.scholarship_taxable
+        - guard: {op: test, eq: [s1.scholarship_any, {const: false}]}
+          then: s1.h_zero
+    note: "For a degree candidate, only the amounts used for expenses other than tuition and course-related expenses are included. The scholarship_taxable input already applies this limit."
+  - id: s1.h_cod_unsupported_if_any
+    printed: "(helper)"
+    label: "A canceled debt falls in a situation this tool does not compute (asked only when a debt was canceled)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.cod_any, {const: true}]}
+        - {op: test, eq: [s1.cod_unsupported, {const: true}]}
+  - id: s1.line8c
+    printed: "8c"
+    label: "Cancellation of debt"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.cod_any, {const: true}]}
+          then: s1.cod_amount
+        - guard: {op: test, eq: [s1.cod_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_cod_unsupported_if_any]
+    note: "Taxable canceled nonbusiness debt is reported on line 8c (Pub. 4681, Pub. 525). The tool computes only fully taxable canceled debt. Exceptions, exclusions (Form 982), the box 3 interest rule, business debt and foreclosures are refused through the screening input, which is asked only when a debt was canceled."
+```

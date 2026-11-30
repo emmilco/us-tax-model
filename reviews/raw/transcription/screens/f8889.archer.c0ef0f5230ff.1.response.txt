@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer received a Medicare Advantage MSA distribution in 2025 (or acquired an MA MSA because of the account holder's death) and had no Archer MSA activity."
+    irs_text: "i8853 (2025) page 1 of 11: 'You (or your spouse, if filing jointly) received Archer MSA or Medicare Advantage MSA distributions in 2025.'"
+    why: "The screen and help define only an Archer MSA (box 'Archer MSA'), so a filer with only an MA MSA can truthfully answer No; line 13's Form 8853 prerequisite is then ignored."
+  - kind: "NARROW"
+    situation: "A filer received payments under an LTC insurance contract or accelerated death benefits on a per diem basis in 2025."
+    irs_text: "i8853 (2025) page 1 of 11: 'You (or your spouse, if filing jointly) were a policyholder who received payments under an LTC insurance contract or received any accelerated death benefits ... on a per diem or other periodic basis in 2025.'"
+    why: "The screen asks only about Archer MSA money put in or taken out; a filer with LTC payments and no Archer MSA can answer No, so line 13 is computed without the Form 8853 that its 'Before you begin' instruction requires."

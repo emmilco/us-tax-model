@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer does not know where their spouse is, so they cannot truthfully answer that the spouse lived in New York City for all of 2025, and they answer no or skip."
+    irs_text: "ny_it201i p. 5, Item A: \"You are unable to file a joint New York return because: – the address or whereabouts of your spouse is unknown, and – you can demonstrate that reasonable efforts have been made to locate your spouse\""
+    why: "The unknown-whereabouts exception is aimed at filers who cannot say where their spouse lived. Those filers cannot truthfully answer yes to the gate, so the 'unable to file jointly' line is set to false for exactly the people it describes."
+  - kind: "NARROW"
+    situation: "An alienated spouse who refuses to sign has lived apart from the filer for the past twelve months, for example outside New York City, so the filer answers no to the residence question."
+    irs_text: "ny_it201i p. 5, Item A: \"your spouse refuses to sign a joint New York return; ... objective evidence of alienation from your spouse such as: ... living apart for the twelve months immediately preceding application to file a separate return\""
+    why: "The refusal exception has no residency condition, and its typical evidence is the spouses living apart. The spouse's residence therefore says nothing reliable about whether the exception applies, and the gated line is forced to false."
+  - kind: "SOURCE"
+    situation: "The spouse is a full-year New York State resident living outside New York City, for example in Yonkers or on Long Island, and the filer answers no."
+    irs_text: "ny_it201i p. 4, Item A: \"One spouse is a New York State resident and the other is a nonresident or part-year resident.\" Gate: \"Did your husband or wife also live in New York City for all of 2025?\""
+    why: "The cited exception turns on New York State residency, but the gate asks about New York City. A spouse who is a State resident falls outside the cited exception, yet the gate treats them as if they did not live in the right place."
+  - kind: "UNCLEAR"
+    situation: "A spouse is domiciled in New York City but was physically away for part of 2025, or kept a home there while staying elsewhere."
+    irs_text: "ny_it201i p. 4, Item A: \"One spouse is a New York State resident and the other is a nonresident or part-year resident.\""
+    why: "The source uses residency, a term defined by domicile and statutory rules. The gate's \"live in New York City for all of 2025\" can be read as physical presence, so a filer whose spouse was temporarily away could reasonably answer either way."
+```

@@ -1,0 +1,8 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's policy also covered someone who is in no tax family for 2025, such as an adult child the filer expected to claim but who is claimed by no one and files no return; that person is 'not in' the filer's tax family, so the question forces YES."
+    irs_text: "i8962 p. 12: allocate only if 'The policy covered at least one individual in your tax family and at least one individual in another tax family'; i8962 p. 17: 'If you indicated to the Marketplace at enrollment that you would claim an individual in your tax family for the year of coverage but the individual is not included in any tax family for the year of coverage, you must report any APTC paid for that individual's coverage. Follow the rules under Column (f), earlier, to report this APTC.'"
+    why: "The question asks about 'someone who is not in it [your tax family],' not someone in another tax family. No Part IV allocation applies here, and the full Form 1095-A APTC belongs on line 25, which the NO path already computes. The question nonetheless sends this filer to a refusal."
+```

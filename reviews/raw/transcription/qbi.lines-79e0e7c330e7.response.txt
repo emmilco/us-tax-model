@@ -1,0 +1,34 @@
+```yaml
+lines:
+  - id: qbi.dividends_if_ordinary
+    printed: "(helper)"
+    label: "Section 199A dividends (Form 1099-DIV box 5), counted only where ordinary dividends (box 1a) were received; box 5 shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.has_ordinary, {const: true}]}
+          then: qbi.dividends
+        - guard: {op: test, eq: [div.has_ordinary, {const: false}]}
+          then: div.zero
+    note: "Form 1099-DIV instructions say box 5 is a portion of box 1a. The interface does not define this result. I read it as the section 199A dividends, counted only when the return has ordinary dividends (div.has_ordinary), and zero otherwise."
+  - id: qbi.h_reit_loss_gate
+    printed: "(helper)"
+    label: "A prior-year Form 8995 or 8995-A shows a qualified REIT dividends and PTP (loss) carryforward (Form 8995, line 7, from prior-year line 17)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [qbi.prior_form, {const: true}]}
+        - {op: test, eq: [qbi.reit_loss, {const: true}]}
+    note: "The carryforward question applies only when a 2024 Form 8995 or 8995-A was filed. The gate assumes the test is false whenever prior_form is false, even if reit_loss was not asked."
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified REIT dividends (Form 1099-DIV box 5, the portion of box 1a eligible for the section 199A deduction) entered on Form 8995, line 6"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [qbi.dividends_if_ordinary, div.box1a]
+    refuses: [qbi.h_reit_loss_gate, qbi.suspended, qbi.coop_patron]
+    note: "The pages do not define 'eligible' fully. I read it as the qualified REIT dividends for Form 8995 line 6, limited to box 1a because box 5 is a portion of box 1a. The line refuses in three cases, each outside this slice: (1) a REIT/PTP loss carryforward (line 7); (2) previously suspended losses now allowed (line 3, qualified portion); (3) a patron of a specified agricultural or horticultural cooperative, who must use Form 8995-A. The 45-day holding and obligated-payment exclusions are already applied in the qbi.dividends input. PTP income is not covered by any supplied input and is taken as outside scope."
+```

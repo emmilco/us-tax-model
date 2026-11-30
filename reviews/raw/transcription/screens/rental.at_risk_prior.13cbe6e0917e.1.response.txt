@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Losses from this rental were fully allowed in earlier years without Form 6198, because all amounts were at risk then, and in 2025 the filer's (or spouse's) amount at risk falls below zero, for example through a nonrecourse refinancing with cash taken out; the filer truthfully answers NO."
+    irs_text: "p925 (2025) p. 19: \"If your losses from an at-risk activity are allowed, they're subject to recapture in later years if your amount at risk is reduced below zero.\""
+    why: "The question asks only whether Form 6198 was filed earlier or a loss was held back earlier, so it misses recapture of losses allowed without Form 6198. The refusal says it is meant to catch recapture of losses allowed before, and the tool computes line 21 without any recapture."
+  - kind: "UNCLEAR"
+    situation: "An earlier loss from this rental was suspended under the passive activity rules on Form 8582, not under the at-risk rules, and the filer may not know which limit held it back."
+    irs_text: "p925 (2025) p. 19: \"Caution: You must apply the at-risk rules before the passive activity rules\""
+    why: "A filer who knows only that a loss was \"held back\" on an earlier return may answer YES because of a passive-loss suspension, which this screen does not address. The help names Form 6198 but does not say that a Form 8582 carryover alone is a NO."
+```

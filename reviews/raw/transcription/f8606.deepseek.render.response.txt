@@ -1,0 +1,16 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: 'The IRS line 1 instructions say to include repayments of qualified reservist distributions and to subtract worksheet line 12 "or the amount you chose to deduct on Schedule 1 (Form 1040), line 20, if less"; the helper uses only worksheet line 12 and omits those items.'
+  - key: "2"
+    status: MATCH
+    reason: 'The helper takes the prior-year total basis from the Total Basis Chart (or zero in the first year) and refuses basis adjustments, matching the line 2 instructions.'
+  - key: "3"
+    status: MATCH
+    reason: 'IRS line 3 says "Add lines 1 and 2"; the restatement does the same.'
+  - key: "3 (question)"
+    status: MATCH
+    reason: 'Within the Form 8606 Part I context, the gate reduces to the IRS question about a 2025 traditional IRA distribution or Roth conversion; the distribution case is separately refused on line 14.'
+  - key: "14"
+    status: MATCH
+    reason: 'When the distribution/conversion question is No, the IRS form says "Enter the amount from line 3 on line 14. Do not complete the rest of Part I"; the restatement and refusal match that branch.'

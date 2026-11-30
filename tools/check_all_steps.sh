@@ -37,7 +37,8 @@
 # --tier light|full|docs selects the steps (default light, the tier a commit on `next` or a lane branch needs).
 # light runs light_steps: compile, build and render, the federal and New York fixtures, the bookkeeping checks, the
 # checks of generated reports, the year-label lint, four checks of seconds that otherwise fail only at a release
-# (hermetic_env, twins, refusal_reach, engine_cases), the static guards (the next year's operations still apply, no
+# (hermetic_env, twins, refusal_reach, engine_cases), the raw review evidence (raw_evidence: every raw file a review
+# record names is in the tree), the static guards (the next year's operations still apply, no
 # renamed id left, the keyed mutation arguments hold on the build, every parameter read), and the interview checks of
 # scoped_steps scoped to the forms the change touches
 # (tools/change_scope.py: `--forms <ids>`; no step when no form is touched; when the change can reach any walk,
@@ -78,7 +79,7 @@ case "$ny_rc" in
   3) ny_skip="$ny_status" ;;
   *) echo "check-all: tools/jurisdiction.py --ny-status failed" >&2; exit 2 ;;
 esac
-light_steps=" compile build check_self_test bookkeeping_self_tests hermetic_env twins refusal_reach engine_cases check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check gate_frequencies person_wording label_year coverage_tree doc_figures test_fixtures ny_test_fixtures interview_rules interview_coverage tick_groups spouse_phrase year_changes ny_year_changes renamed_ids ny_renamed_ids mutate_arguments ny_mutate_arguments unread_params "
+light_steps=" compile build check_self_test bookkeeping_self_tests hermetic_env raw_evidence twins refusal_reach engine_cases check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check gate_frequencies person_wording label_year coverage_tree doc_figures test_fixtures ny_test_fixtures interview_rules interview_coverage tick_groups spouse_phrase year_changes ny_year_changes renamed_ids ny_renamed_ids mutate_arguments ny_mutate_arguments unread_params "
 docs_steps=" compile build check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check bookkeeping_self_tests coverage_tree doc_figures "
 scoped_steps=" interview_rules interview_coverage tick_groups spouse_phrase "
 release_unscoped=" interview_rules "
@@ -276,6 +277,8 @@ step siblings_check python3 tools/siblings.py --check "$@"
 step adapter_contracts python3 tools/transcription/adapter_contracts.py "$@"
 step classm_skipped python3 tools/transcription/audit_skipped.py "$@"
 step compare_families python3 tools/transcription/compare_families.py "$@"
+# Every raw review file a review record names is in the tree under reviews/raw/ (no record names a scratch path).
+step raw_evidence python3 tools/transcription/raw_evidence.py
 jstep review_store "--jurisdiction ny" python3 tools/transcription/review_store.py check
 jstep check_logs "--jurisdiction ny" python3 tools/transcription/check_logs.py
 step check_table_logs python3 tools/transcription/check_table_logs.py "$@"

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The S corporation has a fiscal year, such as one ending February 2025 that is reported on the 2025 return, and the filer sold, gave away or redeemed shares between March and December 2024, inside that corporate year but not in calendar 2025."
+    irs_text: "i7203 p. 3, Line 13: \"If a portion of your stock is redeemed, sold, or otherwise disposed of during the year, attach two separate forms\"; i1120ssk p. 6: \"report the amounts on your tax return for the year in which the corporation's fiscal year ends\""
+    why: "Form 7203 runs on the corporation's tax year, but the question asks only about dispositions \"In 2025\". A filer whose disposition fell in the 2024 part of the corporate year truthfully answers NO, and the tool then computes a single Form 7203 where two are required."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the Schedule K-1 being screened belongs to the spouse, and the spouse disposed of shares during the year."
+    irs_text: "i7203 p. 2, Name of Shareholder: \"If you are married filing jointly and you received a Schedule K-1 (Form 1120-S) for you and your spouse, complete a separate Form 7203 for each spouse.\""
+    why: "The question asks about \"your shares\" and things the corporation bought \"back from you\", and the help never mentions a spouse. A filer entering the spouse's K-1 could read \"you\" as only themselves and answer NO."
+  - kind: "UNCLEAR"
+    situation: "The shares became worthless, were surrendered in a complete liquidation of the corporation, or were exchanged in a reorganization or transferred to a former spouse, rather than sold, given away or bought back."
+    irs_text: "i7203 p. 1, Who Must File: \"Disposed of stock in an S corporation (whether or not gain is recognized)\"; i7203 p. 5: \"If you disposed of all your stock, see Regulations section 1.1366-2(a)(6).\""
+    why: "The label and help list only a sale, a gift and a buy-back. A filer may not see worthlessness, a liquidation or a nonrecognition exchange as \"otherwise dispose\", even though the IRS text covers dispositions whether or not gain is recognized."
+```

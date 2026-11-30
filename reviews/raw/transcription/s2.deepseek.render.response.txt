@@ -1,0 +1,37 @@
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "IRS line 1a is the excess advance premium tax credit repayment from Form 8962, line 29; the restatement uses that line when Form 8962 is prepared and zero otherwise."
+  - key: "1z"
+    status: MISMATCH
+    reason: "The IRS says 'Add lines 1a through 1y,' but the restatement enters only the amount from line 1a."
+  - key: "2"
+    status: MATCH
+    reason: "IRS line 2 is the alternative minimum tax from Form 6251, line 11; the restatement enters zero when no AMT applies and refuses the AMT case."
+  - key: "3"
+    status: MATCH
+    reason: "The IRS line says to add lines 1z and 2, which is what the restatement does, with refusals for excluded cases."
+  - key: "4"
+    status: MATCH
+    reason: "IRS line 4 is self-employment tax from Schedule SE, line 12; the restatement sums each person's Schedule SE line 12."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 is the additional tax on IRAs or other tax-favored accounts from Form 5329; the restatement sums the supported Form 5329 taxes and refuses the stated exception-05 case."
+  - key: "8 (box)"
+    status: MATCH
+    reason: "The IRS box is checked when Form 5329 is not required; the restatement checks it when there is a line 8 amount and no person must file Form 5329."
+  - key: "11"
+    status: MATCH
+    reason: "IRS line 11 is Additional Medicare Tax from Form 8959; the restatement uses Form 8959 line 18."
+  - key: "12"
+    status: MATCH
+    reason: "IRS line 12 is net investment income tax from Form 8960; the restatement uses Form 8960 line 17."
+  - key: "17c"
+    status: MATCH
+    reason: "IRS line 17c is the additional tax on HSA distributions from Form 8889; the restatement sums Form 8889 line 17b."
+  - key: "18"
+    status: MISMATCH
+    reason: "The IRS says 'Add lines 17a through 17z,' but the restatement enters only the amount from line 17c."
+  - key: "21"
+    status: MATCH
+    reason: "Within the supported cases, the other listed Schedule 2 lines are zero or refused by s2.other, so adding lines 4, 8, 11, 12, and 18 matches the IRS total of lines 4, 7 through 16, 18, and 19."

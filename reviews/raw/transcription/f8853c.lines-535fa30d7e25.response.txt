@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: f8853c.h_complete_all
+    printed: "(helper)"
+    label: "Complete all of Section C (Filing Requirements for Section C chart): payments on a per diem or other periodic basis under a qualified LTC insurance contract, or periodic accelerated death benefits paid for a chronically ill (not terminally ill) individual"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [f8853c.line18, {const: 0}]}
+        - {op: test, gt: [f8853c.line19, {const: 0}]}
+    note: "The chart sends the filer to 'Complete all of Section C' only when periodic payments were made under a qualified LTC contract, or when periodic accelerated death benefits were paid for a chronically ill (not terminally ill) person. Otherwise only lines 14a, 14b, 15, 16, 17 and 26 are completed. The interface has no direct input for either chart answer. I read them as line 18 (the qualified-contract part of line 17) being more than zero, or line 19 (chronically ill accelerated death benefits only) being more than zero."
+  - id: f8853c.line23
+    printed: "23"
+    label: "Enter the larger of line 21 or line 22"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [f8853c.line21, f8853c.line22]}
+    refuses: [f8853c.others_paid]
+    shown_when: f8853c.h_complete_all
+    note: "Form note: 'If you checked Yes on line 15 above, see Multiple Payees in the instructions before completing lines 21 through 25.' The supplied text says only that in such cases a statement duplicating lines 18 through 26 is attached. It does not give the multiple-payee computation, so this line refuses when line 15 is Yes. The line is shown only where the chart calls for all of Section C (helper f8853c.h_complete_all); its amount is computed either way."
+```

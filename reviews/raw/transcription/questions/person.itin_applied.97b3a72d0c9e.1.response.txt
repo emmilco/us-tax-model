@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A student (you or your spouse) has no SSN and has only applied for an ITIN by the due date of the 2025 return, and the ITIN is not issued by that date. A truthful yes routes through person.edu_student_itin and lets lines 27–30 compute an American opportunity credit."
+    source_text: "i8863 (2025) p. 3, Who cannot claim a credit: \"5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).\"; p. 3, AOC Student qualifications: \"5. Filers and students must have been issued a TIN by the due date of their 2025 return (including extensions).\""
+    why: "The Form 8863 text requires the TIN to be issued by the due date, and this bar applies to both education credits. The question asks only whether an application was made, and the help says that counts 'for this person as a student for the American opportunity credit'. So applied-but-not-issued cases are let in, and the credit flows to lines 27–30."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer who is attaching Form W-7 to this 2025 return has not yet submitted it when answering, so they may truthfully answer 'no' to 'have you applied', even though the credit for other dependents needs a yes."
+    source_text: "i1040gi (2025) p. 19, Step 5, question 1: \"(Answer 'Yes' if you are applying for an ITIN on or before the return due date (including extensions).)\"; question: \"have you applied for an ITIN ... on or before the due date of your 2025 return\""
+    why: "The tax text counts an application in progress ('are applying'), but the question's past tense 'have you applied' can be read as requiring an application already filed. The two readings give different values for person.tin_or_itin_applied and s8812 lines 6–7."
+    bound: ""
+```

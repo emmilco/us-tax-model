@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose entire carryover arose in 2018 or later, in a year that began after December 31, 2017, and is larger than 80% of 2025 taxable income figured without the NOL, QBI or section 250 deductions, correctly answers No, so the tool deducts the full carryover with no 80% cap."
+    irs_text: "i172 p. 1: \"your NOL deduction ... cannot exceed the sum of: (1) the NOLs carried to the year from tax years beginning before January 1, 2018; plus, (2) the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs, or Qualified Business Income (QBI), or section 250 deductions...\""
+    why: "The question only asks about losses from before 2018. The limit that binds post-2017 losses is never screened, and the computed line subtracts the whole carryover rather than the limited deduction."
+  - kind: "NARROW"
+    situation: "On a 2025 joint return, the NOL came from one spouse's year before the marriage or from a year the spouses were not married to each other, and it arose after 2017; the filer answers No, and the tool deducts it against the couple's combined income."
+    irs_text: "i172 p. 3: \"If you and your spouse were not married to each other in all years involved in figuring NOL carrybacks and carryovers, only the spouse who had the loss can take the NOL deduction. If you file a joint return, the NOL deduction is limited to the income of that spouse.\""
+    why: "The wording asks only about the year the loss arose. It does not ask about a change in marital status, so the limit to that spouse's own income is not applied."
+  - kind: "WIDE"
+    situation: "A filer whose carryover is entirely from a year that began before 2018 and is no larger than 2025 income must answer Yes and is refused, although subtracting the full carryover is the correct deduction."
+    irs_text: "Question: \"Did any of the net operating loss carried into 2025 arise in a tax year that began before January 1, 2018?\"; i172 p. 1: \"cannot exceed the sum of: (1) the NOLs carried to the year from tax years beginning before January 1, 2018; plus...\""
+    why: "Pre-2018 NOLs are not subject to the 80% limit. When they are the whole carryover and do not exceed income, the tool's simple subtraction already gives the right line 8a."
+```

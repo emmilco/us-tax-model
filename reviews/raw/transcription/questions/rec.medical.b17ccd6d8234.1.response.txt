@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid $1,700 of medical expenses in 2024 but could deduct only $200 because of the medical-expense floor, then received a $500 insurance reimbursement in 2025. Answering truthfully, the filer enters $500, and that full amount flows uncapped to Worksheet 2, line 2."
+    source_text: "p525 p. 27, Worksheet 2 footnote 2: \"Don't enter more than the amount deducted for the prior year\"; p525 p. 26, Example 34: \"The only amount of the $500 reimbursement that must be included in your income for 2025 is $200, the amount actually deducted.\""
+    why: "The question 'How much of the medical and dental bills you paid in 2024 was repaid to you … in 2025?' asks for the gross reimbursement. Line 2 needs that amount limited to the medical deduction actually taken for 2024, and no line between the answer and line 2 applies that cap."
+    bound: ""

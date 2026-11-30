@@ -1,0 +1,83 @@
+```yaml
+lines:
+  - id: div.zero
+    printed: "(helper)"
+    label: "Zero (no amount from Form 1099-DIV for this purpose)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "The IRS text has no line for this. It is a zero-valued money constant used as the 'no amount' alternative of the gated results below. It reads the zero-valued parameter sales.zero because the catalog has no div-specific zero parameter."
+
+  - id: div.has_ordinary
+    printed: "(helper)"
+    label: "Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the \"Ordinary dividends\" line of Form 1040 or 1040-SR."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [div.any, {const: true}]}
+        - {op: test, gt: [sb.ordinary_dividends, {const: 0}]}
+    note: "The IRS text does not define this interface. I read it as: the filer received dividends (the div.any gate) and box 1a total ordinary dividends (sb.ordinary_dividends) is more than zero. It is left open whether the interface is meant to include the div.any gate. I included it so that a filer with no dividends reads false."
+
+  - id: div.h_box2b_over_2a
+    printed: "(helper)"
+    label: "Consistency: box 2b (a portion of the amount in box 2a) is more than box 2a"
+    type: Bool
+    expr: {op: test, gt: [div.box2b, sd.distributions_if_dividends]}
+
+  - id: div.h_box2d_over_2a
+    printed: "(helper)"
+    label: "Consistency: box 2d (a portion of the amount in box 2a) is more than box 2a"
+    type: Bool
+    expr: {op: test, gt: [div.box2d, sd.distributions_if_dividends]}
+
+  - id: div.h_box13_over_12
+    printed: "(helper)"
+    label: "Consistency: box 13 (included in box 12) is more than box 12"
+    type: Bool
+    expr: {op: test, gt: [div.box13, div.box12]}
+
+  - id: div.box2b_if_capital_gain
+    printed: "(helper)"
+    label: "Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [sd.distributions_if_dividends, {const: 0}]}
+          then: div.box2b
+        - guard: {op: test, le: [sd.distributions_if_dividends, {const: 0}]}
+          then: div.zero
+    refuses:
+      - {when: div.h_box2b_over_2a, when_known: true}
+    note: "Box 2b is a portion of box 2a. I read 'if capital gain' as: box 2b counts only when there are capital gain distributions (box 2a, through sd.distributions_if_dividends, which carries the dividends gate) more than zero. Otherwise the result is zero. A box 2b larger than box 2a contradicts 'portion of the amount in box 2a' and is refused as a consistency check."
+
+  - id: div.box2d_if_capital_gain
+    printed: "(helper)"
+    label: "Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [sd.distributions_if_dividends, {const: 0}]}
+          then: div.box2d
+        - guard: {op: test, le: [sd.distributions_if_dividends, {const: 0}]}
+          then: div.zero
+    refuses:
+      - {when: div.h_box2d_over_2a, when_known: true}
+    note: "This uses the same reading as box 2b. Box 2d is a portion of box 2a and counts only when box 2a is more than zero. A box 2d larger than box 2a is refused as a consistency check."
+
+  - id: div.box12_if_dividends
+    printed: "(helper)"
+    label: "Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.any, {const: true}]}
+          then: div.box12
+        - guard: {op: test, eq: [div.any, {const: false}]}
+          then: div.zero
+    refuses:
+      - {when: div.h_box13_over_12, when_known: true}
+    note: "I read 'if dividends' as the div.any gate: box 12 when the filer received dividends or distributions, and zero otherwise. Box 13 'is included in box 12', so a box 13 larger than box 12 is refused as a consistency check."
+```

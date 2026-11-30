@@ -1,0 +1,442 @@
+lines:
+  - id: s8812.line1
+    printed: "1"
+    label: "Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11a}
+
+  - id: s8812.line2a
+    printed: "2a"
+    label: "Enter income from Puerto Rico that you excluded"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.h_zero}
+    refuses: [s8812.puerto_rico]
+    note: "The closed input interface supplies no Puerto Rico excluded income amount. The line is zero outside the Puerto Rico screen and refuses when the Puerto Rico screen is true."
+
+  - id: s8812.line2b
+    printed: "2b"
+    label: "Enter the amounts from lines 45 and 50 of your Form 2555"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.h_zero}
+    refuses: [sa.excluded_income]
+    note: "The closed input interface supplies no Form 2555 amount. The line is zero when no Form 2555 exclusion screen applies and refuses when the exclusion screen is true."
+
+  - id: s8812.line2c
+    printed: "2c"
+    label: "Enter the amount from line 15 of your Form 4563"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.h_zero}
+    refuses: [sa.excluded_income]
+    note: "The closed input interface supplies no Form 4563 amount. The line is zero when no Form 4563 exclusion screen applies and refuses when the exclusion screen is true."
+
+  - id: s8812.line2d
+    printed: "2d"
+    label: "Add lines 2a through 2c"
+    type: NonNegDollars
+    expr: {op: sum, of: [s8812.line2a, s8812.line2b, s8812.line2c]}
+
+  - id: s8812.line3
+    printed: "3"
+    label: "Add lines 1 and 2d"
+    type: Dollars
+    expr: {op: sum, of: [s8812.line1, s8812.line2d]}
+
+  - id: s8812.line4
+    printed: "4"
+    label: "Number of qualifying children under age 17 with the required social security number"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.ctc_child, {const: true}]}
+
+  - id: s8812.line5
+    printed: "5"
+    label: "Multiply line 4 by $2,200"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: s8812.h_ctc_per_child, count: s8812.line4}
+
+  - id: s8812.line6
+    printed: "6"
+    label: "Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.odc_person, {const: true}]}
+
+  - id: s8812.line7
+    printed: "7"
+    label: "Multiply line 6 by $500"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: s8812.h_odc_per_dependent, count: s8812.line6}
+
+  - id: s8812.line8
+    printed: "8"
+    label: "Add lines 5 and 7"
+    type: NonNegDollars
+    expr: {op: sum, of: [s8812.line5, s8812.line7]}
+
+  - id: s8812.line9
+    printed: "9"
+    label: "Enter the amount shown below for your filing status. Married filing jointly—$400,000; All other filing statuses—$200,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ctc.threshold}
+
+  - id: s8812.line10
+    printed: "10"
+    label: "Subtract line 9 from line 3. If zero or less, enter -0-. If more than zero and not a multiple of $1,000, enter the next multiple of $1,000."
+    type: NonNegDollars
+    expr: {op: round, of: s8812.h_line10_raw, unit: 100000, rule: up}
+
+  - id: s8812.line11
+    printed: "11"
+    label: "Multiply line 10 by 5% (0.05)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s8812.line10, rate: {param: ctc.phaseout_rate}}
+
+  - id: s8812.line12
+    printed: "12"
+    label: "Is the amount on line 8 more than the amount on line 11? No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit. Yes. Subtract line 11 from line 8. Enter the result."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.line8, take: s8812.line11}
+    shown_when: s8812.h_line12_yes
+
+  - id: s8812.clw_a1
+    printed: "(CLW A 1)"
+    label: "Enter the amount from line 18 of your Form 1040, 1040-SR, or 1040-NR"
+    type: Dollars
+    expr: {op: copy, from: f1040.line18}
+
+  - id: s8812.clw_a2
+    printed: "(CLW A 2)"
+    label: "Add the following amounts from Schedule 3, lines 1, 2, 3, 4, 5b, 6d, 6f, 6l, and 6m"
+    type: Dollars
+    expr: {op: sum, of: [s3.line1, s3.line2, s3.line3, s3.line4, s3.line5b]}
+    note: "The supplied catalog has Schedule 3 lines 1, 2, 3, 4, and 5b but not lines 6d, 6f, 6l, or 6m. Those unavailable entries are not included."
+
+  - id: s8812.clw_a3
+    printed: "(CLW A 3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr: {op: subtract, from: s8812.clw_a1, take: s8812.clw_a2}
+
+  - id: s8812.clw_a4
+    printed: "(CLW A 4)"
+    label: "If you are not completing Credit Limit Worksheet B, enter -0-; otherwise, enter the amount from Credit Limit Worksheet B"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s8812.h_clw_b_needed, {const: true}]}
+          then: s8812.clwb_15
+        - guard: {op: test, eq: [s8812.h_clw_b_needed, {const: false}]}
+          then: s8812.h_zero
+    note: "The condition for completing Credit Limit Worksheet B is inferred from the supplied credit flag for the residential clean energy credit, the absence of a Form 2555 amount, and line 4 being greater than zero; mortgage interest, adoption, and D.C. first-time homebuyer credit flags are not in the supplied interface."
+
+  - id: s8812.clw_a5
+    printed: "(CLW A 5)"
+    label: "Subtract line 4 from line 3. Enter here and on Schedule 8812, line 13"
+    type: Dollars
+    expr: {op: subtract, from: s8812.clw_a3, take: s8812.clw_a4}
+
+  - id: s8812.line13
+    printed: "13"
+    label: "Enter the amount from Credit Limit Worksheet A"
+    type: Dollars
+    expr: {op: copy, from: s8812.clw_a5}
+
+  - id: s8812.line14
+    printed: "14"
+    label: "Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents"
+    type: Dollars
+    expr: {op: smaller_of, of: [s8812.line12, s8812.line13]}
+
+  - id: s8812.line16a
+    printed: "16a"
+    label: "Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.line12, take: s8812.line14}
+
+  - id: s8812.line16b
+    printed: "16b"
+    label: "Number of qualifying children under age 17 with the required social security number: x $1,700. Enter the result. If zero, stop here; you cannot claim the additional child tax credit"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: s8812.h_actc_per_child, count: s8812.line4}
+
+  - id: s8812.line17
+    printed: "17"
+    label: "Enter the smaller of line 16a or line 16b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s8812.line16a, s8812.line16b]}
+
+  - id: s8812.line18a
+    printed: "18a"
+    label: "Earned income (see instructions)"
+    type: Dollars
+    expr: {op: copy, from: eic.earned_income}
+
+  - id: s8812.line18b
+    printed: "18b"
+    label: "Nontaxable combat pay (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.h_zero}
+    refuses: [s8812.combat_pay]
+    note: "The closed input interface supplies only a yes/no combat pay screen, not the combat pay amount. The line is zero when the screen is false and refuses when the screen is true."
+
+  - id: s8812.line19
+    printed: "19"
+    label: "Is the amount on line 18a more than $2,500? No. Leave line 19 blank and enter -0- on line 20. Yes. Subtract $2,500 from the amount on line 18a. Enter the result"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.line18a, take: {param: actc.earned_floor}}
+    shown_when: s8812.h_line18a_gt_2500
+
+  - id: s8812.line20
+    printed: "20"
+    label: "Multiply the amount on line 19 by 15% (0.15) and enter the result"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s8812.line19, rate: {param: actc.rate}}
+
+  - id: s8812.line21
+    printed: "21"
+    label: "Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2, boxes 4 and 6"
+    type: Dollars
+    expr: {op: sum, of: [s8812.h_w2_box4, s8812.h_w2_box6]}
+    shown_when: s8812.h_part2b_shown
+    note: "The supplied catalog exposes the nested W-2 box 4 and box 6 entry fields, which are summed. The Additional Medicare Tax and RRTA Tax Worksheet is outside the supplied interface and is not computed."
+
+  - id: s8812.line22
+    printed: "22"
+    label: "Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form 1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13"
+    type: NonNegDollars
+    expr: {op: copy, from: s1.line15}
+    shown_when: s8812.h_part2b_shown
+    note: "The supplied catalog provides Schedule 1 line 15 but not Schedule 2 lines 5, 6, or 13. Only the available Schedule 1 line 15 amount is included."
+
+  - id: s8812.line23
+    printed: "23"
+    label: "Add lines 21 and 22"
+    type: Dollars
+    expr: {op: sum, of: [s8812.line21, s8812.line22]}
+    shown_when: s8812.h_part2b_shown
+
+  - id: s8812.line24
+    printed: "24"
+    label: "1040 and 1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a, and Schedule 3 (Form 1040), line 11. 1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11."
+    type: NonNegDollars
+    expr: {op: sum, of: [f1040.line27a, s3.line11]}
+    shown_when: s8812.h_part2b_shown
+
+  - id: s8812.line25
+    printed: "25"
+    label: "Subtract line 24 from line 23. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.line23, take: s8812.line24}
+    shown_when: s8812.h_part2b_shown
+
+  - id: s8812.line26
+    printed: "26"
+    label: "Enter the larger of line 20 or line 25"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [s8812.line20, s8812.line25]}
+    shown_when: s8812.h_part2b_shown
+
+  - id: s8812.line27
+    printed: "27"
+    label: "This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s8812.line17, s8812.line26]}
+
+  - id: s8812.clwb_1
+    printed: "(CLW B 1)"
+    label: "Enter the amount from Schedule 8812, line 12"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.line12}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_2
+    printed: "(CLW B 2)"
+    label: "Number of qualifying children under age 17 with the required social security number: x $1,700. Enter the result"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: s8812.h_actc_per_child, count: s8812.line4}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_3
+    printed: "(CLW B 3)"
+    label: "Enter your earned income from line 7 of the Earned Income Worksheet"
+    type: Dollars
+    expr: {op: copy, from: s8812.line18a}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_4
+    printed: "(CLW B 4)"
+    label: "Is the amount on line 3 more than $2,500? No. Leave line 4 blank, enter -0- on line 5, and go to line 6. Yes. Subtract $2,500 from the amount on line 3. Enter the result"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.clwb_3, take: {param: actc.earned_floor}}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_5
+    printed: "(CLW B 5)"
+    label: "Multiply the amount on line 4 by 15% (0.15) and enter the result"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s8812.clwb_4, rate: {param: actc.rate}}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_7
+    printed: "(CLW B 7)"
+    label: "Social security tax withheld from Form(s) W-2, box 4, and Medicare tax withheld from Form(s) W-2, box 6"
+    type: Dollars
+    expr: {op: copy, from: s8812.line21}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_8
+    printed: "(CLW B 8)"
+    label: "Enter the total of any amounts from Schedule 1, line 15; Schedule 2, line 5; Schedule 2, line 6; and Schedule 2, line 13"
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.line22}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_9
+    printed: "(CLW B 9)"
+    label: "Add lines 7 and 8. Enter the total"
+    type: Dollars
+    expr: {op: sum, of: [s8812.clwb_7, s8812.clwb_8]}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_10
+    printed: "(CLW B 10)"
+    label: "1040 and 1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a, and Schedule 3, line 11. 1040-NR filers: Enter the amount from Schedule 3, line 11."
+    type: NonNegDollars
+    expr: {op: copy, from: s8812.line24}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_11
+    printed: "(CLW B 11)"
+    label: "Subtract line 10 from line 9. If the result is zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.clwb_9, take: s8812.clwb_10}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_12
+    printed: "(CLW B 12)"
+    label: "Enter the larger of line 5 or line 11"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [s8812.clwb_5, s8812.clwb_11]}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_13
+    printed: "(CLW B 13)"
+    label: "Enter the smaller of line 2 or line 12"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s8812.clwb_2, s8812.clwb_12]}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_14
+    printed: "(CLW B 14)"
+    label: "Is the amount on line 13 of this worksheet more than the amount on line 1? No. Subtract line 13 from line 1. Enter the result. Yes. Enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.clwb_1, take: s8812.clwb_13}
+    shown_when: s8812.clwb_complete
+
+  - id: s8812.clwb_15
+    printed: "(CLW B 15)"
+    label: "Enter the total of the amounts from Schedule 3, line 5a; Schedule 3, line 6c; Schedule 3, line 6g; and Schedule 3, line 6h"
+    type: NonNegDollars
+    expr: {op: copy, from: s3.line5a}
+    shown_when: s8812.clwb_complete
+    note: "The supplied catalog provides Schedule 3 line 5a but not lines 6c, 6g, or 6h. Only the available line 5a amount is included."
+
+  - id: s8812.clwb_complete
+    printed: "(helper)"
+    label: "Credit Limit Worksheet B is completed"
+    type: Bool
+    expr: {op: copy, from: s8812.h_clw_b_needed}
+
+  - id: s8812.h_zero
+    printed: "(helper)"
+    label: "Zero amount helper"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s8812.h_ctc_per_child
+    printed: "(helper)"
+    label: "Child tax credit amount per qualifying child"
+    type: NonNegDollars
+    expr: {op: param, ref: ctc.per_child}
+
+  - id: s8812.h_odc_per_dependent
+    printed: "(helper)"
+    label: "Credit for other dependents amount per dependent"
+    type: NonNegDollars
+    expr: {op: param, ref: odc.per_dependent}
+
+  - id: s8812.h_actc_per_child
+    printed: "(helper)"
+    label: "Additional child tax credit amount per qualifying child"
+    type: NonNegDollars
+    expr: {op: param, ref: actc.per_child}
+
+  - id: s8812.h_line10_raw
+    printed: "(helper)"
+    label: "Line 3 less line 9, floored at zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s8812.line3, take: s8812.line9}
+
+  - id: s8812.h_line12_yes
+    printed: "(helper)"
+    label: "Line 8 is more than line 11"
+    type: Bool
+    expr: {op: test, gt: [s8812.line8, s8812.line11]}
+
+  - id: s8812.h_line18a_gt_2500
+    printed: "(helper)"
+    label: "Line 18a is more than $2,500"
+    type: Bool
+    expr: {op: test, gt: [s8812.line18a, {param: actc.earned_floor}]}
+
+  - id: s8812.h_w2_box4
+    printed: "(helper)"
+    label: "Total social security tax withheld from Forms W-2, box 4"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box4}
+
+  - id: s8812.h_w2_box6
+    printed: "(helper)"
+    label: "Total Medicare tax withheld from Forms W-2, box 6"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box6}
+
+  - id: s8812.h_part2b_shown
+    printed: "(helper)"
+    label: "Part II-B is used"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, ge: [s8812.line16b, {const: 510000}]}
+            - {op: test, lt: [s8812.line20, s8812.line17]}
+        - op: test
+          all:
+            - {op: test, lt: [s8812.line16b, {const: 510000}]}
+            - {op: test, eq: [s8812.puerto_rico, {const: true}]}
+
+  - id: s8812.h_has_2555
+    printed: "(helper)"
+    label: "A Form 2555 amount is present on line 2b"
+    type: Bool
+    expr: {op: test, gt: [s8812.line2b, {const: 0}]}
+
+  - id: s8812.h_clw_b_needed
+    printed: "(helper)"
+    label: "Credit Limit Worksheet B is required"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.claiming_part1, {const: true}]}
+        - {op: test, eq: [s8812.h_has_2555, {const: false}]}
+        - {op: test, gt: [s8812.line4, {const: 0, type: Count}]}

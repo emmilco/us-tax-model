@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer paid in 2024 a bill for care received in 2023, deducted it on the 2024 Schedule A, and was reimbursed in 2025. They might answer no to 'a reimbursement of 2024 medical or dental expenses' because the care happened in 2023."
+    irs_text: "p525 p. 26, Example 34: 'For 2024, you paid $1,700 for medical expenses ... In 2025, you received a $500 reimbursement from your medical insurance for your 2024 expenses'; Worksheet 2 (p. 27): 'Use information from your tax return for the year the expense was deducted.'"
+    why: "The recovery rule depends on the year the expense was paid and deducted, not when the care was received. '2024 medical expenses' can be read either way, and the gated question itself says 'bills you paid in 2024'. A filer reading by date of care could answer no and drop a taxable recovery."
+  - kind: "WIDE"
+    situation: "A filer itemized for 2024 and got a 2025 reimbursement of 2024 medical bills, but none of the bills were deductible because they fell below the 7.5% floor (Schedule A line 4 is zero)."
+    irs_text: "p525 p. 26, Recovery limited to deduction: 'You don't include in your income any amount of your recovery that is more than the amount you deducted in the earlier year.'"
+    why: "The gate holds and both questions are asked, but with nothing deducted the recovery adds nothing to income. This costs only extra questions."
+```

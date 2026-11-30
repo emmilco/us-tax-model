@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A dependent student whose ITIN or ATIN application was filed before the due date but not issued by then: the filer answers yes, so dependent.edu_student_tin can pass and Form 8863 lines 27–29 get filled."
+    source_text: "i8863 p. 3, Who cannot claim a credit: \"5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).\""
+    why: "The question counts \"have you applied for an ITIN or ATIN for this person by then\" as yes. The education-credit text requires a TIN actually issued by the due date and has no rule that treats an application as issuance, so a filer with only a pending application is let into the credit."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer has an extension to October but the dependent student's own return is due April 15, and the student's TIN is issued in July: the filer answers yes, but the education-credit test is not met."
+    source_text: "i8863 p. 3: \"issued a TIN by the due date of his or her 2025 return (including extensions)\"; question: \"issued on or before the due date of your 2025 return (including extensions)\""
+    why: "The question measures from the filer's due date. Form 8863 measures from the student's own due date, which can be earlier, so a TIN issued between the two dates wrongly counts as yes for lines 27–29."
+    bound: ""

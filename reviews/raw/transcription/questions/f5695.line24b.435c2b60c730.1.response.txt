@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed in 2025 a second natural gas furnace that is not in the CEE highest efficiency tier, or an oil boiler not rated for 20% eligible-fuel blends, and includes its cost because the question asks for 'all other such furnaces and hot water boilers' without stating the qualifying criteria."
+    source_text: "i5695 (2025) p. 6, Line 24b: 'Enter the amounts you paid for all other natural gas, propane, or oil furnace or hot water boilers that achieve the highest efficiency tier established by the CEE that is in effect as of the beginning of the calendar year in which the property is placed in service. In addition, oil furnaces and hot water boilers must meet the 2021 Energy Star efficiency criteria and be rated by the manufacturer for use with fuel blends at least 20% of the volume of which consists of an eligible fuel.'"
+    why: "The question ('The cost of all other such furnaces and hot water boilers') and its label ('all other natural gas, propane, or oil furnace or hot water boilers') do not state the CEE highest-tier requirement. Neither do they state the Energy Star 2021 and 20% eligible-fuel requirements for oil units, and the help does not mention them either. A truthful answer can therefore include non-qualifying units that line 24c must not include."
+    bound: ""
+```

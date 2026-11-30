@@ -1,0 +1,58 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The restatement matches the Form 8889 line 2 instructions for contributions for 2025 and the items excluded from line 2."
+  - key: "9"
+    status: MATCH
+    reason: "The restatement follows the Employer Contribution Worksheet: Form W-2 box 12 code W, less 2024 contributions included there, plus 2025 contributions made in 2026."
+  - key: "3"
+    status: MATCH
+    reason: "The restatement routes eligible-all-year and part-year cases to the line 3 computation helpers, which reflect the line 3 instructions and worksheet."
+  - key: "4"
+    status: MISMATCH
+    reason: "The IRS line says 'Enter the amount you and your employer contributed to your Archer MSAs for 2025 from Form 8853, lines 1 and 2' and to include spouse's Archer MSA contributions in family-coverage cases; the restatement always enters zero."
+  - key: "5"
+    status: MATCH
+    reason: "The restatement matches the IRS line: subtract line 4 from line 3 and enter -0- if zero or less."
+  - key: "6"
+    status: MATCH
+    reason: "The restatement uses line 5 except for spouses with separate HSAs and family coverage, where it applies the line 6 allocation steps."
+  - key: "7"
+    status: MATCH
+    reason: "The restatement applies line 7 only for age 55 or older, married, and family coverage cases, and uses the Additional Contribution Amount Worksheet computation."
+  - key: "8"
+    status: MATCH
+    reason: "The IRS line says 'Add lines 6 and 7'; the restatement does the same."
+  - key: "10"
+    status: MISMATCH
+    reason: "The IRS line is 'Qualified HSA funding distributions' and the instructions say 'Enter this amount on line 10'; the restatement always enters zero."
+  - key: "11"
+    status: MATCH
+    reason: "The IRS line says 'Add lines 9 and 10'; the restatement does the same."
+  - key: "12"
+    status: MATCH
+    reason: "The IRS line says 'Subtract line 11 from line 8. If zero or less, enter -0-'; the restatement does the same."
+  - key: "13"
+    status: MATCH
+    reason: "The restatement uses the smaller of line 2 or line 12 when there are contributions, matching the general line 13 instruction, with the stated unsupported-case refusal."
+  - key: "14a"
+    status: MATCH
+    reason: "The restatement matches the line 14a instruction to enter total HSA distributions for 2025 from Form 1099-SA box 1."
+  - key: "14b"
+    status: MISMATCH
+    reason: "The IRS line says 'Distributions included on line 14a that you rolled over to another HSA. Also include any excess contributions (and the earnings on those excess contributions) included on line 14a that were withdrawn by the due date'; the restatement includes only rollovers."
+  - key: "14c"
+    status: MATCH
+    reason: "The IRS line says 'Subtract line 14b from line 14a'; the restatement does the same."
+  - key: "15"
+    status: MISMATCH
+    reason: "The IRS instructions say 'Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses'; the restatement omits that exclusion."
+  - key: "16"
+    status: MATCH
+    reason: "The restatement matches the line 16 computation: subtract line 15 from line 14c and not less than zero."
+  - key: "17a"
+    status: MISMATCH
+    reason: "The IRS exceptions are distributions made after the account beneficiary 'Dies, Becomes disabled or Turns age 65'; the restatement lists only disabled or age 65."
+  - key: "17b"
+    status: MATCH
+    reason: "The restatement computes 20% of the line 16 amount subject to the additional tax, matching the line 17b instruction."

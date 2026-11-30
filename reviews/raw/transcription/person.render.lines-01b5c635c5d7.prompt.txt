@@ -1,0 +1,1037 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: person
+Title: Each person on the return — per-person facts and totals (excess Social Security tax, Schedule SE, SEP and SIMPLE plans, health insurance and others)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "27" (NonNegDollars): Choose — [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = true → "line27" of Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student with adj = helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c", inst = helper "Qualified education expenses required to be paid to the institution", and mat = helper "Other course materials (American opportunity credit only)"] [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = false → line zero]
+    reported on this line only for an entry where: An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban) (otherwise the line is left out for that entry)
+    refusal: when person.edu_over_refused is true, cannot complete Adjusted Qualified Education Expenses Worksheet for more than one academic period. The worksheet is completed for each academic period, and an academic period whose tax-free educational assistance and refunds exceed its own expenses cannot be netted against another period's expenses. Figure the worksheet period by period.
+- printed "28" (NonNegDollars): Choose — [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = true → "line28" of Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student with adj = helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c", inst = helper "Qualified education expenses required to be paid to the institution", and mat = helper "Other course materials (American opportunity credit only)"] [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = false → line zero]
+    reported on this line only for an entry where: An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban) (otherwise the line is left out for that entry)
+    refusal: when person.edu_over_refused is true, cannot complete Adjusted Qualified Education Expenses Worksheet for more than one academic period. The worksheet is completed for each academic period, and an academic period whose tax-free educational assistance and refunds exceed its own expenses cannot be netted against another period's expenses. Figure the worksheet period by period.
+- printed "29" (NonNegDollars): Choose — [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = true → "line29" of Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student with adj = helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c", inst = helper "Qualified education expenses required to be paid to the institution", and mat = helper "Other course materials (American opportunity credit only)"] [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = false → line zero]
+    reported on this line only for an entry where: An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban) (otherwise the line is left out for that entry)
+    refusal: when person.edu_over_refused is true, cannot complete Adjusted Qualified Education Expenses Worksheet for more than one academic period. The worksheet is completed for each academic period, and an academic period whose tax-free educational assistance and refunds exceed its own expenses cannot be netted against another period's expenses. Figure the worksheet period by period.
+- printed "30" (NonNegDollars): Choose — [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = true → "line30" of Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student with adj = helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c", inst = helper "Qualified education expenses required to be paid to the institution", and mat = helper "Other course materials (American opportunity credit only)"] [helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = false → line zero]
+    reported on this line only for an entry where: An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban) (otherwise the line is left out for that entry)
+    refusal: when person.edu_over_refused is true, cannot complete Adjusted Qualified Education Expenses Worksheet for more than one academic period. The worksheet is completed for each academic period, and an academic period whose tax-free educational assistance and refunds exceed its own expenses cannot be netted against another period's expenses. Figure the worksheet period by period.
+- printed "31" (NonNegDollars): Choose — [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = true → "ws4_llc" of Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student with adj = helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c", inst = helper "Qualified education expenses required to be paid to the institution", and mat = line zero] [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = false → line zero]
+    reported on this line only for an entry where: A lifetime learning credit student: an eligible student who is not an American opportunity credit student (otherwise the line is left out for that entry)
+    refusal: when person.edu_llc_tin_refused is true, cannot complete Lifetime learning credit for a student whose ITIN was only applied for. The lifetime learning credit requires the student to have been issued a TIN by the due date of the return (including extensions); an ITIN only applied for by then counts as issued for the American opportunity credit only. This tool does not prepare the return without the lifetime learning credit for this student.
+    refusal: when person.edu_over_refused is true, cannot complete Adjusted Qualified Education Expenses Worksheet for more than one academic period. The worksheet is completed for each academic period, and an academic period whose tax-free educational assistance and refunds exceed its own expenses cannot be netted against another period's expenses. Figure the worksheet period by period.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- person.edu_aoc "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" (Bool): helper "Lines 23 to 26 allow the American opportunity credit for this student, the filers have TINs, and the institution's EIN is available" = true and f8863 helper "The American opportunity credit is barred, or needs Form 8862 and is not claimed (asked only when it can be figured; otherwise no)" = false
+- person.edu_adj "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c" (NonNegDollars): Choose — [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = true → helper "Add lines 2a, 2b and 2c"] [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = false → line zero]
+- person.edu_inst "Qualified education expenses required to be paid to the institution" (NonNegDollars): Input — Qualified education expenses paid in 2025 for this student, by anyone, that had to be paid to the institution, for academic periods beginning in 2025 or in the first 3 months of 2026:
+
+    - tuition
+    - fees required for enrollment or attendance, including nonacademic fees (such as student activity or athletic fees) that must be paid to the institution as a condition of enrollment or attendance
+    - books, supplies and equipment required to be paid to the institution as a condition of enrollment or attendance
+
+    Use the amounts actually paid, which may differ from Form 1098-T box 1.
+
+    Do not include:
+    - amounts paid in 2024 or 2026
+    - room and board
+    - insurance
+    - medical expenses (including student health fees)
+    - transportation
+    - expenses deducted elsewhere (for example on Schedule C)
+    - expenses used for a tax-free distribution from a Coverdell ESA or qualified tuition program (529 plan)
+    - a course or other education involving sports, games or hobbies, or any noncredit course, unless it is part of the student's degree program or, where this student can't get the American opportunity credit, it helps the student acquire or improve job skills
+
+    Zero if none
+- person.edu_mat "Other course materials (American opportunity credit only)" (NonNegDollars): Input — Other course materials paid for in 2025 for this student: books, supplies and equipment needed for a course of study that did not have to be paid to the institution (they count for the American opportunity credit only), paid in 2025; do not include amounts paid in 2024 or 2026, expenses deducted elsewhere (for example on Schedule C), expenses used for a tax-free distribution from a Coverdell ESA or qualified tuition program (529 plan), or materials for a course involving sports, games or hobbies or a noncredit course that is not part of the student's degree program; zero if none
+- person.edu_over_refused "Adjustments that exceed one academic period's expenses" (Bool): Choose — [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = true → helper "Adjustments that exceed one academic period's expenses, where adjusted qualified education expenses are above zero"] [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = false → helper "Year parameter edu.no (false)"]
+- line zero "No excess credit" (a line of this form judged separately) (NonNegDollars): Enter $0 (ss.zero).
+- inst "Qualified education expenses required to be paid to the institution (tuition, fees, and books, supplies and equipment required as a condition of enrollment or attendance)" (on aqee) (NonNegDollars): Input — Bound by the calling line (this student's expenses required to be paid to the institution).
+- mat "Other course materials needed for a course of study (books, supplies and equipment not required to be paid to the institution; American opportunity credit only)" (on aqee) (NonNegDollars): Input — Bound by the calling line (this student's other course materials).
+- adj "Worksheet line 3: total adjustments (lines 2a, 2b and 2c)" (on aqee) (NonNegDollars): Input — Bound by the calling line (this student's tax-free educational assistance and refunds).
+- ws1_aoc "Worksheet line 1 for the American opportunity credit: total qualified education expenses (tuition, fees and course materials)" (on aqee) (NonNegDollars): Add helper "Qualified education expenses required to be paid to the institution (tuition, fees, and books, supplies and equipment required as a condition of enrollment or attendance)" and helper "Other course materials needed for a course of study (books, supplies and equipment not required to be paid to the institution; American opportunity credit only)".
+- ws4_aoc "Worksheet line 4 for the American opportunity credit: subtract line 3 from line 1; if zero or less, enter -0-" (on aqee) (NonNegDollars): Subtract helper "Worksheet line 3: total adjustments (lines 2a, 2b and 2c)" from helper "Worksheet line 1 for the American opportunity credit: total qualified education expenses (tuition, fees and course materials)". If zero or less, enter -0-.
+- ws4_llc "Worksheet line 4 for the lifetime learning credit: the expenses required to be paid to the institution less line 3; if zero or less, enter -0-" (on aqee) (NonNegDollars): Subtract helper "Worksheet line 3: total adjustments (lines 2a, 2b and 2c)" from helper "Qualified education expenses required to be paid to the institution (tuition, fees, and books, supplies and equipment required as a condition of enrollment or attendance)". If zero or less, enter -0-.
+- cap "Year parameter aoc.expense_cap ($4,000)" (on aqee) (NonNegDollars): Enter $4,000 (aoc.expense_cap).
+- band "Year parameter aoc.full_band ($2,000)" (on aqee) (NonNegDollars): Enter $2,000 (aoc.full_band).
+- rate25 "Year parameter aoc.second_rate (25%)" (on aqee) (Rate): Enter 25% (0.25) (aoc.second_rate).
+- zero "Zero" (on aqee) (NonNegDollars): Enter $0 (sales.zero).
+- aqee line 27 "Adjusted qualified education expenses. Don't enter more than $4,000" (on aqee) (NonNegDollars): Enter the smaller of helper "Worksheet line 4 for the American opportunity credit: subtract line 3 from line 1; if zero or less, enter -0-" or helper "Year parameter aoc.expense_cap ($4,000)".
+- aqee line 28 "Subtract $2,000 from line 27. If zero or less, enter -0-" (on aqee) (NonNegDollars): Subtract helper "Year parameter aoc.full_band ($2,000)" from line 27. If zero or less, enter -0-.
+- aqee line 29 "Multiply line 28 by 25% (0.25)" (on aqee) (NonNegDollars): Multiply line 28 by helper "Year parameter aoc.second_rate (25%)".
+- line29_plus "Add $2,000 to the amount on line 29" (on aqee) (NonNegDollars): Add line 29 and helper "Year parameter aoc.full_band ($2,000)".
+- line28_zero "Line 28 is zero" (on aqee) (Bool): line 28 = $0
+- aqee line 30 "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29" (on aqee) (NonNegDollars): Choose — [helper "Line 28 is zero" = true → line 27] [helper "Line 28 is zero" = false → helper "Add $2,000 to the amount on line 29"]
+- person.edu_llc "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" (Bool): helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = true and helper "An American opportunity credit student: lines 23 to 26 and the identification rules allow it (edu_aoc_rules), and the credit is not barred or given up after a denial (f8863.ban)" = false
+- person.edu_llc_tin_refused "A lifetime learning credit student whose ITIN was only applied for by the due date of the return" (Bool): Choose — [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = true → helper "No SSN or ITIN issued by the due date of the return (read only for a lifetime learning credit student)"] [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = false → helper "Year parameter household.no (false)"]
+- person.edu_aoc_rules "Lines 23 to 26 allow the American opportunity credit for this student, the filers have TINs, and the institution's EIN is available" (Bool): Choose — [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = true → helper "For an eligible student, line 23 is No (the American opportunity credit was not claimed for 4 prior tax years), and lines 24 to 26, the TINs and the EIN allow the credit"] [helper "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" = false → helper "Year parameter edu.no (false)"]
+- f8863.ban_if_aoc "The American opportunity credit is barred, or needs Form 8862 and is not claimed (asked only when it can be figured; otherwise no)" (on f8863) (Bool): Choose — [helper "An American opportunity credit can be figured (line 4 is more than zero and some student passes lines 23 to 26)" = true → helper "An American opportunity credit after a denial or reduction, or within a ban"] [helper "An American opportunity credit can be figured (line 4 is more than zero and some student passes lines 23 to 26)" = false → helper "Year parameter household.no (false)"]
+- person.edu_student "An eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T (or an exception)" (Bool): Choose — [f8863 helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" = true → helper "With education expenses paid: this person was a student with qualified expenses, has a TIN by the due date and a Form 1098-T (or an exception)"] [f8863 helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" = false → helper "Year parameter edu.no (false)"]
+- person.edu_adj_sum "Add lines 2a, 2b and 2c" (NonNegDollars): Add helper "Adjusted Qualified Education Expenses Worksheet, line 2a", helper "Adjusted Qualified Education Expenses Worksheet, line 2b", and helper "Adjusted Qualified Education Expenses Worksheet, line 2c".
+- person.edu_over_if_adj "Adjustments that exceed one academic period's expenses, where adjusted qualified education expenses are above zero" (Bool): Choose — [helper "Adjusted qualified education expenses (worksheet line 3) above zero" = true → helper "An academic period whose tax-free assistance and refunds exceed its expenses paid to the institution"] [helper "Adjusted qualified education expenses (worksheet line 3) above zero" = false → helper "Year parameter edu.no (false)"]
+- person.edu_no "Year parameter edu.no (false)" (Bool): Enter false (edu.no).
+- person.edu_tin_missing "No SSN or ITIN issued by the due date of the return (read only for a lifetime learning credit student)" (Bool): helper "Do you have an SSN or ITIN issued on or before the due date of your return?" = false
+- person.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- person.edu_aoc23 "For an eligible student, line 23 is No (the American opportunity credit was not claimed for 4 prior tax years), and lines 24 to 26, the TINs and the EIN allow the credit" (Bool): Choose — [line 23 = false → helper "Line 24 is Yes (enrolled at least half-time), and lines 25 and 26, the TINs and the EIN allow the credit"] [line 23 = true → helper "Year parameter edu.no (false)"]
+- line 23 "Has the American opportunity credit been claimed for this student for any 4 prior tax years?" (a line of this form judged separately) (Bool): Input — Has the American opportunity credit been claimed (by you or anyone else) for this student for any 4 tax years before 2025?
+- f8863.aoc_possible "An American opportunity credit can be figured (line 4 is more than zero and some student passes lines 23 to 26)" (on f8863) (Bool): helper "Line 4 is more than zero (the form continues after line 4)" = true and helper "Number of students for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit" > 0 (a count)
+- f8863.ban "An American opportunity credit after a denial or reduction, or within a ban" (on f8863) (Bool): Input — Was your (or, on a joint return, your spouse's) American opportunity credit denied or reduced, for a reason other than a math or clerical error, for a tax year after 2015, so that Form 8862 is required (it is not, if since then the credit was claimed with Form 8862 on the return for a later year and allowed), or are you (or, on a joint return, your spouse) within 2 years of a final determination that a claim was due to reckless or intentional disregard of the rules, or within 10 years of one that it was due to fraud?
+- f8863.no "Year parameter household.no (false)" (on f8863) (Bool): Enter false (household.no).
+- f8863 line 4 "Subtract line 3 from line 2. If zero or less, stop; you can't take any education credit" (on f8863) (NonNegDollars): Subtract line 3 from line 2. If zero or less, enter -0-.
+- f8863.paid "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" (on f8863) (Bool): Input — Did anyone pay qualified education expenses in 2025 for you, your spouse if filing jointly, or a dependent you claim, as a student at a college, university, vocational school or other postsecondary school (tuition and required fees, or books, supplies and equipment needed for a course of study, wherever bought)?
+- person.edu_student_edu "With education expenses paid: this person was a student with qualified expenses, has a TIN by the due date and a Form 1098-T (or an exception)" (Bool): Choose — [helper "Qualified education expenses paid in 2025 for this person" = true → helper "A student with qualified expenses: an SSN or ITIN (or an ITIN applied for by the due date), and a Form 1098-T (or an exception)"] [helper "Qualified education expenses paid in 2025 for this person" = false → helper "Year parameter edu.no (false)"]
+- person.edu_a_this_year "Adjusted Qualified Education Expenses Worksheet, line 2a" (NonNegDollars): Input — Tax-free educational assistance received in 2025 that is allocable to the academic periods of the expenses entered for this student (periods beginning in 2025 or in the first 3 months of 2026): the tax-free part of scholarships and fellowship grants (including Pell grants; Form 1098-T box 5 may help), tax-free employer-provided educational assistance, veterans' educational assistance, and other tax-free educational assistance. Do not include wages, loans, gifts, inheritances, withdrawals from personal savings, emergency financial aid grants, or a scholarship the student includes in income (for you or your spouse, the amount on Schedule 1 line 8r); a scholarship or fellowship grant can be included in income only if its terms allow it to be used for expenses other than qualified education expenses (such as room and board), and never one provided by an Indian tribal government and excluded under the Tribal General Welfare Exclusion Act of 2014; zero if none
+- person.edu_a_next_year "Adjusted Qualified Education Expenses Worksheet, line 2b" (NonNegDollars): Input — Tax-free educational assistance received in 2026, before you file this return, that is allocable to an academic period of these 2025 expenses; zero if none
+- person.edu_refunds "Adjusted Qualified Education Expenses Worksheet, line 2c" (NonNegDollars): Input — Refunds of these 2025 qualified education expenses received in 2025, or in 2026 before you file this return; zero if none
+- person.edu_has_adj "Adjusted qualified education expenses (worksheet line 3) above zero" (Bool): helper "Adjusted Qualified Education Expenses Worksheet, line 3 for an eligible student: add lines 2a, 2b and 2c" > $0
+- person.edu_over "An academic period whose tax-free assistance and refunds exceed its expenses paid to the institution" (Bool): Input — Was there an academic period for which the tax-free educational assistance and refunds allocable to it (received in 2025, or in 2026 before you file) were more than that period's qualified education expenses paid in 2025 (tuition and required fees, and course materials, which for a student who can get the American opportunity credit are those needed for a course of study wherever bought, and otherwise those required to be paid to the institution)?
+- person.tin "Do you have an SSN or ITIN issued on or before the due date of your return?" (Bool): Input — Do you have an SSN or ITIN issued on or before the due date of your 2025 return (including extensions)? An ITIN that has expired counts only if it has been renewed by then (a renewal only applied for does not count here).
+- person.edu_aoc24 "Line 24 is Yes (enrolled at least half-time), and lines 25 and 26, the TINs and the EIN allow the credit" (Bool): Choose — [line 24 = true → helper "Line 25 is No (the first 4 years of postsecondary education were not completed before 2025), and line 26, the TINs and the EIN allow the credit"] [line 24 = false → helper "Year parameter edu.no (false)"]
+- f8863.show_after4 "Line 4 is more than zero (the form continues after line 4)" (on f8863) (Bool): helper "An education credit can be claimed on this return: not married filing separately, expenses paid, and neither you nor your spouse is claimed as a dependent" = true and line 4 > $0
+- f8863.aoc_rules_count "Number of students for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit" (on f8863) (Count): Add helper "Number of the students among you and your spouse for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit" and helper "Number of the students among your dependents for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit".
+- f8863 line 2 "Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse" (on f8863) (NonNegDollars): Enter single $90,000; mfj $180,000; mfs $90,000; hoh $90,000; qss $90,000 (edu.magi_limit).
+- f8863 line 3 "Enter the amount from Form 1040 or 1040-SR, line 11b" (on f8863) (Dollars): Enter the amount from f1040 line 11b.
+    refusal: when sa.excluded_income is true, cannot complete Form 8863, lines 3 and 14, with Form 2555, Form 4563 or excluded Puerto Rico income. With excluded foreign, American Samoa or Puerto Rico income, Form 8863 lines 3 and 14 add the excluded income back (Pub. 970); this tool does not prepare it.
+- person.edu "Qualified education expenses paid in 2025 for this person" (Bool): Input — Did anyone pay qualified education expenses in 2025 for this person as a student at an eligible educational institution (a college, university, vocational school, or other postsecondary school eligible for federal student aid), counting books, supplies and equipment needed for a course of study wherever they were bought?
+- person.edu_student_tin "A student with qualified expenses: an SSN or ITIN (or an ITIN applied for by the due date), and a Form 1098-T (or an exception)" (Bool): Choose — [helper "Do you have an SSN or ITIN issued on or before the due date of your return?" = true → helper "The student received a 2025 Form 1098-T from the institution, or an exception applies"] [helper "Do you have an SSN or ITIN issued on or before the due date of your return?" = false → helper "A student without an SSN or ITIN: an ITIN applied for by the due date, and a Form 1098-T (or an exception)"]
+- person.edu_aoc25 "Line 25 is No (the first 4 years of postsecondary education were not completed before 2025), and line 26, the TINs and the EIN allow the credit" (Bool): Choose — [line 25 = false → helper "Line 26 is No (no felony drug conviction), and the TINs and the EIN allow the credit"] [line 25 = true → helper "Year parameter edu.no (false)"]
+- line 24 "Was the student enrolled at least half-time for at least one academic period that began or is treated as having begun in 2025 at an eligible educational institution in a program leading toward a postsecondary degree, certificate, or other recognized postsecondary educational credential?" (a line of this form judged separately) (Bool): Input — Was the student enrolled at least half-time (Form 1098-T box 8) for at least one academic period that began in 2025, or in the first 3 months of 2026 if paid for in 2025, at an eligible educational institution, in a program leading toward a postsecondary degree, certificate or other recognized postsecondary educational credential?
+- line 26 "Was the student convicted, before the end of 2025, of a felony for possession or distribution of a controlled substance?" (a line of this form judged separately) (Bool): Input — Was the student convicted, before the end of 2025, of a federal or state felony for possession or distribution of a controlled substance?
+- f8863.eligible "An education credit can be claimed on this return: not married filing separately, expenses paid, and neither you nor your spouse is claimed as a dependent" (on f8863) (Bool): Choose — [household helper "Filing status married filing separately" = true → helper "Year parameter household.no (false)"] [household helper "Filing status married filing separately" = false → helper "On a return not filed as married filing separately: expenses paid, and neither you nor your spouse is claimed as a dependent"]
+- f8863.aoc_rules_people "Number of the students among you and your spouse for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit" (on f8863) (Count): Add person.one over every confirmed person entry for which helper "Lines 23 to 26 allow the American opportunity credit for this student, the filers have TINs, and the institution's EIN is available" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- f8863.aoc_rules_deps "Number of the students among your dependents for whom lines 23 to 26, the TINs and the EIN allow the American opportunity credit" (on f8863) (Count): Add dependent.one over every confirmed dependent entry for which helper "Lines 23 to 26 allow the American opportunity credit for this student, the filers have TINs, and the institution's EIN is available" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- sa.excluded_income "Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or exclude income from sources within Puerto Rico?" (on sa) (Bool): Input — Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or exclude income from sources within Puerto Rico?
+- person.edu_1098t "The student received a 2025 Form 1098-T from the institution, or an exception applies" (Bool): Input — Did the student receive a 2025 Form 1098-T from the educational institution? Answer yes also, if you can show the enrollment and the payments, when the institution was not required to furnish one (for example a qualified nonresident alien, expenses paid entirely with scholarships or under a formal billing arrangement, or only courses for which no academic credit is awarded), or when the institution did not furnish it and, after February 2, 2026, but before you file, you or the student requested it and you fully cooperated with the institution's efforts to gather the information needed to furnish it.
+- person.edu_student_itin "A student without an SSN or ITIN: an ITIN applied for by the due date, and a Form 1098-T (or an exception)" (Bool): Choose — [helper "If not, have you applied, or are you applying, for an ITIN, or for the renewal of your expired ITIN, on or before the due date of your return?" = true → helper "The student received a 2025 Form 1098-T from the institution, or an exception applies"] [helper "If not, have you applied, or are you applying, for an ITIN, or for the renewal of your expired ITIN, on or before the due date of your return?" = false → helper "Year parameter edu.no (false)"]
+- person.edu_aoc26 "Line 26 is No (no felony drug conviction), and the TINs and the EIN allow the credit" (Bool): Choose — [line 26 = false → helper "You, and your spouse if filing jointly, have a TIN, and the institution's EIN is available"] [line 26 = true → helper "Year parameter edu.no (false)"]
+- line 25 "Did the student complete the first 4 years of postsecondary education before 2025?" (a line of this form judged separately) (Bool): Input — Did the student complete the first 4 years of postsecondary education before 2025, as determined by the institution (4 years of academic credit, not counting credit awarded solely for proficiency examinations)?
+- household.mfs "Filing status married filing separately" (on household) (Bool): f1040 line Filing Status = 'mfs'
+- f8863.eligible_figured "On a return not filed as married filing separately: expenses paid, and neither you nor your spouse is claimed as a dependent" (on f8863) (Bool): Choose — [helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" = true → helper "Neither you nor your spouse is claimed as a dependent on another person's 2025 tax return"] [helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" = false → helper "Year parameter household.no (false)"]
+- person.one "One entry for this person" (Count): Enter 1 (person.one).
+- dependent.one "One person listed" (on dependent) (Count): Enter 1 (dependent.one).
+- person.itin_applied "If not, have you applied, or are you applying, for an ITIN, or for the renewal of your expired ITIN, on or before the due date of your return?" (Bool): Input — If you have neither (or your ITIN has expired and was not renewed), have you applied, or are you applying, for an ITIN, or for the renewal of your expired ITIN, on or before the due date of your 2025 return (including extensions)? Answer Yes if you are applying with this return, for example by filing Form W-7 with it.
+- person.edu_aoc_tin "You, and your spouse if filing jointly, have a TIN, and the institution's EIN is available" (Bool): Choose — [household helper "You, and your spouse if filing jointly, have an SSN or ITIN, or have applied for an ITIN" = true → helper "The institution's employer identification number (EIN) is available"] [household helper "You, and your spouse if filing jointly, have an SSN or ITIN, or have applied for an ITIN" = false → helper "Year parameter edu.no (false)"]
+- f8863.none_claimed "Neither you nor your spouse is claimed as a dependent on another person's 2025 tax return" (on f8863) (Bool): helper "Number of the people on the return (you, and your spouse if filing jointly) claimed as a dependent on another person's 2025 tax return" = 0 (a count)
+- household.all_tin "You, and your spouse if filing jointly, have an SSN or ITIN, or have applied for an ITIN" (on household) (Bool): helper "Number of people on the return with an SSN or ITIN, or who have applied for an ITIN" = helper "Number of people on the return (you, and your spouse if filing jointly)"
+- person.edu_ein "The institution's employer identification number (EIN) is available" (Bool): Input — Do you have the educational institution's employer identification number (EIN), from Form 1098-T or from the institution?
+- f8863.claimed_count "Number of the people on the return (you, and your spouse if filing jointly) claimed as a dependent on another person's 2025 tax return" (on f8863) (Count): Add person.one over every confirmed person entry for which helper "Are you claimed as a dependent on someone else's 2025 tax return?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- household.tin_count "Number of people on the return with an SSN or ITIN, or who have applied for an ITIN" (on household) (Count): Add person.one over every confirmed person entry for which helper "An SSN or ITIN, or applied for an ITIN" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- household.persons "Number of people on the return (you, and your spouse if filing jointly)" (on household) (Count): Add person.one over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- f1040 line 11b: "Amount from line 11a (adjusted gross income)"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 14 of 126, in reading order =====
+U.S. residents for the entire year if both of you are U.S. citizens or residents at the end of the year and either (or both) of you were a nonresident at the beginning of the year (the dual-status spouse(s)). You can only make this choice for 1 year, and it does not apply to any future years. If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. Also check the box and enter their name if you and your nonresident spouse made the choice to be treated as residents in a prior year and the choice remains in effect.
+To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. To find out what information must be included in the statement, as well as more information on these choices, see Nonresident Spouse Treated as a Resident for nonresident aliens and Choosing Resident Alien Status for dual-status aliens in Pub. 519.
+!
+CAUTION
+Married Filing Separately
+Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return. Enter your spouse’s name in the entry space. Be sure to enter your spouse’s SSN or ITIN in the space for spouse’s SSN on Form 1040 or 1040-SR. If your spouse doesn’t have and isn’t required to have an SSN or ITIN, enter “NRA” in the entry space.
+For electronic filing, enter the spouse’s name or “NRA” if the spouse doesn’t have an SSN or ITIN in the entry space.
+If you are married and file a separate return, you generally report only your own income, deductions, and credits. Generally, you are responsible only for the tax on your own income. Different rules apply to people in community property states; see Pub. 555.
+However, you will usually pay more tax than if you use another filing status for which you qualify. Also, if you file a
+separate return, you can’t take the deduction for qualified tips, the deduction for qualified overtime, the enhanced senior deduction, the student loan interest deduction, or the education credits, and you will only be able to take the earned income credit and child and dependent care credit in very limited circumstances. You also can’t take the standard deduction if your spouse itemizes deductions. For situations when you might want to file separately, see Joint and several tax liability, earlier.
+You may be able to file as head
+of household if you had a child
+TIP
+living with you and you lived apart from your spouse during the last 6 months of 2025. See Married persons who live apart, later.
+Head of Household
+You can check the “Head of household” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are unmarried and provide a home for certain other persons. You are considered unmarried for this purpose if any of the following applies. • You were legally separated according to your state law under a decree of divorce or separate maintenance at the end of 2025. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married. • You are married but lived apart from your spouse for the last 6 months of 2025 and you meet the other rules under Married persons who live apart, later. • You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made. See Nonresident aliens and dual-status aliens, earlier. Check the “Head of household” box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent, except under a multiple support agreement (see Who Qualifies as Your Dependent, later). Your parent didn’t have to live with you.
+Test 2. You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year (if half or less, see Exception to time lived with you, later). 1. Any person whom you can claim as a dependent. But don’t include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later; b. Any person who is your dependent only because the person lived with you for all of 2025; or c. Any person you claimed as a dependent under a multiple support agreement. See Who Qualifies as Your Dependent, later. 2. Your unmarried qualifying child who isn’t your dependent. 3. Your married qualifying child who isn’t your dependent only because you can be claimed as a dependent on someone else’s 2025 return. 4. Your qualifying child who, even though you are the custodial parent, isn’t your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later. If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.
+Qualifying child. To find out if someone is your qualifying child, see Step 1 under Who Qualifies as Your Dependent, later. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a
+14
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 17 of 126, in reading order =====
+Who Qualifies as Your Dependent
+Dependents, Qualifying Child for Child Tax Credit, and Credit for Other Dependents
+Follow the steps in the following flowchart to find out if a person qualifies as your dependent and to find out if your dependent qualifies you to take the child tax credit or the credit for other dependents. If you have more than four dependents, check the box under Dependents on page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section.
+The dependents you claim are those you list by name and SSN in the Dependents section on Form 1040 or 1040-SR.
+TIP
+Before you begin. See the definition of Social security number, later. If you want to claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return (including extensions). If you want to claim the credit for other dependents, you, and your spouse if filing jointly, must have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions).
+Do You Have a Qualifying Child?
+Step 1
+A qualifying child is your...
+Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother, half sister, or a descendant of any of them (for example, your grandchild, niece, or nephew)
+AND
+was ...
+Under age 19 at the end of 2025 and younger than you (or your spouse if filing jointly)
+or
+Under age 24 at the end of 2025, a full-time student (defined later), and younger than you (or your spouse if filing jointly). If the child is a full-time student, check the “Full-time student” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR
+or Any age and permanently and totally disabled (defined later). If the child is permanently and totally disabled, check the “Permanently and totally disabled” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+AND
+Who didn't provide over half of their own support for 2025 (see Pub. 501)
+AND
+Who isn't filing a joint return for 2025 or is filing a joint return for 2025 only to claim a refund of withheld income tax or estimated tax paid (see Pub. 501 for details and examples)
+AND
+Who lived with you for more than half of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. If the child lived with you for more than half of 2025, check the “Yes” box (box (a)) on row (5) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+If the child meets the conditions to be a qualifying child of any other person (other than your spouse if filing jointly) for 2025, see Qualifying child of more than one person, later.
+!
+CAUTION
+1. Do you have a child who meets the conditions to be your qualifying child? Yes. Go to Step 2. No. Go to Step 4.
+17
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 19 of 126, in reading order =====
+Is Your Qualifying Relative Your Dependent?
+Step 4
+A qualifying relative is your...
+Son, daughter, stepchild, foster child, or a descendant of any of them (for example, your grandchild)
+or
+Brother, sister, half brother, half sister, or a son or daughter of any of them (for example, your niece or nephew)
+or
+Father, mother, or an ancestor or sibling of either of them (for example, your grandmother, grandfather, aunt, or uncle)
+or
+Stepbrother, stepsister, stepfather, stepmother, son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law
+or
+Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law. If the person didn’t live with you for the required time, see Exception to time lived with you, later.
+AND
+Who wasn’t a qualifying child (see Step 1) of any taxpayer for 2025. For this purpose, a person isn’t a taxpayer if the person isn’t required to file a U.S. income tax return and either doesn’t file such a return or files only to get a refund of withheld income tax or estimated tax paid. See Pub. 501 for details and examples.
+AND
+Who had gross income of less than $5,200 in 2025. If the person was permanently and totally disabled, see Exception to gross income test, later.
+AND
+For whom you provided over half of the person’s support in 2025. But see Children of divorced or separated parents, Multiple support agreements, and Kidnapped child, later.
+1. Does any person meet the conditions to be your qualifying relative? Yes. Continue No. STOP
+䊲
+2. Was your qualifying relative a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? (See Pub. 519 for the definition of a U.S. national or U.S. resident alien. If your qualifying relative was adopted, see Exception to citizen test, later.) Yes. Continue No. STOP
+䊲
+You can’t claim this person as a dependent.
+3. Was your qualifying relative married? Yes. See Married No. Continue person, later. 䊲
+4. Are you filing a joint return for 2025? Yes. You can claim No. Continue this person as a 䊲 dependent. Complete rows (1) through (4), (5) (a), and (6) of the Dependents section on page 1 of Form 1040 or 1040-SR. Then, go to Step 5.
+5. Could you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”) No. You can claim this Yes. STOP person as a dependent. You can’t claim any Complete rows (1) dependents. Complete through (4), (5)(a), and the rest of Form 1040 or (6) of the Dependents 1040-SR and any section on page 1 of applicable schedules. Form 1040 or 1040-SR. Then, go to Step 5.
+Does Your Qualifying Relative Qualify You for the Credit for Other Dependents?
+Step 5
+1. Did you, and your spouse if filing a joint return, have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions)? (Answer “Yes” if you are applying for an ITIN on or before the return due date (including extensions).) Yes. Continue No. STOP
+䊲
+You can’t claim the credit for other dependents.
+2. Did your qualifying relative have an SSN, ITIN, or ATIN issued on or before the due date of your 2025 return (including extensions)? (Answer “Yes” if you are applying for an ITIN or ATIN for the qualifying relative on or before the return due date (including extensions).) Yes. Continue No. STOP
+䊲
+You can’t claim the credit for other dependents for this qualifying relative.
+3. Was your qualifying relative a U.S. citizen, U.S. national, or U.S. resident alien? (See Pub. 519 for the definition of a
+19
+Need more information or forms? Visit IRS.gov.
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 20 of 35, in reading order =====
+amounts for other types of plans. See the example for reporting elective deferrals under a section 401(k) plan, later. The amount reported as elective deferrals and designated Roth contributions is only the part of the employee's salary (or other compensation) that they did not receive because of the deferrals or designated Roth contributions. Only elective deferrals and designated Roth contributions should be reported in box 12 for all coded plans; except, when using code G for section 457(b) plans, include both elective and nonelective deferrals. For employees who were 50 years of age or older at any time during the year and made elective deferral and/or designated Roth “catch-up” contributions, report the elective deferrals and the elective deferral “catch-up” contributions as a single sum in box 12 using the appropriate code and the designated Roth contributions and designated Roth “catch-up” contributions as a single sum in box 12 using the appropriate code.
+If any elective deferrals, salary reduction amounts,
+or nonelective contributions under a section
+TIP
+457(b) plan during the year are make-up amounts under the Uniformed Services Employment and Reemployment Rights Act of 1994 (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount. For example, elective deferrals of $2,250 for 2023 and $1,250 for 2024 under USERRA under a section 401(k) plan are reported in box 12 as follows.
+D 23 2250.00, D 24 1250.00. A 2025 contribution of $7,000 does not require a year designation; enter it as D 7000.00. Report the code (and year for prior-year USERRA contributions) to the left of the vertical line in boxes 12a through 12d. The following are not elective deferrals and may be reported in box 14, but not in box 12. • Nonelective employer contributions made on behalf of an employee. • After-tax contributions that are not designated Roth contributions, such as voluntary contributions to a pension plan that are deducted from an employee's pay. See the box 12 instructions for Code AA—Designated Roth contributions under a section 401(k) plan, Code BB—Designated Roth contributions under a section 403(b) plan, and Code EE—Designated Roth contributions under a governmental section 457(b) plan for reporting designated Roth contributions. • Required employee contributions. • Employer matching contributions. Code D—Elective deferrals under a section 401(k) cash or deferred arrangement (plan). Also show deferrals under a SIMPLE retirement account that is part of a section 401(k) arrangement.
+Example of reporting excess elective deferrals and designated Roth contributions under a section 401(k) plan. For 2025, Alex (age 45) elected to defer $26,500 under a section 401(k) plan. Alex also made a designated Roth contribution to the plan of $1,000, and made a voluntary (non-Roth) after-tax contribution of $600. In addition, the employer, on Alex's behalf, made a
+qualified nonelective contribution of $2,000 to the plan and a nonelective profit-sharing employer contribution of $3,000. Even though the 2025 limit for elective deferrals and designated Roth contributions is $23,500, Alex's total elective deferral amount of $26,500 is reported in box 12 with code D (D 26500.00). The designated Roth contribution is reported in box 12 with code AA (AA 1000.00). The employer must separately report the actual amounts of $26,500 and $1,000 in box 12 with the appropriate codes. The amount deferred in excess of the limit is not reported in box 1. The return of excess elective deferrals and excess designated Roth contributions, including earnings on both, is reported on Form 1099-R. The $600 voluntary after-tax contribution may be reported in box 14 (this is optional) but not in box 12. The $2,000 qualified nonelective contribution and the $3,000 nonelective profit-sharing employer contribution are not required to be reported on Form W-2, but may be reported in box 14. Check the “Retirement plan” box in box 13. Code E—Elective deferrals under a section 403(b) salary reduction agreement. Code F—Elective deferrals under a section 408(k) (6) salary reduction SEP (this includes elective deferrals made to a Roth SEP IRA). Code G—Elective deferrals and employer contributions (including nonelective deferrals) to any governmental or nongovernmental section 457(b) deferred compensation plan. Do not report either section 457(b) or section 457(f) amounts that are subject to a substantial risk of forfeiture. Code H—Elective deferrals under section 501(c) (18)(D) tax-exempt organization plan. Be sure to include this amount in box 1 as wages. The employee will deduct the amount on their Form 1040 or 1040-SR. Code J—Nontaxable sick pay. Show any sick pay that was paid by a third party and was not includible in income (and not shown in boxes 1, 3, and 5) because the employee contributed to the sick pay plan. Do not include nontaxable disability payments made directly by a state. Code K—20% excise tax on excess golden parachute payments (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). If you made excess golden parachute payments to certain key corporate employees, report the 20% excise tax on these payments. If the excess payments are considered to be wages, report the 20% excise tax withheld as income tax withheld in box 2. Code L—Substantiated employee business expense reimbursements. Use this code only if you reimbursed your employee for employee business expenses using a per diem or mileage allowance and the amount that you reimbursed exceeds the amount treated as substantiated under IRS rules. See Employee business expense reimbursements. Report in box 12 only the amount treated as substantiated (such as the nontaxable part). Include in boxes 1, 3 (up to the social security wage base), and 5 the part of the reimbursement that is more than the amount treated as substantiated. Report the unsubstantiated amounts in box 14 if you are a railroad employer.
+20
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== i8863 (2025) page 1 of 9, in reading order =====
+2025
+Instructions for Form 8863
+Education Credits (American Opportunity and Lifetime Learning Credits)
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8863 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form8863.
+Reminders
+Limits on modified adjusted gross income (MAGI). The lifetime learning credit and the American opportunity credit MAGI limits are $180,000 if you’re married filing jointly ($90,000 if you’re filing single, head of household, or qualifying surviving spouse). See Table 1 and the instructions for line 3 or line 14.
+Form 1098-T requirement. To be eligible to claim the American opportunity credit or the lifetime learning credit, the law requires a taxpayer (or a dependent) to have received Form 1098-T, Tuition Statement, from an eligible educational institution, whether domestic or foreign. However, you may claim one of these education benefits if the student doesn’t receive a Form 1098-T because the student’s educational institution isn’t required to furnish a Form 1098-T to the student under existing rules (for example, if the student is a qualified nonresident alien, has certain qualified education expenses paid entirely with scholarships, has certain qualified education expenses paid under a formal billing arrangement, or is enrolled only in courses for which no academic credit is awarded). If a student’s educational institution isn’t required to provide a Form 1098-T to the student, you may claim one of these education benefits without a Form 1098-T if you otherwise qualify, can demonstrate that you (or a dependent) were enrolled at an eligible educational institution, and can substantiate the payment of qualified tuition and related expenses. You may also claim one of these educational benefits if the student attended an eligible educational institution required to furnish Form 1098-T but the student doesn’t receive Form 1098-T before you file your tax return (for example, if the institution is otherwise required to furnish the Form 1098-T and doesn’t furnish it or refuses to do so) and you take the following required steps: After January 31, 2026, but before you file the return, you or the student must request that the educational institution furnish a Form 1098-T. You must fully cooperate with the educational institution’s efforts to gather the information needed to furnish the Form 1098-T. You must also otherwise qualify for the benefit, be able to demonstrate that you (or a dependent) were enrolled at an eligible
+educational institution, and substantiate the payment of qualified tuition and related expenses. The amount of qualified tuition and related expenses reported on Form 1098-T may not reflect the total amount of the qualified tuition and related expenses paid during the year for which you may claim an education tax credit. You may include qualified tuition and related expenses that are not reported on Form 1098-T when claiming one of the related credits if you can substantiate payment of these expenses. You may not include expenses paid on the Form 1098-T that have been paid by qualified scholarships, including those that were not processed by the universities.
+Caution: To claim the American opportunity credit, you must provide the educational institution’s employer identification number (EIN) on your Form 8863. You should be able to get this information from Form 1098-T or the educational institution.
+Ban on claiming the American opportunity credit. If you claim the American opportunity credit even though you’re not eligible, you may be banned from claiming the credit depending on your conduct. See the Caution statement under American Opportunity Credit, later.
+Taxpayer identification number (TIN) needed by due date of return. If you haven’t been issued a TIN by the due date of your 2025 return (including extensions), you can’t claim the American opportunity credit on either your original or an amended 2025 return. Also, the American opportunity credit isn’t allowed on either your original or an amended 2025 return for a student who hasn’t been issued a TIN by the due date of your 2025 return (including extensions).
+Form 8862 may be required. If your American opportunity credit was denied or reduced for any reason other than a math or clerical error for any tax year beginning after 2015, you must attach a completed Form 8862, Information To Claim Certain Credits After Disallowance, to your tax return for the next tax year for which you claim the credit. See Form 8862 and its instructions for details.
+General Instructions
+Purpose of Form
+Use Form 8863 to figure and claim your education credits, which are based on adjusted qualified education expenses paid to an eligible educational institution (postsecondary). For 2025, there are two education credits. • The American opportunity credit, part of which may be refundable. • The lifetime learning credit, which is nonrefundable.
+Instructions for Form 8863 (2025) Catalog Number 53002G
+Sep 16, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8863 (2025) page 2 of 9, as laid out =====
+   A refundable credit can give you a refund when the                Both of these credits have different rules that can affect
+credit is more than the tax you owe, even if you aren’t           your eligibility to claim a specific credit. These differences
+required to file a tax return. A nonrefundable credit can         are shown in Table 1.
+reduce your tax, but any excess isn’t refunded to you.
+Table 1. Comparison of Education Credits for 2025
+           Caution: You can claim both the American opportunity credit and the lifetime learning credit on the same
+           return, but not for the same student.
+
+                            American opportunity credit                     Lifetime learning credit
+ Maximum credit             Up to $2,500 credit per eligible student        Up to $2,000 credit per return
+ Limit on modified          $180,000 if married filing jointly;             $180,000 if married filing jointly;
+ adjusted gross             $90,000 if single, head of household, or        $90,000 if single, head of household, or
+ income (MAGI)              qualifying surviving spouse                     qualifying surviving spouse
+ Refundable or              40% of credit may be refundable; the rest is    Nonrefundable—credit limited to the amount
+ nonrefundable              nonrefundable                                   of tax you must pay on your taxable income
+ Number of years of         Available ONLY if the student had not           Available for all years of postsecondary
+ postsecondary              completed the first 4 years of postsecondary education and for courses to acquire or
+ education                  education before 2025                           improve job skills
+ Number of tax years        Available ONLY for 4 tax years per eligible     Available for an unlimited number of tax years
+ credit available           student
+ Type of program            Student must be pursuing a program leading Student doesn’t need to be pursuing a
+ required                   to a degree or other recognized education       program leading to a degree or other
+                            credential                                      recognized education credential
+ Number of courses          Student must be enrolled at least half-time for Available for one or more courses
+                            at least one academic period beginning
+                            during 2025 (or the first 3 months of 2026 if
+                            the qualified expenses were paid in 2025)
+ Felony drug                As of the end of 2025, the student had not      Felony drug convictions don’t make the
+ conviction                 been convicted of a felony for possessing or    student ineligible
+                            distributing a controlled substance
+ Qualified expenses         Tuition, required enrollment fees, and course Tuition and required enrollment fees
+                            materials that the student needs for a course (including amounts required to be paid to the
+                            of study whether or not the materials are       institution for course-related books, supplies,
+                            bought at the educational institution as a      and equipment)
+                            condition of enrollment or attendance
+ Payments for               Payments made in 2025 for academic periods beginning in 2025 or beginning in the first 3
+ academic periods           months of 2026
+ TIN needed by filing       Filers and students must have been issued a Students must have been issued a TIN by the
+ due date                   TIN by the due date of their 2025 return        due date of their 2025 return (including
+                            (including extensions)                          extensions)
+ Educational                You must provide the educational institution’s Educational institution’s employer
+ institution’s EIN          employer identification number (EIN) on your identification number (EIN) is not required on
+                            Form 8863                                       your Form 8863
+
+
+Who Can Claim an Education Credit                                 Who can claim a dependent’s expenses. If a student is
+You may be able to claim an education credit if you, your         claimed as a dependent on another person’s tax return, all
+spouse, or a dependent you claim on your tax return was a         qualified education expenses of the student are treated as
+student enrolled at or attending an eligible educational          having been paid by that person. Therefore, only that
+institution. For 2025, the credits are based on the amount        person can claim an education credit for the student. If a
+of adjusted qualified education expenses paid for the             student isn’t claimed as a dependent on another person’s
+student in 2025 for academic periods beginning in 2025 or         tax return, only the student can claim the credit.
+beginning in the first 3 months of 2026.                          Expenses paid by a third party. Qualified education
+Academic period. An academic period is any quarter,               expenses paid on behalf of the student by someone other
+semester, trimester, or any other period of study as              than the student (such as a relative) are treated as paid by
+reasonably determined by an eligible educational                  the student. However, qualified education expenses paid
+institution. If an eligible educational institution uses credit   (or treated as paid) by a student who is claimed as a
+hours or clock hours and doesn’t have academic terms,             dependent on your tax return are treated as paid by you.
+each payment period may be treated as an academic                 Therefore, you’re treated as having paid expenses that
+period. For details, see Academic period in chapters 2            were paid by the third party. For more information and an
+and 3 of Pub. 970.
+
+2                                                                                            Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 3 of 9, in reading order =====
+example, see Who Can Claim a Dependent’s Expenses in Pub. 970, chapters 2 and 3.
+Who cannot claim a credit. You cannot claim an education credit on a 2025 tax return if any of the following apply. 1. You’re claimed as a dependent on another person’s tax return, such as your parent’s return. 2. Your filing status is married filing separately. 3. You (or your spouse) were a nonresident alien for any part of 2025 and didn’t elect to be treated as a resident alien for tax purposes. 4. Your MAGI is $180,000 or more if married filing jointly; or $90,000 or more if single, head of household, or qualifying surviving spouse with dependent child. 5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).
+Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b. However, if you’re filing Form 2555, Foreign Earned Income; or Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa; or are excluding income from Puerto Rico, add to the amount on your Form 1040 or 1040-SR, line 11b, the amount of income you excluded. For details, see Pub. 970.
+American Opportunity Credit
+Caution: Don’t claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud. If you disagree with the final determination, see the Instructions for Form 8862. You may be able to claim a credit of up to $2,500 for adjusted qualified education expenses (defined later) paid for each student who qualifies for the American opportunity credit. This credit equals 100% of the first $2,000 and 25% of the next $2,000 of adjusted qualified education expenses paid for each eligible student. The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).
+Tip: If you can choose between using a student’s adjusted qualified education expenses for the American opportunity credit or the lifetime learning credit, the American opportunity credit will always be greater than the lifetime learning credit.
+Student qualifications. Generally, you can claim the American opportunity credit for a student on a 2025 tax return only if all of the following seven requirements are met. 1. As of the beginning of 2025, the student had not completed the first 4 years of postsecondary education (generally, the freshman through senior years of college), as determined by the eligible educational institution. For this purpose, don’t include academic credit awarded solely because of the student’s performance on proficiency examinations.
+2. The American opportunity credit has not been claimed (by you or anyone else) for this student for any 4 tax years before 2025. If the American opportunity credit has been claimed for this student for any 3 or fewer tax years before 2025, this requirement is met.
+Example 1. Sharon was eligible for the American opportunity credit for 2019, 2020, 2022, and 2024. Sharon’s parents claimed the American opportunity credit for her on their 2019, 2020, and 2022 tax returns. Sharon claimed the American opportunity credit on her own 2024 tax return. The American opportunity credit has been claimed for Sharon for 4 tax years before 2025. Therefore, the American opportunity credit cannot be claimed for Sharon for 2025. If Sharon files Form 8863 for 2025, she would check “Yes” for Part III, line 23, and would be eligible to claim only the lifetime learning credit if she meets all other requirements.
+Example 2. Wilbert was eligible for the American opportunity credit for 2021, 2022, 2023, and 2025. Wilbert’s parents claimed the American opportunity credit for Wilbert on their tax returns for 2021, 2022, and 2023. No one claimed an American opportunity credit for Wilbert for any other tax year. The American opportunity credit has been claimed for Wilbert for only 3 tax years before 2025. Therefore, Wilbert meets the second requirement to be eligible for the American opportunity credit. If Wilbert files Form 8863 for 2025, he would check “No” for Part III, line 23. If Wilbert meets all of the other requirements, he is eligible for the American opportunity credit. 3. For at least one academic period beginning or treated as beginning (see next) in 2025, the student both: a. Was enrolled in a program that leads to a degree, certificate, or other recognized educational credential; and b. Carried at least one-half the normal full-time workload for his or her course of study. The standard for what is half of the normal full-time workload is determined by each eligible educational institution. However, the standard may not be lower than any of those established by the U.S. Department of Education under the Higher Education Act of 1965. For 2025, you must treat an academic period beginning in the first 3 months of 2026 as if it began in 2025 if qualified education expenses for the student were paid in 2025 for that academic period. See Prepaid Expenses, later.
+Example. You enroll on a full-time basis in a degree program for the 2026 spring semester, which begins in January 2026. You pay your tuition for the 2026 spring semester in December 2025. Because the tuition you paid in 2025 relates to an academic period that begins in the first 3 months of 2026, your eligibility to claim an American opportunity credit in 2025 is determined as if the 2026 spring semester began in 2025. Therefore, you satisfy this third requirement. 4. As of the end of 2025, the student had not been convicted of a federal or state felony for possessing or distributing a controlled substance. 5. Filers and students must have been issued a TIN by the due date of their 2025 return (including extensions).
+3
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 4 of 9, in reading order =====
+6. The student received Form 1098-T from the educational institution for 2025 or you followed the procedures under Form 1098-T requirement, earlier. 7. You must provide the educational institution’s employer identification number (EIN) on your Form 8863.
+Tip: If the requirements above aren’t met for any student, you cannot claim the American opportunity credit for that student. You may be able to claim the lifetime learning credit for part or all of that student’s qualified education expenses instead if certain requirements are met.
+Lifetime Learning Credit
+The lifetime learning credit equals 20% of adjusted qualified education expenses (defined later), up to a maximum of $10,000 of adjusted qualified education expenses per return. Therefore, the maximum lifetime learning credit you can claim on your return for the year is $2,000, regardless of the number of students for whom you paid qualified education expenses. The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).
+Caution: You cannot claim the lifetime learning credit for any student if you claim the American opportunity credit for that student for the same tax year.
+Qualified Education Expenses
+Generally, qualified education expenses are amounts paid in 2025 for tuition and fees required for the student’s enrollment or attendance at an eligible educational institution. It doesn’t matter whether the expenses were paid in cash, by check, by credit or debit card, or with borrowed funds.
+For course-related books, supplies, and equipment, only certain expenses qualify. • American opportunity credit: Qualified education expenses include amounts paid for tuition, fees, and course materials, which include books, supplies, and equipment needed for a course of study, whether or not the materials are purchased from the educational institution as a condition of enrollment or attendance. • Lifetime learning credit: Qualified education expenses include amounts paid for books, supplies, and equipment only if required to be paid to the institution as a condition of enrollment or attendance.
+Qualified education expenses include nonacademic fees, such as student activity fees, athletic fees, or other expenses unrelated to the academic course of instruction, only if the fee must be paid to the institution as a condition of enrollment or attendance. However, fees for personal expenses (described below) are never qualified education expenses.
+Qualified education expenses don’t include amounts paid for the following. • Personal expenses. This means room and board, insurance, medical expenses (including student health fees), transportation, and other similar personal, living, or family expenses.
+• Any course or other education involving sports, games, or hobbies, or any noncredit course, unless such course or other education is part of the student’s degree program or (for the lifetime learning credit only) helps the student acquire or improve job skills.
+You may receive Form 1098-T from the institution reporting payments received in 2025 (box 1). However, the amount in box 1 of Form 1098-T may be different from the amount you paid (or are treated as having paid). In completing Form 8863, use only the amounts you actually paid (plus any amounts you’re treated as having paid) in 2025 (reduced, as necessary, as described under Adjusted Qualified Education Expenses, later). See chapters 2 and 3 of Pub. 970 for more information on Form 1098-T.
+Qualified education expenses paid on behalf of the student by someone other than the student (such as a relative) are treated as paid by the student. Qualified education expenses paid (or treated as paid) by a student who is claimed as a dependent on your tax return are treated as paid by you.
+If you or the student takes a deduction for higher education expenses, such as on Schedule C (Form 1040), you cannot use those same expenses in your qualified education expenses when figuring your education credits.
+Caution: Any qualified expenses used to figure the education credits cannot be taken into account in determining the amount of a distribution from a Coverdell ESA or a qualified tuition program (section 529 plan) that is excluded from gross income. See Pub. 970, chapters 6 and 7, for more information.
+Prepaid Expenses
+Qualified education expenses paid in 2025 for an academic period that begins in the first 3 months of 2026 can be used in figuring an education credit for 2025 only. For example, if you pay $2,000 in December 2025 for qualified tuition for the 2026 winter quarter that begins in January 2026, you can use that $2,000 in figuring an education credit for 2025 only (if you meet all the other requirements).
+Caution: You cannot use any amount you paid in 2024 or 2026 to figure the qualified education expenses you use to figure your 2025 education credit(s).
+Adjusted Qualified Education Expenses
+For each student, reduce the qualified education expenses paid in 2025 by or on behalf of that student under the following rules. The result is the amount of adjusted qualified education expenses for each student.
+Tax-free educational assistance. For tax-free educational assistance received in 2025, reduce the qualified education expenses for each academic period by the amount of tax-free educational assistance allocable to that academic period. See Academic period, earlier. Tax-free educational assistance includes: 1. The tax-free part of any scholarship or fellowship grant (including Pell grants);
+4
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 5 of 9, in reading order =====
+2. The tax-free part of any employer-provided educational assistance; 3. Veterans’ educational assistance; and 4. Any other educational assistance that is excludable from gross income (tax free), other than as a gift, bequest, devise, or inheritance.
+Tip: You may be able to increase the combined value of an education credit if the student includes some or all of a scholarship or fellowship grant in income in the year it is received. Generally, any scholarship or fellowship grant is treated as tax-free educational assistance. However, a scholarship or fellowship grant isn’t treated as tax-free educational assistance to the extent the student includes it in gross income (the student may or may not be required to file a tax return) for the year the scholarship or fellowship grant is received and either: • The scholarship or fellowship grant (or any part of it) must be applied (by its terms) to expenses (such as room and board) other than qualified education expenses, or • The scholarship or fellowship grant (or any part of it) may be applied (by its terms) to expenses (such as room and board) other than qualified education expenses.
+Caution: A student cannot choose to include in income a scholarship or fellowship grant provided by an Indian tribal government that is excluded from income under the Tribal General Welfare Exclusion Act of 2014 or benefits provided by an educational program described in section 5.02(2)(b)(ii) of Revenue Procedure 2014-35, available at IRS.gov/irb/2014-26_IRB#RP-2014-35.
+Coordination with Pell grants and other scholarships or fellowship grants. You may be able to increase an education credit and reduce your total tax or increase your tax refund if the student (you, your spouse, or your dependent) chooses to include all or part of certain scholarships or fellowship grants in income. The scholarship or fellowship grant must be one that may qualify as a tax-free scholarship under the rules discussed in chapter 1 of Pub. 970. Also, the scholarship or fellowship grant must be one that may (by its terms) be used for expenses other than qualified education expenses (such as room and board). The fact that the educational institution applies the scholarship or fellowship grant to qualified education expenses (such as tuition and related fees) doesn’t prevent the student from choosing to apply certain scholarships or fellowship grants to other expenses (such as room and board). By choosing to do so, the student will include the part applied to other expenses (such as room and board) in gross income and may be required to file a tax return. However, this allows payments made in cash, by check, by credit or debit card, or with borrowed funds, such as a student loan, to be applied to qualified education expenses. These payments, unlike certain scholarships or fellowship grants, won’t reduce the qualified education expenses available to figure an education credit. The result is generally a larger education credit that reduces your total tax or increases your tax refund.
+Example 1. Last year, your child graduated from high school and enrolled in college for the fall semester. You and your child meet all other requirements to claim the American opportunity credit, and you need to determine adjusted qualified education expenses to figure the credit. Your child has $5,000 of qualified education expenses and $4,000 of room and board. Your child received a $5,000 Pell grant and took out a $2,750 student loan to pay these expenses. You paid the remaining $1,250. The Pell grant by its terms may be used for any of these expenses. If you and your child choose to apply the Pell grant to the qualified education expenses, it will qualify as a tax-free scholarship under the rules discussed in chapter 1 of Pub. 970. Your child won’t include any part of the Pell grant in gross income. After reducing qualified education expenses by the tax-free scholarship, you will have $0 ($5,000 − $5,000) of adjusted qualified education expenses available to figure your credit. Your credit will be $0.
+Example 2. The facts are the same as in Example 1. If, unlike in Example 1, you and your child choose to apply only $1,000 of the Pell grant to the qualified education expenses and to apply the remaining $4,000 to room and board, only $1,000 will qualify as a tax-free scholarship. Your child will include the $4,000 applied to room and board in gross income, and it will be treated as earned income for purposes of determining whether your child is required to file a tax return. If the $4,000 is your child’s only income, your child won’t be required to file a tax return. After reducing qualified education expenses by the tax-free scholarship, you will have $4,000 ($5,000 − $1,000) of adjusted qualified education expenses available to figure your credit. Your refundable American opportunity credit will be $1,000. Your nonrefundable credit may be as much as $1,500, but depends on your tax liability. If you’re not otherwise required to file a tax return, you should file to get a refund of your $1,000 refundable credit, but your tax liability and nonrefundable credit will be $0.
+Note: The result may be different if your child has other income or if you’re the student. If you’re the student and you claim the earned income credit, choosing not to apply a Pell grant to qualified education expenses may decrease your earned income credit at certain income levels by increasing your adjusted gross income. For details and more examples, see Pub. 970.
+Tip: Unlike a scholarship or fellowship grant, a tax-free distribution from a Coverdell ESA or qualified tuition program (section 529 plan) can be applied to either qualified education expenses or certain other expenses (such as room and board) without creating a tax liability for the student. An education credit can be claimed in the same year the beneficiary takes a tax-free distribution from a Coverdell ESA or qualified tuition program, as long as the same expenses aren’t used for both benefits. For details, see Pub. 970, chapters 6 and 7.
+Tax-free educational assistance treated as a refund. Some tax-free educational assistance received after 2025
+5
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 8 of 9, in reading order =====
+Line 14
+Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b. However, if you’re filing Form 2555, or Form 4563, or are excluding income from Puerto Rico, you must include on line 14 the amount of income you excluded. For details, see Pub. 970.
+Line 18
+Enter the amount from line 18 on the Credit Limit Worksheet, line 1, later.
+Line 19
+Enter the amount from line 7 of the Credit Limit Worksheet here and on Schedule 3 (Form 1040), line 3.
+Credit Limit Worksheet Complete this worksheet to figure the amount to enter on line 19. 1. Enter the amount from Form 8863, line 18 . . . . . . . . . . . . . . . . . . . . 1. 2. Enter the amount from Form 8863, line 9 . . . . . . . . . . . . . . . . . . . . . . 2. 3. Add lines 1 and 2 . . . . . . . . . . . . 3.
+4. Enter the amount from Form 1040 or 1040-SR, line 18 . . . . . . . . . . 5. Enter the total of your credits from Schedule 3 (Form 1040), lines 1, 2, 6d, and 6l . . . . . . . . . . . . . . . . . . 6. Subtract line 5 from line 4 . . . . . .
+4.
+5.
+6.
+7. Enter the smaller of line 3 or line 6 here and on Form 8863, line 19 . . . . . . . . . . . . . . . . . . . .
+7.
+Caution: You must complete Part III for each student for whom you’re claiming either the American opportunity credit or lifetime learning credit before you complete either Part I or Part II. Use additional copies of page 2 as needed for each student.
+Part III—Student and Educational Institution Information
+Line 20
+Enter the student’s name as shown on page 1 of your tax return.
+Line 21
+Enter the student’s social security number (or other TIN, if applicable) as shown on page 1 of your tax return.
+Line 22
+If the student attended only one educational institution, enter the information about the institution and answer the questions about Form 1098-T in column (a). If the student attended a second educational institution, enter the information and answers for the second educational institution in column (b). If the student attended more than
+two educational institutions, attach an additional page 2 completed only through line 22.
+If the educational institution has a foreign address, enter the foreign address here and don’t abbreviate the country name. Follow the country’s practice for entering the postal code and name of the province, county, or state.
+The educational institution’s EIN must be provided on line 22(4) if the American opportunity credit is claimed for this student.
+Line 23
+If the American opportunity credit has been claimed for this student for any 4 tax years before 2025, the American opportunity credit cannot be claimed for this student for 2025. Check “Yes” and go to line 31.
+If the American opportunity credit has been claimed for this student for 3 or fewer prior tax years, check “No.” See Student qualifications, earlier.
+Line 24
+Check “Yes” if the student enrolled at least half-time for at least one academic period that began or is treated as having begun (see below) in 2025 at an eligible educational institution in a program leading towards a postsecondary degree, certificate, or other recognized postsecondary educational credential. Otherwise, check “No.”
+If any qualified education expenses for the student were paid in 2025 for an academic period beginning in the first 3 months of 2026, treat that academic period as if it began in 2025. See Student qualifications and Prepaid Expenses, earlier.
+If you checked “Yes,” go to line 25. If you checked “No,” the student isn’t eligible for the American opportunity credit; skip lines 25 through 30 and go to line 31.
+Line 25
+Check “Yes” if the student completed the first 4 years of postsecondary education before 2025. Otherwise, check “No.”
+A student has completed the first 4 years of postsecondary education before 2025 if the educational institution has awarded the student 4 years of academic credit at that institution for postsecondary coursework the student completed before 2025. Disregard any academic credit awarded solely on the basis of the student’s performance on proficiency examinations.
+If you checked “No,” go to line 26. If you checked “Yes,” the student isn’t eligible for the American opportunity credit; skip lines 26 through 30 and go to line 31.
+Line 26
+Check “Yes” if the student was convicted, before the end of 2025, of a federal or state felony for possession or distribution of a controlled substance.
+If you checked “No,” complete lines 27 through 30 for this student. If you checked “Yes,” the student isn’t eligible for the American opportunity credit; skip lines 27 through 30 and go to line 31.
+8
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 9 of 9, in reading order =====
+Caution: You cannot claim the American opportunity credit and the lifetime learning credit for the same student in the same year. If you complete lines 27 through 30 for this student, don’t complete line 31.
+American Opportunity Credit
+Line 27
+Enter the student’s adjusted qualified education expenses for line 27. See Qualified Education Expenses, earlier. Use the Adjusted Qualified Education Expenses Worksheet, later, to figure each student’s adjusted qualified education expenses. Don’t enter more than $4,000. Enter the total of all amounts from all Parts III, line 30, on Part I, line 1.
+Lifetime Learning Credit
+Line 31
+Enter the student’s adjusted qualified education expenses on line 31. See Qualified Education Expenses, earlier. Use the Adjusted Qualified Education Expenses Worksheet next to figure each student’s adjusted qualified education expenses. Enter the total of all amounts from Part III, line 31, on Part II, line 10.
+Adjusted Qualified Education Expenses Worksheet
+See Qualified Education Expenses, earlier, before completing.
+Complete a separate worksheet for each student for each academic period beginning or treated as beginning (see below) in 2025 for which you paid (or are treated as having paid) qualified education expenses in 2025.
+1. Total qualified education expenses paid for or on behalf of the student in 2025 for the academic period . . . . . . . . . . .
+2. Less adjustments: a. Tax-free educational assistance received in 2025 allocable to the academic period . . . b. Tax-free educational assistance received in 2026 (and before you file your 2025 tax return) allocable to the academic period . . . c. Refunds of qualified education expenses paid in 2025 if the refund is received in 2025 or in 2026 before you file your 2025 tax return . . . . . . . . . . . .
+3. Total adjustments (add lines 2a, 2b, and 2c) . . . . . . . . . . . . . . . . . . . . . . . .
+4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . .
+Caution: If you’re claiming an education credit for more than one student, complete a separate Part III for each student before returning to page 1 to complete Parts I and II.
+If any qualified education expenses for the student were paid in 2025 for an academic period beginning in the first 3 months of 2026, treat that academic period as if it began in 2025. See Student qualifications and Prepaid Expenses, earlier.
+9
+Instructions for Form 8863 (2025)
+
+
+===== f8863 (2025) page 1 of 2, as laid out =====
+       8863                                       Education Credits
+                                  (American Opportunity and Lifetime Learning Credits)
+                                                                                                                                 OMB No. 1545-0074
+
+
+                                                                                                                                  2025
+Form
+
+Department of the Treasury                             Attach to Form 1040 or 1040-SR.
+                                                                                                                                  Attachment
+Internal Revenue Service            Go to www.irs.gov/Form8863 for instructions and the latest information.                       Sequence No. 50
+Name(s) shown on return                                                                                               Your social security number
+
+
+
+Caution: Complete a separate Part III on page 2 for each student for whom you’re claiming either credit before you
+complete Parts I and II.
+ Part I        Refundable American Opportunity Credit
+  1     After completing Part III for each student, enter the total of all amounts from all Parts III, line 30   .    .      1
+  2     Enter $180,000 if married filing jointly; or $90,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                         2
+  3     Enter the amount from Form 1040 or 1040-SR, line 11b. But if you’re filing
+        Form 2555 or 4563, or you’re excluding income from Puerto Rico, see Pub.
+        970 for the amount to enter instead . . . . . . . . . . . . . .                         3
+  4     Subtract line 3 from line 2. If zero or less, stop; you can’t take any education
+        credit . . . . . . . . . . . . . . . . . . . . . . . .                                  4
+  5     Enter $20,000 if married filing jointly; or $10,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                          5
+  6     If line 4 is:
+        • Equal to or more than line 5, enter 1.000 on line 6; or
+        • Less than line 5, divide line 4 by line 5. Enter the result as a decimal (rounded to at least
+           three places).
+                                                                                                          }
+                                                                                                        . . .                6            .
+
+  7     Multiply line 1 by line 6. Caution: If you were under age 24 at the end of the year and meet the
+        conditions described in the instructions, you can’t take the refundable American opportunity credit;
+        skip line 8, enter the amount from line 7 on line 9, and check this box . . . . . . . . . .                          7
+  8     Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here and
+        on Form 1040 or 1040-SR, line 29. Then go to line 9 below. . . . . . . . . . . . . . .                               8
+ Part II       Nonrefundable Education Credits
+  9     Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet. See instructions .              9
+ 10     After completing Part III for each student, enter the total of all amounts from all Parts III, line 31. If
+        zero, skip lines 11 through 17, enter -0- on line 18, and go to line 19 . . . . . . . . . . .                       10
+ 11     Enter the smaller of line 10 or $10,000 . . . . . . . . . . . . . . . . . . . . .                                   11
+ 12     Multiply line 11 by 20% (0.20) . . . . . . . . . . . . . . . . . . . . . . . .                                      12
+ 13     Enter $180,000 if married filing jointly; or $90,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                       13
+ 14     Enter the amount from Form 1040 or 1040-SR, line 11b. But if you’re filing
+        Form 2555 or 4563, or you’re excluding income from Puerto Rico, see Pub.
+        970 for the amount to enter instead . . . . . . . . . . . . . .                      14
+ 15     Subtract line 14 from line 13. If zero or less, skip lines 16 and 17, enter -0- on
+        line 18, and go to line 19     . . . . . . . . . . . . . . . . .                     15
+ 16     Enter $20,000 if married filing jointly; or $10,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                       16
+ 17     If line 15 is:
+        • Equal to or more than line 16, enter 1.000 on line 17 and go to line 18; or
+        • Less than line 16, divide line 15 by line 16. Enter the result as a decimal (rounded to at
+           least three places).
+                                                                                                          }
+                                                                                                          . . .             17            .
+
+ 18     Multiply line 12 by line 17. Enter here and on line 1 of the Credit Limit Worksheet. See instructions .             18
+ 19     Nonrefundable education credits. Enter the amount from line 7 of the Credit Limit Worksheet (see
+        instructions) here and on Schedule 3 (Form 1040), line 3 . . . . . . . . . . . . . . .                              19
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 25379M                 Form 8863 (2025) Created 9/23/25
+
+
+===== f8863 (2025) page 2 of 2, as laid out =====
+Form 8863 (2025)                                                                                                                              Page 2
+Name(s) shown on return                                                                                              Your social security number
+
+
+
+Caution: Complete Part III for each student for whom you’re claiming either the American opportunity credit or lifetime
+learning credit. Use additional copies of page 2 as needed for each student.
+Part III      Student and Educational Institution Information (see instructions)
+ 20     Student name (as shown on page 1 of your tax return)                21     Student social security number (as shown on page 1 of
+                                                                                   your tax return)
+
+ 22     Educational institution information (see instructions)
+      a Name of first educational institution                                    b Name of second educational institution (if any)
+
+      (1) Address. Number and street (or P.O. box). City, town or                (1) Address. Number and street (or P.O. box). City, town or
+          post office, state, and ZIP code. If a foreign address, see                post office, state, and ZIP code. If a foreign address, see
+          instructions.                                                              instructions.
+
+
+
+      (2) Did the student receive Form 1098-T                                    (2) Did the student receive Form 1098-T
+                                                         Yes        No                                                             Yes             No
+          from this institution for 2025?                                            from this institution for 2025?
+      (3) Did the student receive Form 1098-T                                    (3) Did the student receive Form 1098-T
+          from this institution for 2024 with box       Yes       No                 from this institution for 2024 with box       Yes        No
+          7 checked?                                                                 7 checked?
+      (4) Enter the institution’s employer identification number (EIN)           (4) Enter the institution’s employer identification number (EIN)
+          if you’re claiming the American opportunity credit or if you               if you’re claiming the American opportunity credit or if you
+          checked “Yes” in (2) or (3). You can get the EIN from Form                 checked “Yes” in (2) or (3). You can get the EIN from Form
+          1098-T or from the institution.                                            1098-T or from the institution.
+                     –                                                                          –
+
+ 23     Has the American opportunity credit been claimed for this
+                                                                                  Yes—Stop!
+        student for any 4 prior tax years?                                                                            No—Go to line 24.
+                                                                                  Go to line 31 for this student.
+
+ 24     Was the student enrolled at least half-time for at least one
+        academic period that began or is treated as having begun
+        in 2025 at an eligible educational institution in a program                                                   No—Stop! Go to line 31
+        leading toward a postsecondary degree, certificate, or                    Yes—Go to line 25.
+                                                                                                                      for this student.
+        other recognized postsecondary educational credential?
+        See instructions.
+ 25     Did the student complete the first 4 years of postsecondary
+                                                                                  Yes—Stop!
+        education before 2025? See instructions.                                                                      No—Go to line 26.
+                                                                                  Go to line 31 for this student.
+
+ 26     Was the student convicted, before the end of 2025, of a
+                                                                                  Yes—Stop!                           No—Complete lines 27
+        felony for possession or distribution of a controlled
+                                                                                  Go to line 31 for this student.     through 30 for this student.
+        substance?
+
+Caution: You can’t take the American opportunity credit and the lifetime learning credit for the same student in the same
+year. If you complete lines 27 through 30 for this student, don’t complete line 31.
+        American Opportunity Credit
+ 27      Adjusted qualified education expenses (see instructions). Don’t enter more than $4,000 . . . .                    27
+ 28      Subtract $2,000 from line 27. If zero or less, enter -0- . . . . . . . . . . . . . . . .                          28
+ 29      Multiply line 28 by 25% (0.25) . . . . . . . . . . . . . . . . . . . . . . . .                                    29
+ 30      If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and
+         enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1   30
+        Lifetime Learning Credit
+ 31      Adjusted qualified education expenses (see instructions). Include the total of all amounts from all
+         Parts III, line 31, on Part II, line 10 . . . . . . . . . . . . . . . . . . . . . . .                             31
+                                                                                                                                   Form 8863 (2025)
+
+
+===== f1040sa (2025; created 2025-11-20) page 1 of 1, as laid out =====
+SCHEDULE A                                                       Itemized Deductions                                                                      OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                             Attach to Form 1040 or 1040-SR.
+                                          Go to www.irs.gov/ScheduleA for instructions and the latest information.                                         2025
+                                                                                                                                                          Attachment
+Internal Revenue Service       Caution: If you are claiming a net qualified disaster loss on Form 4684, see the instructions for line 16.                 Sequence No. 07
+Name(s) shown on Form 1040 or 1040-SR                                                                                                              Your social security number
+
+
+Medical                     Caution: Do not include expenses reimbursed or paid by others.
+and                      1  Medical and dental expenses (see instructions) . . . . .                                   1
+Dental                   2  Enter amount from Form 1040 or 1040-SR,
+Expenses                    line 11b . . . . . . . . . . .                   2
+                         3  Multiply line 2 by 7.5% (0.075) . . . . . . . . . . .                                      3
+                         4  Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- .                    . .   .     .   .   .   .      4
+Taxes You                5  State and local taxes (SALT).
+Paid                      a State and local income taxes or general sales taxes. You may
+                            include either income taxes or general sales taxes on line 5a,
+                            but not both. If you elect to include general sales taxes instead
+                            of income taxes, check this box         . . . . . . . . .                                  5a
+                          b State and local real estate taxes (see instructions)      . . . .                          5b
+                          c State and local personal property taxes . . . . . . . .                                    5c
+                          d Add lines 5a through 5c . . . . . . . . . . . . .                                          5d
+                          e   Enter the smaller of line 5d or $40,000 ($20,000 if married filing
+                              separately). If Form 1040 or 1040-SR, line 11b is more than $500,000
+                              ($250,000 if married filing separately), or if you completed Form 2555,
+                              Form 4563, or excluded income from Puerto Rico, see instructions .                       5e
+                         6    Other taxes. List type and amount:
+
+                                                                                                                       6
+                         7     Add lines 5e and 6        .   .   .   .   .   .   .   .   .   .   .    .   .   .   .    . .   .     .   .   .   .      7
+Interest                 8  Home mortgage interest and points. If you didn’t use all of your
+You Paid                    home mortgage loan(s) to buy, build, or improve your home, see
+Caution: Your               instructions and check this box . . . . . . . . . .
+mortgage interest
+deduction may be          a Home mortgage interest and points reported to you on Form
+limited. See                1098. See instructions if limited . . . . . . . . . . .                                    8a
+instructions.
+                          b Home mortgage interest not reported to you on Form 1098. See
+                            instructions if limited. If paid to the person from whom you
+                            bought the home, see instructions and show that person’s
+                            name, identifying no., and address . . . . . . . . . .                                     8b
+
+
+
+                          c Points not reported to you on Form 1098. See instructions for
+                            special rules . . . . . . . . . . . . . . . . .                     8c
+                          d Reserved for future use . . . . . . . . . . . . .                   8d
+                          e Add lines 8a through 8c . . . . . . . . . . . . .                   8e
+                         9  Investment interest. Attach Form 4952 if required. See instructions  9
+                        10  Add lines 8e and 9 . . . . . . . . . . . . . . . . . .                                           .     .   .   .   .     10
+Gifts to                11    Gifts by cash or check. If you made any gift of $250 or more,
+Charity                       see instructions . . . . . . . . . . . . . . . .               11
+Caution: If you         12    Other than by cash or check. If you made any gift of $250 or
+made a gift and
+got a benefit for it,         more, see instructions. You must attach Form 8283 if over $500 12
+see instructions.       13    Carryover from prior year . . . . . . . . . . . . .            13
+                        14    Add lines 11 through 13 . . . . . . . . . . . . . . . .                                        .     .   .   .   .     14
+Casualty                15    Casualty and theft loss(es) from a federally declared disaster (other than net qualified
+and Theft                     disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See
+Losses                        instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                         15
+Other                   16    Other—from list in instructions. List type and amount:
+Itemized
+Deductions                                                                                                                                           16
+Total                   17    Add the amounts in the far right column for lines 4 through 16. Also, enter this amount
+Itemized                      on Form 1040 or 1040-SR, line 12e . . . . . . . . . . . . . . . . .                                                    17
+Deductions              18    If you elect to itemize deductions even though they are less than your standard
+                              deduction, check this box    . . . . . . . . . . . . . . . . . . .
+For Paperwork Reduction Act Notice, see the Instructions for Form 1040.                              Cat. No. 17145C             Schedule A (Form 1040) 2025 Created 11/20/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+
+
+===== p503 (For use in preparing 2025 returns) page 3 of 20, in reading order =====
+is limited to $5,000. See Reduced Dollar Limit under How To Figure the Credit, later.)
+These tests are presented in Figure A and are also explained in detail in this publication.
+Who Is a Qualifying Person?
+Your child and dependent care expenses must be for the care of one or more qualifying persons.
+A qualifying person is:
+1. Your qualifying child who is your dependent and who was under age 13 when the care was provided (but see Child of divorced or separated parents or parents living apart, later);
+2. Your spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year; or
+3. A person who wasn't physically or mentally able to care for themselves, lived with you for more than half the year, and either:
+a. Was your dependent, or
+b. Would have been your dependent except that:
+i. They received gross income of $5,200 or more,
+ii. They filed a joint return, or
+iii. You, or your spouse if filing jointly, could be claimed as a dependent on someone else's 2025 return.
+Dependent defined. To be your dependent, a person must be your qualifying child or your qualifying relative. In determining whether you may claim a person as a qualifying relative for 2025, the person's gross income must be less than $5,200.
+Qualifying child. To be your qualifying child, a child must live with you for more than half the year and meet other requirements.
+More information. For more information about who is a dependent or a qualifying child, see Pub. 501.
+Physically or mentally not able to care for oneself. Persons who can't dress, clean, or feed themselves because of physical or mental disabilities are considered not able to care for themselves. Also, persons who must have constant attention to prevent them from injuring themselves or others are considered not able to care for themselves.
+Person qualifying for part of year. You determine a person's qualifying status each day. For example, if your child for whom you pay child and dependent care expenses turns 13 years old and no longer qualifies on September 16, count only those expenses through September 15. Also see Yearly limit under Dollar Limit, later.
+Birth or death of otherwise qualifying person. In determining whether a person is a qualifying person, a person who was born or died in 2025 is treated as having lived with you for more than half of 2025 if your home was the person's home more than half the time they were alive in 2025.
+Taxpayer identification number. You must include on your return the name and taxpayer identification number (generally, the SSN) of the qualifying person(s). If the correct information isn't shown, the credit may be reduced or disallowed.
+Individual taxpayer identification number (ITIN) for aliens. If your qualifying person is a nonresident or resident alien who doesn't have and can't get an SSN, use that person's ITIN. The ITIN is entered wherever an SSN is requested on a tax return. If the alien doesn't have an ITIN, they must apply for one. See Form W-7, Application for IRS Individual Taxpayer Identification Number, for details. An ITIN is for tax use only. It doesn't entitle the holder to social security benefits or change the holder's employment or immigration status under U.S. law.
+Caution: If your ITIN wasn’t included on at least one U.S. federal tax return for the last 3 consecutive tax years, it expires on December 31 of the third consecutive tax year, and must be renewed before being used again on a U.S. federal tax return. See the Instructions for Form W-7 or go to IRS.gov/ITIN for more information.
+Adoption taxpayer identification number (ATIN). If your qualifying person is a child who was placed in your home for adoption and for whom you don't have an SSN, you must get an ATIN for the child. File Form W-7A, Application for Taxpayer Identification Number for Pending U.S. Adoptions.
+Child of divorced or separated parents or parents living apart. Even if you can't claim your child as a dependent, they are treated as your qualifying person if:
+• The child was under age 13 or wasn't physically or
+mentally able to care for themselves;
+• The child received over half of their support during the
+calendar year from one or both parents who are divorced or legally separated under a decree of divorce or separate maintenance, are separated under a written separation agreement, or lived apart at all times during the last 6 months of the calendar year;
+• The child was in the custody of one or both parents for
+more than half the year; and
+• You were the child's custodial parent.
+The custodial parent is the parent with whom the child lived for the greater number of nights in 2025. If the child was with each parent for an equal number of nights, the custodial parent is the parent with the higher adjusted gross income. For details and an exception for a parent who works at night, see Pub. 501.
+Publication 503 (2025)
+3
+
+
+===== p970 (2025) page 11 of 81, in reading order =====
+student for any 4 tax years before 2025. If the American opportunity credit has been claimed for this student for any 3 or fewer tax years before 2025, this requirement is met.
+3. For at least one academic period beginning (or treated as beginning) in 2025, the student both:
+a. Was enrolled in a program that leads to a degree, certificate, or other recognized educational credential; and
+b. Carried at least one-half the normal full-time workload for his or her course of study. The standard for what is half of the normal full-time workload is determined by each eligible educational institution. However, the standard may not be lower than any of those established by the U.S. Department of Education under the Higher Education Act of 1965. For 2025, treat an academic period beginning in the first 3 months of 2026 as if it began in 2025 if qualified education expenses for the student were paid in 2025 for that academic period. See Prepaid expenses, later.
+4. As of the end of 2025, the student had not been convicted of a federal or state felony for possessing or distributing a controlled substance.
+Example 1. Sharon was eligible for the American opportunity credit for 2019, 2020, 2022, and 2024. Sharon’s parents claimed the American opportunity credit for Sharon on their 2019, 2020, and 2022 tax returns. Sharon claimed the American opportunity credit on her 2024 tax return. The American opportunity credit has been claimed for Sharon for 4 tax years before 2025. Therefore, the American opportunity credit can’t be claimed for Sharon for 2025. If Sharon files Form 8863 for 2025, the box on line 23 should be checked “Yes” and only the lifetime learning credit would be able to be claimed.
+Example 2. Wilbert was eligible for the American opportunity credit for 2021, 2022, 2023, and 2025. Wilbert’s parents claimed the American opportunity credit for Wilbert on their tax returns for 2021, 2022, and 2023. No one claimed an American opportunity credit for Wilbert for any other tax year. The American opportunity credit has been claimed for Wilbert for only 3 tax years before 2025. Therefore, Wilbert meets the second requirement to be eligible for the American opportunity credit. If Wilbert files Form 8863 for 2025, the box on line 23 should be checked “No.” If Wilbert meets all of the other requirements, he is eligible for the American opportunity credit.
+Example 3. Glenda enrolls on a full-time basis in a degree program for the 2026 spring semester, which begins in January 2026. Glenda pays the tuition for the 2026 spring semester in December 2025. Because the tuition Glenda paid in 2025 relates to an academic period that begins in the first 3 months of 2026, the eligibility to claim an American opportunity credit in 2025 is determined as if the 2026 spring semester began in 2025. Therefore, Glenda satisfies this third requirement.
+If the requirements above aren’t met for any stu-
+dent, you can’t claim the American opportunity
+TIP
+credit for that student. You may be able to claim the lifetime learning credit for part or all of that student’s qualified education expenses instead.
+“Qualified education expenses” are defined later under Qualified Education Expenses. “Eligible students” are defined later under Who Is an Eligible Student. A dependent you claim on your tax return is defined later under Who Can Claim a Dependent’s Expenses.
+You may find Figure 2-1 helpful in determining if you can claim an American opportunity credit on your tax return.
+Who Can’t Claim the Credit?
+You can’t claim the American opportunity credit for 2025 if any of the following apply.
+• Your filing status is married filing separately. • You are claimed as a dependent on another person’s
+tax return, such as your parent’s return. See Who Can Claim a Dependent’s Expenses, later.
+• Your modified adjusted gross income (MAGI) is
+$90,000 or more ($180,000 or more if married filing jointly). MAGI is explained later under Effect of the Amount of Your Income on the Amount of Your Credit.
+• You (or your spouse) were a nonresident alien for any
+part of 2025 and the nonresident alien didn’t elect to be treated as a resident alien for tax purposes. More information on nonresident aliens can be found in Pub. 519, U.S. Tax Guide for Aliens.
+• You weren’t issued an SSN (or ITIN) by the due date
+of your 2025 return (including extensions). You can’t claim the American opportunity credit on either your original or an amended 2025 return. Also, you can’t claim this credit on your original or an amended 2025 return for a student who wasn’t issued an SSN, ATIN, or ITIN by the due date of your return (including extensions). If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.
+What Expenses Qualify?
+The American opportunity credit is based on adjusted qualified education expenses you pay for yourself, your spouse, or a dependent you claim on your tax return. Generally, the credit is allowed for adjusted qualified education expenses paid in 2025 for an academic period beginning in 2025 or beginning in the first 3 months of 2026.
+For example, if you paid $1,500 in December 2025 for qualified tuition for the spring 2026 semester beginning January 2026, you can use that $1,500 in figuring your 2025 credit.
+Publication 970 (2025)
+Chapter 2
+American Opportunity Credit
+11
+

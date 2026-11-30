@@ -1,0 +1,435 @@
+```yaml
+lines:
+  - id: asset.period
+    printed: "(d)"
+    label: "Recovery period (GDS recovery period from the Table of Class Lives and Recovery Periods, Pub. 946 Appendix B)"
+    type: Enum(macrs_period)
+    expr: {op: keyed_lookup, table: class_lives, keys: [asset.class]}
+    refuses: [asset.screen]
+
+  - id: asset.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: asset.h_cent
+    printed: "(helper)"
+    label: "One cent (to express the business use percentage as money)"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+
+  - id: asset.h_pct_c
+    printed: "(helper)"
+    label: "Business/investment use percentage, as a number of cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: asset.h_cent, count: asset.pct}
+
+  - id: asset.h_bus_cost
+    printed: "(helper)"
+    label: "Multiply the cost or other basis of the property by the percentage of business/investment use"
+    type: NonNegDollars
+    expr: {op: prorate, amount: asset.cost, part: asset.h_pct_c, whole: {param: sc.hundred_cents}, places: 2}
+    refuses: [asset.screen]
+
+  - id: asset.h_is2025
+    printed: "(helper)"
+    label: "Placed in service during the tax year beginning in 2025"
+    type: Bool
+    expr: {op: test, eq: [asset.placed, {const: "y2025"}]}
+
+  - id: asset.h_on19
+    printed: "(helper)"
+    label: "Reported on lines 19a through 19h (placed in service in 2025, not listed property)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: true}]}
+        - {op: test, eq: [asset.listed, {const: false}]}
+
+  - id: asset.h_on17
+    printed: "(helper)"
+    label: "Reported on line 17 (placed in service before 2025, not listed property)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: false}]}
+        - {op: test, eq: [asset.listed, {const: false}]}
+
+  - id: asset.h_on26
+    printed: "(helper)"
+    label: "Reported on line 26 (listed property placed in service in 2025)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: true}]}
+        - {op: test, eq: [asset.listed, {const: true}]}
+
+  - id: asset.h_outside
+    printed: "(helper)"
+    label: "Recovery period is not one of 3, 5, 7, 10, 15 or 20 years under the percentage tables"
+    type: Bool
+    expr: {op: test, eq: [asset.period, {const: "outside"}]}
+
+  - id: asset.h_s179_over
+    printed: "(helper)"
+    label: "Elected section 179 cost is more than the business cost of the property"
+    type: Bool
+    expr: {op: test, gt: [asset.s179, asset.h_bus_cost]}
+
+  - id: asset.h_s179_inelig
+    printed: "(helper)"
+    label: "Section 179 cost elected for property that does not qualify (not section 179 property, or not used more than 50% in the business)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [asset.s179, {const: 0}]}
+        - op: test
+          any:
+            - {op: test, eq: [asset.not179, {const: true}]}
+            - {op: test, le: [asset.pct, {const: 50, type: Count}]}
+
+  - id: asset.h_bonus_mixed
+    printed: "(helper)"
+    label: "Special allowance choice differs within the same class of 2025 property"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: true}]}
+        - {op: test, eq: [asset.bonus_same, {const: false}]}
+
+  - id: asset.h_bonus_base
+    printed: "(helper)"
+    label: "Depreciable basis for the special depreciation allowance: business/investment portion of cost minus the section 179 expense deduction"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: asset.h_bus_cost, take: asset.s179}
+    note: "The basis is reduced by the elected section 179 cost (line 6(c) / 26(i)) for this property, not by an allocated share of the business-income-limited line 12; the text says to reduce by 'the section 179 expense deduction' without allocating line 12 among properties."
+
+  - id: asset.h_bonus40
+    printed: "(helper)"
+    label: "40% special depreciation allowance"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: asset.h_bonus_base, rate: {param: sc.bonus_rate_40}}
+
+  - id: asset.h_bonus_2025
+    printed: "(helper)"
+    label: "Special depreciation allowance for this property placed in service in 2025 (depreciable basis times the applicable percentage)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_is2025, {const: false}]}
+          then: asset.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_is2025, {const: true}]}
+              - {op: test, eq: [asset.bonus_choice, {const: "none"}]}
+          then: asset.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_is2025, {const: true}]}
+              - {op: test, eq: [asset.bonus_choice, {const: "forty"}]}
+          then: asset.h_bonus40
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_is2025, {const: true}]}
+              - {op: test, eq: [asset.bonus_choice, {const: "full"}]}
+              - {op: test, eq: [asset.after_jan19, {const: true}]}
+          then: asset.h_bonus_base
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_is2025, {const: true}]}
+              - {op: test, eq: [asset.bonus_choice, {const: "full"}]}
+              - {op: test, eq: [asset.after_jan19, {const: false}]}
+          then: asset.h_bonus40
+    refuses: [asset.h_bonus_mixed, asset.h_outside]
+    note: "Property acquired after September 27, 2017 and before January 20, 2025 is limited to 40% whether the answer is 'full' or 'forty'; property acquired after January 19, 2025 gets 100% unless the 40% election was made."
+
+  - id: asset.s179_2025
+    printed: "(helper)"
+    label: "Elected section 179 cost of this property placed in service in 2025 (line 6(c) or line 26(i))"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_is2025, {const: true}]}
+          then: asset.s179
+        - guard: {op: test, eq: [asset.h_is2025, {const: false}]}
+          then: asset.h_zero
+    refuses:
+      - asset.screen
+      - {when: asset.h_s179_over, when_known: true}
+      - {when: asset.h_s179_inelig, when_known: true}
+
+  - id: asset.bonus
+    printed: "14"
+    label: "Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_on19, {const: true}]}
+          then: asset.h_bonus_2025
+        - guard: {op: test, eq: [asset.h_on19, {const: false}]}
+          then: asset.h_zero
+    shown_when: asset.h_on19
+
+  - id: asset.f26i
+    printed: "26(i)"
+    label: "Elected section 179 cost (listed property used more than 50% in a qualified business use)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_on26, {const: true}]}
+          then: asset.s179
+        - guard: {op: test, eq: [asset.h_on26, {const: false}]}
+          then: asset.h_zero
+    refuses:
+      - {when: asset.h_s179_over, when_known: true}
+      - {when: asset.h_s179_inelig, when_known: true}
+    shown_when: asset.h_on26
+
+  - id: asset.h_prior_base
+    printed: "(helper)"
+    label: "Business/investment portion of cost minus the section 179 deduction elected in the year placed in service"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: asset.h_bus_cost, take: asset.prior_179}
+
+  - id: asset.h_base_pre
+    printed: "(helper)"
+    label: "Business/investment portion of cost minus the section 179 expense deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_is2025, {const: true}]}
+          then: asset.h_bonus_base
+        - guard: {op: test, eq: [asset.h_is2025, {const: false}]}
+          then: asset.h_prior_base
+
+  - id: asset.h_bonus_taken
+    printed: "(helper)"
+    label: "Special depreciation allowance taken on the property (line 14, line 25, or in the year placed in service)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_is2025, {const: false}]}
+          then: asset.prior_bonus
+        - guard: {op: test, eq: [asset.h_on19, {const: true}]}
+          then: asset.bonus
+        - guard: {op: test, eq: [asset.h_on26, {const: true}]}
+          then: asset.f25
+
+  - id: asset.basis
+    printed: "(c)"
+    label: "Basis for depreciation (business/investment use only): cost or other basis multiplied by the percentage of business/investment use, minus the section 179 expense deduction and any special depreciation allowance"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: asset.h_base_pre, take: asset.h_bonus_taken}
+    refuses: [asset.screen, asset.h_outside]
+    note: "Unadjusted basis to which the percentage-table rates apply each year; for property placed in service before 2025 it uses the section 179 amount and special allowance of the year placed in service."
+
+  - id: asset.col19c
+    printed: "19(c)"
+    label: "Basis for depreciation (business/investment use only), lines 19a through 19h"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_on19, {const: true}]}
+          then: asset.basis
+        - guard: {op: test, eq: [asset.h_on19, {const: false}]}
+          then: asset.h_zero
+    shown_when: asset.h_on19
+
+  - id: asset.h_hy
+    printed: "(helper)"
+    label: "Half-year convention"
+    type: Enum(macrs_convention)
+    expr: {op: param, ref: sc.conv_hy}
+
+  - id: asset.h_year1
+    printed: "(helper)"
+    label: "First year of recovery"
+    type: Count
+    expr: {op: param, ref: sc.year1}
+
+  - id: asset.h_qconv
+    printed: "(helper)"
+    label: "Mid-quarter convention for the quarter placed in service"
+    type: Enum(macrs_convention)
+    expr: {op: keyed_lookup, table: quarter_convention, keys: [asset.quarter]}
+
+  - id: asset.h_rate_hy
+    printed: "(helper)"
+    label: "Table A-1 rate, half-year convention, year 1"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [asset.period, asset.h_hy, asset.h_year1]}
+
+  - id: asset.h_rate_mq
+    printed: "(helper)"
+    label: "Tables A-2 to A-5 rate, mid-quarter convention for the quarter placed in service, year 1"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [asset.period, asset.h_qconv, asset.h_year1]}
+
+  - id: asset.h_dep_hy
+    printed: "(helper)"
+    label: "Column (c) times the half-year rate"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: asset.col19c, rate: asset.h_rate_hy}
+
+  - id: asset.h_dep_mq
+    printed: "(helper)"
+    label: "Column (c) times the mid-quarter rate"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: asset.col19c, rate: asset.h_rate_mq}
+
+  - id: asset.macrs2025
+    printed: "19(g)"
+    label: "Depreciation deduction: multiply column (c) by the applicable rate from the appropriate table"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_on19, {const: false}]}
+          then: asset.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_on19, {const: true}]}
+              - {op: test, eq: [mq.applies, {const: true}]}
+          then: asset.h_dep_mq
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_on19, {const: true}]}
+              - {op: test, eq: [mq.applies, {const: false}]}
+          then: asset.h_dep_hy
+    refuses: [asset.h_outside]
+    shown_when: asset.h_on19
+
+  - id: asset.h_ry
+    printed: "(helper)"
+    label: "Year of recovery in 2025"
+    type: Count
+    expr: {op: keyed_lookup, table: recovery_year, keys: [asset.placed]}
+
+  - id: asset.h_last
+    printed: "(helper)"
+    label: "Last year of recovery for the recovery period"
+    type: Count
+    expr: {op: keyed_lookup, table: macrs_last_year, keys: [asset.period]}
+
+  - id: asset.h_done
+    printed: "(helper)"
+    label: "Recovery period ended before 2025"
+    type: Bool
+    expr: {op: test, gt: [asset.h_ry, asset.h_last]}
+
+  - id: asset.h_rate_prior
+    printed: "(helper)"
+    label: "Percentage-table rate for the 2025 year of recovery, with the convention used in the year placed in service"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_gds, keys: [asset.period, asset.prior_conv, asset.h_ry]}
+
+  - id: asset.h_dep_prior
+    printed: "(helper)"
+    label: "Basis for depreciation times the 2025 table rate"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: asset.basis, rate: asset.h_rate_prior}
+
+  - id: asset.macrs_prior
+    printed: "17"
+    label: "MACRS deductions for assets placed in service in tax years beginning before 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_on17, {const: false}]}
+          then: asset.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_on17, {const: true}]}
+              - {op: test, eq: [asset.h_done, {const: true}]}
+          then: asset.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [asset.h_on17, {const: true}]}
+              - {op: test, eq: [asset.h_done, {const: false}]}
+          then: asset.h_dep_prior
+    refuses: [asset.h_outside]
+    shown_when: asset.h_on17
+
+  - id: asset.h_q4
+    printed: "(helper)"
+    label: "Placed in service in 2025 during the last 3 months of the tax year"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: true}]}
+        - {op: test, eq: [asset.quarter, {const: "q4"}]}
+
+  - id: asset.mq_total
+    printed: "(helper)"
+    label: "Depreciable basis (reduced by section 179 and personal use, not by any special allowance) of MACRS property placed in service during the year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_is2025, {const: true}]}
+          then: asset.h_bonus_base
+        - guard: {op: test, eq: [asset.h_is2025, {const: false}]}
+          then: asset.h_zero
+    refuses: [asset.screen]
+
+  - id: asset.mq_q4
+    printed: "(helper)"
+    label: "Depreciable basis (reduced by section 179 and personal use, not by any special allowance) of MACRS property placed in service during the last 3 months of the tax year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_q4, {const: true}]}
+          then: asset.h_bonus_base
+        - guard: {op: test, eq: [asset.h_q4, {const: false}]}
+          then: asset.h_zero
+    refuses: [asset.screen]
+
+  - id: asset.h_eligible179
+    printed: "(helper)"
+    label: "Section 179 property placed in service in 2025 and used more than 50% in the business"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [asset.h_is2025, {const: true}]}
+        - {op: test, eq: [asset.not179, {const: false}]}
+        - {op: test, gt: [asset.pct, {const: 50, type: Count}]}
+
+  - id: asset.cost179
+    printed: "(helper)"
+    label: "Cost of section 179 property placed in service during the tax year (Form 4562 line 2; total eligible cost, not just the elected amount)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [asset.h_eligible179, {const: true}]}
+          then: asset.h_bus_cost
+        - guard: {op: test, eq: [asset.h_eligible179, {const: false}]}
+          then: asset.h_zero
+    refuses: [asset.screen]
+    note: "Open: line 2 says 'total cost' and column 6(b) says 'cost (business use only)'; chose the business-use cost. Property used 50% or less in the business is left out, reading 'eligible section 179 property' (Worksheet 1 footnote) with Part I's 'used predominantly (more than 50%)'."
+```

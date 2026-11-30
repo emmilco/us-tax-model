@@ -1,0 +1,11 @@
+lines:
+  - id: dcprov.one
+    printed: "(helper)"
+    label: "One care provider (used to count the providers listed in Part I)"
+    type: Count
+    expr: {op: param, ref: dc.one}
+  - id: dcprov.see_statement
+    printed: "(helper)"
+    label: "Whether you entered 'See Attached Statement' in column (c) for this provider because the provider did not give you the information"
+    type: Bool
+    expr: {op: test, eq: [dcprov.tin_kind, {const: "see_statement"}]}

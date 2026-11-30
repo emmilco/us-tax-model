@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer filing separately who lived with the spouse during the year has a held-back rental loss and helps make decisions on the property, so the gate holds even though the whole activity must go in Part V whatever the answer about prior years."
+    irs_text: "i8582 (2025) p. 10, Part IV: \"Married individuals who file separate returns and lived with their spouses at any time during the tax year don't qualify under the active participation rule and must use Part V instead of Part IV.\""
+    why: "If the active-participation helper does not exclude this filer, the prior-year question is asked even though its answer cannot change the column (c) placement. This only adds a question and does not drop an amount."

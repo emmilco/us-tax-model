@@ -1,0 +1,20 @@
+```yaml
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "3"
+    who: "A registered domestic partner domiciled in California, Nevada or Washington who has never been married. They file single or head of household, and their partner had wages or receives a pension earned during the partnership."
+    why_no: "The gate's helper counts a marriage only when the filing status states one, or a single or head of household filer 'has been married at some time'. An RDP who has never married truthfully says no, so the gate is false and neither question is asked. Even if it were asked, 'husband or wife' and 'while the two of you were married' leave the partner out."
+    line: "household.spouse_cp_domicile_if_asked (and household.cp_retirement_if_asked)"
+    irs_text: "p555 p. 2, Registered domestic partners: 'RDPs in Nevada, Washington, or California must generally follow state community property laws and report half the combined community income of the individual and his or her RDP ... They can use the single filing status or, if they qualify, the head of household filing status.'"
+    severity: "high"
+    fix: "Make the gate true also for a filer who was in a registered domestic partnership (or civil union) at any time in 2025. Ask both questions about 'your husband, wife or registered domestic partner' and say 'while married or in a registered domestic partnership'. Note in the help that RDPs in CA, NV and WA follow community property law."
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A married filer in Texas, California or another community property state who files head of household as 'considered unmarried' because they lived apart from their spouse for the last six months of 2025. Or a filer filing single under a separation decree whose state treats income up to divorce as community income."
+    why_no: "The tool and the filing-status rules have told them they are 'considered unmarried' or treated as single. If the helper asks about a past or former marriage, they read it as asking about an earlier, ended marriage and answer no, even though they are still married. The gate is then false."
+    line: "household.spouse_cp_domicile_if_asked"
+    irs_text: "p555 p. 5: 'Check your state law if you are separated but don't meet the conditions discussed in Spouses living apart all year ... In some states, the income you earn after you are separated and before a divorce decree is issued continues to be community income.'"
+    severity: "medium"
+    fix: "Word the helper's question as 'Were you legally married at any time in 2025, or have you ever been married, even if you lived apart, are separated, or file as unmarried or head of household?' Also make the gate true whenever the filer qualified for head of household as 'considered unmarried'."
+```

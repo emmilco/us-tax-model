@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer has self-employment income that does reach Schedule SE, such as partnership or farm earnings or an optional-method amount, and must decide whether it is 'outside Schedule SE as this tool prepares it.'"
+    irs_text: "\"Self-employment income from Schedule SE (Form 1040), Part I, line 6.\" (f8959 2025, p. 1, line 8); \"Your self-employment income includes amounts from Schedule SE (Form 1040), Part I, line 6.\" (i8959 2025, p. 1)"
+    why: "The phrase depends on tool scope that the question never describes, so a filer cannot tell which income it covers. The same filer could truthfully answer NO because the income is on Schedule SE, or YES because the tool may not prepare that type, and a wrong NO would omit income from line 8."
+  - kind: "WIDE"
+    situation: "A filer whose only territory wage statement is Form W-2AS, W-2CM, W-2GU, or W-2VI must answer YES, although its Medicare wages and tax use the same boxes 5 and 6 that the tool adds on lines 1 and 19."
+    irs_text: "\"References to Form W-2 on Form 8959 and in these instructions also apply to Forms W-2AS, W-2CM, W-2GU, W-2VI, and 499R-2/ W-2PR. However, for Form 499R-2/W-2PR, Medicare wages and tips are reported in box 22 and Medicare tax withheld is reported in box 23.\" (i8959 2025, p. 1)"
+    why: "The question's wording, \"Medicare wages on a wage statement from a U.S. territory (such as Form 499R-2/W-2PR),\" sweeps in every territory form. The instructions treat these forms as Form W-2 and give different boxes only for Form 499R-2/W-2PR, so the box 5 and box 6 computations would be correct for the others."

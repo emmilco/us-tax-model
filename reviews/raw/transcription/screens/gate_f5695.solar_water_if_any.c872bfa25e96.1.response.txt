@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A solar water heater was installed in late 2024 in a newly built home the filer first moved into in 2025, so its cost belongs on the 2025 line 2, but the filer truthfully answers that nothing was installed in 2025."
+    irs_text: "i5695 p. 1, Costs: \"For purposes of the residential clean energy credit only, costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins.\""
+    why: "The gate is keyed to installation in 2025. For new construction, the IRS times the cost by when original use begins, which can be a year after installation, so the computed condition is false while line 2 has an amount."
+  - kind: "NARROW"
+    situation: "A filer reconstructed a home, the solar water heater was installed before 2025 as part of the reconstruction, and the filer's original use of the reconstructed home began in 2025."
+    irs_text: "i5695 p. 1, Costs: \"or, in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins\""
+    why: "The cost is treated as paid in 2025 even though the installation was not completed in 2025. A truthful no to the 'installed in 2025' question drops line 2."
+  - kind: "UNCLEAR"
+    situation: "A condominium association or housing cooperative installed solar water heating property in 2025, and the owner or tenant-stockholder must decide whether something was 'installed at a home' by them."
+    irs_text: "i5695 p. 2, Association or cooperative costs: \"you are treated as having paid your proportionate share of any costs of such association or corporation\""
+    why: "Neither the gate wording nor the follow-up question mentions association or cooperative costs. A condo owner could reasonably say they installed nothing, which would drop a proportionate share that belongs on line 2."
+  - kind: "WIDE"
+    situation: "The filer installed a solar water heater that only heats a pool or hot tub, or that lacks SRCC or state-endorsed certification."
+    irs_text: "i5695 p. 2, Caution: \"Costs allocable to a swimming pool, hot tub, or any other energy storage medium that has a function other than the function of such storage don't qualify\""
+    why: "The gate holds, but line 2 has no qualifying amount. The question's help text screens these costs out."
+```

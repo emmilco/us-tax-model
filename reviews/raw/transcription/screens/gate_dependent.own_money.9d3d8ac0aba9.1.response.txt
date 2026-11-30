@@ -1,0 +1,14 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A dependent owns the home they lived in but has no income that meets a filing threshold."
+    irs_text: 'p501 p. 21: "The total fair rental value of a person’s home that the person owns is considered support contributed by that person."'
+    why: "The gate is true because the dependent owns their home, but owning a home does not itself require filing; the gated filing line is zero unless income meets Chart B."
+  - kind: "WIDE"
+    situation: "A dependent has savings, a loan, or other funds of their own but no income that meets a filing threshold."
+    irs_text: 'p501 p. 19: "A person’s own funds aren’t support unless they are actually spent for support."; i8962 p. 8: "Only include your dependents who are required to file an income tax return because their income meets the income tax return filing threshold."'
+    why: "The gate is true because the dependent has money of their own, but the gated line only applies when income meets the filing threshold; mere funds or a loan do not trigger it."
+  - kind: "WIDE"
+    situation: "A dependent had income but files only to claim a refund."
+    irs_text: 'i8962 p. 8: "Do not include the modified AGI of dependents who are filing a tax return only to claim a refund of tax withheld or estimated tax."'
+    why: "The gate is true because the dependent had income, but the IRS text excludes refund-only filers from the gated filing line."

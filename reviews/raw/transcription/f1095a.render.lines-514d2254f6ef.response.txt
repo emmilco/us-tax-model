@@ -1,0 +1,102 @@
+```yaml
+lines:
+  - key: "b_doubt"
+    status: MATCH
+    reason: "The i8962 Line 10 instructions say you must determine the correct SLCSP premium 'if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium.' This input asks the filer that question."
+  - key: "no_aptc"
+    status: MATCH
+    reason: "The 1095-A instructions say to 'Total the amounts on lines 21 through 32 and enter on line 33,' so a zero on line 33, column C means no APTC was paid for this policy. That is situation 1 under 'Missing or incorrect SLCSP premium' ('No APTC was paid for your coverage')."
+  - key: "b_check"
+    status: MATCH
+    reason: "The i8962 text names these reasons column B may be wrong: blank or -0-, an unreported change in circumstances, other reason to believe it's wrong, and no APTC paid. In any of these cases 'you must determine the correct applicable SLCSP premium for every month.' This OR of the reasons covers all of them."
+  - key: "b_wrong_asked"
+    status: MATCH
+    reason: "For a form printed the same every month, the full set of reasons decides whether column B must be re-determined before Line 10 can be 'Yes.' For any other form Line 10 is 'No' anyway, and the monthly column B inputs already ask for the correct premium, so the narrower test is enough."
+  - key: "b_fixed_same_if_b_wrong"
+    status: MATCH
+    reason: "The text says: 'If the correct applicable SLCSP premium is not the same for every month of 2025, check “No”.' When column B needs correcting, the program asks whether the corrected form is the same in all 12 months; otherwise this value is false and is not used."
+  - key: "uniform"
+    status: MATCH
+    reason: "This follows the Line 10 'Yes' test: coverage 'for all 12 months,' an enrollment premium 'the same for every month,' and an SLCSP premium 'the same for every month.' Column B is the corrected one when it needed correcting, as in Examples 2 and 3."
+  - key: "a_jan"
+    status: MATCH
+    reason: "This is the column A amount for the month. If the form shows -0- but the premiums were paid by the return due date, it uses the premiums paid, as i8962 Column (a) directs. The uniform branch uses the same amount for every month."
+  - key: "a_feb"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_mar"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_apr"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_may"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_jun"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_jul"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_aug"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_sep"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_oct"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_nov"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "a_dec"
+    status: MATCH
+    reason: "Same as January: the column A amount, using premiums paid by the return due date when the form shows -0-, per i8962 Column (a)."
+  - key: "b_jan"
+    status: MATCH
+    reason: "This is the column B amount, or the correct SLCSP premium when column B is missing or wrong, as 'Need to determine correct applicable SLCSP premium' directs. It is -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_may"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Same as January: column B, or the correct SLCSP premium when missing or wrong, and -0- for months with unpaid premiums, per i8962 Column (b)."
+  - key: "line33a"
+    status: MATCH
+    reason: "The text says to 'Total the amounts on lines 21 through 32 and enter on line 33.' When every month is the same, 12 times the monthly amount equals the sum of the 12 months; otherwise the program adds the months."
+  - key: "line33b"
+    status: MATCH
+    reason: "This totals lines 21–32, column B, using the corrected SLCSP amounts. That matches i8962 line 11 column (b), which says to use the correct applicable SLCSP premium when the form's figure is missing or incorrect."
+  - key: "line33c"
+    status: MATCH
+    reason: "Line 33, column C is the total of the monthly advance payments on lines 21–32. The program takes the printed total when every month is the same, and otherwise adds the 12 monthly column C amounts."
+```

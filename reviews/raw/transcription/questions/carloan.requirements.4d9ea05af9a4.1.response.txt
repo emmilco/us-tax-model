@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "WIDE"
+    situation: "A filer took over (assumed) a 2025 car loan originated by another person, not because that person died, and answers yes because the loan meets every condition the question lists."
+    source_text: "i1040gi p. 109: \"2. The loan was originated by you.\""
+    why: "The question leaves out requirement 2, so a loan the filer did not originate (and did not take over on a previous obligor's death) gets a yes and flows into QPVLI on lines 22(ii)/(iii)."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer became the obligor when the previous obligor died, and the decedent (not the filer) held the personal-use expectation when the loan was originated, so the filer truthfully answers no to 'when the loan was taken out you expected'."
+    source_text: "i1040gi p. 109: \"If a loan met requirements 1 through 5 at the time it was originated by a previous obligor, and you became the obligor by reason of a previous obligor's death, interest paid by you on the loan is generally QPVLI if the loan continues to be secured by a first lien\""
+    why: "The question tests 'you' and 'when the loan was taken out', so it misses the inherited-loan case in which the original obligor's qualification carries over to the filer."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer refinanced a qualifying 2025 purchase loan; the new loan's proceeds paid off the old loan rather than buying the vehicle."
+    source_text: "i1040gi p. 109: \"If your prior loan that had QPVLI is later refinanced, interest paid on the refinanced amount is generally eligible for the deduction, so long as the new loan is secured by a first lien on the APV\""
+    why: "The refinancing parenthetical covers only the origination date. A filer could read 'it was used to buy the vehicle' as applying to the refinancing loan itself and answer no, or as applying to the original loan and answer yes."
+    bound: ""
+```

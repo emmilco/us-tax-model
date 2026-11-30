@@ -1,0 +1,20 @@
+```yaml
+lines:
+  - id: div.h_zero
+    printed: "(helper)"
+    label: "Zero, used when no Form 1099-DIV amounts apply"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: div.box12_if_dividends
+    printed: "(helper)"
+    label: "Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["div.any", {const: true}]}
+          then: div.box12
+        - guard: {op: test, eq: ["div.any", {const: false}]}
+          then: div.h_zero
+    note: "The supplied pages do not define this interface. They describe box 12 only as the exempt-interest dividends paid during the year, with box 13 already included in box 12. Read here as the box 12 total (div.box12) when the dividend gate div.any is answered Yes, and zero when it is answered No, so a filer with no shares and no Form 1099-DIV is not asked for box 12. Box 13 is not added again because box 12 already includes it. Where the amount is reported (Form 1040) is left to the Form 1040 instructions, which are not supplied here."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Members of the coverage family are enrolled in two policies in the same state. Each Form 1095-A then shows the same family-wide SLCSP in column B, and the filer truthfully enters that full amount for October on each form."
+    source_text: "i8962 p. 15, Column (b): 'The Marketplace should have entered the same SLCSP premium, which applies to all members of your coverage family, on each Form 1095-A. Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.'; i1095a p. 2, Column B: 'Enter this SLCSP premium in column B on each Form 1095-A.'"
+    why: "The question asks per form for 'the amount in column B' and does not tell the filer to enter it on only one form. Line 21(b) and line 11(b) would double-count the SLCSP unless something not shown here deduplicates it. Neither the help text nor the gate refuses this situation."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "October premiums were paid on time and column B on the form shows -0-, for example because no APTC was requested."
+    source_text: "Question: 'the amount in column B, or the correct applicable SLCSP premium if column B is blank, wrong (...), or zero for a month whose premiums were paid by the due date of your return (from the Marketplace's tool ...)'; i8962 p. 14: 'the SLCSP premium reported in Part III, lines 21 through 32, column B, of Form 1095-A may be wrong, left blank, or reported as -0-. To determine your applicable SLCSP premium for each month, see Pub. 974'"
+    why: "The phrase 'or zero for a month whose premiums were paid' can be read as an instruction to enter zero for paid months, rather than as a third case (column B shows zero) that calls for the corrected premium. The first reading gives $0 where the lines need the actual applicable SLCSP premium."
+    bound: ""
+```

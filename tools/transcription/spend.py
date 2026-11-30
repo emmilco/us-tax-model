@@ -42,7 +42,7 @@ def prices(ledger=None):
     priced, successful calls of each tool and family in the cost ledger."""
     import costs
     import transcribe
-    rows, _ = costs.read(ledger or os.path.join(transcribe.RAW, transcribe.LEDGER_NAME))
+    rows, _ = costs.read(ledger or transcribe.ledger_path())
     groups = {}
     for r in rows:
         if r.get("outcome") == "ok" and r.get("estimated_cost_usd") is not None and (r.get("prompt_chars") or 0) > 0:

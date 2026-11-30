@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer counted a stretch when the person lived elsewhere for an ordinary reason, not a special circumstance, such as a child staying with a grandparent for months by choice, while the filer kept up the home and expected the child back; the filer truthfully answers no, but that time does not count."
+    source_text: "p501 p. 9: \"considered to live together even if one or both of you are temporarily absent from your home due to special circumstances such as illness, education, business, vacation, military service, or detention in a juvenile facility\"; i1040gi p. 14: \"Temporary absences by you or the other person for special circumstances\""
+    why: "The question names only the expected-return and keep-up-the-home conditions. It leaves out that the absence must be temporary and due to a special circumstance, so a counted absence failing only those conditions gets a no where the line needs a yes."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer counted a short absence from which return was not expected, but the person lived with the filer more than half the year even without that time; the truthful yes makes hoh_test2 false and wrongly removes a person who meets Test 2."
+    source_text: "Question: \"did you count as time lived with you an absence by you or the person from which it was not reasonable to assume the absent person would return...\"; line dependent.hoh_absence: \"A Test 2 person only by counting an absence head of household does not count\"; i1040gi p. 14 Test 2: \"in which one of the following also lived for more than half of the year\""
+    why: "The lines need to know whether the more-than-half-year result depends on a non-qualifying absence. The question asks whether any such absence was counted at all, so a harmless one still produces yes."
+    bound: ""
+```

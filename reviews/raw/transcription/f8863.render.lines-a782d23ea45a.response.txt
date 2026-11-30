@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The total of all Parts III, line 30 matches the form. The eligibility gate (married filing separately, claimed as a dependent, no expenses paid) only narrows the line to cases where an education credit can be claimed."
+  - key: "2"
+    status: MATCH
+    reason: "$180,000 if married filing jointly and $90,000 for single, head of household and qualifying surviving spouse match the form. The MFS value is never used because the eligibility gate excludes married filing separately."
+  - key: "3"
+    status: MATCH
+    reason: "Form 1040 line 11b is the stated amount. The refusal names the Form 2555, Form 4563 and Puerto Rico cases where Pub. 970 requires a different amount."
+  - key: "4"
+    status: MATCH
+    reason: "Line 2 minus line 3, floored at zero. The form's 'If zero or less, stop' is carried out by gating the later lines on line 4 being more than zero."
+  - key: "5"
+    status: MATCH
+    reason: "$20,000 for MFJ and $10,000 for single, head of household and QSS match the form."
+  - key: "7"
+    status: MATCH
+    reason: "The restatement folds line 6 into line 7: line 4 divided by line 5, capped at 1.000, rounded to three places (the form allows 'at least three places'), then multiplied by line 1. The Form 8862 and ban refusal follows the instructions' cautions."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The box is checked only when the filer meets conditions 1 (a, b or c) and 2 and is not filing a joint return, which is how the instructions describe it."
+  - key: "8"
+    status: MATCH
+    reason: "Zero when the line 7 box is checked ('skip line 8'). Otherwise line 7 times 40%, as the form says."
+  - key: "9"
+    status: MATCH
+    reason: "Line 7 minus line 8, as the form says."
+  - key: "10"
+    status: MATCH
+    reason: "The total of all Parts III, line 31 matches the form and instructions. Gating on line 4 follows the form's 'stop' at line 4."
+  - key: "11"
+    status: MATCH
+    reason: "The smaller of line 10 or $10,000. Gating lines 11 to 17 on line 10 being more than zero follows 'If zero, skip lines 11 through 17'."
+  - key: "12"
+    status: MATCH
+    reason: "Line 11 times 20%, as the form says."
+  - key: "13"
+    status: MATCH
+    reason: "The same MAGI limits as line 2; married filing separately is excluded by the eligibility gate."
+  - key: "14"
+    status: MATCH
+    reason: "Form 1040 line 11b. The refusal covers the excluded-income cases the line 14 instructions name."
+  - key: "15"
+    status: MATCH
+    reason: "Line 13 minus line 14, floored at zero, as the form says."
+  - key: "16"
+    status: MATCH
+    reason: "$20,000 for MFJ and $10,000 for other statuses match the form."
+  - key: "18"
+    status: MATCH
+    reason: "The restatement folds line 17 into line 18: line 15 divided by line 16, capped at 1, rounded to three places, times line 12. When line 10 is zero, line 12 is left out, so line 18 is zero, matching 'enter -0- on line 18'."
+  - key: "(CLW 1)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 1: 'Enter the amount from Form 8863, line 18'."
+  - key: "(CLW 2)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 2: 'Enter the amount from Form 8863, line 9'."
+  - key: "(CLW 3)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 3: 'Add lines 1 and 2'."
+  - key: "(CLW 4)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 4: 'Enter the amount from Form 1040 or 1040-SR, line 18'."
+  - key: "(CLW 5)"
+    status: MISMATCH
+    reason: "The IRS line is 'Enter the total of your credits from Schedule 3 (Form 1040), lines 1, 2, 6d, and 6l'. The restatement adds only lines 1 and 2, and its refusal gate s3.other_credit covers line 6d (the elderly-credit question) but asks nothing about a Form 8978 amount, so a line 6l amount would be silently left out."
+  - key: "(CLW 6)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 6: 'Subtract line 5 from line 4', with no floor, as restated."
+  - key: "(CLW 7)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 7: 'Enter the smaller of line 3 or line 6'."
+  - key: "19"
+    status: MATCH
+    reason: "Form line 19: 'Enter the amount from line 7 of the Credit Limit Worksheet'."
+```

@@ -38,7 +38,7 @@ One pass of a review, stored once (tools/transcription/review_store.py); the for
 | reasoning effort | provider default |
 | output token budget | transport default (65536 for DeepSeek) |
 | subject sha256 | 19d60179a5f082b2145743f28d657428a05e31c35cc44fcd84243f6af38e8519 |
-| receipt | .transcription/f8960.render.lines-395f41241205 |
+| receipt | reviews/raw/transcription/f8960.render.lines-395f41241205 |
 | lines judged | 2 |
 | match / mismatch / unclear / missing | 2 / 0 / 0 / 0 |
 | verdicts for lines not in the form | none |

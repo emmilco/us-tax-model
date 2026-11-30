@@ -1,0 +1,20 @@
+```yaml
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "8"
+    who: "A filer or spouse born on January 1, 1976. Under the federal age-attainment convention, a person reaches an age on the day before the birthday, so this person reached 50 on December 31, 2025."
+    why_no: "The question asks 'Were you age 50 or older at the end of 2025?' and the help adds nothing about how age is counted. By ordinary birthday counting, this person turned 50 on January 1, 2026, so they truthfully answer no. Everyone born later in 1976 also answers no, correctly. The gate admits only 1976 births, so its sole purpose is this edge case, and the question as worded resolves it the wrong way."
+    line: "person.age50_at_year_end_if_open_year (and through it IRA Deduction Worksheet lines 7a/7b: $7,000 instead of $8,000; SIMPLE IRA catch-up eligibility)"
+    irs_text: "i1040gi 2025 p. 97, IRA Deduction Worksheet—Schedule 1, Line 20: \"$8,000 if age 50 or older at the end of 2025.\" (Age is reached the day before the birthday, so a January 1, 1976 birth is age 50 at the end of 2025.)"
+    severity: "high"
+    fix: "Do not ask about age. Ask for the exact date of birth, or 'Were you born on January 1, 1976?', and compute: age 50 at the end of 2025 if born before January 2, 1976. If a question must stay, add help text: 'You are treated as reaching an age on the day before your birthday. If you were born on January 1, 1976, answer yes.'"
+  - kind: "UNCLEAR"
+    pattern: "5"
+    who: "A filer or spouse born in 1975 or earlier, who is plainly age 50 or older at the end of 2025."
+    why_no: "The computed gate 'Born in 1976' is false, so this line is set to false and nothing is asked. The person is age 50 or older, but this line reports no. The result is correct only if every consumer combines this line with a separate 'born before 1976' line. The material shown does not show that combination."
+    line: "person.age50_at_year_end_if_open_year"
+    irs_text: "i1040gi 2025 p. 97: \"$8,000 if age 50 or older at the end of 2025.\""
+    severity: "low"
+    fix: "Make sure the line that feeds worksheet lines 7a/7b is 'born before 1976 OR (born in 1976 AND age 50 at the end of 2025)'. Alternatively, compute directly from date of birth: born before January 2, 1976."
+```

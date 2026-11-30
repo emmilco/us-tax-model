@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A shareholder borrows money and lends it to the S corporation (a shareholder loan, not a capital contribution) and pays interest on that borrowing in 2025."
+    irs_text: "i1040se (2025) p. 9: \"If you used loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation (debt-financed acquisition)\""
+    why: "The IRS text covers only buying an interest or contributing capital. A filer could reasonably read \"put money into it as an owner\" as including money lent to the corporation and tick YES, so the tool would refuse a case these lines do not cover."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse who owns the S corporation shares took out the acquisition loan, and the filer answering the screen did not personally borrow or pay the interest."
+    irs_text: "i1040se (2025) p. 9: \"If you used loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation ... report your share of deductible S corporation interest expense\""
+    why: "The question asks only whether \"you\" paid the interest, with no mention of a spouse. A filer could read it as asking about themselves only and answer NO, so the tool would treat the spouse's debt-financed acquisition interest as zero."

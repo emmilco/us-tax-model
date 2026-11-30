@@ -1,0 +1,63 @@
+```yaml
+lines:
+  - key: "rent_personal"
+    status: MATCH
+    reason: "Asks about renting out personal property such as vehicles or equipment rather than real estate. This matches Schedule E's 'rental of personal property, such as equipment or vehicles,' which Schedule 1 lines 8l and 24b cover."
+  - key: "rent_personal_if_rental"
+    status: MATCH
+    reason: "This is a gate: it passes through the personal-property answer only when something was rented out, and is false otherwise. That is consistent with the screen's purpose."
+  - key: "household_pay"
+    status: MATCH
+    reason: "Restates Form 1040 line 1b, 'wages received as a household employee that was not reported on Form(s) W-2,' giving nanny, carer and housekeeper as examples."
+  - key: "household_pay_if_pay"
+    status: MATCH
+    reason: "This is a gate: it uses the household-wage answer only after a Yes to pay not on a W-2, and is false otherwise. That is consistent with line 1b."
+  - key: "contractor_pay"
+    status: MATCH
+    reason: "Restates Form 8919's 'Who must file' conditions: services for a firm, pay you believe was not for services as an independent contractor, and no social security or Medicare withheld."
+  - key: "contractor_pay_if_pay"
+    status: MATCH
+    reason: "This is a gate: it uses the Form 8919 answer only after a Yes to pay not on a W-2, and is false otherwise. That is consistent with line 1g."
+  - key: "tips_unreported"
+    status: MATCH
+    reason: "Covers line 1c's 'tip income you didn't report to your employer' and 'noncash tips ... such as tickets, passes, or other items of value.' Tips 'not reported in full' reasonably reaches allocated tips shown in W-2 box 8."
+  - key: "tips_unreported_if_pay"
+    status: MATCH
+    reason: "This is a gate: it uses the unreported-tips answer only after a Yes to pay not on a W-2, and is false otherwise. That is consistent with line 1c and Form 4137."
+  - key: "strike_pay"
+    status: MATCH
+    reason: "Matches line 1h, 'Strike or lockout benefits (other than bona fide gifts).' Pub. 525 adds that such benefits are paid by a union."
+  - key: "strike_pay_if_pay"
+    status: MATCH
+    reason: "This is a gate: it uses the strike-benefit answer only after a Yes to pay not on a W-2, and is false otherwise."
+  - key: "wages_no_form"
+    status: MATCH
+    reason: "This is a catch-all screen for other employer wages without a W-2. The instructions say 'Even if you don't get a Form W-2, you must still report your earnings.'"
+  - key: "wages_no_form_if_pay"
+    status: MATCH
+    reason: "This is a gate: it uses the other-wages answer only after a Yes to pay not on a W-2, and is false otherwise."
+  - key: "passive"
+    status: MATCH
+    reason: "Restates Form 8582's 'Trade or business activities in which you did not materially participate,' including a sale of the interest. Rental activities are screened separately."
+  - key: "passive_if_business_before"
+    status: MISMATCH
+    reason: "The gate asks about passive activity only if a business was owned before 2025. Form 8582 says passive activities include 'Trade or business activities in which you did not materially participate for the tax year,' with no prior-year ownership condition, so a business first owned in 2025 without material participation (for example on Schedule C) would never be screened."
+  - key: "schedule1"
+    status: MATCH
+    reason: "Combines with OR the screens for unsupported Schedule 1 items: reservist and performer expenses (line 12), military moving (line 14), personal-property rental (8l/24b), K-1 income, farming, clergy and church wages, statutory employee or code H, Archer MSA (8e/23), qualified plans other than SEP or SIMPLE (line 16), reforestation (24d), and attorney fees (24h/24i)."
+  - key: "other_income"
+    status: MATCH
+    reason: "Combines with OR the screens for treatments the text places outside the supported lines: nonresident alien, chapter 11 estate allocation, reservist repayments, adoption benefits (line 1f), other unreported wages, care benefits not in box 10 or carried over by grace period, disaster distributions (Form 8915-F), excess deferrals (line 1h), and passive activities."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "Refuses when any unsupported Schedule 1 screen is Yes. The refusal names what is excluded."
+  - key: "ready_other_income"
+    status: MATCH
+    reason: "Refuses when any unsupported other-income or return-treatment screen is Yes. The refusal names what is excluded."
+  - key: "ready_credits"
+    status: MATCH
+    reason: "Each refusal follows the cited text. Adoption credit timing follows Form 8839 for U.S. and foreign children and excludes 'adoption of your spouse's child.' Bond credits go on Form 8912, Schedule R needs age 65 or disability retirement, a dealer transfer requires Form 8936 with Schedule A, and no clean vehicle credit applies if acquired after September 30, 2025. The remaining refusals also match: refueling property credit (Form 8911), farmland election (Form 1062 on line 13z), section 960(c) and Form 8689 (line 13z), deferred 965 tax (line 13d), home kerosene (Form 4136), prior-year AMT deferral items (Form 8801), credit carryforwards, claim-of-right repayment over $3,000 (line 13b), and an MCC (Form 8396)."
+  - key: "ready"
+    status: MATCH
+    reason: "Combines the four screen results with AND, so the return is in scope only when no declared refusal applies."
+```

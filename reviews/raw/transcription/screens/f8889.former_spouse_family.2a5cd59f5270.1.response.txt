@@ -1,0 +1,12 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The then-spouse had a family HDHP while married to the filer but was not an eligible individual in those months, for example because they had other non-HDHP health coverage or were enrolled in Medicare."
+    irs_text: "i8889 p. 4, How To Complete Part I: 'if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan'"
+    why: "The question asks only whether the other person 'have a high-deductible plan covering more than one person', not whether they were an eligible individual. A filer whose former spouse was ineligible answers YES and is refused, even though the cited rule and the tool's own refusal text ('both of you were eligible individuals') would not apply the family coverage."
+  - kind: "WIDE"
+    situation: "The marriage, or the then-spouse's family HDHP, existed only partway through a month and did not overlap on the first day of any month of 2025."
+    irs_text: "i8889 p. 6, Line 3 Limitation Chart: 'Were you an eligible individual ... on the first day of the month?' / 'What type of coverage did your HDHP provide on the first day of the month?'"
+    why: "The question says 'in any month of 2025 while you were married', so mid-month overlap draws a YES. The IRS monthly test looks only at coverage on the first day of each month, so with no first-day overlap the filer's self-only figure computed by the tool is correct."
+```

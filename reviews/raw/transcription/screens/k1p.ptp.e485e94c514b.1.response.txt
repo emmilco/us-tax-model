@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A PTP K-1 whose only items are portfolio income or loss (for example, interest, dividends, royalties, or capital gain/loss) and no passive trade or business income, gain, or loss."
+    irs_text: "Portfolio income or loss (shown in boxes 5 through 9b and in box 11, code A) isn’t subject to the passive activity limitations." (i1065sk1 (2025), p. 15)
+    why: "The screen asks only 'Is the box in item D checked, for a publicly traded partnership (PTP)?' and therefore forces YES solely because item D is checked, but the PTP passive-loss rules cited in the refusal do not apply to these portfolio items; the tool computes them under the ordinary reporting rules, so the refusal is broader than the IRS text requires."

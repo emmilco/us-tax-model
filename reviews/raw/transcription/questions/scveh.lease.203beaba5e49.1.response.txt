@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who leases the vehicle and uses the standard mileage rate for 2025 truthfully enters the lease payments, and the business portion then goes to line 20a as well as the mileage deduction on line 9."
+    source_text: "i1040sc p. 6, Line 9: \"If you take the standard mileage rate: ... Enter the total on line 9. Do not deduct depreciation, rent or lease payments, or your actual operating expenses.\""
+    why: "The question asks for lease payments whatever deduction method is used, so a standard-mileage filer's payments reach line 20a and are deducted twice. Line 20a must have nothing for this vehicle in that case."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who leased the vehicle for 30 days or more enters the full lease payments, and line 20a gets the business share of those payments with no reduction for the inclusion amount."
+    source_text: "i1040sc p. 8, Lines 20a and 20b: \"But if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount. See Leasing a Car in chapter 4 of Pub. 463 to figure this amount.\""
+    why: "Line 20a needs the business portion of the rental cost reduced by any inclusion amount. The question and the helper line take the gross payments times the mileage ratio, so line 20a can be too high."
+    bound: ""
+```

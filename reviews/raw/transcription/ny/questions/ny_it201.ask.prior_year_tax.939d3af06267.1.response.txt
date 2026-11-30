@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A 2024 Yonkers resident or nonresident, or a self-employed filer who owed the MCTMT, answers with only State and NYC tax, so the Yonkers tax or MCTMT is left out of the prior-year base."
+    source_text: "ny_it201i p. 23, Line 79: \"your New York State, New York City, Yonkers, and metropolitan commuter transportation mobility tax estimated tax\"; Line 81: \"the amount of your 2024 New York income tax\""
+    why: "The question names only \"New York State and City income tax\", but New York's prepayments are pooled across State, NYC, Yonkers and MCTMT. The prior-year base for the 100%/110% comparison should cover the same taxes, so the truthful answer understates it."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer with 2024 credits could give the tax before credits (for example the tax-table amount) or the net tax after credits, and these produce different safe-harbor amounts."
+    source_text: "ny_it201i p. 23, Line 81: \"100% of your 2024 New York income tax based on a 12-month return\""
+    why: "\"The tax shown on your 2024 return\" does not say which IT-201 line to use, or whether it is before or after nonrefundable and refundable credits. An ordinary filer could reasonably pick either figure."
+    bound: ""
+```

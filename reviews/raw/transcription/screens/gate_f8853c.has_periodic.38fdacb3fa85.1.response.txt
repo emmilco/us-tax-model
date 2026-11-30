@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer receives only periodic accelerated death benefits for an insured who is terminally ill (not chronically ill), so line 20 is zero, but the Section C chart still requires line 15."
+    irs_text: "i8853 p.9: 'Were any of the payments paid on behalf of a chronically ill (not terminally ill) individual? ... No ... Complete only lines 14a, 14b, 15, 16, 17 (if applicable), and 26 of Section C'; f8853 p.2 line 19: 'Don’t include any amounts you received because the insured was terminally ill.'"
+    why: "Line 20 adds lines 18 and 19, and line 19 excludes terminal accelerated death benefits, so line 20 can be zero while line 15 is required. The gate suppresses the line 15 question in that case."
+  - kind: "WIDE"
+    situation: "A filer has line 20 above zero from qualified LTC per diem payments but incurred no LTC costs, received no reimbursements, no other payee received payments, and the payment rate did not change."
+    irs_text: "f8853 p.2 lines 22 and 24: 'Costs incurred for qualified LTC services ... during the LTC period' and 'Reimbursements for qualified LTC services ... during the LTC period'; i8853 p.9 Line 22 defines qualified LTC services but no amount if none."
+    why: "The computed gate is true, yet every gated line would be zero or no in this situation; the extra questions cost only a few answers."

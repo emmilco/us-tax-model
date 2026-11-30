@@ -1,0 +1,289 @@
+lines:
+  - id: person.h_edu_base
+    printed: "(helper)"
+    label: "Student is this person, qualified education expenses were paid at an eligible educational institution, the student received Form 1098-T (or the exception applies), and the student was issued a TIN by the due date of the return"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.edu, {const: true}]}
+        - {op: test, eq: [person.edu_1098t, {const: true}]}
+        - {op: test, eq: [person.tin, {const: true}]}
+    note: "Pub. 970 treats an ITIN or ATIN applied for by the due date as issued on time if the IRS issues it because of that application. The supplied interface has only person.tin, an SSN or ITIN already issued, so this line uses person.tin and does not credit an application alone."
+  - id: person.h_aoc_route
+    printed: "(helper)"
+    label: "Lines 23 to 26 route this student to lines 27 through 30 (American opportunity credit): line 23 No, line 24 Yes, line 25 No, line 26 No; the EIN is available"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_edu_base, {const: true}]}
+        - {op: test, eq: [person.edu_line23, {const: false}]}
+        - {op: test, eq: [person.edu_line24, {const: true}]}
+        - {op: test, eq: [person.edu_line25, {const: false}]}
+        - {op: test, eq: [person.edu_line26, {const: false}]}
+        - {op: test, eq: [person.edu_ein, {const: true}]}
+  - id: person.h_llc_route
+    printed: "(helper)"
+    label: "Go to line 31 for this student (lifetime learning credit)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_edu_base, {const: true}]}
+        - {op: test, not: {op: test, eq: [person.h_aoc_route, {const: true}]}}
+    note: "Instructions: if the American opportunity requirements are not met, the lifetime learning credit may be claimed instead. This line also routes a student who lacks the institution's EIN to line 31."
+  - id: person.h_edu_adj
+    printed: "(helper)"
+    label: "AQEE Worksheet line 3: total adjustments (add lines 2a, 2b, and 2c)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_a2025, person.edu_a2026, person.edu_refunds]}
+  - id: person.h_edu_over_refused
+    printed: "(helper)"
+    label: "The adjustments exceed one academic period's expenses, so a separate worksheet is needed for each academic period"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [person.h_edu_adj, {const: 0}]}
+        - {op: test, eq: [person.edu_over, {const: true}]}
+    note: "The worksheet is completed separately for each academic period, with each period floored at zero. The single aggregate worksheet used here differs only when one period's adjustments exceed that period's expenses. That case is refused."
+  - id: person.h_aqee_aoc_total
+    printed: "(helper)"
+    label: "AQEE Worksheet line 1 (American opportunity credit): total qualified education expenses, including course materials not paid to the institution"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_inst, person.edu_mat]}
+  - id: person.h_aqee_aoc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (American opportunity credit): subtract line 3 from line 1; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_aqee_aoc_total, take: person.h_edu_adj}
+  - id: person.h_aoc_cap
+    printed: "(helper)"
+    label: "$4,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+  - id: person.h_line27_figured
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses, not more than $4,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_aqee_aoc, person.h_aoc_cap]}
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_aoc_route, {const: true}]}
+          then: person.h_line27_figured
+        - guard: {op: test, eq: [person.h_aoc_route, {const: false}]}
+          then: person.zero
+    refuses: [person.h_edu_over_refused]
+    shown_when: person.h_aoc_route
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.edu_line27, take: {param: aoc.full_band}}
+    shown_when: person.h_aoc_route
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: person.edu_line28, rate: {param: aoc.second_rate}}
+    shown_when: person.h_aoc_route
+  - id: person.h_full_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+  - id: person.h_line29_plus
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.edu_line29, person.h_full_band]}
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.edu_line28, {const: 0}]}
+          then: person.edu_line27
+        - guard: {op: test, gt: [person.edu_line28, {const: 0}]}
+          then: person.h_line29_plus
+    shown_when: person.h_aoc_route
+  - id: person.h_aqee_llc
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (lifetime learning credit): expenses required to be paid to the institution, less total adjustments; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.edu_inst, take: person.h_edu_adj}
+  - id: person.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (see instructions). Include the total of all amounts from all Parts III, line 31, on Part II, line 10"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.h_llc_route, {const: true}]}
+          then: person.h_aqee_llc
+        - guard: {op: test, eq: [person.h_llc_route, {const: false}]}
+          then: person.zero
+    refuses: [person.h_edu_over_refused]
+    shown_when: person.h_llc_route
+  - id: person.tin_or_itin_applied
+    printed: "(helper)"
+    label: "Did you have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions)? (Answer Yes if you are applying for an ITIN on or before the return due date.)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [person.tin, {const: true}]}
+        - {op: test, eq: [person.itin_applied, {const: true}]}
+  - id: person.h_educator_max
+    printed: "(helper)"
+    label: "$300 per eligible educator"
+    type: NonNegDollars
+    expr: {op: param, ref: s1.educator_max}
+  - id: person.h_educator_capped
+    printed: "(helper)"
+    label: "Qualified educator expenses, up to $300"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.educator_expenses, person.h_educator_max]}
+  - id: person.educator_deduction
+    printed: "(helper)"
+    label: "Educator expenses: if you were an eligible educator, up to $300 of qualified expenses you paid in 2025 (neither spouse can deduct more than $300)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.eligible_educator, {const: true}]}
+          then: person.h_educator_capped
+        - guard: {op: test, eq: [person.eligible_educator, {const: false}]}
+          then: person.zero
+  - id: person.h_trad_contrib
+    printed: "(helper)"
+    label: "Traditional IRA contributions for 2025 (not rollovers, not SEP or SIMPLE contributions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.sav_trad, {const: true}]}
+          then: person.ira_trad
+        - guard: {op: test, eq: [person.sav_trad, {const: false}]}
+          then: person.zero
+  - id: person.sav_line1
+    printed: "(helper)"
+    label: "Form 8880 line 1: Traditional and Roth IRA contributions, and ABLE account contributions by the designated beneficiary for 2025. Do not include rollover contributions"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_trad_contrib, person.sav_roth]}
+    refuses: [person.sav_able]
+  - id: person.ira_contrib
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 11: traditional IRA contributions made, or that will be made by the due date of your 2025 return, for 2025 to this person's IRA"
+    type: NonNegDollars
+    expr: {op: copy, from: person.h_trad_contrib}
+  - id: person.ira_deduction
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 12 for this person's column: the smallest of line 7, 10, or 11. This is the most you can deduct"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.role, {const: "taxpayer"}]}
+          then: ira.line12a
+        - guard: {op: test, eq: [person.role, {const: "spouse"}]}
+          then: ira.line12b
+  - id: person.h_nd_cap
+    printed: "(helper)"
+    label: "The smaller of IRA Deduction Worksheet line 10 or line 11 (this person's column)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ira.line10, person.ira_contrib]}
+  - id: person.ira_nondeductible
+    printed: "(helper)"
+    label: "Form 8606 line 1: subtract line 12 of the IRA Deduction Worksheet from the smaller of line 10 or line 11 of the worksheet (nondeductible contributions to traditional IRAs for 2025)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_nd_cap, take: person.ira_deduction}
+  - id: person.ira_8606_line2
+    printed: "(helper)"
+    label: "Form 8606 line 2: Enter your total basis in traditional IRAs (Total Basis Chart)"
+    type: NonNegDollars
+    expr: {op: copy, from: person.ira_basis}
+    refuses: [person.ira_basis_adjusted]
+  - id: person.ira_files_8606
+    printed: "(helper)"
+    label: "File 2025 Form 8606: you made nondeductible contributions to a traditional IRA for 2025, or you received distributions from (or converted) a traditional IRA in 2025 and your basis in these IRAs is more than zero"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [person.ira_nondeductible, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [person.ira_dist, {const: true}]}
+            - {op: test, gt: [person.ira_8606_line2, {const: 0}]}
+  - id: person.ira_dist_gate
+    printed: "(helper)"
+    label: "Form 8606, after line 3: In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion? (Yes: go to line 4)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.ira_files_8606, {const: true}]}
+        - {op: test, eq: [person.ira_dist, {const: true}]}
+    note: "Read as the Yes branch of the Form 8606 line 3 question for a person who files Form 8606. The pages do not say exactly how other forms use this interface."
+  - id: person.h_ira_limit
+    printed: "(helper)"
+    label: "$7,000 if under age 50 at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit}
+  - id: person.h_ira_limit_50
+    printed: "(helper)"
+    label: "$8,000 if age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ira.limit_50}
+  - id: person.h_ira_line7_uncovered
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 7 when no one is covered by a retirement plan: $7,000, or $8,000 if age 50 or older at the end of 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.ira_age50, {const: true}]}
+          then: person.h_ira_limit_50
+        - guard: {op: test, eq: [person.ira_age50, {const: false}]}
+          then: person.h_ira_limit
+  - id: person.h_ira_ssb_a
+    printed: "(helper)"
+    label: "The smaller of worksheet line 7 (no plan coverage) or line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_ira_line7_uncovered, ira.line10]}
+  - id: person.h_ira_ssb_uncovered
+    printed: "(helper)"
+    label: "The smallest of worksheet line 7, 10, or 11 when no one is covered by a retirement plan"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.h_ira_ssb_a, person.ira_contrib]}
+  - id: person.h_ira_ssb_refuse
+    printed: "(helper)"
+    label: "You made contributions to a traditional IRA for 2025 and you or your spouse were covered by a retirement plan (use the worksheets in Pub. 590-A)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ira.anyone_covered, {const: true}]}
+        - {op: test, gt: [person.ira_contrib, {const: 0}]}
+  - id: person.ira_ssb
+    printed: "(helper)"
+    label: "This person's IRA deduction (Schedule 1, line 20) as included on Social Security Benefits Worksheet line 6"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ira.anyone_covered, {const: false}]}
+          then: person.h_ira_ssb_uncovered
+        - guard: {op: test, eq: [ira.anyone_covered, {const: true}]}
+          then: person.zero
+    refuses: [person.h_ira_ssb_refuse]
+    note: "The pages do not define this interface. It is read as the IRA deduction that SSB Worksheet line 6 includes through Schedule 1 line 20, figured without the AGI-dependent lines 2 to 6, so it does not depend on taxable benefits. That is valid only when no one is covered by a plan; the covered case with contributions is refused (Pub. 590-A). Covered with no contributions gives zero. This line does not reflect the election to deduct a smaller amount or the Kay Bailey Hutchison spousal stop, which are assumed to be handled on the IRA worksheet form."

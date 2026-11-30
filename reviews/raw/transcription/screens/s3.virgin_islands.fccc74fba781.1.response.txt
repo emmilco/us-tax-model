@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with a section 960(c) excess-limitation refundable credit but no U.S. Virgin Islands income answers NO, so the tool enters $0 on Schedule 3 line 14 instead of the line 13z credit."
+    irs_text: "i1040gi p. 117, Line 13z: 'Use line 13z to report the credit under section 960(c) with respect to an excess limitation account.'"
+    why: "The question and help ask only about U.S. Virgin Islands tax/income, so they do not catch this unrelated line 13z credit that line 14 must add."
+  - kind: "NARROW"
+    situation: "A filer who elected to pay net 965 tax liability in installments and has no U.S. Virgin Islands income answers NO, so the tool treats the line 13d deferred amount as zero in line 14."
+    irs_text: "i1040gi p. 117, Line 13d: 'If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d.'"
+    why: "The U.S. Virgin Islands screen does not mention section 965 installment deferrals, but line 14 is the total of lines 13a through 13z."

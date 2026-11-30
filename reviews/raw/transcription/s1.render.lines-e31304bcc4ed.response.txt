@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "With no state or local income tax refund the line is zero. Otherwise it takes the taxable part from the State and Local Income Tax Refund Worksheet line 9, or from Pub. 525 Worksheet 2 line B when other itemized recoveries are present, with refusals for the listed Pub. 525 exceptions. This matches the line 1 instructions."
+  - key: "3"
+    status: MATCH
+    reason: "Sums each person's Schedule C line 31 net profit or loss, per 'include it on Schedule 1 (Form 1040), line 3'. Losses above the excess business loss threshold are refused, which names Form 461."
+  - key: "8k"
+    status: MATCH
+    reason: "Enters 'any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h' as an input, gated on an employer stock option exercise. The text speaks only of exercise income."
+  - key: "8u"
+    status: MATCH
+    reason: "Enters 'the amount that you received for services performed while an inmate in a penal institution' when the gating question is Yes, and zero otherwise."
+  - key: "8e"
+    status: MISMATCH
+    reason: "The instructions say 'Enter the total of the amounts from Form 8853, lines 8, 12, and 26'. The restatement adds only line 26 from Section C. It omits taxable Archer MSA (line 8) and Medicare Advantage MSA (line 12) distributions, and no refusal is shown for them."
+  - key: "8v"
+    status: MATCH
+    reason: "Reports ordinary income from digital assets 'not reported elsewhere' (forks, staking, mining). It excludes wages, Schedule C income, capital gain, and gifts or inheritances, and is asked only after a Yes on the Form 1040 digital asset question."
+  - key: "8z"
+    status: MATCH
+    reason: "Adds the supported line 8z items (RTAA, kickbacks, fiduciary fees, found property, non-injury taxable damages) to the Pub. 525 Worksheet 2 line C recovery, which per the worksheet goes on 'Schedule 1 (Form 1040), line 8z'. Other item types are refused."
+  - key: "8a"
+    status: MISMATCH
+    reason: "It enters the whole unused carryover as the deduction. The Form 172 instructions limit the deduction for post-2017 NOLs to 'the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs...'. Only pre-2018, excess-business-loss and marital-change NOLs are refused, so the 80% limit is never applied."
+  - key: "8s"
+    status: MATCH
+    reason: "Sums each person's nontaxable Medicaid waiver payments in W-2 box 1 and those on line 1d (Form 1099 amounts, plus other payments when chosen as earned income). This matches 'enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d'. Line 9 subtracts it as a negative number."
+  - key: "9"
+    status: UNCLEAR
+    reason: "The line says 'Add lines 8a through 8z'. The sum omits 8d, 8l, 8m, 8n, 8o, 8p, 8q and 8t. The refusal claims all other line 8 income is outside the tool, but its gate tests only 8t (nonqualified deferred compensation pension) and 8m (Olympic medals). The materials given do not show that 8d (Form 2555), 8l, 8n, 8o, 8p or 8q are screened out elsewhere."
+  - key: "5"
+    status: MATCH
+    reason: "Takes Schedule E line 41 ('Enter the result here and on Schedule 1 (Form 1040), line 5') when the filer had rentals or royalties, and zero otherwise."
+  - key: "10"
+    status: MISMATCH
+    reason: "The form says 'Combine lines 1 through 7 and 9'. The helper's label claims lines 1 through 4, 6, 7 and 9, but the computation adds only lines 1, 2a, 3, 7 and 9 (plus line 5). Line 4 (Form 4797/4684 gains or losses) and line 6 (Schedule F) are omitted, and no refusal is shown for them."
+  - key: "20 (box)"
+    status: MATCH
+    reason: "When traditional IRA contributions were made, the box is checked if the filing status is married filing separately and the spouses lived apart for all of 2025, with temporary absences counted as time together. This matches 'If you are married filing separately and lived apart from your spouse for the entire year... check here' within the IRA deduction context."
+```

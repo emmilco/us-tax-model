@@ -1,0 +1,117 @@
+```yaml
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A/G sales routed to the aggregate total. This matches line 1a, short-term sales 'reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments.' Sales that fail eligibility are refused by sales.bad_aggregate."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "For covered box A/G sales, column (e) is the reported basis. Summing it over aggregate-routed sales gives the line 1a basis total."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "Aggregate sales must have code 'none', so column (g) sums to zero. That fits line 1a, which is limited to transactions 'for which you have no adjustments.'"
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Column (h) is proceeds less basis plus (g), summed over the same sales. This matches the instruction to subtract (e) from (d)."
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A/G sales listed on Form 8949. This matches 'Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked.'"
+  - key: "1b(e)"
+    status: MATCH
+    reason: "For A/G sales, column (e) is the reported basis, with corrections going through code B in (g). This follows the Form 8949 code B instructions for box A/G."
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Sums the per-sale column (g): the code B difference (reported minus correct basis) plus the wash-sale loss as a positive number. This matches the Form 8949 worksheet and the code W instructions."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) combined with (g), as the line 1b column (h) instructions direct."
+  - key: "2(d)"
+    status: MATCH
+    reason: "Sums proceeds of box B/H sales on Form 8949, matching line 2's 'Box B or Box H checked'."
+  - key: "2(e)"
+    status: MATCH
+    reason: "For noncovered box B/H sales, column (e) is the correct basis. This matches 'enter the correct basis in column (e), and enter -0- in column (g)'."
+  - key: "2(g)"
+    status: MATCH
+    reason: "Sums column (g) for box B/H sales. The code B adjustment is zero for these boxes, and only the wash-sale adjustment can apply."
+  - key: "2(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) plus (g) for box B/H sales, per the column (h) instructions."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Sums proceeds of box C/I sales on Form 8949, matching line 3's 'Box C or Box I checked'. Net proceeds are used when there is no report."
+  - key: "3(e)"
+    status: MATCH
+    reason: "Uses the correct basis for box C/I sales, which have no broker report."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Sums column (g) for box C/I sales. Code B is refused for these boxes."
+  - key: "3(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) plus (g) for box C/I sales."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D/J sales routed to the aggregate total. This matches line 8a, long-term covered transactions with no adjustments."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "Sums the reported basis of the aggregate-routed box D/J sales."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "Aggregate sales carry no adjustment code, so column (g) sums to zero, consistent with line 8a's 'no adjustments'."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Proceeds less basis summed over the same sales, as in the line 8a example ($6,000 − $2,000)."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D/J sales on Form 8949, matching line 8b's 'Box D or Box J checked'."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "Uses the reported basis for covered D/J sales, with corrections made through code B."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Sums the code B and wash-sale adjustments for box D/J sales, per the Form 8949 instructions."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) combined with (g)."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Sums proceeds of box E/K sales on Form 8949, matching line 9's 'Box E or Box K checked'."
+  - key: "9(e)"
+    status: MATCH
+    reason: "Uses the correct basis for noncovered E/K sales, per the code B instructions for box E/K."
+  - key: "9(g)"
+    status: MATCH
+    reason: "Sums column (g) for box E/K sales."
+  - key: "9(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) plus (g) for box E/K sales."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Sums proceeds of box F/L sales on Form 8949, matching line 10's 'Box F or Box L checked'."
+  - key: "10(e)"
+    status: MATCH
+    reason: "Uses the correct basis for F/L sales, which have no broker report."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Sums column (g) for box F/L sales. Code B is refused for these boxes."
+  - key: "10(h)"
+    status: MATCH
+    reason: "Sums (d) minus (e) plus (g) for box F/L sales."
+  - key: "4"
+    status: MATCH
+    reason: "Enters zero for line 4 ('Short-term gain from Form 6252 and short-term gain or (loss) from Forms 4684, 6781, and 8824'). The sd.other_forms refusal covers installment sales, casualty, section 1256/straddles and like-kind exchanges."
+  - key: "5"
+    status: MISMATCH
+    reason: "Line 5 is 'Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. The program enters $0, but neither the gate nor any input asks about Schedule K-1 amounts, so a filer with K-1 capital gains gets zero with no refusal."
+  - key: "6"
+    status: MATCH
+    reason: "When a 2024 line 21 loss is reported, enters Capital Loss Carryover Worksheet line 8 as a loss; otherwise enters zero. This matches 'Enter the amount, if any, from line 8 of your Capital Loss Carryover Worksheet', shown in parentheses."
+  - key: "11"
+    status: MATCH
+    reason: "Enters zero for line 11, which covers Form 4797 Part I gain, long-term gain from Forms 2439 and 6252, and Forms 4684, 6781, 8824. The sd.other_forms refusal covers each of those sources."
+  - key: "12"
+    status: MISMATCH
+    reason: "Line 12 is 'Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. The program enters $0 without asking about or refusing for Schedule K-1 amounts."
+  - key: "14"
+    status: MATCH
+    reason: "When a 2024 line 21 loss is reported, enters Capital Loss Carryover Worksheet line 13 as a loss; otherwise enters zero. This matches 'Enter the amount, if any, from line 13 of your Capital Loss Carryover Worksheet'."
+```

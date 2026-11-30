@@ -91,7 +91,7 @@ Findings: none.
 
 ## Landing round (2026-11-14)
 
-Lane land3-adj5, interview redraft landing. Open lines of the Claude pass 643525b6700d, ruled on `.transcription/triage/2025/refund.json` (executable-triage-v2; 3,206 comparisons per line) and the sources. Rulings `/tmp/land3-adj5/refund.json`.
+Lane land3-adj5, interview redraft landing. Open lines of the Claude pass 643525b6700d, ruled on `reviews/raw/transcription/triage/2025/refund.json` (executable-triage-v2; 3,206 comparisons per line) and the sources. Rulings `/tmp/land3-adj5/refund.json`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Findings: none. No line left open.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-c (claude-opus-5-5, judgment; tax year 2025, us), goal-1 merge B1 (worktree nx-b1). Open lines of the Claude transcription pass 0e1ac073bd9b, ruled on `.transcription/triage/2025/refund.json` (3,291 comparisons per line), the form YAML and i1040gi. Rulings `/tmp/b1-adj-c/refund.transcription.json`.
+Lane b1-adj-c (claude-opus-5-5, judgment; tax year 2025, us), goal-1 merge B1 (worktree nx-b1). Open lines of the Claude transcription pass 0e1ac073bd9b, ruled on `reviews/raw/transcription/triage/2025/refund.json` (3,291 comparisons per line), the form YAML and i1040gi. Rulings `/tmp/b1-adj-c/refund.transcription.json`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ Counts: claude render: ambiguity 1, representation 1. Findings: none. No line le
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `.transcription/triage/2025/refund.json` (fresh for this reply), the archived sources and `forms/2025/refund.yaml`. Rulings `/tmp/xadj/e/refund.transcription.json` (retirement.taxable and amount_a amended to verbatim quotes), applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `reviews/raw/transcription/triage/2025/refund.json` (fresh for this reply), the archived sources and `forms/2025/refund.yaml`. Rulings `/tmp/xadj/e/refund.transcription.json` (retirement.taxable and amount_a amended to verbatim quotes), applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

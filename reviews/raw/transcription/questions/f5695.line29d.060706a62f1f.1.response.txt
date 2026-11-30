@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed a second electric heat pump water heater in 2025 that does not meet the CEE highest efficiency tier, and enters its cost because neither the question nor its help states that efficiency requirement."
+    source_text: "i5695 (2025) p. 7, Line 29d: \"Enter the amounts you paid for all other electric or natural gas heat pump water heaters that achieve the highest efficiency tier established by the CEE that is in effect as of the beginning of the calendar year in which the property is placed in service.\" Question: \"The cost of all other such heat pump water heaters\""
+    why: "\"Such\" is never defined in the question or the help, and the help lists only timing, labor and cost reductions. A truthful answer can therefore include water heaters that do not qualify, which inflates line 29g."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer with two qualifying heat pump water heaters enters both costs, including the most expensive unit already reported on line 29c, because the question does not say what the water heaters are \"other\" than."
+    source_text: "f5695 (2025) p. 4, line 29c: \"Enter the Qualified Manufacturer Identification Number and cost of the most expensive electric or natural gas heat pump water heater\"; line 29d: \"cost of all other electric or natural gas heat pump water heaters\"; line 29g: \"Add lines 29a through 29f\". Question: \"The cost of all other such heat pump water heaters\""
+    why: "The question and help never say that the most expensive unit reported on line 29c is excluded. Including it counts that cost twice in line 29g."
+    bound: ""
+```

@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who installed ordinary heating, cooling, hot-water or electrical equipment that is not qualified energy property, or who incurred no costs for it, answers yes even though no Section B credit is allowed."
+    irs_text: "f5695 line 21a: \"Did you incur costs for qualified energy property installed on or in connection with a home located in the United States that you use as a residence?\"; i5695 p. 3: \"Residential energy property expenditures are costs of new qualified energy property\""
+    why: "The gate asks only whether such equipment was installed at a home the filer lived in. It does not ask whether the filer paid costs or whether the equipment is qualified energy property, so it holds in some situations where lines 22–25 and 29 get no amount. This only adds questions; no amount is dropped."
+```

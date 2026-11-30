@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who bought a clean vehicle and took possession of it in 2024 with the credit transferred to the dealer, and who passes the gate only because they installed a home charger in 2025 (or leased or got another vehicle in 2025), truthfully answers yes."
+    source_text: "i8936 (2025) p. 1, Reminders: \"If you elect to transfer the credit, you must file Form 8936 and Schedule A (Form 8936) with your return for the tax year in which the vehicle was placed in service.\" p. 1, Purpose of Form: \"clean vehicles you placed in service during your tax year\""
+    why: "The question says \"When you (or, on a joint return, your spouse) bought a vehicle, did the dealer give you the tax credit\" with no year and no tie to the vehicle received in 2025. The gate does not close this gap because it is also true for home charging equipment alone, so a transfer on a vehicle placed in service in another year is brought onto the 2025 return."
+    bound: ""

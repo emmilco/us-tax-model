@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "eic_claimed"
+    status: MATCH
+    reason: "Gates on Steps 1 to 5 being passed, with false otherwise, then tests the Step 6 credit against zero, as the label says. Worksheet A line 2 says 'If line 2 is zero, STOP You can't take the credit', so a zero credit means the EIC is not claimed."
+  - key: "joint_unmarried"
+    status: MATCH
+    reason: "Married filing jointly is allowed if 'You were married at the end of 2025' or 'Your spouse died in 2025 and you didn't remarry in 2025'. The helper is true only when neither holds, and it computes exactly that."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "Single is allowed only if, on December 31, 2025, you were never married, legally separated, or 'widowed before January 1, 2025'. Pub. 501 says that if 'your spouse died during the year, you are considered married for the whole year'. The restatement tests only 'married at the end of 2025' for single, so a filer widowed in 2025 is not flagged. QSS is always set to no conflict, though QSS requires 'you didn't remarry before the end of 2025'."
+  - key: "mfs"
+    status: MATCH
+    reason: "This is the filing status check for 'Married filing separately'."
+  - key: "mfs_spouse_notice"
+    status: MATCH
+    reason: "The instructions say: 'Enter your spouse's name in the entry space. Be sure to enter your spouse's SSN or ITIN... If your spouse doesn't have and isn't required to have an SSN or ITIN, enter \"NRA\"'. The notice is shown exactly when the status is married filing separately."
+  - key: "mfs_living"
+    status: MATCH
+    reason: "The three categories match the IRS tests: lived apart for 'the last 6 months of 2025' and 'lived apart from your spouse for all of 2025'. The temporary-absence rule follows 'Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home.'"
+  - key: "mfs_living_else"
+    status: MATCH
+    reason: "This is a default parameter used off a separate return. It sets together_late so that neither lived-apart test is met, consistent with its label."
+  - key: "mfs_living_if_mfs"
+    status: MATCH
+    reason: "Uses the living-apart input only on a married filing separately return and the together_late default otherwise, as labeled. The lived-apart tests apply to married persons filing separate returns."
+  - key: "mfs_apart_all_year"
+    status: MATCH
+    reason: "Line 6d reads 'If you are married filing separately and lived apart from your spouse the entire year'. This equals apart_all_year on a separate return."
+  - key: "mfs_apart_last6"
+    status: MATCH
+    reason: "'You lived apart from your spouse for the last 6 months of 2025' is met when you lived together only before July or never lived together. That is apart_last6 or apart_all_year."
+  - key: "mfs_community_property"
+    status: MATCH
+    reason: "Asks the community property question only on a married filing separately return and is false otherwise. The state list matches 'Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin.'"
+```

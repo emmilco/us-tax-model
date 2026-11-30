@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer, or spouse on a joint return, has applied for an ITIN but is not issued one by the return's due date (including extensions)."
+    irs_text: "i8863 p. 3: \"5. Filers and students must have been issued a TIN by the due date of their 2025 return (including extensions).\""
+    why: "The computed condition counts someone who has only applied for an ITIN, so it holds even when the TIN requirement fails and the American opportunity credit is not allowed. This only means extra questions are asked; no amount is dropped."
+  - kind: "WIDE"
+    situation: "The filer and spouse have SSNs or ITINs, but the American opportunity credit is barred for the student for another reason, such as the student having no TIN, 4 prior years of the credit, a felony drug conviction, or no Form 1098-T."
+    irs_text: "i8863 p. 3: \"Generally, you can claim the American opportunity credit for a student on a 2025 tax return only if all of the following seven requirements are met.\""
+    why: "The gate tests only the filers' identification numbers, so it holds where other requirements leave the gated lines with no effect. This direction is acceptable by design."

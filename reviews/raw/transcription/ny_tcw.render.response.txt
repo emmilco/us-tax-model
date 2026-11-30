@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Each worksheet's line 1 says \"Enter your New York adjusted gross income from line 33\", which is Form IT-201 line 33."
+  - key: "2"
+    status: MATCH
+    reason: "Each worksheet's line 2 says \"Enter your taxable income from line 38\", which is Form IT-201 line 38."
+  - key: "(6)"
+    status: MATCH
+    reason: "Line 6 of each worksheet subtracts a threshold printed for that worksheet. Examples are $161,550 (ws 2), $323,200 (ws 3), $2,155,350 (ws 4), $5,000,000 (ws 5, 10, 15), $215,400 (ws 8), $1,077,550 (ws 9), $269,300 (ws 13) and $1,616,450 (ws 14). Binding that printed amount as an input matches the text."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is \"Enter your New York State tax on the line 2 amount from the New York State tax rate schedule.\" The glossary's bands, rates, base amounts and thresholds match all three schedules. The mapping also matches: single and MFS use the single schedule, MFJ and QSS use the MFJ schedule, HOH uses the HOH schedule. Rounding each band's product to the dollar is not stated in the schedule but changes the result by cents at most."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 is the printed \"Recapture Base amount\" for each worksheet, for example 333, 1,140, 3,887, 64,237, 568, 2,399, 32,571, 787, 3,076 and 48,337. Binding the printed amount as an input matches."
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 is the printed \"Incremental Benefit amount\" for each worksheet, for example 807, 2,747, 60,350, 32,500, 1,831, 30,172, 2,289 and 45,261. Binding the printed amount as an input matches."
+  - key: "6"
+    status: MATCH
+    reason: "Line 6 is \"Enter the excess of line 1 over $[threshold]\". Subtracting the threshold from line 1 with a floor of zero matches \"excess\"."
+  - key: "(7)"
+    status: MATCH
+    reason: "Line 7 says \"Enter the lesser of line 6 or $50,000\", so the $50,000 cap matches."
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 is \"Enter the lesser of line 6 or $50,000\", and the smaller of line 6 or $50,000 matches."
+  - key: "(scale) (hundred)"
+    status: MATCH
+    reason: "This scaling constant of 100 is not on the form. It is a computational device, and its effect is undone by the 1% factor on line 9, so it does not change any printed line."
+  - key: "(scale) (line9_scaled)"
+    status: MATCH
+    reason: "This is an intermediate value equal to line 5 times 100. It is not printed and is reversed on line 9, so the net effect is line 5 times line 8, as the form requires."
+  - key: "8, 9"
+    status: MATCH
+    reason: "Line 8 is \"Divide line 7 by $50,000 and round the result to the fourth decimal place\", and line 9 is \"Multiply line 5 by line 8\". The program divides with 4-decimal rounding and multiplies the scaled line 5, which matches. The clamp to [0,1] has no effect because line 7 cannot exceed $50,000."
+  - key: "9"
+    status: MATCH
+    reason: "Multiplying by 0.01 reverses the ×100 scaling, giving \"Multiply line 5 by line 8\". Rounding to the whole dollar is not stated in the text given, but it affects cents only."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 is \"Add lines 3, 4, and 9. Enter here and on line 39.\" The restatement adds lines 3, 4 and 9."
+```

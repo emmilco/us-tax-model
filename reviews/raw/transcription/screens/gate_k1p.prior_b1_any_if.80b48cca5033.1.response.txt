@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A loss from this partnership was held back on an earlier return only by the basis or at-risk rules (for example on Form 6198), not by the passive activity rules. The filer truthfully answers yes, but the 2024 Form 8582, Part VII, column (c), shows no amount for it."
+    irs_text: "i8582 p. 10: \"Column (c). Enter the unallowed losses for the prior years for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "The phrase \"held back\" covers more than passive-activity suspensions, so the question can be reached when Form 8582 gives no column (c) amount. This only costs an extra question; it drops no amount."

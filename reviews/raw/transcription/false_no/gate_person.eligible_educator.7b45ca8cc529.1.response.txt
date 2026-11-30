@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A K-12 teacher, instructor, counselor, principal, or aide who worked at least 900 hours in the 2024-25 school year entirely before January 2025 (or in the 2025-26 school year entirely after December 2025) and paid qualified educator expenses in 2025."
+    why_no: "They read the opening 'In 2025, did you work' as requiring the 900 hours themselves to fall in calendar 2025, despite the help saying to count the whole school year that falls partly in 2025 and not only hours in 2025."
+    line: "person.educator_expenses_if_educator"
+    irs_text: "i1040gi p. 93: 'An eligible educator is a kindergarten through grade 12 teacher, instructor, counselor, principal, or aide who worked in a school for at least 900 hours during a school year'; 'If you were an eligible educator in 2025, you can deduct on line 11 up to $300 of qualified expenses you paid in 2025.'"
+    severity: "medium"
+    fix: "Reword the gate to remove the calendar-year limit from the main clause: 'Did you work in a school ... for at least 900 hours during a school year that falls partly in 2025 (such as 2024-25 or 2025-26)?'"

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer paid for care of a disabled parent who lived with them more than half of 2025 but whom they cannot claim as a dependent only because the parent had gross income of $5,200 or more. The filer reads 'a dependent or spouse who was not able to care for themselves' and truthfully answers no."
+    source_text: "i2441 p. 1, Qualifying Person(s): \"Any disabled person ... whom you can claim as a dependent or could claim as a dependent except: a. The disabled person had gross income of $5,200 or more, b. The disabled person filed a joint return, or c. You (or your spouse if filing jointly) could be claimed as a dependent on another taxpayer's 2025 tax return.\""
+    why: "The question limits qualifying persons other than a spouse to 'a dependent', so it leaves out the 'could claim as a dependent except' group. Those filers answer no. That blocks f2441.filing and s3 line 2, and also f2441.nondependent_gate, which exists to handle exactly these persons."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer paid their 17-year-old child, or their spouse, to watch a younger child so the filer could work, and truthfully answers yes."
+    source_text: "Question: \"did you ... pay for, or incur expenses for, the care of a qualifying person\"; i2441 p. 3: \"No credit is allowed for any amount paid to your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child ... provided the care, they must have been age 19 or older by the end of the year and they can't be your dependent.\""
+    why: "The question does not exclude payments to ineligible related providers. A filer whose only care payments went to such a provider still answers yes. That switches on Form 2441 filing and the s3 line 2 credit path, even though these expenses cannot support the credit."
+    bound: ""
+```

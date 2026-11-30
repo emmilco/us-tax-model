@@ -39,7 +39,7 @@ refuses every entry on them needs answers the source does not ask.
 | both | render | (SMW 2), (SMW 8), (SMW 10); claude also (SMW 4), (SMW 11) | scope | MISMATCH | i1040gi p. 29 | Death benefit exclusion and pre-1987/pre-Nov-1996 annuities refused by `special`/`annuity`, as archived. |
 | both | classm | classm.retirement.1 r2 smw1, smw9 | finding (F3) | project $28,224.00 shown, model $0.00 | i1040gi pp. 28-29 | Worksheet lines shown on an IRA entry that never reaches the worksheet. |
 
-Findings (`.transcription/proposed/stage21/retirement.findings.md`): F2 (EXC-NUMBER, low): the `retirement.exception`
+Findings (`reviews/raw/transcription/proposed/stage21/retirement.findings.md`): F2 (EXC-NUMBER, low): the `retirement.exception`
 question numbers terminal illness 21; i5329 p. 5 numbers it 20. F3 (SMW-SHOWN, low, display only, pre-existing): the ten
 Simplified Method Worksheet lines have no `shown_when` and show amounts on entries that never use the worksheet. The
 exception-amount question's missing limits are F1 (EXC-LIMITS) in `f5329.findings.md`. `retirement.special` and
@@ -357,7 +357,7 @@ Fix check: the BUG-0393 rewordings change no expression and the items the render
 
 ## R2 round (2026-11-07, long questions restructured)
 
-The questions of `retirement.rollover`, `exc_amount`, `exception` and `annuity`, and the label and question of `retirement.special`, were split into a one-line question with paragraphs and lists, with no word lost and no expression changed. The Claude log was rerun line-scoped (pass fe0dc0deb98c, reply `.transcription/retirement.lines-f0403c8b5416`). Its 24 open sections were all ruled disagreements at HEAD. `triage.py` rewrote `../triage/retirement.json`, but that record evaluates the full review's reply (`.transcription/retirement.response.txt`), not the pass reply. The evidence below therefore comes from a scratch run of `triage.mjs` on the pass reply: executable-triage-v2, 1,638 fixtures, 500 generated returns seed 20261026, 1,024 partial records from 40 bases, 2,390 comparisons per line. Witnesses were rebuilt with `--explain`.
+The questions of `retirement.rollover`, `exc_amount`, `exception` and `annuity`, and the label and question of `retirement.special`, were split into a one-line question with paragraphs and lists, with no word lost and no expression changed. The Claude log was rerun line-scoped (pass fe0dc0deb98c, reply `reviews/raw/transcription/retirement.lines-f0403c8b5416`). Its 24 open sections were all ruled disagreements at HEAD. `triage.py` rewrote `../triage/retirement.json`, but that record evaluates the full review's reply (`reviews/raw/transcription/retirement.response.txt`), not the pass reply. The evidence below therefore comes from a scratch run of `triage.mjs` on the pass reply: executable-triage-v2, 1,638 fixtures, 500 generated returns seed 20261026, 1,024 partial records from 40 bases, 2,390 comparisons per line. Witnesses were rebuilt with `--explain`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -376,7 +376,7 @@ Wording check: no reply difference comes from the restructured questions. The re
 
 ## Landing round (2026-11-14)
 
-Lane land3-adj3 (claude-opus-5-5, judgment), interview redraft landing (uncommitted over main 83c7d1c0). Open lines of the line-scoped Claude pass 678111d584cb, ruled on `.transcription/triage/2025/retirement.json` (executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026, 1,851 partial records; 3,671 comparisons per line), `--explain` witnesses, the reply (`.transcription/retirement.lines-*.response.txt`) and the sources. Rulings `/tmp/land3-adj3/retirement.json`, applied with `rule.py`; full text in the log and sidecar. The completed value differences of the computing lines come from two inputs the redraft asks only in some cases: retirement.rollover (only after rollover_any Yes, never for code G) and retirement.under59 (only with code 7; codes 1 and S claim exception 12 through retirement.exception). The reply reads both raw. The worksheet lines repeat the refresh/R2-round model error. The triage applies only the project's shown_when; the reply's own (h_smw_used) was read.
+Lane land3-adj3 (claude-opus-5-5, judgment), interview redraft landing (uncommitted over main 83c7d1c0). Open lines of the line-scoped Claude pass 678111d584cb, ruled on `reviews/raw/transcription/triage/2025/retirement.json` (executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026, 1,851 partial records; 3,671 comparisons per line), `--explain` witnesses, the reply (`.transcription/retirement.lines-*.response.txt`) and the sources. Rulings `/tmp/land3-adj3/retirement.json`, applied with `rule.py`; full text in the log and sidecar. The completed value differences of the computing lines come from two inputs the redraft asks only in some cases: retirement.rollover (only after rollover_any Yes, never for code G) and retirement.under59 (only with code 7; codes 1 and S claim exception 12 through retirement.exception). The reply reads both raw. The worksheet lines repeat the refresh/R2-round model error. The triage applies only the project's shown_when; the reply's own (h_smw_used) was read.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -410,7 +410,7 @@ Findings: none.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (f3c361d03bb6 (line-scoped)), ruled against `.transcription/triage/2025/retirement.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/retirement.yaml`. Rulings `/tmp/b1-adj-b/retirement.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (f3c361d03bb6 (line-scoped)), ruled against `reviews/raw/transcription/triage/2025/retirement.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/retirement.yaml`. Rulings `/tmp/b1-adj-b/retirement.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -432,7 +432,7 @@ Counts: claude transcription representation 11, model error 2. Findings: none. L
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `.transcription/triage/2025/retirement.json` (fresh for this reply), the archived sources and `forms/2025/retirement.yaml`. Rulings `/tmp/xadj/e/retirement.transcription.json` (as amended), applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review (rerun_all ran triage and carry), ruled against `reviews/raw/transcription/triage/2025/retirement.json` (fresh for this reply), the archived sources and `forms/2025/retirement.yaml`. Rulings `/tmp/xadj/e/retirement.transcription.json` (as amended), applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

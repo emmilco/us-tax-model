@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's 2025 W-2 shows code AA twice in box 12: a 2025 designated Roth contribution and a USERRA make-up contribution for 2024 (e.g., \"AA 24 1250.00\"), and the filer enters the total of both."
+    source_text: "iw2w3 p. 20: \"If any elective deferrals ... during the year are make-up amounts under ... (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount.\"; f8880 p. 1, line 2: \"Elective deferrals to a 401(k) or other qualified employer plan ... for 2025\""
+    why: "The question \"Form W-2 box 12, code AA ... zero if none\" and its help do not tell the filer to leave out code AA entries marked with a prior year. A truthful answer can therefore include prior-year make-up contributions, but Form 8880 line 2 counts only contributions for 2025."
+    bound: ""
+```

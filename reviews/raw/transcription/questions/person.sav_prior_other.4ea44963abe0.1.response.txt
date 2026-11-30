@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The person took a non-rollover distribution from their ABLE account in 2023 or 2024 (a year not filed jointly with the current spouse, or any such year on a non-joint return); the plan list does not mention ABLE accounts, so a truthful filer leaves it out."
+    source_text: "f8880 p. 2, Line 4: \"from any of the following types of plans. • Traditional or Roth IRAs, or ABLE accounts.\""
+    why: "Line 4 counts ABLE account distributions, but the question lists only IRAs, employer plans and other qualified retirement plans. These distributions are therefore left out of the amount, which overstates line 5 and the credit."
+    bound: ""
+```

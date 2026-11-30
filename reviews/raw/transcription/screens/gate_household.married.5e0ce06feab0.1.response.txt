@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer separated under an interlocutory (not final) divorce decree at the end of 2025 may answer 'no' to 'Were you married at the end of 2025?', even though the IRS treats them as married and they could still be considered unmarried under the live-apart rules."
+    irs_text: "i1040gi p. 14: \"But if, at the end of 2025, your divorce wasn't final (an interlocutory decree), you are considered married.\"; p501 p. 6, Considered married: \"4. You are separated under an interlocutory (not final) decree of divorce.\""
+    why: "Neither the question nor its helper says that a pending, non-final divorce still counts as married. A filer who reasonably answers no gets the considered-unmarried line silently set to false and may lose head of household status."
+  - kind: "UNCLEAR"
+    situation: "A filer in a common law marriage recognized by their state may say they have never been married, or answer no to 'Were you married at the end of 2025?', because there was no ceremony or license."
+    irs_text: "p501 p. 6, Considered married: \"2. You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.\""
+    why: "The 'has been married at some time' helper and the 'Were you married' question do not mention common law marriage. A filer can read 'married' as formal marriage only, which would skip the considered-unmarried question even though the filer is married for tax purposes."
+  - kind: "WIDE"
+    situation: "A married couple filing a joint return, or a filer legally separated under a final decree of separate maintenance who still describes themselves as married, passes the gate even though the considered-unmarried line can't affect them."
+    irs_text: "i1040gi p. 15, Married persons who live apart: \"You file a separate return from your spouse.\"; p501 p. 6: \"You are considered unmarried for the whole year if, on the last day of your tax year, you are either: • Unmarried, or • Legally separated from your spouse under a divorce or separate maintenance decree.\""
+    why: "The considered-unmarried rule applies only to a married person filing a separate return. Joint filers and legally separated filers are asked a question that can't change their result, which is acceptable because the gate leans to yes."
+```

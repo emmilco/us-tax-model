@@ -1,0 +1,16 @@
+lines:
+  - key: "deduction"
+    status: MATCH
+    reason: "It matches the deduction before income limits and after required reductions/valuation adjustments; it narrows out clothing/household items not in good used condition and $250+ gifts without a contemporaneous written acknowledgment as unsupported exclusions."
+  - key: "public_securities"
+    status: MATCH
+    reason: "The restatement tracks the IRS definition of publicly traded securities and reasonably says privately held stock, LLC/partnership interests, and stock not listed or regularly traded over the counter are not publicly traded."
+  - key: "special"
+    status: MATCH
+    reason: "The triggers align with the IRS appraisal/Section B and special-property rules, including the >$5,000 group threshold, public-securities exception, and special categories such as vehicles, IP, inventory, conservation/partial interests, restrictions, and clothing/household items over $500."
+  - key: "section_b"
+    status: MATCH
+    reason: "For supported non-special groups, Section B applies when the deduction before income limits is over $5,000 and the group is not publicly traded securities; this matches the IRS Section B threshold."
+  - key: "allowed"
+    status: MATCH
+    reason: "It takes the amount from the deduction helper and refuses only special-property or Section B cases, naming those exclusions consistently with the form's supported Section A scope."

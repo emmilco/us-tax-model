@@ -835,7 +835,7 @@
    "key": "59",
    "record": "c393341d06bfe03a7b396f59356ef74addce2f150723285bf852a4d084323911",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (.transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935).",
+   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (reviews/raw/transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935).",
    "subject_key": "f6117c34befc5941dd07d8a29be00ca8a303eaaed76072ff4563b8ebaacfbea5"
   },
   {

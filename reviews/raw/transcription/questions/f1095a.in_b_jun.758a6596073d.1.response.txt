@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "June is the first month of a grace period: APTC was paid, but the filer never paid the enrollment premium. The Form 1095-A still reports an SLCSP premium in column B for that month, yet the question tells the filer to enter zero."
+    source_text: "i1095a p. 3: \"In a month where premiums are not fully paid and advance credit payments are made, you must report the SLCSP premium that would apply as if the enrollment premiums had been paid in full for the following situations. • It is the first month of a grace period for the enrollees. • The monthly premium payment threshold has been met and a qualified health plan provides coverage. • A state department of insurance has issued an order prohibiting the issuer from terminating coverage...\""
+    why: "The question says zero 'if that month's premiums were not paid by the due date of your return' with no exception. A filer in the first grace-period month, under the payment-threshold rule or under an emergency order would therefore enter zero. The lines need the reported SLCSP premium for those months."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Everyone on the policy enrolled after June 1, not because of a birth, adoption, foster placement or court order. Column B correctly shows -0-, but the question tells the filer to look up a tool amount because column B is 'zero for a month whose premiums were paid'."
+    source_text: "i1095a p. 2: \"If all covered individuals enroll after the first of the month, and no individual's coverage is effective on the date of the individual's birth, adoption, placement in foster care, or on the effective date of a court order, enter -0- in column B for that month.\" Question: \"or the correct applicable SLCSP premium if column B is ... zero for a month whose premiums were paid by the due date of your return (from the Marketplace's tool...)\""
+    why: "The question treats any zero in column B for a paid month as missing and has the filer replace it with a looked-up premium. A correct zero, such as one for mid-month enrollment or for eligibility for other coverage, can then be replaced by a positive SLCSP amount that line 17b and line 11b must not include."
+    bound: ""
+```

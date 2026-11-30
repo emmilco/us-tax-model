@@ -1,0 +1,508 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "9" (Dollars): Add line 8a, line 8b, line 8c, line 8e, line 8f, line 8g, line 8h, line 8i, line 8j, line 8k, line 8r, line 8v, helper "Line 8s as the negative number added on line 9", and line 8z.
+    refusal: when s1.line8_other is true, cannot complete Schedule 1, line 8 (other income this tool does not compute). Other income on Schedule 1 line 8 other than gambling winnings, canceled debt, income from Form 8889, Alaska Permanent Fund dividends, jury duty pay, prizes and awards, income from an activity not engaged in for profit, scholarship and fellowship grants not on Form W-2 and the supported line 8z items is outside this tool.
+    refusal: when s1.state_disability is true, cannot complete State disability or medical leave benefits not on a Form W-2 (Pub. 525, Sick pay; Rev. Rul. 2025-4). Disability or medical leave benefits from a state program or a plan a state requires, when not reported on a Form W-2, are outside this tool, since the taxable part depends on who paid for the coverage.
+- printed "10" (Dollars): Add helper "Lines 1 through 4, 6, 7 and 9 of Schedule 1 (additional income other than line 5)" and line 5.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.line8s_neg "Line 8s as the negative number added on line 9" (Dollars): Subtract line 8s from helper "Year parameter sales.zero".
+- s1.line8_other "Do you have any income for Schedule 1 line 8 other than the items this tool computes?" (Bool): (helper "The answer to s1.nqdc_pension, asked only when a Form W-2 is listed (false otherwise)" = true or helper "An Olympic or Paralympic medal or prize money, asked only with winnings, prizes or awards (false otherwise)" = true or helper "Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?" = true)
+- s1.state_disability "Did you (or, on a joint return, your spouse) receive in 2025 disability or medical leave benefits under a state program or a plan a state requires, other than amounts reported on a Form W-2?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 disability or medical leave benefits under a state program or a plan a state requires, other than amounts reported on a Form W-2?
+- line 8k "Stock options" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Stock option income not otherwise reported, asked only with employer stock options exercised or their shares sold (false otherwise)" = true → helper "Income from the exercise of stock options not otherwise reported"] [helper "Stock option income not otherwise reported, asked only with employer stock options exercised or their shares sold (false otherwise)" = false → helper "Year parameter sales.zero"]
+- line 8e "Income from Form 8853" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive in 2025 payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)?" = true → helper "Form 8853, line 26, added for every Section C"] [helper "Did you (or, on a joint return, your spouse) receive in 2025 payments under a long-term care insurance contract, or accelerated death benefits under a life insurance contract (Form 1099-LTC; Form 8853)?" = false → helper "Year parameter sales.zero"]
+- line 8v "Digital assets received as ordinary income not reported elsewhere" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Digital assets received as ordinary income, asked only after a Yes to the digital asset question on Form 1040 page 1 (no otherwise)" = true → helper "Digital assets received as ordinary income not reported elsewhere"] [helper "Digital assets received as ordinary income, asked only after a Yes to the digital asset question on Form 1040 page 1 (no otherwise)" = false → helper "Year parameter sales.zero"]
+- line 8b "Gambling" (a line of this form judged separately) (NonNegDollars): Enter the amount from helper "Gambling winnings, asked only with winnings, prizes or awards (zero otherwise)".
+    refusal: when s1.gambling_business is true, cannot complete Schedule C (gambling as a trade or business). Gambling as a trade or business is reported on Schedule C, with losses and expenses limited to the winnings; this tool does not compute it.
+- line 8g "Alaska Permanent Fund dividends" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = true → helper "Alaska Permanent Fund dividends"] [helper "Did you (or, on a joint return, your spouse) receive an Alaska Permanent Fund dividend in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8h "Jury duty pay" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?" = true → helper "Jury duty pay"] [helper "Did you (or, on a joint return, your spouse) receive jury duty pay in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8i "Prizes and awards" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Prizes and awards"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8j "Activity not engaged in for profit income" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?" = true → helper "Activity not engaged in for profit income"] [helper "Did you (or, on a joint return, your spouse) receive income in 2025 from an activity not engaged in for profit, such as a hobby?" = false → helper "Year parameter sales.zero"]
+- line 8r "Scholarship and fellowship grants not reported on Form W-2" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = true → helper "Scholarship and fellowship grants not reported on Form W-2"] [helper "Did you (or, on a joint return, your spouse) receive a scholarship or fellowship grant in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8z "Other income. List type and amount:" (a line of this form judged separately) (NonNegDollars): Add helper "The items of other income listed on line 8z" and rec helper "The taxable recoveries other than the state or local income tax refund, for Schedule 1, line 8z".
+- line 8c "Cancellation of debt" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Was any of your debt canceled or forgiven in 2025?" = true → helper "Cancellation of debt, when a debt was canceled"] [helper "Was any of your debt canceled or forgiven in 2025?" = false → helper "Year parameter sales.zero"]
+- line 8f "Income from Form 8889" (a line of this form judged separately) (NonNegDollars): Add person.hsa_taxable over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- line 8a "Net operating loss" (a line of this form judged separately) (Dollars): Subtract helper "The net operating loss carried into 2025, asked only after a Yes to the question on a loss carried into 2025 (zero otherwise)" from helper "Year parameter sales.zero".
+    refusal: when s1.nol_before_limit_date_if_nol is true, cannot complete Form 172, NOL deduction limitation (a loss from a year before 2018). A net operating loss from a tax year that began before 2018 is deducted ahead of the limit on later losses; that is outside this tool.
+    refusal: when s1.nol_ebl_if_nol is true, cannot complete Form 172 and Form 8995 (a loss carried from an excess business loss). A net operating loss from an excess business loss is taken into the qualified business income of the year it is deducted; that is outside this tool.
+    refusal: when s1.nol_marital is true, cannot complete Form 172, Change in Marital Status. A net operating loss from a year when you were not married to your spouse of 2025, or when you filed jointly and now file alone, must be divided between the spouses; that is outside this tool.
+- s1.line10_ex5 "Lines 1 through 4, 6, 7 and 9 of Schedule 1 (additional income other than line 5)" (Dollars): Add line 1, line 2a, line 3, line 7, and line 9.
+- line 5 "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E" (a line of this form judged separately) (Dollars): Choose — [scope helper "In 2025, did you (or, on a joint return, your spouse) rent out, offer for rent, or receive rent for, anything you own or lease, or receive royalties?" = true → sche line 41] [scope helper "In 2025, did you (or, on a joint return, your spouse) rent out, offer for rent, or receive rent for, anything you own or lease, or receive royalties?" = false → helper "Zero"]
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- line 8s "Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d (entered in parentheses, as a negative number)" (a line of this form judged separately) (NonNegDollars): Add person.line8s over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- s1.nqdc_pension_if_w2 "The answer to s1.nqdc_pension, asked only when a Form W-2 is listed (false otherwise)" (Bool): Choose — [scope helper "The return has a Form W-2" = true → helper "Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?"] [scope helper "The return has a Form W-2" = false → helper "Year parameter household.no (false)"]
+- s1.olympic_if_winnings "An Olympic or Paralympic medal or prize money, asked only with winnings, prizes or awards (false otherwise)" (Bool): Choose — [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = true → helper "Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?"] [helper "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" = false → helper "Year parameter household.no (false)"]
+- s1.inmate_wages "Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 amounts for services performed while an inmate in a penal institution (Schedule 1, line 8u)?
+- line 1 "Taxable refunds, credits, or offsets of state and local income taxes" (a line of this form judged separately) (NonNegDollars): Choose — [refund helper "Any state or local income tax refund received in 2025" = false → helper "Year parameter sales.zero"] [refund helper "Any state or local income tax refund received in 2025" = true → refund helper "Taxable part of your refund (from Pub. 525 Worksheet 2, line B, when other 2024 itemized deductions were also paid back; otherwise from the Form 1040 worksheet)"]
+- line 7 "Unemployment compensation" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Any unemployment compensation" = true → helper "Unemployment compensation less the amount of a 2025 overpayment repaid"] [helper "Any unemployment compensation" = false → helper "Year parameter sales.zero"]
+- line 3 "Business income or (loss). Attach Schedule C" (a line of this form judged separately) (Dollars): Add person.sc_total over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+    refusal: when s1.ebl is true, cannot complete Form 461 (Limitation on Business Losses). A Schedule C loss above the excess business loss threshold is outside this tool.
+- line 2a "Alimony received" (a line of this form judged separately) (NonNegDollars): Choose — [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = true → helper "Alimony received, before the screen for more than one agreement, recapture and child support"] [helper "Alimony under an agreement of 2018 or earlier, or a recapture of alimony, asked only when alimony was paid or received since the start of 2023 (false otherwise)" = false → helper "Year parameter sales.zero"]
+- scope.has_w2 "The return has a Form W-2" (on scope) (Bool): helper "Number of Forms W-2 on the return" > 0 (a count)
+- s1.nqdc_pension "Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (Schedule 1, line 8t; it may be shown in box 11 of Form W-2)?
+- s1.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- s1.winnings_any "Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) have gambling winnings, or receive a prize or an award, in 2025?
+- s1.olympic "Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?" (Bool): Input — Did you (or, on a joint return, your spouse) receive in 2025 an Olympic or Paralympic medal or prize money from the United States Olympic and Paralympic Committee (Schedule 1, line 8m)?
+- scope.w2_count "Number of Forms W-2 on the return" (on scope) (Count): Add person.employers over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line employers "Total w2.one for this person" (on person) (Count): Add w2.one over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- w2.one "One employer entry" (on w2) (Count): Enter 1 (ss.one).
+
+Lines of other forms named above, with the IRS wording of each:
+- sche line 41: "Total income or (loss). Combine lines 26, 32, 37, 39, and 40"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 92 of 126, in reading order =====
+Line 8p
+461(l) excess business loss adjustment. Enter the amount of your excess business loss from Form 461, line 16.
+Line 8q
+Taxable distributions from an ABLE account. Distributions from this type of account may be taxable if (a) they are more than the designated beneficiary’s qualified disability expenses, and (b) they were not included in a qualified rollover. See Pub. 907 for more information.
+You may have to pay an additional tax if you received a taxable distribution from an ABLE account. See the Instructions for Form 5329.
+!
+CAUTION
+Line 8r
+Scholarship and fellowship grants not reported on Form W-2. Enter the amount of scholarship and fellowship grants not reported on Form W-2. However, if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses. For example, amounts used for room, board, and travel must be reported on line 8r.
+Line 8s
+Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d. Certain Medicaid waiver payments you received for caring for someone living in your home with you may be nontaxable. Your nontaxable Medicaid waiver payments should be reported to you on Form(s) W-2 in box 12, Code II. If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a. If you did not receive a Form W-2 for nontaxable payments, or you received nontaxable payments that you didn’t report on line 1a, and choose to include nontaxable amounts in earned income for purposes of claiming a credit or other tax benefit, report the amount on Form 1040 or 1040-SR, line 1d. Then, on line 8s, enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d, in
+the entry space in the preprinted parentheses (as a negative number). For more information about these payments, see Pub. 525. If you do not have a separate trade or business of providing these services, enter any nontaxable Medicaid waiver payments on Schedule 1, line 8s. Also, enter your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC on Form 1040, line 1d.
+Line 8t
+Pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan. Enter the amount that you received as a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental 457 plan. This may be shown in box 11 of Form W-2. If you received such an amount but box 11 is blank, contact your employer or the payer for the amount received.
+Line 8u
+Wages earned while incarcerated. Enter the amount that you received for services performed while an inmate in a penal institution. You may receive Form(s) W-2 or Form(s) 1099.
+Line 8v
+Digital assets not reported elsewhere. If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. Don’t report a gift or inheritance of digital assets on line 8v. For more information, go to IRS.gov/ Digital-Assets If you used a broker to effect the sale of a digital asset, your broker should send you Form 1099-DA. You must answer the digital asset question on Form 1040 whether or not you received a Form 1099-DA.
+Line 8z
+Other income. Use line 8z to report any taxable income not reported else-
+where on your return or other schedules. List the type and amount of income. If necessary, include a statement showing the required information. For more details, see Miscellaneous Income in Pub. 525. Examples of income to report on line 8z include the following. • Reimbursements or other amounts received for items deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes, or home mortgage interest. See Recoveries in Pub. 525 for details on how to figure the amount to report. • Reemployment trade adjustment assistance (RTAA) payments. These payments should be shown in box 5 of Form 1099-G. • Loss on certain corrective distributions of excess deferrals. See Retirement Plan Contributions in Pub. 525. • Dividends on insurance policies if they exceed the total of all net premiums you paid for the contract. • Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property. See Fractional Interest in Tangible Personal Property in Pub. 526. Interest and an additional 10% tax apply to the amount of the recapture. See the instructions for Schedule 2, line 17g. • Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526. • Taxable part of disaster relief payments. See Pub. 525 to figure the taxable part, if any. If any of your disaster relief payment is taxable, attach a statement showing the total payment received and how you figured the taxable part. • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP). Distributions from these accounts may be taxable if (a) in the case of distributions from a QTP, they are more than the qualified higher education expenses of the designated beneficiary in 2025 or, in the case of distributions from an ESA, they are more than the qualified education expenses of the designated beneficiary in 2025; and (b) they were not included in a qualified rollover. Nontaxa-
+92
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== p525 (2025) page 4 of 42, in reading order =====
+a. Effectively connected with the conduct of a trade or business in the United States, or
+b. Subject to a comprehensive foreign income tax.
+2. A partnership, unless substantially all of its income is allocated to persons other than:
+a. Foreign persons for whom the income isn’t subject to a comprehensive foreign income tax, and
+b. Tax-exempt organizations.
+Note received for services. If your employer gives you a secured note as payment for your services, you must include the FMV (usually the discount value) of the note in your income for the year you receive it. When you later receive payments on the note, a proportionate part of each payment is the recovery of the FMV that you previously included in your income. Don’t include that part again in your income. Include the rest of the payment in your income in the year of payment. If your employer gives you a nonnegotiable unsecured note as payment for your services, payments on the note that are credited toward the principal amount of the note are compensation income when you receive them.
+Severance pay. You must include in income amounts you receive as severance pay and any payment for the cancellation of your employment contract.
+Severance payments are subject to social security and Medicare taxes, income tax withholding, and FUTA tax. Severance payments are wages subject to social security and Medicare taxes. As noted under Special Rules for Various Types of Services and Payments in section 15 of Pub. 15, severance payments are also subject to income tax withholding and FUTA tax.
+Accrued leave payment. If you’re a federal employee and receive a lump-sum payment for accrued annual leave when you retire or resign, this amount will be included as wages on your Form W-2. If you resign from one agency and are reemployed by another agency, you may have to repay part of your lump-sum annual leave payment to the second agency. You can reduce gross wages by the amount you repaid in the same tax year in which you received it. Attach to your tax return a copy of the receipt or statement given to you by the agency you repaid to explain the difference between the wages on your return and the wages on your Forms W-2.
+Outplacement services. If you choose to accept a reduced amount of severance pay so that you can receive outplacement services (such as training in résumé writing and interview techniques), you must include the unreduced amount of the severance pay in income.
+Sick pay. Pay you receive from your employer while you’re sick or injured is part of your salary or wages. In addition, you must include in your income sick pay benefits received from any of the following payers. • A welfare fund.
+• A state sickness or disability fund. • An association of employers or employees. • An insurance company if your employer
+paid for the plan.
+However, if you paid the premiums on an accident or health insurance policy, the benefits you receive under the policy aren’t taxable. For more information, see Other Sickness and Injury Benefits under Sickness and Injury Benefits, later.
+Social security and Medicare taxes paid by employer. If you and your employer have an agreement that your employer pays your social security and Medicare taxes without deducting them from your gross wages, you must report the amount of tax paid for you as taxable wages on your tax return. The payment is also treated as wages for figuring your social security and Medicare taxes and your social security and Medicare benefits. However, these payments aren’t treated as social security and Medicare wages if you’re a household worker or a farm worker.
+Stock appreciation rights. Don’t include a stock appreciation right granted by your employer in income until you exercise (use) the right. When you use the right, you’re entitled to a cash payment equal to the FMV of the corporation’s stock on the date of use minus the FMV on the date the right was granted. You include the cash payment in income in the year you use the right.
+Digital assets. If your employer gives you digital assets (such as Bitcoin) as payment for your services, you must include the FMV of the digital assets as of the date(s) of receipt in your income. The FMV of digital assets paid as wages is subject to federal income tax withholding, FICA tax, and FUTA tax and must be reported on Form W-2. Notice 2014-21, 2014-16 I.R.B. 938, describes how digital assets are treated for federal tax purposes and is available at IRS.gov/irb/2014-16_IRB#NOT-2014-21. For further information, go to IRS.gov/DigitalAssets.
+Fringe Benefits
+Fringe benefits received in connection with the performance of your services are included in your income as compensation unless you pay FMV for them or they’re specifically excluded by law. Refraining from the performance of services (for example, under a covenant not to compete) is treated as the performance of services for purposes of these rules.
+See Valuation of Fringe Benefits, later in this discussion, for information on how to determine the amount to include in income.
+Recipient of fringe benefit. You’re the recipient of a fringe benefit if you perform the services for which the fringe benefit is provided. You’re considered to be the recipient even if it’s given to another person, such as a member of your family. An example is a car your employer gives to your spouse for services you perform. The car is considered to have been provided to you and not to your spouse. You don’t have to be an employee of the provider to be a recipient of a fringe benefit. If
+you’re a partner, a director, or an independent contractor, you can also be the recipient of a fringe benefit.
+Provider of benefit. Your employer or another person for whom you perform services is the provider of a fringe benefit regardless of whether that person actually provides the fringe benefit to you. The provider can be a client or customer of an independent contractor.
+Accounting period. You must use the same accounting period your employer uses to report your taxable noncash fringe benefits. Your employer has the option to report taxable noncash fringe benefits by using either of the following rules. • The general rule: Benefits are reported for a full calendar year (January 1–December 31). • The special accounting period rule: Benefits provided during the last 2 months of the calendar year (or any shorter period) are treated as paid during the following calendar year.
+Your employer doesn’t have to use the same accounting period for each fringe benefit but must use the same period for all employees who receive a particular benefit. You must use the same accounting period that you use to report the benefit to claim an employee business deduction (for example, use of a car).
+Form W-2. Your employer must include all taxable fringe benefits in box 1 of Form W-2 as wages, tips, and other compensation, and, if applicable, in boxes 3 and 5 as social security and Medicare wages. Although not required, your employer may include the total value of fringe benefits in box 14 (or on a separate statement). However, if your employer provided you with a vehicle and included 100% of its annual lease value in your income, the employer must separately report this value to you in box 14 (or on a separate statement).
+Accident or Health Plan
+In most cases, the value of accident or health plan coverage provided to you by your employer isn’t included in your income. Benefits you receive from the plan may be taxable, as explained under Sickness and Injury Benefits, later.
+For information on the items covered in this section, other than long-term care coverage (defined below), see Pub. 969.
+Long-term care coverage. Contributions by your employer to provide coverage for long-term care services generally aren’t included in your income. However, contributions made through a flexible spending or similar arrangement (such as a cafeteria plan) must be included in your income. This amount will be reported as wages in box 1 of Form W-2.
+Archer MSA contributions. Contributions by your employer to your Archer MSA generally aren’t included in your income. Their total will be reported in box 12 of Form W-2, with code R.
+4
+Publication 525 (2025)
+
+
+===== p525 (2025) page 33 of 42, in reading order =====
+fees are amounts you receive for services you perform as: • A corporate director; • An executor, administrator, or personal representative of an estate; • A manager of a trade or business you operated before declaring chapter 11 bankruptcy; • A notary public; or • An election precinct official.
+Tip: If you aren’t an employee and the fees for your services from a single payer in the course of the payer’s trade or business total $600 or more for the year, the payer should send you Form 1099-MISC.
+Corporate director. Corporate director fees are self-employment income. Report these payments on Schedule C (Form 1040).
+Personal representatives. All personal representatives must include in their gross income fees paid to them from an estate. If you aren’t in the trade or business of being an executor (for instance, you’re the executor of a friend’s or relative’s estate), report these fees on Schedule 1 (Form 1040), line 8z. If you’re in the trade or business of being an executor, report these fees as self-employment income on Schedule C (Form 1040). The fee isn’t includible in income if it’s waived.
+Manager of trade or business for bankruptcy estate. Include in your income all payments received from your bankruptcy estate for managing or operating a trade or business that you operated before you filed for bankruptcy. Report this income on Schedule 1 (Form 1040), line 8z.
+Notary public. Report payments for these services on Schedule C (Form 1040). These payments aren’t subject to self-employment tax. See the separate Instructions for Schedule SE (Form 1040) for details.
+Election precinct official. You should receive a Form W-2 showing payments for services performed as an election official or election worker. Report these payments on line 1a of Form 1040 or 1040-SR.
+Food program payments to daycare providers. If you operate a daycare service and receive payments under the Child and Adult Care Food Program administered by the Department of Agriculture that aren’t for your services, the payments aren’t included in your income in most cases. However, you must include in your income any part of the payments you don’t use to provide food to individuals eligible for help under the program.
+Foreign currency transactions. If you have a gain on a personal foreign currency transaction because of changes in exchange rates, you don’t have to include that gain in your income unless it’s more than $200. If the gain is more than $200, report it as a capital gain.
+Foster care providers. Generally, payment you receive from a state, a political subdivision, or a qualified foster care placement agency for caring for a qualified foster individual in your home is excluded from your income. However,
+you must include in your income payment to the extent it’s received for the care of more than five qualified foster individuals age 19 years or older. A qualified foster individual is a person who:
+1. Is living in a foster family home; and
+2. Was placed there by:
+a. An agency of a state or one of its political subdivisions, or
+b. A qualified foster care placement agency.
+Difficulty-of-care payments. These are payments that are designated by the payer as compensation for providing the additional care that is required for physically, mentally, or emotionally handicapped qualified foster individuals. A state must determine that the additional compensation is needed, and the care for which the payments are made must be provided in the foster care provider’s home in which the qualified foster individual was placed. Certain Medicaid waiver payments are treated as difficulty-of-care payments when received by an individual care provider for caring for an eligible individual (whether related or unrelated) living in the provider’s home. See Notice 2014-7, available at IRS.gov/irb/ 2014-4_IRB#NOT-2014-7; and related questions and answers, available at IRS.gov/ Individuals/Certain-Medicaid-Waiver-Payments-May-Be-Excludable-From-Income, for more information. You must include in your income difficulty-of-care payments to the extent they’re received for more than: • Ten qualified foster individuals under age 19, or • Five qualified foster individuals age 19 or older.
+Maintaining space in home. If you’re paid to maintain space in your home for emergency foster care, you must include the payment in your income.
+Reporting taxable payments. If you receive payments that you must include in your income and you’re in business as a foster care provider, report the payments on Schedule C (Form 1040). See Pub. 587 to help you determine the amount you can deduct for the use of your home.
+Found property. If you find and keep property that doesn’t belong to you that has been lost or abandoned (treasure trove), it’s taxable to you at its FMV in the first year it’s your undisputed possession.
+Free tour. If you received a free tour from a travel agency for organizing a group of tourists, you must include its value in your income. Report the FMV of the tour on Schedule 1 (Form 1040), line 8z, if you aren’t in the trade or business of organizing tours. You can’t deduct your expenses in serving as the voluntary leader of the group at the group’s request. If you organize tours as a trade or business, report the tour’s value on Schedule C (Form 1040).
+Gambling winnings. You must include your gambling winnings in your income on Schedule
+1 (Form 1040), line 8b. Winnings from fantasy sports leagues are gambling winnings. If you itemize your deductions on Schedule A (Form 1040), you can deduct gambling losses you had during the year, but only up to the amount of your winnings. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings.
+Lotteries and raffles. Winnings from lotteries and raffles are gambling winnings. In addition to cash winnings, you must include in your income the FMV of bonds, cars, houses, and other noncash prizes. However, the difference between the FMV and the cost of an oil and gas lease obtained from the government through a lottery isn’t includible in income.
+Installment payments. Generally, if you win a state lottery prize payable in installments, you must include in your gross income the annual payments and any amounts you receive designated as interest on the unpaid installments. If you sell future lottery payments for a lump sum, you must report the amount you receive from the sale as ordinary income (on Schedule 1 (Form 1040), line 8b) in the year you receive it.
+Form W-2G. You may have received a Form W-2G showing the amount of your gambling winnings and any tax taken out of them. Include the amount from box 1 on Schedule 1 (Form 1040), line 8b. Include the amount shown in box 4 on Form 1040 or 1040-SR, line 25c, as federal income tax withheld.
+Note: Engaging in gambling activities as a trade or business is considered self-employment. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings. This also means that a professional gambler cannot claim a loss on Schedule C (Form 1040) in a loss year, even if gambling expenses other than losses exceed gross gambling income. For additional assistance in determining if you must report self-employment income, please refer to Pub. 334.
+Gifts and inheritances. In most cases, property you receive as a gift, bequest, or inheritance isn’t included in your income. However, if property you receive this way later produces income such as interest, dividends, or rents, that income is taxable to you. If property is given to a trust and the income from it is paid, credited, or distributed to you, that income is also taxable to you. If the gift, bequest, or inheritance is the income from the property, that income is taxable to you.
+Inherited pension or IRA. If you inherited a pension or an IRA, you may have to include part of the inherited amount in your income. See Survivors and Beneficiaries in Pub. 575 if you inherited a pension. See What if You Inherit an IRA? in Pubs. 590-A and 590-B if you inherited an IRA.
+Expected inheritance. If you sell an interest in an expected inheritance from a living person, include the entire amount you receive in
+Publication 525 (2025)
+33
+
+
+===== rr-2025-4 (Rev. Rul. 2025-4 (IRB 2025-7); not year-specific; effective for payments made on or after January 1, 2025, with 2025 a transition period for reporting) page 27 of 34, as laid out =====
+                                            27
+
+employer must report these amounts on the employee’s Form W-2 in accordance with
+
+§ 6051.
+
+   (2) Mandatory employer contributions required to be paid from the employer’s own
+
+funds pursuant to the State’s PFML statute are employer payments of State excise tax.
+
+Therefore, the employer may deduct these amounts as taxes incurred in carrying on a
+
+trade or business in the taxable year they are paid or accrued by the employer under
+
+§ 164(a) (flush language). Furthermore, these amounts are not included in the Federal
+
+gross income of the employee under § 61.
+
+   (3) Amounts paid to the employee by the State as family leave benefits pursuant to
+
+the State’s PFML statute are included in the Federal gross income of the employee
+
+under § 61. However, these amounts are not wages for Federal employment tax
+
+purposes under §§ 3121(a), 3306(b), and 3401(a). Nevertheless, the State must file
+
+with the IRS and furnish to the employee a Form 1099 to report payments of these
+
+amounts if they aggregate $600 or more in any taxable year in accordance with § 6041
+
+and § 1.6041-1.
+
+   (4) Amounts paid to the employee by the State as medical leave benefits that are
+
+attributable to the employee’s contribution pursuant to the State’s PFML statute are
+
+excluded from the employee’s gross income under § 104(a)(3) and are neither wages
+
+for Federal employment tax purposes under §§ 3121(a) and 3306(b) nor treated as sick
+
+pay, as defined in § 3402(o). Amounts paid to the employee by the State as medical
+
+leave benefits that are attributable to the employer’s contribution pursuant to the State’s
+
+PFML statute are included in Employee B’s gross income under § 105 except as
+
+
+===== rr-2025-4 (Rev. Rul. 2025-4 (IRB 2025-7); not year-specific; effective for payments made on or after January 1, 2025, with 2025 a transition period for reporting) page 32 of 34, as laid out =====
+                                              32
+
+EFFECTIVE DATE
+
+   Subject to the transition period described below, this revenue ruling is effective for
+
+payments made on or after January 1, 2025.
+
+TRANSITION PERIOD FOR ENFORCEMENT AND ADMINISTRATION WITH
+RESPECT TO CALENDAR YEAR 2025
+
+   Calendar year 2025 will be regarded as a transition period for purposes of IRS
+
+enforcement and administration of the information reporting requirements and other
+
+rules described below. This transition period is intended to provide States and
+
+employers time to configure their reporting and other systems and to facilitate an orderly
+
+transition to compliance with those rules, and should be interpreted consistent with that
+
+intent. In particular:
+
+   (1) For medical leave benefits a State pays to an individual in calendar year 2025,
+
+with respect to the portion of the medical leave benefits attributable to employer
+
+contributions, (a) a State or an employer is not required to follow the income tax
+
+withholding and reporting requirements applicable to third-party sick pay, and (b)
+
+consequently, a State or employer will not be liable for any associated penalties under §
+
+6721 for failure to file a correct information return or under § 6722 for failure to furnish a
+
+correct payee statement to the payee.
+
+   (2) For medical leave benefits a State pays to an individual in calendar year 2025,
+
+with respect to the portion of the medical leave benefits attributable to employer
+
+contributions, (a) a State or an employer is not required to comply with § 32.1 and
+
+related Code sections (as well as similar requirements under § 3306) during the
+
+calendar year; (b) a State or an employer is not required to withhold and pay associated
+

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only line 17 expense is telephone calls to the renter, with no electricity, gas, water or similar bills for the property, could truthfully answer no to a bare \"Utilities\" question, so the deductible call costs are dropped."
+    irs_text: "Line 17 — \"You can deduct the cost of ordinary and necessary telephone calls related to your rental activities or royalty income (for example, calls to the renter).\" (i1040se 2025, p. 7)"
+    why: "The only text the IRS gives under Line 17 assigns telephone call costs to this line. Many filers do not think of phone calls as \"utilities,\" and the gate does not mention telephone costs."
+  - kind: "UNCLEAR"
+    situation: "A filer who pays for a phone line or calls partly used for the rental cannot tell whether the bare label \"Utilities\" covers those costs, or whether a personal residence line counts."
+    irs_text: "\"However, the base rate (including taxes and other charges) for local telephone service for the first telephone line into your residence is a personal expense and is not deductible.\" (i1040se 2025, p. 7)"
+    why: "The gate gives only the one-word label and no examples, while the cited text is entirely about telephone costs and their limits. Filers could read the label either way."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A self-employed filer or partner received benefits under a dependent care assistance program from their own sole proprietorship or partnership, for example reported on Schedule K-1 (Form 1065) box 13 code O, and has no W-2 box 10 amount or grace-period carryover, so they answer no."
+    source_text: "f2441 (2025) p. 2, line 12: \"If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership\"; i2441 (2025) p. 1: \"Benefits you received as a partner should be shown in box 13 of your Schedule K-1 (Form 1065) with code O.\""
+    why: "The question defines dependent care benefits as only W-2 box 10 amounts or a 2024 grace-period carryover. A filer whose benefits came from their own business answers no, so Part III and the line 1e taxable amount are skipped even though the benefits must be counted on line 12."
+    bound: ""
+  - kind: "NARROW"
+    situation: "An employee received dependent care benefits that the employer did not show in W-2 box 10, such as on-site daycare or direct payments to a provider that were left out, and answers no because nothing appears in box 10."
+    source_text: "i2441 (2025) p. 1, Definitions: \"Dependent care benefits may include: • Amounts your employer paid directly to either you or your care provider ... • The fair market value of care in a daycare facility provided or sponsored by your employer ... If you received dependent care benefits as an employee, they should be shown in box 10\""
+    why: "The text treats box 10 as where benefits should be reported, not as what defines them. The question's \"amounts shown in box 10\" wording leads a filer with unreported benefits to answer no, although Form 2441 Part III is still required."
+    bound: ""
+```

@@ -1,0 +1,27 @@
+```yaml
+lines:
+  - id: s1.h_uc_zero
+    printed: "(helper)"
+    label: "Zero, for a return with no unemployment compensation"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s1.h_uc_net
+    printed: "(helper)"
+    label: "Unemployment compensation paid to you in 2025, minus the amount of a 2025 overpayment you repaid"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1.uc_paid, take: s1.line7_repaid}
+    note: "The instructions say to subtract the amount repaid from the total amount received. They do not say what happens if the repayment is more than the amount received. The repayment is of an overpayment received in 2025, so it cannot normally exceed what was received. Chose subtract_floor0, which keeps the line nonnegative, as declared."
+  - id: s1.line7
+    printed: "7"
+    label: "Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here and enter amount repaid"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.uc_any, {const: true}]}
+          then: s1.h_uc_net
+        - guard: {op: test, eq: [s1.uc_any, {const: false}]}
+          then: s1.h_uc_zero
+    refuses: [s1.uc_unsupported]
+    note: "Two cases are refused through s1.uc_unsupported and not computed. The first is reducing line 7 by contributions to a governmental unemployment compensation program. The second is repaying unemployment compensation included in income in an earlier year (Pub. 525 Repayments). The amount on line 7 is box 1 of Form(s) 1099-G, or the actual amount paid if box 1 is wrong (s1.uc_paid). From it is subtracted the 2025 overpayment repaid, as entered in the line 7 entry space (s1.line7_repaid)."
+```

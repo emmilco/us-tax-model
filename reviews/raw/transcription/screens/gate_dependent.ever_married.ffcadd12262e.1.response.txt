@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person was married in a prior year but divorced or widowed before 2025 and is not included on any 2025 joint return."
+    irs_text: "i1040gi p. 21, Married person: 'If the person is married and files a joint return, you can’t claim that person as your dependent.'"
+    why: "The gate answers yes because the person has ever been married, but the IRS text gives the joint-return line no amount unless the person is married and files a 2025 joint return other than a refund-only return. This is only an extra question, not a missed amount."

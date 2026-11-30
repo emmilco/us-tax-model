@@ -1,0 +1,12 @@
+```yaml
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "other"
+    who: "A child born in 2011 or later who files their own 2025 return for the first time. Examples are a 14-year-old with wages from a summer job, or a 12-year-old with enough unearned income to need a return. On a joint return, it is either spouse born in 2011 or later."
+    why_no: "The tool computes the gate as birth year = 2010, which is false for anyone born in 2011 or later. These filers are even further under 16 at the end of 2025, but they are never asked the question. The line defaults to no without any answer from the filer."
+    line: "person.under16_at_year_end_if_open_year"
+    irs_text: "i1040gi 2025 p. 66: \"You can't use the Self-Select PIN method if you are a first-time filer under age 16 at the end of 2025.\""
+    severity: "high"
+    fix: "Change the gate to birth year >= 2010. Better, compute the line from the full date of birth: the filer is under 16 at the end of 2025 if born after January 1, 2010, because a person born January 1, 2010 attains age 16 on December 31, 2025. Then ask whether this is the person's first federal return, so that the refusal applies only to a first-time filer, as the instruction states."
+```

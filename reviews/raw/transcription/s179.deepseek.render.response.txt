@@ -1,0 +1,40 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "It adds the section 179 cost of section 179 property placed in service, including listed property and vehicles, which matches line 2's total cost instruction."
+  - key: "1"
+    status: MISMATCH
+    reason: 'Worksheet 1 says to "Enter the smaller of line 1 or line 2 here" and then "Enter the amount from line 3 here and on Form 4562, line 1"; the restatement enters only the $2,500,000 maximum.'
+  - key: "3"
+    status: MATCH
+    reason: "It enters the $4,000,000 base threshold cost, matching Worksheet 1 line 6 and the line 3 instruction."
+  - key: "4"
+    status: MATCH
+    reason: "It subtracts line 3 from line 2 with a zero floor, exactly as line 4 says."
+  - key: "5"
+    status: MATCH
+    reason: "For supported cases it subtracts line 4 from line 1 with a zero floor, and the married-filing-separately refusal narrowly excludes the separate-return election allocation."
+  - key: "6(c)"
+    status: MATCH
+    reason: "It sums elected section 179 costs for property other than listed property, and line 6 says not to include listed property."
+  - key: "7"
+    status: MATCH
+    reason: "It sums elected section 179 costs for listed property, matching the instruction to enter the line 29 amount."
+  - key: "8"
+    status: MATCH
+    reason: "It adds line 6(c) and line 7, matching the total elected cost instruction."
+  - key: "9"
+    status: MATCH
+    reason: "It takes the smaller of line 5 and line 8; the over-limit refusal narrows unsupported above-limit elections."
+  - key: "10"
+    status: MATCH
+    reason: "It describes the line 13 carryover from the 2024 Form 4562 and applies the line 5 zero skip rule."
+  - key: "11"
+    status: MATCH
+    reason: "It takes the smaller of business income, floored at zero and including wages, or line 5, matching the line 11 instruction for individuals."
+  - key: "12"
+    status: MATCH
+    reason: "It takes the smaller of lines 9 plus 10 and line 11, which is the line 12 'add lines 9 and 10, but not more than line 11' rule."
+  - key: "13"
+    status: MISMATCH
+    reason: 'The line 5 instructions say: "If line 5 is zero... enter the carryover of any disallowed deduction from 2024 ... on line 13." The restatement leaves line 10 out when line 5 is zero and then computes line 13 from lines 9 and 10 only, so it drops that carryover.'

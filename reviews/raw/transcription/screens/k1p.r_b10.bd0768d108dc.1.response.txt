@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The partnership enters \"STMT\" in box 10, or puts an asterisk there with an attached statement, instead of a single dollar figure. The heading asks about \"an amount or STMT\" but the question under the box asks only whether box 10 shows an amount, so a filer could truthfully answer NO."
+    irs_text: "i1065sk1 p. 14: \"For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter 'STMT' in the dollar amount entry space\"; i1065sk1 p. 16, Box 10: \"If the partnership had net section 1231 gain (loss) from more than one activity, it'll attach a statement that will identify the section 1231 gain (loss) from each activity.\""
+    why: "The heading and the question disagree on whether STMT counts. A filer whose box 10 shows STMT could leave the box unticked, and the tool would then treat section 1231 gain or loss that belongs on Form 4797, line 2, as zero."
+  - kind: "WIDE"
+    situation: "Box 10 shows \"0\" or \"-0-\". A filer could read that as the box showing an amount and tick YES, although the tool's zero treatment is already correct."
+    irs_text: "i1065sk1 p. 16, Box 10: \"If the amount is either (a) a loss that isn't from a passive activity or (b) a gain, report it in column (g) of Form 4797, line 2.\""
+    why: "The question says \"show an amount\" without saying \"other than zero\". A printed zero leaves nothing to report on Form 4797, but it could still end the interview."
+```

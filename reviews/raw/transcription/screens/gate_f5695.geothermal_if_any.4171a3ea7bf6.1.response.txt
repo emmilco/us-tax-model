@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Geothermal heat pump property was installed during construction of a new home and finished in late 2024, and the filer (or spouse) first moved in during 2025."
+    irs_text: "i5695 p. 1, Costs: \"For purposes of the residential clean energy credit only, costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins.\""
+    why: "These costs are treated as paid in 2025, so they belong on line 4. But the filer can truthfully answer no to \"Anything was installed in 2025 at a home,\" because the installation was completed in 2024."
+  - kind: "NARROW"
+    situation: "Geothermal heat pump property was installed in 2024 as part of reconstructing the filer's home, and the filer's original use of the reconstructed home began in 2025."
+    irs_text: "i5695 p. 1, Costs: \"or, in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins.\""
+    why: "The cost is treated as paid in 2025 and goes on line 4. The gate asks only whether something was installed in 2025, so a truthful no drops it."
+  - kind: "UNCLEAR"
+    situation: "A condominium association or housing cooperative installed geothermal heat pump property for the building in 2025, and the filer is treated as having paid a proportionate share."
+    irs_text: "i5695 p. 2, Association or cooperative costs: \"you are treated as having paid your proportionate share of any costs of such association or corporation.\""
+    why: "A unit owner may not count the association's building-wide project as something \"installed ... at a home\" of theirs. That owner would answer no, even though their share belongs on line 4."
+```

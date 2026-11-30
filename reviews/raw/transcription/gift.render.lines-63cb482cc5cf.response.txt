@@ -1,0 +1,13 @@
+lines:
+  - key: "public_securities"
+    status: MATCH
+    reason: "This follows i8283's Securities definition: a security is 'generally considered to be publicly traded' if listed on an exchange, regularly traded OTC, or a mutual fund quoted daily. It also follows the CFR exception for securities 'subject to any restrictions that materially affect the value... or prevent the securities from being freely traded'. It leaves out the CFR's second exception, where the amount claimed differs from the market quotation, and the 'certain other securities' category. Within the general definition the instructions give, those omissions are minor."
+  - key: "special"
+    status: MATCH
+    reason: "The listed cases are all ones the IRS text gives special handling. Members of pass-through entities must attach multiple Forms 8283. Vehicles, intellectual property and inventory go in Section A with conditions. Partial interests, restricted property and qualified conservation contributions go in Section B. A single clothing or household item 'not in good used condition or better' claimed at 'over $500' needs Section B and an appraisal. The refusal excludes these and names them."
+  - key: "not_public"
+    status: MATCH
+    reason: "This is the negation of the publicly-traded-securities helper. It matches i8283's 'nonpublicly traded securities', which are reported in Section B when over $5,000."
+  - key: "allowed"
+    status: MATCH
+    reason: "It passes through the deduction before income limits, after the required reductions. That matches i8283's definition: 'amount of your deduction' means your deduction before applying any income limits, and 'Make any required reductions'. The deduction is aggregated across donees for similar items. The Section B refusal mirrors 'Include in Section B only items (or groups of similar items) for which you claimed a deduction of more than $5,000. Do not include items reportable in Section A', and publicly traded securities are excepted."

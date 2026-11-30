@@ -1,0 +1,80 @@
+```yaml
+lines:
+  - id: zero
+    printed: "(helper)"
+    label: "Zero (the -0- entered where a line is zero or less)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "The pages do not say what this interface means. It is taken to be a constant zero amount, read from the zero-valued money parameter ss.zero because the catalog has no other zero money parameter."
+  - id: aqee.h_line1
+    printed: "(helper)"
+    label: "Worksheet line 1. Total qualified education expenses paid for or on behalf of the student in 2025 for the academic period (American opportunity credit: tuition, fees and course materials, whether or not bought from the institution)"
+    type: NonNegDollars
+    expr: {op: sum, of: [inst, mat]}
+    note: "For the American opportunity credit, qualified expenses include course materials whether or not they are bought from the institution. So line 1 for that credit is inst plus mat."
+  - id: aqee.h_ws4_aoc
+    printed: "(helper)"
+    label: "Worksheet line 4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0- (American opportunity credit)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: aqee.h_line1, take: adj}
+    note: "The bound input adj is taken to be worksheet line 3, the total of lines 2a, 2b and 2c, already added. The worksheet is done once per academic period, but the interface gives one figure per student. The tool refuses the case where assistance for one period is more than that period's expenses (dependent/person.edu_over), so the per-student totals are used here."
+  - id: ws4_llc
+    printed: "(helper)"
+    label: "Worksheet line 4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0- (lifetime learning credit: books, supplies and equipment only if required to be paid to the institution)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: inst, take: adj}
+    note: "For the lifetime learning credit, qualified expenses include books, supplies and equipment only if they must be paid to the institution. So line 1 is inst alone, and other course materials are left out. This is the amount for Part III line 31."
+  - id: aqee.h_cap
+    printed: "(helper)"
+    label: "$4,000 (line 27 limit)"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+  - id: line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [aqee.h_ws4_aoc, aqee.h_cap]}
+    note: "Lines 27 to 30 are filled in only when the line 26 answer is No (the student qualifies for the American opportunity credit). That test is in the per-student collection (edu_aoc), not in this document. No Bool line of this document carries it and no input may be added, so shown_when is left off and the caller decides whether to use these lines."
+  - id: line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: line27, take: {param: aoc.full_band}}
+  - id: line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: line28, rate: {param: aoc.second_rate}}
+  - id: aqee.h_band
+    printed: "(helper)"
+    label: "$2,000 (added on line 30)"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+  - id: aqee.h_line30_add
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: [aqee.h_band, line29]}
+  - id: line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [line28, {const: 0}]}
+          then: line27
+        - guard: {op: test, gt: [line28, {const: 0}]}
+          then: aqee.h_line30_add
+```
+
+I couldn't put `shown_when` on lines 27 to 30. The form fills those lines in only when the line 26 answer is No, but that test sits in the per-student collection (`edu_aoc`), not in this document. The input list is closed, so I couldn't add a Bool for it. Whatever calls this sheet has to decide whether these lines apply; the note on `line27` says so.
+
+Choices I made that you may want to check (each has a `note:` in the YAML):
+
+- **`zero`:** The pages don't say what this result means. I read it as a constant zero and took it from `ss.zero`, the only zero-valued money parameter in the list.
+- **Worksheet line 1 differs by credit:**
+  - For the American opportunity credit it is `inst` plus `mat`, because that credit counts course materials wherever they were bought.
+  - For the lifetime learning credit (`ws4_llc`, the amount for line 31) it is `inst` alone, because that credit counts materials only if they must be paid to the institution.
+- **`adj`:** I treated it as worksheet line 3, the total of lines 2a to 2c, already added up.
+- **One worksheet per student, not per period:** The IRS worksheet is done once for each academic period, but the inputs give one figure per student. That only changes the result when one period's assistance is more than its expenses, and the tool already refuses that case (`edu_over`).

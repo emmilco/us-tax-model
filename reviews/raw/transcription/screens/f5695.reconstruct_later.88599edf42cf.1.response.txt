@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer moves out temporarily while a major gut renovation of the main home is done in 2025, and moves back in during 2026."
+    irs_text: "i5695 p. 1, Costs: \"in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins\"; p. 1, Main home: \"A temporary absence due to special circumstances ... won't change your main home.\""
+    why: "Neither the IRS text nor the help defines when a renovation becomes a reconstruction. The help only rules out work done while the filer lives in the home. One filer may treat an extensive renovation during a temporary absence as a rebuild and answer YES; another may call it a renovation of a home they still consider theirs and answer NO, so the tool computes costs that may not be treated as paid until 2026."
+  - kind: "UNCLEAR"
+    situation: "A filer lives in a trailer or one part of the property while the home is rebuilt in 2025, and moves into the rebuilt home in 2026."
+    irs_text: "i5695 p. 1, Costs: \"when your original use of the reconstructed home begins\""
+    why: "The help says \"Work on a home you live in while it is renovated is not a rebuild: answer No.\" A filer living on the site or in a portion of the structure could read that as telling them to answer NO. Under the IRS rule, original use of the reconstructed home begins in 2026, so the costs are not paid in 2025."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse lives apart in a separate main home that is being rebuilt and is not reoccupied until 2026."
+    irs_text: "i5695 p. 3, Married taxpayers with more than one home: \"Complete lines 17a through 30 of a separate Form 5695 for each main home.\""
+    why: "The question asks about a home \"you\" did not begin to live in. A joint filer could read \"you\" as only themselves and answer NO about the spouse's separately occupied home, even though that home's rebuild costs are outside the tool."
+```

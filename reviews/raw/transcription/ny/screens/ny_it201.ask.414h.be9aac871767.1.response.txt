@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return or with multiple W-2s, the spouse’s or another employer’s W-2 reports 414(h) contributions while the particular “that job” W-2 does not, so the filer can answer NO although line 21 requires the total."
+    irs_text: "ny_it201i p. 8, Line 21: “enter the amount of 414(h) retirement contributions, if shown on any federal Form W-2” for members of the listed retirement systems."
+    why: "The question asks about a single job’s W-2 and does not say to include the spouse’s W-2 or every W-2 with 414(h) contributions; the instruction requires the amount shown on any federal Form W-2."
+  - kind: "UNCLEAR"
+    situation: "A W-2 box 14 shows a retirement contribution under a system name or code rather than the literal notation “414(h)”."
+    irs_text: "ny_it201i p. 8, Line 21: “414(h) retirement contributions, if shown on any federal Form W-2.”"
+    why: "The question says “usually in box 14” and asks whether the W-2 shows a 414(h) contribution, so a filer may not know whether a differently labeled box 14 amount is meant to be reported."

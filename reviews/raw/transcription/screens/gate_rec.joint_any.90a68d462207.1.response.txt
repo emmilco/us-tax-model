@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Spouses filing jointly for 2025 who filed separate 2024 returns, and whose only money paid back is a 2024 state income tax refund that falls outside the 'generally' exception, would truthfully answer no to the scope helper, so the gate is false."
+    irs_text: "p525 (2025) p. 27, Worksheet 2: \"You generally don't need to use this worksheet if you file Form 1040 or 1040-SR and the recovery is for state or local income taxes paid for the immediately preceding tax year. If you recovered amounts from more than 1 year, such as a state income tax refund from 2024 ... complete a separate worksheet for each year\"; line 1a: \"State/local income tax refund or credit\""
+    why: "The worksheet covers state and local income tax refunds on line 1a, and the exception only 'generally' applies. The scope helper excludes every state or local income tax refund, so these filers never see the two-returns question. The gated question's own help says the opposite: 'A state income tax refund counts as money back.'"
+  - kind: "UNCLEAR"
+    situation: "A joint 2025 filer gets a state income tax refund plus another recovery, or only a state income tax refund, and must decide how to answer the scope helper."
+    irs_text: "p525 (2025) p. 27, Worksheet 2: \"complete a separate worksheet for each year. Use information from your tax return for the year the expense was deducted\""
+    why: "The scope helper says 'other than a state or local income tax refund,' but the gated question's help says 'A state income tax refund counts as money back.' A filer could reasonably read state refunds as either inside or outside the questions."
+  - kind: "WIDE"
+    situation: "A joint 2025 filer whose only recovery is for an expense deducted in 2023 or earlier, or for a credit rather than a deduction, gets the gate as true even though the 2024 two-returns question gives no amount."
+    irs_text: "p525 (2025) p. 27, Worksheet 2: \"such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet for each year\""
+    why: "The scope helper covers recoveries from any earlier year and also credits, but the gated line only matters for deductions taken on 2024 returns."
+```

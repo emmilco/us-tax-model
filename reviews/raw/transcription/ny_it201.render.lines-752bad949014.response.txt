@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1"
+    status: UNCLEAR
+    reason: "Form IT-201 line 1 reads only \"Wages, salaries, tips, etc.\" with \"Whole dollars only.\" The pages given contain no line 1 instruction saying to take federal Form 1040 line 1z or how to round, so neither the operand nor the half-up rounding can be confirmed. The refusals are consistent with the residency, separate-return, special accrual, Yonkers, Item G and decedent text."
+  - key: "80"
+    status: MATCH
+    reason: "The form says \"if line 76 is less than line 62, subtract line 76 from line 62\", and the instructions say to enter \"the amount of tax you owe plus any estimated tax penalty you owe ... and any other penalties and interest you owe.\" Lines 81 and 82 are fixed at $0, with refusals for the cases where they would apply, so adding them is right within the supported cases."
+```

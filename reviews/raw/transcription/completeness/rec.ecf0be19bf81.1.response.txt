@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "rec.line_c"
+    sentences:
+      - quote: "List the type and amount of income."
+        page: "i1040gi p. 92"
+      - quote: "If necessary, include a statement showing the required information."
+        page: "i1040gi p. 92"
+    why_uncovered: "rec.line_c and rec.to_line8z compute the taxable recovery that goes on Schedule 1, line 8z. Nothing in the encoding gives the description of the income type that must be entered with the amount on line 8z. Nothing provides for the supporting statement either."
+    effect: "presentation"
+```

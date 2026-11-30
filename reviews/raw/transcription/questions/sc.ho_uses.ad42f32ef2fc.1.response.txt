@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A family daycare provider uses part of the home regularly for daycare but not exclusively, so the deduction is allowed, yet the question's parenthetical lists only exclusive business use or inventory/sample storage, and the filer answers no."
+    source_text: "i1040sc p. 10, Simplified method: \"the area (measured in square feet) used regularly and exclusively for business, regularly for daycare, or regularly for storage of inventory or product samples\"; p. 11, Line 3b: \"If you did not use the part of your home exclusively for providing daycare, complete the Daycare Facility Worksheet\""
+    why: "The text treats regular daycare use as a qualifying use even without exclusive use. A filer reading the parenthetical as the definition would answer no, and line 30 would be zero when a deduction is allowed."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer uses a room regularly and exclusively for the business but fails another qualification test (for example, it is not the principal place of business), answers yes to the parenthetical, and gets a line 30 deduction."
+    source_text: "Question: \"(a part of your home used regularly and exclusively for the business, or regularly for storing inventory or product samples)\"; i1040sc p. 13: \"The simplified method is not an alternative to the exclusivity and other tests that must be met in order to qualify for this deduction. For more information about qualifying business uses, see Qualifying for a Deduction in Pub. 587.\""
+    why: "The parenthetical reads as a full test, so a filer who meets only the regular-and-exclusive test answers yes even though the other Pub. 587 tests are not met. The lines then compute a deduction the text does not allow."
+    bound: ""

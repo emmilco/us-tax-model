@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "12e"
+    status: MISMATCH
+    reason: "The dependent earned income on the Standard Deduction Worksheet for Dependents adds only Form 1040 line 1z and Schedule 1 lines 3 and 8r, but the IRS footnote says it is the total of 'Form 1040 or 1040-SR, line 1z, and Schedule 1, lines 3, 6, 8r, 8t, and 8u minus the amount, if any, on Schedule 1, line 15'. The restatement also has no case or refusal for 'Exception 3—Dual-status alien. Line 12c. If you checked the box on line 12c, your standard deduction is zero', so a dual-status alien would get a positive standard deduction."
+  - key: "14"
+    status: MATCH
+    reason: "Form 1040 line 14 reads 'Add lines 12e, 13a, and 13b', and the restatement adds exactly those three lines."
+```

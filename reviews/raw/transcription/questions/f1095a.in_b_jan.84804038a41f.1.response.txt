@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose January column B shows a correct, nonzero SLCSP premium and whose January premiums were paid on time reads the clause 'or zero for a month whose premiums were paid by the due date of your return' as telling them to enter zero for that month."
+    source_text: "i1095a p. 2, Column B: 'Enter the premiums for the applicable second lowest cost silver plan (SLCSP) that was used as a benchmark to compute monthly advance credit payments.'; i8962 p. 14: 'you must determine the correct applicable SLCSP premium for every month.'"
+    why: "The question says 'the correct applicable SLCSP premium if column B is blank, wrong (...), or zero for a month whose premiums were paid by the due date of your return (from the Marketplace's tool ...)'. This can be read two ways. In one reading, a zero column B for a paid month triggers a lookup with the Marketplace tool. In the other, the filer enters zero for a month whose premiums were paid. The second reading puts zero on line 12(b) and line 11(b) where the lines need the full applicable SLCSP premium."
+    bound: ""
+```

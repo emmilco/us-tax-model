@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A married filer filing jointly with their own spouse lists their child as a dependent on that joint return and answers yes, because the joint return 'includes this person.'"
+    source_text: "i1040gi p. 17, Step 1: \"Who isn't filing a joint return for 2025 or is filing a joint return for 2025 only to claim a refund of withheld income tax or estimated tax paid\"; p. 21: \"If the person is married and files a joint return, you can't claim that person as your dependent.\""
+    why: "The test applies only when the person files a joint return as one of the spouses. The wording 'a joint return ... that includes this person' could also mean a return that lists the person as a dependent. A yes on that reading wrongly fails the qualifying-child and EIC tests, which then drives the CTC and EIC lines to zero."
+    bound: ""
+```

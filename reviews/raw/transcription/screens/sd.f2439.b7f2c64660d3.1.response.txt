@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who otherwise passes the share/1099-DIV gate has a section 1341 credit for repaying earlier-year income and no Form 2439, so they truthfully answer No to the Form 2439 screen; the tool then enters $0 on Schedule 3 line 14 and omits the line 13b credit."
+    irs_text: "f1040s3 (2025), p.1, line 14: 'Total other payments or refundable credits. Add lines 13a through 13z'; i1040gi (2025), p.117: 'Line 13b ... enter the amount on line 13b.'"
+    why: "The screening question asks only about Form 2439, but line 14 totals every line 13a-13z item, including the section 1341 credit on line 13b, so a No answer can zero out an amount the IRS text requires."
+  - kind: "NARROW"
+    situation: "A regulated investment company that is not a mutual fund sends the filer a Form 2439 with tax paid in box 2; the filer can truthfully answer No because the question names only a mutual fund or REIT, and the tool then ignores the Schedule 3 line 13a credit."
+    irs_text: "i1040sd (2025), p.6: 'Include on Schedule D, line 11, the amount from box 1a of Form 2439. This represents your share ... of the regulated investment company (including a mutual fund) or real estate investment trust'; 'Include on Schedule 3 (Form 1040), line 13a, the tax paid as shown in box 2 of Form 2439.'"
+    why: "The IRS text applies line 13a to Form 2439 from a regulated investment company, not only a mutual fund, so the question is narrower than the line and can produce a No that zeroes the credit."

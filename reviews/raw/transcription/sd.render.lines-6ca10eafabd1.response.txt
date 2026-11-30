@@ -1,0 +1,126 @@
+```yaml
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A sales routed to the aggregate line. The aggregate route refuses any sale that lacks reported basis, has an adjustment code, or fails the confirmed Exception 1 conditions. This matches line 1a's 'basis was reported to the IRS and for which you have no adjustments'; digital assets are refused separately."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "Box A is treated as covered, so column (e) is the basis shown on the broker report. That is the reported basis line 1a totals."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "Aggregate sales must have code 'none', so every column (g) amount is zero. That is consistent with line 1a covering transactions 'for which you have no adjustments'."
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Per-sale (h) is proceeds minus column (e) plus column (g), summed over the same set. This matches 'Subtract column (e) from column (d) and combine the result with column (g)'."
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A sales listed on Form 8949, matching line 1b's 'Box A or Box G checked'. Box G is refused as a digital asset."
+  - key: "1b(e)"
+    status: MATCH
+    reason: "Uses the reported basis for box A, matching the Form 8949 note to enter the basis as reported to the IRS. Any correction goes through column (g)."
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Column (g) adds the code B correction (reported minus correct basis, per the Worksheet for Basis Adjustments) and the positive code W wash-sale loss. Other codes are refused."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) combined with (g), summed over box A detail sales, as the line 1b column (h) instructions direct."
+  - key: "2(d)"
+    status: MATCH
+    reason: "Sums proceeds of box B sales on Form 8949. Box B cannot take the aggregate route, because aggregate-route sales without reported basis are refused. Box H is refused."
+  - key: "2(e)"
+    status: MATCH
+    reason: "Box B is not covered, so column (e) is the correct basis. This matches 'If this transaction is reported on Part I with box B ... enter the correct basis in column (e), and enter -0- in column (g)'."
+  - key: "2(g)"
+    status: MATCH
+    reason: "The code B correction applies only when basis was reported, so it is zero for box B; only the wash-sale amount remains. This matches the Form 8949 instructions."
+  - key: "2(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed over box B sales."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Sums proceeds of box C sales on Form 8949, matching line 3 'Box C or Box I'. Box I is refused."
+  - key: "3(e)"
+    status: MATCH
+    reason: "Box C is not covered, so column (e) is the correct basis from records. Code B with box C is refused."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Column (g) is the wash-sale adjustment only; the code B correction is zero or refused for box C."
+  - key: "3(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed over box C sales."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D aggregate-route sales. This matches line 8a's long-term transactions with 'basis was reported to the IRS and for which you have no adjustments'."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "Uses the reported basis for box D aggregate sales."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "Aggregate sales require code 'none', so column (g) is zero, as for no-adjustment transactions."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed. This matches the line 8a example ($6,000 − $2,000 in column (h))."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D detail sales, matching line 8b 'Box D or Box J'. Box J is refused."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "Uses the reported basis for box D, as the Form 8949 Part II note directs."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Column (g) is the code B basis correction plus the code W wash-sale loss. Other codes are refused."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed over box D detail sales."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Sums proceeds of box E sales on Form 8949. Box E cannot take the aggregate route; box K is refused."
+  - key: "9(e)"
+    status: MATCH
+    reason: "Uses the correct basis for box E, per 'box E or box K checked ... enter the correct basis in column (e)'."
+  - key: "9(g)"
+    status: MATCH
+    reason: "The code B correction is zero for box E, leaving only the wash-sale adjustment."
+  - key: "9(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed over box E sales."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Sums proceeds of box F sales, matching line 10 'Box F or Box L'. Box L is refused."
+  - key: "10(e)"
+    status: MATCH
+    reason: "Uses the correct basis from records for box F, which has no broker report."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Column (g) is the wash-sale adjustment only; code B with box F is refused."
+  - key: "10(h)"
+    status: MATCH
+    reason: "Computed as (d) minus (e) plus (g), summed over box F sales."
+  - key: "4"
+    status: MATCH
+    reason: "Zero within the supported scope. The sd.other_forms refusal covers installment sales (6252), casualty or theft (4684), section 1256 contracts and straddles (6781), and like-kind exchanges (8824), which are all of line 4's sources."
+  - key: "5"
+    status: MISMATCH
+    reason: "Line 5 is 'Net short-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. The restatement enters $0, and although the gate's label mentions Schedule K-1, none of the conditions in sd.other_forms asks about K-1 capital gains or losses. A K-1 amount would therefore be silently dropped instead of refused."
+  - key: "6"
+    status: MATCH
+    reason: "When the 2024 line 21 was a loss, enters Capital Loss Carryover Worksheet line 8 as a negative amount, matching the parenthesized line 6. Otherwise the worksheet says 'you don't have any carryovers', so zero is correct."
+  - key: "11"
+    status: MATCH
+    reason: "Zero within the supported scope. The refusal covers Form 4797 (business property, condemnation, section 1242/1244 stock, mark-to-market traders), Form 2439, 6252, 4684, 6781 and 8824, which are all of line 11's sources."
+  - key: "12"
+    status: MISMATCH
+    reason: "Line 12 is 'Net long-term gain or (loss) from partnerships, S corporations, estates, and trusts from Schedule(s) K-1'. The restatement enters $0, and no condition in sd.other_forms checks for K-1 capital gains or losses, so such amounts are omitted without a refusal."
+  - key: "14"
+    status: MATCH
+    reason: "Enters Capital Loss Carryover Worksheet line 13 as a negative amount when the 2024 line 21 was a loss, and zero otherwise. This matches line 14 and the worksheet's 'Otherwise, you don't have any carryovers'."
+  - key: "13"
+    status: MATCH
+    reason: "Enters capital gain distributions from Form 1099-DIV box 2a (the instructions say 'Report the total gain (box 2a) on Schedule D, line 13'). The zero-valued div screen refuses section 1202, section 897 and other unsupported cases."
+  - key: "7"
+    status: MATCH
+    reason: "Adds column (h) of lines 1a, 1b, 2, 3 and lines 4, 5 and 6 (with 6 negative). This matches 'Combine lines 1a through 6 in column (h)'."
+  - key: "15"
+    status: MATCH
+    reason: "Adds column (h) of lines 8a, 8b, 9, 10 and lines 11, 12, 13 and 14 (with 14 negative). This matches 'Combine lines 8a through 14 in column (h)'."
+```

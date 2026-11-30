@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - id: f8606.line1
+    printed: "1"
+    label: "Enter your nondeductible contributions to traditional IRAs for 2025, including those made for 2025 from January 1, 2026, through April 15, 2026. See instructions"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: person.ira_10or11
+      take: person.ira_deduction
+    refuses: [scope.other_income]
+    shown_when: f8606.files
+    note: >-
+      The instructions say to subtract IRA Deduction Worksheet line 12, or the amount chosen
+      to deduct on Schedule 1 line 20 if less, from the smaller of worksheet line 10 or line 11.
+      Chosen reading: person.ira_10or11 is this person's smaller of lines 10 and 11, and
+      person.ira_deduction is the amount this person actually deducts (line 12, or the smaller
+      chosen amount). The catalog gives only the names of these fields, not their computations,
+      so this mapping is inferred from the names.
+      The floor at zero is a safeguard; under the instructions the subtraction is not negative.
+      Pub. 590-A "Figuring Your Reduced IRA Deduction" worksheet case: not modelled.
+      Contributions returned with earnings: excluded by the contribution input's definition.
+      Repayment of a qualified reservist distribution (included on line 1 by the instructions):
+      outside scope and refused through scope.other_income, item (8).
+  - id: f8606.line3
+    printed: "3"
+    label: "Add lines 1 and 2"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f8606.line1, f8606.line2]
+    shown_when: f8606.files
+    note: >-
+      Shown only where Form 8606 Part I is completed (f8606.files), as for lines 2 and 14.
+      The amount is computed either way.
+```

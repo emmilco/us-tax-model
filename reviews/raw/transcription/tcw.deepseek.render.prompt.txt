@@ -1,0 +1,171 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: tcw
+Title: Tax Computation Worksheet—Line 16
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "(a)" (NonNegDollars): Input — Bound by the calling line (the amount whose tax is computed).
+- printed "(c) (single.row1.product)" (NonNegDollars): Multiply column (a) by 22% (0.22) (tcw.single.b1.rate).
+- printed "Tax (single.row1.tax)" (Dollars): Subtract $5,086 (tcw.single.b1.subtract) from column (c) (single.row1.product).
+- printed "(c) (single.row2.product)" (NonNegDollars): Multiply column (a) by 24% (0.24) (tcw.single.b2.rate).
+- printed "Tax (single.row2.tax)" (Dollars): Subtract $7,153 (tcw.single.b2.subtract) from column (c) (single.row2.product).
+- printed "(c) (single.row3.product)" (NonNegDollars): Multiply column (a) by 32% (0.32) (tcw.single.b3.rate).
+- printed "Tax (single.row3.tax)" (Dollars): Subtract $22,937 (tcw.single.b3.subtract) from column (c) (single.row3.product).
+- printed "(c) (single.row4.product)" (NonNegDollars): Multiply column (a) by 35% (0.35) (tcw.single.b4.rate).
+- printed "Tax (single.row4.tax)" (Dollars): Subtract $30,452.75 (tcw.single.b4.subtract) from column (c) (single.row4.product).
+- printed "(c) (single.row5.product)" (NonNegDollars): Multiply column (a) by 37% (0.37) (tcw.single.b5.rate).
+- printed "Tax (single.row5.tax)" (Dollars): Subtract $42,979.75 (tcw.single.b5.subtract) from column (c) (single.row5.product).
+- printed "Tax (single.result)" (Dollars): Choose — [column (a) ≥ $100,000 (ordinary.table_boundary) and column (a) ≤ $103,350 (tcw.single.b1.upper) → line Tax (single.row1.tax)] [column (a) > $103,350 (tcw.single.b1.upper) and column (a) ≤ $197,300 (tcw.single.b2.upper) → line Tax (single.row2.tax)] [column (a) > $197,300 (tcw.single.b2.upper) and column (a) ≤ $250,525 (tcw.single.b3.upper) → line Tax (single.row3.tax)] [column (a) > $250,525 (tcw.single.b3.upper) and column (a) ≤ $626,350 (tcw.single.b4.upper) → line Tax (single.row4.tax)] [column (a) > $626,350 (tcw.single.b4.upper) → line Tax (single.row5.tax)]
+- printed "(c) (mfj.row1.product)" (NonNegDollars): Multiply column (a) by 22% (0.22) (tcw.mfj.b1.rate).
+- printed "Tax (mfj.row1.tax)" (Dollars): Subtract $10,172 (tcw.mfj.b1.subtract) from column (c) (mfj.row1.product).
+- printed "(c) (mfj.row2.product)" (NonNegDollars): Multiply column (a) by 24% (0.24) (tcw.mfj.b2.rate).
+- printed "Tax (mfj.row2.tax)" (Dollars): Subtract $14,306 (tcw.mfj.b2.subtract) from column (c) (mfj.row2.product).
+- printed "(c) (mfj.row3.product)" (NonNegDollars): Multiply column (a) by 32% (0.32) (tcw.mfj.b3.rate).
+- printed "Tax (mfj.row3.tax)" (Dollars): Subtract $45,874 (tcw.mfj.b3.subtract) from column (c) (mfj.row3.product).
+- printed "(c) (mfj.row4.product)" (NonNegDollars): Multiply column (a) by 35% (0.35) (tcw.mfj.b4.rate).
+- printed "Tax (mfj.row4.tax)" (Dollars): Subtract $60,905.50 (tcw.mfj.b4.subtract) from column (c) (mfj.row4.product).
+- printed "(c) (mfj.row5.product)" (NonNegDollars): Multiply column (a) by 37% (0.37) (tcw.mfj.b5.rate).
+- printed "Tax (mfj.row5.tax)" (Dollars): Subtract $75,937.50 (tcw.mfj.b5.subtract) from column (c) (mfj.row5.product).
+- printed "Tax (mfj.result)" (Dollars): Choose — [column (a) ≥ $100,000 (ordinary.table_boundary) and column (a) ≤ $206,700 (tcw.mfj.b1.upper) → line Tax (mfj.row1.tax)] [column (a) > $206,700 (tcw.mfj.b1.upper) and column (a) ≤ $394,600 (tcw.mfj.b2.upper) → line Tax (mfj.row2.tax)] [column (a) > $394,600 (tcw.mfj.b2.upper) and column (a) ≤ $501,050 (tcw.mfj.b3.upper) → line Tax (mfj.row3.tax)] [column (a) > $501,050 (tcw.mfj.b3.upper) and column (a) ≤ $751,600 (tcw.mfj.b4.upper) → line Tax (mfj.row4.tax)] [column (a) > $751,600 (tcw.mfj.b4.upper) → line Tax (mfj.row5.tax)]
+- printed "(c) (mfs.row1.product)" (NonNegDollars): Multiply column (a) by 22% (0.22) (tcw.mfs.b1.rate).
+- printed "Tax (mfs.row1.tax)" (Dollars): Subtract $5,086 (tcw.mfs.b1.subtract) from column (c) (mfs.row1.product).
+- printed "(c) (mfs.row2.product)" (NonNegDollars): Multiply column (a) by 24% (0.24) (tcw.mfs.b2.rate).
+- printed "Tax (mfs.row2.tax)" (Dollars): Subtract $7,153 (tcw.mfs.b2.subtract) from column (c) (mfs.row2.product).
+- printed "(c) (mfs.row3.product)" (NonNegDollars): Multiply column (a) by 32% (0.32) (tcw.mfs.b3.rate).
+- printed "Tax (mfs.row3.tax)" (Dollars): Subtract $22,937 (tcw.mfs.b3.subtract) from column (c) (mfs.row3.product).
+- printed "(c) (mfs.row4.product)" (NonNegDollars): Multiply column (a) by 35% (0.35) (tcw.mfs.b4.rate).
+- printed "Tax (mfs.row4.tax)" (Dollars): Subtract $30,452.75 (tcw.mfs.b4.subtract) from column (c) (mfs.row4.product).
+- printed "(c) (mfs.row5.product)" (NonNegDollars): Multiply column (a) by 37% (0.37) (tcw.mfs.b5.rate).
+- printed "Tax (mfs.row5.tax)" (Dollars): Subtract $37,968.75 (tcw.mfs.b5.subtract) from column (c) (mfs.row5.product).
+- printed "Tax (mfs.result)" (Dollars): Choose — [column (a) ≥ $100,000 (ordinary.table_boundary) and column (a) ≤ $103,350 (tcw.mfs.b1.upper) → line Tax (mfs.row1.tax)] [column (a) > $103,350 (tcw.mfs.b1.upper) and column (a) ≤ $197,300 (tcw.mfs.b2.upper) → line Tax (mfs.row2.tax)] [column (a) > $197,300 (tcw.mfs.b2.upper) and column (a) ≤ $250,525 (tcw.mfs.b3.upper) → line Tax (mfs.row3.tax)] [column (a) > $250,525 (tcw.mfs.b3.upper) and column (a) ≤ $375,800 (tcw.mfs.b4.upper) → line Tax (mfs.row4.tax)] [column (a) > $375,800 (tcw.mfs.b4.upper) → line Tax (mfs.row5.tax)]
+- printed "(c) (hoh.row1.product)" (NonNegDollars): Multiply column (a) by 22% (0.22) (tcw.hoh.b1.rate).
+- printed "Tax (hoh.row1.tax)" (Dollars): Subtract $6,825 (tcw.hoh.b1.subtract) from column (c) (hoh.row1.product).
+- printed "(c) (hoh.row2.product)" (NonNegDollars): Multiply column (a) by 24% (0.24) (tcw.hoh.b2.rate).
+- printed "Tax (hoh.row2.tax)" (Dollars): Subtract $8,892 (tcw.hoh.b2.subtract) from column (c) (hoh.row2.product).
+- printed "(c) (hoh.row3.product)" (NonNegDollars): Multiply column (a) by 32% (0.32) (tcw.hoh.b3.rate).
+- printed "Tax (hoh.row3.tax)" (Dollars): Subtract $24,676 (tcw.hoh.b3.subtract) from column (c) (hoh.row3.product).
+- printed "(c) (hoh.row4.product)" (NonNegDollars): Multiply column (a) by 35% (0.35) (tcw.hoh.b4.rate).
+- printed "Tax (hoh.row4.tax)" (Dollars): Subtract $32,191 (tcw.hoh.b4.subtract) from column (c) (hoh.row4.product).
+- printed "(c) (hoh.row5.product)" (NonNegDollars): Multiply column (a) by 37% (0.37) (tcw.hoh.b5.rate).
+- printed "Tax (hoh.row5.tax)" (Dollars): Subtract $44,718 (tcw.hoh.b5.subtract) from column (c) (hoh.row5.product).
+- printed "Tax (hoh.result)" (Dollars): Choose — [column (a) ≥ $100,000 (ordinary.table_boundary) and column (a) ≤ $103,350 (tcw.hoh.b1.upper) → line Tax (hoh.row1.tax)] [column (a) > $103,350 (tcw.hoh.b1.upper) and column (a) ≤ $197,300 (tcw.hoh.b2.upper) → line Tax (hoh.row2.tax)] [column (a) > $197,300 (tcw.hoh.b2.upper) and column (a) ≤ $250,500 (tcw.hoh.b3.upper) → line Tax (hoh.row3.tax)] [column (a) > $250,500 (tcw.hoh.b3.upper) and column (a) ≤ $626,350 (tcw.hoh.b4.upper) → line Tax (hoh.row4.tax)] [column (a) > $626,350 (tcw.hoh.b4.upper) → line Tax (hoh.row5.tax)]
+- printed "Tax (tax)" (Dollars): Choose — [helper "Use the section for your filing status" = 'single' → line Tax (single.result)] [helper "Use the section for your filing status" = 'mfj' → line Tax (mfj.result)] [helper "Use the section for your filing status" = 'qss' → line Tax (mfj.result)] [helper "Use the section for your filing status" = 'mfs' → line Tax (mfs.result)] [helper "Use the section for your filing status" = 'hoh' → line Tax (hoh.result)]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- status "Use the section for your filing status" (Enum(filing_status)): Input — Bound by the calling line (Form 1040 filing status).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 80 of 126, as laid out =====
+2025 Tax Computation Worksheet—Line 16
+           See the instructions for line 16 to see if you must use the worksheet below to figure your tax.
+     !
+ CAUTION
+
+
+
+
+Note. If you are required to use this worksheet to figure the tax on an amount from another form or worksheet, such as the Qualified Dividends
+and Capital Gain Tax Worksheet, the Schedule D Tax Worksheet, Schedule J, Form 8615, or the Foreign Earned Income Tax Worksheet, enter
+the amount from that form or worksheet in column (a) of the row that applies to the amount you are looking up. Enter the result on the
+appropriate line of the form or worksheet that you are completing.
+
+
+Section A—Use if your filing status is Single. Complete the row below that applies to you.
+                                                                                                                                                           Tax.
+                                                                                                             (c)                               Subtract (d) from (c). Enter
+           Taxable income.                               (a)                          (b)                 Multiply               (d)         the result here and on the entry
+            If line 15 is—                  Enter the amount from line 15.   Multiplication amount.       (a) by (b).    Subtraction amount.         space on line 16.
+At least $100,000 but not over $103,350 $                                         × 22% (0.22)        $                      $ 5,086.00        $
+Over $103,350 but not over $197,300     $                                         × 24% (0.24)        $                      $ 7,153.00        $
+Over $197,300 but not over $250,525     $                                         × 32% (0.32)        $                      $ 22,937.00       $
+Over $250,525 but not over $626,350     $                                         × 35% (0.35)        $                      $ 30,452.75       $
+Over $626,350                           $                                         × 37% (0.37)        $                      $ 42,979.75       $
+
+
+Section B—Use if your filing status is Married filing jointly or Qualifying surviving spouse. Complete the row below
+that applies to you.
+                                                                                                                                                           Tax.
+                                                                                                             (c)                             Subtract (d) from (c). Enter the
+           Taxable income.                           (a)                              (b)                 Multiply               (d)          result here and on the entry
+            If line 15 is—              Enter the amount from line 15.       Multiplication amount.       (a) by (b).    Subtraction amount.        space on line 16.
+At least $100,000 but not over $206,700 $                                         × 22% (0.22)        $                      $ 10,172.00       $
+Over $206,700 but not over $394,600     $                                         × 24% (0.24)        $                      $ 14,306.00       $
+Over $394,600 but not over $501,050     $                                         × 32% (0.32)        $                      $ 45,874.00       $
+Over $501,050 but not over $751,600     $                                         × 35% (0.35)        $                      $ 60,905.50       $
+Over $751,600                           $                                         × 37% (0.37)        $                      $ 75,937.50       $
+
+
+Section C—Use if your filing status is Married filing separately. Complete the row below that applies to you.
+                                                                                                                                                           Tax.
+                                                                                                             (c)                               Subtract (d) from (c). Enter
+           Taxable income.                           (a)                              (b)                 Multiply               (d)         the result here and on the entry
+            If line 15 is—              Enter the amount from line 15.       Multiplication amount.       (a) by (b).    Subtraction amount.         space on line 16.
+At least $100,000 but not over $103,350 $                                        × 22% (0.22)         $                      $ 5,086.00        $
+Over $103,350 but not over $197,300    $                                         × 24% (0.24)         $                      $ 7,153.00        $
+Over $197,300 but not over $250,525    $                                         × 32% (0.32)         $                      $ 22,937.00       $
+Over $250,525 but not over $375,800    $                                         × 35% (0.35)         $                      $ 30,452.75       $
+Over $375,800                          $                                         × 37% (0.37)         $                      $ 37,968.75       $
+
+
+Section D—Use if your filing status is Head of household. Complete the row below that applies to you.
+                                                                                                                                                               Tax.
+                                                                                                             (c)                                   Subtract (d) from (c). Enter
+           Taxable income.                           (a)                              (b)                 Multiply               (d)                the result here and on the
+            If line 15 is—              Enter the amount from line 15.       Multiplication amount.       (a) by (b).    Subtraction amount.          entry space on line 16.
+At least $100,000 but not over $103,350 $                                        × 22% (0.22)         $                      $ 6,825.00        $
+Over $103,350 but not over $197,300    $                                         × 24% (0.24)         $                      $ 8,892.00        $
+Over $197,300 but not over $250,500    $                                         × 32% (0.32)         $                      $ 24,676.00       $
+Over $250,500 but not over $626,350    $                                         × 35% (0.35)         $                      $ 32,191.00       $
+Over $626,350                          $                                         × 37% (0.37)         $                      $ 44,718.00       $
+
+
+
+
+80                                                                                                             Need more information or forms? Visit IRS.gov.
+

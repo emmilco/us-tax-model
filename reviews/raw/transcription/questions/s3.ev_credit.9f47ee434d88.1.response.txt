@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer bought a new or used clean vehicle from a registered dealer before October 1, 2025 and transferred the credit to the dealer at the time of sale to reduce the price, so they do not 'want to claim a tax credit for that vehicle on this return' and truthfully answer No."
+    source_text: "i8936 p. 1, Purpose of Form, Caution: \"You must file Form 8936 and Schedule A (Form 8936) if you purchased a new or used clean vehicle from a registered dealer and reduced the amount you paid at the time of sale by transferring the credit to the dealer.\"; p. 1, Reminders: \"If you elect to transfer the credit, you must file Form 8936 and Schedule A (Form 8936) with your return for the tax year in which the vehicle was placed in service.\""
+    why: "The question asks only whether the filer wants to claim a credit on the return, and the help says to answer No to go on without it. A filer who already received the benefit by transfer therefore answers No, although Form 8936 and Schedule A are mandatory for them and the line should be yes."
+    bound: ""

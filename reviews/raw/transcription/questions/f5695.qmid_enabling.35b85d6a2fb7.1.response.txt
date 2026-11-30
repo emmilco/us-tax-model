@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer entered on line 25c the cost of enabling property that, under the line 25a instructions, was installed in 2024 and has no QMID. Read literally, the question ('each item of enabling property whose cost you entered') makes them answer No, but the help ('each item installed in 2025 needs a valid one') suggests Yes."
+    source_text: "f5695 (2025) p.3 line 25a: \"(See instructions if some of the property was installed in 2024.)\"; i5695 (2025) p.3: \"For qualified energy property installed in 2025, a valid QMID must be reported on the applicable line(s).\""
+    why: "The QMID requirement applies only to property installed in 2025. The question covers every item entered on 25c while the help limits it to 2025 installs, so a filer with 2024-installed enabling property could answer either way. A No answer would wrongly refuse the return."
+    bound: ""

@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A joint filer whose only mortgage interest was paid to a lender or seller who issued no Form 1098 reports it on line 8b, so nothing is on line 8a and the computed condition is false, even though the mortgage debt is over $750,000."
+    irs_text: "i1040sca p. 8, Line 8b: \"If you paid home mortgage interest to a recipient who didn't provide you a Form 1098, report your deductible mortgage interest on line 8b. Your deductible mortgage interest may be less than what you paid if one or more of the limits on home mortgage interest apply to you.\""
+    why: "The debt limits apply to interest on lines 8b and 8c as well as 8a. Because the gate keys only on line 8a, this over-limit return is never asked the question and is never refused."
+  - kind: "WIDE"
+    situation: "A filer whose debt is between $750,000 and $1,000,000, all taken out on or before December 15, 2017, could answer yes from the question's own wording, although the help text sets the limit at $1,000,000."
+    irs_text: "i1040sca p. 8: \"For qualifying debt taken out on or before December 15, 2017, you can only deduct home mortgage interest on up to $1,000,000\""
+    why: "The question leans to yes, as gates are meant to. This costs only an unneeded refusal, not a dropped amount."

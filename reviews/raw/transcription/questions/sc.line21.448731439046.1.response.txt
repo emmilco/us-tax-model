@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who pays to repair or maintain a business vehicle (for example, an oil change or brake repair on the work truck) would truthfully include it here, but those costs belong in car and truck expenses on line 9, or are already covered by the standard mileage rate."
+    source_text: "f1040sc (2025) p. 1: '9 Car and truck expenses (see instructions)'; i1040sc p. 8, Line 21: 'Deduct the cost of incidental repairs and maintenance that do not add to the property's value or appreciably prolong its life.'"
+    why: "The question leaves out vehicle repairs and maintenance, which are reported on line 9. Line 28 adds both line 9 and line 21, so the same cost would be counted twice, or would be added on top of a standard mileage amount that already includes it."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer who figures home-office expenses on Form 8829 instead of the simplified method could read the home-repair exclusion as applying only to simplified-method filers, and then include business-portion home repairs here."
+    source_text: "f1040sc (2025) p. 1, Part II: 'Enter expenses for business use of your home only on line 30.'; i1040sc p. 14: 'If you didn't use the simplified method, include the amount from line 36 of Form 8829 on line 30'"
+    why: "The question explains the home-repair exclusion by pointing only to the simplified method. Form 8829 filers can reasonably take it as not covering them, yet their home repairs belong on Form 8829 and line 30, so including them here would count them twice."
+    bound: ""

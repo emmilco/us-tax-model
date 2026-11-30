@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A dependent student was placed for adoption and has an ATIN, but no SSN or ITIN, issued before the due date; a truthful answer is no, so the student is refused for the lifetime learning credit or sent down the 'ITIN applied for' path."
+    source_text: "i8863 p. 3, Who cannot claim a credit: \"5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).\" p503 p. 3: \"Adoption taxpayer identification number (ATIN)... you must get an ATIN for the child.\""
+    why: "The education lines `edu_llc_tin_refused` and `edu_student_tin` need to know whether the student was issued any TIN, and an ATIN counts. The question asks only about an SSN or ITIN, so an ATIN holder answers no and is wrongly refused or misrouted."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "The person record is a dependent student, not the filer or spouse, and the filer must decide whether this question applies to that student and how to answer it."
+    source_text: "Question: \"For this person (you, or your spouse on a joint return) — Do you have an SSN or ITIN issued on or before the due date of your 2025 return\"; i8863 p. 3: \"The student has not been issued a TIN by the due date of his or her 2025 return\""
+    why: "The edu lines read the answer as the student's TIN status, but the wording limits the question to 'you, or your spouse'. A filer could answer for themselves, which gives the filer's status, or for the dependent student, which gives the student's status, and these can differ."
+    bound: ""
+```

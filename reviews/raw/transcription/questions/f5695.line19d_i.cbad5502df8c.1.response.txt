@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose second most expensive Energy Star door was installed as part of building the main home would truthfully enter its cost, because neither the question nor its help excludes construction-related doors."
+    source_text: "f5695 (2025) p. 2, line 17e: \"you can only claim the energy efficient home improvement credit for qualifying improvements that were not related to the construction of the home. Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\""
+    why: "The question asks for 'the second most expensive qualifying exterior door' and the help only mentions reconstruction timing. Answering 'Yes' on line 17e does not stop line 19d, so construction-related door costs would flow into line 19f, which must exclude them."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer may not know that 'qualifying' means the door meets the applicable Energy Star requirements, so they could count a non-Energy Star door, or rank doors to include one, and report the wrong cost."
+    source_text: "f5695 (2025) p. 2, line 19: \"Exterior doors that meet the applicable Energy Star requirements\"; i5695 (2025) p. 6, Line 19a: \"the most expensive exterior door that meets the Energy Star program requirements\""
+    why: "Neither the question nor its help defines 'qualifying exterior door.' Without the Energy Star condition, an ordinary filer could pick a different second-ranked door and enter a different amount."
+    bound: ""
+```

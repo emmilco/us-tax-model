@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "22(ii)"
+    status: MISMATCH
+    reason: "The IRS asks for the QPVLI 'deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F)', but the restatement counts only interest deducted on Schedule C. It has no input and no refusal for QPVLI deducted on Schedule E or Schedule F, so that amount would be left out of column (ii)."
+  - key: "22(iii)"
+    status: MATCH
+    reason: "This follows 'enter the total amount of the QPVLI paid or accrued on the loan during the taxable year minus the amount on line 22, column (ii)'. The QPVLI helper is the loan's interest allocated pro rata to the qualifying part (zero if the loan or vehicle does not qualify), and line 22(ii) is subtracted from it."
+```

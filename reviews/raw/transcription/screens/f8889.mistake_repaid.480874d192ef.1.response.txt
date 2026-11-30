@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer repays an HSA distribution that was made by mistake but not due to reasonable cause, or not by the IRS repayment deadline, yet the question still requires YES because it asks only whether money was later put back."
+    irs_text: "i1099sa (2025) p. 1: 'If amounts were distributed ... because of a mistake of fact due to reasonable cause, the account beneficiary may repay the mistaken distribution no later than the due date of the tax return (not counting extensions) following the first year the account beneficiary knew or should have known the distribution was a mistake'; 'Under these circumstances, the mistaken distribution is not included in gross income, is not subject to the additional 20% tax...'"
+    why: "The question omits the reasonable-cause and deadline conditions. Without those conditions the IRS mistaken-distribution exception does not apply, so line 17b should include the 20% tax and the tool would compute it correctly on a NO; the wording still forces YES and a refusal."

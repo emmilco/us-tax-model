@@ -1,0 +1,16 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The restatement uses the current-year investment interest input and the line 1 exclusions, with a zero fallback when no investment interest or carryforward exists."
+  - key: "2"
+    status: MATCH
+    reason: "The restatement takes the 2024 Form 4952 line 7 carryforward when applicable and otherwise zero; the refusals identify the unsupported at-risk/royalty/passive and alternative-allocation cases excluded by the program."
+  - key: "3"
+    status: MATCH
+    reason: "It correctly adds line 1 and line 2."
+  - key: "7"
+    status: MATCH
+    reason: "It correctly subtracts line 6 from line 3 and floors the result at zero."
+  - key: "8"
+    status: MATCH
+    reason: "It correctly uses the smaller of lines 3 and 6; the zero branch is consistent because line 3 is zero when the form is not used."

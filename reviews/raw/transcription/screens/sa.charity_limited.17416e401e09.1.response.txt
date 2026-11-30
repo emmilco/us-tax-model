@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, has an unused contribution carryover from an earlier year (for example from 2021 through 2024), but their 2025 gifts are small and not limited, so they truthfully answer NO and line 13 is computed as zero."
+    irs_text: "i1040sca p. 11, Line 13: \"You may have contributions that you couldn't deduct in an earlier year because they exceeded the limits on the amount you could deduct. In most cases, you have 5 years to use contributions that were limited in an earlier year.\""
+    why: "The question asks only whether the 2025 gifts are large enough to be limited. It never asks about carryovers from prior years, which line 13 needs and the tool sets to zero."
+  - kind: "NARROW"
+    situation: "A filer gives appreciated property, such as stock or land, or the use of property, worth well under 20% of AGI, answers NO, and line 12 reports the full value before limits without the reduction Pub. 526 may require."
+    irs_text: "i1040sca p. 10, Limit on the amount you can deduct: \"See Pub. 526 to figure the amount of your deduction if any of the following applies. ... 3. You gave gifts of property that increased in value or gave gifts of the use of property.\""
+    why: "Under the instructions, this condition needs Pub. 526 no matter how large the gifts are. The question's statement that a limit \"can happen only when they total more than 20% of your income\" tells this filer to answer NO."
+  - kind: "UNCLEAR"
+    situation: "A filer whose cash gifts exceed 30% of AGI (Form 1040 line 11b) but are below 30% of total or gross income could answer either way."
+    irs_text: "i1040sca p. 10: \"1. Your cash contributions or contributions of ordinary income property are more than 30% of the amount on Form 1040 or 1040-SR, line 11b. 2. Your gifts of capital gain property are more than 20% of the amount on Form 1040 or 1040-SR, line 11b.\""
+    why: "The question and its help say \"your income\", not adjusted gross income (Form 1040 line 11b). A filer could measure against total or gross income, which is larger, and wrongly conclude the limit does not apply."
+  - kind: "UNCLEAR"
+    situation: "A filer whose gifts are over 20% of AGI cannot tell whether the law actually limits them without working through Pub. 526, so they may guess either way."
+    irs_text: "i1040sca p. 10, Line 11: \"Enter on line 11 the total value of gifts you made in cash or by check (including out-of-pocket expenses) unless a limit on deducting gifts applies to you.\""
+    why: "The question asks the filer to decide whether \"the law limits what you can deduct\", which is the very calculation the tool does not do. The 20/30/50/60% help gives no rule for which percentage applies to which gift, so filers above 20% cannot answer reliably."
+```

@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installs a battery of 3 kWh or more at a home they own outside the United States, such as a vacation home abroad, and enters that cost because neither the question nor its help mentions where the home must be."
+    source_text: "i5695 (2025) p. 2: \"Qualified battery storage technology costs are costs for battery storage technology that is installed in connection with your home located in the United States and has a capacity of at least 3 kilowatt hours.\" Question: \"Qualified battery storage technology costs you paid (capacity of at least 3 kilowatt hours), including labor\""
+    why: "The question and help limit the cost only by capacity, labor, rebates and financing, so a truthful answer can include a battery at a foreign home. Line 5a gates only on capacity, so the foreign-home cost reaches line 5b."
+    bound: ""

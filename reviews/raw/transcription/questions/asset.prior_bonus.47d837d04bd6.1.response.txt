@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A farmer elected the special depreciation allowance for specified plants (fruit or nut trees or vines) in the year they were planted or grafted, which can be several years before the plants are placed in service, so a filer answering about the placed-in-service year would report zero."
+    source_text: "p946 p. 37: \"However, you do reduce your original basis by other amounts, including the following. ... • Any special depreciation allowance taken on the property.\""
+    why: "The text reduces unadjusted basis by any special depreciation allowance taken on the property, in whatever year. The question limits the amount to the allowance claimed 'in the year you placed it in service', so an allowance taken in an earlier year is left out and unadjusted basis comes out too high."
+    bound: ""

@@ -1,0 +1,226 @@
+lines:
+  - key: "(screen) (sc.statutory)"
+    status: MATCH
+    reason: "Matches the statutory-employee/notary screen used to keep those cases outside the tool."
+  - key: "G"
+    status: MATCH
+    reason: "Matches the line G material-participation/oil-and-gas and non-rental-activity wording."
+  - key: "(screen) (sc.spouse_owned)"
+    status: MATCH
+    reason: "Matches the spouse-owned-business screen; spouse-owned cases are excluded."
+  - key: "F"
+    status: MATCH
+    reason: "Matches the accounting-method and related unsupported-case screen."
+  - key: "(screen) (sc.special)"
+    status: MATCH
+    reason: "Lists the special Schedule C items that the tool screens out."
+  - key: "1 (sc.line1)"
+    status: MATCH
+    reason: "Matches line 1 gross receipts and the stated refusal for screened-out cases."
+  - key: "2 (sc.line2)"
+    status: MATCH
+    reason: "Returns and allowances are entered as a positive number, as the IRS instructs."
+  - key: "3 (sc.line3)"
+    status: MATCH
+    reason: "Subtracts line 2 from line 1, matching line 3."
+  - key: "4 (sc.line4)"
+    status: MATCH
+    reason: "Enters the cost of goods sold from line 42, matching line 4."
+  - key: "5 (sc.line5)"
+    status: MATCH
+    reason: "Subtracts line 4 from line 3, matching line 5."
+  - key: "6"
+    status: MATCH
+    reason: "Matches the other-income categories on line 6 within the program's scope."
+  - key: "7 (sc.line7)"
+    status: MATCH
+    reason: "Adds lines 5 and 6, matching line 7."
+  - key: "8 (sc.line8)"
+    status: MATCH
+    reason: "Matches advertising expense on line 8."
+  - key: "9 (sc.line9)"
+    status: MATCH
+    reason: "Aggregates the vehicle line 9 amounts, matching car and truck expenses."
+  - key: "10 (sc.line10)"
+    status: MATCH
+    reason: "Matches commissions and fees on line 10."
+  - key: "11"
+    status: MATCH
+    reason: "Matches contract labor on line 11 and excludes the listed lines."
+  - key: "12 (sc.line12)"
+    status: MATCH
+    reason: "Depletion is screened out, so zero is correct within the supported cases."
+  - key: "13 (sc.line13)"
+    status: MISMATCH
+    reason: "IRS line 13 is depreciation and the section 179 expense deduction; Form 4562 line 22 includes lines 14 through 17, lines 19 and 20(g), and line 21, while the restatement's helper lists only lines 14, 17, 19 and 21."
+  - key: "14 (sc.line14)"
+    status: MATCH
+    reason: "Matches employee benefit programs on line 14, with self-employed items excluded/screened."
+  - key: "15"
+    status: MATCH
+    reason: "Matches business insurance on line 15 and its exclusions."
+  - key: "16a"
+    status: MATCH
+    reason: "Matches mortgage interest reported on Form 1098 for business real property."
+  - key: "16b"
+    status: MATCH
+    reason: "Matches other business interest and the stated limitations."
+  - key: "17"
+    status: MATCH
+    reason: "Matches legal and professional services on line 17."
+  - key: "18"
+    status: MATCH
+    reason: "Matches office supplies and postage on line 18."
+  - key: "19"
+    status: MATCH
+    reason: "Matches employee pension/profit-sharing contributions on line 19."
+  - key: "20a"
+    status: MATCH
+    reason: "Matches vehicle, machinery and equipment rent/lease on line 20a within the stated screens."
+  - key: "20b"
+    status: MATCH
+    reason: "Matches rent for other business property on line 20b."
+  - key: "21"
+    status: MATCH
+    reason: "Matches repairs and maintenance on line 21."
+  - key: "22"
+    status: MATCH
+    reason: "Matches supplies and small durable items on line 22."
+  - key: "23"
+    status: MATCH
+    reason: "Matches business taxes and licenses on line 23 within the stated screens."
+  - key: "24a"
+    status: MISMATCH
+    reason: "IRS instructions say incidental expenses do not include 'laundry, cleaning and pressing of clothing, lodging taxes, or the costs of telegrams or telephone calls'; the restatement omits cleaning and pressing and telegrams."
+  - key: "24b"
+    status: MATCH
+    reason: "Adds the 50%, 80% and fully deductible meal components, matching line 24b."
+  - key: "25"
+    status: MATCH
+    reason: "Matches business utilities and the home-phone base-rate limitation."
+  - key: "26"
+    status: MATCH
+    reason: "Matches salaries and wages on line 26 within the employment-credit screen."
+  - key: "27a"
+    status: MATCH
+    reason: "The energy efficient commercial buildings deduction is screened out, so zero is correct within supported cases."
+  - key: "48"
+    status: MATCH
+    reason: "Matches total other expenses from Part V on line 48."
+  - key: "27b"
+    status: MATCH
+    reason: "Enters the line 48 amount on line 27b."
+  - key: "28"
+    status: MATCH
+    reason: "Adds lines 8 through 27b, matching line 28."
+  - key: "29"
+    status: MATCH
+    reason: "Subtracts line 28 from line 7, matching line 29."
+  - key: "(screen) (sc.ho_uses)"
+    status: MATCH
+    reason: "Matches the business-use-of-home screen; special uses are handled by the other screen."
+  - key: "(screen) (sc.ho_other)"
+    status: MATCH
+    reason: "Lists the special home-office cases that the tool excludes."
+  - key: "30(b)"
+    status: MATCH
+    reason: "Matches the square-footage input and the stated refusals for multi-business or special home-office cases."
+  - key: "30(a)"
+    status: MATCH
+    reason: "Matches the total-square-footage input on line 30(a)."
+  - key: "3a"
+    status: MATCH
+    reason: "The worksheet line 3a maximum allowable amount is $5."
+  - key: "4 (sc.ho_line4)"
+    status: MATCH
+    reason: "Multiplies the allowed square footage by line 3c and caps at 300 square feet."
+  - key: "1 (sc.ho_line1)"
+    status: MATCH
+    reason: "Within the supported cases, the gross income limitation equals Schedule C line 29."
+  - key: "5 (sc.ho_line5)"
+    status: MATCH
+    reason: "Computes the smaller of line 1 or line 4, with the stated section 179 complexity refused."
+  - key: "30"
+    status: MATCH
+    reason: "Uses the simplified-method line 5 amount when home-office use is claimed, otherwise zero."
+  - key: "31"
+    status: MATCH
+    reason: "Subtracts line 30 from line 29, matching line 31."
+  - key: "32"
+    status: MATCH
+    reason: "Matches the at-risk box 32a/32b substance and the stated Form 6198 refusal."
+  - key: "33"
+    status: MATCH
+    reason: "The inventory-method/change gate matches lines 33-34 and the stated inventory refusal."
+  - key: "35"
+    status: MATCH
+    reason: "Matches beginning inventory within the supported no-inventory-change cases."
+  - key: "36"
+    status: MATCH
+    reason: "Matches purchases less personal withdrawals on line 36."
+  - key: "37"
+    status: MATCH
+    reason: "Matches cost of labor on line 37, excluding amounts paid to yourself."
+  - key: "38"
+    status: MATCH
+    reason: "Matches materials and supplies on line 38."
+  - key: "39"
+    status: MATCH
+    reason: "Matches other costs on line 39."
+  - key: "40"
+    status: MATCH
+    reason: "Adds lines 35 through 39, matching line 40."
+  - key: "41"
+    status: MATCH
+    reason: "Matches ending inventory on line 41."
+  - key: "42"
+    status: MATCH
+    reason: "Subtracts line 41 from line 40, matching line 42."
+  - key: "12 (sc.s179_allowed)"
+    status: MATCH
+    reason: "Uses the elected amount when no difference exists, otherwise the return's section 179 deduction with the stated multi-business refusal."
+  - key: "(screen) (sc.hi_uses)"
+    status: MATCH
+    reason: "Matches the health-insurance-established-under-business screen, including the material-services condition."
+  - key: "(screen) (sc.hi_screen)"
+    status: MATCH
+    reason: "Lists the health-insurance cases the tool excludes."
+  - key: "1 (sc.f7206_line1)"
+    status: MATCH
+    reason: "Matches Form 7206 line 1 premiums and exclusions within the stated health-insurance screens."
+  - key: "2 (sc.f7206_line2)"
+    status: MATCH
+    reason: "Aggregates the per-person long-term-care limits, matching Form 7206 line 2."
+  - key: "3 (sc.f7206_line3)"
+    status: MATCH
+    reason: "Adds lines 1 and 2, matching Form 7206 line 3."
+  - key: "4 (sc.f7206_line4)"
+    status: MISMATCH
+    reason: "IRS Form 7206 line 4 says 'Enter your net profit* and any other earned income** from the trade or business under which the insurance plan is established'; the restatement uses only net profit of this business."
+  - key: "5 (sc.f7206_line5)"
+    status: MISMATCH
+    reason: "IRS Form 7206 line 5 includes 'plus any other income allocable to the profitable businesses'; the restatement only totals net profits and excludes losses."
+  - key: "7 (sc.f7206_line7)"
+    status: MATCH
+    reason: "Multiplies Schedule 1 line 15 by line 4 divided by line 5, matching Form 7206 line 7."
+  - key: "8 (sc.f7206_line8)"
+    status: MATCH
+    reason: "Subtracts line 7 from line 4 and floors at zero, matching Form 7206 line 8."
+  - key: "9 (sc.f7206_line9)"
+    status: MATCH
+    reason: "Allocates the SEP/SIMPLE deduction within the supported one-business cases, matching Form 7206 line 9."
+  - key: "10 (sc.f7206_line10)"
+    status: MATCH
+    reason: "Subtracts line 9 from line 8 and floors at zero, matching Form 7206 line 10."
+  - key: "13 (sc.f7206_line13)"
+    status: MATCH
+    reason: "Uses line 10 where line 12 is zero, matching Form 7206 line 13 within the screened cases."
+  - key: "14 (sc.f7206_line14)"
+    status: MATCH
+    reason: "Takes the smaller of line 3 or line 13 when the insurance is established under the business, matching Form 7206 line 14."
+  - key: "1(c)"
+    status: MATCH
+    reason: "Computes QBI by reducing the business result by the deductions attributable to the business, consistent with the QBI instructions."
+  - key: "(screen) (sc.tips_ot)"
+    status: MATCH
+    reason: "Matches the IRS treatment of qualified tips and qualified overtime as Schedule 1-A items, not Schedule C deductions."

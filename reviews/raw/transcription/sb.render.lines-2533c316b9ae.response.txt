@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "8"
+    status: MATCH
+    reason: "The form asks whether you 'receive[d] a distribution from, or were you the grantor of, or transferor to, a foreign trust' that 'existed during 2025', and the instructions treat a loan of cash or marketable securities as a distribution. The added detail on indirect receipt, uncompensated use of trust property and the domestic/foreign trust test follows the i3520 definitions and 26 CFR 301.7701-7 (courts in the States and DC only; US persons control all substantial decisions, with no veto by others)."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is 'Add the amounts on line 1', which is all taxable interest from Forms 1099-INT and 1099-OID, excluding tax-exempt interest. The interest.amount boxes match the recipient instructions, and the nominee, accrued interest, OID, bond premium, market discount and seller-financed subtractions or listings are refused and named."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is the excludable series EE and I savings bond interest from Form 8815. The program enters $0 and refuses, naming Form 8815, when the savings bond exclusion applies (part of sb.unsupported, asked whenever there is interest)."
+  - key: "4"
+    status: MATCH
+    reason: "The form says 'Subtract line 3 from line 2', which is exactly the restatement."
+  - key: "6"
+    status: MATCH
+    reason: "Line 6 adds the line 5 ordinary dividends, which the instructions say 'should be shown in box 1a of your Forms 1099-DIV or substitute statements'. The program uses the box 1a total, enters zero when no shares or Form 1099-DIV existed, and refuses the nominee subtraction case."
+```

@@ -1,0 +1,10 @@
+lines:
+  - key: "4b"
+    status: MISMATCH
+    reason: 'IRS line 4b says "Enter the portion of ordinary dividends included on line 4a that are qualified dividends" (or Form 1041, line 2b), but the restatement takes f1040 line 3a whenever box 1a is above zero; that is not limited to the portion included on line 4a and omits the Form 1041 alternative.'
+  - key: "4c"
+    status: MATCH
+    reason: 'IRS line 4c says "Subtract line 4b from line 4a"; the restatement does that, and the bad-dividends refusal only rejects an inconsistent input where line 4b exceeds line 4a.'
+  - key: "4h"
+    status: MATCH
+    reason: 'IRS line 4h says "Add lines 4c, 4f, and 4g"; adding line 4c, line 4f, and the validated line 4g election (zero when no election is entered) matches that computation within the supported cases.'

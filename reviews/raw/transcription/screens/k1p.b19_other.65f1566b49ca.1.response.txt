@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has only Code A cash or marketable-securities distributions, but those distributions exceed the partner’s basis or are partly attributable to unrealized receivables or inventory, so gain or ordinary income must be recognized."
+    irs_text: "i1065sk1 (2025) p. 25, Box 19, Code A: \"To the extent the cash and the FMV of the securities ... exceed the adjusted basis ... the excess is treated as gain\" and \"the amount ... attributable to ... unrealized receivables or inventory items results in ordinary income.\""
+    why: "The question asks only whether box 19 shows a code other than A; a Code A-only distribution gets a truthful NO, and the tool treats the screen as passed, leaving the Code A gain or ordinary-income computation unaddressed."

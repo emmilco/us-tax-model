@@ -1,0 +1,574 @@
+```yaml
+lines:
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero (a line with no amount for the cases this tool computes)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "A zero-valued money parameter, used for amounts the screening questions keep out of this tool's scope and for 'enter -0-' branches."
+  - id: sc.one
+    printed: "(helper)"
+    label: "One (this Schedule C, counted once)"
+    type: Count
+    expr: {op: param, ref: sc.one}
+  - id: sc.rrta
+    printed: "(helper)"
+    label: "Railroad retirement (tier 1) compensation reported by the person who files this Schedule C (Schedule SE, line 8a)"
+    type: Bool
+    expr: {op: test, eq: [person.rrta, {const: true}]}
+    note: "The IRS pages do not define this interface. Schedule SE line 8a includes railroad retirement (tier 1) compensation, which the tool screens out. Reading chosen: the flag is true when the owner of this business has RRTA compensation, so that a person-level count of such businesses can refuse Schedule SE."
+  - id: sc.line3
+    printed: "3 (sc.line3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr: {op: subtract, from: sc.line1, take: sc.line2}
+    refuses: [sc.statutory, sc.spouse_owned, sc.method_other, sc.special]
+    note: "General screens for statutory-employee or notary income, a business owned with your spouse (qualified joint venture, community property or partnership), other accounting methods, and the special items. They are placed on the first computed income line so that the refusal reaches every line built on it."
+  - id: sc.line4
+    printed: "4 (sc.line4)"
+    label: "Cost of goods sold (from line 42)"
+    type: Dollars
+    expr: {op: copy, from: sc.line42}
+  - id: sc.line5
+    printed: "5 (sc.line5)"
+    label: "Gross profit. Subtract line 4 from line 3"
+    type: Dollars
+    expr: {op: subtract, from: sc.line3, take: sc.line4}
+  - id: sc.line7
+    printed: "7 (sc.line7)"
+    label: "Gross income. Add lines 5 and 6"
+    type: Dollars
+    expr: {op: sum, of: [sc.line5, sc.line6]}
+  - id: sc.line9
+    printed: "9 (sc.line9)"
+    label: "Car and truck expenses"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.line9}
+  - id: sc.line12
+    printed: "12 (sc.line12)"
+    label: "Depletion"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.h_zero}
+    refuses: [sc.special]
+    note: "Depletion is screened out by sc.special. Only the case without depletion is computed."
+  - id: sc.f6
+    printed: "(helper)"
+    label: "Form 4562, line 6, column (c): elected section 179 cost of property other than listed property, for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.s179_2025, where: {op: test, eq: [asset.listed, {const: false}]}}
+  - id: sc.f14
+    printed: "(helper)"
+    label: "Form 4562, line 14: special depreciation allowance for qualified property (other than listed property) placed in service during the tax year, for this business"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.bonus
+      where: {op: test, all: [{op: test, eq: [asset.is2025, {const: true}]}, {op: test, eq: [asset.listed, {const: false}]}]}
+  - id: sc.f17
+    printed: "(helper)"
+    label: "Form 4562, line 17: MACRS deductions for assets placed in service in tax years beginning before 2025, for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.macrs_prior, where: {op: test, eq: [asset.on_17, {const: true}]}}
+  - id: sc.f19_y3
+    printed: "(helper)"
+    label: "Form 4562, line 19a, column (g): 3-year property"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y3"}]}]}
+  - id: sc.f19_y5
+    printed: "(helper)"
+    label: "Form 4562, line 19b, column (g): 5-year property"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y5"}]}]}
+  - id: sc.f19_y7
+    printed: "(helper)"
+    label: "Form 4562, line 19c, column (g): 7-year property"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y7"}]}]}
+  - id: sc.f19_y10
+    printed: "(helper)"
+    label: "Form 4562, line 19d, column (g): 10-year property"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y10"}]}]}
+  - id: sc.f19_y15
+    printed: "(helper)"
+    label: "Form 4562, line 19e, column (g): 15-year property (declining balance)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y15"}]}]}
+  - id: sc.f19_y15sl
+    printed: "(helper)"
+    label: "Form 4562, line 19e, column (g): 15-year property (straight line, such as qualified improvement property)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y15sl"}]}]}
+  - id: sc.f19_y20
+    printed: "(helper)"
+    label: "Form 4562, line 19f, column (g): 20-year property"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.macrs2025
+      where: {op: test, all: [{op: test, eq: [asset.on_19, {const: true}]}, {op: test, eq: [asset.period, {const: "y20"}]}]}
+  - id: sc.h_f25_asset
+    printed: "(helper)"
+    label: "Form 4562, line 25: special depreciation allowance for qualified listed property other than vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.f25, where: {op: test, eq: [asset.listed, {const: true}]}}
+  - id: sc.h_f25_veh
+    printed: "(helper)"
+    label: "Form 4562, line 25: special depreciation allowance for vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.bonus_allowed}
+  - id: sc.f25
+    printed: "(helper)"
+    label: "Form 4562, line 25: special depreciation allowance for qualified listed property placed in service during the tax year and used more than 50% in a qualified business use"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_f25_asset, sc.h_f25_veh]}
+  - id: sc.h_f26h_asset
+    printed: "(helper)"
+    label: "Form 4562, line 26, column (h): depreciation of listed property other than vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.dep_listed, where: {op: test, eq: [asset.listed, {const: true}]}}
+  - id: sc.h_f26h_veh
+    printed: "(helper)"
+    label: "Form 4562, line 26, column (h): depreciation of vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.macrs}
+    note: "Reading chosen: scveh.macrs is a vehicle's 2025 depreciation, after the passenger automobile limits and excluding the special allowance, which goes on line 25 (scveh.bonus_allowed)."
+  - id: sc.f26h
+    printed: "(helper)"
+    label: "Form 4562, line 26, column (h): depreciation of property used more than 50% in a qualified business use"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_f26h_asset, sc.h_f26h_veh]}
+  - id: sc.f28
+    printed: "(helper)"
+    label: "Form 4562, line 28: add amounts in column (h), lines 25 through 27"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f25, sc.f26h]}
+    note: "Line 27 (listed property used 50% or less) is screened out, so it adds nothing here."
+  - id: sc.h_f29_asset
+    printed: "(helper)"
+    label: "Form 4562, line 26, column (i): elected section 179 cost of listed property other than vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.s179_2025, where: {op: test, eq: [asset.listed, {const: true}]}}
+  - id: sc.h_f29_veh
+    printed: "(helper)"
+    label: "Form 4562, line 26, column (i): elected section 179 cost of vehicles"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.s179_2025}
+  - id: sc.f29
+    printed: "(helper)"
+    label: "Form 4562, line 29: add amounts in column (i), line 26"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_f29_asset, sc.h_f29_veh]}
+  - id: sc.h_mq_q4_asset
+    printed: "(helper)"
+    label: "Depreciable bases of property other than vehicles placed in service in the last 3 months of the tax year"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.mq_q4}
+  - id: sc.h_mq_q4_veh
+    printed: "(helper)"
+    label: "Depreciable bases of vehicles placed in service in the last 3 months of the tax year"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.mq_q4}
+  - id: sc.mq_q4
+    printed: "(helper)"
+    label: "Total depreciable bases of MACRS property this business placed in service during the last 3 months of the tax year (mid-quarter convention test)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_mq_q4_asset, sc.h_mq_q4_veh]}
+  - id: sc.h_mq_total_asset
+    printed: "(helper)"
+    label: "Depreciable bases of property other than vehicles placed in service during the year"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.mq_total}
+  - id: sc.h_mq_total_veh
+    printed: "(helper)"
+    label: "Depreciable bases of vehicles placed in service during the year"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.mq_total}
+  - id: sc.mq_total
+    printed: "(helper)"
+    label: "Total depreciable bases of all MACRS property this business placed in service during the year (mid-quarter convention test)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_mq_total_asset, sc.h_mq_total_veh]}
+  - id: sc.h_cost179_asset
+    printed: "(helper)"
+    label: "Cost of section 179 property other than vehicles placed in service"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: asset, field: asset.cost179}
+  - id: sc.h_cost179_veh
+    printed: "(helper)"
+    label: "Cost of vehicles that are section 179 property placed in service"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.cost179}
+  - id: sc.cost179
+    printed: "(helper)"
+    label: "Total cost of section 179 property this business placed in service during the tax year (Form 4562, line 2, including listed property from Part V)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_cost179_asset, sc.h_cost179_veh]}
+  - id: sc.line13
+    printed: "13 (sc.line13)"
+    label: "Depreciation and section 179 expense deduction (not included in Part III)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line22}
+    note: "The amount comes from Form 4562, line 22, of the Form 4562 for this business."
+  - id: sc.h_rent_veh
+    printed: "(helper)"
+    label: "Business portion of vehicle lease payments"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: scveh, field: scveh.line20a}
+  - id: sc.line20a
+    printed: "20a"
+    label: "Rent or lease: vehicles, machinery, and equipment"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_rent_veh, sc.rent_equipment]}
+  - id: sc.h_meals50
+    printed: "(helper)"
+    label: "Business meals deductible at 50%"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_50, rate: {param: sc.meals_rate}}
+  - id: sc.h_meals80
+    printed: "(helper)"
+    label: "Meals of individuals subject to the DOT hours of service limits, deductible at 80%"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_80, rate: {param: sc.meals_rate_dot}}
+  - id: sc.line24b
+    printed: "24b"
+    label: "Deductible meals"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_meals50, sc.h_meals80, sc.meals_100]}
+  - id: sc.line27a
+    printed: "27a"
+    label: "Energy efficient commercial bldgs deduction (attach Form 7205)"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.h_zero}
+    refuses: [sc.special]
+    note: "The Form 7205 deduction is screened out by sc.special. Only the case without it is computed."
+  - id: sc.line27b
+    printed: "27b"
+    label: "Other expenses (from line 48)"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.line48}
+  - id: sc.line28
+    printed: "28"
+    label: "Total expenses before expenses for business use of home. Add lines 8 through 27b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [sc.line8, sc.line9, sc.line10, sc.line11, sc.line12, sc.line13, sc.line14, sc.line15, sc.line16a, sc.line16b, sc.line17, sc.line18, sc.line19, sc.line20a, sc.line20b, sc.line21, sc.line22, sc.line23, sc.line24a, sc.line24b, sc.line25, sc.line26, sc.line27a, sc.line27b]
+  - id: sc.line29
+    printed: "29"
+    label: "Tentative profit or (loss). Subtract line 28 from line 7"
+    type: Dollars
+    expr: {op: subtract, from: sc.line7, take: sc.line28}
+  - id: sc.ho_rate
+    printed: "3a"
+    label: "Simplified Method Worksheet, line 3a: maximum allowable amount ($5); line 3c, multiply line 3a by line 3b (1.0)"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.ho_rate}
+    shown_when: sc.ho_uses
+    note: "A home used for daycare is screened out (sc.ho_other), so line 3b is 1.0 and line 3c equals line 3a."
+  - id: sc.h_ho_full
+    printed: "(helper)"
+    label: "Square feet used for business multiplied by $5"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sc.ho_rate, count: sc.ho_sqft}
+  - id: sc.h_ho_maxsq
+    printed: "(helper)"
+    label: "300 square feet"
+    type: Count
+    expr: {op: param, ref: sc.ho_max_sqft}
+  - id: sc.h_ho_cap
+    printed: "(helper)"
+    label: "300 square feet multiplied by $5"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sc.ho_rate, count: sc.h_ho_maxsq}
+  - id: sc.ho_line4
+    printed: "4 (sc.ho_line4)"
+    label: "Simplified Method Worksheet, line 4: multiply line 2 (allowable square footage, not more than 300) by line 3c"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sc.h_ho_full, sc.h_ho_cap]}
+    shown_when: sc.ho_uses
+    note: "Line 2 is the smaller of the square feet used or 300 (full-year use; part-year use and shared space are screened out). Multiplying by $5 commutes with taking the smaller, so the smaller of the two products is computed instead."
+  - id: sc.ho_line1
+    printed: "1 (sc.ho_line1)"
+    label: "Simplified Method Worksheet, line 1: gross income limitation (Schedule C, line 29, when all gross income is from this qualified business use of the home)"
+    type: Dollars
+    expr: {op: copy, from: sc.line29}
+    shown_when: sc.ho_uses
+    note: "Income from another place of business and Form 8949 or Form 4797 gains and losses are screened out (sc.ho_other), so lines B and D are zero and line E equals line A."
+  - id: sc.h_ho_min
+    printed: "(helper)"
+    label: "Smaller of worksheet line 1 or line 4"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.ho_line1, sc.ho_line4]}
+  - id: sc.ho_line5
+    printed: "5 (sc.ho_line5)"
+    label: "Simplified Method Worksheet, line 5: allowable expenses using the simplified method. Enter the smaller of line 1 or line 4. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho_min, take: {const: 0}}
+    shown_when: sc.ho_uses
+  - id: sc.h_ho_refuse
+    printed: "(gate)"
+    label: "Business use of the home in a case this tool does not compute"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [sc.ho_uses, {const: true}]}, {op: test, eq: [sc.ho_other, {const: true}]}]}
+  - id: sc.h_sqft_bad
+    printed: "(gate)"
+    label: "Business square footage entered is more than the total square footage of the home"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [sc.ho_uses, {const: true}]}, {op: test, gt: [sc.ho_sqft, sc.ho_home_sqft]}]}
+  - id: sc.line30
+    printed: "30"
+    label: "Expenses for business use of your home (simplified method)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [sc.ho_uses, {const: true}]}, then: sc.ho_line5}
+        - {guard: {op: test, eq: [sc.ho_uses, {const: false}]}, then: sc.h_zero}
+    refuses: [sc.h_ho_refuse, {when: sc.h_sqft_bad, when_known: true}]
+  - id: sc.h_not_material
+    printed: "(gate)"
+    label: "Line G answered No (passive activity)"
+    type: Bool
+    expr: {op: test, eq: [sc.passive, {const: false}]}
+  - id: sc.h_atrisk_bad
+    printed: "(gate)"
+    label: "Loss with some investment not at risk (box 32b, Form 6198)"
+    type: Bool
+    expr: {op: test, all: [{op: test, lt: [sc.line29, sc.line30]}, {op: test, eq: [sc.at_risk, {const: false}]}]}
+  - id: sc.line31
+    printed: "31"
+    label: "Net profit or (loss). Subtract line 30 from line 29"
+    type: Dollars
+    expr: {op: subtract, from: sc.line29, take: sc.line30}
+    refuses: [sc.h_not_material, sc.h_atrisk_bad]
+    note: "A passive activity (line G No, Form 8582) is refused whether the result is a profit or a loss, and so is a loss with amounts not at risk (Form 6198). Prior-year unallowed passive losses are screened out by sc.special."
+  - id: sc.result
+    printed: "(helper)"
+    label: "Net profit or (loss) from this business, entered on Schedule 1 (Form 1040), line 3, and Schedule SE, line 2"
+    type: Dollars
+    expr: {op: copy, from: sc.line31}
+  - id: sc.profit_pos
+    printed: "(helper)"
+    label: "Net profit from this business (Schedule C, line 31), if a profit; zero for a loss"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.line31, take: {const: 0}}
+  - id: sc.h_line13_pre179
+    printed: "(helper)"
+    label: "Depreciation for this business without the section 179 expense deduction (Form 4562 lines 14, 17, 19 column (g) and 21)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f14, sc.f17, sc.f19_y3, sc.f19_y5, sc.f19_y7, sc.f19_y10, sc.f19_y15, sc.f19_y15sl, sc.f19_y20, sc.f28]}
+    note: "Form 4562 line 22 less line 12. It is built from the asset and vehicle totals rather than from Form 4562 line 22, so it does not depend on the section 179 deduction it helps limit."
+  - id: sc.h_line28_pre179
+    printed: "(helper)"
+    label: "Line 28 figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [sc.line8, sc.line9, sc.line10, sc.line11, sc.line12, sc.h_line13_pre179, sc.line14, sc.line15, sc.line16a, sc.line16b, sc.line17, sc.line18, sc.line19, sc.line20a, sc.line20b, sc.line21, sc.line22, sc.line23, sc.line24a, sc.line24b, sc.line25, sc.line26, sc.line27a, sc.line27b]
+  - id: sc.h_line29_pre179
+    printed: "(helper)"
+    label: "Line 29 figured without the section 179 expense deduction"
+    type: Dollars
+    expr: {op: subtract, from: sc.line7, take: sc.h_line28_pre179}
+  - id: sc.h_ho_min_pre179
+    printed: "(helper)"
+    label: "Smaller of line 29 (without section 179) or Simplified Method Worksheet line 4"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.h_line29_pre179, sc.ho_line4]}
+  - id: sc.h_ho5_pre179
+    printed: "(helper)"
+    label: "Simplified method deduction figured without the section 179 expense deduction; if zero or less, -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho_min_pre179, take: {const: 0}}
+  - id: sc.h_line30_pre179
+    printed: "(helper)"
+    label: "Line 30 figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [sc.ho_uses, {const: true}]}, then: sc.h_ho5_pre179}
+        - {guard: {op: test, eq: [sc.ho_uses, {const: false}]}, then: sc.h_zero}
+    refuses: [sc.h_ho_refuse, {when: sc.h_sqft_bad, when_known: true}]
+  - id: sc.h_atrisk_bad_pre179
+    printed: "(gate)"
+    label: "Loss before the section 179 deduction with some investment not at risk"
+    type: Bool
+    expr: {op: test, all: [{op: test, lt: [sc.h_line29_pre179, sc.h_line30_pre179]}, {op: test, eq: [sc.at_risk, {const: false}]}]}
+  - id: sc.line31_pre179
+    printed: "(helper)"
+    label: "Net profit or (loss) from this business figured without regard to any section 179 expense deduction (taxable income from the active conduct of the business, for the business income limit)"
+    type: Dollars
+    expr: {op: subtract, from: sc.h_line29_pre179, take: sc.h_line30_pre179}
+    refuses: [sc.h_not_material, sc.h_atrisk_bad_pre179]
+    note: "Pub. 946 and the Form 4562 line 11 instructions figure business income without the section 179 deduction. The home office gross income limit is refigured on the same basis, so this line does not depend on line 13."
+  - id: sc.line40
+    printed: "40"
+    label: "Add lines 35 through 39"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.line35, sc.line36, sc.line37, sc.line38, sc.line39]}
+  - id: sc.line42
+    printed: "42"
+    label: "Cost of goods sold. Subtract line 41 from line 40. Enter the result here and on line 4"
+    type: Dollars
+    expr: {op: subtract, from: sc.line40, take: sc.line41}
+    refuses: [sc.inventory_other]
+  - id: sc.h_elected179
+    printed: "(helper)"
+    label: "Elected section 179 cost for this business (Form 4562, line 6 column (c) and line 29)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f6, sc.f29]}
+  - id: sc.s179_allowed
+    printed: "12 (sc.s179_allowed)"
+    label: "Form 4562, line 12: section 179 expense deduction allocated to this business"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [s179.sc_count, {const: 1, type: Count}]}, then: s179.line12}
+        - {guard: {op: test, ne: [s179.sc_count, {const: 1, type: Count}]}, then: sc.h_elected179}
+    refuses: [s179.multi]
+    note: "The instructions let you allocate the allowable deduction among businesses in any way but give no rule. Reading chosen: with one business the whole of Form 4562 line 12 goes to it. With several, each business takes its own elected cost, which holds only when the limits do not bind; the binding case is left to the s179.multi refusal."
+  - id: sc.f7206_line2
+    printed: "2 (sc.f7206_line2)"
+    label: "For coverage under a qualified long-term care insurance contract, enter for each person covered the smaller of (a) or (b); enter the total"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ltc, field: ltc.amount}
+    shown_when: sc.hi_uses
+  - id: sc.f7206_line3
+    printed: "3 (sc.f7206_line3)"
+    label: "Add lines 1 and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f7206_line1, sc.f7206_line2]}
+    shown_when: sc.hi_uses
+  - id: sc.f7206_line4
+    printed: "4 (sc.f7206_line4)"
+    label: "Enter your net profit and any other earned income from the trade or business under which the insurance plan is established"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.profit_pos}
+    shown_when: sc.hi_uses
+    note: "Optional methods, Form 2555 and S corporations are screened out (sc.hi_screen). The amount is this business's net profit, or zero for a loss."
+  - id: sc.f7206_line5
+    printed: "5 (sc.f7206_line5)"
+    label: "Enter the total of all net profits from Schedule C (Form 1040), line 31 ... Don't include any net losses"
+    type: NonNegDollars
+    expr: {op: copy, from: person.positive_profits}
+    shown_when: sc.hi_uses
+    note: "Reading chosen: on a joint return the total covers only the profitable businesses of the person who owns this business (person.positive_profits). Lines 7 and 9 then use that same person's figures."
+  - id: sc.h_7206_l7_fig
+    printed: "(helper)"
+    label: "Deductible part of self-employment tax multiplied by line 4 divided by line 5"
+    type: NonNegDollars
+    expr: {op: prorate, amount: person.se_line13, part: sc.f7206_line4, whole: sc.f7206_line5, places: 9}
+    note: "The form says 'Divide line 4 by line 5' and gives no rounding. The ratio is kept to 9 decimal places, the most the atom allows. The amount used is this person's Schedule SE line 13, that is, their part of Schedule 1 line 15."
+  - id: sc.f7206_line7
+    printed: "7 (sc.f7206_line7)"
+    label: "Multiply Schedule 1 (Form 1040), line 15, deductible part of self-employment tax, by the percentage on line 6"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, gt: [sc.f7206_line4, {const: 0}]}, then: sc.h_7206_l7_fig}
+        - {guard: {op: test, le: [sc.f7206_line4, {const: 0}]}, then: sc.h_zero}
+    shown_when: sc.hi_uses
+    note: "When line 4 is zero the line 6 percentage is zero, and so is the line 7 amount."
+  - id: sc.f7206_line8
+    printed: "8 (sc.f7206_line8)"
+    label: "Subtract line 7 from line 4"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.f7206_line4, take: sc.f7206_line7}
+    shown_when: sc.hi_uses
+  - id: sc.h_7206_l9_fig
+    printed: "(helper)"
+    label: "Self-employed SEP and SIMPLE deduction attributable to this business"
+    type: NonNegDollars
+    expr: {op: prorate, amount: person.plan_deduction, part: sc.f7206_line4, whole: sc.f7206_line5, places: 9}
+    note: "The text does not say how to attribute the Schedule 1 line 16 amount when a person has several businesses. Reading chosen: share it in proportion to net profit, the same ratio as line 6. With one profitable business the whole amount is used."
+  - id: sc.f7206_line9
+    printed: "9 (sc.f7206_line9)"
+    label: "Enter the amount, if any, from Schedule 1 (Form 1040), line 16, self-employed SEP, SIMPLE, and qualified plans, attributable to the same trade or business in which the insurance plan is established"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, gt: [sc.f7206_line4, {const: 0}]}, then: sc.h_7206_l9_fig}
+        - {guard: {op: test, le: [sc.f7206_line4, {const: 0}]}, then: sc.h_zero}
+    shown_when: sc.hi_uses
+  - id: sc.f7206_line10
+    printed: "10 (sc.f7206_line10)"
+    label: "Subtract line 9 from line 8"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.f7206_line8, take: sc.f7206_line9}
+    shown_when: sc.hi_uses
+  - id: sc.f7206_line13
+    printed: "13 (sc.f7206_line13)"
+    label: "Subtract line 12 from line 10 or 11, whichever applies"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f7206_line10}
+    shown_when: sc.hi_uses
+    note: "S corporation wages (line 11) and Form 2555 (line 12) are screened out (sc.hi_screen), so line 12 is zero and line 10 applies."
+  - id: sc.h_7206_l14_fig
+    printed: "(helper)"
+    label: "Smaller of line 3 or line 13"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sc.f7206_line3, sc.f7206_line13]}
+  - id: sc.h_hi_refuse
+    printed: "(gate)"
+    label: "Self-employed health insurance in a case this tool does not compute"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [sc.hi_uses, {const: true}]}, {op: test, eq: [sc.hi_screen, {const: true}]}]}
+  - id: sc.f7206_line14
+    printed: "14 (sc.f7206_line14)"
+    label: "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [sc.hi_uses, {const: true}]}, then: sc.h_7206_l14_fig}
+        - {guard: {op: test, eq: [sc.hi_uses, {const: false}]}, then: sc.h_zero}
+    refuses: [sc.h_hi_refuse]
+    shown_when: sc.hi_uses
+  - id: sc.h_qbi_a
+    printed: "(helper)"
+    label: "Net profit or loss less the deductible part of self-employment tax attributable to this business"
+    type: Dollars
+    expr: {op: subtract, from: sc.line31, take: sc.f7206_line7}
+  - id: sc.h_qbi_b
+    printed: "(helper)"
+    label: "Less retirement plan contributions attributable to this business"
+    type: Dollars
+    expr: {op: subtract, from: sc.h_qbi_a, take: sc.f7206_line9}
+  - id: sc.qbi
+    printed: "1(c)"
+    label: "Form 8995, line 1(c): qualified business income or (loss) of this business"
+    type: Dollars
+    expr: {op: subtract, from: sc.h_qbi_b, take: sc.f7206_line14}
+    note: "The Form 8995 instructions reduce QBI by the deductible part of self-employment tax, the self-employed health insurance deduction and qualified retirement plan contributions attributable to the business. Reading chosen: the self-employment tax and plan amounts are attributed in proportion to net profit, as on Form 7206 lines 7 and 9. A loss business is attributed none of either."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer kept a New York abode for all of 2025 except a stretch shorter than half a month (or for more than half of every month), so truthfully answers yes, yet every month counts as a full month and the chart amount needs no proration."
+    source_text: "ny_it201i p. 18, Line 59: \"(Count any period you maintained the abode for more than one-half of a month as one month.)\""
+    why: "The question asks only whether the abode covered part of the year. It does not apply the half-month rule, so the gate fires when the prorated months would be 12 and the chart amount stands unchanged."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer with a part-year New York abode owes use tax on an item costing $1,000 or more, on business, rental or royalty purchases, or prefers the exact calculation, so must use Form ST-141 and truthfully answers yes, although no chart amount is prorated."
+    source_text: "ny_it201i p. 18, Line 59: \"You must use Form ST-141 to calculate your sales and use tax liability ... if any of the following apply\" and \"multiply the tax amount from the chart by the number of months\""
+    why: "Proration by months applies only to the chart amount. The gate is conditioned only on owing use tax and having a part-year abode, so a yes from an ST-141 filer triggers the chart-proration case when it does not apply."
+    bound: ""
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "In 2025 the filer is treated as owner of part of a foreign trust under the grantor trust rules (for example, through a power to withdraw trust assets), but did not create it, never transferred anything to it, and received nothing from it in 2025."
+    irs_text: "i1040sb p. 3, Line 8: \"If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A.\" i3520 p. 1, Who Must File 2: \"treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679 ... required to complete Part II even if there have been no transactions involving the trust during the tax year.\""
+    why: "The question asks only about receiving from, setting up, or giving, selling or lending to the trust. An owner under section 678 who did none of these can truthfully answer No, although Form 3520 Part II and Form 3520-A apply."
+  - kind: "NARROW"
+    situation: "The filer is a grantor or beneficiary of a foreign trust, and in 2025 the trust lends cash, or gives free use of trust property, to a U.S. person related to the filer (such as the filer's child or parent), not to the filer."
+    irs_text: "i3520 p. 1, Who Must File 3: \"you are a U.S. person who is a U.S. owner or beneficiary of a foreign trust and in the current tax year you or a U.S. person related to you received (1) a loan of cash or marketable securities ... or (2) the uncompensated use of trust property\""
+    why: "The question asks only what the filer or spouse received. The help covers only what 'reached you' through another person, so a loan or use that stays with a related person such as a child can truthfully be answered No."
+  - kind: "NARROW"
+    situation: "The filer received a qualified-obligation loan from a foreign trust before 2025, the loan is still outstanding in 2025, and nothing new was received in 2025."
+    irs_text: "i3520 p. 1, Who Must File 3: \"you are a U.S. person who is a U.S. owner or beneficiary of a foreign trust and in the current tax year such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you.\""
+    why: "The question is limited to what was received 'In 2025', so a filer with an older loan still outstanding answers No, although Form 3520 reporting continues each year the obligation is outstanding."
+  - kind: "UNCLEAR"
+    situation: "The filer transferred property to a trust that was domestic at the time of the transfer and that became a foreign trust in 2025, which can be a deemed transfer to a foreign trust."
+    irs_text: "i3520 p. 6, Reportable Event 2: \"The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person ... This includes transfers that are deemed to have occurred under sections 679(a)(4) and (5).\""
+    why: "'gave, sold or lent anything to one that still existed in 2025' can be read as requiring the trust to be foreign when the filer gave to it. A filer whose trust was domestic at that time may reasonably answer No."
+```

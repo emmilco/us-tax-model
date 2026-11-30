@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who paid 2025 tuition for a student and received a refund in 2025 cannot tell from the question whether to report it under the student or under whoever received the refund, for example when one spouse paid and received the refund for the other spouse's courses."
+    source_text: "i8863 p. 9: \"Complete a separate worksheet for each student ... 2c. Refunds of qualified education expenses paid in 2025 if the refund is received in 2025 or in 2026 before you file your 2025 tax return\""
+    why: "The worksheet is per student, so line 2c needs refunds of that student's expenses. The question says \"For this person (you, or your spouse on a joint return)\" and \"these ... expenses\" without naming the student or saying what \"these\" refers to. A filer could reasonably read it as refunds this person received and put the amount on the wrong student's line 27 or 31, which changes that student's credit."
+    bound: ""
+```

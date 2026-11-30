@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The filer or spouse owned the business only in an earlier year (for example, 2021–2022, when the property was mainly used in it), sold the interest before 2025, and 2025 rent is under 2% of the smaller of cost or value."
+    irs_text: "i8582 (2025) p. 3: \"a. You own an interest in the trade or business activity during the tax year, b. The rental property was mainly used in the trade or business activity during the tax year or during at least 2 of the 5 preceding tax years\""
+    why: "The question says \"a business you or your spouse owned a part of in 2025, in 2025 or in 2 of the 5 years before.\" Because of the run-on phrasing, the filer can read the 2-of-5-years window as covering ownership as well as use, and so answer YES. The IRS text requires owning the interest during 2025, so this rental is an ordinary rental activity the tool computes."
+  - kind: "WIDE"
+    situation: "On a married-filing-separately return, only the filer's spouse (not the filer) owns the business that mainly used the property, and rent is under 2% of the smaller of cost or value."
+    irs_text: "i8582 (2025) p. 3: \"The rental of property is incidental to a trade or business activity if: a. You own an interest in the trade or business activity during the tax year\""
+    why: "The question and help count any business \"you or your spouse own any part of,\" so this filer answers YES. On a separate return the IRS condition is the filer's own interest, so the exception does not apply and the tool computes the line correctly."
+  - kind: "UNCLEAR"
+    situation: "The property's basis changed after purchase through capital improvements or other non-depreciation adjustments, such as casualty-loss reductions."
+    irs_text: "i8582 (2025) p. 3: \"Unadjusted basis is the cost of the property without regard to depreciation deductions or any other basis adjustment described in section 1016.\""
+    why: "The help says only \"cost (before depreciation).\" A filer might add improvements or subtract casualty adjustments to that figure, which moves the 2% threshold in either direction. The IRS measure ignores all section 1016 adjustments, not just depreciation."
+```

@@ -1,0 +1,246 @@
+```yaml
+lines:
+  - id: f8962.h_mfs_no_exception
+    printed: "(helper)"
+    label: "Filing status is married filing separately and Exception 2 (line A) does not apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [f8962.line_a, {const: false}]}
+  - id: f8962.h_income_ok
+    printed: "(helper)"
+    label: "Household income at least 100% of the federal poverty line, or an exception for income below 100% applies"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, ge: [f8962.line5, {const: 100, type: Count}]}
+        - {op: test, eq: [f8962.estimate_100, {const: true}]}
+        - {op: test, eq: [f8962.alien_below, {const: true}]}
+    note: "The text sends a filer below 100% who meets neither exception past lines 7 and 8 to line 9. It does not say how columns (a) through (e) are then completed. Here columns (a) and (b) are shown only for a filer who can take the PTC. The APTC-paid condition of the estimated-income exception is not tested separately."
+  - id: f8962.h_ptc_columns
+    printed: "(helper)"
+    label: "Columns (a) through (e) are completed (the filer is not limited to column (f))"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, not: {op: test, eq: [f8962.h_mfs_no_exception, {const: true}]}}
+        - {op: test, eq: [f8962.h_income_ok, {const: true}]}
+  - id: f8962.h_show_annual_ab
+    printed: "(helper)"
+    label: "Line 11, columns (a) and (b), are completed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8962.line10, {const: true}]}
+        - {op: test, eq: [f8962.h_ptc_columns, {const: true}]}
+  - id: f8962.h_show_monthly_ab
+    printed: "(helper)"
+    label: "Lines 12 through 23, columns (a) and (b), are completed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8962.line10, {const: false}]}
+        - {op: test, eq: [f8962.h_ptc_columns, {const: true}]}
+    note: "The instructions say to skip columns (a) through (e) if you 'did not elect the alternative calculation for year of marriage or' are MFS without Exception 2. Read literally, this would skip them for almost every filer. This transcription reads the condition as MFS without Exception 2 only. Part V is not computed."
+  - id: f8962.line11a
+    printed: "11(a)"
+    label: "Annual enrollment premiums (Form(s) 1095-A, line 33A)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f1095a
+      field: f1095a.line33a
+      where: {op: test, eq: [f1095a.void, {const: false}]}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled]
+    shown_when: f8962.h_show_annual_ab
+  - id: f8962.line11b
+    printed: "11(b)"
+    label: "Annual applicable SLCSP premium (Form(s) 1095-A, line 33B)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f1095a
+      field: f1095a.line33b
+      where:
+        op: test
+        all:
+          - {op: test, eq: [f1095a.void, {const: false}]}
+          - {op: test, eq: [f1095a.b_counted, {const: true}]}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled]
+    shown_when: f8962.h_show_annual_ab
+    note: "Column B is entered from only one Form 1095-A per state and added across states. This is applied through the per-form b_counted answer."
+  - id: f8962.line12a
+    printed: "12(a)"
+    label: "January, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jan, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line12b
+    printed: "12(b)"
+    label: "January, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jan, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line13a
+    printed: "13(a)"
+    label: "February, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_feb, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line13b
+    printed: "13(b)"
+    label: "February, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_feb, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line14a
+    printed: "14(a)"
+    label: "March, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_mar, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line14b
+    printed: "14(b)"
+    label: "March, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_mar, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line15a
+    printed: "15(a)"
+    label: "April, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_apr, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line15b
+    printed: "15(b)"
+    label: "April, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_apr, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line16a
+    printed: "16(a)"
+    label: "May, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_may, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line16b
+    printed: "16(b)"
+    label: "May, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_may, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line17a
+    printed: "17(a)"
+    label: "June, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jun, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line17b
+    printed: "17(b)"
+    label: "June, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jun, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line18a
+    printed: "18(a)"
+    label: "July, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jul, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line18b
+    printed: "18(b)"
+    label: "July, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jul, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line19a
+    printed: "19(a)"
+    label: "August, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_aug, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line19b
+    printed: "19(b)"
+    label: "August, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_aug, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line20a
+    printed: "20(a)"
+    label: "September, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_sep, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line20b
+    printed: "20(b)"
+    label: "September, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_sep, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line21a
+    printed: "21(a)"
+    label: "October, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_oct, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line21b
+    printed: "21(b)"
+    label: "October, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_oct, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line22a
+    printed: "22(a)"
+    label: "November, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_nov, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line22b
+    printed: "22(b)"
+    label: "November, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_nov, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line23a
+    printed: "23(a)"
+    label: "December, monthly enrollment premiums (Form(s) 1095-A, lines 21-32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_dec, where: {op: test, eq: [f1095a.void, {const: false}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+  - id: f8962.line23b
+    printed: "23(b)"
+    label: "December, monthly applicable SLCSP premium (Form(s) 1095-A, lines 21-32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_dec, where: {op: test, all: [{op: test, eq: [f1095a.void, {const: false}]}, {op: test, eq: [f1095a.b_counted, {const: true}]}]}}
+    refuses: [f8962.shared_policy, f8962.divorced_enrolled, f8962.not_lawful]
+    shown_when: f8962.h_show_monthly_ab
+```

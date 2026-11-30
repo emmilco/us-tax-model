@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "In December 2025 a filer buys books and equipment for a course whose academic period begins in fall 2026, so the period is neither in 2025 nor in the first 3 months of 2026."
+    source_text: "i8863 (2025) p. 9: \"Complete a separate worksheet for each student for each academic period beginning or treated as beginning (see below) in 2025\"; i8863 p. 4: \"Qualified education expenses paid in 2025 for an academic period that begins in the first 3 months of 2026 can be used in figuring an education credit for 2025 only.\""
+    why: "The question asks only for materials \"paid for in 2025 for this student\" and does not limit them to academic periods beginning in 2025 or the first 3 months of 2026. A truthful answer would include these later-period materials in line 27. The phrase \"the same exclusions as for the expenses paid to the institution\" does not state this timing limit, so an ordinary filer reading this question would not apply it."
+    bound: ""
+```

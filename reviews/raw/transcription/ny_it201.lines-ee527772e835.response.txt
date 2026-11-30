@@ -1,0 +1,63 @@
+```yaml
+lines:
+  - id: ny_it201.line1
+    printed: "1"
+    label: "Wages, salaries, tips, etc."
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+  - id: ny_it201.line11
+    printed: "11"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, etc. (submit copy of federal Schedule E, Form 1040)"
+    type: Dollars
+    expr: {op: param, ref: ny.zero}
+    note: "Open: the IT-201 text points only to federal Schedule E and names no federal line for this amount. The catalog supplies no Schedule E or Schedule 1 line 5 interface, and no screening input covers it, and the closed interface allows no new input. Chosen reading: the slice is entered as 0. The real figure must come from a federal Schedule 1 line 5 interface once one is supplied. Line 19_agrees will flag any return where this zero is wrong."
+  - id: ny_it201.line12
+    printed: "12"
+    label: "Rental real estate included in line 11"
+    type: Dollars
+    expr: {op: param, ref: ny.zero}
+    note: "Open: this is the part of line 11 that comes from rental real estate. Line 11 has no supplied source in this slice (see its note), so this line is entered as 0 to match it. It is a memo line and is not added into line 17."
+  - id: ny_it201.line17
+    printed: "17"
+    label: "Add lines 1 through 11 and 13 through 16"
+    type: Dollars
+    expr:
+      op: sum
+      of:
+        - ny_it201.line1
+        - ny_it201.line2
+        - ny_it201.line3
+        - ny_it201.line4
+        - ny_it201.line5
+        - ny_it201.line6
+        - ny_it201.line7
+        - ny_it201.line8
+        - ny_it201.line9
+        - ny_it201.line10
+        - ny_it201.line11
+        - ny_it201.line13
+        - ny_it201.line14
+        - ny_it201.line15
+        - ny_it201.line16
+  - id: ny_it201.line23
+    printed: "23"
+    label: "Other (Form IT-225, line 9)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225]
+    note: "The amount comes from Form IT-225, line 9, which this slice does not compute. A filer with any IT-225 addition is refused. Otherwise there are no other additions, so the line is 0."
+  - id: ny_it201.line28
+    printed: "28"
+    label: "Interest income on U.S. government bonds"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.us_obligation_interest]
+    note: "The instructions say: if no U.S. government obligation interest was included on lines 2, 6 or 11, go to line 29, so this line is 0. If some was included, the amount is not part of the supplied interface, so the tool refuses. Partnership and S corporation ES-125 amounts are covered by the IT-225 screening question."
+  - id: ny_it201.line31
+    printed: "31"
+    label: "Other (Form IT-225, line 18)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.it225]
+    note: "The amount comes from Form IT-225, line 18, which this slice does not compute. A filer with any IT-225 subtraction is refused. Otherwise there are no other subtractions, so the line is 0."
+```

@@ -1,0 +1,93 @@
+```yaml
+lines:
+  - key: "treaty"
+    status: MATCH
+    reason: "The text recognizes income exempt 'by law or a tax treaty' and says 'Income excluded under a tax treaty is also excluded from the computation of earned income'. A yes/no screen for treaty-exempt income fits, and the Form 1042-S/8833 examples are only illustrations."
+  - key: "armed_forces"
+    status: UNCLEAR
+    reason: "The text covers reservist travel (Sch 1 line 12), military PCS moves (line 14) and repayments of qualified reservist distributions, but gives no date window. Nothing in the text supports or rules out the 'In 2022 or later' cutoff, which would hide the follow-ups from earlier service members."
+  - key: "reservist_expenses_if_armed_forces"
+    status: MATCH
+    reason: "This matches Sch 1 line 12: 'National Guard and reserve members who traveled more than 100 miles from home to perform services'. It is correctly asked only after a Yes to service."
+  - key: "military_move_if_armed_forces"
+    status: MATCH
+    reason: "This matches line 14: 'member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station.'"
+  - key: "reservist_repaid_if_armed_forces"
+    status: MATCH
+    reason: "This is consistent with the IRA instructions item 9: 'Don't include any repayments of qualified reservist distributions... For information on how to report these repayments, see Qualified reservist repayments'. It is gated on service."
+  - key: "rental"
+    status: MATCH
+    reason: "Schedule E reports 'income or loss from rental real estate, royalties...'. The question covers renting out, offering for rent, and royalties."
+  - key: "rent_personal_if_rental"
+    status: MATCH
+    reason: "Schedule E says 'Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles', which points to Sch 1 lines 8l/24b. Flagging non-real-property rentals fits; over-inclusion such as boats only refuses more cases."
+  - key: "remic"
+    status: MATCH
+    reason: "This matches Schedule E Part IV: 'If you are the holder of a residual interest in a REMIC... You should receive Schedule Q (Form 1066)'."
+  - key: "pay_no_w2"
+    status: MATCH
+    reason: "This is a gate question that covers the 1040 line 1b, 1c, 1g and 1h items, all of which are pay not on a W-2."
+  - key: "household_pay"
+    status: MATCH
+    reason: "This matches line 1b: 'wages received as a household employee that was not reported on Form(s) W-2.'"
+  - key: "household_pay_if_pay"
+    status: MATCH
+    reason: "The line 1b question is correctly gated on the pay-not-on-W-2 screen, with false otherwise."
+  - key: "contractor_pay_if_pay"
+    status: MATCH
+    reason: "This tracks the Form 8919 who-must-file rules: 'performed services for a firm', 'believe your pay... wasn't for services as an independent contractor', 'firm didn't withhold your share of social security and Medicare taxes'. Reason code G covers the remaining condition."
+  - key: "tips_unreported_if_pay"
+    status: MISMATCH
+    reason: "Line 1c also requires 'any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8'. The question asks only about tips not reported to the employer and noncash tips, and allocated tips sit on a W-2, so a filer may answer No."
+  - key: "strike_pay"
+    status: MATCH
+    reason: "This matches the line 1h item: 'Strike or lockout benefits (other than bona fide gifts).'"
+  - key: "strike_pay_if_pay"
+    status: MATCH
+    reason: "The line 1h strike/lockout question is correctly gated on the pay-not-on-W-2 screen."
+  - key: "wages_no_form_if_pay"
+    status: MATCH
+    reason: "The text says 'Even if you don't get a Form W-2, you must still report your earnings'. A residual question for other wages with no W-2 is consistent."
+  - key: "medicaid_waiver"
+    status: MISMATCH
+    reason: "Line 1d says 'Enter your taxable Medicaid waiver payments that were not reported on Form(s) W-2', plus nontaxable payments if elected, and does not limit this to care of someone living in your home. The 'living in your home' condition would miss taxable waiver payments."
+  - key: "religious_work"
+    status: MATCH
+    reason: "This is a gate question for the clergy and church-employee follow-ups described in the Schedule SE instructions."
+  - key: "clergy_if_religious_work"
+    status: MATCH
+    reason: "This matches the SE instructions: 'minister, member of a religious order who hasn't taken a vow of poverty, or Christian Science practitioner'. Chaplains appear in Sch 1 line 24g."
+  - key: "church_exempt_wages_if_religious_work"
+    status: MATCH
+    reason: "This is consistent with church employee income: 'wages you received as an employee... of a church or qualified church-controlled organization that has a certificate in effect electing an exemption from employer social security and Medicare taxes'. Withheld SS and Medicare are shown in W-2 boxes 4 and 6."
+  - key: "recovery"
+    status: MATCH
+    reason: "This matches Pub 525: 'A recovery is a return of an amount you deducted or took a credit for in an earlier year'. It excludes state or local income tax refunds, which the tool handles separately."
+  - key: "foreign_shares"
+    status: MATCH
+    reason: "This is a gate question for the PFIC and CFC follow-ups."
+  - key: "pfic_if_foreign_shares"
+    status: UNCLEAR
+    reason: "The text refers only to 'Any tax from Form 8621, line 16e, relating to a section 1291 fund' and does not define a passive foreign investment company. The restated definition ('income or assets are mostly investments') cannot be checked against it."
+  - key: "cfc_if_foreign_shares"
+    status: UNCLEAR
+    reason: "The text mentions a 'controlled foreign corporation' (section 962, Sch 1 lines 8n/8o) but does not define it. The 'U.S. owners together hold more than half' test cannot be checked against it."
+  - key: "trade_act_repaid"
+    status: MATCH
+    reason: "This matches Sch 1 line 24e and Pub 525: 'repay some of your supplemental unemployment benefits to qualify for trade readjustment allowances under the Trade Act of 1974'."
+  - key: "schedule1"
+    status: MISMATCH
+    reason: "The OR omits scope.recovery: Pub 525 says a taxable recovery goes on 'Schedule 1 (Form 1040), line 1' or other income, and it is not among the supported items. It also omits real-estate rental and royalty income ('Use Schedule E... to report income or loss from rental real estate, royalties'), which flows to Schedule 1. Unless other gates catch these, they escape refusal."
+  - key: "other_income"
+    status: MATCH
+    reason: "The listed items are all outside the computed 1040 income lines: nonresident status, chapter 11 allocation, treaty exemption, reservist repayment, adoption benefits, wages without W-2, non-box-10 care benefits, disaster distributions, excess deferrals and passive activity. The OR flags them correctly."
+  - key: "other_line16"
+    status: MISMATCH
+    reason: "Line 16 also includes 'Tax from Form 4972 (relating to lump-sum distributions)' and a 'Triggering event under section 965(i)'. Neither is among the screening questions ORed here."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "This is a pass-through with a refusal when scope.schedule1 is true. The refusal names the excluded Schedule 1 items."
+  - key: "ready_other_income"
+    status: MATCH
+    reason: "This is a pass-through with a refusal when scope.other_income is true. The refusal names the unsupported income or return treatment."
+```

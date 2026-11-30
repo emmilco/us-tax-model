@@ -1,0 +1,10 @@
+lines:
+  - key: "1(b)"
+    status: MATCH
+    reason: "The worksheet column (b) is the qualified tips from this employer, and the instructions allow using Form W-2 box 7, the total reported on Forms 4070 or similar monthly reports, or an amount reported in box 14 or on a separate statement. The mixed-tips refusal correctly excludes splitting one employer’s tips between qualified and nonqualified tips."
+  - key: "1(c)"
+    status: MATCH
+    reason: "IRS line 1(c) is for qualified tips reported on Form 4137; the program enters $0 when Form 4137 is unsupported and its refusal states that Form 4137 tips are outside the tool. Within the supported cases, $0 is correct."
+  - key: "1(d)"
+    status: MATCH
+    reason: "IRS says to enter the greater of column (b) or column (c); the restatement says the larger of line 1(b) or line 1(c), which is equivalent for the row."

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A retired public safety officer had 2025 premiums for this business's plan paid from retirement plan distributions that were nontaxable (up to $3,000), and reports them in the total because the question never excludes them."
+    source_text: "f7206 (2025) line 1: \"But don't include the following... • Any amounts paid, not to exceed $3,000, from retirement plan distributions that were nontaxable because you are a retired public safety officer.\"; i1040gi p. 95: \"Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can't be used to figure the deduction.\""
+    why: "The question lists the subsidized-plan months and long-term care as exclusions but omits this one. A truthful answer therefore overstates line 1 and line 3 by up to $3,000."
+    bound: ""
+  - kind: "WIDE"
+    situation: "In December 2025 a filer prepaid premiums for 2026 coverage and includes them, because the question asks for the total 'paid in 2025' without limiting it to coverage for 2025."
+    source_text: "f7206 (2025) line 1: \"Enter the total amount paid in 2025 for health insurance coverage established under your business ... for 2025 for you, your spouse, and your dependents.\""
+    why: "The form counts only 2025 payments for 2025 coverage. The question's wording also takes in 2025 payments for coverage of other years."
+    bound: ""
+```

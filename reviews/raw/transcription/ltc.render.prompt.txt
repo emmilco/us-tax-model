@@ -1,0 +1,175 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ltc
+Title: Form 7206, line 2 — qualified long-term care insurance, one per person covered
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "2(a)" (NonNegDollars): Input — The qualified long-term care insurance premiums paid in 2025 for this person under a policy established under this business (not for any month you were eligible to participate in a long-term care insurance plan subsidized by your employer or your spouse's employer, or the employer of your dependent or of your child under age 27 at the end of 2025). This person must be you, your spouse, your dependent, or your child (son, daughter, stepchild, adopted child or foster child) who was under age 27 at the end of 2025 even if not your dependent; enter zero for anyone else, such as a parent who is not your dependent or a child 27 or older who is not your dependent. Enter only premiums on a qualified long-term care insurance contract, that is, one that only provides coverage of qualified long-term care services, is guaranteed renewable, provides that refunds (other than on the death of the insured or the complete surrender or cancellation of the contract) and dividends may be used only to reduce future premiums or increase future benefits, generally does not provide for a cash surrender value or other money that can be paid, assigned, pledged or borrowed, and generally does not pay or reimburse expenses that would be reimbursed under Medicare (except where Medicare is a secondary payer or the contract makes per diem or other periodic payments without regard to expenses).
+- printed "2(b)" (NonNegDollars): Find the entry in Qualified long-term care premium limit by age (Form 7206, line 2(b)) for age helper "That person's age at the end of 2025".
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ltc.age "That person's age at the end of 2025" (Enum(ltc_age)): Input — This person's age at the end of 2025: 40 or younger (to40), 41 to 50 (to50), 51 to 60 (to60), 61 to 70 (to70), or 71 or older (over70)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f7206 (2025; created 2025-10-02) page 1 of 1, as laid out =====
+       7206                           Self-Employed Health Insurance Deduction                                                     OMB No. 1545-0074
+
+
+                                                                                                                                     2025
+Form
+                                                  Attach to Form 1040, 1040-SR, or 1040-NR.
+Department of the Treasury                                                                                                          Attachment
+                                     Go to www.irs.gov/Form7206 for instructions and the latest information.
+Internal Revenue Service                                                                                                            Sequence No. 206
+Name(s) shown on return                                                                                                Your taxpayer identification number
+
+
+Note: Use a separate Form 7206 for each trade or business under which an insurance plan is established.
+  1     Enter the total amount paid in 2025 for health insurance coverage established under your business
+        (or the S corporation in which you were a more-than-2% shareholder) for 2025 for you, your spouse,
+        and your dependents. But don’t include the following. See instructions . . . . . . . . .                              1
+        • Amounts for any month you were eligible to participate in a health plan subsidized by your
+        employer or your spouse’s employer or the employer of either your dependent or your child who was
+        under the age of 27 at the end of 2025.
+        • Any amounts paid, not to exceed $3,000, from retirement plan distributions that were nontaxable
+        because you are a retired public safety officer. See instructions.
+        • Any payments for qualified long-term care insurance (see line 2).
+  2     For coverage under a qualified long-term care insurance contract, enter for each person covered the
+        smaller of (a) or (b).
+        (a) Total payments made for that person during the year.
+        (b) The amount shown below. Use the person’s age at the end of the tax year.
+                     $480— if that person is age 40 or younger
+                     $900— if age 41 to 50
+                     $1,800— if age 51 to 60
+                     $4,810— if age 61 to 70
+                     $6,020— if age 71 or older
+             Note: The amount of long-term care premiums that can be included as a medical expense is
+             limited by the person’s age. Don’t include payments for any month you were eligible to
+             participate in a long-term care insurance plan subsidized by your employer or your spouse’s
+             employer, or the employer of either your dependent or your child who was under the age of 27
+             at the end of 2025. If more than one person is covered, figure separately the amount to enter
+             for each person. Then enter the total of those amounts . . . . . . . . . . . . .                                 2
+  3     Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               3
+  4     Enter your net profit* and any other earned income** from the trade or business under which the
+        insurance plan is established. Don’t include Conservation Reserve Program payments exempt from
+        self-employment tax. If the business is an S corporation, skip to line 11 . . . . . . . . .                           4
+  5     Enter the total of all net profits* from Schedule C (Form 1040), line 31; Schedule F (Form 1040), line
+        34; or Schedule K-1 (Form 1065), box 14, code A, plus any other income allocable to the profitable
+        businesses. Don’t include Conservation Reserve Program payments exempt from self-employment
+        tax. See the Instructions for Schedule SE (Form 1040). Don’t include any net losses shown on these
+        schedules      . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                              5
+  6     Divide line 4 by line 5 . . . . . . . . . . . . . . . . . . . . . . . . . .                                           6
+  7     Multiply Schedule 1 (Form 1040), line 15, deductible part of self-employment tax, by the percentage
+        on line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                 7
+  8     Subtract line 7 from line 4 . . . . . . . . . . . . . . . . . . . . . . . .                                           8
+  9     Enter the amount, if any, from Schedule 1 (Form 1040), line 16, self-employed SEP, SIMPLE, and
+        qualified plans, attributable to the same trade or business in which the insurance plan is established                 9
+ 10     Subtract line 9 from line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                           10
+ 11     Enter your Medicare wages (box 5 of Form W-2) from an S corporation in which you are a more-
+        than-2% shareholder and in which the insurance plan is established . . . . . . . . . .                                11
+ 12     Enter any amount from Form 2555, line 45, attributable to the amount entered on line 4 or 11 above                    12
+ 13     Subtract line 12 from line 10 or 11, whichever applies . . . . . . . . . . . . . . .                                  13
+ 14     Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on
+        Schedule 1 (Form 1040), line 17. Don’t include this amount when figuring any medical expense
+        deduction on Schedule A (Form 1040) . . . . . . . . . . . . . . . . . . . .                                           14
+* If you used either optional method to figure your net earnings from self-employment from any business, don’t enter your net profit from the business.
+Instead, enter the amount attributable to that business from Schedule SE (Form 1040), Part I, line 4b.
+** Earned income includes net earnings and gains from the sale, transfer, or licensing of property you created. However, it doesn’t include capital gain
+income.
+For Privacy Act and Paperwork Reduction Act Notice, see separate instructions.                 Cat. No. 56399C          Form 7206 (2025) Created 10/2/25
+
+
+===== i7206 (2025) page 1 of 2, in reading order =====
+2025
+Instructions for Form 7206
+Self-Employed Health Insurance Deduction
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 7206 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form7206.
+Reminder
+This form and its separate instructions have replaced the Self-Employed Health Insurance Deduction Worksheet that was previously published as a worksheet in Pub. 535, Business Expenses. Use this form and its instructions to determine any amount of the self-employed health insurance deduction you may be able to claim and report on Schedule 1 (Form 1040), line 17.
+General Instructions
+Purpose of Form
+Use Form 7206 to determine any amount of the self-employed health insurance deduction you may be able to report on Schedule 1 (Form 1040), line 17.
+You may be able to deduct the amount you paid for health insurance, which includes medical, dental, and vision insurance and qualified long-term care insurance for yourself, your spouse, and your dependents.
+The health insurance can cover your child who was under age 27 at the end of 2025, even if the child wasn’t your dependent. A child includes your son, daughter, stepchild, adopted child, or foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.
+Members of clergy, see Health Insurance Costs of Self-Employed Ministers in Pub. 517 for special rules regarding these costs.
+!
+CAUTION
+Additional information. One of the following statements must be true. • You were self-employed and had a net profit for the year reported on Schedule C (Form 1040) or Schedule F (Form 1040). • You were a partner with net earnings from self-employment for the year reported on Schedule K-1 (Form 1065), box 14, code A. • You used one of the optional methods to figure your net earnings from self-employment on Schedule SE (Form 1040). • You received wages in 2025 from an S corporation in which you were a more-than-2% shareholder. Health insurance premiums paid or reimbursed by the S corporation are shown as wages on Form W-2.
+The insurance plan must be established, or considered to be established, as discussed in the following bullets, under your business. • For self-employed individuals filing a Schedule C (Form 1040) or Schedule F (Form 1040), a policy can be either in the name of the business or in the name of the individual.
+• For partners, a policy can be either in the name of the partnership or in the name of the partner. You can either pay the premiums yourself or the partnership can pay them and report the premium amounts on Schedule K-1 (Form 1065) as guaranteed payments to be included in your gross income. However, if the policy is in your name and you pay the premiums yourself, the partnership must reimburse you and report the premium amounts on Schedule K-1 (Form 1065) as guaranteed payments to be included in your gross income. Otherwise, the insurance plan won’t be considered to be established under your business. • For more-than-2% shareholders, a policy can be either in the name of the S corporation or in the name of the shareholder. You can either pay the premiums yourself or the S corporation can pay them and report the premium amounts on Form W-2 as wages to be included in your gross income. However, if the policy is in your name and you pay the premiums yourself, the S corporation must reimburse you and report the premium amounts in box 1 of Form W-2 as wages to be included in your gross income. Otherwise, the insurance plan won’t be considered to be established under your business.
+Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction. Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction.
+You can claim the deduction for self-employed health insurance on Schedule 1 (Form 1040), line 17. Limitations. Generally, you may be able to deduct the total amount paid in 2025 for health insurance coverage established under your business (or the S corporation in which you were a more-than-2% shareholder) for 2025 for you, your spouse, and your dependents. Your insurance can also cover your child who was under age 27 at the end of 2025, even if the child was not your dependent. But don't include the following. • Amounts for any month you were eligible to participate in a health plan subsidized by your employer or your spouse's employer or the employer of either your dependent or your child who was under the age of 27 at the end of 2025. • If you are a retired public safety officer, amounts excluded from gross income, not to exceed $3,000, if the amounts (1) were paid by your retirement plan directly to the insurer for qualified health insurance premiums or (2) were received by you from that retirement plan and used to pay those premiums.
+How to figure the deduction. Generally, you can use the worksheet in the Form 1040 instructions to figure your deduction. However, if any of the following apply, you must use Form 7206. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction.
+Instructions for Form 7206 (2025) Catalog Number 93753O
+Mar 21, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i7206 (2025) page 2 of 2, in reading order =====
+See Pub. 974 if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.
+!
+CAUTION
+More than one health plan and business. If you have more than one health plan during the year and each plan is established under a different business, you must use a separate Form 7206 to figure each plan's net earnings limit. Include the premium you paid under each plan on line 1 or line 2 of each Form 7206 and your net profit (or wages) from that business on line 4 (or line 11). For a plan that provides long-term care insurance, the total of the amounts entered for each person on line 2 of all Form(s) 7206 can’t be more than the appropriate limit shown on line 2 for that person.
+Qualified long-term care insurance. You can include premiums paid on a qualified long-term care insurance contract when figuring your deduction. But, for each person covered, you can include only the smaller of the following amounts. 1. The amount of premiums paid for that person. 2. The amount shown below. Use the person's age at the end of the tax year. a. Age 40 or younger — $480 b. Age 41 to 50 — $900 c. Age 51 to 60 — $1,800 d. Age 61 to 70 — $4,810 e. Age 71 or older — $6,020
+Qualified long-term care insurance contract. A qualified long-term care insurance contract is an insurance contract that only provides coverage of qualified long-term care services. The contract must meet all the following requirements. • It must be guaranteed renewable. • It must provide that refunds, other than refunds on the death of the insured or complete surrender or cancellation of the contract, and dividends under the contract may be used only to reduce future premiums or increase future benefits. • It must generally not provide for a cash surrender value or other money that can be paid, assigned, pledged, or borrowed. • It must generally not pay or reimburse expenses incurred for services or items that would be reimbursed under Medicare, except where Medicare is a secondary payer or the contract makes per diem or other periodic payments without regard to expenses. Qualified long-term care services. Qualified long-term care services are: • Necessary diagnostic, preventive, therapeutic, curing, treating, mitigating, and rehabilitative services; and • Maintenance or personal care services.
+The services must be required by a chronically ill individual and prescribed by a licensed health care practitioner. Chronically ill individual. A chronically ill individual is a person who has been certified as one of the following. • An individual who has been unable, due to loss of functional capacity for at least 90 days, to perform at least two activities of daily living without substantial assistance from another individual. Activities of daily living are eating, toileting, transferring (general mobility), bathing, dressing, and continence. • An individual who requires substantial supervision to be protected from threats to health and safety due to severe cognitive impairment.
+The certification must have been made by a licensed
+health care practitioner within the previous 12 months.
+TIP
+Benefits received. For information on excluding benefits you receive from a long-term care contract from gross income, see Pub. 525.
+Other coverage. You can’t take the deduction for any month you were eligible to participate in any employer (including your spouse's) subsidized health plan at any time during that month, even if you didn’t actually participate. In addition, if you were eligible for any month or part of a month to participate in any subsidized health plan maintained by the employer of either your dependent or your child who was under age 27 at the end of 2025, don’t use amounts paid for coverage for that month to figure the deduction. These rules are applied separately to plans that provide long-term care insurance and plans that don’t provide long-term care insurance. However, any medical insurance payments not deductible on Schedule 1 (Form 1040), line 17, can be included as medical expenses on Schedule A (Form 1040) if you itemize deductions.
+Effect on itemized deductions. Don’t include the amount on line 14 when figuring any medical expense deduction on Schedule A (Form 1040).
+Effect on self-employment tax. You can’t subtract the self-employed health insurance deduction when figuring net earnings for your self-employment tax from the business under which the insurance plan is established, or considered to be established, as discussed earlier. For more information, see Schedule SE (Form 1040).
+You can generally deduct premiums you pay for certain kinds of insurance related to your trade or business as an expense. See the instructions for your trade or business return.
+!
+CAUTION
+2
+

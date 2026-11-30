@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 16 is unchecked because the partnership attached a notice that no Schedule K-3 will be sent unless requested, but the partner has items of international tax relevance (box 21 foreign taxes, PTEP in box 6a/6b dividends, or foreign-source capital gains or dividends) and has not requested the K-3, so they truthfully answer NO."
+    irs_text: "i1065sk1 p. 24, Box 16: \"If the partnership didn't check the box, the partnership attached a statement ... notifying the partner that the partner won't receive Schedule K-3 from the partnership unless the partner requests the schedule.\"; p. 32, Box 21: \"Don't use this amount to complete your Form 1116 ... See Schedule K-3 to complete your Form 1116\"; p. 15, Box 6a: \"Use Schedule K-3, Part V, to determine your share of distributions ... attributable to PTEP\""
+    why: "The question asks only whether a K-3 was attached or received, not whether the filer has international items that need one. A partner who needs K-3 information but holds no K-3 answers NO, and the tool then ignores the foreign tax credit and PTEP exclusion treatment the IRS text sends to Schedule K-3."
+  - kind: "WIDE"
+    situation: "The partnership checked box 16 and attached a Schedule K-3 with no items affecting an individual U.S. partner's return (for example, no foreign taxes, no foreign-source income, and no PTEP), so the filer answers YES and is refused even though the K-1 amounts are computed correctly without it."
+    irs_text: "Question: \"Is box 16 checked, showing that a Schedule K-3 is attached, or did you get a Schedule K-3 from the partnership?\"; i1065sk1 p. 24: \"If the partnership checked the box, see the attached Schedule K-3 with respect to items of international tax relevance.\""
+    why: "The wording triggers on the K-3 merely being present, not on it showing any item relevant to the filer, so it refuses returns the tool would otherwise compute correctly."
+```

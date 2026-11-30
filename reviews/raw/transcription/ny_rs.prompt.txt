@@ -1,0 +1,1310 @@
+Jurisdiction: New York State. The forms, worksheets and instructions in this request are New York State
+personal income tax documents (Form IT-201 and its instructions, from the New York State Department of
+Taxation and Finance), not IRS documents. Wherever the request below says IRS, read it as the New York
+State tax department and its archived pages. An amount the New York text says to take from the federal
+return (for example "federal Form 1040, line 1z") is a line of another form; where the request lists
+that federal line, it is referenced by the id listed.
+
+You are producing an independent transcription of the IRS worksheet or form below into a
+formal data model, working ONLY from the IRS text provided here. Do not rely on memory of the tax law
+or of any software; if the text does not say it, do not encode it.
+
+# Data model (from the project specification)
+
+### 4.1 Values and types
+
+| Type | Representation |
+|---|---|
+| `Dollars` | Integer cents, signed |
+| `NonNegDollars` | `Dollars` known to be zero or more |
+| `Rate` | Pair of integers, numerator and denominator |
+| `Count` | Non-negative integer |
+| `Bool` | True or false |
+| `Enum` | A named finite set, such as filing status or Form 8949 box |
+| `Date` | Calendar date, for holding period only. Reserved: not in `schema/data.schema.json` and used by no line; a sale's holding period is answered as its short- or long-term box (`sales.box`) |
+
+Every value also has a completeness state: unknown, placeholder, or known. A return can be produced only when every reachable line is known.
+
+### 4.2 Atoms
+
+| Atom | Meaning |
+|---|---|
+| `input` | A value the taxpayer supplies, tied to a source document box or an interview question |
+| `copy` | The value of another line, on this or another form |
+| `param` | A year-pinned constant, optionally keyed by filing status |
+| `sum` | Add a list of lines: all money, or all `Count` lines (a `Count`) |
+| `subtract` | Signed subtraction |
+| `subtract_floor0` | Subtract; if zero or less, zero |
+| `smaller_of`, `larger_of` | Minimum or maximum of two lines |
+| `multiply_rate` | Amount times a rate, half-up to the cent, or rounded once to a stated unit |
+| `multiply_count` | Amount times a whole number (a `Count` line) |
+| `prorate` | Amount times (part ÷ whole), the ratio rounded half-up to stated decimal places and kept between 0 and 1 |
+| `percent_floor` | A whole-number percentage of part over whole, decimals dropped, with a cap (cap + 1 above it) |
+| `round` | Round to a stated unit by a stated rule |
+| `table_lookup` | Banded lookup in a pinned table |
+| `keyed_lookup` | The entry of a pinned table (a rate, an amount, a count or an enum value) for a tuple of enum or count keys |
+| `rate_lookup` | The rate of a pinned table of "over / but not over" bands of a money key, optionally by filing status |
+| `bracket_schedule` | Tax from a rate schedule |
+| `sum_over` | Total of one column over a collection, with an optional filter |
+| `test` | A comparison yielding `Bool`, with `all`, `any`, `not` |
+| `choose` | Guarded alternatives; the guards must be exhaustive and disjoint |
+| `opaque` | A named host-language function with its own citation and tests |
+
+There are no user-defined functions, loops, local variables, strings or recursion. Adding an atom requires a written justification, a rendering template, a Lean definition and its lemmas. The vocabulary is cross-checked against the IRS Fact Graph operator list before it is frozen.
+
+**Additions after the freeze.** `multiply_count` (Stage 10). Justification: the Simplified Method Worksheet (Form 1040 instructions, lines 5a and 5b, line 5) says "Multiply line 4 by the number of months for which this year's payments were made"; the multiplier is a whole number the filer supplies, which `multiply_rate` cannot express because its rate is a year parameter. The atom multiplies cents by a non-negative integer, exactly, with no rounding. Rendering template: "Multiply ⟨amount⟩ by the number on ⟨count⟩." Lean definition `multiplyCount` (`lean/TaxFormalization/Atoms.lean`) with lemmas for non-negativity, monotonicity in each argument, a zero count and repeated addition (`multiplyCount_succ`), in `Lemmas.lean`. The owner approved the addition over restricting the worksheet to twelve-month years. `prorate` (Stage 11). Justification: the Student Loan Interest Deduction Worksheet (Form 1040 instructions, Schedule 1, line 21) says at line 7 "Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at least three places). If the result is 1.000 or more, enter 1.000" and at line 8 "Multiply line 1 by line 7"; dividing one amount by another is not expressible with `multiply_rate`, whose rate is a year parameter. The atom takes an amount, a part (a money line), a whole (a money operand) and a number of places; the ratio is rounded half-up to that many places (three, the reading recorded as `amb.2025.sli_ratio_places`) and kept between 0 and 1, and the product is rounded half-up to the cent as `multiply_rate` is. Rendering template: "Divide ⟨part⟩ by ⟨whole⟩, rounded to ⟨places⟩ decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply ⟨amount⟩ by the result." Lean definition `prorate` (`lean/TaxFormalization/Atoms.lean`) with lemmas for non-negativity, never exceeding the amount, monotonicity in the amount and the part, and antitonicity in the whole, in `Lemmas.lean`. The owner approved the addition over refusing the phase-out range. `keyed_lookup` (Stage 14). Justification: Form 4562 and Pub. 946 compute depreciation from printed tables keyed by facts that are not income: the MACRS percentage tables (i4562 column (g), "Multiply column (c) by the applicable rate from the appropriate table"; Pub. 946 Appendix A) by recovery period, convention or quarter and year of recovery; the limits for passenger automobiles (i4562 Tables 1 to 4) by date placed in service and number of tax years in service; and the class lives and recovery periods (Pub. 946 Appendix B) by asset class. `table_lookup` bands a money key and returns money, and `multiply_rate` takes its rate from a year parameter, so none of these can be expressed without spelling each table out as hundreds of guarded parameters. The atom returns the entry of the row whose keys equal the key lines' values, or unknown when no row has them; the checker requires distinct key tuples, keys and entries of the declared types, and rates between 0 and 1. Rendering template: "Find the entry in ⟨table⟩ for ⟨key⟩ ⟨line⟩ and ...". Lean definition `keyedLookup` (`lean/TaxFormalization/Atoms.lean`) with lemmas that a found entry is a row of the table with those keys, that there is none exactly when no row has them, that with distinct keys every row's entry is found, and that a table of rates between 0 and 1 yields one (`Lemmas.lean`). `multiply_rate` accepts a Rate line as its rate. The owner approved the addition over spelling the tables out and over narrowing the depreciation scope. `rate_lookup` (Stage 15). Justification: Form 8880 line 9 says "Enter the applicable decimal amount from the table below", a table of "Over... But not over..." bands of line 8 by filing status, and Form 2441 line 8 says "Enter on line 8 the decimal amount shown below that applies to the amount on line 7", a table of "Over / But not over" bands with one column; both results are rates. `table_lookup` returns money from bands of the form [at least, less than), `keyed_lookup` keys only on enum or count values, and a `choose` returns money, so the rates could only be reached by spelling each table out as guarded parameters and one product per band. The atom's table stores the bands as printed: each band has "over" and "but not over" bounds and one rate per column (filing-status columns as for `table_lookup`, or one column). The checker requires the bands to be contiguous with increasing bounds, the first open below and the last open above, every filing status in exactly one column, every rate between 0 and 1, and the line declared `Rate`. The atom returns the rate of the first band whose upper bound is at least the key, which with those bands is the one with over < key ≤ but not over. Rendering template: "Find the rate in ⟨table⟩ for the band (over, but not over) that holds ⟨key⟩, in the column for the filing status (⟨status⟩)." Lean definition `rateBand` (`lean/TaxFormalization/Atoms.lean`) with lemmas that a found rate is that of a band holding the key, that every earlier band ends below the key, that a table with a band open above gives every key a rate, that a table of rates between 0 and 1 yields one, and that the band reached is monotone in the key (`Lemmas.lean`). Mutation testing shifts each band's upper bound by $1 and each band's rates by one point. The owner chose the atom over letting a `choose` return a rate and over spelling the tables out.
+
+**Additions for Stage 18 (owner's decision D2, 2026-10-28).** Three, each needed by Form 8962 and nothing else
+expressing it. (a) `percent_floor` (part, whole, cap): Form 8962 Worksheet 2 (i8962 p. 9) says "Enter 401 here and on
+line 5 of Form 8962" when household income is more than four times the poverty line, and otherwise "Divide the amount
+on line 1 above by the amount on line 2 above. Do not round; instead, multiply this number by 100 (to express it as a
+percentage) and then drop any numbers after the decimal point"; no atom divides money by money to a whole number. The
+result, a `Count`, is cap + 1 when 100 × part > cap × whole, otherwise floor(100 × part ÷ whole), not below zero; the
+whole must be positive (the line is unknown otherwise). Rendering template: "If ⟨part⟩ is more than ⟨cap⟩% of ⟨whole⟩,
+enter ⟨cap + 1⟩. Otherwise divide ⟨part⟩ by ⟨whole⟩, multiply by 100 and drop any numbers after the decimal point."
+Lean definition `percentFloor` with lemmas that it is not negative, at most cap + 1, the largest whole number p with
+p × whole ≤ 100 × part below the cap, and monotone in the part. (b) `sum` over `Count` lines: Form 8962 line 1, tax
+family size, adds the people on the return and the dependents claimed, two counts; mixing money and counts is a checker
+error. (c) `multiply_rate` with an optional `unit` (positive whole cents): Form 8962 line 8a, "Multiply line 3 by line
+7. Round to nearest whole dollar amount", is one rounding of the exact product; rounding to the cent and then to the
+dollar differs on about 0.5% of household incomes (the premise map's verification, E2). With `unit` the exact product
+is rounded half-up once to a multiple of the unit. Rendering template: "Multiply ⟨amount⟩ by ⟨rate⟩, rounded to the
+nearest multiple of ⟨unit⟩ (half up)." Lean definition `multiplyRateToUnit` with lemmas that the result is a multiple
+of the unit and is monotone in the amount.
+
+### 4.3 Lines
+
+Each line of a form or worksheet is one record:
+
+| Field | Content |
+|---|---|
+| `id` | Stable identifier that survives renumbering between years |
+| `printed` | The line number or letter as printed in this revision |
+| `label` | The IRS wording for the line |
+| `type` | One of the types in 4.1 |
+| `expr` | One atom application |
+| `cite` | Citation (section 5) |
+| `ambiguity` | Optional reference into the ambiguity register |
+| `display` | Optional: why a line no other line reads is kept (it is shown on the values sheet) |
+| `shown_when` | Optional, on a printed line: a `Bool` line of the same document; the values sheet shows the line only when it is true, for a per-entry line the form reports for some entries only (a Form 4562 asset's line 14 only for 2025 property that is not listed). The value is computed either way. |
+
+A form definition is a list of lines in printed order, plus the form's identity, tax year and revision.
+
+
+
+Expression grammar (YAML). Exactly one atom per line. Operands written as a line reference
+(a string id of a line in this worksheet or another form), a constant ({const: 0} for money cents,
+{const: n, type: Count} for a nonnegative whole-number count, {const: true}, {const: "single"}),
+or a parameter ({param: name}). An untyped numeric constant is money cents, never a Count.
+When comparing a Count line with a numeric threshold, mark the constant with type: Count.
+Constants belong only in operand positions. A copy source or choose branch must be a line id
+or a definition instance, not a constant/parameter object. Use op: param to define a constant helper
+from the supplied parameter catalog. choose returns money; it does not select Count, Bool or Enum values.
+Every test position (all/any entries, not, a choose guard or sum_over.where) requires a nested
+test object. A bare Bool line id is an operand, not a test: wrap it as
+{op: test, eq: [<Bool line id>, {const: true}]} (or compare with false).
+sum adds money lines only; use sum_over for Count entry fields. A sum_over at return level may
+read a root collection. Within a collection entry it may read only that entry's child collection;
+it cannot sum another root collection. Use a published return-level aggregate where the IRS calls
+for that aggregate. NonNegDollars declarations must be proved nonnegative by the expression types;
+copying a Dollars input does not prove that property. Do not silently change a required result type.
+subtract accepts money and always produces Dollars; it cannot subtract Counts. To work with
+month counts, multiply the money amount by each count separately and subtract those money lines.
+larger_of proves NonNegDollars only when every operand is already nonnegative in this checker;
+use subtract_floor0 against zero when an IRS zero floor must establish a nonnegative result.
+
+  {op: input, source: "<the box or question this value comes from>"}
+  {op: copy, from: <ref>}                      # <ref> is a line id string, or for a parameterised
+                                               # worksheet {def: tax_on_amount, bind: {amount: <ref>, status: <ref>}, line: tax}
+  {op: param, ref: <parameter name>}
+  {op: sum, of: [<ref>, ...]}
+  {op: subtract, from: <ref>, take: <operand>}
+  {op: subtract_floor0, from: <ref>, take: <operand>}     # if zero or less, enter -0-
+  {op: smaller_of, of: [<ref>, <ref>]}
+  {op: larger_of, of: [<ref>, <ref>]}
+  {op: multiply_rate, amount: <ref>, rate: {param: name}, unit: <integer cents>}  # rate is a parameter; unit optional: the exact product rounded once, half-up, to that unit (100 = to the dollar); without it, half-up to the cent
+  {op: multiply_count, amount: <ref>, count: <ref>}         # an amount times a whole number (a Count line), e.g. a monthly amount times months
+  {op: prorate, amount: <ref>, part: <ref>, whole: <operand>, places: <int>}  # amount times (part / whole), the ratio rounded half-up to <places> decimal places and kept between 0 and 1
+  {op: percent_floor, part: <ref>, whole: <operand>, cap: <int>}  # a whole-number percentage: cap + 1 when part is more than cap% of whole, else 100 x part / whole with the decimals dropped (not below 0)
+  {op: keyed_lookup, table: <table id>, keys: [<ref>, ...]}  # the entry of a printed table (a rate, an amount, a number or a category) found by the values of the key lines, in the table's key order
+  {op: rate_lookup, table: <table id>, key: <ref>, status: <ref>}  # the rate of a printed "Over / But not over" table for the amount on the key line; status (the filing status line) only when the table has filing-status columns
+  {op: round, of: <ref>, unit: <integer cents>, rule: half_up | up | down}  # e.g. up to the next $1,000: unit 100000, rule up
+  {op: table_lookup, table: tax_table, key: <ref>, status: <ref>}
+  {op: sum_over, collection: <collection id>, field: <line id within the entry>, where: <test>}  # where optional
+  {op: test, eq: [<operand>, <operand>]}        # also ne, lt, le, gt, ge; or {op: test, all: [<test>, ...]},
+                                               # {op: test, any: [...]}, {op: test, not: <test>}
+  {op: choose, alternatives: [{guard: <test>, then: <ref>}, ...]}   # guards exhaustive and disjoint
+
+A line may also carry `refuses: [<id>, ...]`, a list of Bool inputs or lines: when any of them is true
+the tool stops at this line and names the form the filer needs instead of computing it. The tool
+supports only part of what some lines cover; the screening inputs listed below stand for the
+situations it does not compute. Where the IRS text of a line covers such a situation, encode only the
+case the tool computes and list the screening input under `refuses`, instead of adding inputs for the
+unsupported amounts or writing the unsupported case as a zero.
+
+For a consistency check on supplied figures, a refusal entry may instead be
+{when: <Bool line id>, when_known: true}. A known true check still refuses, a refused gate
+still propagates its refusal, and a known false check permits the expression. An unknown
+consistency check is recorded as unperformed and does not block an independently determined
+amount or request its missing figures. The expression must still determine its value;
+this never fills an absent input with zero or false. Use ordinary refusal ids for eligibility
+and scope questions that must be answered. Infer any consistency check from the source;
+the project supplies no placement or formula.
+
+Money is integer cents. Rates are parameters. There are no loops, strings, functions or arithmetic
+beyond these atoms; a line that needs more than one atom is written as several lines, the extra ones
+being helper lines (printed: "(helper)") with ids of your own choosing.
+
+Exact JSON Schema for one expression (YAML must parse to this structure):
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"expr":{"oneOf":[{"type":"object","required":["op","source"],"additionalProperties":false,"properties":{"op":{"const":"input"},"source":{"type":"string","minLength":1}}},{"type":"object","required":["op","from"],"additionalProperties":false,"properties":{"op":{"const":"copy"},"from":{"$ref":"#/$defs/lineRef"}}},{"type":"object","required":["op","ref"],"additionalProperties":false,"properties":{"op":{"const":"param"},"ref":{"type":"string","minLength":1}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"sum"},"of":{"type":"array","minItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","from","take"],"additionalProperties":false,"properties":{"op":{"const":"subtract"},"from":{"type":"string"},"take":{"$ref":"#/$defs/operand"}}},{"type":"object","required":["op","from","take"],"additionalProperties":false,"properties":{"op":{"const":"subtract_floor0"},"from":{"type":"string"},"take":{"$ref":"#/$defs/operand"}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"smaller_of"},"of":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","of"],"additionalProperties":false,"properties":{"op":{"const":"larger_of"},"of":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"string"}}}},{"type":"object","required":["op","amount","rate"],"additionalProperties":false,"properties":{"op":{"const":"multiply_rate"},"amount":{"type":"string"},"rate":{"$ref":"#/$defs/operand"},"unit":{"type":"integer","minimum":1}}},{"type":"object","required":["op","table","key","status"],"additionalProperties":false,"properties":{"op":{"const":"table_lookup"},"table":{"type":"string"},"key":{"type":"string"},"status":{"type":"string"}}},{"type":"object","required":["op","of","unit","rule"],"additionalProperties":false,"properties":{"op":{"const":"round"},"of":{"type":"string"},"unit":{"type":"integer","minimum":1},"rule":{"type":"string","enum":["half_up","up","down"]}}},{"type":"object","required":["op","collection","field"],"additionalProperties":false,"properties":{"op":{"const":"sum_over"},"collection":{"type":"string"},"field":{"type":"string"},"where":{"$ref":"#/$defs/test"}}},{"type":"object","required":["op","alternatives"],"additionalProperties":false,"properties":{"op":{"const":"choose"},"alternatives":{"type":"array","minItems":1,"items":{"type":"object","required":["guard","then"],"additionalProperties":false,"properties":{"guard":{"$ref":"#/$defs/test"},"then":{"$ref":"#/$defs/lineRef"}}}}}},{"$ref":"#/$defs/test"},{"type":"object","required":["op","amount","count"],"additionalProperties":false,"properties":{"op":{"const":"multiply_count"},"amount":{"type":"string"},"count":{"type":"string"}}},{"type":"object","required":["op","amount","part","whole","places"],"additionalProperties":false,"properties":{"op":{"const":"prorate"},"amount":{"type":"string"},"part":{"type":"string"},"whole":{"$ref":"#/$defs/operand"},"places":{"type":"integer","minimum":0,"maximum":9}}},{"type":"object","required":["op","part","whole","cap"],"additionalProperties":false,"properties":{"op":{"const":"percent_floor"},"part":{"type":"string"},"whole":{"$ref":"#/$defs/operand"},"cap":{"type":"integer","minimum":1}}},{"type":"object","required":["op","table","keys"],"additionalProperties":false,"properties":{"op":{"const":"keyed_lookup"},"table":{"type":"string"},"keys":{"type":"array","minItems":1,"items":{"type":"string"}}}},{"type":"object","required":["op","table","key"],"additionalProperties":false,"properties":{"op":{"const":"rate_lookup"},"table":{"type":"string"},"key":{"type":"string"},"status":{"type":"string"}}}]},"operand":{"oneOf":[{"type":"string","minLength":1},{"type":"object","required":["const"],"additionalProperties":false,"properties":{"const":{"type":["integer","string","boolean"]},"type":{"const":"Count"}}},{"type":"object","required":["param"],"additionalProperties":false,"properties":{"param":{"type":"string","minLength":1}}}]},"test":{"oneOf":[{"type":"object","required":["op","eq"],"additionalProperties":false,"properties":{"op":{"const":"test"},"eq":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","ne"],"additionalProperties":false,"properties":{"op":{"const":"test"},"ne":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","lt"],"additionalProperties":false,"properties":{"op":{"const":"test"},"lt":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","le"],"additionalProperties":false,"properties":{"op":{"const":"test"},"le":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","gt"],"additionalProperties":false,"properties":{"op":{"const":"test"},"gt":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","ge"],"additionalProperties":false,"properties":{"op":{"const":"test"},"ge":{"$ref":"#/$defs/testPair"}}},{"type":"object","required":["op","all"],"additionalProperties":false,"properties":{"op":{"const":"test"},"all":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/test"}}}},{"type":"object","required":["op","any"],"additionalProperties":false,"properties":{"op":{"const":"test"},"any":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/test"}}}},{"type":"object","required":["op","not"],"additionalProperties":false,"properties":{"op":{"const":"test"},"not":{"$ref":"#/$defs/test"}}}]},"testPair":{"type":"array","items":{"$ref":"#/$defs/operand"},"minItems":2,"maxItems":2},"lineRef":{"oneOf":[{"type":"string","minLength":1},{"type":"object","required":["def","bind","line"],"additionalProperties":false,"properties":{"def":{"type":"string","minLength":1},"bind":{"type":"object","additionalProperties":{"$ref":"#/$defs/operand"}},"line":{"type":"string","minLength":1}}}]}},"$ref":"#/$defs/expr"}
+
+# The worksheet to transcribe
+
+Form id: ny_rs
+Title: New York State tax rate schedule
+Tax year: 2025
+
+Transcribe these printed lines in this order, using each exact id shown (shared definitions
+may use bare ids such as line13; do not add a form prefix to those ids):
+  - printed '(band 1) (single.b1.excess)' (id single.b1.excess; type NonNegDollars)
+  - printed '(band 1) (single.b1.product)' (id single.b1.product; type NonNegDollars)
+  - printed '(band 1) (single.b1.base)' (id single.b1.base; type NonNegDollars)
+  - printed 'The tax is (single.b1.tax)' (id single.b1.tax; type NonNegDollars)
+  - printed '(band 2) (single.b2.excess)' (id single.b2.excess; type NonNegDollars)
+  - printed '(band 2) (single.b2.product)' (id single.b2.product; type NonNegDollars)
+  - printed '(band 2) (single.b2.base)' (id single.b2.base; type NonNegDollars)
+  - printed 'The tax is (single.b2.tax)' (id single.b2.tax; type NonNegDollars)
+  - printed '(band 3) (single.b3.excess)' (id single.b3.excess; type NonNegDollars)
+  - printed '(band 3) (single.b3.product)' (id single.b3.product; type NonNegDollars)
+  - printed '(band 3) (single.b3.base)' (id single.b3.base; type NonNegDollars)
+  - printed 'The tax is (single.b3.tax)' (id single.b3.tax; type NonNegDollars)
+  - printed '(band 4) (single.b4.excess)' (id single.b4.excess; type NonNegDollars)
+  - printed '(band 4) (single.b4.product)' (id single.b4.product; type NonNegDollars)
+  - printed '(band 4) (single.b4.base)' (id single.b4.base; type NonNegDollars)
+  - printed 'The tax is (single.b4.tax)' (id single.b4.tax; type NonNegDollars)
+  - printed '(band 5) (single.b5.excess)' (id single.b5.excess; type NonNegDollars)
+  - printed '(band 5) (single.b5.product)' (id single.b5.product; type NonNegDollars)
+  - printed '(band 5) (single.b5.base)' (id single.b5.base; type NonNegDollars)
+  - printed 'The tax is (single.b5.tax)' (id single.b5.tax; type NonNegDollars)
+  - printed '(band 6) (single.b6.excess)' (id single.b6.excess; type NonNegDollars)
+  - printed '(band 6) (single.b6.product)' (id single.b6.product; type NonNegDollars)
+  - printed '(band 6) (single.b6.base)' (id single.b6.base; type NonNegDollars)
+  - printed 'The tax is (single.b6.tax)' (id single.b6.tax; type NonNegDollars)
+  - printed '(band 7) (single.b7.excess)' (id single.b7.excess; type NonNegDollars)
+  - printed '(band 7) (single.b7.product)' (id single.b7.product; type NonNegDollars)
+  - printed '(band 7) (single.b7.base)' (id single.b7.base; type NonNegDollars)
+  - printed 'The tax is (single.b7.tax)' (id single.b7.tax; type NonNegDollars)
+  - printed '(band 8) (single.b8.excess)' (id single.b8.excess; type NonNegDollars)
+  - printed '(band 8) (single.b8.product)' (id single.b8.product; type NonNegDollars)
+  - printed '(band 8) (single.b8.base)' (id single.b8.base; type NonNegDollars)
+  - printed 'The tax is (single.b8.tax)' (id single.b8.tax; type NonNegDollars)
+  - printed '(band 9) (single.b9.excess)' (id single.b9.excess; type NonNegDollars)
+  - printed '(band 9) (single.b9.product)' (id single.b9.product; type NonNegDollars)
+  - printed '(band 9) (single.b9.base)' (id single.b9.base; type NonNegDollars)
+  - printed 'The tax is (single.b9.tax)' (id single.b9.tax; type NonNegDollars)
+  - printed 'The tax is (single.result)' (id single.result; type NonNegDollars)
+  - printed '(band 1) (mfj.b1.excess)' (id mfj.b1.excess; type NonNegDollars)
+  - printed '(band 1) (mfj.b1.product)' (id mfj.b1.product; type NonNegDollars)
+  - printed '(band 1) (mfj.b1.base)' (id mfj.b1.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b1.tax)' (id mfj.b1.tax; type NonNegDollars)
+  - printed '(band 2) (mfj.b2.excess)' (id mfj.b2.excess; type NonNegDollars)
+  - printed '(band 2) (mfj.b2.product)' (id mfj.b2.product; type NonNegDollars)
+  - printed '(band 2) (mfj.b2.base)' (id mfj.b2.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b2.tax)' (id mfj.b2.tax; type NonNegDollars)
+  - printed '(band 3) (mfj.b3.excess)' (id mfj.b3.excess; type NonNegDollars)
+  - printed '(band 3) (mfj.b3.product)' (id mfj.b3.product; type NonNegDollars)
+  - printed '(band 3) (mfj.b3.base)' (id mfj.b3.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b3.tax)' (id mfj.b3.tax; type NonNegDollars)
+  - printed '(band 4) (mfj.b4.excess)' (id mfj.b4.excess; type NonNegDollars)
+  - printed '(band 4) (mfj.b4.product)' (id mfj.b4.product; type NonNegDollars)
+  - printed '(band 4) (mfj.b4.base)' (id mfj.b4.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b4.tax)' (id mfj.b4.tax; type NonNegDollars)
+  - printed '(band 5) (mfj.b5.excess)' (id mfj.b5.excess; type NonNegDollars)
+  - printed '(band 5) (mfj.b5.product)' (id mfj.b5.product; type NonNegDollars)
+  - printed '(band 5) (mfj.b5.base)' (id mfj.b5.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b5.tax)' (id mfj.b5.tax; type NonNegDollars)
+  - printed '(band 6) (mfj.b6.excess)' (id mfj.b6.excess; type NonNegDollars)
+  - printed '(band 6) (mfj.b6.product)' (id mfj.b6.product; type NonNegDollars)
+  - printed '(band 6) (mfj.b6.base)' (id mfj.b6.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b6.tax)' (id mfj.b6.tax; type NonNegDollars)
+  - printed '(band 7) (mfj.b7.excess)' (id mfj.b7.excess; type NonNegDollars)
+  - printed '(band 7) (mfj.b7.product)' (id mfj.b7.product; type NonNegDollars)
+  - printed '(band 7) (mfj.b7.base)' (id mfj.b7.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b7.tax)' (id mfj.b7.tax; type NonNegDollars)
+  - printed '(band 8) (mfj.b8.excess)' (id mfj.b8.excess; type NonNegDollars)
+  - printed '(band 8) (mfj.b8.product)' (id mfj.b8.product; type NonNegDollars)
+  - printed '(band 8) (mfj.b8.base)' (id mfj.b8.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b8.tax)' (id mfj.b8.tax; type NonNegDollars)
+  - printed '(band 9) (mfj.b9.excess)' (id mfj.b9.excess; type NonNegDollars)
+  - printed '(band 9) (mfj.b9.product)' (id mfj.b9.product; type NonNegDollars)
+  - printed '(band 9) (mfj.b9.base)' (id mfj.b9.base; type NonNegDollars)
+  - printed 'The tax is (mfj.b9.tax)' (id mfj.b9.tax; type NonNegDollars)
+  - printed 'The tax is (mfj.result)' (id mfj.result; type NonNegDollars)
+  - printed '(band 1) (hoh.b1.excess)' (id hoh.b1.excess; type NonNegDollars)
+  - printed '(band 1) (hoh.b1.product)' (id hoh.b1.product; type NonNegDollars)
+  - printed '(band 1) (hoh.b1.base)' (id hoh.b1.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b1.tax)' (id hoh.b1.tax; type NonNegDollars)
+  - printed '(band 2) (hoh.b2.excess)' (id hoh.b2.excess; type NonNegDollars)
+  - printed '(band 2) (hoh.b2.product)' (id hoh.b2.product; type NonNegDollars)
+  - printed '(band 2) (hoh.b2.base)' (id hoh.b2.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b2.tax)' (id hoh.b2.tax; type NonNegDollars)
+  - printed '(band 3) (hoh.b3.excess)' (id hoh.b3.excess; type NonNegDollars)
+  - printed '(band 3) (hoh.b3.product)' (id hoh.b3.product; type NonNegDollars)
+  - printed '(band 3) (hoh.b3.base)' (id hoh.b3.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b3.tax)' (id hoh.b3.tax; type NonNegDollars)
+  - printed '(band 4) (hoh.b4.excess)' (id hoh.b4.excess; type NonNegDollars)
+  - printed '(band 4) (hoh.b4.product)' (id hoh.b4.product; type NonNegDollars)
+  - printed '(band 4) (hoh.b4.base)' (id hoh.b4.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b4.tax)' (id hoh.b4.tax; type NonNegDollars)
+  - printed '(band 5) (hoh.b5.excess)' (id hoh.b5.excess; type NonNegDollars)
+  - printed '(band 5) (hoh.b5.product)' (id hoh.b5.product; type NonNegDollars)
+  - printed '(band 5) (hoh.b5.base)' (id hoh.b5.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b5.tax)' (id hoh.b5.tax; type NonNegDollars)
+  - printed '(band 6) (hoh.b6.excess)' (id hoh.b6.excess; type NonNegDollars)
+  - printed '(band 6) (hoh.b6.product)' (id hoh.b6.product; type NonNegDollars)
+  - printed '(band 6) (hoh.b6.base)' (id hoh.b6.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b6.tax)' (id hoh.b6.tax; type NonNegDollars)
+  - printed '(band 7) (hoh.b7.excess)' (id hoh.b7.excess; type NonNegDollars)
+  - printed '(band 7) (hoh.b7.product)' (id hoh.b7.product; type NonNegDollars)
+  - printed '(band 7) (hoh.b7.base)' (id hoh.b7.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b7.tax)' (id hoh.b7.tax; type NonNegDollars)
+  - printed '(band 8) (hoh.b8.excess)' (id hoh.b8.excess; type NonNegDollars)
+  - printed '(band 8) (hoh.b8.product)' (id hoh.b8.product; type NonNegDollars)
+  - printed '(band 8) (hoh.b8.base)' (id hoh.b8.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b8.tax)' (id hoh.b8.tax; type NonNegDollars)
+  - printed '(band 9) (hoh.b9.excess)' (id hoh.b9.excess; type NonNegDollars)
+  - printed '(band 9) (hoh.b9.product)' (id hoh.b9.product; type NonNegDollars)
+  - printed '(band 9) (hoh.b9.base)' (id hoh.b9.base; type NonNegDollars)
+  - printed 'The tax is (hoh.b9.tax)' (id hoh.b9.tax; type NonNegDollars)
+  - printed 'The tax is (hoh.result)' (id hoh.result; type NonNegDollars)
+  - printed 'The tax is (tax)' (id tax; type NonNegDollars)
+A marker shown with a line id in parentheses is printed on more than one of the worksheets in this
+document. For such a line write `printed` exactly as shown, marker and id together, give the line that id, and
+reference it from other lines by that id.
+
+The following result interfaces are required by other forms. If one is already a printed line
+listed above, supply it once with that exact id and its printed marker. Otherwise supply a helper
+with this exact id (printed "(helper)"). These names are not instructions for how to compute them.
+Infer their meaning from the IRS pages; if the pages do not determine it, say so in a note rather
+than guessing. Project-written labels and expressions are deliberately omitted:
+  - id tax (NonNegDollars)
+
+These input lines already exist and must be referenced by these exact ids (do not redefine them):
+  - amount (printed '(line 38)', type NonNegDollars): Bound by the calling line (the taxable income whose tax is computed).
+  - status (printed '(status)', type Enum(filing_status)): Bound by the calling line (the federal filing status, IT-201 item A).
+
+This is a CLOSED input interface: do not introduce any new `op: input` line, even if the full IRS
+form has additional boxes. Sources excluded by the screening questions are outside this slice;
+their form lines must be represented within that declared scope, not by inventing extra inputs.
+If the supplied text/interface does not determine a requested result, record that limitation in
+a note rather than adding an unprovided input. Derive computed questions from the named interfaces.
+
+Year parameters you may reference with {param: name} (values shown for recognition; cents or integer pairs):
+  - ny.rs.b1.rate (Rate): {'num': 4, 'den': 100}
+  - ny.rs.b2.rate (Rate): {'num': 45, 'den': 1000}
+  - ny.rs.b3.rate (Rate): {'num': 525, 'den': 10000}
+  - ny.rs.b4.rate (Rate): {'num': 55, 'den': 1000}
+  - ny.rs.b5.rate (Rate): {'num': 6, 'den': 100}
+  - ny.rs.b6.rate (Rate): {'num': 685, 'den': 10000}
+  - ny.rs.b7.rate (Rate): {'num': 965, 'den': 10000}
+  - ny.rs.b8.rate (Rate): {'num': 103, 'den': 1000}
+  - ny.rs.b9.rate (Rate): {'num': 109, 'den': 1000}
+  - ny.rs.mfj.b1.over (Dollars): 0
+  - ny.rs.mfj.b1.upper (Dollars): 1715000
+  - ny.rs.mfj.b1.base (Dollars): 0
+  - ny.rs.mfj.b2.over (Dollars): 1715000
+  - ny.rs.mfj.b2.upper (Dollars): 2360000
+  - ny.rs.mfj.b2.base (Dollars): 68600
+  - ny.rs.mfj.b3.over (Dollars): 2360000
+  - ny.rs.mfj.b3.upper (Dollars): 2790000
+  - ny.rs.mfj.b3.base (Dollars): 97600
+  - ny.rs.mfj.b4.over (Dollars): 2790000
+  - ny.rs.mfj.b4.upper (Dollars): 16155000
+  - ny.rs.mfj.b4.base (Dollars): 120200
+  - ny.rs.mfj.b5.over (Dollars): 16155000
+  - ny.rs.mfj.b5.upper (Dollars): 32320000
+  - ny.rs.mfj.b5.base (Dollars): 855300
+  - ny.rs.mfj.b6.over (Dollars): 32320000
+  - ny.rs.mfj.b6.upper (Dollars): 215535000
+  - ny.rs.mfj.b6.base (Dollars): 1825200
+  - ny.rs.mfj.b7.over (Dollars): 215535000
+  - ny.rs.mfj.b7.upper (Dollars): 500000000
+  - ny.rs.mfj.b7.base (Dollars): 14375400
+  - ny.rs.mfj.b8.over (Dollars): 500000000
+  - ny.rs.mfj.b8.upper (Dollars): 2500000000
+  - ny.rs.mfj.b8.base (Dollars): 41826300
+  - ny.rs.mfj.b9.over (Dollars): 2500000000
+  - ny.rs.mfj.b9.base (Dollars): 247826300
+  - ny.rs.single.b1.over (Dollars): 0
+  - ny.rs.single.b1.upper (Dollars): 850000
+  - ny.rs.single.b1.base (Dollars): 0
+  - ny.rs.single.b2.over (Dollars): 850000
+  - ny.rs.single.b2.upper (Dollars): 1170000
+  - ny.rs.single.b2.base (Dollars): 34000
+  - ny.rs.single.b3.over (Dollars): 1170000
+  - ny.rs.single.b3.upper (Dollars): 1390000
+  - ny.rs.single.b3.base (Dollars): 48400
+  - ny.rs.single.b4.over (Dollars): 1390000
+  - ny.rs.single.b4.upper (Dollars): 8065000
+  - ny.rs.single.b4.base (Dollars): 60000
+  - ny.rs.single.b5.over (Dollars): 8065000
+  - ny.rs.single.b5.upper (Dollars): 21540000
+  - ny.rs.single.b5.base (Dollars): 427100
+  - ny.rs.single.b6.over (Dollars): 21540000
+  - ny.rs.single.b6.upper (Dollars): 107755000
+  - ny.rs.single.b6.base (Dollars): 1235600
+  - ny.rs.single.b7.over (Dollars): 107755000
+  - ny.rs.single.b7.upper (Dollars): 500000000
+  - ny.rs.single.b7.base (Dollars): 7141300
+  - ny.rs.single.b8.over (Dollars): 500000000
+  - ny.rs.single.b8.upper (Dollars): 2500000000
+  - ny.rs.single.b8.base (Dollars): 44992900
+  - ny.rs.single.b9.over (Dollars): 2500000000
+  - ny.rs.single.b9.base (Dollars): 250992900
+  - ny.rs.hoh.b1.over (Dollars): 0
+  - ny.rs.hoh.b1.upper (Dollars): 1280000
+  - ny.rs.hoh.b1.base (Dollars): 0
+  - ny.rs.hoh.b2.over (Dollars): 1280000
+  - ny.rs.hoh.b2.upper (Dollars): 1765000
+  - ny.rs.hoh.b2.base (Dollars): 51200
+  - ny.rs.hoh.b3.over (Dollars): 1765000
+  - ny.rs.hoh.b3.upper (Dollars): 2090000
+  - ny.rs.hoh.b3.base (Dollars): 73000
+  - ny.rs.hoh.b4.over (Dollars): 2090000
+  - ny.rs.hoh.b4.upper (Dollars): 10765000
+  - ny.rs.hoh.b4.base (Dollars): 90100
+  - ny.rs.hoh.b5.over (Dollars): 10765000
+  - ny.rs.hoh.b5.upper (Dollars): 26930000
+  - ny.rs.hoh.b5.base (Dollars): 567200
+  - ny.rs.hoh.b6.over (Dollars): 26930000
+  - ny.rs.hoh.b6.upper (Dollars): 161645000
+  - ny.rs.hoh.b6.base (Dollars): 1537100
+  - ny.rs.hoh.b7.over (Dollars): 161645000
+  - ny.rs.hoh.b7.upper (Dollars): 500000000
+  - ny.rs.hoh.b7.base (Dollars): 10765100
+  - ny.rs.hoh.b8.over (Dollars): 500000000
+  - ny.rs.hoh.b8.upper (Dollars): 2500000000
+  - ny.rs.hoh.b8.base (Dollars): 43416300
+  - ny.rs.hoh.b9.over (Dollars): 2500000000
+  - ny.rs.hoh.b9.base (Dollars): 249416300
+  - ny.city.b1.rate (Rate): {'num': 3078, 'den': 100000}
+  - ny.city.b2.rate (Rate): {'num': 3762, 'den': 100000}
+  - ny.city.b3.rate (Rate): {'num': 3819, 'den': 100000}
+  - ny.city.b4.rate (Rate): {'num': 3876, 'den': 100000}
+  - ny.city.mfj.b1.over (Dollars): 0
+  - ny.city.mfj.b1.upper (Dollars): 2160000
+  - ny.city.mfj.b1.base (Dollars): 0
+  - ny.city.mfj.b2.over (Dollars): 2160000
+  - ny.city.mfj.b2.upper (Dollars): 4500000
+  - ny.city.mfj.b2.base (Dollars): 66500
+  - ny.city.mfj.b3.over (Dollars): 4500000
+  - ny.city.mfj.b3.upper (Dollars): 9000000
+  - ny.city.mfj.b3.base (Dollars): 154500
+  - ny.city.mfj.b4.over (Dollars): 9000000
+  - ny.city.mfj.b4.base (Dollars): 326400
+  - ny.city.single.b1.over (Dollars): 0
+  - ny.city.single.b1.upper (Dollars): 1200000
+  - ny.city.single.b1.base (Dollars): 0
+  - ny.city.single.b2.over (Dollars): 1200000
+  - ny.city.single.b2.upper (Dollars): 2500000
+  - ny.city.single.b2.base (Dollars): 36900
+  - ny.city.single.b3.over (Dollars): 2500000
+  - ny.city.single.b3.upper (Dollars): 5000000
+  - ny.city.single.b3.base (Dollars): 85800
+  - ny.city.single.b4.over (Dollars): 5000000
+  - ny.city.single.b4.base (Dollars): 181300
+  - ny.city.hoh.b1.over (Dollars): 0
+  - ny.city.hoh.b1.upper (Dollars): 1440000
+  - ny.city.hoh.b1.base (Dollars): 0
+  - ny.city.hoh.b2.over (Dollars): 1440000
+  - ny.city.hoh.b2.upper (Dollars): 3000000
+  - ny.city.hoh.b2.base (Dollars): 44300
+  - ny.city.hoh.b3.over (Dollars): 3000000
+  - ny.city.hoh.b3.upper (Dollars): 6000000
+  - ny.city.hoh.b3.base (Dollars): 103000
+  - ny.city.hoh.b4.over (Dollars): 6000000
+  - ny.city.hoh.b4.base (Dollars): 217600
+  - ny.table.agi_limit (Dollars): 10765000
+  - ny.table.limit (Dollars): 6500000
+  - ny.city.table.limit (Dollars): 6500000
+  - ny.tcw.agi_top (Dollars): 2500000000
+  - ny.tcw.top_rate (Rate): {'num': 109, 'den': 1000}
+  - ny.tcw.phase (Dollars): 5000000
+  - ny.tcw.first.start (Dollars): 10765000
+  - ny.tcw.first.stop (Dollars): 15765000
+  - ny.tcw.first.rate (Rate): {'num': 55, 'den': 1000}
+  - ny.tcw.first.rate6 (Rate): {'num': 6, 'den': 100}
+  - ny.tcw.mfj.w1.ti_limit (Dollars): 16155000
+  - ny.tcw.single.w1.ti_limit (Dollars): 21540000
+  - ny.tcw.hoh.w1.ti_limit (Dollars): 26930000
+  - ny.tcw.mfj.w2.start (Dollars): 16155000
+  - ny.tcw.mfj.w2.ti_limit (Dollars): 32320000
+  - ny.tcw.mfj.w2.recapture (Dollars): 33300
+  - ny.tcw.mfj.w2.incremental (Dollars): 80700
+  - ny.tcw.mfj.w3.start (Dollars): 32320000
+  - ny.tcw.mfj.w3.ti_limit (Dollars): 215535000
+  - ny.tcw.mfj.w3.recapture (Dollars): 114000
+  - ny.tcw.mfj.w3.incremental (Dollars): 274700
+  - ny.tcw.mfj.w4.start (Dollars): 215535000
+  - ny.tcw.mfj.w4.ti_limit (Dollars): 500000000
+  - ny.tcw.mfj.w4.recapture (Dollars): 388700
+  - ny.tcw.mfj.w4.incremental (Dollars): 6035000
+  - ny.tcw.mfj.w5.start (Dollars): 500000000
+  - ny.tcw.mfj.w5.recapture (Dollars): 6423700
+  - ny.tcw.mfj.w5.incremental (Dollars): 3250000
+  - ny.tcw.single.w8.start (Dollars): 21540000
+  - ny.tcw.single.w8.ti_limit (Dollars): 107755000
+  - ny.tcw.single.w8.recapture (Dollars): 56800
+  - ny.tcw.single.w8.incremental (Dollars): 183100
+  - ny.tcw.single.w9.start (Dollars): 107755000
+  - ny.tcw.single.w9.ti_limit (Dollars): 500000000
+  - ny.tcw.single.w9.recapture (Dollars): 239900
+  - ny.tcw.single.w9.incremental (Dollars): 3017200
+  - ny.tcw.single.w10.start (Dollars): 500000000
+  - ny.tcw.single.w10.recapture (Dollars): 3257100
+  - ny.tcw.single.w10.incremental (Dollars): 3250000
+  - ny.tcw.hoh.w13.start (Dollars): 26930000
+  - ny.tcw.hoh.w13.ti_limit (Dollars): 161645000
+  - ny.tcw.hoh.w13.recapture (Dollars): 78700
+  - ny.tcw.hoh.w13.incremental (Dollars): 228900
+  - ny.tcw.hoh.w14.start (Dollars): 161645000
+  - ny.tcw.hoh.w14.ti_limit (Dollars): 500000000
+  - ny.tcw.hoh.w14.recapture (Dollars): 307600
+  - ny.tcw.hoh.w14.incremental (Dollars): 4526100
+  - ny.tcw.hoh.w15.start (Dollars): 500000000
+  - ny.tcw.hoh.w15.recapture (Dollars): 4833700
+  - ny.tcw.hoh.w15.incremental (Dollars): 3250000
+  - ny.std_deduction (Dollars): {'single': 800000, 'mfj': 1605000, 'mfs': 800000, 'hoh': 1120000, 'qss': 1605000}
+  - ny.std_deduction.dependent_single (Dollars): 310000
+  - ny.dependent_exemption (Dollars): 100000
+  - ny.hh.state.limit (Dollars): 3200000
+  - ny.hh.city.limit (Dollars): 2250000
+  - ny.hh.max_people (Count): 7
+  - ny.one (Count): 1
+  - ny.stc.fixed (Dollars): {'single': 6300, 'mfj': 12500, 'mfs': 6300, 'hoh': 6300, 'qss': 12500}
+  - ny.stc.fixed.limit (Dollars): 25000000
+  - ny.stc.rr.limit (Dollars): 50000000
+  - ny.stc.rr.low_rate (Rate): {'num': 171, 'den': 100000}
+  - ny.stc.rr.high_rate (Rate): {'num': 228, 'den': 100000}
+  - ny.stc.rr.over (Dollars): {'single': 1200000, 'mfj': 2160000, 'mfs': 1200000, 'hoh': 1440000, 'qss': 2160000}
+  - ny.stc.rr.base (Dollars): {'single': 2100, 'mfj': 3700, 'mfs': 2100, 'hoh': 2500, 'qss': 3700}
+  - ny.sut.b1.upper (Dollars): 1500000
+  - ny.sut.b1.amount (Dollars): 300
+  - ny.sut.b2.upper (Dollars): 3000000
+  - ny.sut.b2.amount (Dollars): 600
+  - ny.sut.b3.upper (Dollars): 5000000
+  - ny.sut.b3.amount (Dollars): 1000
+  - ny.sut.b4.upper (Dollars): 7500000
+  - ny.sut.b4.amount (Dollars): 1500
+  - ny.sut.b5.upper (Dollars): 10000000
+  - ny.sut.b5.amount (Dollars): 1800
+  - ny.sut.b6.upper (Dollars): 15000000
+  - ny.sut.b6.amount (Dollars): 2600
+  - ny.sut.b7.upper (Dollars): 20000000
+  - ny.sut.b7.amount (Dollars): 3400
+  - ny.sut.top_rate (Rate): {'num': 175, 'den': 1000000}
+  - ny.sut.cap (Dollars): 12500
+  - ny.est.min_due (Dollars): 30000
+  - ny.est.share (Rate): {'num': 10, 'den': 100}
+  - ny.est.prior_rate (Rate): {'num': 1, 'den': 1}
+  - ny.est.prior_rate_high (Rate): {'num': 110, 'den': 100}
+  - ny.est.high_agi (Dollars): {'single': 15000000, 'mfj': 15000000, 'mfs': 7500000, 'hoh': 15000000, 'qss': 15000000}
+  - ny.it270.max_threshold_plus (Dollars): {'single': 9336100, 'mfs': 9336100, 'hoh': 9336100, 'mfj': 9690200, 'qss': 9690200}
+  - ny.zero (NonNegDollars): 0
+  - ny.mctmt.zone1 (Rate): {'num': 60, 'den': 10000}
+  - ny.mctmt.zone2 (Rate): {'num': 34, 'den': 10000}
+  - ny.hundred (Count): 100
+  - ny.hundredth (Rate): {'num': 1, 'den': 100}
+
+Only names in that year-parameter list may be used with `op: param` or a parameter operand.
+An id listed below as a line or result interface is not a parameter; copy that line by its string id.
+
+A parameter whose value is a dictionary keyed by filing status automatically selects the current
+return's filing status and returns the amount of the declared type. Read it with `op: param` (or
+as a parameter operand); do not invent a table named after the parameter. For a constant-valued
+line use a declared parameter of the matching type (for example a zero-valued money parameter).
+`expr: {const: 0}` is an operand, not a line expression; every line expression needs an `op`.
+
+Available table interfaces (ids, ordered argument types and result types only; no table cells):
+  - auto_limit: keyed_lookup; keys in order [placed: Enum(placed_year), year: Count]; result NonNegDollars; title 'Maximum depreciation deduction for passenger automobiles placed in service 2019 to 2025 (Pub. 946)'
+  - auto_limit_first_nobonus: keyed_lookup; keys in order [placed: Enum(placed_year)]; result NonNegDollars; title 'First-year limit for passenger automobiles without the special depreciation allowance (Pub. 946, footnotes 1 to 6)'
+  - class_lives: keyed_lookup; keys in order [asset_class: Enum(asset_class)]; result Enum(macrs_period); title 'GDS recovery period by asset class (Pub. 946, Appendix B, Tables B-1 and B-2)'
+  - dc_rate: rate_lookup; key: money; omit status; result Rate; title 'Child and dependent care credit decimal amount (Form 2441, line 8)'
+  - eic_0: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — no qualifying children'
+  - eic_1: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — one qualifying child'
+  - eic_2: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — two qualifying children'
+  - eic_3: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Earned Income Credit (EIC) Table — three or more qualifying children'
+  - ltc_limit: keyed_lookup; keys in order [age: Enum(ltc_age)]; result NonNegDollars; title 'Qualified long-term care premium limit by age (Form 7206, line 2(b))'
+  - macrs_gds: keyed_lookup; keys in order [period: Enum(macrs_period), convention: Enum(macrs_convention), year: Count]; result Rate; title 'MACRS percentage tables, General Depreciation System (Pub. 946, Tables A-1 to A-5 and A-8 to A-12)'
+  - macrs_last_year: keyed_lookup; keys in order [period: Enum(macrs_period)]; result Count; title 'Last year of recovery of each GDS recovery period (Pub. 946, Tables A-1 to A-5 and A-8 to A-12)'
+  - ptc_applicable_figure: keyed_lookup; keys in order [percent: Count]; result Rate; title 'Applicable figure (Form 8962 instructions, Table 2)'
+  - ptc_poverty_line: keyed_lookup; keys in order [table: Enum(ptc_fpl_table), size: Count]; result NonNegDollars; title 'Federal poverty line (Form 8962 instructions, Tables 1-1 to 1-3)'
+  - quarter_convention: keyed_lookup; keys in order [quarter: Enum(quarter)]; result Enum(macrs_convention); title 'Mid-quarter convention by quarter placed in service'
+  - recovery_year: keyed_lookup; keys in order [placed: Enum(placed_year)]; result Count; title 'Year of recovery in 2025, by year placed in service'
+  - savers_rate: rate_lookup; key: money; status: Enum(filing_status); result Rate; title "Saver's credit decimal amount (Form 8880, line 9)"
+  - simple_catchup: keyed_lookup; keys in order [age: Enum(catchup_age)]; result NonNegDollars; title 'SIMPLE IRA catch-up contribution limit, 2025 (Pub. 560, chapter 3)'
+  - tax_table: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 Tax Table'
+  - ny_city_tax_table: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 New York City Tax Table'
+  - ny_hh_city_t4: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 4 (Filing status ① only, Single)'
+  - ny_hh_city_t5_p1: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 1'
+  - ny_hh_city_t5_p2: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 2'
+  - ny_hh_city_t5_p3: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 3'
+  - ny_hh_city_t5_p4: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 4'
+  - ny_hh_city_t5_p5: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 5'
+  - ny_hh_city_t5_p6: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 6'
+  - ny_hh_city_t5_p7: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York City household credit table 5 (Filing status ②, ④ and ⑤), column 7'
+  - ny_hh_spouse_count: keyed_lookup; keys in order [status: Enum(filing_status)]; result Count; title 'Household credit tables: one for your spouse if married filing joint return'
+  - ny_hh_state_t1: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 1 (Filing status ① only, Single)'
+  - ny_hh_state_t2_p1: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 1'
+  - ny_hh_state_t2_p2: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 2'
+  - ny_hh_state_t2_p3: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 3'
+  - ny_hh_state_t2_p4: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 4'
+  - ny_hh_state_t2_p5: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 5'
+  - ny_hh_state_t2_p6: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 6'
+  - ny_hh_state_t2_p7: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title 'New York State household credit table 2 (Filing status ②, ④ and ⑤), column 7'
+  - ny_tax_table: table_lookup; key: money; status: Enum(filing_status); result NonNegDollars; title '2025 New York State Tax Table'
+Use only these table ids. Infer which table applies from the IRS pages; the catalog does not
+tell you which result should use a lookup. If no supplied table supports an instruction, note
+that limitation instead of inventing a table or a new operation.
+
+If the IRS says to STOP because no tax or credit applies, carry that condition to the requested
+tax/credit/deduction result as zero; do not continue the arithmetic past that STOP or leave its
+effect only in a note. If the instruction instead says to STOP and use an earlier amount, return
+that amount. Derive the stopping condition from the archived text; none is supplied by the project.
+
+Enumerations and their only permitted values (compare with {const: "value"}):
+  - Enum(ptc_fpl_table): "contiguous", "alaska", "hawaii"
+  - Enum(sales_box): "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"
+  - Enum(sales_route): "detail", "aggregate"
+  - Enum(sales_code): "none", "B", "W", "BW", "other"
+  - Enum(person_role): "taxpayer", "spouse"
+  - Enum(filing_status): "single", "mfj", "mfs", "hoh", "qss"
+  - Enum(hsa_allocation): "equal", "agreed"
+  - Enum(hsa_coverage): "none", "self_only", "family"
+  - Enum(retirement_account): "traditional_ira", "roth_ira", "plan"
+  - Enum(early_exception): "none", "e01", "e02", "e03", "e04", "e05", "e06", "e07", "e08", "e09", "e10", "e11", "e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19", "e20", "e21", "e22", "e23"
+  - Enum(retirement_code): "normal_7", "death_4", "early_exception_2", "direct_rollover_G", "qualified_roth_Q", "early_1", "simple_S", "disability_3", "other"
+  - Enum(dependent_relationship): "child", "sibling", "sibling_descendant", "parent", "parent_relative", "in_law", "household_member", "other"
+  - Enum(dc_tin_kind): "tin", "tax_exempt", "lafcp", "see_statement", "employer"
+  - Enum(other_income_kind): "rtaa", "kickbacks", "insurance_dividends", "recovery", "corrective_distribution", "charitable_recapture", "disaster_relief", "education_distribution", "other"
+  - Enum(overtime_method): "employer_reported", "premium", "total_time_and_half", "premium_double", "total_double", "other"
+  - Enum(carloan_kind): "original", "refinanced", "death"
+  - Enum(macrs_period): "y3", "y5", "y7", "y10", "y15", "y20", "y15sl", "outside"
+  - Enum(macrs_convention): "hy", "mq1", "mq2", "mq3", "mq4"
+  - Enum(placed_year): "y2005", "y2006", "y2007", "y2008", "y2009", "y2010", "y2011", "y2012", "y2013", "y2014", "y2015", "y2016", "y2017", "y2018", "y2019", "y2020", "y2021", "y2022", "y2023", "y2024", "y2025"
+  - Enum(asset_class): "c00_11", "c00_12", "c00_13", "c00_21", "c00_22", "c00_23", "c00_241", "c00_242", "c00_25", "c00_26", "c00_27", "c00_28", "c00_3", "c00_4", "c01_1", "c01_11", "c01_21", "c01_221", "c01_222", "c01_223", "c01_224", "c01_225", "c01_23", "c01_24", "c01_3", "c01_4", "c10_0", "c13_0", "c13_1", "c13_2", "c13_3", "c15_0", "c20_1", "c20_2", "c20_3", "c20_4", "c20_5", "c21_0", "c22_1", "c22_2", "c22_3", "c22_4", "c22_5", "c23_0", "c24_1", "c24_2", "c24_3", "c24_4", "c26_1", "c26_2", "c27_0", "c28_0", "c30_1", "c30_11", "c30_2", "c30_21", "c31_0", "c32_1", "c32_11", "c32_2", "c32_3", "c33_2", "c33_21", "c33_3", "c33_4", "c34_0", "c34_01", "c35_0", "c36_0", "c36_1", "c37_11", "c37_12", "c37_2", "c37_31", "c37_32", "c37_33", "c37_41", "c37_42", "c39_0", "c40_1", "c40_2", "c40_3", "c40_4", "c40_51", "c40_52", "c40_53", "c40_54", "c41_0", "c42_0", "c44_0", "c45_0", "c45_1", "c46_0", "c48_11", "c48_12", "c48_121", "c48_13", "c48_14", "c48_2", "c48_31", "c48_32", "c48_33", "c48_34", "c48_35", "c48_36", "c48_37", "c48_38", "c48_39", "c48_41", "c48_42", "c48_43", "c48_44", "c48_45", "c49_11", "c49_12", "c49_121", "c49_13", "c49_14", "c49_15", "c49_21", "c49_221", "c49_222", "c49_223", "c49_23", "c49_24", "c49_25", "c49_3", "c49_4", "c49_5", "c50_0", "c51_0", "c57_0", "c57_1", "c79_0", "c80_0", "cA_personal", "cA_1245real", "cB_qte", "cC_research", "cDEF_energy", "cqip"
+  - Enum(quarter): "q1", "q2", "q3", "q4"
+  - Enum(bonus_choice): "full", "forty", "none"
+  - Enum(vehicle_method): "standard", "actual"
+  - Enum(retire_plan): "none", "sep", "simple"
+  - Enum(catchup_age): "under50", "age50", "age60_63"
+  - Enum(simple_formula): "match", "nonelective"
+  - Enum(ltc_age): "to40", "to50", "to60", "to70", "over70"
+
+Keyed collections (Form W-2s, payers, sales, gifts): a total over entries is written
+{op: sum_over, collection: <id>, field: <entry field id>, where: <test over entry fields>}; a nested
+collection is summed within each parent entry, and the parent's per-entry totals summed again:
+
+
+The computed fields of the document under review are not supplied facts. Define every computed
+helper of this document that you reference in your own reply, even if a familiar name occurs
+elsewhere in the catalog. Fields of another form or collection that the catalog lists are
+referenced by their ids (a collection's fields through sum_over); do not redefine them. Only the
+listed input lines are already provided locally. A foreign collection field cannot be
+used as a return-level refusal gate without an explicitly defined, correctly bound aggregate.
+
+Screening inputs (answered yes, the tool refuses the lines that list them under `refuses`):
+  - clcw.spouse_screen (form clcw; printed '(gate)'; type Bool): input Is either of these true: the 2024 return these figures come from was a joint return, and for 2025 you are not filing a joint return with the same spouse (for example after a divorce, a separation or the death of your spouse in 2024); or, on this 2025 joint return, you and your spouse each filed a separate 2024 return whose Schedule D line 21 showed a loss?
+  - dependent.divorced_rule (form dependent; printed '(helper)'; type Bool): input Does the special rule for children of divorced or separated parents, or parents who lived apart (including parents who never married), apply to this person, for example because a Form 8332 release or a decree lets the noncustodial parent claim the child? Answer yes whether you are the custodial parent who signed the release (or whose decree or agreement lets the other parent claim the child) or the noncustodial parent using it. A release the custodial parent has revoked still applies for 2025 unless written notice of the revocation was given (or reasonable efforts were made to give it) to the noncustodial parent in 2024 or earlier.
+  - dependent.married (form dependent; printed '(helper)'; type Bool): input Was this person married at the end of 2025 (a person legally separated under a decree of divorce or separate maintenance is not married), or is a joint return being filed for 2025 that includes this person (including one filed by this person with a spouse who died during 2025, or by this person's surviving spouse after this person died during 2025)?
+  - dependent.multiple_support (form dependent; printed '(helper)'; type Bool): input Did you and others together provide over half of this person's support for 2025, with no one person providing over half (a multiple support situation), whether you or another contributor claims the person?
+  - eic.died_2025 (form eic; printed '(helper)'; type Bool): input Did your spouse die in 2025, or are you preparing this return for someone who died in 2025?
+  - f2441.plans_differ (form f2441; printed '(gate)'; type Bool): input Were you (or your spouse, if filing jointly) covered in 2025 by two or more dependent care plans that allow different maximum amounts to be excluded?
+  - f2441.prior_year (form f2441; printed '(gate)'; type Bool): input Did you pay in 2025 any qualified expenses for care provided in 2024?
+  - f2441.student_disabled (form f2441; printed '(gate)'; type Bool): input In 2025, were you (or your spouse, if filing jointly) a full-time student at a school for some part of each of 5 calendar months, or physically or mentally not able to care for yourself at any time? (This includes paying for the care of your spouse who was not able to care for themselves.)
+  - f4952.alternative_allocation (form f4952; printed '(helper)'; type Bool): input Elect an alternative allocation of Form 4952 line 4g to qualified dividends instead of capital gains first?
+  - f4952.unsupported (form f4952; printed '(helper)'; type Bool): input Is any of the interest you count as investment interest paid or accrued in 2025 (line 1), or any of your 2024 carryforward, attributable to royalties, a trade or business, a passive activity, tax-exempt income, or an activity for which you aren't at risk (Form 6198); do you have any deductible investment expense other than interest (for example depreciation or depletion on assets that produce investment income, or investment expenses on a Schedule K-1); or any other investment income or expense beyond interest, dividends and securities sales?
+  - f5695.business_use (form f5695; printed '(helper)'; type Bool): input Is any item whose cost you are entering on Form 5695 used less than 80% for nonbusiness purposes (that is, is more than 20% of its use for a business, for renting out or for another income-producing purpose)?
+  - f5695.construction_later (form f5695; printed '(helper)'; type Bool): input Are any of the Part I costs (solar, wind, geothermal or battery property) connected with the construction or reconstruction of a home whose original use by you did not begin in 2025 (for example, a home built in 2025 that you first lived in in 2026)?
+  - f5695.joint_occupancy (form f5695; printed '(helper)'; type Bool): input Did you occupy any home for which you enter Part II costs jointly with someone other than your spouse on a joint return (whether or not the other occupant files Form 5695, and whether you paid for the same items or for different ones)? This means your main home and also any other home where you installed qualified energy property, such as a heat pump, water heater, furnace or central air conditioner at a second home or a home you rent; answer Yes if you shared any one of them. (Answer No if you and a neighbor only shared the cost of property benefiting each of your own main homes, and enter only the part of the cost you paid.)
+  - f5695.line7a (form f5695; printed '7a'; type Bool): input Was qualified fuel cell property installed on, or in connection with, your main home located in the United States in 2025? (Answer No if you had none.)
+  - f8889.unsupported (form f8889; printed '(helper)'; type Bool): input Any of these: a qualified HSA funding distribution from an IRA in 2025; contributions by you or your employer to an Archer MSA for 2025 (Form 8853), or, if you or your spouse had family coverage under an HDHP at any time during 2025, any contribution by anyone to your spouse's Archer MSA; excess HSA contributions from an earlier year that remain in your HSA; failing to remain an eligible individual during a testing period that began in an earlier year (last-month rule or qualified HSA funding distribution); an HSA you acquired because of the account beneficiary's death; the HSA of a person who died in 2025 whose estate is the beneficiary (its value at death is included on the final return); a deemed distribution from an HSA in 2025 (a prohibited transaction, or any part of an HSA used as security for a loan); a withdrawal of excess contributions or their earnings, made in 2025 or in 2026 by the due date of your 2025 return, including extensions; or a mistaken distribution you repaid to your HSA?
+  - f8959.unsupported (form f8959; printed '(helper)'; type Bool): input Any church employee income or other self-employment income outside Schedule SE as this tool prepares it, RRTA compensation, tips not reported to your employer or allocated tips in Form W-2 box 8 (Form 4137), Form 8919 wages, uncollected Medicare tax in Form W-2 box 12 (codes B or N), or Medicare wages on a wage statement from a U.S. territory (such as Form 499R-2/W-2PR)?
+  - f8960.refund (form f8960; printed '(helper)'; type Bool): input Any recovery or refund in 2025 of an amount deducted on an earlier Form 8960 (for example a state or local income tax refund, or a refund of foreign income tax), even if none of it is taxable on Form 1040?
+  - f8960.unsupported (form f8960; printed '(helper)'; type Bool): input Any annuity, rental, royalty, business or pass-through income; a CFC or PFIC holding; a section 911 exclusion; a disposition adjustment (Form 8960 line 5b or 5c, for example gain on employer securities attributable to net unrealized appreciation (NUA) from a qualified plan, or the sale of property held in a trade or business or of an interest in a partnership or S corporation, and an adjustment to a capital loss carryforward for losses excluded on those lines in an earlier year); a gain or loss from surrendering or otherwise disposing of a life insurance contract; a section 1411 net operating loss; section 404(k) dividends on employer securities held in an employee stock ownership plan (ESOP) and paid directly to you (Form 1099-DIV box 1a); excluded savings bond interest (Form 8815); a deductible investment expense other than investment interest or state and local tax; or another net investment income adjustment?
+  - f8962.alloc (form f8962; printed '(gate)'; type Bool): input Did any Marketplace policy, including one whose Form 1095-A went only to someone else, cover someone in your tax family and also someone who is not in it (for example a former spouse, a child someone else claims, or a child you claim whom someone else enrolled), or were you divorced or legally separated during 2025 while enrolled in a policy with your former spouse?
+  - f8962.other (form f8962; printed '(gate)'; type Bool): input Does any of these apply: someone enrolled in a Marketplace policy was not lawfully present in the United States; for any month, anyone in your tax family was eligible for minimum essential coverage other than coverage in the individual market, including Medicare Part A or Part C, Medicaid, the Children's Health Insurance Program (CHIP), TRICARE, certain benefits for veterans and their families, health coverage for Peace Corps volunteers, employer-sponsored coverage that was offered and was affordable and provided minimum value (other than during a waiting period before the benefits begin; the offer is affordable for the employee if the employee's share of the annual cost of self-only coverage is not more than 9.02% of household income (Form 8962, line 3), whatever family coverage costs, and for another member of the tax family allowed to enroll if the employee's share of the annual cost of coverage for the employee and the family members allowed to enroll is not more than 9.02% of household income), employer-sponsored coverage the person actually enrolled in (including COBRA or retiree coverage) even if it was not affordable or did not provide minimum value, or other health coverage the Department of Health and Human Services designates as minimum essential coverage; you or a family member were offered or covered by a qualified small employer HRA (QSEHRA, W-2 box 12 code FF) or an individual coverage HRA for 2025; any part of a month's premium was not paid by the due date of your return, not including extensions (or, for coverage you enrolled in retroactively after a successful eligibility appeal, by the 120th day after the appeals decision), or a Form 1095-A shows zero in column A for a month whose premium you paid; advance payments were made for someone who is in no one's tax family; a Marketplace determination that you or a family member was ineligible for Medicaid or CHIP was later found to be based on incorrect information given with intentional or reckless disregard for the facts; or someone enrolled was incarcerated, other than pending disposition of charges such as awaiting trial? Do not count coverage bought in the individual market outside the Marketplace.
+  - f8962.premium_adjust (form f8962; printed '(gate)'; type Bool): input Did either of these happen: Marketplace coverage reported on a Form 1095-A (a qualified health plan) for anyone in your tax family began after the first day of a 2025 month, other than coverage effective on the date of a birth, adoption, or placement for adoption or in foster care, or on the effective date of a court order placing the individual with your family (those count from the first day of the month); or were any premiums for a 2025 month of that Marketplace coverage refunded in 2025? A start date of other coverage (employer, Medicaid, or a catastrophic, stand-alone dental or SHOP plan) does not count here.
+  - gift.special (form gift; printed '(helper)'; type Bool): input Does this group need an appraisal or other special treatment: a deduction over $5,000 (before any income limit), or property worth more than $5,000, for one item or for similar items (items of the same general category or type, such as coin collections, paintings, books, clothing, jewelry, nonpublicly traded stock, land or buildings) given to all donees together (other than publicly traded securities: listed on a recognized stock exchange whose quotations are published daily, regularly traded on a national or regional over-the-counter market, or mutual fund shares quoted daily in a national newspaper), a noncash contribution reaching you through a Schedule K-1, vehicles, pass-through entity interests, intellectual property, inventory, conservation or partial interests, property with restrictions on its use, or a clothing or household item over $500 not in good used condition?
+  - person.rrta (form person; printed 'rrta'; type Bool): input Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?
+  - person.sav_able (form person; printed '(screen)'; type Bool): input As the designated beneficiary of an ABLE account, did you contribute to it for 2025, or did you receive any distribution from an ABLE account after 2022 and before the due date of your 2025 return (including extensions)?
+  - person.x_other (form person; printed '(gate)'; type Bool): input Does any of these apply to you: a taxable distribution from a Coverdell ESA, a qualified tuition program (529 plan) or an ABLE account; excess contributions to a traditional or Roth IRA for an earlier year that remained in the IRA at the end of 2025 (whether or not you contributed for 2025); excess contributions to a Coverdell ESA, an Archer MSA or an ABLE account; excess HSA contributions from an earlier year that you had not removed or used up before 2025 (including any amount on line 48 of your 2024 Form 5329, or an excess you never reported), whether or not you have a Form 8889 for 2025; or a required minimum distribution from an IRA or plan that you did not receive in full by its deadline (including a shortfall you made up later)?
+  - qbi.unsupported (form qbi; printed '(helper)'; type Bool): input Do you have any of these: qualified business income or loss, or PTP income or loss, other than section 199A dividends and the Schedule C businesses entered in this tool; a prior-year REIT or PTP loss carryforward, or losses or deductions suspended in an earlier year by another provision and allowed this year; or are you a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?
+  - refund.box8 (form refund; printed '(gate)'; type Bool): input Is any of these refunds a refund of a state or local income tax that applies only to income from a trade or business (for example, box 8 is checked on the Form 1099-G that reports it), including such a refund for which you received no Form 1099-G?
+  - refund.exc_tax (form refund; printed '(gate)'; type Bool): input For 2024: did you owe alternative minimum tax; were you unable to use the full amount of credits you were entitled to because the total credits were more than the amount on your 2024 Form 1040 or 1040-SR, line 18; did you have taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on line 16 because of the 0% tax rate on net capital gain and qualified dividends; or is your 2024 state and local income tax refund more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes?
+  - refund.exc_who (form refund; printed '(gate)'; type Bool): input Could you be claimed as a dependent by someone else in 2024; were you a nonresident alien filing Form 1040-NR for 2024; or did you receive any of these refunds because of a jointly filed state or local income tax return when you are not filing a joint 2025 Form 1040 or 1040-SR with the same person?
+  - refund.not_2024 (form refund; printed '(gate)'; type Bool): input Is any of these refunds for a tax year other than 2024 (box 3 of Form 1099-G), or did you pay any of your 2024 state or local income tax in 2025 (for example a last estimated payment in January 2025, a payment with an extension, or a balance due) or before 2024 (for example a 2024 estimated payment made in December 2023)?
+  - retirement.special (form retirement; printed '(helper)'; type Bool): input Does this distribution involve any of these: a disability pension received before minimum retirement age, or a pension partly excludable because you were disabled as a result of a terrorist attack; a corrective distribution of excess deferrals or contributions; a qualified charitable distribution or HSA funding distribution; nondeductible contributions to any traditional IRA; a conversion or recharacterization (Form 8606); a 2024 or 2025 IRA contribution returned to you, or excess contributions for an earlier year returned to you in 2025; a rollover to a Roth IRA or designated Roth account; a lump-sum distribution you may report on Form 4972; a distribution of employer securities with net unrealized appreciation (an amount in box 6); a nonperiodic payment received on or after the annuity starting date of an annuity in which you have after-tax cost that is a single-sum payment in connection with the start of the annuity payments, fully discharges the contract, or reduced your later annuity payments; a distribution the IRS wrongfully levied, any part of which was returned to you and contributed back to a retirement plan or IRA; a nonqualified annuity; the retired public safety officer premium exclusion; a death benefit exclusion; a military disability pension; an annuity you receive as the beneficiary of an employee who died before retiring (before their annuity starting date), guaranteed payments you receive as the beneficiary of a retiree under a life annuity contract, or an annuity that is shared among more than one beneficiary (a survivor annuity you receive under a retiree's joint and survivor annuity is not one of these); a rollover of property other than cash in which you sold the property and rolled over the proceeds, or rolled over only part of the property you received, or kept the property and rolled over cash or other property instead; a rollover of a distribution under a qualified domestic relations order; a qualified disaster recovery distribution (whatever the code in box 7), or a repayment of one, or a recontribution of a distribution to purchase or construct a main home that was canceled because of a qualified disaster (Form 8915-F); a plan loan offset; a Form RRB-1099-R; U.S. Civil Service retirement benefits under the alternative annuity option (Pub. 721); or a pension or annuity in which you have after-tax cost whose annuity starting date (for a survivor of a retiree, the retiree's annuity starting date) was before November 19, 1996, or for which the Simplified Method does not apply (the General Rule)?
+  - s1.alimony_unsupported (form s1; printed '(gate)'; type Bool): input Does any of these apply to alimony you received or paid: payments under more than one divorce or separation agreement, or paid to more than one person; a recapture of alimony (payments that decreased or ended during the first 3 calendar years, Pub. 504 Worksheet 1); or payments of which part is not alimony: child support (including payments that fell short of the total of child support and alimony required, and an amount the instrument reduces on a contingency relating to a child, such as reaching a certain age, or at a time associated with one), payments for a home either of you owns (mortgage, real estate taxes, insurance, repairs; Pub. 504 Table 4), or payments of which any part must continue, in cash or property, for any period after the recipient spouse's death (even if the instrument does not say so, for example under state law), or payments for which a payment due after the death is a substitute?
+  - s1.cod_unsupported (form s1; printed '(gate)'; type Bool): input Does any of these apply to a canceled debt: it was canceled in a bankruptcy case or while you were insolvent, or is otherwise excluded from income (Form 982, for example qualified principal residence indebtedness); it was a student loan, was canceled as a gift or inheritance, was a reduction of the price of property you bought from the seller, or was owed to a corporation in which you hold stock; it was a business, rental or farm debt; it was canceled in connection with a foreclosure, repossession or abandonment of property (Form 1099-C box 7, or a Form 1099-A); it includes interest (Form 1099-C box 3) or any other amount (for example an unpaid medical bill) that would have been deductible if you had paid it; you were not personally liable for it (box 5); or you and someone other than your spouse on this return were both liable for it?
+  - s1.line8_other (form s1; printed '(gate)'; type Bool): input Do you have any income (or loss or exclusion) for Schedule 1, line 8, other than gambling winnings (line 8b), canceled debt (line 8c), income from Form 8889 (line 8f), Alaska Permanent Fund dividends (line 8g), jury duty pay (line 8h), prizes and awards (line 8i), income from an activity not engaged in for profit (line 8j), scholarship and fellowship grants not reported on Form W-2 (line 8r) and the other income asked item by item for line 8z? For example: a net operating loss deduction (8a); the foreign earned income or housing exclusion from Form 2555 (8d); income from Form 8853 (8e); stock options (8k); income from the rental of personal property (8l); Olympic and Paralympic medals or USOC prize money (8m); a section 951(a) or 951A(a) inclusion (8n, 8o); a section 461(l) excess business loss adjustment (8p); taxable distributions from an ABLE account (8q); nontaxable Medicaid waiver payments (8s); a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan (8t); wages earned while incarcerated (8u); or digital assets received as ordinary income not reported elsewhere (8v).
+  - s1.uc_unsupported (form s1; printed '(helper)'; type Bool): input Did you, in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?
+  - s2.amt (form s2; printed '(helper)'; type Bool): input Are you required to file Form 6251 or do you have an AMT adjustment requiring its review?
+  - s2.other (form s2; printed '(helper)'; type Bool): input Any amount on Schedule 2 other than self-employment tax from Schedule SE, Additional Medicare Tax, Net Investment Income Tax or the additional 20% tax on taxable HSA distributions (Form 8889 line 17b, which this tool figures), for example the alternative minimum tax, repayment of a clean vehicle credit, household employment taxes, the additional tax on an HSA you did not keep as an eligible individual (Form 8889 Part III), uncollected social security or Medicare tax on tips or group-term life insurance (W-2 box 12 codes A, B, M or N), tax on unreported tips (Form 4137), or interest on deferred tax? (Form 5329 Part I, early distributions, and the 2025 HSA excess are figured by this tool and are not other amounts.)
+  - s8812.combat_pay (form s8812; printed '(helper)'; type Bool): input Did you receive any nontaxable combat pay in 2025 (it is generally shown in Form W-2, box 12, code Q)?
+  - s8812.puerto_rico (form s8812; printed '(helper)'; type Bool): input Were you a bona fide resident of Puerto Rico in 2025?
+  - sa.charity_limited (form sa; printed '(helper)'; type Bool): input Are any charitable deductions reduced by income limits, or carried over from a prior year? Determine under Publication 526 before answering.
+  - sa.dependent (form sa; printed '(helper)'; type Bool): input Can someone claim you or your spouse as a dependent for 2025, or are you a dual-status alien? (Answer no if the person who could claim you is not required to file and does not file, or files only to claim a refund of withheld or estimated tax.)
+  - sa.excluded_income (form sa; printed '(helper)'; type Bool): input Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?
+  - sa.unsupported (form sa; printed '(helper)'; type Bool): input Any casualty or theft loss (including a disaster loss added to the standard deduction); a deduction from the Schedule A line 16 list other than gambling losses; a foreign tax or generation-skipping tax deduction; mortgage interest or points not on Form 1098 or subject to the debt or use limits (loan proceeds not all used to buy, build or improve the home, or debt over the limit); or the sales-tax election?
+  - sales.special (form sales; printed '(helper)'; type Bool): input Does this sale involve collectibles (works of art, rugs, antiques, metals such as gold, silver or platinum bullion, including shares of an exchange-traded fund or trust that holds gold, silver, platinum or other metals, gems, stamps, coins, alcoholic beverages or other tangible property of that kind), qualified small business stock with a section 1202 exclusion, depreciable real property (section 1250 property: generally, real property for which depreciation was allowed or allowable (claimed, or that you could have claimed), such as a home you once rented out or used in part as a home office), or an interest in a partnership, S corporation or trust (including S corporation stock) that holds collectibles or section 1250 property directly or through another entity, such as stock of an S corporation that owns art or gold worth more than its cost; or does it dispose of an investment in a qualified opportunity fund (QOF), or is any of its gain deferred by an investment in a QOF?
+  - sb.fbar_required (form sb; printed '(helper)'; type Bool): input Are you required to file FinCEN Form 114 (FBAR)? Determine under its instructions; this tool does not determine foreign account values or exceptions.
+  - sb.form8938 (form sb; printed '(helper)'; type Bool): input Are you required to file Form 8938 for specified foreign financial assets?
+  - sb.line8 (form sb; printed '8'; type Bool): input During 2025, did you receive a distribution from a foreign trust (a loan of cash or marketable securities counts), or were you the grantor of, or a transferor to, a foreign trust that existed at any time during 2025?
+  - sb.unsupported (form sb; printed '(helper)'; type Bool): input Any nominee income, original issue discount reported in an amount other than on Form 1099-OID, accrued interest paid on a bond purchase, bond premium adjustment, accrued market discount, a contingent payment debt instrument, seller-financed mortgage interest, a savings bond interest exclusion, foreign corporation reporting, or other special treatment?
+  - sc.inventory_other (form sc; printed '33'; type Bool): input Do you value closing inventory by a method other than cost or lower of cost or market, or was there any change in determining quantities, costs or valuations between opening and closing inventory (line 34)? Answer No if you have no inventory
+  - scope.credits (form scope; printed '(helper)'; type Bool): input Do you want to claim any credit other than the foreign tax credit claimed without Form 1116, the excess social security credit, the child tax credit, the credit for other dependents, the additional child tax credit, the earned income credit, the credit for child and dependent care expenses (Form 2441), the retirement savings contributions credit (Form 8880), the residential energy credits (Form 5695), the net premium tax credit this tool figures on Form 8962 from your Forms 1095-A (Schedule 3 line 9) and the education credits this tool figures on Form 8863 (the American opportunity and lifetime learning credits), or do you have any other amount for Schedule 3 Part I (for example a Form 8978 adjustment)?
+  - scope.other_income (form scope; printed '(helper)'; type Bool): input Any nonresident alien status (you or your spouse, for any part of 2025) or other income or return treatment outside wages, interest, dividends, supported securities sales, Form 1099-R distributions and social security benefits, including wages or tips not on a Form W-2, Medicaid waiver payments (whether or not in Form W-2 box 1), adoption benefits, dependent care benefits other than those shown in box 10 of a Form W-2 (or a grace-period amount from such a plan), other earned income (Form 1040 lines 1b to 1d and 1f to 1h), income or loss from a passive activity (including gain on selling an interest in one), or the 2025 part of a qualified disaster recovery distribution you received in 2023 or 2024, or a 2025 repayment of one (Form 8915-F), or a repayment to an IRA of a qualified reservist distribution (Form 8606 line 1)?
+  - scope.other_line16 (form scope; printed '(helper)'; type Bool): input Any additional Form 1040 line 16 tax or filing, including filing Form 8814 (even with no tax), Form 4972, Form 8615 (required if you had more than $2,700 of unearned income, are required to file, do not file jointly, have a parent who was alive at the end of 2025, and were under 18 at the end of 2025, or 18 with earned income of not more than half your support, or a full-time student 19 to 23 with earned income of not more than half your support), a section 962 election, Form 8621, a Form 8978 amount, recapture of an education credit, income averaging of farming or fishing income on Schedule J (if you choose it), or stock you own, directly or indirectly, in a controlled foreign corporation (CFC) or a passive foreign investment company (PFIC), even with nothing to include in income for 2025 (its distributions, dispositions and related adjustments can make the modified AGI of Form 8960 line 13 differ from AGI)?
+  - scope.schedule1 (form scope; printed '(helper)'; type Bool): input Any income or adjustment requiring Schedule 1 other than the ones this tool asks about separately (business income or loss from Schedule C; a taxable state or local income tax refund; alimony under an agreement made before 2019; unemployment compensation; the line 8 items asked one by one; educator expenses; the HSA deduction; the deductible part of self-employment tax; self-employed SEP and SIMPLE contributions; the self-employed health insurance deduction; the penalty on early withdrawal of savings; the IRA deduction; student loan interest; jury duty pay you gave your employer), including statutory-employee wages or income as a minister, a member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner; church employee income (wages from a church or qualified church-controlled organization that elected exemption from social security and Medicare taxes); other qualified retirement plans for the self-employed (such as a solo 401(k) or other Keogh plan); a refund or other recovery of an amount you deducted or took a credit for in an earlier year, other than a state or local income tax refund (for example a refund of general sales tax, real estate tax or personal property tax, a refund of mortgage interest in box 4 of Form 1098, a reimbursement of medical expenses, or a payment on a bad debt you deducted); sales of business property (Form 4797); a net operating loss deduction; rental real estate, royalties, partnerships, S corporations, estates or trusts (Schedule E or a Schedule K-1); rental of personal property; farm income (Schedule F); an exclusion of Medicaid waiver payments (Schedule 1 line 8s); or an adjustment on Schedule 1 line 12, 14 or 23? (Schedule 1-A deductions are asked separately.)
+  - sd.other_forms (form sd; printed '(helper)'; type Bool): input Are there gains or losses from (or that belong on) Forms 4797, 2439, 6252, 4684, 6781 or 8824, or capital gains or losses on a Schedule K-1? Count section 1256 contracts and a casualty or theft of property whether you held the property directly or through an entity.
+  - ssb.lump_sum (form ssb; printed '(helper)'; type Bool): input Do you elect to use the lump-sum election method for a social security benefit payment that was for an earlier year?
+  - ssb.pub915 (form ssb; printed '(helper)'; type Bool): input Does any of these apply: you made contributions to a traditional IRA for 2025 and you or your spouse were covered by a retirement plan at work or through self-employment; your social security repayments in 2025 (box 4) were more than your benefits (box 3); you file Form 2555, 4563 or 8815; or you exclude employer-provided adoption benefits or income from sources within Puerto Rico?
+  - ssb.terror_disability (form ssb; printed '(helper)'; type Bool): input Are any of the social security or railroad retirement benefits on your Forms SSA-1099 or RRB-1099 disability payments for injuries incurred as a direct result of a terrorist attack directed against the United States or its allies (for the September 11 attacks, any injury eligible for coverage by the September 11 Victim Compensation Fund, whether or not you made a claim)?
+  - w2.box12_userra (form w2; printed '(helper)'; type Bool): input Does box 12 of this Form W-2 show any amount with a year after its code (for example "D 24"), which are make-up contributions for an earlier year under the Uniformed Services Employment and Reemployment Rights Act (USERRA)?
+
+Lines on other forms you may reference by id (only where the IRS text says the value comes from
+there). The catalog gives ids, printed markers and types, not their project-written computations.
+It lists the other forms and collections whose own IRS pages share a page with the text below or
+that this text or the IRS documents it comes from name (as a form or schedule, a worksheet, or a
+line that form feeds), and every shared definition. The selection is made from the IRS documents
+alone, not from this project's encoding, so a listed line is not a hint that it is needed:
+  - amount: amount (form ny_city_rs; printed '(line 47)'; type NonNegDollars): input Bound by the calling line (the taxable income whose tax is computed).
+  - status: status (form ny_tcw_first; printed '(status)'; type Enum(filing_status)): input Bound by the calling line (the federal filing status, IT-201 item A).
+  - single.b1.excess: single.b1.excess (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - single.b1.product: single.b1.product (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - single.b1.base: single.b1.base (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - single.b1.tax: single.b1.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - single.b2.excess: single.b2.excess (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - single.b2.product: single.b2.product (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - single.b2.base: single.b2.base (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - single.b2.tax: single.b2.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - single.b3.excess: single.b3.excess (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - single.b3.product: single.b3.product (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - single.b3.base: single.b3.base (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - single.b3.tax: single.b3.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - single.b4.excess: single.b4.excess (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - single.b4.product: single.b4.product (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - single.b4.base: single.b4.base (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - single.b4.tax: single.b4.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - single.result: single.result (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - mfj.b1.excess: mfj.b1.excess (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - mfj.b1.product: mfj.b1.product (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - mfj.b1.base: mfj.b1.base (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - mfj.b1.tax: mfj.b1.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - mfj.b2.excess: mfj.b2.excess (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - mfj.b2.product: mfj.b2.product (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - mfj.b2.base: mfj.b2.base (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - mfj.b2.tax: mfj.b2.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - mfj.b3.excess: mfj.b3.excess (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - mfj.b3.product: mfj.b3.product (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - mfj.b3.base: mfj.b3.base (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - mfj.b3.tax: mfj.b3.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - mfj.b4.excess: mfj.b4.excess (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - mfj.b4.product: mfj.b4.product (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - mfj.b4.base: mfj.b4.base (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - mfj.b4.tax: mfj.b4.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - mfj.result: mfj.result (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - hoh.b1.excess: hoh.b1.excess (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - hoh.b1.product: hoh.b1.product (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - hoh.b1.base: hoh.b1.base (form ny_city_rs; printed '(band 1)'; type NonNegDollars)
+  - hoh.b1.tax: hoh.b1.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - hoh.b2.excess: hoh.b2.excess (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - hoh.b2.product: hoh.b2.product (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - hoh.b2.base: hoh.b2.base (form ny_city_rs; printed '(band 2)'; type NonNegDollars)
+  - hoh.b2.tax: hoh.b2.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - hoh.b3.excess: hoh.b3.excess (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - hoh.b3.product: hoh.b3.product (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - hoh.b3.base: hoh.b3.base (form ny_city_rs; printed '(band 3)'; type NonNegDollars)
+  - hoh.b3.tax: hoh.b3.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - hoh.b4.excess: hoh.b4.excess (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - hoh.b4.product: hoh.b4.product (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - hoh.b4.base: hoh.b4.base (form ny_city_rs; printed '(band 4)'; type NonNegDollars)
+  - hoh.b4.tax: hoh.b4.tax (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - hoh.result: hoh.result (form ny_city_rs; printed 'The tax is'; type NonNegDollars)
+  - tax: tax (form ny_tcw_first; printed '9'; type NonNegDollars)
+  - ny_it201.ask.state_resident: ny_it201.ask.state_resident (form ny_it201; printed '(question)'; type Bool): input Were you (and your spouse, on a joint return) a New York State resident for all of 2025: domiciled in New York State, or keeping a permanent place of abode in New York State for substantially all of the year and spending 184 days or more there? Answer No if, though domiciled in New York, you kept no permanent place of abode in New York, kept one outside New York all year and spent 30 days or less in New York, or met the 548-day foreign-presence test (Group A or B); if you were in active military service; or if your only New York residence was undergraduate student housing.
+  - ny_it201.ask.city_resident: ny_it201.ask.city_resident (form ny_it201; printed '(question)'; type Bool): input Were you (and your spouse, on a joint return) a New York City resident (the Bronx, Brooklyn, Manhattan, Queens or Staten Island) for all of 2025, by the same test with New York City in place of New York State?
+  - ny_it201.ask.special_accrual: ny_it201.ask.special_accrual (form ny_it201; printed '(question)'; type Bool): input Were you a New York City nonresident on December 31, 2024, or will you be a New York State or City nonresident on January 1, 2026, and do you have income fixed and determinable in one tax year but reported federally in another (accrued income)?
+  - ny_it201.ask.yonkers: ny_it201.ask.yonkers (form ny_it201; printed '(question)'; type Bool): input Did you or your spouse maintain living quarters in Yonkers for any part of 2025, or work in Yonkers while not living there (item D2)?
+  - ny_it201.ask.special_code: ny_it201.ask.special_code (form ny_it201; printed '(question)'; type Bool): input Does any New York special condition code apply to you (item G: for example A6 Build America Bond interest, C7 combat zone, D9 death of spouse, E3 or E4 an extension, C2 an installment payment agreement, M4 to M9 a military residence election, Y1)?
+  - ny_it201.ask.decedent: ny_it201.ask.decedent (form ny_it201; printed '(question)'; type Bool): input Is this return for a taxpayer (or spouse) who died after December 31, 2024?
+  - ny_it201.ask.item_c: ny_it201.ask.item_c (form ny_it201; printed '(question)'; type Bool): input Can you be claimed as a dependent on another taxpayer's federal return? Answer Yes even if the other taxpayer did not claim you (item C).
+  - ny_it201.ask.inflation_check: ny_it201.ask.inflation_check (form ny_it201; printed '(question)'; type Bool): input Did you receive an inflation refund check from the New York State Tax Department and include it in federal adjusted gross income?
+  - ny_it201.ask.out_of_state_bond_interest: ny_it201.ask.out_of_state_bond_interest (form ny_it201; printed '(question)'; type Bool): input Did you have interest or dividends from bonds of states other than New York or their local governments, or from tax-exempt mutual or money market funds that invest in them, that was not included in federal adjusted gross income?
+  - ny_it201.ask.414h: ny_it201.ask.414h (form ny_it201; printed '(question)'; type Bool): input Are you a public employee of New York State or its local governments with 414(h) retirement contributions shown on a Form W-2?
+  - ny_it201.ask.529_nonqualified: ny_it201.ask.529_nonqualified (form ny_it201; printed '(question)'; type Bool): input Did you make a nonqualified withdrawal during 2025 from an account under New York's 529 college savings program?
+  - ny_it201.ask.it225: ny_it201.ask.it225 (form ny_it201; printed '(question)'; type Bool): input Does any other New York addition or subtraction on Form IT-225 apply to you, for example modifications passed through from a partnership, S corporation, estate or trust, the disability income exclusion (S-124), combat pay (S-118), a net operating loss (A-215) or an accumulation distribution reported on federal Form 4970?
+  - ny_it201.ask.gov_pension: ny_it201.ask.gov_pension (form ny_it201; printed '(question)'; type Bool): input Did you receive a pension or other distribution from a New York State or local government or federal government pension plan that was included in federal adjusted gross income?
+  - ny_it201.ask.us_obligation_interest: ny_it201.ask.us_obligation_interest (form ny_it201; printed '(question)'; type Bool): input Did you include interest from U.S. government bonds or other U.S. government obligations (for example Treasury bills, notes or bonds, or U.S. savings bonds), or dividends from a fund investing in them, in federal income?
+  - ny_it201.ask.pension_exclusion: ny_it201.ask.pension_exclusion (form ny_it201; printed '(question)'; type Bool): input Did you have pension or annuity income, or IRA distributions (periodic or lump-sum), other than from a New York State or local or federal government plan, and were you 59 1/2 or older in 2025 (or receive it as a beneficiary)?
+  - ny_it201.ask.529_owner: ny_it201.ask.529_owner (form ny_it201; printed '(question)'; type Bool): input During 2025, did you, as an account owner, contribute to or withdraw from a New York 529 college savings account, or, as a beneficiary, receive a withdrawal included in federal adjusted gross income?
+  - ny_it201.ask.itemize: ny_it201.ask.itemize (form ny_it201; printed '(question)'; type Bool): input Is your New York itemized deduction (Form IT-196) larger than your New York standard deduction, or are you married filing separately with a spouse who itemizes on their New York return?
+  - ny_it201.ask.resident_credit: ny_it201.ask.resident_credit (form ny_it201; printed '(question)'; type Bool): input Did you have income from sources outside New York State and pay income tax on it to another state, a local government of another state, the District of Columbia or a province of Canada?
+  - ny_it201.ask.other_credits: ny_it201.ask.other_credits (form ny_it201; printed '(question)'; type Bool): input Are you claiming any other New York State nonrefundable or refundable credit on Form IT-201-ATT (for example long-term care insurance, investment, solar energy, farmers' school tax or claim of right)?
+  - ny_it201.ask.other_taxes: ny_it201.ask.other_taxes (form ny_it201; printed '(question)'; type Bool): input Do you owe any other New York State or City tax on Form IT-201-ATT, for example the separate tax on a lump-sum distribution (Form IT-230)?
+  - ny_it201.ask.city_credits: ny_it201.ask.city_credits (form ny_it201; printed '(question)'; type Bool): input Can you claim the New York City unincorporated business tax credit, the New York City accumulation distribution credit, or the part-year resident New York City child and dependent care credit?
+  - ny_it201.ask.mctmt: ny_it201.ask.mctmt (form ny_it201; printed '(question)'; type Bool): input Did you or your spouse have net earnings from self-employment allocated to New York City (MCTD Zone 1) or to Zone 2 of more than $50,000?
+  - ny_it201.ask.owes_use_tax: ny_it201.ask.owes_use_tax (form ny_it201; printed '(question)'; type Bool): input Do you owe New York sales or use tax on purchases made without paying New York tax (for example online, by catalog, or out of state and brought into New York)?
+  - ny_it201.ask.use_tax_st141: ny_it201.ask.use_tax_st141 (form ny_it201; printed '(question)'; type Bool): input Do you owe use tax on an item or service costing $1,000 or more, or on purchases for a business, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?
+  - ny_it201.ask.contributions: ny_it201.ask.contributions (form ny_it201; printed '(question)'; type Bool): input Do you want to make voluntary contributions to the funds listed on Form IT-227?
+  - ny_it201.ask.dependent_care: ny_it201.ask.dependent_care (form ny_it201; printed '(question)'; type Bool): input Would you qualify to claim the federal child and dependent care credit for 2025 (whether or not you claimed it)?
+  - ny_it201.ask.noncustodial: ny_it201.ask.noncustodial (form ny_it201; printed '(question)'; type Bool): input Did you make child support payments payable through a New York State Support Collection Unit?
+  - ny_it201.ask.real_property_credit: ny_it201.ask.real_property_credit (form ny_it201; printed '(question)'; type Bool): input Might you qualify for the New York real property tax credit for homeowners and renters (Form IT-214)? It is limited to households with low income that paid real property taxes or rent; if unsure, read the Form IT-214 instructions before answering.
+  - ny_it201.ask.college_tuition: ny_it201.ask.college_tuition (form ny_it201; printed '(question)'; type Bool): input Did you, your spouse or any dependent pay college tuition expenses during 2025?
+  - ny_it201.ask.other_withholding: ny_it201.ask.other_withholding (form ny_it201; printed '(question)'; type Bool): input Was any New York State, City or Yonkers tax withheld from a pension, annuity or IRA payment (Form 1099-R), unemployment or other government payment (Form 1099-G) or gambling winnings (Form W-2G)?
+  - ny_it201.ask.refund_529: ny_it201.ask.refund_529 (form ny_it201; printed '(question)'; type Bool): input Do you want part of a refund deposited into a New York 529 college savings account (Form IT-195)?
+  - ny_it201.ask.late_penalty: ny_it201.ask.late_penalty (form ny_it201; printed '(question)'; type Bool): input Are you filing late or paying late, so that you owe a late filing or late payment penalty or interest?
+  - ny_it201.ask.prior_agi_high: ny_it201.ask.prior_agi_high (form ny_it201; printed '(question)'; type Bool): input Was your 2024 New York adjusted gross income (on your 2024 return) more than $150,000 ($75,000 if you are married filing separately for 2025)?
+  - ny_it201.ask.abode_part_year: ny_it201.ask.abode_part_year (form ny_it201; printed '(question)'; type Bool): input Did you maintain a permanent place of abode in New York State for only part of 2025 (for sales and use tax purposes)?
+  - ny_it201.ask.prior_full_year: ny_it201.ask.prior_full_year (form ny_it201; printed '(question)'; type Bool): input Did you file a 2024 New York return covering a full 12 months?
+  - ny_it201.ask.est_late: ny_it201.ask.est_late (form ny_it201; printed '(question)'; type Bool): input Was any 2025 New York estimated tax installment paid late, or smaller than one quarter of the year's required payment?
+  - ny_it201.ask.spouse_resident: ny_it201.ask.spouse_resident (form ny_it201; printed '(question)'; type Bool): input On your joint return, was your spouse also a full-year New York State and New York City resident?
+  - ny_it201.ask.prior_year_tax: ny_it201.ask.prior_year_tax (form ny_it201; printed '(question)'; type NonNegDollars): input What was your 2024 New York State and City income tax (the tax shown on your 2024 return, based on a 12-month return)?
+  - ny_it201.gate.part_year_state: ny_it201.gate.part_year_state (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.part_year_city: ny_it201.gate.part_year_city (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.spouse_nonresident: ny_it201.gate.spouse_nonresident (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.special_accrual: ny_it201.gate.special_accrual (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.yonkers: ny_it201.gate.yonkers (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.special_code: ny_it201.gate.special_code (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.decedent: ny_it201.gate.decedent (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.item_c: ny_it201.item_c (form ny_it201; printed 'C'; type Bool)
+  - ny_it201.item_h_count: ny_it201.item_h_count (form ny_it201; printed 'H (count)'; type Count)
+  - ny_it201.line1: ny_it201.line1 (form ny_it201; printed '1'; type NonNegDollars)
+  - ny_it201.line2: ny_it201.line2 (form ny_it201; printed '2'; type Dollars)
+  - ny_it201.line3: ny_it201.line3 (form ny_it201; printed '3'; type NonNegDollars)
+  - ny_it201.line4: ny_it201.line4 (form ny_it201; printed '4'; type NonNegDollars)
+  - ny_it201.line5: ny_it201.line5 (form ny_it201; printed '5'; type NonNegDollars)
+  - ny_it201.line6: ny_it201.line6 (form ny_it201; printed '6'; type Dollars)
+  - ny_it201.line7: ny_it201.line7 (form ny_it201; printed '7'; type Dollars)
+  - ny_it201.line8: ny_it201.line8 (form ny_it201; printed '8'; type NonNegDollars)
+  - ny_it201.line9: ny_it201.line9 (form ny_it201; printed '9'; type NonNegDollars)
+  - ny_it201.line10: ny_it201.line10 (form ny_it201; printed '10'; type NonNegDollars)
+  - ny_it201.line11: ny_it201.line11 (form ny_it201; printed '11'; type NonNegDollars)
+  - ny_it201.line12: ny_it201.line12 (form ny_it201; printed '12'; type NonNegDollars)
+  - ny_it201.line13: ny_it201.line13 (form ny_it201; printed '13'; type NonNegDollars)
+  - ny_it201.line14: ny_it201.line14 (form ny_it201; printed '14'; type NonNegDollars)
+  - ny_it201.line15: ny_it201.line15 (form ny_it201; printed '15'; type NonNegDollars)
+  - ny_it201.line16: ny_it201.line16 (form ny_it201; printed '16'; type Dollars)
+  - ny_it201.line17: ny_it201.line17 (form ny_it201; printed '17'; type Dollars)
+  - ny_it201.line18: ny_it201.line18 (form ny_it201; printed '18'; type NonNegDollars)
+  - ny_it201.line19: ny_it201.line19 (form ny_it201; printed '19'; type Dollars)
+  - ny_it201.fagi_rounded: ny_it201.fagi_rounded (form ny_it201; printed '(helper)'; type Dollars)
+  - ny_it201.line19_agrees: ny_it201.line19_agrees (form ny_it201; printed '(check)'; type Bool)
+  - ny_it201.gate.line20: ny_it201.gate.line20 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line20: ny_it201.line20 (form ny_it201; printed '20'; type NonNegDollars)
+  - ny_it201.gate.line21: ny_it201.gate.line21 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line21: ny_it201.line21 (form ny_it201; printed '21'; type NonNegDollars)
+  - ny_it201.gate.line22: ny_it201.gate.line22 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line22: ny_it201.line22 (form ny_it201; printed '22'; type NonNegDollars)
+  - ny_it201.gate.it225: ny_it201.gate.it225 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line23: ny_it201.line23 (form ny_it201; printed '23'; type NonNegDollars)
+  - ny_it201.line24: ny_it201.line24 (form ny_it201; printed '24'; type Dollars)
+  - ny_it201.gate.line25: ny_it201.gate.line25 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line25: ny_it201.line25 (form ny_it201; printed '25'; type NonNegDollars)
+  - ny_it201.gate.line26: ny_it201.gate.line26 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line26: ny_it201.line26 (form ny_it201; printed '26'; type NonNegDollars)
+  - ny_it201.line27: ny_it201.line27 (form ny_it201; printed '27'; type Dollars)
+  - ny_it201.gate.line28: ny_it201.gate.line28 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line28: ny_it201.line28 (form ny_it201; printed '28'; type NonNegDollars)
+  - ny_it201.gate.line29: ny_it201.gate.line29 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line29: ny_it201.line29 (form ny_it201; printed '29'; type NonNegDollars)
+  - ny_it201.gate.line30: ny_it201.gate.line30 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line30: ny_it201.line30 (form ny_it201; printed '30'; type NonNegDollars)
+  - ny_it201.line31: ny_it201.line31 (form ny_it201; printed '31'; type NonNegDollars)
+  - ny_it201.line32: ny_it201.line32 (form ny_it201; printed '32'; type Dollars)
+  - ny_it201.line33: ny_it201.line33 (form ny_it201; printed '33'; type Dollars)
+  - ny_it201.gate.itemize: ny_it201.gate.itemize (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.dependent_single: ny_it201.dependent_single (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.std_deduction: ny_it201.std_deduction (form ny_it201; printed '(table)'; type NonNegDollars)
+  - ny_it201.std_deduction_dependent: ny_it201.std_deduction_dependent (form ny_it201; printed '(table)'; type NonNegDollars)
+  - ny_it201.line34: ny_it201.line34 (form ny_it201; printed '34'; type NonNegDollars)
+  - ny_it201.line35: ny_it201.line35 (form ny_it201; printed '35'; type NonNegDollars)
+  - ny_it201.exemption: ny_it201.exemption (form ny_it201; printed '(helper)'; type NonNegDollars)
+  - ny_it201.line36: ny_it201.line36 (form ny_it201; printed '36'; type NonNegDollars)
+  - ny_it201.line37: ny_it201.line37 (form ny_it201; printed '37'; type NonNegDollars)
+  - ny_it201.line38: ny_it201.line38 (form ny_it201; printed '38'; type NonNegDollars)
+  - ny_it201.agi_table_range: ny_it201.agi_table_range (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.ti_table_range: ny_it201.ti_table_range (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.tax_table: ny_it201.tax_table (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tax_schedule: ny_it201.tax_schedule (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tax_low: ny_it201.tax_low (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w1: ny_it201.tcw.w1 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w7: ny_it201.tcw.w7 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w12: ny_it201.tcw.w12 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w2: ny_it201.tcw.w2 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w3: ny_it201.tcw.w3 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w4: ny_it201.tcw.w4 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w5: ny_it201.tcw.w5 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w8: ny_it201.tcw.w8 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w9: ny_it201.tcw.w9 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w10: ny_it201.tcw.w10 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w13: ny_it201.tcw.w13 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w14: ny_it201.tcw.w14 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.w15: ny_it201.tcw.w15 (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.top: ny_it201.tcw.top (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.mfj: ny_it201.tcw.mfj (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.single: ny_it201.tcw.single (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.hoh: ny_it201.tcw.hoh (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.tcw.by_status: ny_it201.tcw.by_status (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.agi_top: ny_it201.agi_top (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.tax_high: ny_it201.tax_high (form ny_it201; printed '(39)'; type NonNegDollars)
+  - ny_it201.line39: ny_it201.line39 (form ny_it201; printed '39'; type NonNegDollars)
+  - ny_it201.hh_agi: ny_it201.hh_agi (form ny_it201; printed '(Note 1)'; type NonNegDollars)
+  - ny_it201.one: ny_it201.one (form ny_it201; printed '(helper)'; type Count)
+  - ny_it201.spouse_count: ny_it201.spouse_count (form ny_it201; printed '(helper)'; type Count)
+  - ny_it201.hh_people: ny_it201.hh_people (form ny_it201; printed '(column)'; type Count)
+  - ny_it201.hh_state_p1: ny_it201.hh_state_p1 (form ny_it201; printed '(table 2, column 1)'; type NonNegDollars)
+  - ny_it201.hh_city_p1: ny_it201.hh_city_p1 (form ny_it201; printed '(table 5, column 1)'; type NonNegDollars)
+  - ny_it201.hh_state_p2: ny_it201.hh_state_p2 (form ny_it201; printed '(table 2, column 2)'; type NonNegDollars)
+  - ny_it201.hh_city_p2: ny_it201.hh_city_p2 (form ny_it201; printed '(table 5, column 2)'; type NonNegDollars)
+  - ny_it201.hh_state_p3: ny_it201.hh_state_p3 (form ny_it201; printed '(table 2, column 3)'; type NonNegDollars)
+  - ny_it201.hh_city_p3: ny_it201.hh_city_p3 (form ny_it201; printed '(table 5, column 3)'; type NonNegDollars)
+  - ny_it201.hh_state_p4: ny_it201.hh_state_p4 (form ny_it201; printed '(table 2, column 4)'; type NonNegDollars)
+  - ny_it201.hh_city_p4: ny_it201.hh_city_p4 (form ny_it201; printed '(table 5, column 4)'; type NonNegDollars)
+  - ny_it201.hh_state_p5: ny_it201.hh_state_p5 (form ny_it201; printed '(table 2, column 5)'; type NonNegDollars)
+  - ny_it201.hh_city_p5: ny_it201.hh_city_p5 (form ny_it201; printed '(table 5, column 5)'; type NonNegDollars)
+  - ny_it201.hh_state_p6: ny_it201.hh_state_p6 (form ny_it201; printed '(table 2, column 6)'; type NonNegDollars)
+  - ny_it201.hh_city_p6: ny_it201.hh_city_p6 (form ny_it201; printed '(table 5, column 6)'; type NonNegDollars)
+  - ny_it201.hh_state_p7: ny_it201.hh_state_p7 (form ny_it201; printed '(table 2, column 7)'; type NonNegDollars)
+  - ny_it201.hh_city_p7: ny_it201.hh_city_p7 (form ny_it201; printed '(table 5, column 7)'; type NonNegDollars)
+  - ny_it201.hh_state_t2: ny_it201.hh_state_t2 (form ny_it201; printed '(table 2)'; type NonNegDollars)
+  - ny_it201.hh_city_t5: ny_it201.hh_city_t5 (form ny_it201; printed '(table 5)'; type NonNegDollars)
+  - ny_it201.hh_state_t1: ny_it201.hh_state_t1 (form ny_it201; printed '(table 1)'; type NonNegDollars)
+  - ny_it201.hh_city_t4: ny_it201.hh_city_t4 (form ny_it201; printed '(table 4)'; type NonNegDollars)
+  - ny_it201.zero: ny_it201.zero (form ny_it201; printed '(helper)'; type NonNegDollars)
+  - ny_it201.hh_state_in_range: ny_it201.hh_state_in_range (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.hh_state_mfs: ny_it201.gate.hh_state_mfs (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.hh_state_over7: ny_it201.gate.hh_state_over7 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.hh_state_by_status: ny_it201.hh_state_by_status (form ny_it201; printed '(40)'; type NonNegDollars)
+  - ny_it201.hh_city_in_range: ny_it201.hh_city_in_range (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.hh_city_mfs: ny_it201.gate.hh_city_mfs (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.hh_city_over7: ny_it201.gate.hh_city_over7 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.hh_city_by_status: ny_it201.hh_city_by_status (form ny_it201; printed '(48)'; type NonNegDollars)
+  - ny_it201.line40: ny_it201.line40 (form ny_it201; printed '40'; type NonNegDollars)
+  - ny_it201.gate.resident_credit: ny_it201.gate.resident_credit (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line41: ny_it201.line41 (form ny_it201; printed '41'; type NonNegDollars)
+  - ny_it201.gate.other_credits: ny_it201.gate.other_credits (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line42: ny_it201.line42 (form ny_it201; printed '42'; type NonNegDollars)
+  - ny_it201.line43: ny_it201.line43 (form ny_it201; printed '43'; type NonNegDollars)
+  - ny_it201.line44: ny_it201.line44 (form ny_it201; printed '44'; type NonNegDollars)
+  - ny_it201.gate.other_taxes: ny_it201.gate.other_taxes (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line45: ny_it201.line45 (form ny_it201; printed '45'; type NonNegDollars)
+  - ny_it201.line46: ny_it201.line46 (form ny_it201; printed '46'; type NonNegDollars)
+  - ny_it201.line47: ny_it201.line47 (form ny_it201; printed '47'; type NonNegDollars)
+  - ny_it201.city_table_range: ny_it201.city_table_range (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.city_tax_table: ny_it201.city_tax_table (form ny_it201; printed '(47a)'; type NonNegDollars)
+  - ny_it201.city_tax_schedule: ny_it201.city_tax_schedule (form ny_it201; printed '(47a)'; type NonNegDollars)
+  - ny_it201.line47a: ny_it201.line47a (form ny_it201; printed '47a'; type NonNegDollars)
+  - ny_it201.line48: ny_it201.line48 (form ny_it201; printed '48'; type NonNegDollars)
+  - ny_it201.line49: ny_it201.line49 (form ny_it201; printed '49'; type NonNegDollars)
+  - ny_it201.line50: ny_it201.line50 (form ny_it201; printed '50'; type NonNegDollars)
+  - ny_it201.line51: ny_it201.line51 (form ny_it201; printed '51'; type NonNegDollars)
+  - ny_it201.line52: ny_it201.line52 (form ny_it201; printed '52'; type NonNegDollars)
+  - ny_it201.gate.city_credits: ny_it201.gate.city_credits (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line53: ny_it201.line53 (form ny_it201; printed '53'; type NonNegDollars)
+  - ny_it201.line54: ny_it201.line54 (form ny_it201; printed '54'; type NonNegDollars)
+  - ny_it201.gate.mctmt: ny_it201.gate.mctmt (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line54a: ny_it201.line54a (form ny_it201; printed '54a'; type NonNegDollars)
+  - ny_it201.line54b: ny_it201.line54b (form ny_it201; printed '54b'; type NonNegDollars)
+  - ny_it201.line54c: ny_it201.line54c (form ny_it201; printed '54c'; type NonNegDollars)
+  - ny_it201.line54d: ny_it201.line54d (form ny_it201; printed '54d'; type NonNegDollars)
+  - ny_it201.line54e: ny_it201.line54e (form ny_it201; printed '54e'; type NonNegDollars)
+  - ny_it201.line55: ny_it201.line55 (form ny_it201; printed '55'; type NonNegDollars)
+  - ny_it201.line56: ny_it201.line56 (form ny_it201; printed '56'; type NonNegDollars)
+  - ny_it201.line57: ny_it201.line57 (form ny_it201; printed '57'; type NonNegDollars)
+  - ny_it201.line58: ny_it201.line58 (form ny_it201; printed '58'; type NonNegDollars)
+  - ny_it201.sut.b1: ny_it201.sut.b1 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b2: ny_it201.sut.b2 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b3: ny_it201.sut.b3 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b4: ny_it201.sut.b4 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b5: ny_it201.sut.b5 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b6: ny_it201.sut.b6 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.b7: ny_it201.sut.b7 (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.top_product: ny_it201.sut.top_product (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.cap: ny_it201.sut.cap (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.top: ny_it201.sut.top (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.sut.chart: ny_it201.sut.chart (form ny_it201; printed '(chart)'; type NonNegDollars)
+  - ny_it201.gate.use_tax_abode: ny_it201.gate.use_tax_abode (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.gate.use_tax_st141: ny_it201.gate.use_tax_st141 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line59: ny_it201.line59 (form ny_it201; printed '59'; type NonNegDollars)
+  - ny_it201.zero_sut: ny_it201.zero_sut (form ny_it201; printed '(helper)'; type NonNegDollars)
+  - ny_it201.gate.contributions: ny_it201.gate.contributions (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line60: ny_it201.line60 (form ny_it201; printed '60'; type NonNegDollars)
+  - ny_it201.line61: ny_it201.line61 (form ny_it201; printed '61'; type NonNegDollars)
+  - ny_it201.line62: ny_it201.line62 (form ny_it201; printed '62'; type NonNegDollars)
+  - ny_it201.under17_count: ny_it201.under17_count (form ny_it201; printed '(helper)'; type Count)
+  - ny_it201.gate.child_credit: ny_it201.gate.child_credit (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line63: ny_it201.line63 (form ny_it201; printed '63'; type NonNegDollars)
+  - ny_it201.gate.dependent_care: ny_it201.gate.dependent_care (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line64: ny_it201.line64 (form ny_it201; printed '64'; type NonNegDollars)
+  - ny_it201.gate.eic: ny_it201.gate.eic (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line65: ny_it201.line65 (form ny_it201; printed '65'; type NonNegDollars)
+  - ny_it201.gate.noncustodial: ny_it201.gate.noncustodial (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line66: ny_it201.line66 (form ny_it201; printed '66'; type NonNegDollars)
+  - ny_it201.gate.real_property: ny_it201.gate.real_property (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line67: ny_it201.line67 (form ny_it201; printed '67'; type NonNegDollars)
+  - ny_it201.gate.college_tuition: ny_it201.gate.college_tuition (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line68: ny_it201.line68 (form ny_it201; printed '68'; type NonNegDollars)
+  - ny_it201.stc_income: ny_it201.stc_income (form ny_it201; printed '(69)'; type Dollars)
+  - ny_it201.stc_fixed_eligible: ny_it201.stc_fixed_eligible (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.stc_fixed_amount: ny_it201.stc_fixed_amount (form ny_it201; printed '(69)'; type NonNegDollars)
+  - ny_it201.line69: ny_it201.line69 (form ny_it201; printed '69'; type NonNegDollars)
+  - ny_it201.zero_stc: ny_it201.zero_stc (form ny_it201; printed '(helper)'; type NonNegDollars)
+  - ny_it201.gate.stc_rr_income: ny_it201.gate.stc_rr_income (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.stc_rr_low: ny_it201.stc_rr_low (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.stc_rr_excess: ny_it201.stc_rr_excess (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.stc_rr_excess_product: ny_it201.stc_rr_excess_product (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.stc_rr_base: ny_it201.stc_rr_base (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.stc_rr_high: ny_it201.stc_rr_high (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.stc_rr_low_band: ny_it201.stc_rr_low_band (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.stc_rr: ny_it201.stc_rr (form ny_it201; printed '(69a)'; type NonNegDollars)
+  - ny_it201.line69a: ny_it201.line69a (form ny_it201; printed '69a'; type NonNegDollars)
+  - ny_it201.line70: ny_it201.line70 (form ny_it201; printed '70'; type NonNegDollars)
+  - ny_it201.gate.it270: ny_it201.gate.it270 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line70a: ny_it201.line70a (form ny_it201; printed '70a'; type NonNegDollars)
+  - ny_it201.line71: ny_it201.line71 (form ny_it201; printed '71'; type NonNegDollars)
+  - ny_it201.gate.other_withholding: ny_it201.gate.other_withholding (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line72: ny_it201.line72 (form ny_it201; printed '72'; type NonNegDollars)
+  - ny_it201.line73: ny_it201.line73 (form ny_it201; printed '73'; type NonNegDollars)
+  - ny_it201.line74: ny_it201.line74 (form ny_it201; printed '74'; type NonNegDollars)
+  - ny_it201.line75: ny_it201.line75 (form ny_it201; printed '75'; type NonNegDollars): input The total of your (and, on a joint return, your spouse's) 2025 New York State, New York City, Yonkers and MCTMT estimated tax payments (including the last installment even if paid in 2026), any 2024 overpayment applied to 2025 estimated tax (as adjusted by the Tax Department), any estimated tax allocated to you by an estate or trust, and any amount paid with Form IT-370; do not include New York City unincorporated business tax payments
+  - ny_it201.line76: ny_it201.line76 (form ny_it201; printed '76'; type NonNegDollars)
+  - ny_it201.tax_due: ny_it201.tax_due (form ny_it201; printed '(80)'; type NonNegDollars)
+  - ny_it201.prepayments: ny_it201.prepayments (form ny_it201; printed '(81)'; type NonNegDollars)
+  - ny_it201.safe_harbor_100: ny_it201.safe_harbor_100 (form ny_it201; printed '(81)'; type NonNegDollars)
+  - ny_it201.safe_harbor_110: ny_it201.safe_harbor_110 (form ny_it201; printed '(81)'; type NonNegDollars)
+  - ny_it201.safe_harbor: ny_it201.safe_harbor (form ny_it201; printed '(81)'; type NonNegDollars)
+  - ny_it201.gate.estimated_penalty: ny_it201.gate.estimated_penalty (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line81: ny_it201.line81 (form ny_it201; printed '81'; type NonNegDollars)
+  - ny_it201.gate.late: ny_it201.gate.late (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line82: ny_it201.line82 (form ny_it201; printed '82'; type NonNegDollars)
+  - ny_it201.overpaid_before_penalty: ny_it201.overpaid_before_penalty (form ny_it201; printed '(77)'; type NonNegDollars)
+  - ny_it201.line77: ny_it201.line77 (form ny_it201; printed '77'; type NonNegDollars)
+  - ny_it201.line79: ny_it201.line79 (form ny_it201; printed '79'; type NonNegDollars): input How much of your overpayment (line 77) do you want applied to your 2026 New York estimated tax? (0 for none)
+  - ny_it201.gate.line79_over: ny_it201.gate.line79_over (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line78: ny_it201.line78 (form ny_it201; printed '78'; type NonNegDollars)
+  - ny_it201.gate.refund_529: ny_it201.gate.refund_529 (form ny_it201; printed '(gate)'; type Bool)
+  - ny_it201.line78a: ny_it201.line78a (form ny_it201; printed '78a'; type NonNegDollars)
+  - ny_it201.line78b: ny_it201.line78b (form ny_it201; printed '78b'; type NonNegDollars)
+  - ny_it201.line80: ny_it201.line80 (form ny_it201; printed '80'; type NonNegDollars)
+  - agi: agi (form ny_tcw_first; printed '1'; type Dollars): input Bound by the calling line (Form IT-201 line 33).
+  - ti: ti (form ny_tcw_first; printed '2'; type NonNegDollars): input Bound by the calling line (Form IT-201 line 38).
+  - start: start (form ny_tcw; printed '(6)'; type NonNegDollars): input Bound by the calling line (the worksheet's printed amount, ny.tcw.<group>.w<N>.start).
+  - line3: line3 (form ny_tcw_first; printed '3'; type NonNegDollars)
+  - recapture: recapture (form ny_tcw; printed '4'; type NonNegDollars): input Bound by the calling line (the worksheet's printed Recapture Base amount, ny.tcw.<group>.w<N>.recapture).
+  - incremental: incremental (form ny_tcw; printed '5'; type NonNegDollars): input Bound by the calling line (the worksheet's printed Incremental Benefit amount, ny.tcw.<group>.w<N>.incremental).
+  - line6: line6 (form ny_tcw_first; printed '6'; type NonNegDollars)
+  - phase: phase (form ny_tcw; printed '(7)'; type NonNegDollars)
+  - line7: line7 (form ny_tcw; printed '7'; type NonNegDollars)
+  - hundred: hundred (form ny_tcw_first; printed '(scale)'; type Count)
+  - line9_scaled: line9_scaled (form ny_tcw; printed '(scale)'; type NonNegDollars)
+  - line9_exact: line9_exact (form ny_tcw; printed '8, 9'; type NonNegDollars)
+  - line9: line9 (form ny_tcw; printed '9'; type NonNegDollars)
+  - rate: rate (form ny_tcw_first; printed '(3)'; type Rate): input Bound by the calling line (ny.tcw.first.rate or ny.tcw.first.rate6).
+  - stop: stop (form ny_tcw_first; printed '(3, Stop)'; type Bool)
+  - line4: line4 (form ny_tcw_first; printed '4'; type NonNegDollars)
+  - line5: line5 (form ny_tcw_first; printed '5'; type NonNegDollars)
+  - line8_scaled: line8_scaled (form ny_tcw_first; printed '(scale)'; type NonNegDollars)
+  - line8_exact: line8_exact (form ny_tcw_first; printed '7, 8'; type NonNegDollars)
+  - line8: line8 (form ny_tcw_first; printed '8'; type NonNegDollars)
+  - line9_phased: line9_phased (form ny_tcw_first; printed '9'; type NonNegDollars)
+
+In this New York request the catalog above lists a federal form only by the federal lines the
+New York text names, by form and line or by the line's printed label (or whole, where a line of this
+document cites that federal form's own pages); a federal form the text names without naming a line,
+and the federal definitions, are not listed.
+
+# Output
+
+Keep the exact declared type on every requested result id. A mathematically nonnegative result
+may still have a published Dollars interface; do not replace it with NonNegDollars. Before
+returning, check that each local computed reference is defined in this reply and each foreign
+reference is in the supplied catalog. These are syntax/interface requirements, not tax formulas.
+
+Return ONLY a YAML document of the form
+
+lines:
+  - id: <exact id from the required-line lists above>
+    printed: "<printed>"
+    label: "<the IRS wording>"
+    type: <Dollars | NonNegDollars | Rate | Count | Bool | Enum(name)>
+    expr: <one atom>
+    refuses: [<screening input id>, ...]   # optional
+    shown_when: <Bool line id of this document>   # required where the IRS text makes the line's display conditional
+  - ...
+
+plus any helper lines you need (printed: "(helper)", ids "ny_rs.h_<name>"). No prose before
+or after the YAML. Where the IRS text leaves a point genuinely open, choose a reading and add a
+`note:` field on that line saying what was open and what you chose.
+
+`shown_when` is required on every printed line whose display the IRS text makes conditional
+(the form or worksheet shows the line, or an amount on it, for some returns or entries only): give the
+Bool line of this document that is true exactly when the line is shown. Leave it out only on a line
+the IRS text always shows. The data-model table above calls the field optional because most lines are
+always shown, not because it may be omitted where the text conditions a line.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== ny_it201i-html (Web edition of Form IT-201-I (2025) ('2025 Form IT-201-I, Instructions for Form IT-201'); page 'Updated: July 27, 2026'. Every number of the PDF edition occurs in it and every word of every PDF page bar the six excepted pages (check_extraction.py --jurisdiction ny)), the sections cited, of a single web page =====
+----- lines 64–66 of 2557 -----
+Instructions for Form IT-201 Full-Year Resident Income Tax Return
+New York State • New York City • Yonkers • MCTMT
+(including instructions for Forms IT-195 and IT-201-ATT)
+----- lines 1852–2057 of 2557 -----
+New York State tax rate schedule
+If your New York adjusted gross income amount on Form IT-201, line 33, is more than $107,650, see Tax computation – New York adjusted gross income of more than $107,650 below to calculate your New York State tax.
+Married filing jointly and qualifying surviving spouse—filing status ② and ⑤
+If line 38 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$17,150 |
+|
+|
+4% |
+of line 38 |
+|
+17,150 |
+23,600 |
+$686 |
+plus |
+4.5% |
+of the excess over |
+$17,150 |
+23,600 |
+27,900 |
+976 |
+plus |
+5.25% |
+of the excess over |
+23,600 |
+27,900 |
+161,550 |
+1,202 |
+plus |
+5.5% |
+of the excess over |
+27,900 |
+161,550 |
+323,200 |
+8,553 |
+plus |
+6% |
+of the excess over |
+161,550 |
+323,200 |
+2,155,350 |
+18,252 |
+plus |
+6.85% |
+of the excess over |
+323,200 |
+2,155,350 |
+5,000,000 |
+143,754 |
+plus |
+9.65% |
+of the excess over |
+2,155,350 |
+5,000,000 |
+25,000,000 |
+418,263 |
+plus |
+10.3% |
+of the excess over |
+5,000,000 |
+25,000,000 |
+---- |
+2,478,263 |
+plus |
+10.9% |
+of the excess over |
+25,000,000 |
+Single and married filing separately—filing status ① and ③
+If line 38 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$8,500 |
+|
+|
+4% |
+of line 38 |
+|
+8,500 |
+11,700 |
+$340 |
+plus |
+4.5% |
+of the excess over |
+$8,500 |
+11,700 |
+13,900 |
+484 |
+plus |
+5.25% |
+of the excess over |
+11,700 |
+13,900 |
+80,650 |
+600 |
+plus |
+5.5% |
+of the excess over |
+13,900 |
+80,650 |
+215,400 |
+4,271 |
+plus |
+6% |
+of the excess over |
+80,650 |
+215,400 |
+1,077,550 |
+12,356 |
+plus |
+6.85% |
+of the excess over |
+215,400 |
+1,077,550 |
+5,000,000 |
+71,413 |
+plus |
+9.65% |
+of the excess over |
+1,077,550 |
+5,000,000 |
+25,000,000 |
+449,929 |
+plus |
+10.3% |
+of the excess over |
+5,000,000 |
+25,000,000 |
+---- |
+2,509,929 |
+plus |
+10.9% |
+of the excess over |
+25,000,000 |
+Head of household—filing status ④
+If line 38 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$12,800 |
+|
+|
+4% |
+of line 38 |
+|
+12,800 |
+17,650 |
+$512 |
+plus |
+4.5% |
+of the excess over |
+$12,800 |
+17,650 |
+20,900 |
+730 |
+plus |
+5.25% |
+of the excess over |
+17,650 |
+20,900 |
+107,650 |
+901 |
+plus |
+5.5% |
+of the excess over |
+20,900 |
+107,650 |
+269,300 |
+5,672 |
+plus |
+6% |
+of the excess over |
+107,650 |
+269,300 |
+1,616,450 |
+15,371 |
+plus |
+6.85% |
+of the excess over |
+269,300 |
+1,616,450 |
+5,000,000 |
+107,651 |
+plus |
+9.65% |
+of the excess over |
+1,616,450 |
+5,000,000 |
+25,000,000 |
+434,163 |
+plus |
+10.3% |
+of the excess over |
+5,000,000 |
+25,000,000 |
+---- |
+2,494,163 |
+plus |
+10.9% |
+of the excess over |
+25,000,000 |
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 4 of 41, in reading order =====
+Page 4 of 41 IT-201-I (2025)
+for purposes of taxation, any of the following (regardless of the date they married): • the residence or domicile of the servicemember • the residence or domicile of the spouse • the permanent duty station of the servicemember
+Note: To make an election as described above, see Item G, Codes M4 through M9.
+Step 1: Complete the taxpayer information section
+Name and address
+Write the following in the spaces provided: • Name: Your first name, middle initial, and last name. If you are married and filing a joint return, enter both spouses’ names. • Mailing address: Your mailing address (where you want to receive your mail) can be the same as, or different from, your permanent home address (where you actually live). Enter your current mailing address where you want us to send your refund, if requested, and any correspondence related to your return. PO Box or street address, city, state, ZIP code, and country. Note: Do not abbreviate the country name.
+Foreign addresses
+Enter the information in the following order: • city, • abbreviation for the province or state, • postal code (follow the country’s practice), and • country (do not abbreviate the country name).
+Taxpayer’s permanent home address
+• If your mailing address is different from your permanent home address (for instance, you use a PO Box), enter your permanent home address. Your permanent home address is the address of the dwelling place in New York State where you actually lived as of December 31, 2025, whether you or your spouse owned or rented it. • If you use a paid preparer and you use the preparer’s address as your mailing address, enter the address of your permanent home in the space provided. • If you are a permanent resident of a nursing home, enter the nursing home address. • If you are in the armed forces and your permanent home was in New York State when you entered the military, enter your New York permanent home address regardless of where you are stationed. • If you are married and maintain separate New York State residences and are filing separate New York State returns, enter the address of your own residence as your permanent home address. • If you moved after December 31, 2025, enter your permanent home address as of December 31, 2025, not your current home address. Enter your new home address in the mailing address area if you want your refund and other correspondence sent there.
+Dates of birth and Social Security numbers
+Enter your date of birth and entire Social Security number, and those of your spouse (if applicable).
+New York State county of residence
+Enter the county in New York State where you lived as of December 31, 2025. If you lived in New York City, use one of the following county names:
+If you lived in
+enter
+Bronx
+Bronx
+Brooklyn
+Kings
+Manhattan
+New York
+Queens
+Queens
+Staten Island
+Richmond
+School district name and code number
+Enter the name and code number of the school district where you live. A detailed list of the school district names and code numbers by county is available on our website at www.tax.ny.gov (search: school district). This is the public school district where you were a resident on December 31, 2025. It may not be the same as the district where your children attend school.
+You must enter your school district name and code number even if: • you were absent from the school district temporarily, • the school your children attended was not in your school district, or • you had no children attending school.
+Decedent information
+• If the taxpayer whose name is listed first on the return died after December 31, 2024, and before you filed your return, enter the date of death in the box labeled Taxpayer’s date of death, in month, day, and year (four-digits) order. • If the taxpayer whose name is listed second died after December 31, 2024, and before you filed your return, enter the date of death in the box labeled Spouse’s date of death.
+For more information, see Deceased taxpayers.
+In addition, you must make the appropriate entry at Item G if you qualify for a 90-day extension of time to file your return because your spouse died within 30 days before the due date of your return. For more information, see When to file/Important dates.
+Step 2: Select your filing status and complete items B through H
+Item A
+In most cases, you must use the same filing status you used on your federal return. If you did not have to file a federal return, use the filing status you would have used if you had filed.
+Exceptions The only exceptions are for certain married couples filing a joint federal return in the following situations: • One spouse is a New York State resident and the other is a nonresident or part-year resident. In this case, you must either: – file separate New York returns using filing status ; or – file jointly, as if you both were New York State residents, using filing status .
+

@@ -1,0 +1,127 @@
+lines:
+  - id: s8812.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s8812.h_taking_eic
+    printed: "(helper)"
+    label: "Are you taking the EIC on Form 1040 or 1040-SR, line 27a?"
+    type: Bool
+    expr: {op: test, gt: [f1040.line27a, {const: 0}]}
+    note: "Read 'are taking the EIC on line 27a' as Form 1040 line 27a is more than zero."
+  - id: s8812.h_completed_wsb
+    printed: "(helper)"
+    label: "Did you complete Worksheet B, relating to the EIC, in your Instructions for Form 1040?"
+    type: Bool
+    expr: {op: test, eq: [eic.self_employed, {const: true}]}
+    note: "Worksheet B in the EIC instructions is completed by filers with self-employment income. This line reads eic.self_employed as that condition."
+  - id: s8812.h_eic_wsb
+    printed: "(helper)"
+    label: "Taking the EIC and completed Worksheet B"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s8812.h_taking_eic, {const: true}]}
+        - {op: test, eq: [s8812.h_completed_wsb, {const: true}]}
+  - id: s8812.h_eic_no_wsb
+    printed: "(helper)"
+    label: "Taking the EIC and did not complete Worksheet B"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s8812.h_taking_eic, {const: true}]}
+        - {op: test, eq: [s8812.h_completed_wsb, {const: false}]}
+  - id: s8812.h_eiw1a
+    printed: "(helper)"
+    label: "EIW 1a. Enter the amount from line 1z of Form 1040, 1040-SR, or 1040-NR"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+  - id: s8812.h_eiw2b_sc
+    printed: "(helper)"
+    label: "EIW 2b (part). Net profit or (loss) from Schedule C, line 31"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sc_total
+      where: {op: test, eq: [person.has_sc, {const: true}]}
+  - id: s8812.h_eiw2b_k1
+    printed: "(helper)"
+    label: "EIW 2b (part). Schedule K-1 (Form 1065), box 14, code A (other than farming)"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.k1p_total_se_earnings}
+    note: "The reduction of Schedule K-1 amounts described in the Partner's Instructions is taken as already reflected in person.k1p_total_se_earnings. Farm amounts (line 2c and 2d) and the optional methods are outside scope (scope.farm, person.se_screen). Statutory employee income (line 2a) is outside scope (scope.w2_marks), so line 2a is treated as zero."
+  - id: s8812.h_eiw2b
+    printed: "(helper)"
+    label: "EIW 2b. Enter any net profit or (loss) from Schedule C, line 31, and Schedule K-1 (Form 1065), box 14, code A (other than farming)"
+    type: Dollars
+    expr: {op: sum, of: [s8812.h_eiw2b_sc, s8812.h_eiw2b_k1]}
+  - id: s8812.h_eiw3
+    printed: "(helper)"
+    label: "EIW 3. Combine lines 1a, 1b, 2a, 2b, and 2e"
+    type: Dollars
+    expr: {op: sum, of: [s8812.h_eiw1a, s8812.h_eiw2b]}
+    refuses: [s8812.combat_pay]
+    note: "Line 1b (nontaxable combat pay) has no amount input in this slice, so returns with combat pay are refused. Lines 2a and 2e are zero within scope."
+  - id: s8812.h_eiw3_stop
+    printed: "(helper)"
+    label: "EIW 3. If zero or less, stop"
+    type: Bool
+    expr: {op: test, le: [s8812.h_eiw3, {const: 0}]}
+  - id: s8812.h_eiw4
+    printed: "(helper)"
+    label: "EIW 4. Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, that you do not choose to include in earned income"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.mw_not_earned}
+  - id: s8812.h_eiw5
+    printed: "(helper)"
+    label: "EIW 5. Enter the amount from Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr: {op: copy, from: s1.line15}
+  - id: s8812.h_eiw6
+    printed: "(helper)"
+    label: "EIW 6. Add lines 4 and 5"
+    type: NonNegDollars
+    expr: {op: sum, of: [s8812.h_eiw4, s8812.h_eiw5]}
+  - id: s8812.h_eiw7
+    printed: "(helper)"
+    label: "EIW 7. Subtract line 6 from line 3"
+    type: Dollars
+    expr: {op: subtract, from: s8812.h_eiw3, take: s8812.h_eiw6}
+  - id: s8812.h_eiw_result
+    printed: "(helper)"
+    label: "Earned income from the Earned Income Worksheet (-0- if line 3 is zero or less)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s8812.h_eiw3_stop, {const: true}]}
+          then: s8812.h_zero
+        - guard: {op: test, eq: [s8812.h_eiw3_stop, {const: false}]}
+          then: s8812.h_eiw7
+  - id: s8812.line18a
+    printed: "18a"
+    label: "Earned income (see instructions)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s8812.h_eic_wsb, {const: true}]}
+          then: eic.wsb_4b
+        - guard: {op: test, eq: [s8812.h_eic_no_wsb, {const: true}]}
+          then: eic.earned_income
+        - guard: {op: test, eq: [s8812.h_taking_eic, {const: false}]}
+          then: s8812.h_eiw_result
+    refuses: [s8812.combat_pay]
+    note: "This follows the Earned Income Chart. The optional-method row is outside scope (person.se_screen). Adding nontaxable combat pay is refused, since there is no amount input. The clergy subtraction on the Worksheet B row is taken as excluded by the clergy screening (scope.clergy) and is not encoded."
+  - id: s8812.clwb_3
+    printed: "(CLW B 3)"
+    label: "Enter your earned income from line 7 of the Earned Income Worksheet"
+    type: Dollars
+    expr: {op: copy, from: s8812.h_eiw_result}
+    refuses: [s8812.combat_pay]
+    shown_when: s8812.show_clwb
+    note: "Earned Income Worksheet line 3 says to enter -0- on this line when its line 3 is zero or less. That case is carried by s8812.h_eiw_result."

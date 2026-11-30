@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "qss_fails"
+    status: MATCH
+    reason: "The IRS lets you check the 'Qualifying surviving spouse' box only 'if all of the following apply', so checking QSS when the five tests are answered No is correctly flagged as a failure. The refusal declines only the listed-child case and names it ('none of the children you listed lived with you all year'). Test 3, that the child 'lived in your home for all of 2025', supports that refusal, and the birth/death/adoption exceptions are built into the helper."
+  - key: "qss"
+    status: MATCH
+    reason: "This is true exactly when the Form 1040 Filing Status is 'Qualifying surviving spouse (QSS)'."
+  - key: "qss_children_listed"
+    status: MATCH
+    reason: "The count matches its label. Its class (including foster children and descendants) is broader than QSS test 2's 'child or stepchild (not a foster child)'. It only feeds a consistency refusal that names what it declines, so it doesn't change any computed QSS result."
+  - key: "qss_children_all_year"
+    status: MATCH
+    reason: "This counts listed children who lived with you all of 2025. 'All of 2025' is applied the way the IRS defines it: a child born, dying, adopted or placed with you in 2025 qualifies if 'your home was the child's home for the entire time' it was alive or since placement. The broader child class can only suppress the refusal, never misstate eligibility."
+  - key: "qss_child_conflict"
+    status: MATCH
+    reason: "This is true when at least one child is listed but none lived with you all year. That matches the conflict with test 3 ('This child lived in your home for all of 2025') that its label describes."
+  - key: "qss_child_conflict_if_claimed"
+    status: MATCH
+    reason: "This returns the conflict when the QSS tests are answered Yes and false otherwise, as its label states. It limits the check to filers who claim to meet the tests."
+  - key: "qss_child_not_all_year"
+    status: MATCH
+    reason: "This returns the gated conflict only when the QSS status is checked and false otherwise, matching its label. It properly triggers the refusal when the filer claims QSS but no listed child meets the all-year residence test."
+```

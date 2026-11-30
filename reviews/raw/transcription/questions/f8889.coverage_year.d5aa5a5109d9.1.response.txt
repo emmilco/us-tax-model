@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer had the same self-only (or family) HDHP on the first day of all twelve months of 2025, but the plan ended or switched type after December 1 (for example, coverage stopped on December 15), or first began on January 1, 2025."
+    source_text: "i8889 p. 2: \"You must be, or be considered, an eligible individual on the first day of a month to take an HSA deduction for that month\"; i8889 p. 4, Line 3, rule 3: \"If you were, or were considered, an eligible individual for the entire year and you did not change your type of coverage, enter $4,300 for a self-only HDHP or $8,550 for a family HDHP on line 3\""
+    why: "The help says \"What counts is the plan you had on the first day of each month\", which points to `self_only` or `family`, but the third choice reads \"No: it started, stopped or changed during 2025\", which the same filer can truthfully pick, giving `changed`. The lines need the first-of-month value; `changed` skips the uniform-year eligibility question and the spouse family-coverage question, and reaches the right line 3 amount only if the month-by-month path reproduces it."
+    bound: ""

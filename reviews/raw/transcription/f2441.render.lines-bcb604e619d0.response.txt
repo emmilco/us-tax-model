@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "5"
+    status: MISMATCH
+    reason: "The choice is right: the spouse's earned income if filing jointly, and line 4 otherwise. However, the instructions define earned income as 'The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z' (lines 1a through 1h) plus Schedule SE line 3 less Schedule 1 line 15. The person.dc_earned total leaves out line 1f (employer-provided adoption benefits) and the line 1h items other than strike benefits and disability pensions, such as excess elective deferrals and corrective distributions. No refusal names these, so a filer with them gets a smaller line 5."
+  - key: "19"
+    status: MISMATCH
+    reason: "The branches follow the line 19 text: spouse's earned income if filing jointly; spouse's earned income if married filing separately and not considered unmarried; otherwise line 18. Leaving out the dependent care benefits also matches ('earned income doesn't include any dependent care benefits shown on line 12'). However, lines 18 and 19 use the same earned income as lines 4 and 5, which is built from 'Form 1040... line 1z'. The person.dc_earned_b total omits line 1f and the line 1h items other than strike benefits and disability pensions, and no refusal names them."
+```

@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married dependent under 65 and not blind has gross income of $5 or more, and their spouse files a separate return and itemizes. Chart B requires that dependent to file, but none of the three tests in the question's parenthetical is met, so the filer answers no and the dependent's modified AGI is left out of line 2b."
+    source_text: "i1040gi p. 10, Chart B, Married dependents: \"Your gross income was at least $5 and your spouse files a separate return and itemizes deductions.\""
+    why: "The parenthetical lists only the tests for a single dependent under 65 and not blind. A filer who relies on it misses this income-based filing requirement, which Form 8962 line 2b counts."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A single dependent who is blind or age 65 or older has $2,000 of unearned income. The filer applies the $1,350 figure in the question and answers yes, although Chart B sets that dependent's threshold at $3,350, so their modified AGI is wrongly added to line 2b."
+    source_text: "Question: \"unearned income over $1,350 ... for a single dependent under 65 and not blind\"; i1040gi p. 10: \"Yes. You must file a return if ... Your unearned income was over $3,350 ($5,350 if 65 or older and blind).\""
+    why: "The question gives only the lower thresholds and states no figures for dependents who are blind or 65 or older. A filer with such a dependent is likely to use the printed numbers and over-include."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A parent elects Form 8814 to report a child's interest and dividends over $1,350, so the child files no return. The filer could answer no (the child is not required to file) or yes (the child's unearned income is over $1,350). Line 2b still needs the Form 8814 amounts."
+    source_text: "i8962 p. 8, Line 2b: \"If you are filing Form 8814 ... and the amount on Form 8814, line 4, is more than $1,350, you must include on line 1 of Worksheet 1-2 the sum of the tax-exempt interest from Form 8814, line 1b; the lesser of Form 8814, line 4 or line 5; and any nontaxable social security benefits your child received.\""
+    why: "The question does not say how to answer when the parent's election takes the place of the child's return. A no answer drops amounts that Worksheet 1-2 requires."
+    bound: ""
+```

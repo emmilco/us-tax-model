@@ -1,0 +1,148 @@
+```yaml
+lines:
+  - id: household.qss_claimed
+    printed: "(helper)"
+    label: "Qualifying surviving spouse box checked in the Filing Status section"
+    type: Bool
+    expr:
+      op: test
+      eq: [f1040.status, {const: "qss"}]
+
+  - id: household.qss_fails
+    printed: "(helper)"
+    label: "Qualifying surviving spouse claimed, but not all five tests apply (spouse died in 2023 or 2024 with no remarriage before the end of 2025; a child or stepchild you can claim, or could claim except for the listed reasons; the child lived in your home all of 2025; you paid over half the cost of keeping up your home; you could have filed jointly the year your spouse died)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.qss_claimed, {const: true}]}
+        - {op: test, eq: [household.qss_eligible, {const: false}]}
+    note: "Open: the interface name only. Read as the qualifying surviving spouse status being checked while the five-test question is answered No."
+
+  - id: household.spouse_died_this_year_if_ever_married
+    printed: "(helper)"
+    label: "Your spouse died in 2025 (asked only if you have ever been married)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.ever_married, {const: true}]}
+        - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+    note: "Someone who was never married can have no spouse who died in 2025. This line is false when household.ever_married is false, so the death question is not needed in that case."
+
+  - id: household.h_status_single_or_hoh
+    printed: "(helper)"
+    label: "Filing status is single or head of household"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1040.status, {const: "single"}]}
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+
+  - id: household.widowed_this_year
+    printed: "(helper)"
+    label: "Spouse died during 2025 (considered married for the whole year for filing status purposes)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [household.h_status_single_or_hoh, {const: true}]}
+            - {op: test, eq: [household.spouse_died_this_year_if_ever_married, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, eq: [household.married_dec31, {const: false}]}
+            - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+    note: "The death question is asked only for single or head of household status, and on a joint return when not married at the end of 2025. Read: widowed in 2025 in either of those cases; false otherwise. A joint return with Form 2441 is not distinguished here."
+
+  - id: household.rdp_community_property
+    printed: "(helper)"
+    label: "Registered domestic partner in Nevada, Washington or California who must generally report half the combined community income (Form 8958, Pub. 555)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, eq: [household.rdp, {const: true}]}
+    note: "Pub. 555 applies to registered domestic partners domiciled in Nevada, Washington or California. Read as a registered domestic partner in one of those states who also lived, or was domiciled, in a community property state in 2025."
+
+  - id: household.h_single_married
+    printed: "(helper)"
+    label: "Single checked although married at the end of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "single"}]}
+        - {op: test, eq: [household.married_dec31, {const: true}]}
+
+  - id: household.h_hoh_married
+    printed: "(helper)"
+    label: "Head of household checked although married and not considered unmarried"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - {op: test, eq: [household.married_dec31, {const: true}]}
+        - {op: test, eq: [household.considered_unmarried, {const: false}]}
+
+  - id: household.h_hoh_no_cost
+    printed: "(helper)"
+    label: "Head of household checked without paying over half the cost of keeping up your home"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - {op: test, eq: [household.home_cost, {const: false}]}
+
+  - id: household.h_mfs_unmarried
+    printed: "(helper)"
+    label: "Married filing separately checked although not married at the end of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+
+  - id: household.h_mfj_unmarried
+    printed: "(helper)"
+    label: "Married filing jointly checked although not married at the end of 2025 and spouse did not die in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+        - {op: test, eq: [household.spouse_died_this_year, {const: false}]}
+
+  - id: household.h_unmarried_widowed
+    printed: "(helper)"
+    label: "Single or head of household checked although spouse died in 2025 (considered married for the whole year)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.h_status_single_or_hoh, {const: true}]}
+        - {op: test, eq: [household.widowed_this_year, {const: true}]}
+
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "The filing status checked conflicts with the marital status facts"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [household.h_single_married, {const: true}]}
+        - {op: test, eq: [household.h_hoh_married, {const: true}]}
+        - {op: test, eq: [household.h_hoh_no_cost, {const: true}]}
+        - {op: test, eq: [household.h_mfs_unmarried, {const: true}]}
+        - {op: test, eq: [household.h_mfj_unmarried, {const: true}]}
+        - {op: test, eq: [household.h_unmarried_widowed, {const: true}]}
+    note: "The interface does not define what counts as a conflict. Read as any of these: single while married at year end or widowed in 2025; head of household while married and not considered unmarried, without paying over half the cost of the home, or widowed in 2025; married filing separately while not married at year end; married filing jointly while neither married at year end nor widowed in 2025. The qualifying surviving spouse tests are left to household.qss_fails. Whether a qualifying person exists for head of household is not tested here."
+```

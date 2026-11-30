@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer aged 59 1/2 or older whose only line 9 or 10 income is a lump-sum (non-periodic) distribution from a 401(k), 403(b), 457 or employer pension plan must answer YES and is refused, although that income does not qualify and line 29 is correctly $0."
+    irs_text: "ny_it201i p. 9, Line 29: 'periodic distributions from government (IRC § 457) deferred compensation plans' ... 'periodic distributions from an annuity contract [IRC § 403(b)]' ... 'periodic distributions of benefits from ... [IRC § 401(k)]'; only IRA and HR-10 (Keogh) plans list 'lump-sum payments'"
+    why: "The question says 'pension or annuity income or IRA distributions (periodic or lump-sum)' without limiting lump sums to IRAs and Keogh plans. As a result, it captures non-qualifying lump sums that the tool already handles correctly as zero."
+  - kind: "WIDE"
+    situation: "A filer aged 59 1/2 or older whose pension or annuity income is only from a non-qualifying source must answer YES and is refused, although line 29 is correctly $0. Non-qualifying sources include an annuity bought with their own funds from an insurance company, distributions received as a nonemployee spouse under a QDRO or DRO, and amounts derived from contributions made after retirement."
+    irs_text: "ny_it201i p. 9, Line 29: 'Qualifying pension and annuity income does not include: • Distributions you received as a nonemployee spouse in accordance with a ... (QDRO) ... • Distributions you received as a result of an annuity contract purchased with your own funds from an insurance company'; also 'but not payments derived from contributions made after you retired'"
+    why: "The question asks about any pension, annuity or IRA income other than line 26 government pensions. It does not exclude these listed non-qualifying categories."
+  - kind: "WIDE"
+    situation: "A filer who turned 59 1/2 during 2025 and received all of their pension, annuity or IRA income before that date must answer YES ('59 1/2 or older in 2025'), although the qualifying amount, and therefore line 29, is $0."
+    irs_text: "ny_it201i p. 9, Line 29: 'If you became 59½ during 2025, enter only the amount you received after you became 59½'"
+    why: "The question tests the person's age during 2025, not whether the income was received after the person reached 59 1/2. It therefore captures filers whose exclusion is zero."
+```

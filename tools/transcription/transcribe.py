@@ -12,8 +12,9 @@ nothing here writes to forms/.
 Usage: transcribe.py --form qdcg [--model claude-opus-5-5] [--dry-run]
 
 The log is reviews/<year>/transcription/<form>.md for a Claude model and <form>.<family>.md for
-another family (families.py), each with its own rulings sidecar; the raw prompt and response
-under .transcription/ take the same stem.
+another family (families.py), each with its own rulings sidecar; the raw prompt, response and metadata
+the log names take the same stem under reviews/raw/transcription/ (RAW, tracked: raw_evidence.py). The cost
+ledger and dry-run previews go to the scratch folder .transcription/ (SCRATCH).
 """
 import argparse, bisect, datetime, hashlib, json, os, re, subprocess, sys
 from functools import cache
@@ -26,6 +27,7 @@ import subjects  # noqa: E402
 import input_contracts  # noqa: E402
 import adapter_contracts  # noqa: E402
 import input_context  # noqa: E402
+import raw_evidence  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -38,7 +40,8 @@ import html_sections  # noqa: E402  (a web edition cut by the headings its locat
 SOURCES = str(jurisdiction.ypath("sources", Y))
 FORMS = str(jurisdiction.ypath("forms", Y))
 LOGS = str(jurisdiction.ypath("reviews", Y, "transcription"))
-RAW = os.path.join(ROOT, ".transcription")
+RAW = os.path.join(ROOT, "reviews", "raw", "transcription")
+SCRATCH = os.path.join(ROOT, ".transcription")
 WHOLE_DOC_MAX_PAGES = 6
 HELPER_PRINTED = {"(helper)", "(gate)", "(computed helper)"}
 PROMPT_POLICY = "source-only-computation-v3"
@@ -1744,6 +1747,28 @@ class MissingCredential(RuntimeError):
 
 
 LEDGER_NAME = "costs.jsonl"
+
+
+def ledger_path():
+    """The paid-call cost ledger: a local record in the scratch folder, read by costs.py, spend.py, review_yield.py
+    and the rerun estimates, never by a check."""
+    return os.path.join(SCRATCH, LEDGER_NAME)
+
+
+def scratch_prompt(base):
+    """Where a sampled review (question, false-no, screen, completeness) writes the prompt of the unit `base`: its
+    scratch counterpart; the record holds the prompt's sha256, and the reply it names is the evidence."""
+    path = raw_evidence.scratch_of(base, ROOT) + ".prompt.txt"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    return path
+
+
+def preview_path(base):
+    """Where a dry run writes the prompt it would send for the receipt base `base`: beside the receipt's scratch
+    counterpart (raw_evidence.scratch_of), so a preview never lands among the tracked raw files."""
+    path = raw_evidence.scratch_of(base, ROOT) + ".preview.prompt.txt"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    return path
 RERUN_REASON_ENV = "REVIEW_RERUN_REASON"  # a forced rerun's reason, recorded in each ledger row it writes
 PRICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prices.json")
 TOOL_KINDS = {"transcribe.py": "transcription", "render_compare.py": "render", "classm.py": "classm",
@@ -1760,7 +1785,7 @@ def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_e
     directory. meta carries model_reported (a list), usage and cost_usd.
 
     Every call that reaches a transport appends one line to the cost ledger
-    (.transcription/costs.jsonl), success or failure; the ledger never enters a prompt,
+    (ledger_path(): .transcription/costs.jsonl), success or failure; the ledger never enters a prompt,
     a receipt or meta. kind and subject name the review (transcription, render, classm,
     completeness, screen, false_no) and its form; kind defaults from the calling script. year and
     jurisdiction_id (us or ny) name the tax year and jurisdiction the call is spent on; they default to
@@ -1849,7 +1874,7 @@ def response_sha256(text):
 
 def record_cost(started, seconds, model, transport, prompt, system, meta, outcome, kind=None, subject=None, response=None,
                 year=None, jurisdiction_id=None):
-    """Append one JSON line to RAW/costs.jsonl: one write() on an O_APPEND descriptor, so lines from
+    """Append one JSON line to the cost ledger (ledger_path()): one write() on an O_APPEND descriptor, so lines from
     concurrent processes do not interleave. The row's year (int) and jurisdiction ("us" or "ny") are
     the arguments, else the run's own: --year (taxyear.YEAR) and --jurisdiction (jurisdiction.J)."""
     year = YEAR if year is None else year
@@ -1879,8 +1904,8 @@ def record_cost(started, seconds, model, transport, prompt, system, meta, outcom
     if granted and granted[0] == families.family_of(model) and not families.is_callable(granted[0]):
         record["uncallable_family_override"] = {"family": granted[0], "reason": granted[1]}
     line = (json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
-    os.makedirs(RAW, exist_ok=True)
-    fd = os.open(os.path.join(RAW, LEDGER_NAME), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    os.makedirs(SCRATCH, exist_ok=True)
+    fd = os.open(ledger_path(), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
     try:
         os.write(fd, line)
     finally:
@@ -2489,9 +2514,9 @@ def scoped_main(a, form_doc, mani, params, values):
     print(f"{fid}: line-scoped review of {len(scope_keys)} compared line(s): {', '.join(scope_keys)}")
     print(f"{fid}: excerpt {len(excerpt):,} chars from " + "; ".join(f"{u['doc']} pages {u['pages']} ({u['how']})" for u in used))
     print(f"catalog: {len(selected)} other documents: " + ", ".join(f"{k} ({v})" for k, v in sorted(selected.items())))
-    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(base, ROOT)}{'.preview' if a.dry_run else ''}.prompt.txt")
+    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(preview_path(base) if a.dry_run else base + '.prompt.txt', ROOT)}")
     if a.dry_run:
-        with open(base + ".preview.prompt.txt", "w", encoding="utf-8") as f:
+        with open(preview_path(base), "w", encoding="utf-8") as f:
             f.write(prompt)
         return
     text, meta = review_response(prompt, a.model, base, LINE_PROMPT_POLICY, a.from_response, reasoning_effort=a.reasoning_effort,
@@ -2571,9 +2596,9 @@ def main():
     base = os.path.join(RAW, families.stem(a.form, families.family_of(a.model)))
     print(f"{a.form}: excerpt {len(excerpt):,} chars from " + "; ".join(f"{u['doc']} pages {u['pages']} ({u['how']})" for u in used))
     print(f"catalog: {len(selected)} other documents: " + ", ".join(f"{k} ({v})" for k, v in sorted(selected.items())))
-    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(base, ROOT)}{'.preview' if a.dry_run else ''}.prompt.txt")
+    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(preview_path(base) if a.dry_run else base + '.prompt.txt', ROOT)}")
     if a.dry_run:
-        with open(base + ".preview.prompt.txt", "w", encoding="utf-8") as f:
+        with open(preview_path(base), "w", encoding="utf-8") as f:
             f.write(prompt)
         return
     text, meta = review_response(prompt, a.model, base, PROMPT_POLICY, a.from_response, reasoning_effort=a.reasoning_effort,

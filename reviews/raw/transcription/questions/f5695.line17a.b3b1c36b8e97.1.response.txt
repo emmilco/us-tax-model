@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married couple filing jointly who owned and lived apart in separate main homes, each with qualifying improvements, is told to answer and enter Part II costs for only one home, so the other spouse's home and improvements are dropped."
+    source_text: "i5695 p. 3, Married taxpayers with more than one home: \"If both you and your spouse owned and lived apart in separate main homes, the limit on the amount of the credit applies to each of you separately... Complete lines 17a through 30 of a separate Form 5695 for each main home... enter the combined amount on line 30 of one of the forms.\""
+    why: "The question says \"You can claim this credit for only one main home; if you had more than one main home in 2025 ..., answer, and enter the Part II costs, for one of them only.\" The text instead lets spouses with separate main homes each claim on their own main home, with a separate limit for each, so the lines leave out the second home's Section A credit."
+    bound: ""
+```

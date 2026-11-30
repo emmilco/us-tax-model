@@ -90,7 +90,7 @@ Counts: deepseek render interface gap 5 (5). Errors introduced: none (BUG-0393's
 
 ## Landing round (2026-11-14)
 
-Pass 1ad4bbd67c02 (lines scope.has_w2, scope.reservist_repaid_if_armed_forces, scope.excess_deferral_if_w2, scope.schedule1, scope.other_income, scope.other_line16). Evidence: triage record `.transcription/triage/2025/scope.json` (executable-triage-v2; 4,036 comparisons per line), read with the source, `forms/2025/scope.yaml` and the readers of the three screens (`f1040`, `carloan`, `f2441`, `eic`). Rulings text in `/tmp/land3-adj5/scope.json` (lane land3-adj5).
+Pass 1ad4bbd67c02 (lines scope.has_w2, scope.reservist_repaid_if_armed_forces, scope.excess_deferral_if_w2, scope.schedule1, scope.other_income, scope.other_line16). Evidence: triage record `reviews/raw/transcription/triage/2025/scope.json` (executable-triage-v2; 4,036 comparisons per line), read with the source, `forms/2025/scope.yaml` and the readers of the three screens (`f1040`, `carloan`, `f2441`, `eic`). Rulings text in `/tmp/land3-adj5/scope.json` (lane land3-adj5).
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Pass 1ad4bbd67c02 (lines scope.has_w2, scope.reservist_repaid_if_armed_forces, s
 
 ## Landing round (2026-11-14), after the scope-hole fixes
 
-Subject after lane land3-holes (BUG-0642: `scope.nol` ungated, read directly by `scope.schedule1`, and asked in the new tick group `before_2025`). Claude transcription pass b8c2e2325e96 (line `scope.schedule1`), triage record `.transcription/triage/2025/scope.json` (executable-triage-v2, 4,039 comparisons, newer than the log; carry ruled nothing). Claude render pass 1b4bf43be4e1 (whole form; the reviewer was given Form 1040 pp. 1-2, i1040gi pp. 14, 36, 43, i1040sse and p575 p. 35 only). Rulings text in `/tmp/land3-adj10/scope.transcription.json` and `/tmp/land3-adj10/scope.render.json` (lane land3-adj10).
+Subject after lane land3-holes (BUG-0642: `scope.nol` ungated, read directly by `scope.schedule1`, and asked in the new tick group `before_2025`). Claude transcription pass b8c2e2325e96 (line `scope.schedule1`), triage record `reviews/raw/transcription/triage/2025/scope.json` (executable-triage-v2, 4,039 comparisons, newer than the log; carry ruled nothing). Claude render pass 1b4bf43be4e1 (whole form; the reviewer was given Form 1040 pp. 1-2, i1040gi pp. 14, 36, 43, i1040sse and p575 p. 35 only). Rulings text in `/tmp/land3-adj10/scope.transcription.json` and `/tmp/land3-adj10/scope.render.json` (lane land3-adj10).
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Subject after lane land3-holes (BUG-0642: `scope.nol` ungated, read directly by 
 
 Subject after BUG-0640 (`scope.recovery`: deduction or credit, state or local refund, p525 p. 24). Last
 review of this round for scope. Claude transcription pass 2eb39b30c079 (line `scope.schedule1`), triage
-`.transcription/triage/2025/scope.json` (executable-triage-v2, 4,053 comparisons; carry ruled nothing). Rulings in
+`reviews/raw/transcription/triage/2025/scope.json` (executable-triage-v2, 4,053 comparisons; carry ruled nothing). Rulings in
 `/tmp/land3-adj14/scope.transcription.json` (lane land3-adj14).
 
 | family | kind | line | class | evidence | deciding source | reason |
@@ -147,7 +147,7 @@ Counts: 2 ruled (refusal located elsewhere 1, scope 1); 0 findings.
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-f (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the coverage-expansion merge worktree (xint). Claude transcription log, line-scoped pass 4be1d7385eb3 (scope.household_pay_if_pay, contractor_pay_if_pay, tips_unreported_if_pay, strike_pay_if_pay, schedule1, other_income); triage `.transcription/triage/2025/scope.json` (executable-triage-v2, 4,499 comparisons per line). Rulings file `/tmp/xadj/f/scope.transcription.json`. What changed (lane notes x2-paynow2, x1-sche, x2-s1o): the four pay gates are new; scope.schedule1 takes scope.rent_personal_if_rental in place of scope.rental and drops scope.recovery and scope.nol (now computed); scope.other_income takes scope.wages_no_form_if_pay in place of scope.pay_no_w2 and scope.medicaid_waiver (now computed).
+Lane xadj-f (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the coverage-expansion merge worktree (xint). Claude transcription log, line-scoped pass 4be1d7385eb3 (scope.household_pay_if_pay, contractor_pay_if_pay, tips_unreported_if_pay, strike_pay_if_pay, schedule1, other_income); triage `reviews/raw/transcription/triage/2025/scope.json` (executable-triage-v2, 4,499 comparisons per line). Rulings file `/tmp/xadj/f/scope.transcription.json`. What changed (lane notes x2-paynow2, x1-sche, x2-s1o): the four pay gates are new; scope.schedule1 takes scope.rent_personal_if_rental in place of scope.rental and drops scope.recovery and scope.nol (now computed); scope.other_income takes scope.wages_no_form_if_pay in place of scope.pay_no_w2 and scope.medicaid_waiver (now computed).
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ Adjudication of the review logs of k1p (Schedule K-1 (Form 1065), one partner's 
 
 ## Goal-1 round (2026-11-15)
 
-Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in worktree x2-k1p (uncommitted). First (whole-form) Claude transcription review of k1p, ruled on `.transcription/triage/2025/k1p.json` (26 fixtures, 497 partial records; no generated return reaches k1p while `scope.k1` refuses every K-1 filer), the reply, the archived sources and `forms/2025/k1p.yaml`. Rulings `/tmp/xrev-new/k1p.tr.json`, applied with rule.py; full text in the log and sidecar.
+Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in worktree x2-k1p (uncommitted). First (whole-form) Claude transcription review of k1p, ruled on `reviews/raw/transcription/triage/2025/k1p.json` (26 fixtures, 497 partial records; no generated return reaches k1p while `scope.k1` refuses every K-1 filer), the reply, the archived sources and `forms/2025/k1p.yaml`. Rulings `/tmp/xrev-new/k1p.tr.json`, applied with rule.py; full text in the log and sidecar.
 
 The reply declares its own refusals on lines (ptp, r_b2223, a basis/at-risk loss gate) where the project refuses once on `k1p.screened`, which every person sum filters on; it does not refuse trader, tests 4/6/7 or a former passive activity, and inverts `k1p.screened`. Every value difference falls on a fixture the project refuses.
 

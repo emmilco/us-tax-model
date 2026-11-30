@@ -44,9 +44,10 @@ The map entries a carried unit records are those whose new id its current subjec
 
 A renamed document (the map's `document` entries, tools/year_free_names.json; --documents) also takes its review
 files to its new name, so the carry above reads and writes them there: reviews/<year>/<kind>/<old>.* (logs, rulings
-sidecars, second-family variants) and adjudication/<old>.md, the per-form questions and false-no files, the raw
-replies at the top of .transcription/ and .classm/, and the class M cases `classm.<old>.<n>` of the fixtures
-(case ids). The move changes names only: a moved log's "form" field is the one content change, and every line of it
+sidecars, second-family variants) and adjudication/<old>.md, the per-form questions and false-no files, and the class
+M cases `classm.<old>.<n>` of the fixtures (case ids). The raw replies at the top of reviews/raw/transcription/ and
+reviews/raw/classm/ are copied to the new name, not moved: the records that name them by the old name keep their
+evidence (raw_evidence.py), and the moved index finds its whole-form receipt under its new stem. The move changes names only: a moved log's "form" field is the one content change, and every line of it
 still falls due unless the proof above carries it.
 
 Records (reviews/store/), the verdict and ruling texts and the raw replies are never rewritten: they keep the old
@@ -812,8 +813,8 @@ def document_moves(documents, root=None):
         for kind in ("questions", "false_no"):
             under(str(jurisdiction.ypath("reviews", Y, kind)), old + ".json", new + ".json", exact=True)
         under(os.path.join(str(jurisdiction.ypath("reviews", Y, "transcription")), "adjudication"), old + ".", new + ".")
-        under(os.path.join(root, ".transcription"), old + ".", new + ".")
-        under(os.path.join(root, ".classm"), "classm." + old + ".", "classm." + new + ".")
+        under(os.path.join(root, "reviews", "raw", "transcription"), old + ".", new + ".")
+        under(os.path.join(root, "reviews", "raw", "classm"), "classm." + old + ".", "classm." + new + ".")
     return moves
 
 
@@ -894,16 +895,20 @@ def restamp_classm(documents):
 
 
 def move_documents(documents, write=False, rev=None):
-    """Move the files of `document_moves` (refused whole when a destination exists); returns the moves.
-    The "form" field of a moved index is the new document."""
+    """Move the files of `document_moves` (refused whole when a destination exists; a raw file under reviews/raw/ is
+    copied); returns the moves. The "form" field of a moved index is the new document."""
     moves = document_moves(documents)
     taken = [dst for _, dst in moves if os.path.exists(dst)]
     if taken:
         raise SystemExit("rename_carry: a renamed document's files already exist at the new name: " + ", ".join(taken))
     if not write:
         return moves
+    raw = os.path.join(ROOT, "reviews", "raw") + os.sep
     for src, dst in moves:
-        os.rename(src, dst)
+        if os.path.abspath(src).startswith(raw):
+            shutil.copy2(src, dst)
+        else:
+            os.rename(src, dst)
     for _, dst in moves:
         if dst.endswith(".json") and os.sep + "reviews" + os.sep in dst:
             try:

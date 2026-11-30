@@ -1,0 +1,9 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A filer with a $500 overpayment on line 77 who wants a larger amount, such as a full $2,000 quarterly installment, credited to 2026 estimated tax could enter $2,000, and the accepted answer would let it through."
+    source_text: "ny_it201i p. 23, Line 79: \"Enter the amount of overpayment from line 77 that you want applied to ... estimated tax for 2026. The total of lines 78a through 79 should equal the amount on line 77.\"; Line 78: \"Subtract the amount on line 79 (estimated tax) from line 77.\""
+    why: "Line 79 is a portion of line 77, so it cannot be more than line 77. The accepted answer has no upper limit, so line 78 (line 77 minus line 79) could go negative."
+    bound: "0 to the amount on line 77 (inclusive)"
+```

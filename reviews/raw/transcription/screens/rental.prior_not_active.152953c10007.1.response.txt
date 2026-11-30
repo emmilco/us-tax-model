@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A prior-year held-back loss arose in a year the filer was married filing separately and lived with their spouse at some time, but the filer or spouse helped make decisions and their combined interest was never under 10%, so the filer can answer NO."
+    irs_text: "i8582 (2025) p. 10: 'Married individuals who file separate returns and lived with their spouses at any time during the tax year don’t qualify under the active participation rule and must use Part V instead of Part IV.'"
+    why: "The question asks only about decision help and under-10% ownership, not this filing-status disqualifier; the prior-year loss belongs in Part V, not the Part IV computation the tool would make on a NO answer."
+  - kind: "WIDE"
+    situation: "A prior-year loss arose in a year when neither the filer nor spouse helped make management decisions and their combined interest was not under 10%, but the filer actively participated by arranging for others to provide services such as repairs in a significant and bona fide sense."
+    irs_text: "i8582 (2025) p. 4: 'You may be treated as actively participating if, for example, you participated in making management decisions or arranged for others to provide services (such as repairs) in a significant and bona fide sense.'"
+    why: "The question asks only whether either spouse 'helped make its decisions,' so this filer would answer YES and be refused, even though the IRS treats the activity as active and the prior-year loss can be computed in Part IV."

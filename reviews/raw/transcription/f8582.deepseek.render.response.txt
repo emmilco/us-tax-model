@@ -1,0 +1,61 @@
+lines:
+  - key: "1a"
+    status: MISMATCH
+    reason: "IRS Part IV caution says 'Married individuals who file separate returns and lived with their spouses at any time during the tax year don’t qualify under the active participation rule and must use Part V instead of Part IV'; the helper classifies Part IV solely by active participation."
+  - key: "1b"
+    status: MISMATCH
+    reason: "Same Part IV/V classification error: the IRS requires MFS-lived-with-spouse rentals to use Part V, but the helper puts every actively participated Schedule E rental in Part IV."
+  - key: "1c"
+    status: MISMATCH
+    reason: "Same Part IV/V classification error for prior-year unallowed losses; the IRS MFS-lived-with-spouse caution requires Part V rather than Part IV."
+  - key: "1d"
+    status: MATCH
+    reason: "IRS line 1d says 'Combine lines 1a, 1b, and 1c'; the restatement adds those three lines."
+  - key: "2a"
+    status: MISMATCH
+    reason: "IRS Part V covers 'Passive trade or business activities' and 'Rental activities other than rental real estate activities,' and MFS-lived-with-spouse active rentals; the helper only sums non-active Schedule E rentals."
+  - key: "2b"
+    status: MISMATCH
+    reason: "IRS Part V is not limited to non-active Schedule E rentals; the helper omits passive trade/business, other rental activities, and MFS-lived-with-spouse active rentals."
+  - key: "2c"
+    status: MISMATCH
+    reason: "Same Part V scope error for prior-year unallowed losses; the helper only includes non-active Schedule E rentals."
+  - key: "2d"
+    status: MATCH
+    reason: "IRS line 2d says 'Combine lines 2a, 2b, and 2c'; the restatement adds those three lines."
+  - key: "3"
+    status: MISMATCH
+    reason: "IRS line 3 says 'Combine lines 1d and 2d and subtract any prior year unallowed CRD'; the restatement only adds line 1d and line 2d."
+  - key: "4"
+    status: MATCH
+    reason: "IRS line 4 is the smaller of the loss on line 1d or line 3, and the helper gates Part II on the line 1d/line 3 losses and the MFS-lived-with-spouse caution."
+  - key: "5"
+    status: MATCH
+    reason: "IRS line 5 is $150,000, with $75,000 for MFS lived apart all year; the helper supplies those amounts."
+  - key: "6"
+    status: MISMATCH
+    reason: "IRS line 6 says to 'combine all the amounts used to figure adjusted gross income, except don’t take into account' listed items; the helper omits Schedule 1 line 5 income and omits Schedule 1 lines 12, 14, and 23 from the line 26 less 15/20/21 adjustments."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 subtracts line 6 from line 5; the zero floor matches the instruction to skip lines 7 and 8 and enter -0- on line 9 when line 6 is not less than line 5."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 multiplies line 7 by 50% and caps at $25,000, or $12,500 for MFS lived apart all year; the helper max8 supplies that cap."
+  - key: "9"
+    status: MISMATCH
+    reason: "IRS line 9 says 'If line 3 includes any CRD, see instructions,' which can add the CRD worksheet amount; the restatement only takes the smaller of line 4 or line 8."
+  - key: "10"
+    status: MATCH
+    reason: "IRS line 10 adds the income on lines 1a and 2a; the restatement adds line 1a and line 2a."
+  - key: "11"
+    status: MATCH
+    reason: "IRS line 11 adds lines 9 and 10; the restatement adds line 9 and line 10."
+  - key: "VI (a) total"
+    status: MATCH
+    reason: "IRS Part VI column (a) is the overall loss from Part IV column (e) for each active-participation rental; the helper totals those overall losses for Schedule E rentals."
+  - key: "VII (a) total"
+    status: MATCH
+    reason: "IRS Part VII column (a) includes the Part VI column (d) losses and Part V column (e) losses; the helper totals the corresponding Schedule E rental losses after the Part VI allowance."
+  - key: "VII worksheet C"
+    status: MATCH
+    reason: "IRS Part VII worksheet line C is line A (line 3 loss as a positive amount) minus line B (Part II line 9); the restatement subtracts line 9 from the positive line 3 loss, with a harmless zero floor."

@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: f8959.line2
+    printed: "2"
+    label: "Unreported tips from Form 4137, line 6"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.f4137_line6
+    note: "The instructions say to enter line 6 of Form 4137 and, on a joint return, also include line 6 of the spouse's Form 4137. A return-level sum_over can read only the root person collection, not the nested f4137 entries. I chose the catalog's per-person total person.f4137_line6, summed over the taxpayer's and spouse's entries. I read that field as each person's Form 4137 line 6 total; its name implies this, but the catalog does not state its computation."
+  - id: f8959.line3
+    printed: "3"
+    label: "Wages from Form 8919, line 6"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.f8919_wages
+    note: "The instructions say to enter line 6 of Form 8919 and, on a joint return, also include line 6 of the spouse's Form 8919. A return-level sum_over cannot read the nested f8919 entries. I chose the per-person aggregate person.f8919_wages, summed over the person entries. I read it as each person's total of Form 8919 line 6 (total wages), not line 10. The catalog gives only the field's name and type, so this reading is not confirmed."
+```

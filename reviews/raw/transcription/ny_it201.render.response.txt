@@ -1,0 +1,507 @@
+```yaml
+lines:
+  - key: "C"
+    status: MATCH
+    reason: "Item C asks whether you can be claimed as a dependent, and the instructions say to mark Yes 'even if the other taxpayer did not claim you'. The helper asks exactly that."
+  - key: "H (count)"
+    status: MATCH
+    reason: "Counts the dependents entered in item H. Line 36 multiplies 'the number of dependents listed in item H' by 1,000."
+  - key: "1"
+    status: MATCH
+    reason: "Instructions: line 1 'should be the same as the amount reported on federal Form 1040, line 1z', in whole dollars. The refusals exclude part-year, nonresident-spouse, Yonkers, special-accrual, special-code and decedent returns."
+  - key: "2"
+    status: MATCH
+    reason: "'Taxable interest income' is federal Form 1040 line 2b, in whole dollars."
+  - key: "3"
+    status: MATCH
+    reason: "'Ordinary dividends' is federal Form 1040 line 3b."
+  - key: "4"
+    status: MATCH
+    reason: "'Taxable refunds, credits, or offsets of state and local income taxes' is Schedule 1 line 1."
+  - key: "5"
+    status: MATCH
+    reason: "'Alimony received' is Schedule 1 line 2a."
+  - key: "6"
+    status: MATCH
+    reason: "'Business income or loss' is Schedule 1 line 3."
+  - key: "7"
+    status: MATCH
+    reason: "'Capital gain or loss' is federal Form 1040 line 7a."
+  - key: "8"
+    status: MISMATCH
+    reason: "The form asks for 'Other gains or losses (submit a copy of federal Form 4797)'. The program always enters $0, and no refusal names Form 4797 gains. Only the line 19 check against federal AGI would catch a nonzero amount."
+  - key: "9"
+    status: MATCH
+    reason: "'Taxable amount of IRA distributions' is federal Form 1040 line 4b."
+  - key: "10"
+    status: MATCH
+    reason: "'Taxable amount of pensions and annuities' is federal Form 1040 line 5b."
+  - key: "11"
+    status: MISMATCH
+    reason: "The form asks for 'Rental real estate, royalties, partnerships, S corporations, trusts, etc. (submit copy of federal Schedule E)'. The program always enters $0, and no refusal names Schedule E income."
+  - key: "12"
+    status: MISMATCH
+    reason: "The form asks for 'Rental real estate included in line 11'. This is fixed at $0 with no refusal for rental income, so it is wrong whenever line 11 should include rental real estate."
+  - key: "13"
+    status: MISMATCH
+    reason: "The form asks for 'Farm income or loss (submit a copy of federal Schedule F)'. The program always enters $0, and no refusal names farm income."
+  - key: "14"
+    status: MATCH
+    reason: "'Unemployment compensation' is Schedule 1 line 7."
+  - key: "15"
+    status: MATCH
+    reason: "'Taxable amount of Social Security benefits' is federal Form 1040 line 6b."
+  - key: "16"
+    status: MATCH
+    reason: "'Other income' is Schedule 1 line 9, total other income."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 11 and 13 through 16'. The restatement adds the same lines and leaves out line 12."
+  - key: "18"
+    status: MATCH
+    reason: "'Total federal adjustments to income' is Schedule 1 line 26."
+  - key: "19"
+    status: MATCH
+    reason: "The form says 'subtract line 18 from line 17'."
+  - key: "(check)"
+    status: MATCH
+    reason: "Line 19 is labelled 'Federal adjusted gross income', so comparing it with Form 1040 line 11a is consistent with the form."
+  - key: "20"
+    status: MATCH
+    reason: "Zero unless the filer has out-of-state bond interest. That case is refused."
+  - key: "21"
+    status: MATCH
+    reason: "Zero unless the filer has 414(h) contributions. That case is refused."
+  - key: "22"
+    status: MATCH
+    reason: "Zero unless the filer made a nonqualified New York 529 withdrawal. That case is refused."
+  - key: "23"
+    status: MATCH
+    reason: "Zero unless Form IT-225 modifications apply. That case is refused."
+  - key: "24"
+    status: MATCH
+    reason: "The form says 'Add lines 19 through 23'."
+  - key: "25"
+    status: MATCH
+    reason: "Zero, and the program refuses whenever line 4 is above zero or an inflation refund check was included. That covers both the form's 'from line 4' and the instructions' inflation-check reading."
+  - key: "26"
+    status: MATCH
+    reason: "Zero unless the filer has a government pension. That case is refused."
+  - key: "27"
+    status: MATCH
+    reason: "The form says 'Taxable amount of Social Security benefits (from line 15)'."
+  - key: "28"
+    status: MATCH
+    reason: "Zero unless the filer has U.S. government obligation interest. That case is refused."
+  - key: "29"
+    status: MATCH
+    reason: "Zero unless the pension and annuity exclusion may apply. That case is refused."
+  - key: "30"
+    status: MATCH
+    reason: "Zero unless the filer has New York 529 contributions or withdrawals. That case is refused."
+  - key: "31"
+    status: MATCH
+    reason: "Zero unless Form IT-225 subtractions apply. That case is refused."
+  - key: "32"
+    status: MATCH
+    reason: "The form says 'Add lines 25 through 31'."
+  - key: "33"
+    status: MATCH
+    reason: "The form says 'subtract line 32 from line 24'."
+  - key: "(table) (ny_it201.std_deduction)"
+    status: MATCH
+    reason: "Matches the standard deduction table: Single (item C No) 8,000; joint 16,050; separate 8,000; head of household 11,200; qualifying surviving spouse 16,050."
+  - key: "(table) (ny_it201.std_deduction_dependent)"
+    status: MATCH
+    reason: "The table gives 'Single and you marked item C Yes' as $3,100."
+  - key: "34"
+    status: MATCH
+    reason: "Picks the standard deduction for the filer's status and item C answer. Itemizing is refused through the Form IT-196 gate."
+  - key: "35"
+    status: MATCH
+    reason: "The form says 'Subtract line 34 from line 33 (if line 34 is more than line 33, enter 0)'."
+  - key: "36"
+    status: MATCH
+    reason: "The form says 'multiply the number of dependents listed in item H by 1,000', and the exemption is $1,000."
+  - key: "37"
+    status: MATCH
+    reason: "Line 36 is subtracted from line 35. The instructions leave the line blank if line 36 is more than line 35, which comes to the same zero."
+  - key: "38"
+    status: MATCH
+    reason: "The instructions say to enter the taxable income on both line 37 and line 38."
+  - key: "(39) (ny_it201.tax_table)"
+    status: MATCH
+    reason: "The instructions say to use the 2025 New York State Tax Table when line 38 is below $65,000."
+  - key: "(39) (ny_it201.tax_schedule)"
+    status: MATCH
+    reason: "The rate schedule bands, base amounts and rates in the glossary match the printed schedules for all filing statuses."
+  - key: "(39) (ny_it201.tax_low)"
+    status: MATCH
+    reason: "The instructions say to use the tax table, or the rate schedule 'if line 38 is $65,000 or more'."
+  - key: "(39) (ny_it201.tcw.w1)"
+    status: MATCH
+    reason: "Worksheet 1 has a 5.5% flat rate, the Stop at $157,650, the excess over $107,650 divided by $50,000 and rounded to four decimals, and line 9 as line 4 plus line 8. The restatement follows all of these."
+  - key: "(39) (ny_it201.tcw.w7)"
+    status: MATCH
+    reason: "Worksheet 7 has the same structure as worksheet 1, with a 6% rate."
+  - key: "(39) (ny_it201.tcw.w12)"
+    status: MATCH
+    reason: "Worksheet 12 has the same structure as worksheet 1, with a 6% rate."
+  - key: "(39) (ny_it201.tcw.w2)"
+    status: MATCH
+    reason: "Worksheet 2 prints Recapture Base 333, Incremental Benefit 807 and excess over $161,550, all as restated."
+  - key: "(39) (ny_it201.tcw.w3)"
+    status: MATCH
+    reason: "Worksheet 3 prints Recapture 1,140, Incremental 2,747 and excess over $323,200, all as restated."
+  - key: "(39) (ny_it201.tcw.w4)"
+    status: MATCH
+    reason: "Worksheet 4 prints Recapture 3,887, Incremental 60,350 and excess over $2,155,350, all as restated."
+  - key: "(39) (ny_it201.tcw.w5)"
+    status: MATCH
+    reason: "Worksheet 5 prints Recapture 64,237, Incremental 32,500 and excess over $5,000,000, all as restated."
+  - key: "(39) (ny_it201.tcw.w8)"
+    status: MATCH
+    reason: "Worksheet 8 prints Recapture 568, Incremental 1,831 and excess over $215,400, all as restated."
+  - key: "(39) (ny_it201.tcw.w9)"
+    status: MATCH
+    reason: "Worksheet 9 prints Recapture 2,399, Incremental 30,172 and excess over $1,077,550, all as restated."
+  - key: "(39) (ny_it201.tcw.w10)"
+    status: MATCH
+    reason: "Worksheet 10 prints Recapture 32,571, Incremental 32,500 and excess over $5,000,000, all as restated."
+  - key: "(39) (ny_it201.tcw.w13)"
+    status: MATCH
+    reason: "Worksheet 13 prints Recapture 787, Incremental 2,289 and excess over $269,300, all as restated."
+  - key: "(39) (ny_it201.tcw.w14)"
+    status: MATCH
+    reason: "Worksheet 14 prints Recapture 3,076, Incremental 45,261 and excess over $1,616,450, all as restated."
+  - key: "(39) (ny_it201.tcw.w15)"
+    status: MATCH
+    reason: "Worksheet 15 prints Recapture 48,337, Incremental 32,500 and excess over $5,000,000, all as restated."
+  - key: "(39) (ny_it201.tcw.top)"
+    status: MATCH
+    reason: "Worksheets 6, 11 and 16 say 'Multiply line 1 by 10.9% (0.109)', where line 1 is the taxable income from line 38."
+  - key: "(39) (ny_it201.tcw.mfj)"
+    status: MATCH
+    reason: "Worksheets 1 to 5 are chosen by taxable income at the printed limits of 161,550, 323,200, 2,155,350 and 5,000,000."
+  - key: "(39) (ny_it201.tcw.single)"
+    status: MATCH
+    reason: "Worksheets 7 to 10 are chosen at the printed limits of 215,400, 1,077,550 and 5,000,000."
+  - key: "(39) (ny_it201.tcw.hoh)"
+    status: MATCH
+    reason: "Worksheets 12 to 15 are chosen at the printed limits of 269,300, 1,616,450 and 5,000,000."
+  - key: "(39) (ny_it201.tcw.by_status)"
+    status: MATCH
+    reason: "The worksheet groups are 'Married filing jointly and qualifying surviving spouse', 'Single and married filing separately' and 'Head of household'. The restatement maps statuses to the same groups."
+  - key: "(39) (ny_it201.tax_high)"
+    status: MATCH
+    reason: "The flat 10.9% worksheet applies 'If your New York adjusted gross income (line 33) is more than $25,000,000'."
+  - key: "39"
+    status: MATCH
+    reason: "The instructions ask 'Is line 33 ... $107,650 or less?' If Yes, use the table or schedule; if No, use the tax computation worksheets."
+  - key: "(Note 1)"
+    status: MATCH
+    reason: "Note 1 says federal adjusted gross income is line 19, and code A6 is refused. Flooring at zero does not change any lookup, because the first row of each table covers 0 or negative amounts (Note 2)."
+  - key: "(column)"
+    status: MATCH
+    reason: "The column is 'the number of dependents listed on Form IT-201, item H, plus one for you (and one for your spouse if Married filing joint return)'."
+  - key: "(table 2, column 1)"
+    status: MATCH
+    reason: "Table 2, column 1 values (90, 75, 65, 60, 60, 50, 40, 20) are looked up by federal AGI."
+  - key: "(table 5, column 1)"
+    status: MATCH
+    reason: "Table 5, column 1 values (30, 25, 15, 10) are looked up by federal AGI."
+  - key: "(table 2, column 2)"
+    status: MATCH
+    reason: "Table 2, column 2 lookup."
+  - key: "(table 5, column 2)"
+    status: MATCH
+    reason: "Table 5, column 2 lookup."
+  - key: "(table 2, column 3)"
+    status: MATCH
+    reason: "Table 2, column 3 lookup."
+  - key: "(table 5, column 3)"
+    status: MATCH
+    reason: "Table 5, column 3 lookup."
+  - key: "(table 2, column 4)"
+    status: MATCH
+    reason: "Table 2, column 4 lookup."
+  - key: "(table 5, column 4)"
+    status: MATCH
+    reason: "Table 5, column 4 lookup."
+  - key: "(table 2, column 5)"
+    status: MATCH
+    reason: "Table 2, column 5 lookup."
+  - key: "(table 5, column 5)"
+    status: MATCH
+    reason: "Table 5, column 5 lookup."
+  - key: "(table 2, column 6)"
+    status: MATCH
+    reason: "Table 2, column 6 lookup."
+  - key: "(table 5, column 6)"
+    status: MATCH
+    reason: "Table 5, column 6 lookup."
+  - key: "(table 2, column 7)"
+    status: MATCH
+    reason: "Table 2, column 7 lookup."
+  - key: "(table 5, column 7)"
+    status: MATCH
+    reason: "Table 5, column 7 lookup."
+  - key: "(table 2)"
+    status: MATCH
+    reason: "Picks the column for a count of 1 to 7. Counts over 7 (Note 3) are refused through the over-7 gate."
+  - key: "(table 5)"
+    status: MATCH
+    reason: "Picks the column for a count of 1 to 7. Counts over 7 are refused."
+  - key: "(table 1)"
+    status: MATCH
+    reason: "Table 1 (Single only) is looked up by federal AGI: 75, 60, 50, 45, 40, 20, then none over 28,000."
+  - key: "(table 4)"
+    status: MATCH
+    reason: "Table 4 (Single only) gives 15 up to $10,000, 10 up to $12,500, and none above."
+  - key: "(40)"
+    status: MATCH
+    reason: "Single uses table 1; statuses 2, 4 and 5 use table 2. Married filing separately (table 3) is zero only where no credit is allowed and is otherwise refused."
+  - key: "(48)"
+    status: MATCH
+    reason: "Single uses table 4; statuses 2, 4 and 5 use table 5. Married filing separately (table 6) is refused where a credit is allowed."
+  - key: "40"
+    status: MATCH
+    reason: "The instructions say 'If you marked the Yes box at item C ... you do not qualify for this credit', and otherwise to use the tables."
+  - key: "41"
+    status: MATCH
+    reason: "Zero unless the filer paid tax to another state or province. That case is refused, routing to Form IT-112-R."
+  - key: "42"
+    status: MATCH
+    reason: "Zero unless other credits apply. That case is refused, routing to Form IT-201-ATT."
+  - key: "43"
+    status: MATCH
+    reason: "The form says 'Add lines 40, 41, and 42'."
+  - key: "44"
+    status: MATCH
+    reason: "The form says 'Subtract line 43 from line 39 (if line 43 is more than line 39, enter 0)'."
+  - key: "45"
+    status: MATCH
+    reason: "Zero unless other taxes apply. That case is refused, routing to Form IT-201-ATT Part 2."
+  - key: "46"
+    status: MATCH
+    reason: "The form says 'add lines 44 and 45'."
+  - key: "47"
+    status: MATCH
+    reason: "The instructions say to enter the line 38 amount unless an itemized Charitable Gifts Trust contribution was claimed. Itemizing is refused, so that exception cannot arise."
+  - key: "(47a) (ny_it201.city_tax_table)"
+    status: MATCH
+    reason: "The instructions say to use the 2025 New York City Tax Table if line 47 is less than $65,000."
+  - key: "(47a) (ny_it201.city_tax_schedule)"
+    status: MATCH
+    reason: "The city rate schedule bands, bases (369/858/1,813; 665/1,545/3,264; 443/1,030/2,176) and rates match the printed schedule."
+  - key: "47a"
+    status: MATCH
+    reason: "The instructions ask 'Is line 47 ... less than $65,000?' If Yes, use the table; if No, use the rate schedule."
+  - key: "48"
+    status: MATCH
+    reason: "Item C Yes means no credit; otherwise tables 4 and 5 apply, and table 6 and counts over 7 are refused."
+  - key: "49"
+    status: MATCH
+    reason: "The form says 'Subtract line 48 from line 47a (if line 48 is more than line 47a, enter 0)'."
+  - key: "50"
+    status: MATCH
+    reason: "The part-year city resident tax is zero because part-year city residents are refused (Form IT-360.1)."
+  - key: "51"
+    status: MATCH
+    reason: "Zero unless other city taxes apply, which is refused. The one-spouse-resident case is refused through the spouse gate."
+  - key: "52"
+    status: MATCH
+    reason: "The form says 'Add lines 49, 50, and 51'."
+  - key: "53"
+    status: MATCH
+    reason: "Zero unless city nonrefundable credits apply. That case is refused."
+  - key: "54"
+    status: MATCH
+    reason: "The form says 'Subtract line 53 from line 52 (if line 53 is more than line 52, enter 0)'."
+  - key: "54a"
+    status: MATCH
+    reason: "Zero unless self-employment earnings over $50,000 are allocated to either MCTMT zone. That case is refused."
+  - key: "54b"
+    status: MATCH
+    reason: "Zero. The MCTMT gate on line 54a covers Zone 2 and refuses lines 54a to 54e."
+  - key: "54c"
+    status: MATCH
+    reason: "The instructions say 'Multiply the amount on line 54a by 0.60% (0.0060)'."
+  - key: "54d"
+    status: MATCH
+    reason: "The instructions say 'Multiply the amount on line 54b by 0.34% (0.0034)'."
+  - key: "54e"
+    status: MATCH
+    reason: "The form says 'add lines 54c and 54d'."
+  - key: "55"
+    status: MATCH
+    reason: "Zero, because Yonkers living quarters or wages are refused."
+  - key: "56"
+    status: MATCH
+    reason: "Zero, because Yonkers wages are refused."
+  - key: "57"
+    status: MATCH
+    reason: "Zero, because Yonkers part-year residence is refused."
+  - key: "58"
+    status: MATCH
+    reason: "The form says 'add lines 54 and 54e through 57'."
+  - key: "(chart) (ny_it201.sut.b1)"
+    status: MATCH
+    reason: "The chart gives 'up to $15,000 ... $3'."
+  - key: "(chart) (ny_it201.sut.b2)"
+    status: MATCH
+    reason: "The chart gives '$15,001 - $30,000 ... 6'."
+  - key: "(chart) (ny_it201.sut.b3)"
+    status: MATCH
+    reason: "The chart gives '30,001 - 50,000 ... 10'."
+  - key: "(chart) (ny_it201.sut.b4)"
+    status: MATCH
+    reason: "The chart gives '50,001 - 75,000 ... 15'."
+  - key: "(chart) (ny_it201.sut.b5)"
+    status: MATCH
+    reason: "The chart gives '75,001 - 100,000 ... 18'."
+  - key: "(chart) (ny_it201.sut.b6)"
+    status: MATCH
+    reason: "The chart gives '100,001 - 150,000 ... 26'."
+  - key: "(chart) (ny_it201.sut.b7)"
+    status: MATCH
+    reason: "The chart gives '150,001 - 200,000 ... 34'."
+  - key: "(chart) (ny_it201.sut.top_product)"
+    status: MATCH
+    reason: "The chart gives '0.0175% (0.000175) of income' for incomes over $200,000."
+  - key: "(chart) (ny_it201.sut.cap)"
+    status: MATCH
+    reason: "The chart gives '$125, whichever amount is smaller'."
+  - key: "(chart) (ny_it201.sut.top)"
+    status: MATCH
+    reason: "Takes the smaller of the 0.0175% product and $125, as the chart says."
+  - key: "(chart) (ny_it201.sut.chart)"
+    status: MATCH
+    reason: "The bands are keyed on federal AGI from line 19 at the printed whole-dollar break points."
+  - key: "59"
+    status: MATCH
+    reason: "The instructions say 'If you do not owe any sales or use tax, you must enter 0'; otherwise use the chart. The part-year abode and Form ST-141 cases are refused."
+  - key: "60"
+    status: MATCH
+    reason: "Zero unless the filer wants to make voluntary contributions. That case is refused (Form IT-227)."
+  - key: "61"
+    status: MATCH
+    reason: "The form says 'add lines 46, 58, 59, and 60'."
+  - key: "62"
+    status: MATCH
+    reason: "The form says 'Enter amount from line 61'."
+  - key: "63"
+    status: MATCH
+    reason: "Zero when there is no child under 17, and refused otherwise, matching the instruction to complete Form IT-213 only with a qualifying child under 17."
+  - key: "64"
+    status: MATCH
+    reason: "Zero unless the filer would qualify for the federal child and dependent care credit. That case is refused."
+  - key: "65"
+    status: MATCH
+    reason: "Refused if the federal EIC was claimed or federal AGI is below the EIC limit ('could you have claimed it based on your federal adjusted gross income'). Otherwise zero."
+  - key: "66"
+    status: MATCH
+    reason: "Zero unless child support was paid through a Support Collection Unit. That case is refused."
+  - key: "67"
+    status: MATCH
+    reason: "Zero unless the filer might qualify for the real property tax credit. That case is refused (Form IT-214)."
+  - key: "68"
+    status: MATCH
+    reason: "Zero unless college tuition was paid. That case is refused (Form IT-272)."
+  - key: "(69) (ny_it201.stc_income)"
+    status: MATCH
+    reason: "Income here 'means your federal adjusted gross income from Form IT-201, line 19, minus distributions from an individual retirement account ... from Form IT-201, line 9'."
+  - key: "(69) (ny_it201.stc_fixed_amount)"
+    status: MATCH
+    reason: "Table 1 gives $63 for statuses 1, 3 and 4, and $125 for statuses 2 and 5."
+  - key: "69"
+    status: MATCH
+    reason: "Item C Yes or income over $250,000 means no credit; otherwise the Table 1 full-year amount applies."
+  - key: "(69a) (ny_it201.stc_rr_low)"
+    status: MATCH
+    reason: "Up to the first bracket amount the credit is '0.171% of taxable income'."
+  - key: "(69a) (ny_it201.stc_rr_excess)"
+    status: MATCH
+    reason: "The excess is measured over $12,000 for single and separate, $21,600 for joint and surviving spouse, and $14,400 for head of household."
+  - key: "(69a) (ny_it201.stc_rr_excess_product)"
+    status: MATCH
+    reason: "The schedule says '0.228% of the excess over' the bracket amount."
+  - key: "(69a) (ny_it201.stc_rr_base)"
+    status: MATCH
+    reason: "The schedule base amounts are $21 for single and separate, $37 for joint and surviving spouse, and $25 for head of household."
+  - key: "(69a) (ny_it201.stc_rr_high)"
+    status: MATCH
+    reason: "The credit is the base amount 'plus 0.228% of the excess'."
+  - key: "(69a) (ny_it201.stc_rr)"
+    status: MATCH
+    reason: "Chooses the low or high formula by whether city taxable income is over the bracket amount."
+  - key: "69a"
+    status: MATCH
+    reason: "Item C Yes means no credit. Income over $500,000 is refused, and otherwise the schedule applies to line 47."
+  - key: "70"
+    status: MATCH
+    reason: "This uses the same EIC gate as line 65 and is refused where the filer could qualify; otherwise zero."
+  - key: "70a"
+    status: MATCH
+    reason: "The credit requires dependents and federal AGI no more than $5,000 above the threshold. The top thresholds are 91,902 and 88,361, plus 5,000, which gives 96,902 and 93,361. The program refuses in that range and is zero otherwise."
+  - key: "71"
+    status: MATCH
+    reason: "Zero unless other refundable credits apply. That case is refused."
+  - key: "72"
+    status: MATCH
+    reason: "Totals New York State withholding from the Form IT-2 W-2 records in whole dollars. Withholding reported on Forms 1099-R, 1099-G and W-2G is refused."
+  - key: "73"
+    status: MATCH
+    reason: "Totals New York City withholding from the Form IT-2 records. Withholding on other forms is refused."
+  - key: "74"
+    status: MATCH
+    reason: "Zero, because any W-2 showing Yonkers withholding is refused."
+  - key: "75"
+    status: MATCH
+    reason: "The input wording covers estimated payments, applied 2024 overpayments, estate or trust allocations and Form IT-370 payments, and excludes unincorporated business tax, as the instructions do."
+  - key: "76"
+    status: MATCH
+    reason: "The form says 'add lines 63 through 75'; the restatement lists every line including 69a and 70a."
+  - key: "(80)"
+    status: MATCH
+    reason: "The form says 'if line 76 is less than line 62, subtract line 76 from line 62'."
+  - key: "(81) (ny_it201.prepayments)"
+    status: MATCH
+    reason: "Prepayments are withholding plus estimated tax payments, which are lines 72 to 75."
+  - key: "(81) (ny_it201.safe_harbor_100)"
+    status: MATCH
+    reason: "The instructions use '100% of your 2024 New York income tax based on a 12-month return'."
+  - key: "(81) (ny_it201.safe_harbor_110)"
+    status: MATCH
+    reason: "The instructions use '110% of your 2024 New York income tax' for high-AGI filers."
+  - key: "(81) (ny_it201.safe_harbor)"
+    status: MATCH
+    reason: "110% applies 'if your 2024 New York adjusted gross income was more than $150,000 (or $75,000 if you are married filing separately for 2025)'."
+  - key: "81"
+    status: MATCH
+    reason: "Zero, and the program refuses whenever a penalty may be owed (Form IT-2105.9)."
+  - key: "82"
+    status: MATCH
+    reason: "Zero, and late filing or payment cases are refused."
+  - key: "(77)"
+    status: MATCH
+    reason: "The form says 'if line 76 is more than line 62, subtract line 62 from line 76'."
+  - key: "77"
+    status: MATCH
+    reason: "The instructions say to 'subtract the penalty from the overpayment and enter the net overpayment on line 77'."
+  - key: "79"
+    status: MATCH
+    reason: "The form asks for the 'Amount of line 77 that you want applied to your 2026 estimated tax'."
+  - key: "78"
+    status: MATCH
+    reason: "The form says 'subtract line 79 from line 77'. Line 79 larger than line 77 is refused."
+  - key: "78a"
+    status: MATCH
+    reason: "Zero, and a 529 deposit is refused (Form IT-195)."
+  - key: "78b"
+    status: MATCH
+    reason: "The form says 'subtract line 78a from line 78'."
+  - key: "80"
+    status: MATCH
+    reason: "The instructions say to enter 'the amount of tax you owe plus any estimated tax penalty ... and any other penalties and interest'."
+```

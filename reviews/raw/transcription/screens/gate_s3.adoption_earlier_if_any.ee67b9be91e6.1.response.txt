@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid expenses in 2024 for a foreign child's adoption that was not final at the end of 2024; the condition holds, but the gated line ends up false because the answer is No."
+    irs_text: "i8839 p. 3: \"If the eligible child is a foreign child, you can't take the adoption credit or exclusion unless the adoption becomes final.\""
+    why: "The gate opens for any 2024 payment on a non-final adoption, not only for a U.S. child. The gated question then sorts out the foreign case, so this only costs one extra question."
+  - kind: "WIDE"
+    situation: "A filer paid adoption-related costs in 2024 that are not qualified adoption expenses, such as costs for adopting a spouse's child or costs reimbursed by an employer; the condition holds even though no credit follows."
+    irs_text: "i8839 p. 1: \"You paid qualified adoption expenses in connection with the adoption of an eligible U.S. child ... in: a. 2024 and the adoption wasn't final at the end of 2024\""
+    why: "The helper asks about any expenses paid in connection with an adoption, not only qualified adoption expenses. This leans toward yes, which the gate design intends."

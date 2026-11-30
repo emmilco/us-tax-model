@@ -1,0 +1,259 @@
+lines:
+  - key: "no"
+    status: MATCH
+    reason: "Internal false constant; no IRS line contradicts it."
+  - key: "w2_count"
+    status: MATCH
+    reason: "Internal count of W-2 entries; consistent with the return having W-2s."
+  - key: "has_w2"
+    status: MATCH
+    reason: "Correctly treats a positive W-2 count as having a Form W-2."
+  - key: "noncitizen"
+    status: MATCH
+    reason: "Screens U.S. citizen status consistent with the nonresident-alien filing rules."
+  - key: "nonresident"
+    status: MATCH
+    reason: "Asks about nonresident-alien status consistent with the IRS resident/nonresident alien rules."
+  - key: "nonresident_if_noncitizen"
+    status: MATCH
+    reason: "Conditional question correctly asks nonresident only after noncitizen Yes."
+  - key: "chapter11"
+    status: MATCH
+    reason: "Matches the chapter 11 bankruptcy case question and income treatment."
+  - key: "treaty"
+    status: MATCH
+    reason: "Asks whether income is exempt under a tax treaty, consistent with the IRS treaty discussion."
+  - key: "armed_forces"
+    status: MISMATCH
+    reason: "IRS text describes National Guard/reserve members and Armed Forces members on active duty for the relevant expenses; it does not impose a '2022 or later' service condition."
+  - key: "reservist_expenses"
+    status: MATCH
+    reason: "Matches Schedule 1 line 12 for reserve/National Guard travel more than 100 miles from home."
+  - key: "reservist_expenses_if_armed_forces"
+    status: MATCH
+    reason: "Correctly asks reservist expenses only after armed-forces Yes."
+  - key: "military_move"
+    status: MATCH
+    reason: "Matches Schedule 1 line 14 for an Armed Forces move under military orders."
+  - key: "military_move_if_armed_forces"
+    status: MATCH
+    reason: "Correctly asks military move only after armed-forces Yes."
+  - key: "reservist_repaid"
+    status: MATCH
+    reason: "Matches the qualified reservist repayment discussed in the IRS IRA deduction instructions."
+  - key: "reservist_repaid_if_armed_forces"
+    status: MATCH
+    reason: "Correctly asks reservist repayment only after armed-forces Yes."
+  - key: "under24_count"
+    status: MATCH
+    reason: "Correctly treats a person born after January 1, 2002 as under 24 at the end of 2025."
+  - key: "under24"
+    status: MATCH
+    reason: "Correctly converts a positive under-24 count to a boolean."
+  - key: "under24_if_not_joint"
+    status: MATCH
+    reason: "Correctly asks under-24 only when the return is not joint, matching Form 8615 condition 5."
+  - key: "unearned_2700"
+    status: MATCH
+    reason: "Matches the Form 8615 more-than-$2,700 unearned income condition."
+  - key: "unearned_2700_if_under24"
+    status: MATCH
+    reason: "Correctly asks unearned income only after under-24 Yes."
+  - key: "f8615"
+    status: MATCH
+    reason: "Matches the Form 8615 parent-alive and age/support conditions."
+  - key: "f8615_if_unearned_2700"
+    status: MATCH
+    reason: "Correctly asks Form 8615 screening only after unearned income Yes."
+  - key: "f8814"
+    status: MATCH
+    reason: "Matches the Form 8814 election to report a child's interest or dividends."
+  - key: "adoption_benefits"
+    status: MATCH
+    reason: "Matches employer-provided adoption benefits shown in box 12 with code T."
+  - key: "adoption_benefits_if_adoption"
+    status: MATCH
+    reason: "Correctly asks adoption benefits only when there was an adoption or adoption costs."
+  - key: "rental"
+    status: MATCH
+    reason: "Matches Schedule E rental/royalty screening."
+  - key: "rent_personal"
+    status: MATCH
+    reason: "Matches Schedule E/Schedule 1 rental of personal property such as equipment or vehicles."
+  - key: "rent_personal_if_rental"
+    status: MATCH
+    reason: "Correctly asks personal-property rental only after rental Yes."
+  - key: "k1"
+    status: MATCH
+    reason: "Matches Schedule E partnership, S corporation, estate, or trust income."
+  - key: "farm"
+    status: MATCH
+    reason: "Matches Schedule F farm income or loss."
+  - key: "pay_no_w2"
+    status: MATCH
+    reason: "Matches Form 1040 lines 1b, 1c, 1g, and 1h for wages, tips, and strike benefits not on a W-2."
+  - key: "household_pay"
+    status: MATCH
+    reason: "Matches Form 1040 line 1b for household employee wages not reported on a W-2."
+  - key: "household_pay_if_pay"
+    status: MATCH
+    reason: "Correctly asks household pay only after pay not on a W-2 Yes."
+  - key: "contractor_pay"
+    status: MATCH
+    reason: "Matches Form 8919 for a firm treating an employee as an independent contractor without withholding."
+  - key: "contractor_pay_if_pay"
+    status: MATCH
+    reason: "Correctly asks contractor pay only after pay not on a W-2 Yes."
+  - key: "tips_unreported"
+    status: MATCH
+    reason: "Matches Form 1040 line 1c for unreported and noncash tips."
+  - key: "tips_unreported_if_pay"
+    status: MATCH
+    reason: "Correctly asks unreported tips only after pay not on a W-2 Yes."
+  - key: "strike_pay"
+    status: MATCH
+    reason: "Matches Form 1040 line 1h for strike or lockout benefits other than bona fide gifts."
+  - key: "strike_pay_if_pay"
+    status: MATCH
+    reason: "Correctly asks strike pay only after pay not on a W-2 Yes."
+  - key: "wages_no_form"
+    status: MATCH
+    reason: "Matches other earned income with no W-2."
+  - key: "wages_no_form_if_pay"
+    status: MATCH
+    reason: "Correctly asks other wages only after pay not on a W-2 Yes."
+  - key: "medicaid_waiver"
+    status: MATCH
+    reason: "Matches Form 1040 line 1d for Medicaid waiver payments."
+  - key: "religious_work"
+    status: MATCH
+    reason: "Matches Schedule SE clergy and church employee screening."
+  - key: "clergy"
+    status: MATCH
+    reason: "Matches Schedule SE minister, religious order, and Christian Science practitioner categories."
+  - key: "clergy_if_religious_work"
+    status: MATCH
+    reason: "Correctly asks clergy only after religious work Yes."
+  - key: "church_exempt_wages"
+    status: MATCH
+    reason: "Matches church employee income where social security/Medicare tax was not withheld."
+  - key: "church_exempt_wages_if_religious_work"
+    status: MATCH
+    reason: "Correctly asks church-exempt wages only after religious work Yes."
+  - key: "w2_marks"
+    status: MISMATCH
+    reason: "IRS says the 'Statutory employee' box in box 13 should be checked; it does not say box 12 code H establishes statutory employee status."
+  - key: "w2_marks_if_w2"
+    status: MATCH
+    reason: "Conditional ask is correct; it asks w2_marks only when a W-2 is listed."
+  - key: "artist_official"
+    status: MATCH
+    reason: "Matches Schedule 1 line 12 performing artists and fee-basis government officials."
+  - key: "artist_official_if_w2"
+    status: MATCH
+    reason: "Correctly asks artist/official only when a W-2 is listed."
+  - key: "performer_expenses"
+    status: MATCH
+    reason: "Matches Schedule 1 line 12 expenses for qualified performing artists and fee-basis officials."
+  - key: "performer_expenses_if_artist_official"
+    status: MATCH
+    reason: "Correctly asks performer expenses only after artist/official Yes."
+  - key: "care_benefits_other"
+    status: MATCH
+    reason: "Matches Form 2441 line 12/13 for benefits outside box 10 or grace-period carryover."
+  - key: "care_benefits_other_if_benefits"
+    status: MATCH
+    reason: "Correctly asks care-benefits-other only when dependent care benefits were received."
+  - key: "recovery"
+    status: MATCH
+    reason: "Matches Pub. 525 recovery income for an earlier deduction or credit that lowered tax, except state/local income tax refunds."
+  - key: "disaster_distribution"
+    status: MISMATCH
+    reason: "IRS Form 8915-F also applies to a qualified disaster distribution made 'this year' (2025); the restatement asks only about 2023 or 2024 distributions."
+  - key: "excess_deferral"
+    status: MATCH
+    reason: "Matches the $23,500 elective deferral limit for most people, excluding catch-up contributions."
+  - key: "excess_deferral_if_w2"
+    status: MATCH
+    reason: "Correctly asks excess deferral only when a W-2 is listed."
+  - key: "archer_msa"
+    status: MATCH
+    reason: "Matches Archer MSA and Medicare Advantage MSA contribution/distribution screening."
+  - key: "education_recapture"
+    status: MATCH
+    reason: "Matches Form 1040 line 16 recapture when a refund or tax-free aid is received for an earlier education credit year."
+  - key: "se_plan_other"
+    status: MATCH
+    reason: "Matches the qualified-plan portion of Schedule 1 line 16 other than SEP and SIMPLE."
+  - key: "se_plan_other_if_business"
+    status: MATCH
+    reason: "Correctly asks other self-employed plan only when a Schedule C business is listed."
+  - key: "income_averaging"
+    status: MISMATCH
+    reason: "IRS says income averaging on Schedule J applies to income from farming or fishing; the restatement asks only about a fishing business."
+  - key: "income_averaging_if_business"
+    status: MATCH
+    reason: "Correctly asks income averaging only when a Schedule C business is listed."
+  - key: "foreign_shares"
+    status: MATCH
+    reason: "Screens foreign shares/options consistent with foreign corporation and PFIC/CFC reporting."
+  - key: "pfic"
+    status: MATCH
+    reason: "Matches the passive foreign investment company concept of a foreign fund or investment-type company."
+  - key: "pfic_if_foreign_shares"
+    status: MATCH
+    reason: "Correctly asks PFIC only after foreign shares Yes."
+  - key: "cfc"
+    status: MATCH
+    reason: "Matches the controlled foreign corporation concept of U.S. owners holding more than half."
+  - key: "cfc_if_foreign_shares"
+    status: MATCH
+    reason: "Correctly asks CFC only after foreign shares Yes."
+  - key: "reforestation"
+    status: MATCH
+    reason: "Matches Schedule 1 line 24d reforestation amortization and expenses, including the 7-year amortization window."
+  - key: "attorney_fees"
+    status: MATCH
+    reason: "Matches Schedule 1 lines 24h and 24i for discrimination and whistleblower attorney fees/court costs."
+  - key: "business_before"
+    status: MATCH
+    reason: "Screens prior business/farm/rental/partnership/S corporation ownership for passive, NOL, and audit items."
+  - key: "nol"
+    status: MATCH
+    reason: "Matches Schedule 1 line 8a net operating loss deduction from an earlier year."
+  - key: "passive"
+    status: MISMATCH
+    reason: "IRS says passive activities include rental activities regardless of participation; the restatement asks only about a business the filer did not help run."
+  - key: "passive_if_business_before"
+    status: MATCH
+    reason: "Correctly asks passive activity only after business-before Yes."
+  - key: "f8978"
+    status: MATCH
+    reason: "Screens partnership audit adjustments that can produce Form 8978 tax."
+  - key: "f8978_if_business_before"
+    status: MATCH
+    reason: "Correctly asks Form 8978 screening only after business-before Yes."
+  - key: "schedule1"
+    status: MISMATCH
+    reason: "It includes clergy/church-exempt wages (Schedule SE items) and w2_marks (statutory employee/Schedule C or code H), which do not themselves require Schedule 1."
+  - key: "other_income"
+    status: MATCH
+    reason: "Correctly aggregates listed nonresident and other unsupported income/return treatments."
+  - key: "other_line16"
+    status: MATCH
+    reason: "Correctly aggregates listed additional Form 1040 line 16 tax screening items."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "Correctly refuses Schedule 1 when the Schedule 1 screening helper is true."
+  - key: "ready_other_income"
+    status: MATCH
+    reason: "Correctly refuses when the other-income screening helper is true."
+  - key: "ready_other_line16"
+    status: MATCH
+    reason: "Correctly refuses when the line 16 screening helper is true."
+  - key: "ready_credits"
+    status: MISMATCH
+    reason: "It lists Form 8834 as a credit carried from an earlier year, but the IRS text says the unused Form 8834 credit can't be carried back or forward to other tax years."
+  - key: "ready"
+    status: MATCH
+    reason: "Correctly requires all four screening gates to pass."

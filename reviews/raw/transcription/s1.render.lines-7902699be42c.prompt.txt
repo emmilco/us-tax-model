@@ -1,0 +1,443 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "7" (NonNegDollars): Choose — [helper "Any unemployment compensation" = true → helper "Unemployment compensation less the amount of a 2025 overpayment repaid"] [helper "Any unemployment compensation" = false → helper "Year parameter sales.zero"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.has_uc "Any unemployment compensation" (Bool): helper "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)" > $0 (sales.zero)
+- s1.line7_figured "Unemployment compensation less the amount of a 2025 overpayment repaid" (NonNegDollars): Subtract helper "Amount of a 2025 overpayment of unemployment compensation you repaid in 2025" from helper "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)". If zero or less, enter -0-.
+    refusal: when s1.uc_unsupported is true, cannot complete Unemployment compensation contributions or earlier-year repayments (Form 1099-G instructions, Pub. 525). Reducing unemployment compensation by program contributions, or repayments of amounts included in an earlier year, is outside this tool.
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- s1.uc_paid_if_any "Unemployment compensation paid in 2025, asked only when unemployment compensation was received (zero otherwise)" (NonNegDollars): Choose — [helper "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025, counting benefits from a governmental paid family leave program, partial benefits and trade readjustment allowances?" = true → helper "Unemployment compensation paid to you in 2025"] [helper "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025, counting benefits from a governmental paid family leave program, partial benefits and trade readjustment allowances?" = false → helper "Year parameter sales.zero"]
+- s1.uc_repaid "Amount of a 2025 overpayment of unemployment compensation you repaid in 2025" (NonNegDollars): Input — Amount you (or, on a joint return, your spouse) repaid in 2025 of an overpayment of unemployment compensation received in 2025 (zero if none)
+- s1.uc_unsupported "Did you (or, on a joint return, your spouse), in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?" (Bool): Input — Did you (or, on a joint return, your spouse), in 2025 or any earlier year, make contributions to a governmental unemployment compensation program (including amounts withheld from your wages for it, and payments you made yourself, such as for coverage you elected as a self-employed person; not counting tax an employer paid on your wages, paid family leave or disability insurance contributions), or repay in 2025 any unemployment compensation you included in income in an earlier year?
+- s1.uc_any "Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025, counting benefits from a governmental paid family leave program, partial benefits and trade readjustment allowances?" (Bool): Input — Did you (or, on a joint return, your spouse) receive unemployment compensation in 2025, counting benefits from a governmental paid family leave program, partial benefits and trade readjustment allowances?
+- s1.uc_paid "Unemployment compensation paid to you in 2025" (NonNegDollars): Input — Unemployment compensation paid to you (or, on a joint return, your spouse) in 2025: the total of box 1 of your (or, on a joint return, your spouse's) Forms 1099-G, including a separate Form 1099-G for benefits from a governmental paid family leave program (if box 1 is wrong, the amount actually paid)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 89 of 126, in reading order =====
+1. You received a refund in 2025 that is for a tax year other than 2024. 2. You received a refund other than an income tax refund, such as a general sales tax or real property tax refund, in 2025 of an amount deducted or credit claimed in an earlier year. 3. You had taxable income on your 2024 Form 1040 or 1040-SR, line 15, but no tax on your Form 1040 or 1040-SR, line 16, because of the 0% tax rate on net capital gain and qualified dividends in certain situations. 4. Your 2024 state and local income tax refund is more than your 2024 state and local income tax deduction minus the amount you could have deducted as your 2024 state and local general sales taxes. 5. You made your last payment of 2024 estimated state or local income tax in 2025. 6. You owed alternative minimum tax in 2024. 7. You couldn’t use the full amount of credits you were entitled to in 2024 because the total credits were more than the amount shown on your 2024 Form 1040 or 1040-SR, line 18. 8. You could be claimed as a dependent by someone else in 2024. 9. You received a refund because of a jointly filed state or local income tax return, but you aren’t filing a joint 2025 Form 1040 or 1040-SR with the same person.
+Lines 2a and 2b
+Alimony Received
+Line 2a
+Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018, unless that agreement was changed after December 31, 2018, to expressly provide that alimony received isn’t included in your income. Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018. If you are including alimony in your income, you must let the person who made the payments know your social security num-
+ber. If you don’t, you may have to pay a penalty. For more details, see Pub. 504. If you are including alimony payments from more than one divorce or separation agreement in your income, enter the total of all alimony received on line 2a.
+Line 2b
+On line 2b, enter the month and year of your original divorce or separation agreement that relates to the alimony payment, if any, reported on line 2a. If you have alimony payments from more than one divorce or separation agreement, on line 2b enter the month and year of the divorce or separation agreement for which you received the most income. Attach a statement listing the month and year of the other agreements.
+Line 3
+Business Income or (Loss)
+If you operated a business or practiced your profession as a sole proprietor, report your income and expenses on Schedule C.
+Line 4
+Other Gains or (Losses)
+If you sold or exchanged assets used in a trade or business, and are filing Form 4797, include the amount from Form 4797, line 18b, on line 4 and check the “4797” box. For more information, see the Instructions for Form 4797.
+If Form 4797 isn’t otherwise required, include the amount from Form 4684, line 31, on line 4 and check the “4684” box. For more information, see the Instructions for Form 4684.
+Line 7
+Unemployment Compensation
+You should receive a Form 1099-G showing in box 1 the total unemployment compensation paid to you in 2025. Report this amount on line 7.
+If the amount reported in box 1 of your Form(s) 1099-G is incorrect, report on line 7 only the actual amount of unemployment compensation paid to you in 2025.
+!
+CAUTION
+If you made contributions to a governmental unemployment compensation program and you aren't itemizing deductions, reduce the amount you report on line 7 by those contributions. If you are itemizing deductions, see the instructions on Form 1099-G.
+If you received an overpayment of unemployment compensation in 2025, subtract the amount you repaid from the total amount you received. Enter the result on line 7. Also, check the box on line 7 and enter the amount you repaid in the entry space. If, in 2025, you repaid more than $3,000 of unemployment compensation that you included in gross income in an earlier year, see Repayments in Pub. 525 for details on how to report the payment.
+Beginning in 2025, if you made
+contributions to a governmen-
+TIP
+tal paid family leave program, you will now include the full amount of those contributions in your income. If you itemize your deductions on Schedule A, you can include the amounts contributed as part of the state and local taxes that you paid.
+If you received unemployment
+compensation in 2025, your
+TIP
+state may issue an electronic Form 1099-G instead of it being mailed to you. Check your state’s unemployment compensation website for more information.
+Lines 8a Through 8z
+Other Income
+Do not report on lines 8a through 8z any income from self-employment or fees re- ceived as a notary public. Instead, you must use Schedule C, even if you don’t have any business expenses. Also don’t report on lines 8a through 8z any nonemployee compensation shown on Form 1099-MISC, 1099-NEC, or 1099-K (unless it isn’t self-employment income, such as income from a hobby or a
+!
+CAUTION
+89
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 2 of 6, as laid out =====
+                     8686                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP     1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                  Form    1099-G                         Certain
+                                                                                $
+                                                                                 2 State or local income tax          (Rev. March 2024)
+                                                                                                                                                     Government
+                                                                                   refunds, credits, or offsets
+                                                                                                                      For calendar year                Payments
+                                                                                $
+ PAYER’S TIN                            RECIPIENT’S TIN                          3 Box 2 amount is for tax year   4 Federal income tax withheld                 Copy A
+                                                                                                                  $                                              For
+ RECIPIENT’S name                                                                5 RTAA payments                  6 Taxable grants                  Internal Revenue
+                                                                                $                                 $                                   Service Center
+                                                                                 7 Agriculture payments           8 Check if box 2 is                 File with Form 1096.
+                                                                                                                    trade or business
+ Street address (including apt. no.)                                           $                                    income                                  For Privacy Act
+                                                                                                                                                            and Paperwork
+                                                                                9 Market gain
+                                                                                                                                                             Reduction Act
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                            Notice, see the
+                                                                               10a State    10b State identification no. 11 State income tax withheld      current General
+                                                                                                                                                           Instructions for
+ Account number (see instructions)                                2nd TIN not.                                           $                            Certain Information
+                                                                                                                         $                                        Returns.
+Form 1099-G (Rev. 3-2024)                      Cat. No. 14438M                      www.irs.gov/Form1099G             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page — Do Not Cut or Separate Forms on This Page
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                 Form    1099-G                             Certain
+                                                                               $
+                                                                               2 State or local income tax           (Rev. March 2024)
+                                                                                                                                                        Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                     For calendar year                    Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year     4 Federal income tax withheld
+                                                                                                                                                               Copy 1
+                                                                                                                 $
+ RECIPIENT’S name                                                              5 RTAA payments                    6 Taxable grants                        For State Tax
+                                                                               $                                 $                                         Department
+                                                                               7 Agriculture payments             8 Check if box 2 is
+                                                                                                                    trade or business
+ Street address (including apt. no.)                                           $                                    income
+                                                                               9 Market gain
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               10a State    10b State identification no. 11 State income tax withheld
+ Account number (see instructions)                                                                                       $
+                                                                                                                         $
+Form 1099-G (Rev. 3-2024)                                   www.irs.gov/Form1099G                                    Department of the Treasury - Internal Revenue Service
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 4 of 6, as laid out =====
+                                                                      CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                  Form    1099-G                              Certain
+                                                                               $
+                                                                               2 State or local income tax            (Rev. March 2024)
+                                                                                                                                                          Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                      For calendar year                     Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year      4 Federal income tax withheld                       Copy B
+                                                                                                                  $                                            For Recipient
+ RECIPIENT’S name                                                              5 RTAA payments                     6 Taxable grants
+                                                                                                                                                             This is important tax
+                                                                               $                                  $                                            information and is
+                                                                                                                                                           being furnished to the
+                                                                               7 Agriculture payments              8 If checked, box 2 is
+                                                                                                                     trade or business                    IRS. If you are required
+ Street address (including apt. no.)                                           $                                     income                                       to file a return, a
+                                                                                                                                                            negligence penalty or
+                                                                               9 Market gain
+                                                                                                                                                           other sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                           imposed on you if this
+                                                                                                                                                           income is taxable and
+                                                                               10a State     10b State identification no. 11 State income tax withheld
+                                                                                                                                                         the IRS determines that
+ Account number (see instructions)                                                                                        $                                         it has not been
+                                                                                                                                                                           reported.
+                                                                                                                          $
+Form 1099-G (Rev. 3-2024)                   (keep for your records)                www.irs.gov/Form1099G              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer has assigned to distinguish your account. Caution: Identity Theft (IDT). If you suspect that you are a victim of IDT, do not report the incorrect amount shown in box 1 of Form(s) 1099-G on your tax return. Go to www.irs.gov/idtheftunemployment for more information. Box 1. Shows the total unemployment compensation (UC) paid to you in the calendar year reported. Combine the box 1 amounts from all Forms 1099-G and report the total as income on the UC line of your tax return. Except as explained below, this is your taxable amount. If you made contributions to a governmental UC program or to a governmental paid family leave program and received a payment from that program, the payer must issue a separate Form 1099-G to report this amount to you. If you itemize deductions, you may deduct your contributions on Schedule A (Form 1040) as taxes paid. If you do not itemize, only include in income the amount that is in excess of your contributions. Box 2. Shows refunds, credits, or offsets of state or local income tax you received. It may be taxable to you if you deducted the state or local income tax paid on Schedule A (Form 1040). Even if you did not receive the amount shown, for example, because (a) it was credited to your state or local estimated tax, (b) it was offset against federal or state debts, (c) it was offset against other offsets, or (d) you made a charitable contribution from your refund, it is still taxable if it was deducted. If you received interest on this amount, you may receive Form 1099-INT for the interest. However, the payer may include interest of less than $600 in the blank box next to box 9 on Form 1099-G. Regardless of whether the interest is reported to you, report it as interest income on your tax return. See your tax return instructions. Box 3. Identifies the tax year for which the box 2 refunds, credits, or offsets shown were made.
+Box 4. Shows backup withholding or withholding you requested on unemployment compensation, Commodity Credit Corporation (CCC) loans, or certain crop disaster payments. Generally, a payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows reemployment trade adjustment assistance (RTAA) payments you received. Include on the “Other income” line of Schedule 1 (Form 1040). Box 6. Shows taxable grants you received from a federal, state, or local government. Box 7. Shows your taxable Department of Agriculture payments. If the payer shown is anyone other than the Department of Agriculture, it means the payer has received a payment, as a nominee, that is taxable to you. This may represent the entire agricultural subsidy payment received on your behalf by the nominee, or it may be your pro rata share of the original payment. See Pub. 225 and the Schedule F (Form 1040) instructions for information about where to report this income. Partnerships, see Form 8825 for how to report. Box 8. If this box is checked, the amount in box 2 is attributable to an income tax that applies exclusively to income from a trade or business and is not a tax of general application. If taxable, report the amount in box 2 on Schedule C or F (Form 1040), as appropriate. Box 9. Shows market gain on CCC loans whether repaid using cash or CCC certificates. See the Schedule F (Form 1040) instructions. Boxes 10a–11. State income tax withheld reporting boxes. Future developments. For the latest information about developments related to Form 1099-G and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form1099G. Free File Program. Go to www.irs.gov/FreeFile to see if you qualify for no-cost online federal tax preparation, e-filing, and direct deposit or payment options.
+
+
+===== f1099g (Rev. March 2024 (continuous-use form for calendar year 2025; the December 2026 revision is first used for 2026)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1 Unemployment compensation OMB No. 1545-0120
+ or foreign postal code, and telephone no.
+                                                                                                                 Form    1099-G                             Certain
+                                                                               $
+                                                                               2 State or local income tax           (Rev. March 2024)
+                                                                                                                                                        Government
+                                                                                 refunds, credits, or offsets
+                                                                                                                     For calendar year                    Payments
+                                                                               $
+ PAYER’S TIN                            RECIPIENT’S TIN                        3 Box 2 amount is for tax year     4 Federal income tax withheld
+                                                                                                                                                                Copy 2
+                                                                                                                 $
+ RECIPIENT’S name                                                              5 RTAA payments                    6 Taxable grants                       To be filed with
+                                                                                                                                                        recipient’s state
+                                                                               $                                 $
+                                                                                                                                                             income tax
+                                                                               7 Agriculture payments             8 Check if box 2 is
+                                                                                                                    trade or business                      return, when
+ Street address (including apt. no.)                                           $                                    income                                     required.
+                                                                               9 Market gain
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               10a State    10b State identification no. 11 State income tax withheld
+ Account number (see instructions)                                                                                       $
+                                                                                                                         $
+Form 1099-G (Rev. 3-2024)                                   www.irs.gov/Form1099G                                    Department of the Treasury - Internal Revenue Service
+
+
+===== p525 (2025) page 29 of 42, in reading order =====
+• State unemployment insurance benefits. • Railroad unemployment compensation
+benefits.
+• Disability payments from a government
+program paid as a substitute for unemployment compensation. (Amounts received as workers’ compensation for injuries or illness aren’t unemployment compensation. See Workers’ Compensation under Sickness and Injury Benefits, earlier.) • Trade readjustment allowances under the Trade Act of 1974. • Unemployment assistance under the Disaster Relief and Emergency Assistance Act of 1974. • Unemployment assistance under the Airline Deregulation Act of 1978 Program.
+Governmental program. If you contribute to a governmental unemployment compensation program and your contributions aren’t deductible, amounts you receive under the program aren’t included as unemployment compensation until you recover your contributions. If you deducted all of your contributions to the program, the entire amount you receive under the program is included in your income.
+Repayment of unemployment compensation. If you repaid in 2025 unemployment compensation you received in 2025, subtract the amount you repaid from the total amount you received and enter the difference on Schedule 1 (Form 1040), line 7. On the dotted line next to your entry, enter “Repaid” and the amount you repaid. If you repaid unemployment compensation in 2025 that you included in your income in an earlier year and the amount is more than $3,000, you can deduct the amount repaid on Schedule A (Form 1040), line 16, if you itemize deductions, or you can take a credit against your tax on Schedule 3 (Form 1040), line 13b. See Repayments, later.
+Tax withholding. You can choose to have federal income tax withheld from your unemployment compensation. To make this choice, complete Form W-4V and give it to the paying office. Tax will be withheld at 10% of your payment.
+Caution: If you don’t choose to have tax withheld from your unemployment compensation, you may be liable for estimated tax. If you don’t pay enough tax, either through withholding or estimated tax, or a combination of both, you may have to pay a penalty. For more information, see Pub. 505.
+Supplemental unemployment benefits. Benefits received from an employer-financed fund (to which the employees didn’t contribute) aren’t unemployment compensation. They’re taxable as wages and are subject to withholding for income tax. They may be subject to social security and Medicare taxes. For more information, see Supplemental Unemployment Compensation Benefits in section 5 of Pub. 15-A. Report these payments on line 1a of Form 1040 or 1040-SR.
+Repayment of benefits. You may have to repay some of your supplemental unemployment benefits to qualify for trade readjustment allowances under the Trade Act of 1974. If you repay supplemental unemployment benefits in
+the same year you receive them, reduce the total benefits by the amount you repay. If you repay the benefits in a later year, you must include the full amount of the benefits in your income for the year you received them. Deduct the repayment in the later year as an adjustment to gross income on Form 1040 or 1040-SR. Include the repayment on Schedule 1 (Form 1040), line 24e. If the amount you repay in a later year is more than $3,000, you may be able to take a credit against your tax for the later year instead of deducting the amount repaid. For information on this, see Repayments, later.
+Private unemployment fund. Unemployment benefit payments from a private (nonunion) fund to which you voluntarily contribute are taxable only if the amounts you receive are more than your total payments into the fund. Report the taxable amount on Schedule 1 (Form 1040), line 8z.
+Payments by a union. Benefits paid to you as an unemployed member of a union from regular union dues are included in your income on Schedule 1 (Form 1040), line 8z. However, if you contribute to a special union fund and your payments to the fund aren’t deductible, the unemployment benefits you receive from the fund are includible in your income only to the extent they’re more than your contributions.
+Guaranteed annual wage. Payments you receive from your employer during periods of unemployment, under a union agreement that guarantees you full pay during the year, are taxable as wages. Include them on line 1a of Form 1040 or 1040-SR.
+State employees. Payments similar to a state’s unemployment compensation may be made by the state to its employees who aren’t covered by the state’s unemployment compensation law. Although the payments are fully taxable, don’t report them as unemployment compensation. Report these payments on Schedule 1 (Form 1040), line 8z.
+Welfare and Other Public Assistance Benefits
+Don’t include in your income governmental benefit payments from a public welfare fund based upon need, such as payments due to blindness. Payments from a state fund for the victims of crime shouldn’t be included in the victims’ incomes if they’re in the nature of welfare payments. Don’t deduct medical expenses that are reimbursed by such a fund. You must include in your income any welfare payments that are compensation for services or that are obtained fraudulently.
+Work-training program. Payments you receive from a state welfare agency for taking part in a work-training program aren’t included in your income, as long as the payments (exclusive of extra allowances for transportation or other costs) don’t total more than the public welfare benefits you would have received otherwise. If the payments are more than the welfare benefits you would have received, the entire
+amount must be included in your income as wages.
+Reemployment Trade Adjustment Assistance (RTAA) payments. Payments you receive from a state agency under the RTAA must be included in your income. The state must send you Form 1099-G to advise you of the amount you should include in income. The amount should be reported on Schedule 1 (Form 1040), line 8z.
+Persons with disabilities. If you have a disability, you must include in income compensation you receive for services you perform unless the compensation is otherwise excluded. However, you don’t include in income the value of goods, services, and cash that you receive, not in return for your services, but for your training and rehabilitation because you have a disability. Excludable amounts include payments for transportation and attendant care, such as interpreter services for the deaf, reader services for the blind, and services to help individuals with an intellectual disability do their work.
+Disaster relief grants. Don’t include post-disaster grants received under the Disaster Relief and Emergency Assistance Act in your income if the grant payments are made to help you meet necessary expenses or serious needs for medical, dental, housing, personal property, transportation, or funeral expenses. Don’t deduct casualty losses or medical expenses that are specifically reimbursed by these disaster relief grants. If you have deducted a casualty loss for the loss of your personal residence and you later receive a disaster relief grant for the loss of the same residence, you may have to include part or all of the grant in your taxable income. See Recoveries, earlier. Unemployment assistance payments under the Act are taxable unemployment compensation. See Unemployment compensation under Unemployment Benefits, earlier.
+Disaster relief payments. You can exclude from income any amount you receive that is a qualified disaster relief payment. A qualified disaster relief payment is an amount paid to you:
+1. To reimburse or pay reasonable and necessary personal, family, living, or funeral expenses that result from a qualified disaster;
+2. To reimburse or pay reasonable and necessary expenses incurred for the repair or rehabilitation of your home or repair or replacement of its contents to the extent it’s due to a qualified disaster;
+3. By a person engaged in the furnishing or sale of transportation as a common carrier because of the death or personal physical injuries incurred as a result of a qualified disaster; or
+4. By a federal, state, or local government; or agency or instrumentality in connection with a qualified disaster in order to promote the general welfare.
+You can exclude this amount only to the extent any expense it pays for isn’t paid for by insurance or otherwise. The exclusion doesn’t apply
+Publication 525 (2025)
+29
+
+
+===== rr-2025-4 (Rev. Rul. 2025-4 (IRB 2025-7); not year-specific; effective for payments made on or after January 1, 2025, with 2025 a transition period for reporting) page 27 of 34, as laid out =====
+                                            27
+
+employer must report these amounts on the employee’s Form W-2 in accordance with
+
+§ 6051.
+
+   (2) Mandatory employer contributions required to be paid from the employer’s own
+
+funds pursuant to the State’s PFML statute are employer payments of State excise tax.
+
+Therefore, the employer may deduct these amounts as taxes incurred in carrying on a
+
+trade or business in the taxable year they are paid or accrued by the employer under
+
+§ 164(a) (flush language). Furthermore, these amounts are not included in the Federal
+
+gross income of the employee under § 61.
+
+   (3) Amounts paid to the employee by the State as family leave benefits pursuant to
+
+the State’s PFML statute are included in the Federal gross income of the employee
+
+under § 61. However, these amounts are not wages for Federal employment tax
+
+purposes under §§ 3121(a), 3306(b), and 3401(a). Nevertheless, the State must file
+
+with the IRS and furnish to the employee a Form 1099 to report payments of these
+
+amounts if they aggregate $600 or more in any taxable year in accordance with § 6041
+
+and § 1.6041-1.
+
+   (4) Amounts paid to the employee by the State as medical leave benefits that are
+
+attributable to the employee’s contribution pursuant to the State’s PFML statute are
+
+excluded from the employee’s gross income under § 104(a)(3) and are neither wages
+
+for Federal employment tax purposes under §§ 3121(a) and 3306(b) nor treated as sick
+
+pay, as defined in § 3402(o). Amounts paid to the employee by the State as medical
+
+leave benefits that are attributable to the employer’s contribution pursuant to the State’s
+
+PFML statute are included in Employee B’s gross income under § 105 except as
+

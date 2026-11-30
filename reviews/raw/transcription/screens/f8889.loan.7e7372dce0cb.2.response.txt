@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The HSA's assets are used for the filer's benefit without the filer personally borrowing, trading with, or using them, for example the HSA invests in a business the filer owns or pays a third party in a way that benefits the filer."
+    irs_text: "Examples of prohibited transactions include the direct or indirect: ... Transfer to or use by you or for your benefit of any assets of the HSA. (p969 2025 p. 9)"
+    why: "The question and help ask only whether the filer used or took over something the HSA owns. A filer whose HSA assets were used for their benefit by someone else can truthfully answer NO, so the deemed distribution and its 20% tax on line 17b are left out."
+  - kind: "NARROW"
+    situation: "The filer exchanged (swapped) property with the HSA, or the HSA provided services or facilities to the filer, without any purchase, sale, loan, rental or payment to the filer."
+    irs_text: "Sale, exchange, or leasing of property between you and the HSA; ... Furnishing goods, services, or facilities between you and the HSA (p969 2025 p. 9)"
+    why: "The question lists buying and selling, and the help lists renting and the HSA paying the filer. A swap, or services the HSA furnished to the filer, can reasonably be read as none of these, so the filer answers NO although the prohibited transaction triggers a deemed distribution."
+  - kind: "UNCLEAR"
+    situation: "The filer arranged a loan or sale between the HSA and themselves through another person or entity."
+    irs_text: "Examples of prohibited transactions include the direct or indirect: ... Lending of money between you and the HSA (p969 2025 p. 9)"
+    why: "The question ends with 'buy from or sell to it yourself?', which suggests only personal, direct dealings count. The help says 'It counts whether you did it yourself or through someone else,' so a filer could reasonably read the question either way."
+  - kind: "WIDE"
+    situation: "The filer had a prohibited transaction or pledged the HSA as security after turning 65, becoming disabled, or dying, so the deemed distribution owes no additional 20% tax and line 17b is correctly zero for it."
+    irs_text: "The additional 20% tax does not apply to distributions made after the account beneficiary: • Dies, • Becomes disabled or • Turns age 65. (i8889 2025 p. 9)"
+    why: "The question 'did you use your HSA as security for a loan, borrow from it, ...' makes this filer answer YES, and the tool refuses line 17b. The 17b amount the tool would compute is still correct, because the deemed distribution falls under an exception to the additional tax."
+```

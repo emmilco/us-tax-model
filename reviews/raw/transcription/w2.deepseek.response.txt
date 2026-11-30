@@ -1,0 +1,73 @@
+lines:
+  - id: w2.wages
+    printed: "(helper)"
+    label: "Wages, tips, other compensation"
+    type: NonNegDollars
+    expr: {op: copy, from: w2.box1}
+    cite: "iw2w3 (2025) p. 17, Box 1"
+    note: "Taken as Form W-2 box 1, which already includes any dependent care benefits over the plan exclusion reported as wages."
+  - id: w2.one
+    printed: "(helper)"
+    label: "One Form W-2 entry"
+    type: Count
+    expr: {op: param, ref: person.one}
+    cite: "Form W-2 collection entry count helper"
+  - id: w2.over
+    printed: "(helper)"
+    label: "Social security tax withheld exceeds the maximum"
+    type: Bool
+    expr:
+      op: test
+      gt: [w2.box4, {param: ss.limit}]
+    cite: "i1040gi (2025) p. 117, Line 11"
+    note: "Chosen as this employer's Social Security tax withheld in box 4 exceeding the annual maximum; used to disqualify the excess Social Security credit when one employer withheld more than the maximum."
+  - id: w2.dc_benefits
+    printed: "(helper)"
+    label: "Dependent care benefits not included as wages in box 1"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: w2.box10
+      take: w2.box10_wages
+    cite: "iw2w3 (2025) p. 18, Box 10; i2441 (2025) p. 5, Line 12"
+  - id: w2.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    cite: "iw2w3 (2025) p. 17, Box 1"
+  - id: w2.h_gov_elective
+    printed: "(helper)"
+    label: "Elective deferral part of box 12 code G for a governmental plan"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [w2.g_governmental, {const: true}]
+          then: w2.g_elective
+        - guard:
+            op: test
+            eq: [w2.g_governmental, {const: false}]
+          then: w2.h_zero
+    cite: "f8880 (2025) p. 2, Line 2; iw2w3 (2025) pp. 19-21, Box 12 Codes D-H, S, AA, BB, EE"
+  - id: w2.sav_deferral
+    printed: "(helper)"
+    label: "Elective deferrals and designated Roth contributions for the retirement savings contributions credit"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of:
+        - w2.box12_d
+        - w2.box12_e
+        - w2.box12_f
+        - w2.box12_h
+        - w2.box12_s
+        - w2.box12_aa
+        - w2.box12_bb
+        - w2.box12_ee
+        - w2.h_gov_elective
+    cite: "f8880 (2025) p. 2, Specific Instructions, Line 2; iw2w3 (2025) pp. 19-21, Box 12 Codes D-H, S, AA, BB, EE"
+    refuses: [w2.box12_userra]
+    note: "Includes code D, E, F, H, S, AA, BB, EE, and for code G only the governmental-plan elective deferral part; refuses when box 12 contains USERRA prior-year amounts because the supplied code amounts cannot be separated by year."

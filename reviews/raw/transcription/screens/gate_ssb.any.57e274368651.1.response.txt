@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is not a U.S. resident gets Canadian or German pension benefits, and the help tells them to answer yes, but the treaty treatment covers only benefits paid to U.S. residents."
+    irs_text: "p915 p. 6: \"social security benefits paid by those countries to U.S. residents are treated for U.S. income tax purposes as if they were paid under the social security legislation of the United States.\""
+    why: "The help counts Canadian and German benefits without the U.S.-residence condition, so some filers will answer yes when the line has no amount. This only adds questions and drops no amount."

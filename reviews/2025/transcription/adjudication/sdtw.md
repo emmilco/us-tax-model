@@ -117,7 +117,7 @@ the line (i1040sd pp. 15–16).
 | deepseek | 39, 40 | representation | not executable | i1040sd p. 16, skip after line 34 | Its values equal the project's on every input by derivation. |
 
 Findings: line 41 (Claude log), completed on a skipped line when Schedule D line 18 is zero; see
-`.transcription/proposed/sdtw.findings.md`. A bank-wide check of the project's lines 23–43 against all
+`reviews/raw/transcription/proposed/sdtw.findings.md`. A bank-wide check of the project's lines 23–43 against all
 four printed skips found no other project line with a nonzero amount on a skipped line. The
 sd.line18/sd.line19 finding (see `sd.md`) also shows on worksheet lines 11 and 35–43 of Form 4952
 returns; it is ruled under sd.

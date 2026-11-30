@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "f1116sbyr.amount"
+    sentences:
+      - quote: "Report on lines 2a, 2b, 2c, 2d, etc., any adjustments resulting from events that occurred between the filing of your prior year tax return and the filing of your current year tax return."
+        page: "i1116sb p. 1"
+      - quote: "Enter on line 2a, column (xii), the difference between any estimated carryback amount you may have used on your prior year carryover schedule (that is, any estimated carryback"
+        page: "i1116sb p. 1"
+      - quote: "On these lines, you figure your adjusted foreign tax carryover from the prior tax year which is available for credit in the current tax year."
+        page: "i1116sb p. 1"
+    why_uncovered: "The encoding asks only for the line 1 amount, taken from line 8 of the 2024 Schedule B. It never asks about line 2 adjustments that change the carryover available in 2025. These include a carryback adjustment (the actual carryback minus any estimated carryback used on the prior-year schedule) and other events between the two filings, such as amended returns, audits, or foreign tax redeterminations. Nothing refuses these situations either. The encoded amount is therefore treated as the line 3 adjusted carryover without accounting for line 2."
+    effect: "amount"
+```

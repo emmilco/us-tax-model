@@ -1,0 +1,425 @@
+lines:
+  - id: household.persons
+    printed: "(helper)"
+    label: "Number of persons on the return"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+  - id: household.roster_bad
+    printed: "(helper)"
+    label: "The person roster is invalid"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          ne: [h_person_taxpayer_count, {const: 1, type: Count}]
+        - op: test
+          gt: [h_person_spouse_count, {const: 1, type: Count}]
+        - op: test
+          all:
+            - op: test
+              eq: [f1040.status, {const: "mfj"}]
+            - op: test
+              ne: [h_person_spouse_count, {const: 1, type: Count}]
+        - op: test
+          all:
+            - op: test
+              not:
+                op: test
+                eq: [f1040.status, {const: "mfj"}]
+            - op: test
+              ne: [h_person_spouse_count, {const: 0, type: Count}]
+    note: "Reads the person roster as valid when there is exactly one taxpayer and a spouse entry only on a joint return."
+  - id: household.hsa_both
+    printed: "(helper)"
+    label: "Both spouses have HSA forms"
+    type: Bool
+    expr:
+      op: test
+      eq: [h_hsa_person_count, {const: 2, type: Count}]
+  - id: household.hsa_split_count
+    printed: "(helper)"
+    label: "Number of spouses with an HSA allocation split"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_split
+  - id: household.hsa_agreed_count
+    printed: "(helper)"
+    label: "Number of spouses with an agreed HSA allocation"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_agreed
+  - id: household.hsa_step1_sum
+    printed: "(helper)"
+    label: "Total HSA Step 1 contribution limits"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_step1
+  - id: household.hsa_share_sum
+    printed: "(helper)"
+    label: "Total HSA allocated shares"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_share
+  - id: household.all_eic_ssn
+    printed: "(helper)"
+    label: "All persons and EIC children have a valid EIC SSN"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [h_person_eic_fail_count, {const: 0, type: Count}]
+        - op: test
+          eq: [h_dep_eic_fail_count, {const: 0, type: Count}]
+  - id: household.all_tin
+    printed: "(helper)"
+    label: "All persons and dependents have a required TIN"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [h_person_tin_fail_count, {const: 0, type: Count}]
+        - op: test
+          eq: [h_dep_tin_fail_count, {const: 0, type: Count}]
+  - id: household.ctc_ssn
+    printed: "(helper)"
+    label: "The child tax credit SSN requirement is met"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          gt: [h_person_work_count, {const: 0, type: Count}]
+        - op: test
+          eq: [h_dep_ctc_work_fail_count, {const: 0, type: Count}]
+  - id: household.taxpayer_work_ssn
+    printed: "(helper)"
+    label: "The taxpayer has an SSN valid for employment"
+    type: Bool
+    expr:
+      op: test
+      gt: [h_taxpayer_work_count, {const: 0, type: Count}]
+  - id: household.ctc_disallowed_claim
+    printed: "(helper)"
+    label: "A CTC, ACTC or ODC claim was reduced or disallowed"
+    type: Bool
+    expr:
+      op: copy
+      from: household.credit_disallowed
+    note: "The supplied credit_disallowed question combines EIC and CTC/ACTC/ODC disallowance; without separate inputs this is treated as a CTC disallowance when true."
+  - id: household.eic_disallowed_claim
+    printed: "(helper)"
+    label: "An EIC claim was reduced or disallowed"
+    type: Bool
+    expr:
+      op: copy
+      from: household.credit_disallowed
+    note: "The supplied credit_disallowed question combines EIC and CTC/ACTC/ODC disallowance; without separate inputs this is treated as an EIC disallowance when true."
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "The head of household requirements are not met"
+    type: Bool
+    expr:
+      op: test
+      not:
+        op: test
+        all:
+          - op: test
+            eq: [household.unmarried, {const: true}]
+          - op: test
+            eq: [household.home_cost, {const: true}]
+          - op: test
+            eq: [h_hoh_any, {const: true}]
+  - id: household.qss_fails
+    printed: "(helper)"
+    label: "The qualifying surviving spouse requirements are not met"
+    type: Bool
+    expr:
+      op: test
+      not:
+        op: test
+        eq: [household.qss_eligible, {const: true}]
+  - id: household.widowed_2025
+    printed: "(helper)"
+    label: "Spouse died in 2025"
+    type: Bool
+    expr:
+      op: copy
+      from: household.spouse_died_2025
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "A community property marriage ended during 2025"
+    type: Bool
+    expr:
+      op: copy
+      from: household.cp_married
+  - id: household.rdp_community_property
+    printed: "(helper)"
+    label: "Registered domestic partner in a community property state"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [household.rdp, {const: true}]
+        - op: test
+          eq: [household.community_property, {const: true}]
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "The filing status conflicts with the household facts"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          eq: [h_conflict_single, {const: true}]
+        - op: test
+          eq: [h_conflict_mfj, {const: true}]
+        - op: test
+          eq: [h_conflict_mfs, {const: true}]
+        - op: test
+          eq: [h_conflict_hoh, {const: true}]
+        - op: test
+          eq: [h_conflict_qss, {const: true}]
+  - id: h_person_taxpayer_count
+    printed: "(helper)"
+    label: "Number of taxpayer entries"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        eq: [person.role, {const: "taxpayer"}]
+  - id: h_person_spouse_count
+    printed: "(helper)"
+    label: "Number of spouse entries"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        eq: [person.role, {const: "spouse"}]
+  - id: h_hsa_person_count
+    printed: "(helper)"
+    label: "Number of persons with HSA forms"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        gt: [person.hsa_forms, {const: 0, type: Count}]
+  - id: h_person_eic_fail_count
+    printed: "(helper)"
+    label: "Number of persons without a valid EIC SSN"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        not:
+          op: test
+          eq: [person.eic_ssn, {const: true}]
+  - id: h_dep_eic_fail_count
+    printed: "(helper)"
+    label: "Number of EIC children without a valid EIC SSN"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [dependent.eic_child, {const: true}]
+          - op: test
+            not:
+              op: test
+              eq: [dependent.eic_ssn, {const: true}]
+  - id: h_person_tin_fail_count
+    printed: "(helper)"
+    label: "Number of persons without a required TIN"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        not:
+          op: test
+          eq: [person.tin, {const: true}]
+  - id: h_dep_tin_fail_count
+    printed: "(helper)"
+    label: "Number of dependents without a required TIN"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        not:
+          op: test
+          eq: [dependent.tin, {const: true}]
+  - id: h_person_work_count
+    printed: "(helper)"
+    label: "Number of persons with an SSN valid for employment"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        eq: [person.work_ssn, {const: true}]
+  - id: h_dep_ctc_work_fail_count
+    printed: "(helper)"
+    label: "Number of CTC children without an SSN valid for employment"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [dependent.ctc_child, {const: true}]
+          - op: test
+            not:
+              op: test
+              eq: [dependent.work_ssn, {const: true}]
+  - id: h_taxpayer_work_count
+    printed: "(helper)"
+    label: "Number of taxpayer entries with an SSN valid for employment"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - op: test
+            eq: [person.role, {const: "taxpayer"}]
+          - op: test
+            eq: [person.work_ssn, {const: true}]
+  - id: h_hoh_qual_count
+    printed: "(helper)"
+    label: "Number of dependents who qualify the taxpayer for head of household"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        any:
+          - op: test
+            eq: [dependent.hoh_test1, {const: true}]
+          - op: test
+            eq: [dependent.hoh_test2, {const: true}]
+  - id: h_hoh_any
+    printed: "(helper)"
+    label: "At least one dependent qualifies the taxpayer for head of household"
+    type: Bool
+    expr:
+      op: test
+      gt: [h_hoh_qual_count, {const: 0, type: Count}]
+  - id: h_conflict_single
+    printed: "(helper)"
+    label: "Single filing status conflicts with marital facts"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - op: test
+              eq: [f1040.status, {const: "single"}]
+            - op: test
+              eq: [household.married, {const: true}]
+        - op: test
+          all:
+            - op: test
+              eq: [f1040.status, {const: "single"}]
+            - op: test
+              eq: [household.spouse_died_2025, {const: true}]
+  - id: h_conflict_mfj
+    printed: "(helper)"
+    label: "Married filing jointly status conflicts with marital facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [f1040.status, {const: "mfj"}]
+        - op: test
+          not:
+            op: test
+            any:
+              - op: test
+                eq: [household.married, {const: true}]
+              - op: test
+                eq: [household.spouse_died_2025, {const: true}]
+  - id: h_conflict_mfs
+    printed: "(helper)"
+    label: "Married filing separately status conflicts with marital facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [f1040.status, {const: "mfs"}]
+        - op: test
+          not:
+            op: test
+            any:
+              - op: test
+                eq: [household.married, {const: true}]
+              - op: test
+                eq: [household.spouse_died_2025, {const: true}]
+  - id: h_conflict_hoh
+    printed: "(helper)"
+    label: "Head of household status conflicts with the household facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [f1040.status, {const: "hoh"}]
+        - op: test
+          eq: [household.hoh_fails, {const: true}]
+  - id: h_conflict_qss
+    printed: "(helper)"
+    label: "Qualifying surviving spouse status conflicts with the household facts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: [f1040.status, {const: "qss"}]
+        - op: test
+          eq: [household.qss_fails, {const: true}]

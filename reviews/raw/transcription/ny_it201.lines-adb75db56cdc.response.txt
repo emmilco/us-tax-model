@@ -1,0 +1,73 @@
+```yaml
+lines:
+  - id: ny_it201.line26
+    printed: "26"
+    label: "Pensions of NYS and local governments and the federal government"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.gov_pension]
+    note: "Line 26 instructions: if you received no such pension or distribution included in federal AGI, go to line 27, so no amount is entered. The Yes case is refused through ny_it201.ask.gov_pension, and the No case is encoded as zero. The supplied interface has no input for the pension amount."
+  - id: ny_it201.line28
+    printed: "28"
+    label: "Interest income on U.S. government bonds"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.us_obligation_interest]
+    note: "Line 28 instructions: if no U.S. government obligation interest is included on lines 2, 6 or 11, go to line 29. The Yes case, including qualifying mutual fund dividends, is refused through ny_it201.ask.us_obligation_interest. The No case is zero. No amount input is supplied."
+  - id: ny_it201.line29
+    printed: "29"
+    label: "Pension and annuity income exclusion"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.pension_exclusion]
+    note: "Line 29 instructions: if no qualifying pension or annuity income (other than line 26 government pensions) applies, go to line 30. The Yes case is refused through ny_it201.ask.pension_exclusion. That case covers the 59 1/2 age rule and the $20,000 limit, and no qualifying-income input is supplied. The No case is zero."
+  - id: ny_it201.line54a
+    printed: "54a"
+    label: "MCTMT net earnings base for Zone 1"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.mctmt]
+    shown_when: ny_it201.ask.mctmt
+    note: "Lines 54a-54e instructions: if neither spouse had net earnings from self-employment over $50,000 allocated to Zone 1 or Zone 2, skip lines 54a through 54e. The Yes case is refused through ny_it201.ask.mctmt. The skipped case is encoded as zero, and the line is shown only when the question is answered Yes."
+  - id: ny_it201.line54b
+    printed: "54b"
+    label: "MCTMT net earnings base for Zone 2"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.mctmt]
+    shown_when: ny_it201.ask.mctmt
+    note: "As for line 54a: the Yes case is refused through ny_it201.ask.mctmt, and the skipped case is zero."
+  - id: ny_it201.line64
+    printed: "64"
+    label: "NYS/NYC child and dependent care credit"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.dependent_care]
+    note: "Line 64 instructions: if you would not qualify for the federal child and dependent care credit, you do not qualify for this credit. The qualifying case requires Form IT-216, which is outside this slice, so it is refused through ny_it201.ask.dependent_care. The No case is zero."
+  - id: ny_it201.h_line79_exceeds_77
+    printed: "(helper)"
+    label: "Amount of line 77 you want applied to 2026 estimated tax is more than the amount overpaid on line 77"
+    type: Bool
+    expr: {op: test, gt: [ny_it201.line79_amount, ny_it201.line77]}
+    note: "Consistency check inferred from the line 79 caption 'Amount of line 77 that you want applied' and the instruction that lines 78a through 79 should total line 77."
+  - id: ny_it201.line79
+    printed: "79"
+    label: "Amount of line 77 that you want applied to your 2026 estimated tax (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: ny_it201.line79_amount}
+    refuses:
+      - {when: ny_it201.h_line79_exceeds_77, when_known: true}
+  - id: ny_it201.line78
+    printed: "78"
+    label: "Amount of line 77 available for refund (subtract line 79 from line 77)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ny_it201.line77, take: ny_it201.line79}
+    note: "The form says to subtract line 79 from line 77. The consistency check on line 79 keeps line 79 at or below line 77. A zero floor is used so the declared NonNegDollars type holds."
+  - id: ny_it201.line78a
+    printed: "78a"
+    label: "Amount of line 78 that you want to deposit into a NYS 529 account (Form IT-195, line 4) (also submit Form IT-195)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.refund_529]
+    note: "Line 78a takes Form IT-195 line 4, which is outside this slice and has no supplied input. A deposit request is refused through ny_it201.ask.refund_529. With no deposit requested, the line is zero."
+```

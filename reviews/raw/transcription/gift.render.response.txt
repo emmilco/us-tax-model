@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "deduction"
+    status: MATCH
+    reason: "The instructions define the amount as the 'deduction before applying any income limits' after 'any required reductions', counting similar items across all donees. Leaving out items not in good used condition and $250+ gifts without a contemporaneous written acknowledgment follows Schedule A. The appraised over-$500 exception is caught by the special refusal."
+  - key: "public_securities"
+    status: MATCH
+    reason: "The definition repeats the Line 2 Securities instruction's three criteria. Answering No for privately held stock, LLC and partnership interests matches the nonpublicly traded examples. The 'certain other securities' of Section A item 2.d are only refused, never miscomputed."
+  - key: "special"
+    status: MATCH
+    reason: "Each trigger is in the text: the over-$5,000 appraisal rule, partial interests, restricted use, clothing or household items over $500 not in good used condition, pass-through contributions, and the Section A carve-outs. As a refusal gate it only narrows what the program supports."
+  - key: "section_b"
+    status: MATCH
+    reason: "The instructions put in Section B items 'for which you claimed a deduction of more than $5,000', except Section A items such as publicly traded securities. The gate tests not-publicly-traded and deduction > $5,000. Vehicles, intellectual property and inventory are refused separately by special, so the gate is right within supported cases."
+  - key: "allowed"
+    status: MATCH
+    reason: "This passes through the pre-income-limit deduction. The refusals exclude every case needing Section B, a qualified appraisal or special-property treatment. Within the remaining Section A cases, the amount matches the instructions' 'amount of your deduction'."
+```

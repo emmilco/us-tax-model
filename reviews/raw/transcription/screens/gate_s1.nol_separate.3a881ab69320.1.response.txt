@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer on a 2025 joint return with a new spouse carries in an NOL that arose in a year they filed jointly with a former spouse. The IRS text requires that filer's own share of the old joint NOL to be separated out, but the gate is false because the 2025 return is MFJ, so the joint-year question is never asked."
+    irs_text: "i172 p. 3, Change in Marital Status: \"If you and your spouse were not married to each other in all years involved in figuring NOL carrybacks and carryovers, only the spouse who had the loss can take the NOL deduction. If you file a joint return, the NOL deduction is limited to the income of that spouse.\""
+    why: "The gated line itself cites this paragraph, which explicitly covers a current joint return. A truthful filer here would answer yes to the gated question and should be stopped, but the computed condition (filing status ≠ 'mfj') excludes every joint return."
+  - kind: "WIDE"
+    situation: "A single or head-of-household filer who has never been married and carries in an NOL meets the condition, but no joint-year rule can apply to them."
+    irs_text: "i172 p. 3, Joint to separate returns: \"If you and your spouse file separate returns for a tax year, but filed a joint return for any or all of the tax years involved in figuring the NOL carryover...\""
+    why: "The condition is any non-MFJ status rather than 'married filing separately', so it also fires for filers who never filed jointly. They simply answer no, which costs one question. Widening beyond MFS is reasonable because widowed or divorced filers whose loss came from a joint year also need the separation."
+```

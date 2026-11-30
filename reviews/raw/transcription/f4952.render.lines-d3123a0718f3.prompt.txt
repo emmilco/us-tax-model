@@ -1,0 +1,516 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f4952
+Title: Form 4952 — supported investment-interest deduction and election
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "4b" (NonNegDollars): Enter the amount from f1040 helper "Qualified dividends (Form 1040 line 3a), when ordinary dividends (box 1a) are above zero; zero otherwise".
+- printed "4c" (Dollars): Subtract line 4b from line 4a.
+    refusal: when f4952.bad_dividends is true, cannot complete Form 4952. Correct investment-income inputs: line 4b is included in line 4a.
+- printed "4h" (Dollars): Add line 4c, line 4f, and helper "The validated line 4g election when an amount is entered on line 4g; zero otherwise".
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f1040.line3a_if_ordinary "Qualified dividends (Form 1040 line 3a), when ordinary dividends (box 1a) are above zero; zero otherwise" (on f1040) (NonNegDollars): Choose — [div helper "Ordinary dividends (box 1a) are above zero" = true → line 3a] [div helper "Ordinary dividends (box 1a) are above zero" = false → div helper "No amount in a box whose condition does not hold"]
+- f4952.bad_dividends "Qualified dividends exceed gross investment income" (Bool): line 4b > line 4a
+- line 4a "Gross income from property held for investment, before subtracting qualified dividends (taxable interest and ordinary dividends, Form 1040 lines 2b and 3b)" (a line of this form judged separately) (Dollars): Add f1040 line 2b and f1040 line 3b.
+- f4952.election "The validated line 4g election when an amount is entered on line 4g; zero otherwise" (NonNegDollars): Choose — [helper "An amount is entered on line 4g" = true → helper "Validated default-allocation election"] [helper "An amount is entered on line 4g" = false → helper "Zero amount"]
+- line 4g "Amount of qualified dividends and net capital gain elected into investment income (0 unless this return is filed on time, including extensions, or is an amended return filed within 6 months of the due date, excluding extensions, after a timely filed return that did not make the election)" (a line of this form judged separately) (NonNegDollars): Input — Amount of qualified dividends and net capital gain elected into investment income. The election must be made on a timely filed return, including extensions. However, if you timely filed your return without making the election, you can make it on an amended return filed within 6 months of the due date of your return (excluding extensions); write "Filed pursuant to section 301.9100-2" on the amended return and file it at the same place you filed the original return. Enter 0 if neither applies.
+- line 4f "Subtract line 4e from line 4d" (a line of this form judged separately) (Dollars): Subtract line 4e from line 4d.
+- div.has_ordinary "Ordinary dividends (box 1a) are above zero" (on div) (Bool): sb helper "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" > $0
+- div.zero "No amount in a box whose condition does not hold" (on div) (NonNegDollars): Enter $0 (sales.zero).
+- f1040 line 3a "Qualified dividends" (on f1040) (NonNegDollars): Input — Form 1040 line 3a total qualified dividends, generally Form 1099-DIV box 1b, after the line 3a exceptions. Supplied as a subtotal; qualification checks are outside this stage.
+- f4952.has_election "An amount is entered on line 4g" (Bool): line 4g > $0
+- f4952.election_checked "Validated default-allocation election" (NonNegDollars): Enter the amount from line 4g.
+    refusal: when f4952.unsupported is true, cannot complete Form 4952 / Form 6198 / Schedule E. Allocate the interest and prepare the applicable unsupported schedule or at-risk computation.
+    refusal: when f4952.alternative_allocation is true, cannot complete Form 4952 alternative allocation. Only the default capital-gain-first allocation is supported; alternative allocation and Form 1116 coordination are outside scope.
+    refusal: when f4952.bad_election is true, cannot complete Form 4952. Enter no more than the sum of lines 4b and 4e on line 4g.
+- f4952.zero "Zero amount" (NonNegDollars): Enter $0 (sales.zero).
+- sb.ordinary_dividends_if_dividends "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" (on sb) (NonNegDollars): Choose — [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = true → helper "Total ordinary dividends, Form 1099-DIV box 1a"] [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = false → helper "Year parameter sales.zero"]
+- f4952.unsupported "Is any of the interest you count as investment interest paid or accrued in 2025 (line 1), or any of your 2024 carryforward, attributable to royalties, a trade or business, a passive activity, tax-exempt income, or an activity for which you aren't at risk (Form 6198); do you have any deductible investment expense other than interest (for example depreciation or depletion on assets that produce investment income, or investment expenses on a Schedule K-1); or any other investment income or expense beyond interest, dividends and securities sales?" (Bool): Input — Is any of the interest you count as investment interest paid or accrued in 2025 (line 1), or any of your 2024 carryforward, attributable to royalties, a trade or business, a passive activity, tax-exempt income, or an activity for which you aren't at risk (Form 6198); do you have any deductible investment expense other than interest (for example depreciation or depletion on assets that produce investment income, or investment expenses on a Schedule K-1); or any other investment income or expense beyond interest, dividends and securities sales?
+- f4952.alternative_allocation "Elect an alternative allocation of Form 4952 line 4g to qualified dividends instead of capital gains first?" (Bool): Input — Elect an alternative allocation of Form 4952 line 4g to qualified dividends instead of capital gains first?
+- f4952.bad_election "Election exceeds lines 4b plus 4e" (Bool): line 4g > helper "Maximum election: add lines 4b and 4e"
+- div.any "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form" (on div) (Bool): Input — In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form
+- sb.ordinary_dividends "Total ordinary dividends, Form 1099-DIV box 1a" (on sb) (NonNegDollars): Input — Total ordinary dividends, Form 1099-DIV box 1a
+- sb.zero "Year parameter sales.zero" (on sb) (NonNegDollars): Enter $0 (sales.zero).
+- f4952.election_limit "Maximum election: add lines 4b and 4e" (NonNegDollars): Add line 4b and line 4e.
+- line 4e "Smaller of line 4d and net capital gain" (a line of this form judged separately) (NonNegDollars): Enter the smaller of line 4d or sd helper "Nonnegative net capital gain for QDCGT".
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line 2b: "Taxable interest"
+- f1040 line 3b: "Ordinary dividends"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f4952 (2025; created 2025-05-28) page 1 of 4, as laid out =====
+       4952                         Investment Interest Expense Deduction
+                                                                                                                                    OMB No. 1545-0191
+
+
+                                                                                                                                     2025
+Form
+                                                       Attach to your tax return.
+Department of the Treasury                                                                                                          Attachment
+                                         Go to www.irs.gov/Form4952 for the latest information.
+Internal Revenue Service                                                                                                            Sequence No. 51
+Name(s) shown on return                                                                                                 Identifying number
+
+
+
+ Part I        Total Investment Interest Expense
+  1     Investment interest expense paid or accrued in 2025 (see instructions)    .     .   .   .   .   .   .   .   .    .      1
+  2     Disallowed investment interest expense from 2024 Form 4952, line 7 .      .     .   .   .   .   .   .   .   .    .      2
+  3     Total investment interest expense. Add lines 1 and 2 . . . . . .          .     .   .   .   .   .   .   .   .    .      3
+ Part II       Net Investment Income
+  4a  Gross income from property held for investment (excluding any net gain from
+      the disposition of property held for investment) . . . . . . . . . .              4a
+    b Qualified dividends included on line 4a . . . . . . . . . . . . .                 4b
+    c Subtract line 4b from line 4a    . . . . . . . . . . . . . . . . . . . . . . . .                                         4c
+    d Net gain from the disposition of property held for investment . . . . . .         4d
+    e Enter the smaller of line 4d or your net capital gain from the disposition of
+      property held for investment. See instructions . . . . . . . . . . .              4e
+    f Subtract line 4e from line 4d    . . . . . . . . . . . . . . . . . . . . . . . .                                         4f
+    g Enter the amount from lines 4b and 4e that you elect to include in investment income. See instructions                   4g
+    h Investment income. Add lines 4c, 4f, and 4g . . . . . . . . . . . . . . . . . . .                                        4h
+  5   Investment expenses (see instructions) . . . . . . . . . . . . . . . . . . . . .                                          5
+  6   Net investment income. Subtract line 5 from line 4h. If zero or less, enter -0- . . . . . . . .                           6
+Part III       Investment Interest Expense Deduction
+  7     Disallowed investment interest expense to be carried forward to 2026. Subtract line 6 from line
+        3. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . .                                         7
+  8     Investment interest expense deduction. Enter the smaller of line 3 or line 6. See instructions . .                      8
+For Paperwork Reduction Act Notice, see page 4.                       Cat. No. 13177Y                                   Form 4952 (2025) Created 5/28/25
+
+
+===== f4952 (2025; created 2025-05-28) page 2 of 4, as laid out =====
+THIS PAGE INTENTIONALLY LEFT BLANK
+
+
+===== f4952 (2025; created 2025-05-28) page 3 of 4, in reading order =====
+Form 4952 (2025)
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 4952 and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form4952.
+General Instructions
+Purpose of Form
+Use Form 4952 to figure the amount of investment interest expense you can deduct for 2025 and the amount you can carry forward to future years. Your investment interest expense deduction is limited to your net investment income. For more information, see Pub. 550, Investment Income and Expenses.
+Who Must File
+If you are an individual, an estate, or a trust, you must file Form 4952 to claim a deduction for your investment interest expense. Exception. You don’t have to file Form 4952 if all of the following apply. • Your investment income from interest and ordinary dividends minus any qualified dividends is more than your investment interest expense. • You don’t have any other deductible investment expenses. • You don’t have any carryover of disallowed investment interest expense from 2024.
+Allocation of Interest Expense
+If you paid or accrued interest on a loan and used the loan proceeds for more than one purpose, you may have to allocate the interest. This is necessary because different rules apply to investment interest, personal interest, trade or business interest, home mortgage interest, and passive activity interest. See Temporary Regulations section 1.163-8T, Regulations section 1.163-15, and Notice 89-35, 1989-1 C.B. 675.
+Specific Instructions
+Part I—Total Investment Interest Expense
+Line 1
+Enter the investment interest expense paid or accrued during the tax year, regardless of when you incurred the indebtedness. Investment interest expense is interest paid or accrued on a loan or part of a loan that is allocable to property held for investment (as defined later). Include investment interest expense reported to you on Schedule K-1 from a partnership or an S corporation. Investment interest expense doesn’t include any of the following. • Personal interest under section 163(h), including qualified residence interest. • Interest expense that is properly allocable to a passive activity. Generally, a passive activity is any trade or business activity in which you don’t materially participate and any rental activity. See the Instructions for Form 8582, Passive Activity Loss Limitations, for details. • Any interest expense that is capitalized, such as construction interest subject to section 263A. • Interest expense related to tax-exempt interest income under section 265. • Interest expense, disallowed under section 264, on indebtedness with respect to life insurance, endowment, or annuity contracts issued after June 8, 1997, even if the proceeds were used to purchase any property held for investment.
+Page 3
+Property held for investment. Property held for investment includes property that produces income, not derived in the ordinary course of a trade or business, from interest, dividends, annuities, or royalties. It also includes property that produces gain or loss, not derived in the ordinary course of a trade or business, from the disposition of property that produces these types of income or is held for investment. However, it doesn’t include an interest in a passive activity. Exception. A working interest in an oil or gas property that you held directly or through an entity that didn’t limit your liability is property held for investment, but only if you didn’t materially participate in the activity.
+Part II—Net Investment Income
+Line 4a
+Gross income from property held for investment includes income, unless derived in the ordinary course of a trade or business, from interest, ordinary dividends (except Alaska Permanent Fund dividends), annuities, and royalties. Include investment income reported to you on Schedule K-1 from a partnership or an S corporation. Also include net investment income from an estate or a trust. Also include on line 4a (or 4d, if applicable) net passive income from a passive activity of a publicly traded partnership (as defined in section 469(k)(2)). See Regulations sections 1.469-10 and 1.7704-1 (including the transition rule of section 1.7704-1(l)) for details. Net income from certain passive activities, such as rental of substantially nondepreciable property, may have to be recharacterized and included on line 4a. For details, see Pub. 925, Passive Activity and At-Risk Rules, or Regulations section 1.469-2(f)(10). If you are filing Form 8814, Parents’ Election To Report Child’s Interest and Dividends, part or all of your child’s income may be included on line 4a. See the Instructions for Form 8814 and Pub. 550 for details. Don’t include on line 4a any net gain from the disposition of property held for investment. Instead, enter it on line 4d.
+▲ !
+CAUTION
+Line 4b
+Enter the portion of ordinary dividends included on line 4a that are qualified dividends. For the definition of qualified dividends, see the instructions for Form 1040, line 3a (or Form 1041, line 2b).
+Line 4d
+Net gain from the disposition of property held for investment is the excess, if any, of your total gains over your total losses from the disposition of property held for investment. When figuring this amount, include capital gain distributions from mutual funds and capital loss carryovers.
+Line 4e
+Net capital gain from the disposition of property held for investment is the excess, if any, of your net long-term capital gain over your net short-term capital loss from the disposition of property held for investment. Capital gain distributions from mutual funds are treated as long-term capital gains. Note: If line 4e is more than zero and you enter an amount on line 4g, see the Note in the line 4g instructions, later.
+Line 4g
+In general, qualified dividends and net capital gain from the disposition of property held for investment are excluded from investment income. But you can elect to include part or all of these amounts in investment income.
+
+
+===== f4952 (2025; created 2025-05-28) page 4 of 4, in reading order =====
+Form 4952 (2025)
+The qualified dividends and net capital gain that you elect to include in investment income on line 4g aren’t eligible to be taxed at the qualified dividends or capital gains tax rates. You should consider the tax effect of using the qualified dividends and capital gains tax rates before making this election. Once made, the election can be revoked only with IRS consent. To make the election, enter on line 4g the amount you elect to include in investment income (don’t enter more than the sum of lines 4b and 4e). Also enter this amount on whichever of the following applies. • The Schedule D Tax Worksheet, line 3. • Schedule D (Form 1041), line 25. • The Qualified Dividends Tax Worksheet, line 3, in the Instructions for Form 1041. If you file Form 1040 or 1040-SR and enter an amount on line 4g, use the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1040) to figure the amount to enter on Form 1040 or 1040-SR, line 16. If you file Form 1041 and enter amounts on lines 4e and 4g, use the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1041) to figure the amount to enter on Form 1041, Schedule G, line 1a. Don’t reduce the amount of qualified dividends on Form 1040 or 1040-SR, line 3a (or Form 1041, line 2b(2)), by any part of the amount on line 4g.
+▲ !
+CAUTION TIP
+Note: The amount on line 4g is generally treated as being attributable first to net capital gain from property held for investment (line 4e), and then to qualified dividends (line 4b). This treatment results in the least tax being figured for Form 1040 or 1040-SR, line 16 (or Form 1041, Schedule G, line 1a). However, you can treat less of the amount on line 4e as attributable to line 4g and more to line 4b. You may want to do this if you are filing Form 1116, Foreign Tax Credit, as your tax after credits may be lower in certain cases. To do so, enter on the dotted line next to line 4e “Elec.” and the part of line 4e that you elect to treat as being attributable to line 4g (don’t enter less than the excess of line 4g over line 4b). You will use this smaller amount instead of the amount on line 4e when figuring your tax.
+Generally, you must make this election on a timely filed return, including extensions. However, if you timely filed your return without making the election, you can make the election on an amended return filed within 6 months of the due date of your return (excluding extensions). Write “Filed pursuant to section 301.9100-2” on the amended return and file it at the same place you filed the original return.
+Line 5
+Investment expenses are your allowed deductions, other than interest expense, directly connected with the production of investment income. For example, depreciation or depletion allowed on assets that produce investment income is an investment expense. Include investment expenses incurred directly by you or reported to you on Schedule K-1 from a partnership, or by an S corporation, but only if you are allowed a deduction on your return for the expense. Investment expenses don’t include any deductions used in determining your income or loss from a passive activity. Don’t include any miscellaneous itemized deductions, which aren’t allowed deductions in tax years beginning after December 31, 2017, and before January 1, 2026.
+▲ !
+CAUTION
+Page 4
+Part III—Investment Interest Expense Deduction
+Line 8
+Individuals. Generally, enter the amount from line 8 (excluding any amount included on Form 6198, line 4—see later) on Schedule A (Form 1040), line 9, even if all or part of it is attributable to a partnership or an S corporation. However, if any part of the interest expense is attributable to royalties, enter that part on Schedule E (Form 1040). Also, if any part of the interest is attributable to a trade or business that isn’t a passive activity, enter that part on the schedule where you report other expenses for that trade or business. Estates and trusts. Enter the amount from line 8 (excluding any amount included on Form 6198, line 4—see below) on Form 1041, line 10. However, if any part of the interest is attributable to a trade or business that isn’t a passive activity, enter that part on the schedule where you report other expenses for that trade or business. Form 6198. If any of your deductible investment interest expense is attributable to an activity for which you aren’t at risk, you must also use Form 6198, At-Risk Limitations, to figure your deductible investment interest expense. Include the part attributable to the at-risk activity on Form 6198, line 4. Alternative minimum tax (AMT). Deductible interest expense may be an adjustment for the AMT. For details, see Form 6251, Alternative Minimum Tax—Individuals, or Schedule I (Form 1041).
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the United States. You are required to give us the information. We need it to ensure that you are complying with these laws and to allow us to figure and collect the right amount of tax. You aren’t required to provide the information requested on a form that is subject to the Paperwork Reduction Act unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax returns and return information are confidential, as required by section 6103. The time needed to complete and file this form will vary depending on individual circumstances. The estimated burden for individual taxpayers filing this form is approved under OMB control number 1545-0074 and is included in the estimates shown in the instructions for their individual income tax return. The estimated burden for all other taxpayers who file this form is: Recordkeeping, 39 min.; Learning about the law or the form, 12 min.; Preparing the form, 24 min.; and Copying, assembling, and sending the form to the IRS, 13 min. If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler, we would be happy to hear from you. See the instructions for the tax return with which this form is filed.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 25 of 126, in reading order =====
+• A higher limit of $17,600 may apply to participants in certain SIMPLE plans. A higher limit may also apply to participants in section 457(b) deferred compensation plans for the 3 years before retirement age. Contact your plan administrator for more information. • If you were age 50 or older at the end of 2025, your employer may have allowed an additional deferral (catch-up contributions) of up to $7,500 (generally, $3,500 for section 401(k)(11) and SIMPLE plans). If you were age 60 to 63 at the end of 2025, your employer may have allowed a catch-up contribution of up to $11,250 ($5,250 for section 401(k)(11) and SIMPLE plans). This additional deferral amount isn’t subject to the overall limit on elective deferrals. • A catch-up contribution limit of $3,850 may apply to certain participants in certain SIMPLE plans. Contact your plan administrator for more information.
+You can’t deduct the amount deferred. It isn’t included as income in box 1 of your Form W-2.
+!
+CAUTION
+• Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer. But see Insurance Premiums for Retired Public Safety Officers in the instructions for lines 5a and 5b. Disability pensions received after you reach minimum retirement age and other payments shown on Form 1099-R (other than payments from an IRA) are reported on lines 5a and 5b. Payments from an IRA are reported on lines 4a and 4b. • Corrective distributions from a retirement plan shown on Form 1099-R of excess elective deferrals and excess contributions (plus earnings). But don’t include distributions from an IRA on line 1h. Instead, report distributions from an IRA on lines 4a and 4b.
+Line 1i
+Nontaxable Combat Pay Election
+If you elect to include your nontaxable combat pay in your earned income when figuring the EIC, enter the amount on line 1i. See the instructions for line 27a.
+Were You a Statutory Employee?
+If you were a statutory employee, the “Statutory employee” box in box 13 of your Form W-2 should be checked. Statutory employees include full-time life insurance salespeople and certain agent or commission drivers, certain traveling salespeople, and certain homeworkers. Statutory employees report the amount shown in box 1 of Form W-2 on a Schedule C along with any related business expenses.
+Missing or Incorrect Form W-2?
+Your employer is required to provide or send Form W-2 to you no later than February 2, 2026. If you don’t receive it by early February, use Tax Topic 154 to find out what to do. Even if you don’t get a Form W-2, you must still report your earnings. If you lose your Form W-2 or it is incorrect, ask your employer for a new one.
+Line 2a
+Tax-Exempt Interest
+If you received any tax-exempt interest (including any tax-exempt original issue discount (OID)), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a (that is, the excess of tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium.
+Also include on line 2a any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV.
+Don’t include interest earned on your IRA, health savings account, Archer or Medicare Advantage MSA, or Coverdell education savings account.
+Don’t include any amounts related to the forgiveness of PPP Loans on this line.
+!
+CAUTION
+Line 2b
+Taxable Interest
+Each payer should send you a Form 1099-INT or Form 1099-OID. Enter your total taxable interest income on line 2b. But you must fill in and attach Schedule B if the total is over $1,500 or any of the other conditions listed at the beginning of the Schedule B instructions applies to you.
+For more details about reporting taxable interest, including original issue discount or market discount on debt instruments and adjustments for amortizable bond premium or acquisition premium, see Pub. 550.
+Interest credited in 2025 on deposits that you couldn’t withdraw because of the bankruptcy or insolvency of the financial institution may not have to be included in your 2025 income. For details, see Pub. 550.
+If you get a 2025 Form
+1099-INT for U.S. savings bond
+TIP
+interest that includes amounts you reported before 2025, see Pub. 550.
+Line 3a
+Qualified Dividends
+Enter your total qualified dividends on line 3a. Qualified dividends are also included in the ordinary dividend total required to be shown on line 3b. Qualified dividends are eligible for a lower tax rate than other ordinary income. Generally, these dividends are shown in box 1b of Form(s) 1099-DIV. If you are including your child’s qualified dividends in the total on line 3a, check box 1 on line 3c. For more information, see the
+25
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 26 of 126, in reading order =====
+Instructions for Form 8814. See Pub. 550 for the definition of qualified dividends if you received dividends not reported on Form 1099-DIV. Exception. Some dividends may be reported as qualified dividends in box 1b of Form 1099-DIV but aren’t qualified dividends. These include the following. • Dividends you received as a nominee. See the Schedule B instructions. • Dividends you received on any share of stock that you held for less than 61 days during the 121-day period that began 60 days before the ex-dividend date. The ex-dividend date is the first date following the declaration of a dividend on which the purchaser of a stock isn’t entitled to receive the next dividend payment. When counting the number of days you held the stock, include the day you disposed of the stock but not the day you acquired it. See the examples that follow. Also, when counting the number of days you held the stock, you can’t count certain days during which your risk of loss was diminished. See Pub. 550 for more details. • Dividends attributable to periods totaling more than 366 days that you received on any share of preferred stock held for less than 91 days during the 181-day period that began 90 days before the ex-dividend date. When counting the number of days you held the stock, you can’t count certain days during which your risk of loss was diminished. See Pub. 550 for more details. Preferred dividends attributable to periods totaling less than 367 days are subject to the 61-day holding period rule just described. • Dividends on any share of stock to the extent that you are under an obligation (including a short sale) to make related payments with respect to positions in substantially similar or related property. • Payments in lieu of dividends, but only if you know or have reason to know that the payments aren’t qualified dividends. • Dividends from a corporation that first became a surrogate foreign corporation after December 22, 2017, other than a foreign corporation that is treated as a domestic corporation under section 7874(b).
+Example 1. You bought 5,000 shares of XYZ Corp. common stock on July 8. XYZ Corp. paid a cash dividend of 10 cents per share. The ex-dividend date was July 16. Your Form 1099-DIV from XYZ Corp. shows $500 in box 1a (ordinary dividends) and in box 1b (qualified dividends). However, you sold the 5,000 shares on August 11. You held your shares of XYZ Corp. for only 34 days of the 121-day period (from July 9 through August 11). The 121-day period began on May 17 (60 days before the ex-dividend date) and ended on September 14. You have no qualified dividends from XYZ Corp. because you held the XYZ stock for less than 61 days.
+Example 2. The facts are the same as in Example 1 except that you bought the stock on July 15 (the day before the ex-dividend date), and you sold the stock on September 16. You held the stock for 63 days (from July 16 through September 16). The $500 of qualified dividends shown in box 1b of Form 1099-DIV are all qualified dividends because you held the stock for 61 days of the 121-day period (from July 16 through September 14).
+Example 3. You bought 10,000 shares of ABC Mutual Fund common stock on July 8. ABC Mutual Fund paid a cash dividend of 10 cents a share. The ex-dividend date was July 16. The ABC Mutual Fund advises you that the part of the dividend eligible to be treated as qualified dividends equals 2 cents a share. Your Form 1099-DIV from ABC Mutual Fund shows total ordinary dividends of $1,000 and qualified dividends of $200. However, you sold the 10,000 shares on August 11. You have no qualified dividends from ABC Mutual Fund because you held the ABC Mutual Fund stock for less than 61 days.
+Use the Qualified Dividends
+and Capital Gain Tax Work-
+TIP
+sheet or the Schedule D Tax Worksheet, whichever applies, to figure your tax. See the instructions for line 16 for details.
+Line 3b
+Ordinary Dividends
+Each payer should send you a Form 1099-DIV. Enter your total ordinary div-
+idends on line 3b. This amount should be shown in box 1a of Form(s) 1099-DIV. If you are including your child’s ordinary dividends in the total on line 3b, check box 2 on line 3c. For more information, see the Instructions for Form 8814.
+You must fill in and attach Schedule B if the total is over $1,500 or you received, as a nominee, ordinary dividends that actually belong to someone else.
+Nondividend Distributions
+Some distributions are a return of your cost (or other basis). They won’t be taxed until you recover your cost (or other basis). You must reduce your cost (or other basis) by these distributions. After you get back all of your cost (or other basis), you must report these distributions as capital gains on Form 8949. For details, see Pub. 550.
+Dividends on insurance poli-
+cies are a partial return of the
+TIP
+premiums you paid. Don’t report them as dividends. Include them in income on Schedule 1, line 8z, only if they exceed the total of all net premiums you paid for the contract.
+If you are including your
+child’s dividends on either
+TIP
+line 3a or 3b, check the applicable box on line 3c.
+Lines 4a, 4b, and 4c
+Lines 4a and 4b IRA Distributions
+You should receive a Form 1099-R showing the total amount of any distribution from your IRA before income tax or other deductions were withheld. This amount should be shown in box 1 of Form 1099-R. Unless otherwise noted in the line 4a and 4b instructions, an IRA includes a traditional IRA (which includes a traditional IRA that receives contributions from a simplified employee pension (SEP) arrangement), Roth IRA (which includes a Roth IRA that receives contributions from a SEP arrangement), and a SIMPLE IRA (a SIM-PLE IRA may either be a traditional SIMPLE IRA or a Roth SIMPLE IRA).
+26
+Need more information or forms? Visit IRS.gov.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 1 of 3, in reading order =====
+2025
+Instructions for Schedule B (Form 1040)
+Interest and Ordinary Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleB.
+General Instructions
+Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends. • You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID. • You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium. • You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989. • You received interest or ordinary dividends as a nominee. • You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+You can list more than one payer on each entry
+space for lines 1 and 5, but be sure to clearly
+TIP
+show the amount paid next to each payer’s name. Add the separate amounts paid by the payers listed on an entry space and enter the total in the “Amount” column. If you still need more space, attach separate statements using the same format as lines 1 and 5, but show your totals on Schedule B. Put your name and social security number (SSN) on the statements and attach them at the end of your return.
+Specific Instructions
+Interest and Ordinary Dividends
+Part I. Interest
+Line 1. Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income. List each payer’s name and the amount. Don't report on line 1 any tax-exempt interest. See Tax-exempt interest, later, for more information. For more information on stated interest, original issue discount (OID), market discount, contingent payment debt instruments, and premium, see Pub. 550 and Pub. 1212.
+The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.
+!
+CAUTION
+Seller-financed mortgages. If you sold your home or other property and the buyer used the property as a personal residence, list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer’s name, address, and SSN. You must also let the buyer know your SSN. If you don't show the buyer’s name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty. If you or the buyer do not have an SSN, use the appropriate TIN for the filer or recipient of Form 1098. For more information, see General Instructions for Certain Information Returns (2025). Nominees. If you received a Form 1099-INT that includes interest you received as a nominee (that is, in your name, but the interest actually belongs to someone else), report the total on line 1. Do this even if you later distributed some or all of this income to others. Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter “Nominee Distribution” and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.
+Instructions for Schedule B (Form 1040) (2025) Catalog Number 70541Y
+Apr 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 2 of 3, in reading order =====
+If you received interest as a nominee, you must
+give the actual owner a Form 1099-INT (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-INT with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Forms 1099-INT and 1099-OID.
+Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller, this interest is taxable to the seller. If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees to see how to report the accrued interest. But identify the amount to be subtracted as “Accrued Interest.” Original issue discount (OID). If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees to see how to report the OID. But identify the amount to be subtracted as “OID Adjustment.” However, if the payer reported to you a net amount of OID on the bond reflecting the offset of the gross amount of OID by any acquisition premium, no reduction of the amount of OID income reported to you by the payer is permitted on Schedule B for the bond. Amortizable bond premium. If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees to see how to report the interest. But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond. Tax-exempt interest. If you received any tax-exempt interest (including any tax-exempt OID), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium. Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV. If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251. See the Instructions for Form 6251 at IRS.gov/Form6251 for details.
+Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses for yourself, your spouse, or your dependents, you may be able to exclude part or all of the interest on those bonds. See Form 8815 at IRS.gov/ Form8815 for details.
+Part II. Ordinary Dividends
+You may have to file Form 5471 if, in 2025, you
+were an officer or director of a foreign corporation.
+TIP
+You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation’s stock, or (b) combined voting power of all classes of a foreign corporation’s stock with voting rights. For details, see Form 5471 and its instructions at IRS.gov/ Form5471.
+Line 5. Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements. Nominees. If you received a Form 1099-DIV that includes ordinary dividends you received as a nominee (that is, in your name, but the ordinary dividends actually belong to someone else), report the total on line 5. Do this even if you later distributed some or all of this income to others. Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter “Nominee Distribution” and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.
+If you received dividends as a nominee, you must
+give the actual owner a Form 1099-DIV (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-DIV with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Form 1099-DIV.
+Part III. Foreign Accounts and Trusts
+Regardless of whether you are required to file
+FinCEN Form 114 (FBAR), you may be required to
+TIP
+file Form 8938, Statement of Specified Foreign Financial Assets, with your income tax return. Failure to file Form 8938 may result in penalties and extension of the statute of limitations. See IRS.gov/Form8938 for more information.
+Line 7a—Question 1. Check the “Yes” box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. See the definitions that follow. Check the “Yes” box even if you aren't required to file FinCEN Form 114. Financial account. A financial account includes, but isn't limited to, a securities, brokerage, savings, demand, checking, deposit, time deposit, or other account maintained with a financial institution (or other person performing the services of a financial institution). A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund (that is, a fund that is available to the general
+2
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 3 of 3, in reading order =====
+public with a regular net asset value determination and regular redemptions). Financial account located in a foreign country. A financial account is located in a foreign country if the account is physically located outside of the United States. For example, an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account. An account maintained with a branch of a foreign bank that is physically located in the United States isn't a foreign financial account. Signature authority. “Signature authority” is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets held in a foreign financial account by direct communication (whether in writing or otherwise) to the bank or other financial institution that maintains the financial account. See the FinCEN Form 114 instructions for exceptions. Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a. Other definitions. For definitions of “financial interest,” “United States,” and other relevant terms, see the instructions for FinCEN Form 114.
+Line 7a—Question 2. See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form. Check the “Yes” box if you are required to file the form. Check the “No” box if you aren't required to file the form. If you checked the “Yes” box to Question 2 on line 7a, you must electronically file FinCEN Form 114 with Treasury's Financial Crimes Enforcement Network. A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds
+$10,000 at any time during 2025. Do not attach FinCEN Form 114 to your tax return. For the due date and more information about FinCEN Form 114, see FINCEN.gov.
+If you are required to file FinCEN Form 114 but don't properly do so, you may have to pay a civil penalty up to $10,000. A person who willfully fails to report an account or provide account identifying information may be subject to a civil penalty equal to the greater of $100,000 or 50% of the balance in the account at the time of the violation. Willful violations may also be subject to criminal penalties.
+!
+CAUTION
+Line 7b. If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b. Attach a separate statement if you need more space.
+Line 8. If you received a distribution from a foreign trust, you must provide additional information. For this purpose, a loan of cash or marketable securities is generally considered to be a distribution. See the Instructions for Form 3520 at IRS.gov/Form3520 for details. If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520. Don't attach Form 3520 to Form 1040 or Form 1040-SR. Instead, file it at the address shown in its instructions. If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A. Form 3520-A is due on March 16, 2026, for a calendar year trust. See the Instructions for Form 3520-A at IRS.gov/ Form3520A for details.
+3
+

@@ -1,0 +1,87 @@
+```yaml
+lines:
+  - key: "4a"
+    status: MATCH
+    reason: "With more than one employer the line is zero, which matches the form's \"enter -0- on lines 4a and 4b\". With one employer it is the qualified tips reported on Form W-2 box 7, Forms 4070 or the employer statement, which are the methods the instructions allow for line 4a."
+  - key: "4b"
+    status: MATCH
+    reason: "The line is always zero. A refusal covers the case where a Form 4137 is filed, so the restatement is correct within the supported cases (no Form 4137, so 4b is -0-)."
+  - key: "4c"
+    status: MATCH
+    reason: "With one employer it is the larger of line 4a or line 4b. Otherwise it is worksheet line 2, the sum of column (d), as the line 4c instructions direct."
+  - key: "5"
+    status: MATCH
+    reason: "The line is zero. Refusals cover tips received in a trade or business (Schedule C, E or F), so the excluded cases are named."
+  - key: "6"
+    status: MATCH
+    reason: "Adds lines 4c and 5, as the form says."
+  - key: "7"
+    status: MATCH
+    reason: "The smaller of line 6 or $25,000. The instructions say the $25,000 limit applies \"regardless of your filing status\"."
+  - key: "8"
+    status: MATCH
+    reason: "Enters the amount from line 3."
+  - key: "9"
+    status: MATCH
+    reason: "$300,000 if married filing jointly, otherwise $150,000."
+  - key: "10"
+    status: MATCH
+    reason: "Subtracts line 9 from line 8. The instruction to enter line 7 on line 13 is carried out at line 13."
+  - key: "12"
+    status: MATCH
+    reason: "Line 11 is line 10 rounded down to whole thousands. Taking $100 for each thousand (1/10 of the rounded amount) equals line 11 times $100."
+  - key: "13"
+    status: MATCH
+    reason: "Zero for married filing separately or when no person who received the tips has a valid SSN. Otherwise it is line 7 when line 8 is not more than line 9, and line 7 minus line 12 (not below zero) when it is. A refusal covers trade-or-business tips."
+  - key: "14a"
+    status: MATCH
+    reason: "Sums each employer's qualified overtime (the FLSA premium, figured by methods 1–4 or as reported by the employer), including amounts not in box 1, as the line 14a instructions allow. Persons without a valid SSN are excluded. Other methods and special FLSA rules are refused."
+  - key: "14b"
+    status: MATCH
+    reason: "The line is zero. Refusals cover qualified overtime reported on Form 1099-NEC or 1099-MISC, so the excluded cases are named."
+  - key: "14c"
+    status: MATCH
+    reason: "Adds lines 14a and 14b."
+  - key: "15"
+    status: MATCH
+    reason: "The smaller of line 14c or $12,500 ($25,000 if married filing jointly)."
+  - key: "16"
+    status: MATCH
+    reason: "Enters the amount from line 3."
+  - key: "17"
+    status: MATCH
+    reason: "$300,000 if married filing jointly, otherwise $150,000."
+  - key: "18"
+    status: MATCH
+    reason: "Subtracts line 17 from line 16. The instruction to enter line 15 on line 21 is carried out at line 21."
+  - key: "20"
+    status: MATCH
+    reason: "Line 19 (line 18 rounded down to whole thousands) times $100 per thousand."
+  - key: "21"
+    status: MATCH
+    reason: "Zero for married filing separately or without a valid SSN. Otherwise it is line 15, less line 20 (not below zero) when line 16 is more than line 17. A refusal covers 1099 overtime."
+  - key: "26"
+    status: MATCH
+    reason: "$200,000 if married filing jointly, otherwise $100,000."
+  - key: "31"
+    status: MATCH
+    reason: "Enters the amount from line 3."
+  - key: "32"
+    status: MATCH
+    reason: "$150,000 if married filing jointly, otherwise $75,000."
+  - key: "33"
+    status: MATCH
+    reason: "Subtracts line 32 from line 31. The rule to enter $6,000 on line 35 is carried out at line 35."
+  - key: "34"
+    status: MATCH
+    reason: "Line 33 (not below zero) times 6%. The zero-or-less case skips to line 35 anyway, so the zero floor does not change any result."
+  - key: "35"
+    status: MATCH
+    reason: "$6,000 when line 31 is not more than line 32. Otherwise $6,000 minus line 34, not below zero."
+  - key: "36a"
+    status: MATCH
+    reason: "Applies when you were born before January 2, 1961, have a valid SSN, and are not married filing separately: enters line 35, otherwise zero. A refusal covers a filer who died before reaching age 65."
+  - key: "36b"
+    status: MISMATCH
+    reason: "The form conditions this line on \"If you are married filing jointly, your spouse has a valid social security number..., and your spouse was born before January 2, 1961\". The restatement tests only the spouse's birth date and SSN, not the filing status. If the program records a spouse entry on a non-joint return such as head of household, it would enter line 35 when the form does not allow it."
+```

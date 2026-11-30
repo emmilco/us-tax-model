@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "taxes"
+    status: MATCH
+    reason: "The Form 1099-DIV box 7 instructions show foreign tax you may claim. The i1116 instructions exclude tax withheld on a dividend when the 16-days-within-31 holding period is not met (item 5) and tax to the extent of related payments (item 6), which is what the restatement leaves out."
+  - key: "asked"
+    status: MATCH
+    reason: "This is a program gate, not an IRS line. Anyone who paid creditable foreign tax answers yes to having ever paid income tax to a foreign country or U.S. territory, so no filer with foreign tax is excluded."
+  - key: "taxes_if_asked"
+    status: MATCH
+    reason: "It passes the foreign tax through when the gate is true and uses zero otherwise. That is consistent with the gate, which covers every filer who paid foreign tax."
+  - key: "carryover"
+    status: MATCH
+    reason: "The i1116sb line 1 instructions take the prior-year carryover from 'line 8 of the prior year Schedule B', and i1116 line 10 covers unused foreign taxes carried to 2025."
+  - key: "carryover_ask"
+    status: MATCH
+    reason: "This is a program gate. A carryover exists only if foreign tax was paid in some year, which the foreign-tax question captures. The 2024 other-forms question is a further way to reach it."
+  - key: "carryover_if_asked"
+    status: MATCH
+    reason: "It returns the carryover answer when the gate is true and false otherwise, consistent with the gate."
+  - key: "all_passive"
+    status: MATCH
+    reason: "This follows i1116: 'All of your foreign source gross income was \"passive category income\"... passive income also includes (a) income subject to the special rule for high-taxed income... and (b) certain export financing interest.'"
+  - key: "statements"
+    status: MATCH
+    reason: "This follows i1116: 'All the income and any foreign taxes paid on it were reported to you on a qualified payee statement.'"
+  - key: "eligible"
+    status: MATCH
+    reason: "Under the election, i1116 says you are 'still required to take into account the general rules for determining whether a tax is creditable' and 'to reduce the taxes available for credit by any amount you would have entered on line 12.'"
+  - key: "elect"
+    status: MATCH
+    reason: "The election is optional, and the program's choice is consistent with the text. The election ignores the line 15–23 limitation and gives the smaller of total foreign tax or regular tax. Carryovers can't be used 'to or from any year for which you made the election', so choosing Form 1116 when a carryover is claimed is consistent."
+  - key: "yes"
+    status: MATCH
+    reason: "This is a constant true."
+  - key: "limit"
+    status: MATCH
+    reason: "This follows i1116: 'Your total creditable foreign taxes aren't more than $300 ($600 if married filing a joint return).'"
+  - key: "zero"
+    status: MATCH
+    reason: "This is a constant $0."
+  - key: "has_tax"
+    status: MATCH
+    reason: "This tests whether foreign tax is above zero."
+  - key: "no"
+    status: MATCH
+    reason: "This is a constant false."
+  - key: "all_passive_if_tax"
+    status: MATCH
+    reason: "It asks the passive-income question only when there is foreign tax. Without foreign tax neither the election nor the credit applies."
+  - key: "statements_if_tax"
+    status: MATCH
+    reason: "It asks the payee-statement question only when there is foreign tax, consistent with the election conditions."
+  - key: "eligible_if_tax"
+    status: MATCH
+    reason: "It asks the creditability question only when there is foreign tax, consistent with the election conditions."
+  - key: "elect_if_tax"
+    status: MATCH
+    reason: "It asks the election choice only when there is foreign tax, consistent with the election conditions."
+  - key: "needs1116"
+    status: MATCH
+    reason: "It fails the election when taxes exceed $300/$600 ('aren't more than'), when income is not all passive, when statements are not qualified payee statements, or when tax is not creditable. It also fails it under Schedule 3 condition 4 ('You aren't filing Form 4563 or excluding income from sources within Puerto Rico'). Adding Form 2555 changes nothing, because foreign earned income is not passive."
+  - key: "carryover_no_tax"
+    status: MATCH
+    reason: "This combines the carryover answer with the absence of current foreign tax. It serves as the gate for the refusal on the credit line."
+  - key: "regular_tax"
+    status: MISMATCH
+    reason: "The election refers to the line 20 instructions for regular tax, which say: 'Enter the total of Form 1040... line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972.' The restatement does not subtract the Form 4972 tax."
+  - key: "limited"
+    status: MATCH
+    reason: "This follows i1116: 'enter on the foreign tax credit line... the smaller of (a) your total foreign tax, or (b) your regular tax.' The flaw in the regular-tax operand is reported on regular_tax."
+  - key: "credit_tax"
+    status: MATCH
+    reason: "It gives the election amount when the election's conditions are met and Form 1116 line 35 ('This is your foreign tax credit') when they are not."
+  - key: "credit"
+    status: MATCH
+    reason: "The credit is zero without foreign tax, and the program refuses a carryover with no 2025 tax. It also refuses carryovers through a 2024 deduction year, which i1116 says 'you must reduce... by the amount that you would have used had you chosen to claim a credit'; the refusal names that case."
+```

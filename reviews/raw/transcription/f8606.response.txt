@@ -1,0 +1,34 @@
+```yaml
+lines:
+  - id: f8606.line1
+    printed: "1"
+    label: "Enter your nondeductible contributions to traditional IRAs for 2025, including those made for 2025 from January 1, 2026, through April 15, 2026. See instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: person.ira_nondeductible}
+    note: "The i8606 Line 1 instructions say to subtract IRA Deduction Worksheet line 12 (or the smaller amount chosen on Schedule 1, line 20) from the smaller of worksheet line 10 or line 11. This line copies the person's nondeductible-contribution result from the catalog, person.ira_nondeductible, as that worksheet figure. The interface is closed, so no new input is added. Repayments of qualified reservist distributions are outside this slice; the ira.special screen covers them."
+  - id: f8606.line2
+    printed: "2"
+    label: "Enter your total basis in traditional IRAs. See instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: person.ira_basis}
+    refuses: [person.ira_basis_gate]
+    note: "Line 2 is the Total Basis Chart amount: 0 in the first year, otherwise generally line 14 of the last Form 8606 filed. The person.ira_basis input asks for exactly that amount. These basis changes are not computed: the Line 15c Worksheet line 6 adjustment, a return of excess contributions, a transfer incident to divorce, and an unreported nontaxable rollover from a qualified plan. They are refused through person.ira_basis_gate, which is assumed to be true when person.ira_basis_adjusted is answered yes."
+  - id: f8606.line3
+    printed: "3"
+    label: "Add lines 1 and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8606.line1, f8606.line2]}
+  - id: f8606.dist
+    printed: "3 (question)"
+    label: "In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?"
+    type: Bool
+    expr: {op: copy, from: person.ira_dist}
+    note: "This copies the person-level answer to the same question, person.ira_dist. That input excludes the items the Part I header also excludes: rollovers, qualified charitable distributions, HSA funding distributions, recharacterizations and returns of contributions."
+  - id: f8606.line14
+    printed: "14"
+    label: "Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2025 and earlier years"
+    type: NonNegDollars
+    expr: {op: copy, from: f8606.line3}
+    refuses: [f8606.dist]
+    note: "The form says: 'No — Enter the amount from line 3 on line 14. Do not complete the rest of Part I.' This slice covers only the No answer. If the answer is Yes, lines 4 to 13 are needed, so the line refuses when f8606.dist is true."
+```

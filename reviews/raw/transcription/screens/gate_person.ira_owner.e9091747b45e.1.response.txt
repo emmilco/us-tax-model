@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person whose only IRA is an inherited IRA, or an old IRA with no 2025 contributions and no earlier excess, answers yes and is asked all three gated questions, though every gated line is zero."
+    irs_text: "f8880 p. 2, Who Can Take This Credit: \"made (a) contributions (other than rollover contributions) to a traditional or Roth IRA\"; f5329 p. 1, Part III: \"or you had an amount on line 17 of your 2024 Form 5329\""
+    why: "Owning an IRA is broader than contributing to one for 2025 or carrying an earlier excess. This costs only extra questions, which is acceptable because the gate is meant to lean to yes."
+```

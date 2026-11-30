@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose charity sold donated property within 3 years truthfully picks charitable_recapture, so oi8z.additional_tax turns on even though the text applies interest and the additional 10% tax only to the fractional-interest recapture."
+    source_text: "i1040gi p. 92, Line 8z: \"Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property... Interest and an additional 10% tax apply to the amount of the recapture.\" vs. \"Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526.\" Question option: \"charitable_recapture (recapture of a charitable contribution deduction, for a fractional interest in tangible personal property or property the charity disposed of within 3 years)\""
+    why: "The single choice merges two recapture types, but only the fractional-interest bullet carries the interest and additional 10% tax. The gate therefore flags an additional tax for the 3-year disposition recapture, which the text does not impose."
+    bound: ""
+```

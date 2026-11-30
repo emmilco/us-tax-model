@@ -1,0 +1,142 @@
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "IRS: 'Enter the amount from line 15'—the restatement takes the amount whose tax is computed from the calling line."
+  - key: "(c) (single.row1.product)"
+    status: MATCH
+    reason: "IRS Section A first row: 'Multiply (a) by (b)' with '(b) Multiplication amount' 22% (0.22)."
+  - key: "Tax (single.row1.tax)"
+    status: MATCH
+    reason: "IRS: 'Subtract (d) from (c)' with (d) subtraction amount $5,086.00."
+  - key: "(c) (single.row2.product)"
+    status: MATCH
+    reason: "IRS Section A second row: multiply by 24% (0.24)."
+  - key: "Tax (single.row2.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $7,153.00 from (c)."
+  - key: "(c) (single.row3.product)"
+    status: MATCH
+    reason: "IRS Section A third row: multiply by 32% (0.32)."
+  - key: "Tax (single.row3.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $22,937.00 from (c)."
+  - key: "(c) (single.row4.product)"
+    status: MATCH
+    reason: "IRS Section A fourth row: multiply by 35% (0.35)."
+  - key: "Tax (single.row4.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $30,452.75 from (c)."
+  - key: "(c) (single.row5.product)"
+    status: MATCH
+    reason: "IRS Section A fifth row: multiply by 37% (0.37)."
+  - key: "Tax (single.row5.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $42,979.75 from (c)."
+  - key: "Tax (single.result)"
+    status: MATCH
+    reason: "Row selection matches Section A's 'At least $100,000 but not over $103,350', 'Over $103,350 but not over $197,300', 'Over $197,300 but not over $250,525', 'Over $250,525 but not over $626,350', 'Over $626,350'."
+  - key: "(c) (mfj.row1.product)"
+    status: MATCH
+    reason: "IRS Section B first row: multiply by 22% (0.22)."
+  - key: "Tax (mfj.row1.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $10,172.00 from (c)."
+  - key: "(c) (mfj.row2.product)"
+    status: MATCH
+    reason: "IRS Section B second row: multiply by 24% (0.24)."
+  - key: "Tax (mfj.row2.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $14,306.00 from (c)."
+  - key: "(c) (mfj.row3.product)"
+    status: MATCH
+    reason: "IRS Section B third row: multiply by 32% (0.32)."
+  - key: "Tax (mfj.row3.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $45,874.00 from (c)."
+  - key: "(c) (mfj.row4.product)"
+    status: MATCH
+    reason: "IRS Section B fourth row: multiply by 35% (0.35)."
+  - key: "Tax (mfj.row4.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $60,905.50 from (c)."
+  - key: "(c) (mfj.row5.product)"
+    status: MATCH
+    reason: "IRS Section B fifth row: multiply by 37% (0.37)."
+  - key: "Tax (mfj.row5.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $75,937.50 from (c)."
+  - key: "Tax (mfj.result)"
+    status: MATCH
+    reason: "Row selection matches Section B's $206,700, $394,600, $501,050, and $751,600 breakpoints."
+  - key: "(c) (mfs.row1.product)"
+    status: MATCH
+    reason: "IRS Section C first row: multiply by 22% (0.22)."
+  - key: "Tax (mfs.row1.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $5,086.00 from (c)."
+  - key: "(c) (mfs.row2.product)"
+    status: MATCH
+    reason: "IRS Section C second row: multiply by 24% (0.24)."
+  - key: "Tax (mfs.row2.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $7,153.00 from (c)."
+  - key: "(c) (mfs.row3.product)"
+    status: MATCH
+    reason: "IRS Section C third row: multiply by 32% (0.32)."
+  - key: "Tax (mfs.row3.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $22,937.00 from (c)."
+  - key: "(c) (mfs.row4.product)"
+    status: MATCH
+    reason: "IRS Section C fourth row: multiply by 35% (0.35)."
+  - key: "Tax (mfs.row4.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $30,452.75 from (c)."
+  - key: "(c) (mfs.row5.product)"
+    status: MATCH
+    reason: "IRS Section C fifth row: multiply by 37% (0.37)."
+  - key: "Tax (mfs.row5.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $37,968.75 from (c)."
+  - key: "Tax (mfs.result)"
+    status: MATCH
+    reason: "Row selection matches Section C's $103,350, $197,300, $250,525, and $375,800 breakpoints."
+  - key: "(c) (hoh.row1.product)"
+    status: MATCH
+    reason: "IRS Section D first row: multiply by 22% (0.22)."
+  - key: "Tax (hoh.row1.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $6,825.00 from (c)."
+  - key: "(c) (hoh.row2.product)"
+    status: MATCH
+    reason: "IRS Section D second row: multiply by 24% (0.24)."
+  - key: "Tax (hoh.row2.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $8,892.00 from (c)."
+  - key: "(c) (hoh.row3.product)"
+    status: MATCH
+    reason: "IRS Section D third row: multiply by 32% (0.32)."
+  - key: "Tax (hoh.row3.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $24,676.00 from (c)."
+  - key: "(c) (hoh.row4.product)"
+    status: MATCH
+    reason: "IRS Section D fourth row: multiply by 35% (0.35)."
+  - key: "Tax (hoh.row4.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $32,191.00 from (c)."
+  - key: "(c) (hoh.row5.product)"
+    status: MATCH
+    reason: "IRS Section D fifth row: multiply by 37% (0.37)."
+  - key: "Tax (hoh.row5.tax)"
+    status: MATCH
+    reason: "IRS: subtract (d) $44,718.00 from (c)."
+  - key: "Tax (hoh.result)"
+    status: MATCH
+    reason: "Row selection matches Section D's $103,350, $197,300, $250,500, and $626,350 breakpoints."
+  - key: "Tax (tax)"
+    status: MATCH
+    reason: "IRS directs use of Section A for Single, Section B for Married filing jointly or Qualifying surviving spouse, Section C for Married filing separately, and Section D for Head of household, as the restatement does."
+  - key: "Use the section for your filing status"
+    status: MATCH
+    reason: "The sections on the worksheet are selected by filing status (Single, MFJ/QSS, MFS, HOH), matching this input helper."

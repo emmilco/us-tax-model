@@ -1,0 +1,82 @@
+lines:
+  - key: "43"
+    status: MISMATCH
+    reason: "IRS line 43 asks \"When did you place your vehicle in service for business purposes? (month/day/year)\"; the restatement asks only for the year."
+  - key: "44a"
+    status: MATCH
+    reason: "Matches the business miles requested on line 44a, excluding commuting."
+  - key: "44b"
+    status: MATCH
+    reason: "Matches commuting miles as travel between home and a work location, with reference to the line 44b instructions."
+  - key: "44c"
+    status: MATCH
+    reason: "Matches the other miles requested on line 44c."
+  - key: "(screen) (scveh.smr_ok)"
+    status: MATCH
+    reason: "Matches the line 9 conditions for using the standard mileage rate, including the five-or-more-vehicles rule."
+  - key: "(screen) (scveh.employee_use)"
+    status: MATCH
+    reason: "Matches the employee-use rule, including 100% business treatment when personal use is included in income or reimbursed."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "Matches line 9: standard mileage amount plus parking and tolls, or business operating expenses plus parking and tolls, depending on the method."
+  - key: "(screen) (scveh.lease_smr_before)"
+    status: MATCH
+    reason: "Matches line 9's rule that actual expenses cannot be used for a leased vehicle if the standard mileage rate was used previously."
+  - key: "20a"
+    status: MISMATCH
+    reason: "IRS line 20a says to enter the business portion of rental cost but also that \"if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount\"; the restatement omits that reduction."
+  - key: "(b)"
+    status: MISMATCH
+    reason: "IRS column (b) says \"Date placed in service\" and instructs entering the date, not just the year."
+  - key: "(screen) (scveh.screen)"
+    status: MATCH
+    reason: "The screen narrows the tool by naming the excluded vehicle situations; within the supported cases the line is not misstated."
+  - key: "(d)"
+    status: MATCH
+    reason: "Matches the vehicle cost or other basis within the supported cases, with excluded credit/trade-in/conversion situations covered by the screen and refusal."
+  - key: "13"
+    status: MATCH
+    reason: "Matches the worksheet line 13 computation of business/investment cost by multiplying the vehicle basis by the business-use percentage."
+  - key: "(i)"
+    status: MATCH
+    reason: "Matches the elected section 179 cost column within the supported cases."
+  - key: "(screen) (scveh.bonus_same)"
+    status: MATCH
+    reason: "Matches the requirement that the special allowance election be consistent for the class of 5-year property placed in service in 2025."
+  - key: "7"
+    status: MATCH
+    reason: "Matches the maximum depreciation limit for the vehicle's applicable year from the passenger automobile table."
+  - key: "9 (scveh.line9w)"
+    status: MATCH
+    reason: "Matches worksheet line 9: line 7 multiplied by the business/investment-use percentage."
+  - key: "10"
+    status: MATCH
+    reason: "Matches worksheet line 10: section 179 claimed this year, limited to line 9 for passenger automobiles, and zero if not placed in service this year."
+  - key: "11"
+    status: MATCH
+    reason: "Matches worksheet line 11: line 9 minus line 10, not below zero."
+  - key: "14"
+    status: MATCH
+    reason: "Matches worksheet line 14: section 179 claimed in the year the vehicle was placed in service."
+  - key: "15"
+    status: MATCH
+    reason: "Matches worksheet line 15: line 13 minus line 14."
+  - key: "16"
+    status: MATCH
+    reason: "Matches worksheet line 16: special allowance for a 2025 vehicle and zero if not placed in service that year."
+  - key: "25"
+    status: MATCH
+    reason: "Matches the passenger automobile overall limit by limiting the special allowance to the remaining limit on line 11."
+  - key: "17"
+    status: MATCH
+    reason: "Matches worksheet line 17: line 11 minus line 16, not below zero."
+  - key: "18"
+    status: MATCH
+    reason: "Matches worksheet line 18: line 15 minus line 16."
+  - key: "19"
+    status: MATCH
+    reason: "Matches worksheet line 19: line 18 multiplied by the applicable MACRS rate, using the half-year or mid-quarter convention for 2025 vehicles and the prior convention for earlier vehicles."
+  - key: "20"
+    status: MATCH
+    reason: "Matches worksheet line 20: the lesser of line 17 or line 19."

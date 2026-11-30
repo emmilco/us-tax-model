@@ -1,0 +1,13 @@
+```yaml
+lines:
+  - id: f8582.line3
+    printed: "3"
+    label: "Combine lines 1d and 2d and subtract any prior year unallowed CRD. See instructions. If this line is zero or more, stop here and include this form with your return; all losses are allowed, including any prior year unallowed losses entered on line 1c or 2c. Report the losses on the forms and schedules normally used"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f8582.line1d, f8582.line2d]
+    refuses: [f8582.prior_crd]
+    shown_when: f8582.required
+    note: "Line 3 also subtracts any prior-year unallowed commercial revitalization deduction (CRD). The instructions say to treat the CRD as a negative amount, combine it with lines 1d and 2d, and write 'CRD' and the amount on the dotted line. The input interface is closed: it has only the yes/no question f8582.prior_crd and no input for the CRD amount. So this transcription covers only the case without a CRD. Line 3 is the sum of lines 1d and 2d, and the line refuses when f8582.prior_crd is true. The CRD is not treated as zero. Line 3 is in Part I, like lines 1a to 2d. Those lines are shown only when f8582.required is true, so line 3 uses the same condition, and its amount is computed either way. The 'stop here' rule (all losses are allowed when line 3 is zero or more) applies to the lines after this one. Those lines are reviewed separately, so it is not encoded here."
+```

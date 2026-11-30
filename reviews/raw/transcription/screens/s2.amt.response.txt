@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who owes no AMT but has an amount on line 7, 9, 13, 14, 15, 16, or 19 (for example, household employment taxes or uncollected Social Security and Medicare tax) can truthfully answer NO, and computed line 21 omits that amount."
+    irs_text: "f1040s2 (2025) p. 2, line 21: \"Add lines 4, 7 through 16, 18, and 19. These are your total other taxes\"; p. 1, line 9: \"Household employment taxes. Attach Schedule H\""
+    why: "The tool adds only lines 4, 8, 11, 12, and 18, while the question asks only about Form 6251 and AMT adjustments. No listed refusal covers the omitted lines, so line 21 is understated on a NO answer."
+  - kind: "WIDE"
+    situation: "A filer who has an AMT adjustment item or must file Form 6251 but owes no AMT on line 2 must answer YES, even though the computed zero on line 2 would be correct."
+    irs_text: "Question: \"Are you required to file Form 6251 or do you have an AMT adjustment requiring its review?\"; f1040s2 (2025) p. 1, line 2: \"Alternative minimum tax. Attach Form 6251\""
+    why: "Having an adjustment or a filing requirement does not by itself mean a positive amount belongs on line 2. The question therefore refuses some filers whose lines 2, 3, and 21 the tool computes correctly."
+  - kind: "UNCLEAR"
+    situation: "A filer with a possible AMT preference or adjustment item cannot tell from the question whether it is one \"requiring its review\" or whether Form 6251 is required without first working through that form."
+    irs_text: "Question: \"do you have an AMT adjustment requiring its review?\"; f1040s2 (2025) p. 1, line 2: \"Alternative minimum tax. Attach Form 6251\""
+    why: "The question gives no test for when an adjustment requires review or when Form 6251 must be filed, and the line text supplies none. Similar filers could reasonably answer differently, and a NO could leave AMT owed treated as zero."
+```

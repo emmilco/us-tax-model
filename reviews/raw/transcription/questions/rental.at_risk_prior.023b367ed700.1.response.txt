@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's rental losses were fully allowed on earlier returns without Form 6198 because the filer was fully at risk then, and this year the amount at risk drops below zero (for example, after cash-out borrowing that does not count as at risk), so the filer truthfully answers No even though recapture of those earlier allowed losses is now owed."
+    source_text: "p925 p. 19: \"If your losses from an at-risk activity are allowed, they're subject to recapture in later years if your amount at risk is reduced below zero.\" and \"File Form 6198 with your tax return if: a. You have a loss ... and b. You aren't at risk for some of your investment in the activity.\""
+    why: "The refusal covers owing recapture of losses allowed before. Recapture applies to any earlier allowed loss, including ones that never needed Form 6198 or a held-back loss, so the question's two triggers miss this case."
+    bound: ""
+```

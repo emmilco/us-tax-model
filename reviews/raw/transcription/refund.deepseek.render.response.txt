@@ -1,0 +1,28 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The refusals omit the IRS Exception requiring Pub. 525 if you received a refund in 2025 that is for a tax year other than 2024, or if you made your last 2024 estimated state or local income tax payment in 2025; the program would compute this worksheet instead."
+  - key: "2"
+    status: MATCH
+    reason: "Subtracting 2024 Schedule A line 5e from line 5d with a zero floor matches the worksheet's line 2 excess; line 3 then yields line 1 when line 2 is zero."
+  - key: "3"
+    status: MATCH
+    reason: "Subtracting line 2 from line 1 with a zero floor matches the IRS line 3, whose No branch results in no taxable refund."
+  - key: "4"
+    status: MATCH
+    reason: "Uses the 2024 Schedule A line 17 total itemized deductions as the IRS line directs."
+  - key: "5"
+    status: MATCH
+    reason: "The filing-status amounts match the IRS amounts: $14,600 for single or MFS, $29,200 for MFJ or QSS, and $21,900 for HOH."
+  - key: "6"
+    status: MISMATCH
+    reason: "The IRS footnote says that for married filing separately you can check the spouse boxes only if your spouse had no income, isn’t filing a return, and can’t be claimed as a dependent; the program zeroes spouse boxes outside MFJ/MFS but does not impose those MFS conditions."
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 5 and 6 as the IRS line directs."
+  - key: "8"
+    status: MATCH
+    reason: "Implements the line 7 versus line 4 comparison and the MFS spouse-itemized note, entering line 4 when the MFS spouse itemized."
+  - key: "9"
+    status: MATCH
+    reason: "Enters the smaller of line 3 or line 8, with zero when line 1 is not more than line 2, matching the worksheet after the line 3 STOP."

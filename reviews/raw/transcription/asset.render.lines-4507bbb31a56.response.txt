@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "The screen removes cases the IRS text sends elsewhere or that need methods other than the percentage tables. These include short tax years, basis adjustments other than depreciation, ADS-required property, other methods, dispositions, like-kind exchanges, and listed property used 50% or less. Pub. 946 says you cannot use the tables for a short tax year and must stop using them if basis is adjusted, so this narrows scope without changing any computed value."
+  - key: "(c)"
+    status: MATCH
+    reason: "Column (c) is the cost or other basis multiplied by the business/investment use percentage, which matches 'multiply the cost or other basis of the property by the percentage of business/investment use'. The later subtractions of the section 179 deduction and the special allowance are made in the downstream helpers, and percentages over 100 or listed property used 50% or less are refused."
+  - key: "14"
+    status: MATCH
+    reason: "For property placed in service in 2025, the allowance is the basis after section 179 multiplied by 100% (acquired after January 19, 2025) or 40% (acquired earlier, or the 40% election), and zero for a class elected out. This follows 'multiplying the depreciable basis of the property by the applicable percentage' and the per-class election-out rule. The 60% cases, used property and other exceptions are screened out."
+  - key: "19(c)"
+    status: MATCH
+    reason: "Basis for depreciation is the business-use cost less the section 179 deduction less the special allowance on line 14, which matches the column (c) instruction. The other credits and deductions the instruction lists are excluded by the basis-adjustment screen."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The program multiplies column (c) by the GDS table rate for the half-year convention, or for the mid-quarter convention of the quarter placed in service when the mid-quarter test applies. The test compares 5×Q4 bases with 2×total bases, so it applies when Q4 bases are more than 40% of the year's total. Those bases are after section 179 and before the special allowance, as Pub. 946 states, and vehicles are included."
+  - key: "17"
+    status: MATCH
+    reason: "For property placed in service before 2025, the program multiplies the unadjusted basis (business basis less the prior section 179 deduction and special allowance) by the table rate for the 2025 year of recovery, using the original convention, and enters zero once the recovery period has ended. This follows Pub. 946: 'apply the table rates to your property's unadjusted basis each year of the recovery period'. A change in business-use percentage is screened out, so column (c) still reflects the original business basis."
+```

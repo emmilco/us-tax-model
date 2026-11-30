@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer is the beneficiary of an employee who died before August 21, 1996, and is entitled to the death benefit exclusion (up to $5,000)."
+    source_text: "i1040gi p. 29, Simplified Method Worksheet, Before you begin: \"If you are the beneficiary of a deceased employee or former employee who died before August 21, 1996, include any death benefit exclusion that you are entitled to (up to $5,000) in the amount entered on line 2 below.\""
+    why: "Line 2 must include the death benefit exclusion on top of the net investment. The question asks only for cost, net investment or after-tax contributions, so a truthful filer would leave the exclusion out and understate line 2."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The filer receives a survivor annuity as the beneficiary of an employee who died before retiring, not as the survivor of a retiree."
+    source_text: "p575 p. 34, Survivors of employees: \"you can exclude part of each annuity payment as a tax-free recovery of the employee's investment in the contract. You must figure the taxable and tax-free parts of each payment using the method that applies as if you were the employee.\""
+    why: "The line needs the deceased employee's investment. The question asks for \"Your cost\" and redirects only survivors of retirees to the retiree's cost, so this beneficiary could truthfully answer zero, having made no contributions of their own."
+    bound: ""
+```

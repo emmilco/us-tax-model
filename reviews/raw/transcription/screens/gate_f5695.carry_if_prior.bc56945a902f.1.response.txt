@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose 2024 return included other forms (for example Form 8995 or Form 8812) but no Form 5695 answers yes to the outer question, even though line 12 can have no amount."
+    irs_text: "f5695 (2025) p. 1, line 12: \"Credit carryforward from 2024. Enter the amount, if any, from your 2024 Form 5695, line 16\""
+    why: "Line 12 can only be nonzero if a 2024 Form 5695 exists. That form is always a form other than Form 1040/1040-SR and its schedules, including when attached to a 1040-NR, so the gate never misses it. It does also hold for many returns with no carryforward, but the follow-up helper screens those out."
+```

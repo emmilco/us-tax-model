@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer with a leased vehicle who answers No to the gate (actual expenses were used in an earlier lease year) is still asked the gated question, even though its own wording forces a No for leased vehicles, so the line can only be false."
+    irs_text: "i1040sc p. 6, Line 9: \"You can take the standard mileage rate for 2025 only if you: • Owned the vehicle and used the standard mileage rate for the first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.\""
+    why: "For a leased vehicle the owned-and-first-year branch never applies, so asking it costs a question but drops no amount. When the gate is answered Yes, the rate was used in the first year anyway, so making the line false does not lose the owned-and-first-year path."

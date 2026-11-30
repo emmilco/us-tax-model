@@ -4,7 +4,7 @@ Rental real estate entry (Schedule E Part I lines 3-22 and the entry's Form 8582
 
 ## Goal-1 round (2026-11-15)
 
-Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche (uncommitted). First whole-form Claude transcription review (cost $1.43): agree 7, disagree 28; carry ruled none (no earlier log). Ruled on `.transcription/triage/2025/rental.json` (36 fixtures, 560 partial records; no generated return reaches a rental entry, so the sample is fixtures and their partials), the reply, the archived sources and `forms/2025/rental.yaml`. Rulings `/tmp/xrev-new/rental.tr.json`.
+Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche (uncommitted). First whole-form Claude transcription review (cost $1.43): agree 7, disagree 28; carry ruled none (no earlier log). Ruled on `reviews/raw/transcription/triage/2025/rental.json` (36 fixtures, 560 partial records; no generated return reaches a rental entry, so the sample is fixtures and their partials), the reply, the archived sources and `forms/2025/rental.yaml`. Rulings `/tmp/xrev-new/rental.tr.json`.
 
 The reply's expense lines divide by the same fraction as the project (fair-rental days over fair + personal - overlap days) but round it to four places; the project carries six places under `amb.2025.rental_use_ratio_places`. Its Form 8582 columns carry shown_when conditions (not on Form 8582, part does not apply) where the project shows the column value. Witnesses on `classm.sche.2` are a class M fixture that leaves the rental answers unsupplied.
 

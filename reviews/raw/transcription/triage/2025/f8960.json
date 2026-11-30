@@ -1,0 +1,6287 @@
+{
+ "bank": null,
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "f8960",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 2794,
+   "candidate": "f8960.line4a",
+   "candidate_shown_when": null,
+   "compared": 3290,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 4940000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4940000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4964300,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4964300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4772150,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4772150,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4837130,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4837130,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 3000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4480000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4480000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.refund_f8960_refund_unused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4940000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4940000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.hy_5yr",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 3000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.bonus_100",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4825100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4825100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.prior_7yr",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4900100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4900100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.qip",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 5000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 5000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.done",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4884800,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4884800,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.prior_179_bonus",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    }
+   ],
+   "differ": 496,
+   "handle": "4a",
+   "in_scope": 3129,
+   "in_scope_agree": 2745,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 98,
+    "candidate-unknown": 95,
+    "project-refuses": 14,
+    "project-unknown": 35,
+    "value": 254
+   },
+   "kinds_by_return": {
+    "completed": {
+     "project-refuses": 1,
+     "project-unknown": 8,
+     "value": 144
+    },
+    "incomplete": {
+     "candidate-unknown": 28,
+     "project-refuses": 2,
+     "project-unknown": 22,
+     "value": 41
+    },
+    "refused": {
+     "candidate-refuses": 98,
+     "candidate-unknown": 67,
+     "project-refuses": 11,
+     "project-unknown": 5,
+     "value": 69
+    }
+   },
+   "open_at_triage": false,
+   "pass": "53e3558b881c",
+   "project": "f8960.line4a",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 147
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 4940000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4940000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4964300,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4964300,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4772150,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4772150,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4837130,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4837130,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 3000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4480000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4480000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_qip_2017",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_ads_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_class",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+      },
+      "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+      "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+      "kind": "refusal",
+      "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+        },
+        "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+        "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+        "kind": "refusal",
+        "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_s179_over",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[desk].asset[pc].listed",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "input": "person[taxpayer].sc[desk].asset[pc].listed",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "stage14.mut.asset_2025_listed_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.w2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown",
+      "reason": "filing status not supplied for status-keyed parameter"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "kind": "unknown",
+        "reason": "filing status not supplied for status-keyed parameter"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage21.choose.eic_limit_status_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage4.refuse.8960.refund",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_b].scveh[car_2].employee_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_b].scveh[car_2].employee_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "input": "person[taxpayer].sc[biz_b].scveh[car_2].employee_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_b].scveh[car_2].employee_use"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.no_carloan_part4",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.no_5695_part1_s3_5a",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "household.spouse_cp_domicile",
+      "kind": "unknown",
+      "reason": "no input supplied for household.spouse_cp_domicile"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "input": "household.spouse_cp_domicile",
+        "kind": "unknown",
+        "reason": "no input supplied for household.spouse_cp_domicile"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.mfs_sli_line5",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.hoh_s1a_tips_ot",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_b].scveh[car_2].employee_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_b].scveh[car_2].employee_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "input": "person[taxpayer].sc[biz_b].scveh[car_2].employee_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_b].scveh[car_2].employee_use"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t2.s1a.line21_magi_first",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_a].scveh[car_2].employee_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].scveh[car_2].employee_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].scveh[car_2].employee_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].scveh[car_2].employee_use"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "mutation.t2.scveh.mq_prior_car_q4",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 14\u201315, deduction recoveries; compare i1040gi p. 90, state/local income tax refund worksheet"
+      },
+      "form": "Form 8960 Deduction Recoveries Worksheet / Schedule 1",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "A prior deducted expense recovery needs the NIIT recovery worksheet and review of Schedule 1 reporting; this path is outside scope."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mutation.t3.roth_excess_screen",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4940000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4940000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.hy_5yr",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 3000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 3000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.bonus_100",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4825100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4825100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.prior_7yr",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4900100,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4900100,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.qip",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 5000000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 5000000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.done",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 4884800,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s1.line3",
+       "value": {
+        "cents": 4884800,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "f8960.refund",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.refund"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.unsupported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.refund",
+       "value": {
+        "input": "f8960.refund",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.refund"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "base": "stage14.asset.prior_179_bonus",
+      "kind": "partial",
+      "withheld": "f8960.refund"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2022,
+   "candidate": "f8960.line9b",
+   "candidate_shown_when": null,
+   "compared": 3226,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 99999999,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 99999999,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i8960",
+       "locator": "pp. 17\u201318, Line 9b, the allowable taxes allocable to net investment income"
+      },
+      "form": "Form 8960 line 9b",
+      "gate": "f8960.bad_allocation",
+      "kind": "refusal",
+      "remedy": "Correct the allocation: the amount allocated to net investment income cannot exceed the allowed Schedule A tax deduction."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.itemized_f8960_allocation_unused",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 1204,
+   "handle": "9b",
+   "in_scope": 2481,
+   "in_scope_agree": 2022,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 147,
+    "project-refuses": 745,
+    "project-unknown": 312
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 105,
+     "project-refuses": 1
+    },
+    "incomplete": {
+     "candidate-unknown": 42,
+     "project-unknown": 182
+    },
+    "refused": {
+     "project-refuses": 744,
+     "project-unknown": 130
+    }
+   },
+   "open_at_triage": false,
+   "pass": "8768ac16f4ce",
+   "project": "f8960.line9b",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 83
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[fitout].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_qip_2017",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[pc].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_ads_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 15, \"used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[desk].asset[pc].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low_past_gds",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[cows].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_class",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+      },
+      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+      "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+      "kind": "refusal",
+      "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)\u2014Recovery period, \"For property placed in service after 1986 and used 50% or less in a qualified business use, depreciate the property using the straight line method over its ADS recovery period\""
+        },
+        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27), or a business use over 100%",
+        "gate": "person[taxpayer].sc[d].asset[cam].listed_low",
+        "kind": "refusal",
+        "remedy": "Listed property used 50% or less for business is depreciated under ADS and is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_listed_low",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+      },
+      "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+      "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+      "kind": "refusal",
+      "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "p. 3, Part I; p. 5, Line 6, Column (c); p946 p. 17, What Property Does Not Qualify?"
+        },
+        "form": "Section 179 election above the business cost, on property used 50% or less in the business, or on property that is not section 179 property",
+        "gate": "person[taxpayer].sc[d].asset[pc].s179_bad",
+        "kind": "refusal",
+        "remedy": "A section 179 election must not exceed the business cost, needs more than 50% business use, and is allowed only for section 179 property."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage14.asset.refuse_s179_over",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].sc[desk].asset[pc].listed",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "person[taxpayer].sc[desk].asset[pc].listed",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[desk].asset[pc].listed"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "stage14.mut.asset_2025_listed_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.g28.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.g28.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sd.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sd.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.sd.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.allocated_taxes",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.allocated_taxes"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.allocated_taxes",
+       "value": {
+        "input": "f8960.allocated_taxes",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.allocated_taxes"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.bad_allocation",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sa.itemizes",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 0,
+   "candidate": "f8960.line13",
+   "candidate_shown_when": null,
+   "compared": 0,
+   "completed_witnesses": [
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4591000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4613583,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4435008,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4495397,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2788056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4163498,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 0,
+   "handle": "13",
+   "in_scope": 0,
+   "in_scope_agree": 0,
+   "invalid": 3290,
+   "kinds": {
+    "candidate-invalid": 3290
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-invalid": 1400
+    },
+    "incomplete": {
+     "candidate-invalid": 641
+    },
+    "refused": {
+     "candidate-invalid": 1249
+    }
+   },
+   "open_at_triage": false,
+   "pass": "53e3558b881c",
+   "project": "f8960.line13",
+   "shown_when": null,
+   "sources": {},
+   "status": "DISAGREE",
+   "triage": "candidate invalid",
+   "witnesses": [
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4591000,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.hy_5yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4613583,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_7yr",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4435008,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_mixed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4495397,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.mq_not",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 2788056,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_100",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate_error": "f8960.f8960.line13: reference 'f1040.line11' does not resolve",
+     "instance": "f8960",
+     "kind": "candidate-invalid",
+     "project": {
+      "cents": 4163498,
+      "kind": "money"
+     },
+     "project_return": "completed",
+     "source": {
+      "id": "stage14.asset.bonus_40_before",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2895,
+   "candidate": "f8960.line16",
+   "candidate_shown_when": null,
+   "compared": 3216,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.9.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.election_6013g_if_joint",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.election_6013g_if_joint",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mf.f8960.election_6013g_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.unsupported",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.unsupported",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.refund_f8960_unsupported_unused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.unsupported",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.unsupported",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.f8960_unsupported_agi_at_threshold",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.refund",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.refund_f8960_refund_unused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.bad_allocation",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.bad_allocation",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "stage5.return.itemized_f8960_allocation_unused",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 321,
+   "handle": "16",
+   "in_scope": 2450,
+   "in_scope_agree": 2255,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 125,
+    "candidate-unknown": 195,
+    "project-refuses": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-refuses": 5,
+     "candidate-unknown": 138
+    },
+    "incomplete": {
+     "candidate-refuses": 2,
+     "candidate-unknown": 55
+    },
+    "refused": {
+     "candidate-refuses": 118,
+     "candidate-unknown": 2,
+     "project-refuses": 1
+    }
+   },
+   "open_at_triage": true,
+   "pass": "2cd16ae7ce4f",
+   "project": "f8960.line16",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 73
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cite": {
+       "doc": "f1040sa",
+       "locator": "Schedule A (2025), lines 1\u201318"
+      },
+      "form": "Schedule A charitable limitation / carryover",
+      "gate": "sa.charity_limited_if_gifts",
+      "kind": "refusal",
+      "remedy": "Income-limited and carried-over charitable deductions are outside scope."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": {
+         "doc": "f1040sa",
+         "locator": "Schedule A (2025), lines 1\u201318"
+        },
+        "form": "Schedule A charitable limitation / carryover",
+        "gate": "sa.charity_limited_if_gifts",
+        "kind": "refusal",
+        "remedy": "Income-limited and carried-over charitable deductions are outside scope."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "div.any",
+      "kind": "unknown",
+      "reason": "no input supplied for div.any"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "input": "div.any",
+        "kind": "unknown",
+        "reason": "no input supplied for div.any"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f8889.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i8283",
+       "locator": "pp. 1\u20133, Who Must File and Which Sections To Complete; f8283 Section A"
+      },
+      "form": "Form 8283 special treatment",
+      "gate": "gift[item_a].special",
+      "kind": "refusal",
+      "remedy": "This contribution requires unsupported appraisal or special-property treatment."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": {
+         "doc": "i8283",
+         "locator": "pp. 1\u20133, Who Must File and Which Sections To Complete; f8283 Section A"
+        },
+        "form": "Form 8283 special treatment",
+        "gate": "gift[item_a].special",
+        "kind": "refusal",
+        "remedy": "This contribution requires unsupported appraisal or special-property treatment."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.f4952.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "f4952",
+       "locator": "pp. 1, 3\u20134, Investment Interest Expense Deduction"
+      },
+      "form": "Form 4952 / Form 6198 / Schedule E",
+      "gate": "f4952.unsupported",
+      "kind": "refusal",
+      "remedy": "Allocate the interest and prepare the applicable unsupported schedule or at-risk computation."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": {
+         "doc": "f4952",
+         "locator": "pp. 1, 3\u20134, Investment Interest Expense Deduction"
+        },
+        "form": "Form 4952 / Form 6198 / Schedule E",
+        "gate": "f4952.unsupported",
+        "kind": "refusal",
+        "remedy": "Allocate the interest and prepare the applicable unsupported schedule or at-risk computation."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "f1040sa",
+       "locator": "Schedule A (2025), lines 1\u201318"
+      },
+      "form": "Schedule A unsupported item",
+      "gate": "sa.unsupported",
+      "kind": "refusal",
+      "remedy": "Prepare the applicable deduction or limitation; only the listed Schedule A items are supported."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": {
+         "doc": "f1040sa",
+         "locator": "Schedule A (2025), lines 1\u201318"
+        },
+        "form": "Schedule A unsupported item",
+        "gate": "sa.unsupported",
+        "kind": "refusal",
+        "remedy": "Prepare the applicable deduction or limitation; only the listed Schedule A items are supported."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.clcw.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040gi",
+       "locator": "p. 30, Rollovers, 'See Pub. 575 for more details on rollovers'"
+      },
+      "form": "Pub. 575 (rollover of a pension or annuity figured by the Simplified Method)",
+      "gate": "person[taxpayer].retirement[r1].annuity_rollover",
+      "kind": "refusal",
+      "remedy": "A rollover from a pension or annuity whose taxable part is figured with the Simplified Method is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "cite": {
+         "doc": "i1040gi",
+         "locator": "p. 30, Rollovers, 'See Pub. 575 for more details on rollovers'"
+        },
+        "form": "Pub. 575 (rollover of a pension or annuity figured by the Simplified Method)",
+        "gate": "person[taxpayer].retirement[r1].annuity_rollover",
+        "kind": "refusal",
+        "remedy": "A rollover from a pension or annuity whose taxable part is figured with the Simplified Method is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.dependent.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.8.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "f8960.unsupported",
+      "kind": "unknown",
+      "reason": "no input supplied for f8960.unsupported"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      },
+      {
+       "ref": "f8960.line15",
+       "value": {
+        "input": "f8960.unsupported",
+        "kind": "unknown",
+        "reason": "no input supplied for f8960.unsupported"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.9.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i8283",
+       "locator": "pp. 1\u20133, Who Must File and Which Sections To Complete; f8283 Section A"
+      },
+      "form": "Form 8283 Section B",
+      "gate": "gift[item_b].section_b",
+      "kind": "refusal",
+      "remedy": "A group of similar items over $5,000 requires Section B and a qualified appraisal; publicly traded securities are excepted."
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": {
+         "doc": "i8283",
+         "locator": "pp. 1\u20133, Who Must File and Which Sections To Complete; f8283 Section A"
+        },
+        "form": "Form 8283 Section B",
+        "gate": "gift[item_b].section_b",
+        "kind": "refusal",
+        "remedy": "A group of similar items over $5,000 requires Section B and a qualified appraisal; publicly traded securities are excepted."
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "input": "scope.trade_act_repaid",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.trade_act_repaid"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "input": "scope.trade_act_repaid",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.trade_act_repaid"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.person.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": null,
+      "form": "model-declared refusal",
+      "gate": "f8960.refund",
+      "kind": "refusal",
+      "remedy": "Outside candidate scope"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f8960.line12",
+       "value": {
+        "cite": null,
+        "form": "model-declared refusal",
+        "gate": "f8960.refund",
+        "kind": "refusal",
+        "remedy": "Outside candidate scope"
+       }
+      }
+     ],
+     "instance": "f8960",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f8960.election_between",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "f8960.used",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "f8960.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f5695.8.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "2ffdb20cd39134b564b8133b70fc357e93aa65ebe59b979e82c6d5c98e12e90e",
+ "passes": {
+  "2cd16ae7ce4f": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2643,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 73,
+    "return_states": {
+     "completed": 1397,
+     "incomplete": 610,
+     "refused": 1209
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f8960.lines-b17ef6d19c7a",
+   "response_sha256": "43db79c9b8cc8ab4918e583fb28f61fe7022afcee13531d29aa46dead61f77de",
+   "review_scope": [
+    "16"
+   ],
+   "state": "evaluated"
+  },
+  "53e3558b881c": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2643,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 147,
+    "return_states": {
+     "completed": 1400,
+     "incomplete": 641,
+     "refused": 1249
+    },
+    "seed": 20261026
+   },
+   "errors": [
+    {
+     "line": "f8960.line13",
+     "message": "f8960.f8960.line13: reference 'f1040.line11' does not resolve"
+    }
+   ],
+   "failures": [],
+   "invalid_lines": [
+    "f8960.line13",
+    "f8960.line15",
+    "f8960.line16_figured",
+    "f8960.line16",
+    "f8960.line17",
+    "f8960.carryforward_adj"
+   ],
+   "receipt": ".transcription/f8960.lines-19a182e594f8",
+   "response_sha256": "c195b6b2829ea5103f699b3cb6770ceee3a2788fb51ac5ac16ff309ebff11e42",
+   "review_scope": [
+    "1",
+    "3",
+    "4a",
+    "4b",
+    "5b",
+    "5c",
+    "6",
+    "7",
+    "9c",
+    "10",
+    "4c",
+    "8",
+    "13"
+   ],
+   "state": "evaluated"
+  },
+  "8768ac16f4ce": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2643,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 83,
+    "return_states": {
+     "completed": 1397,
+     "incomplete": 616,
+     "refused": 1213
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/f8960.lines-e5579172a569",
+   "response_sha256": "449a1c3275154409a3270274f09141fa6bf49538e4b11c1a3a766623ed84dee9",
+   "review_scope": [
+    "9b"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": null,
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "no whole-form sections",
+ "subject_sha256": "d77d77d2c093d221080aebc5ee6610b3448e3169f0cd360d038b782551a9eada"
+}

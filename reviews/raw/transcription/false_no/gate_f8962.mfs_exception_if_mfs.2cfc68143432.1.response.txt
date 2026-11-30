@@ -1,0 +1,20 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A married filer filing separately with a Form 1095-A. Their spouse left and cannot be found, or controls and intimidates them without physical violence. They have never used Exception 2."
+    why_no: "They may read 'victim of domestic abuse or spousal abandonment' as meaning physical violence, or a spouse who formally deserted them. The gate gives no help text quoting the IRS definitions, which include psychological, emotional and controlling abuse and a spouse who cannot be located after reasonable diligence."
+    line: "f8962.mfs_three_years_if_exception (no wrong value results; the 3-year limit matters only when the exception otherwise applies, so a no at the gate cannot leave it wrongly false. The harm falls on the exception itself, which wrongly denies the PTC.)"
+    irs_text: "i8962 p. 7: 'Domestic abuse includes physical, psychological, sexual, or emotional abuse, including efforts to control, isolate, humiliate, and intimidate'; 'the taxpayer is unable to locate their spouse after reasonable diligence.'"
+    severity: "low"
+    fix: "Add help to the gate question quoting both IRS definitions, and point the filer to Pub. 3865. This protects the gate's own answer. The gated 3-year line needs no change."
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A filer who used Exception 2 for 2022 and 2023, and for 2024 only on a later amended or late-filed return."
+    why_no: "'Did you take the premium tax credit on a separate return ... for each of 2022, 2023 and 2024?' may be read as asking about the original returns only."
+    line: "f8962.mfs_three_years_if_exception"
+    irs_text: "i8962 p. 7: 'if you used this exception to claim the PTC on your tax returns for 2022, 2023, and 2024, you cannot use this exception to claim the PTC on your 2025 return.'"
+    severity: "low"
+    fix: "Ask: 'Did you claim the premium tax credit under this exception on your returns (including any amended returns) for all three of 2022, 2023 and 2024?'"
+```

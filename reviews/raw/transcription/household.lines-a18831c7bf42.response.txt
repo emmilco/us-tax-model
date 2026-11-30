@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: household.hsa_family_sum
+    printed: "(helper)"
+    label: "Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025: total of both spouses' family-coverage contribution limit amounts (the limit split equally between the spouses unless they agree on a different allocation)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_family
+    note: "The IRS pages do not name this total. Form 8889 instructions (line 6) and Pub. 969 ('Rules for married people') say the family contribution limit of spouses with separate HSAs is divided between them. Reading chosen: the return-level total, over each person's entry, of that person's family-coverage figure (person.hsa_family). That field's computation is outside this slice."
+  - id: household.hsa_self_sum
+    printed: "(helper)"
+    label: "Total of each spouse's self-only (not allocable) contribution limit amounts for HSAs"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.hsa_self
+    note: "The IRS pages do not name this total. The instructions treat amounts outside the shared family limit, such as the self-only limit and the $1,000 additional contribution, as 'not allocable among spouses' (line 3, item 6; line 6, Step 4). Reading chosen: the return-level total, over each person's entry, of that person's self-only figure (person.hsa_self). That field's computation is outside this slice."
+```

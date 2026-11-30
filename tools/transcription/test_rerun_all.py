@@ -311,9 +311,9 @@ class Guards(unittest.TestCase):
         self.assertEqual(RA.REASON_ENV, T.RERUN_REASON_ENV)
         from datetime import datetime, timezone
         raw = os.path.join(self.temp.name, "raw")
-        with patch.object(T, "RAW", raw), patch.dict(os.environ, {T.RERUN_REASON_ENV: "owner asked"}):
+        with patch.object(T, "RAW", raw), patch.object(T, "SCRATCH", raw), patch.dict(os.environ, {T.RERUN_REASON_ENV: "owner asked"}):
             T.record_cost(datetime.now(timezone.utc), 1.0, "deepseek-flash", "deepseek", "P", "S", {}, "ok", "transcription", "x")
-        with patch.object(T, "RAW", raw), patch.dict(os.environ, {}, clear=False):
+        with patch.object(T, "RAW", raw), patch.object(T, "SCRATCH", raw), patch.dict(os.environ, {}, clear=False):
             os.environ.pop(T.RERUN_REASON_ENV, None)
             T.record_cost(datetime.now(timezone.utc), 1.0, "deepseek-flash", "deepseek", "P", "S", {}, "ok", "transcription", "y")
         rows = [json.loads(l) for l in Path(raw, T.LEDGER_NAME).read_text().splitlines()]

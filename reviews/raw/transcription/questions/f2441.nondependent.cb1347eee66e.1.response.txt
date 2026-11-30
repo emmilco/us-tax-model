@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer paid for the care of their spouse, who could not care for themselves and lived with them for more than half of 2025; a spouse is a qualifying person who is never the filer's dependent, but the question's two alternatives leave the spouse out, so the filer truthfully answers no."
+    source_text: "i2441 p. 1: \"2. Your disabled spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year.\""
+    why: "The gate asks about care for a qualifying person who is not the filer's dependent. The question covers only the 'would be your dependent except' disabled person and the custodial-parent child, so care for a disabled spouse gets no yes."
+    bound: ""
+```

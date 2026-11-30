@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "12"
+    status: MISMATCH
+    reason: "The restatement takes Schedule E line 41 less royalties. Line 41 is 'Total income or (loss). Combine lines 26, 32, 37, 39, and 40', so it also carries partnership, S corporation, estate/trust, REMIC and farm rental amounts. The result therefore equals rental real estate income only when Parts II–V are empty, and no refusal names that case."
+  - key: "19"
+    status: MATCH
+    reason: "Form: 'Federal adjusted gross income (subtract line 18 from line 17)'. The line19_gap refusal covers federal AGI items the tool does not carry to lines 1–18."
+  - key: "(check)"
+    status: MATCH
+    reason: "Line 19 is labeled 'Federal adjusted gross income', and the instructions say lines 1–19 must reflect the federal return. Checking line 19 against Form 1040 line 11a rounded to whole dollars is consistent with that ('Enter only whole dollar amounts')."
+  - key: "23"
+    status: MATCH
+    reason: "Line 23 is 'Other (Form IT-225, line 9)'. Entering $0 is correct when no IT-225 addition applies. The refusals name the excluded additions (A-119, A-208, A-209/IT-398, A-101) and any other IT-225 modification."
+  - key: "24"
+    status: MATCH
+    reason: "Form: 'Add lines 19 through 23'."
+  - key: "31"
+    status: MATCH
+    reason: "Line 31 is 'Other (Form IT-225, line 18)'. $0 is right when no IT-225 subtraction applies. The refusals name S-136, S-213/IT-398 and any other IT-225 modification."
+  - key: "32"
+    status: MATCH
+    reason: "Form: 'Add lines 25 through 31'."
+  - key: "(Note 1)"
+    status: MISMATCH
+    reason: "Note 1 says that if 'you entered special condition code A6 (for Build America Bond interest), your federal adjusted gross income is the line 19 amount minus any Build America Bond interest'. The restatement subtracts $0 and names no refusal for A6. Flooring at zero is harmless, because Note 2 places 0 and negative amounts in the first row."
+  - key: "40"
+    status: MATCH
+    reason: "Matches the instructions. Yes at item C means no credit. Otherwise use table 1 for Single and table 2 for statuses ②, ④, ⑤. Table 3 (married filing separately, which needs both returns) is refused when a credit could be allowed. More than 7 people (Note 3) is refused when within the credit rows."
+  - key: "48"
+    status: MISMATCH
+    reason: "The table selection and item C rule match. However, the restatement omits two limits in the instructions. Line 48 is 'New York City household credit (NYC residents only)'. For joint returns, 'If you are married and filing a joint New York State return and only one of you was a resident of New York City for all of 2025, do not enter an amount here.' The restatement applies no NYC-residency condition and has no refusal for these cases."
+  - key: "(69) (ny_it201.stc_income)"
+    status: MATCH
+    reason: "Instructions define income as 'your federal adjusted gross income from Form IT-201, line 19, minus distributions from an individual retirement account and an individual retirement annuity, from Form IT-201, line 9, if they were included in your federal adjusted gross income'. Line 9 is the taxable (included) IRA amount."
+  - key: "70a"
+    status: MATCH
+    reason: "IT-270 requires dependents on item H and FAGI 'no more than $5,000 above your applicable income thresholds'. The highest thresholds are $91,902 (MFJ/QSS) and $88,361 (Single/MFS/HOH); adding $5,000 gives the $96,902 and $93,361 refusal limits. The credit is refused whenever it could apply, and $0 is correct otherwise."
+```

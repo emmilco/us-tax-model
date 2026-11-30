@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A widowed filer, not filing a joint return, supports their late spouse's grandmother (or a sibling's spouse's parent) who did not live with them all year, and truthfully answers in_law because they call her a grandmother-in-law."
+    source_text: "i1040gi p. 19, Step 4: \"Stepbrother, stepsister, stepfather, stepmother, son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law\"; p501 p. 19: \"Your son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law.\""
+    why: "The question's value is \"in_law (step-parent or in-law, ...)\" and does not say which in-laws count. Step 4 lists only six specific in-law relationships, so a grandparent-in-law or other loose in-law passes qr_listed_relative without living with the filer all year, and also passes the Test 2 head of household check."
+    bound: ""
+```

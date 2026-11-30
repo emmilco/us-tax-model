@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "f8959.line19"
+    sentences:
+      - quote: "Also include any uncollected Medicare tax on tips from Form W-2, box 12, code B, and any uncollected Medicare tax on the taxable cost of group-term life insurance over $50,000 (for former employees) from Form W-2, box 12, code N."
+        page: "i8959 p. 4"
+      - quote: "If you have more than one Form W-2, add the amounts in box 12, codes B and N, of all your Forms W-2 and enter the total here."
+        page: "i8959 p. 4"
+      - quote: "If you are filing a joint return, also include these amounts, if any, from your spouse’s Form(s) W-2."
+        page: "i8959 p. 4"
+    why_uncovered: "Line 19 is encoded only as the total of W-2 box 6. Nothing adds the box 12 code B or code N uncollected Medicare tax amounts. No question asks about them, and no refusal triggers when they are present. The RRTA exclusion for codes B/N is moot because RRTA is refused elsewhere, but non-RRTA codes B and N on an ordinary W-2 are left out."
+    effect: "amount"
+```

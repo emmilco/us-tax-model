@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, has deductible investment expenses other than interest, such as depreciation or depletion on investment assets or investment expenses reported on a partnership or S corporation Schedule K-1, but makes no alternative line 4g allocation and so truthfully answers NO."
+    irs_text: "f4952 (2025) p. 4, Line 5: \"Investment expenses are your allowed deductions, other than interest expense, directly connected with the production of investment income. For example, depreciation or depletion allowed on assets that produce investment income is an investment expense. Include investment expenses incurred directly by you or reported to you on Schedule K-1 from a partnership, or by an S corporation...\""
+    why: "The tool always computes line 5 as zero. The question asks only about the line 4e/4g allocation election, so it never brings out these expenses, and both net investment income and the filing exception test (\"You don't have any other deductible investment expenses,\" p. 3) come out wrong."
+  - kind: "UNCLEAR"
+    situation: "A filer, or spouse, who simply elects on line 4g to include qualified dividends in investment income, with no net capital gain on line 4e and no \"Elec.\" entry, could read the question as asking whether they are electing to put qualified dividends on line 4g."
+    irs_text: "f4952 (2025) p. 4, Line 4g Note: \"The amount on line 4g is generally treated as being attributable first to net capital gain ... (line 4e), and then to qualified dividends (line 4b) ... However, you can treat less of the amount on line 4e as attributable to line 4g and more to line 4b ... enter on the dotted line next to line 4e \"Elec.\"\""
+    why: "The question reads \"Elect an alternative allocation of Form 4952 line 4g to qualified dividends instead of capital gains first?\" It does not say this means only the \"Elec.\" entry next to line 4e. A filer making the ordinary line 4g election of qualified dividends, which the tool computes, could answer YES and be refused."
+```

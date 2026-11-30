@@ -1,0 +1,27 @@
+```yaml
+lines:
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "The question follows the IRS triggers. For the EIC: \"your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error.\" For CTC/ACTC/ODC: \"for a year after 2015 was denied or reduced for any reason other than a math or clerical error.\" It also covers the 2-year (reckless or intentional disregard) and 10-year (fraud) disallowance periods. It is a fact question, so the Form 8862 exceptions are not needed here."
+  - key: "no"
+    status: MATCH
+    reason: "This is a constant false used as the 'otherwise' branch of the choices below. No IRS line corresponds to it."
+  - key: "eic_above_zero"
+    status: UNCLEAR
+    reason: "The label means Worksheet A line 6 (\"This is your earned income credit\"). However, the glossary lists two different 'eic line 6' entries. The other is \"Worksheet B, line 6. Enter your total earned income from Part 4, line 4b.\" The text cannot show which one eic.line6 resolves to. If it is the Worksheet B earned-income line, the test is not 'credit above zero'. Self-employed filers figure the credit on Worksheet B, not Worksheet A."
+  - key: "eic_claimed"
+    status: MATCH
+    reason: "Steps 1 to 5 lead to Step 6 and the worksheet; a credit above zero means the EIC is taken. The value is false when any Step 1–5 question stops the filer (\"You can't take the credit\"). This depends on eic_above_zero reading the actual credit line."
+  - key: "claims_8862_credit"
+    status: MATCH
+    reason: "Schedule 8812 line 12 says: \"Is the amount on line 8 more than the amount on line 11? No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.\" So line 8 > line 11 shows these credits are figured. That condition is OR'd with the EIC being claimed."
+  - key: "credit_disallowed_if_claimed"
+    status: MATCH
+    reason: "The prior-disallowance question is asked only when a credit that Form 8862 can govern is claimed. Otherwise the value is false, which is consistent with the Form 8862 who-must-file rules for EIC and CTC/ACTC/ODC."
+  - key: "ctc_disallowed_claim"
+    status: MATCH
+    reason: "The computation matches its label: some earlier credit was reduced or disallowed, AND 8812 line 8 > line 11. As a Form 8862 trigger for the CTC, it is broader than the IRS rule. That rule turns only on whether \"your child tax credit..., additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced.\" An EIC-only disallowance also sets this value."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "The computation matches its label: the EIC is claimed (Steps 1–5 passed, credit above zero) AND some earlier credit was disallowed. As an EIC Form 8862 trigger, it is broader than the IRS rule (\"if your EIC for a year after 1996 was reduced or disallowed\"), since a CTC-only disallowance also sets it. It also does not apply the listed exceptions (Form 8862 previously filed and EIC allowed; no-qualifying-child case)."
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "4"
+    who: "A partner whose Schedule K-1 (Form 1065) has \"STMT\" or \"See attached\" in box 4a instead of a number. The amount of guaranteed payments for services is on a supplemental statement the partnership attached."
+    why_no: "The question asks whether box 4a \"show[s] an amount.\" The box itself shows text, not a dollar figure, so the filer may answer no."
+    line: "k1p.box4a_if_any"
+    irs_text: "i1065sk1 (2025) p. 15, Box 4a: \"Guaranteed payments are payments made by a partnership to a partner that are determined without regard to the partnership's income. ... you should report them in column (k) of Schedule E (Form 1040), line 28\""
+    severity: "low"
+    fix: "Ask: \"Does box 4a show an amount, or refer to an attached statement (for example, 'STMT') that gives one?\" Then ask for the amount from the box or the statement."
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A partner whose K-1 has an amount in box 4a, but who thinks of the payment as salary or a draw, or thinks it was for the use of capital rather than services."
+    why_no: "The parenthetical \"(guaranteed payments for services)\" may lead the filer to judge the nature of the payment instead of simply reading the box. They might say no if they believe the payment was not \"for services.\""
+    line: "k1p.box4a_if_any"
+    irs_text: "i1065sk1 (2025) p. 15, Box 4a: \"Generally, amounts on this line aren't passive income, and you should report them in column (k) of Schedule E (Form 1040), line 28 (for example, guaranteed payments for personal services).\""
+    severity: "low"
+    fix: "Add help text: \"Answer from what is printed in box 4a, whatever you call the payment (salary, draw, or other). The partnership's classification controls.\""
+```

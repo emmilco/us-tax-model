@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer bought a leasehold on separate property used for this rental, such as an adjacent parking lot, storage space or access strip leased for the tenants, rather than on the rental property itself or the land under it."
+    irs_text: "p527 (2025) p. 5, Rental of property: \"If you buy a leasehold for rental purposes, you can deduct an equal part of the cost each year over the term of the lease.\""
+    why: "The IRS rule covers any leasehold bought for rental purposes, but the question only asks about a lease \"on it, or on the land under it.\" A filer whose bought lease is on other property serving the rental truthfully answers NO, and the tool leaves the amortized cost out of line 19."
+  - kind: "UNCLEAR"
+    situation: "A filer who pays ordinary periodic ground rent under a land lease beneath the rental building may read the question as asking whether they paid for a lease on the land."
+    irs_text: "p527 (2025) p. 5: \"You can deduct the rent you pay for property that you use for rental purposes. If you buy a leasehold for rental purposes, you can deduct an equal part of the cost each year...\""
+    why: "The question's \"pay ... to buy a lease on ... the land under it\" and the help's \"bought a ground lease\" do not clearly separate a lump-sum leasehold purchase from ongoing ground rent. Ground rent is deductible currently on line 19, which the tool computes, so a YES there would wrongly refuse."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the filer's spouse alone bought the leasehold on the rental property."
+    irs_text: "p527 (2025) p. 5: \"If you buy a leasehold for rental purposes, you can deduct an equal part of the cost each year over the term of the lease.\""
+    why: "The question asks only whether \"you\" paid and never mentions a spouse. A filer could read it as asking about themselves alone and answer NO, which would drop the spouse's amortizable leasehold cost."
+```

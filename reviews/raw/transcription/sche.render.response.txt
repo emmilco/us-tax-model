@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "23a"
+    status: MATCH
+    reason: "Adds line 3 over every reported rental property. This matches 'Total of all amounts reported on line 3 for all rental properties'. Properties excluded under the home-use, fewer-than-15-days rule report no rent, per the line 2 instructions."
+  - key: "23b"
+    status: MATCH
+    reason: "Adds line 4 over all royalty properties. This matches 'Total of all amounts reported on line 4 for all royalty properties'."
+  - key: "23c"
+    status: MATCH
+    reason: "Adds line 12 over the reported rental properties. Royalty entries carry no line 12 amount in this program (royalty expenses are only lines 10, 16 and 19), so the sum equals 'Total of all amounts reported on line 12 for all properties'."
+  - key: "23d"
+    status: MATCH
+    reason: "Adds line 18 over the reported rentals. Royalty depletion and depreciation are refused, so the sum matches 'Total of all amounts reported on line 18 for all properties'."
+  - key: "23e"
+    status: MATCH
+    reason: "Adds line 20 for rental and royalty properties. This matches 'Total of all amounts reported on line 20 for all properties'."
+  - key: "24"
+    status: MATCH
+    reason: "Adds line 21 floored at zero for rental and royalty properties. This matches 'Add positive amounts shown on line 21. Do not include any losses'."
+  - key: "25"
+    status: MATCH
+    reason: "Adds royalty losses from line 21 and rental line 22. This matches 'Add royalty losses from line 21 and rental real estate losses from line 22'. Line 22 includes prior-year unallowed losses allowed after Form 8582, as the line 22 instructions direct."
+  - key: "26"
+    status: MATCH
+    reason: "Combines lines 24 and 25, as the form says ('Combine lines 24 and 25'). The refusals name the excluded cases: real estate professionals (line 43), grouped activities, QBI trade-or-business rentals, and accrual-method rentals."
+  - key: "41"
+    status: MISMATCH
+    reason: "The form says 'Combine lines 26, 32, 37, 39, and 40', but the restatement enters only line 26. No refusal names the partnership/S corporation, estate/trust, REMIC or farm rental (Form 4835) amounts it leaves out."
+```

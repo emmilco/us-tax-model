@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Form 1095-A covers a policy shared with someone outside their tax family, such as a former spouse after a 2025 divorce or another taxpayer's dependent, completes Part IV, yet enters the full November column C amount from that Form 1095-A."
+    source_text: "i8962 (2025) p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g), and combine that amount with the amounts of the monthly APTC for other policies that you did not allocate.\""
+    why: "The question asks for the raw amount: \"November 2025, column C (monthly advance payment of premium tax credit)\". Line 22(f) needs only the filer's allocated share of that amount, so the full column C overstates column (f) and line 11(f). The listed refusal names only married filing separately, but Part IV allocation also arises for filers who are not married filing separately."
+    bound: ""
+```

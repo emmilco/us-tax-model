@@ -1,0 +1,286 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Matches the IRS tax family size instruction for the supported case."
+  - key: "2a"
+    status: MATCH
+    reason: "Matches Worksheet 1-1, adding AGI, tax-exempt interest, Form 2555 amounts, and nontaxable social security."
+  - key: "2b"
+    status: MATCH
+    reason: "Matches the IRS line 2b computation for dependents required to file because of income."
+  - key: "3"
+    status: MATCH
+    reason: "Adds lines 2a and 2b and floors the result at zero, as the IRS instructs."
+  - key: "4"
+    status: MATCH
+    reason: "Uses the applicable federal poverty table and family size, with a refusal for the unsupported over-20 case."
+  - key: "5"
+    status: MATCH
+    reason: "Matches Worksheet 2: 401 if over 400%, otherwise the truncated percentage."
+  - key: "7"
+    status: MATCH
+    reason: "Uses the line 5 percentage to find the applicable figure in Table 2."
+  - key: "8a"
+    status: MATCH
+    reason: "Multiplies line 3 by line 7 and rounds to the nearest whole dollar."
+  - key: "8b"
+    status: MATCH
+    reason: "Divides line 8a by 12 and rounds to the nearest whole dollar."
+  - key: "9"
+    status: MATCH
+    reason: "Matches the IRS line 9 allocation / alternative-marriage trigger, with the program's refusals for Parts IV and V."
+  - key: "10"
+    status: MATCH
+    reason: "Matches the IRS full-year/no-change test for columns A and B."
+  - key: "11(a)"
+    status: MATCH
+    reason: "Adds Form 1095-A line 33A amounts, as line 11(a) requires."
+  - key: "11(b)"
+    status: MATCH
+    reason: "Uses the Forms 1095-A whose column B is counted, consistent with the IRS multiple-form rule."
+  - key: "11(c)"
+    status: MATCH
+    reason: "Enters line 8a in column (c)."
+  - key: "11(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "11(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "11(f)"
+    status: MATCH
+    reason: "Adds Form 1095-A line 33C advance payments."
+  - key: "12(a)"
+    status: MATCH
+    reason: "Adds January column A amounts, as line 12(a) requires."
+  - key: "12(b)"
+    status: MATCH
+    reason: "Adds January column B amounts from the forms whose column B is counted."
+  - key: "12(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "12(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "12(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "12(f)"
+    status: MATCH
+    reason: "Adds January column C advance payments."
+  - key: "13(a)"
+    status: MATCH
+    reason: "Adds February column A amounts, as line 13(a) requires."
+  - key: "13(b)"
+    status: MATCH
+    reason: "Adds February column B amounts from the forms whose column B is counted."
+  - key: "13(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "13(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "13(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "13(f)"
+    status: MATCH
+    reason: "Adds February column C advance payments."
+  - key: "14(a)"
+    status: MATCH
+    reason: "Adds March column A amounts, as line 14(a) requires."
+  - key: "14(b)"
+    status: MATCH
+    reason: "Adds March column B amounts from the forms whose column B is counted."
+  - key: "14(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "14(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "14(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "14(f)"
+    status: MATCH
+    reason: "Adds March column C advance payments."
+  - key: "15(a)"
+    status: MATCH
+    reason: "Adds April column A amounts, as line 15(a) requires."
+  - key: "15(b)"
+    status: MATCH
+    reason: "Adds April column B amounts from the forms whose column B is counted."
+  - key: "15(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "15(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "15(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "15(f)"
+    status: MATCH
+    reason: "Adds April column C advance payments."
+  - key: "16(a)"
+    status: MATCH
+    reason: "Adds May column A amounts, as line 16(a) requires."
+  - key: "16(b)"
+    status: MATCH
+    reason: "Adds May column B amounts from the forms whose column B is counted."
+  - key: "16(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "16(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "16(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "16(f)"
+    status: MATCH
+    reason: "Adds May column C advance payments."
+  - key: "17(a)"
+    status: MATCH
+    reason: "Adds June column A amounts, as line 17(a) requires."
+  - key: "17(b)"
+    status: MATCH
+    reason: "Adds June column B amounts from the forms whose column B is counted."
+  - key: "17(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "17(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "17(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "17(f)"
+    status: MATCH
+    reason: "Adds June column C advance payments."
+  - key: "18(a)"
+    status: MATCH
+    reason: "Adds July column A amounts, as line 18(a) requires."
+  - key: "18(b)"
+    status: MATCH
+    reason: "Adds July column B amounts from the forms whose column B is counted."
+  - key: "18(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "18(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "18(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "18(f)"
+    status: MATCH
+    reason: "Adds July column C advance payments."
+  - key: "19(a)"
+    status: MATCH
+    reason: "Adds August column A amounts, as line 19(a) requires."
+  - key: "19(b)"
+    status: MATCH
+    reason: "Adds August column B amounts from the forms whose column B is counted."
+  - key: "19(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "19(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "19(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "19(f)"
+    status: MATCH
+    reason: "Adds August column C advance payments."
+  - key: "20(a)"
+    status: MATCH
+    reason: "Adds September column A amounts, as line 20(a) requires."
+  - key: "20(b)"
+    status: MATCH
+    reason: "Adds September column B amounts from the forms whose column B is counted."
+  - key: "20(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "20(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "20(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "20(f)"
+    status: MATCH
+    reason: "Adds September column C advance payments."
+  - key: "21(a)"
+    status: MATCH
+    reason: "Adds October column A amounts, as line 21(a) requires."
+  - key: "21(b)"
+    status: MATCH
+    reason: "Adds October column B amounts from the forms whose column B is counted."
+  - key: "21(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "21(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "21(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "21(f)"
+    status: MATCH
+    reason: "Adds October column C advance payments."
+  - key: "22(a)"
+    status: MATCH
+    reason: "Adds November column A amounts, as line 22(a) requires."
+  - key: "22(b)"
+    status: MATCH
+    reason: "Adds November column B amounts from the forms whose column B is counted."
+  - key: "22(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "22(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "22(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "22(f)"
+    status: MATCH
+    reason: "Adds November column C advance payments."
+  - key: "23(a)"
+    status: MATCH
+    reason: "Adds December column A amounts, as line 23(a) requires."
+  - key: "23(b)"
+    status: MATCH
+    reason: "Adds December column B amounts from the forms whose column B is counted."
+  - key: "23(c)"
+    status: MATCH
+    reason: "Enters line 8b in column (c)."
+  - key: "23(d)"
+    status: MATCH
+    reason: "Subtracts column (c) from column (b) and floors at zero."
+  - key: "23(e)"
+    status: MATCH
+    reason: "Enters the smaller of column (a) or column (d)."
+  - key: "23(f)"
+    status: MATCH
+    reason: "Adds December column C advance payments."
+  - key: "24"
+    status: MATCH
+    reason: "Enters line 11(e) or the sum of lines 12 through 23(e), with zero when not an applicable taxpayer."
+  - key: "25"
+    status: MATCH
+    reason: "Enters line 11(f) or the sum of lines 12 through 23(f)."
+  - key: "26"
+    status: MATCH
+    reason: "Subtracts line 25 from line 24 when line 24 is at least line 25, flooring at zero."
+  - key: "27"
+    status: MATCH
+    reason: "Subtracts line 24 from line 25 when line 25 is greater, flooring at zero."
+  - key: "28"
+    status: MISMATCH
+    reason: "The IRS line 28 instructions say that if you are self-employed and claiming the self-employed health insurance deduction, see Pub. 974 for the amount to enter; the restatement only uses the Table 5 limitation and has no adjustment or refusal for that case."
+  - key: "29"
+    status: MATCH
+    reason: "Enters the smaller of line 27 or line 28, consistent with the line 29 rule."

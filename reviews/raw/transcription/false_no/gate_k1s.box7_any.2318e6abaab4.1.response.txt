@@ -1,0 +1,10 @@
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A shareholder whose S corporation K-1 shows a net short-term capital loss in box 7, printed in parentheses, for example (3,450)."
+    why_no: "The gate asks only whether box 7 'show[s] an amount'. The note that a loss appears in parentheses or with a minus sign is shown only with the gated question, which this filer never reaches. A filer could read a parenthesized figure as a loss rather than an amount, but most would still answer yes."
+    line: "k1s.box7_if_any"
+    irs_text: "i1120ssk (2025) p. 7, Box 7: \"report the net short-term capital gain (loss) on Schedule D (Form 1040), Capital Gains and Losses, line 5\""
+    severity: "low"
+    fix: "Ask: \"Does box 7 of this Schedule K-1 (net short-term capital gain or loss) show any amount, including a loss shown in parentheses or with a minus sign? Answer no only if box 7 is blank or zero.\""

@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer rolls over part of a distribution from an employer plan that includes after-tax contributions, but box 5 of the Form 1099-R is blank or understates those contributions because the payer did not report them."
+    source_text: "i1040gi 2025 p. 30, Rollovers: 'From this amount, subtract any contributions (usually shown in box 5) that were taxable to you when made.'"
+    why: "The text needs the amount of contributions that were taxable to the filer when made, and says box 5 only usually shows it. The question asks only for the box 5 figure, so a filer whose contributions are not in box 5 would answer zero or too little, and the line 5b remainder would be too high."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer gets a pension that is not under the Simplified Method (for example, it falls under the General Rule) and contributed after-tax cost, but the payer left box 5 blank."
+    source_text: "i1040gi 2025 p. 28: 'Your payments are fully taxable if (a) you didn't contribute to the cost ... of your pension or annuity'; 'Partially Taxable Pensions and Annuities: Enter the total pension or annuity payments (from Form 1099-R, box 1) on line 5a.'"
+    why: "retirement.show_a decides between partly taxable (line 5a) and fully taxable using box5 > 0. The text bases that choice on whether the filer contributed to the cost, not on what box 5 shows. A truthful answer of zero sends a partly taxable pension to line 5b only, with nothing on line 5a."
+    bound: ""

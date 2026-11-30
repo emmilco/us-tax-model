@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint 2025 return, the spouses filed separate 2024 returns and only the spouse itemized and deducted state income tax; the filer could read 'You itemized deductions for 2024' as asking only about themself and answer no."
+    irs_text: "i1040gi p. 88, Line 1: \"If the refund was for a tax you paid in 2024 and you deducted state and local income taxes on your 2024 Schedule A, use the State and Local Income Tax Refund Worksheet\""
+    why: "The two_returns branch catches this only when the refunds are of both spouses' tax. When the refund is only the itemizing spouse's, the question's singular-sounding 'you' about a 2024 return the filer did not file could get a truthful no, which would drop a taxable refund."
+  - kind: "UNCLEAR"
+    situation: "The gate drops the worksheet when the refunds are of both spouses' 2024 tax on separate 2024 returns, an exclusion the quoted text does not state."
+    irs_text: "i1040gi p. 88, Line 1: \"Exception. See Itemized Deduction Recoveries in Pub. 525 instead of using the State and Local Income Tax Refund Worksheet in these instructions if any of the following applies.\""
+    why: "The cited condition is only 'tax you paid in 2024' plus 'deducted state and local income taxes on your 2024 Schedule A'. The exception list that might support the separate-returns carve-out is cut off in the snapshot, so it cannot be confirmed that the carve-out matches an IRS exception rather than narrowing the source condition."
+  - kind: "WIDE"
+    situation: "The condition holds when the filer itemized and deducted state income tax for 2024 but every 2025 refund is for an earlier year's tax, which the worksheet does not handle."
+    irs_text: "i1040gi p. 88, Line 1: \"If the refund was for a tax you paid in 2024 ...\""
+    why: "The computed condition does not test whether the refund is for 2024 tax, so it can hold when the worksheet line should carry no amount."
+```

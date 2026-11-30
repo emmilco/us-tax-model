@@ -1,0 +1,271 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: aqee
+Title: Form 8863, Part III lines 27 to 31 with the Adjusted Qualified Education Expenses Worksheet, one per student
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "27" (NonNegDollars): Enter the smaller of helper "Worksheet line 4 for the American opportunity credit: subtract line 3 from line 1; if zero or less, enter -0-" or helper "Year parameter aoc.expense_cap ($4,000)".
+- printed "28" (NonNegDollars): Subtract helper "Year parameter aoc.full_band ($2,000)" from line 27. If zero or less, enter -0-.
+- printed "29" (NonNegDollars): Multiply line 28 by helper "Year parameter aoc.second_rate (25%)".
+- printed "30" (NonNegDollars): Choose — [helper "Line 28 is zero" = true → line 27] [helper "Line 28 is zero" = false → helper "Add $2,000 to the amount on line 29"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ws4_aoc "Worksheet line 4 for the American opportunity credit: subtract line 3 from line 1; if zero or less, enter -0-" (NonNegDollars): Subtract helper "Worksheet line 3: total adjustments (lines 2a, 2b and 2c)" from helper "Worksheet line 1 for the American opportunity credit: total qualified education expenses (tuition, fees and course materials)". If zero or less, enter -0-.
+- cap "Year parameter aoc.expense_cap ($4,000)" (NonNegDollars): Enter $4,000 (aoc.expense_cap).
+- band "Year parameter aoc.full_band ($2,000)" (NonNegDollars): Enter $2,000 (aoc.full_band).
+- rate25 "Year parameter aoc.second_rate (25%)" (Rate): Enter 25% (0.25) (aoc.second_rate).
+- line28_zero "Line 28 is zero" (Bool): line 28 = $0
+- line29_plus "Add $2,000 to the amount on line 29" (NonNegDollars): Add line 29 and helper "Year parameter aoc.full_band ($2,000)".
+- adj "Worksheet line 3: total adjustments (lines 2a, 2b and 2c)" (NonNegDollars): Input — Bound by the calling line (this student's tax-free educational assistance and refunds).
+- ws1_aoc "Worksheet line 1 for the American opportunity credit: total qualified education expenses (tuition, fees and course materials)" (NonNegDollars): Add helper "Qualified education expenses required to be paid to the institution (tuition, fees, and books, supplies and equipment required as a condition of enrollment or attendance)" and helper "Other course materials needed for a course of study (books, supplies and equipment not required to be paid to the institution; American opportunity credit only)".
+- inst "Qualified education expenses required to be paid to the institution (tuition, fees, and books, supplies and equipment required as a condition of enrollment or attendance)" (NonNegDollars): Input — Bound by the calling line (this student's expenses required to be paid to the institution).
+- mat "Other course materials needed for a course of study (books, supplies and equipment not required to be paid to the institution; American opportunity credit only)" (NonNegDollars): Input — Bound by the calling line (this student's other course materials).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i8863 (2025) page 3 of 9, in reading order =====
+example, see Who Can Claim a Dependent’s Expenses in Pub. 970, chapters 2 and 3.
+Who cannot claim a credit. You cannot claim an education credit on a 2025 tax return if any of the following apply. 1. You’re claimed as a dependent on another person’s tax return, such as your parent’s return. 2. Your filing status is married filing separately. 3. You (or your spouse) were a nonresident alien for any part of 2025 and didn’t elect to be treated as a resident alien for tax purposes. 4. Your MAGI is $180,000 or more if married filing jointly; or $90,000 or more if single, head of household, or qualifying surviving spouse with dependent child. 5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).
+Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b. However, if you’re filing Form 2555, Foreign Earned Income; or Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa; or are excluding income from Puerto Rico, add to the amount on your Form 1040 or 1040-SR, line 11b, the amount of income you excluded. For details, see Pub. 970.
+American Opportunity Credit
+Caution: Don’t claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud. If you disagree with the final determination, see the Instructions for Form 8862. You may be able to claim a credit of up to $2,500 for adjusted qualified education expenses (defined later) paid for each student who qualifies for the American opportunity credit. This credit equals 100% of the first $2,000 and 25% of the next $2,000 of adjusted qualified education expenses paid for each eligible student. The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).
+Tip: If you can choose between using a student’s adjusted qualified education expenses for the American opportunity credit or the lifetime learning credit, the American opportunity credit will always be greater than the lifetime learning credit.
+Student qualifications. Generally, you can claim the American opportunity credit for a student on a 2025 tax return only if all of the following seven requirements are met. 1. As of the beginning of 2025, the student had not completed the first 4 years of postsecondary education (generally, the freshman through senior years of college), as determined by the eligible educational institution. For this purpose, don’t include academic credit awarded solely because of the student’s performance on proficiency examinations.
+2. The American opportunity credit has not been claimed (by you or anyone else) for this student for any 4 tax years before 2025. If the American opportunity credit has been claimed for this student for any 3 or fewer tax years before 2025, this requirement is met.
+Example 1. Sharon was eligible for the American opportunity credit for 2019, 2020, 2022, and 2024. Sharon’s parents claimed the American opportunity credit for her on their 2019, 2020, and 2022 tax returns. Sharon claimed the American opportunity credit on her own 2024 tax return. The American opportunity credit has been claimed for Sharon for 4 tax years before 2025. Therefore, the American opportunity credit cannot be claimed for Sharon for 2025. If Sharon files Form 8863 for 2025, she would check “Yes” for Part III, line 23, and would be eligible to claim only the lifetime learning credit if she meets all other requirements.
+Example 2. Wilbert was eligible for the American opportunity credit for 2021, 2022, 2023, and 2025. Wilbert’s parents claimed the American opportunity credit for Wilbert on their tax returns for 2021, 2022, and 2023. No one claimed an American opportunity credit for Wilbert for any other tax year. The American opportunity credit has been claimed for Wilbert for only 3 tax years before 2025. Therefore, Wilbert meets the second requirement to be eligible for the American opportunity credit. If Wilbert files Form 8863 for 2025, he would check “No” for Part III, line 23. If Wilbert meets all of the other requirements, he is eligible for the American opportunity credit. 3. For at least one academic period beginning or treated as beginning (see next) in 2025, the student both: a. Was enrolled in a program that leads to a degree, certificate, or other recognized educational credential; and b. Carried at least one-half the normal full-time workload for his or her course of study. The standard for what is half of the normal full-time workload is determined by each eligible educational institution. However, the standard may not be lower than any of those established by the U.S. Department of Education under the Higher Education Act of 1965. For 2025, you must treat an academic period beginning in the first 3 months of 2026 as if it began in 2025 if qualified education expenses for the student were paid in 2025 for that academic period. See Prepaid Expenses, later.
+Example. You enroll on a full-time basis in a degree program for the 2026 spring semester, which begins in January 2026. You pay your tuition for the 2026 spring semester in December 2025. Because the tuition you paid in 2025 relates to an academic period that begins in the first 3 months of 2026, your eligibility to claim an American opportunity credit in 2025 is determined as if the 2026 spring semester began in 2025. Therefore, you satisfy this third requirement. 4. As of the end of 2025, the student had not been convicted of a federal or state felony for possessing or distributing a controlled substance. 5. Filers and students must have been issued a TIN by the due date of their 2025 return (including extensions).
+3
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 4 of 9, in reading order =====
+6. The student received Form 1098-T from the educational institution for 2025 or you followed the procedures under Form 1098-T requirement, earlier. 7. You must provide the educational institution’s employer identification number (EIN) on your Form 8863.
+Tip: If the requirements above aren’t met for any student, you cannot claim the American opportunity credit for that student. You may be able to claim the lifetime learning credit for part or all of that student’s qualified education expenses instead if certain requirements are met.
+Lifetime Learning Credit
+The lifetime learning credit equals 20% of adjusted qualified education expenses (defined later), up to a maximum of $10,000 of adjusted qualified education expenses per return. Therefore, the maximum lifetime learning credit you can claim on your return for the year is $2,000, regardless of the number of students for whom you paid qualified education expenses. The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).
+Caution: You cannot claim the lifetime learning credit for any student if you claim the American opportunity credit for that student for the same tax year.
+Qualified Education Expenses
+Generally, qualified education expenses are amounts paid in 2025 for tuition and fees required for the student’s enrollment or attendance at an eligible educational institution. It doesn’t matter whether the expenses were paid in cash, by check, by credit or debit card, or with borrowed funds.
+For course-related books, supplies, and equipment, only certain expenses qualify. • American opportunity credit: Qualified education expenses include amounts paid for tuition, fees, and course materials, which include books, supplies, and equipment needed for a course of study, whether or not the materials are purchased from the educational institution as a condition of enrollment or attendance. • Lifetime learning credit: Qualified education expenses include amounts paid for books, supplies, and equipment only if required to be paid to the institution as a condition of enrollment or attendance.
+Qualified education expenses include nonacademic fees, such as student activity fees, athletic fees, or other expenses unrelated to the academic course of instruction, only if the fee must be paid to the institution as a condition of enrollment or attendance. However, fees for personal expenses (described below) are never qualified education expenses.
+Qualified education expenses don’t include amounts paid for the following. • Personal expenses. This means room and board, insurance, medical expenses (including student health fees), transportation, and other similar personal, living, or family expenses.
+• Any course or other education involving sports, games, or hobbies, or any noncredit course, unless such course or other education is part of the student’s degree program or (for the lifetime learning credit only) helps the student acquire or improve job skills.
+You may receive Form 1098-T from the institution reporting payments received in 2025 (box 1). However, the amount in box 1 of Form 1098-T may be different from the amount you paid (or are treated as having paid). In completing Form 8863, use only the amounts you actually paid (plus any amounts you’re treated as having paid) in 2025 (reduced, as necessary, as described under Adjusted Qualified Education Expenses, later). See chapters 2 and 3 of Pub. 970 for more information on Form 1098-T.
+Qualified education expenses paid on behalf of the student by someone other than the student (such as a relative) are treated as paid by the student. Qualified education expenses paid (or treated as paid) by a student who is claimed as a dependent on your tax return are treated as paid by you.
+If you or the student takes a deduction for higher education expenses, such as on Schedule C (Form 1040), you cannot use those same expenses in your qualified education expenses when figuring your education credits.
+Caution: Any qualified expenses used to figure the education credits cannot be taken into account in determining the amount of a distribution from a Coverdell ESA or a qualified tuition program (section 529 plan) that is excluded from gross income. See Pub. 970, chapters 6 and 7, for more information.
+Prepaid Expenses
+Qualified education expenses paid in 2025 for an academic period that begins in the first 3 months of 2026 can be used in figuring an education credit for 2025 only. For example, if you pay $2,000 in December 2025 for qualified tuition for the 2026 winter quarter that begins in January 2026, you can use that $2,000 in figuring an education credit for 2025 only (if you meet all the other requirements).
+Caution: You cannot use any amount you paid in 2024 or 2026 to figure the qualified education expenses you use to figure your 2025 education credit(s).
+Adjusted Qualified Education Expenses
+For each student, reduce the qualified education expenses paid in 2025 by or on behalf of that student under the following rules. The result is the amount of adjusted qualified education expenses for each student.
+Tax-free educational assistance. For tax-free educational assistance received in 2025, reduce the qualified education expenses for each academic period by the amount of tax-free educational assistance allocable to that academic period. See Academic period, earlier. Tax-free educational assistance includes: 1. The tax-free part of any scholarship or fellowship grant (including Pell grants);
+4
+Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 9 of 9, in reading order =====
+Caution: You cannot claim the American opportunity credit and the lifetime learning credit for the same student in the same year. If you complete lines 27 through 30 for this student, don’t complete line 31.
+American Opportunity Credit
+Line 27
+Enter the student’s adjusted qualified education expenses for line 27. See Qualified Education Expenses, earlier. Use the Adjusted Qualified Education Expenses Worksheet, later, to figure each student’s adjusted qualified education expenses. Don’t enter more than $4,000. Enter the total of all amounts from all Parts III, line 30, on Part I, line 1.
+Lifetime Learning Credit
+Line 31
+Enter the student’s adjusted qualified education expenses on line 31. See Qualified Education Expenses, earlier. Use the Adjusted Qualified Education Expenses Worksheet next to figure each student’s adjusted qualified education expenses. Enter the total of all amounts from Part III, line 31, on Part II, line 10.
+Adjusted Qualified Education Expenses Worksheet
+See Qualified Education Expenses, earlier, before completing.
+Complete a separate worksheet for each student for each academic period beginning or treated as beginning (see below) in 2025 for which you paid (or are treated as having paid) qualified education expenses in 2025.
+1. Total qualified education expenses paid for or on behalf of the student in 2025 for the academic period . . . . . . . . . . .
+2. Less adjustments: a. Tax-free educational assistance received in 2025 allocable to the academic period . . . b. Tax-free educational assistance received in 2026 (and before you file your 2025 tax return) allocable to the academic period . . . c. Refunds of qualified education expenses paid in 2025 if the refund is received in 2025 or in 2026 before you file your 2025 tax return . . . . . . . . . . . .
+3. Total adjustments (add lines 2a, 2b, and 2c) . . . . . . . . . . . . . . . . . . . . . . . .
+4. Adjusted qualified education expenses. Subtract line 3 from line 1. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . .
+Caution: If you’re claiming an education credit for more than one student, complete a separate Part III for each student before returning to page 1 to complete Parts I and II.
+If any qualified education expenses for the student were paid in 2025 for an academic period beginning in the first 3 months of 2026, treat that academic period as if it began in 2025. See Student qualifications and Prepaid Expenses, earlier.
+9
+Instructions for Form 8863 (2025)
+
+
+===== f8863 (2025) page 1 of 2, as laid out =====
+       8863                                       Education Credits
+                                  (American Opportunity and Lifetime Learning Credits)
+                                                                                                                                 OMB No. 1545-0074
+
+
+                                                                                                                                  2025
+Form
+
+Department of the Treasury                             Attach to Form 1040 or 1040-SR.
+                                                                                                                                  Attachment
+Internal Revenue Service            Go to www.irs.gov/Form8863 for instructions and the latest information.                       Sequence No. 50
+Name(s) shown on return                                                                                               Your social security number
+
+
+
+Caution: Complete a separate Part III on page 2 for each student for whom you’re claiming either credit before you
+complete Parts I and II.
+ Part I        Refundable American Opportunity Credit
+  1     After completing Part III for each student, enter the total of all amounts from all Parts III, line 30   .    .      1
+  2     Enter $180,000 if married filing jointly; or $90,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                         2
+  3     Enter the amount from Form 1040 or 1040-SR, line 11b. But if you’re filing
+        Form 2555 or 4563, or you’re excluding income from Puerto Rico, see Pub.
+        970 for the amount to enter instead . . . . . . . . . . . . . .                         3
+  4     Subtract line 3 from line 2. If zero or less, stop; you can’t take any education
+        credit . . . . . . . . . . . . . . . . . . . . . . . .                                  4
+  5     Enter $20,000 if married filing jointly; or $10,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                          5
+  6     If line 4 is:
+        • Equal to or more than line 5, enter 1.000 on line 6; or
+        • Less than line 5, divide line 4 by line 5. Enter the result as a decimal (rounded to at least
+           three places).
+                                                                                                          }
+                                                                                                        . . .                6            .
+
+  7     Multiply line 1 by line 6. Caution: If you were under age 24 at the end of the year and meet the
+        conditions described in the instructions, you can’t take the refundable American opportunity credit;
+        skip line 8, enter the amount from line 7 on line 9, and check this box . . . . . . . . . .                          7
+  8     Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here and
+        on Form 1040 or 1040-SR, line 29. Then go to line 9 below. . . . . . . . . . . . . . .                               8
+ Part II       Nonrefundable Education Credits
+  9     Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet. See instructions .              9
+ 10     After completing Part III for each student, enter the total of all amounts from all Parts III, line 31. If
+        zero, skip lines 11 through 17, enter -0- on line 18, and go to line 19 . . . . . . . . . . .                       10
+ 11     Enter the smaller of line 10 or $10,000 . . . . . . . . . . . . . . . . . . . . .                                   11
+ 12     Multiply line 11 by 20% (0.20) . . . . . . . . . . . . . . . . . . . . . . . .                                      12
+ 13     Enter $180,000 if married filing jointly; or $90,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                       13
+ 14     Enter the amount from Form 1040 or 1040-SR, line 11b. But if you’re filing
+        Form 2555 or 4563, or you’re excluding income from Puerto Rico, see Pub.
+        970 for the amount to enter instead . . . . . . . . . . . . . .                      14
+ 15     Subtract line 14 from line 13. If zero or less, skip lines 16 and 17, enter -0- on
+        line 18, and go to line 19     . . . . . . . . . . . . . . . . .                     15
+ 16     Enter $20,000 if married filing jointly; or $10,000 if single, head of household,
+        or qualifying surviving spouse . . . . . . . . . . . . . . . .                       16
+ 17     If line 15 is:
+        • Equal to or more than line 16, enter 1.000 on line 17 and go to line 18; or
+        • Less than line 16, divide line 15 by line 16. Enter the result as a decimal (rounded to at
+           least three places).
+                                                                                                          }
+                                                                                                          . . .             17            .
+
+ 18     Multiply line 12 by line 17. Enter here and on line 1 of the Credit Limit Worksheet. See instructions .             18
+ 19     Nonrefundable education credits. Enter the amount from line 7 of the Credit Limit Worksheet (see
+        instructions) here and on Schedule 3 (Form 1040), line 3 . . . . . . . . . . . . . . .                              19
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 25379M                 Form 8863 (2025) Created 9/23/25
+
+
+===== f8863 (2025) page 2 of 2, as laid out =====
+Form 8863 (2025)                                                                                                                              Page 2
+Name(s) shown on return                                                                                              Your social security number
+
+
+
+Caution: Complete Part III for each student for whom you’re claiming either the American opportunity credit or lifetime
+learning credit. Use additional copies of page 2 as needed for each student.
+Part III      Student and Educational Institution Information (see instructions)
+ 20     Student name (as shown on page 1 of your tax return)                21     Student social security number (as shown on page 1 of
+                                                                                   your tax return)
+
+ 22     Educational institution information (see instructions)
+      a Name of first educational institution                                    b Name of second educational institution (if any)
+
+      (1) Address. Number and street (or P.O. box). City, town or                (1) Address. Number and street (or P.O. box). City, town or
+          post office, state, and ZIP code. If a foreign address, see                post office, state, and ZIP code. If a foreign address, see
+          instructions.                                                              instructions.
+
+
+
+      (2) Did the student receive Form 1098-T                                    (2) Did the student receive Form 1098-T
+                                                         Yes        No                                                             Yes             No
+          from this institution for 2025?                                            from this institution for 2025?
+      (3) Did the student receive Form 1098-T                                    (3) Did the student receive Form 1098-T
+          from this institution for 2024 with box       Yes       No                 from this institution for 2024 with box       Yes        No
+          7 checked?                                                                 7 checked?
+      (4) Enter the institution’s employer identification number (EIN)           (4) Enter the institution’s employer identification number (EIN)
+          if you’re claiming the American opportunity credit or if you               if you’re claiming the American opportunity credit or if you
+          checked “Yes” in (2) or (3). You can get the EIN from Form                 checked “Yes” in (2) or (3). You can get the EIN from Form
+          1098-T or from the institution.                                            1098-T or from the institution.
+                     –                                                                          –
+
+ 23     Has the American opportunity credit been claimed for this
+                                                                                  Yes—Stop!
+        student for any 4 prior tax years?                                                                            No—Go to line 24.
+                                                                                  Go to line 31 for this student.
+
+ 24     Was the student enrolled at least half-time for at least one
+        academic period that began or is treated as having begun
+        in 2025 at an eligible educational institution in a program                                                   No—Stop! Go to line 31
+        leading toward a postsecondary degree, certificate, or                    Yes—Go to line 25.
+                                                                                                                      for this student.
+        other recognized postsecondary educational credential?
+        See instructions.
+ 25     Did the student complete the first 4 years of postsecondary
+                                                                                  Yes—Stop!
+        education before 2025? See instructions.                                                                      No—Go to line 26.
+                                                                                  Go to line 31 for this student.
+
+ 26     Was the student convicted, before the end of 2025, of a
+                                                                                  Yes—Stop!                           No—Complete lines 27
+        felony for possession or distribution of a controlled
+                                                                                  Go to line 31 for this student.     through 30 for this student.
+        substance?
+
+Caution: You can’t take the American opportunity credit and the lifetime learning credit for the same student in the same
+year. If you complete lines 27 through 30 for this student, don’t complete line 31.
+        American Opportunity Credit
+ 27      Adjusted qualified education expenses (see instructions). Don’t enter more than $4,000 . . . .                    27
+ 28      Subtract $2,000 from line 27. If zero or less, enter -0- . . . . . . . . . . . . . . . .                          28
+ 29      Multiply line 28 by 25% (0.25) . . . . . . . . . . . . . . . . . . . . . . . .                                    29
+ 30      If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and
+         enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1   30
+        Lifetime Learning Credit
+ 31      Adjusted qualified education expenses (see instructions). Include the total of all amounts from all
+         Parts III, line 31, on Part II, line 10 . . . . . . . . . . . . . . . . . . . . . . .                             31
+                                                                                                                                   Form 8863 (2025)
+

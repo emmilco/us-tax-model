@@ -1,0 +1,66 @@
+```yaml
+lines:
+  - key: "community_property"
+    status: MATCH
+    reason: "The instructions say community property states include \"Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin.\" Pub. 555 ties community income to domicile. The input asks about living or domicile in those states, which fits."
+  - key: "spouse_cp_domicile"
+    status: MATCH
+    reason: "Pub. 555 says \"If you and your spouse (or your RDP) have different domiciles, check the laws of each.\" So asking separately whether the spouse lived or was domiciled in a community property state fits the text."
+  - key: "ask_spouse_cp_domicile"
+    status: MATCH
+    reason: "This gate asks only where a marriage is possible and excludes qualifying surviving spouse. That fits the text, because a qualifying surviving spouse's \"spouse died in 2023 or 2024 and you didn't remarry before the end of 2025,\" so there is no spouse in 2025."
+  - key: "spouse_cp_domicile_if_asked"
+    status: MATCH
+    reason: "This passes the spouse-domicile answer through where it is asked and is false otherwise. That is consistent with the gate."
+  - key: "cp_retirement"
+    status: MATCH
+    reason: "Pub. 555 says pensions and \"military retirement pay for services performed during marriage and domicile in a community property state is community income,\" even if the person now lives in a noncommunity property state. The input asks about that case."
+  - key: "cp_retirement_if_asked"
+    status: MATCH
+    reason: "This passes the retirement-pay answer through where a marriage is possible and the status is not qualifying surviving spouse, and is false otherwise. That is consistent with the gate."
+  - key: "cp_spouse_or_retirement"
+    status: MATCH
+    reason: "The result is true if the spouse had a community property domicile; otherwise it falls back to the retirement-pay answer. That computes the 'or' that the label states."
+  - key: "cp_any"
+    status: MATCH
+    reason: "The result is true if you lived or were domiciled in a community property state; otherwise it falls back to the spouse/retirement helper. That is the 'or' of the community property connections that Pub. 555 treats as giving rise to community income."
+  - key: "hoh_cp_married"
+    status: MATCH
+    reason: "This is true only when married at the end of 2025 and a community property connection exists. That fits Pub. 501's caution that, for someone considered married who lived in a community property state, \"special rules may apply ... See Pub. 555.\" The filing-status check is applied in hoh_community_property."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "This is limited to the head of household status, and the refusal names Form 8958 and Pub. 555 for the excluded community-income case. That is a narrowing the text supports."
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "The instructions say: \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.\" The refusals exclude Pub. 501's temporary-absence rule (\"reasonable to assume the absent person will return ... continue to keep up the home\") and community property returns, and they name those exclusions."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "This flags head of household checked when the unmarried-plus-Test 1/Test 2 condition is false, which follows the quoted rule. The hoh_missed refusal follows \"choose the one that will give you the lowest tax\" and Pub. 501's \"your tax rate will usually be lower than the rates for single.\""
+  - key: "cp_married"
+    status: MATCH
+    reason: "Pub. 501 says: \"If you were considered married for part of the year and lived in a community property state ... special rules may apply ... See Pub. 555.\" The input asks whether you were married during 2025 while domiciled in such a state."
+  - key: "cp_married_if_ever_married"
+    status: MATCH
+    reason: "This passes the input through where a marriage is possible and is false for a person never married. That is consistent, since someone never married cannot have been married in 2025."
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "This is true only when you lived in a community property state and cp_unmarried is true. That computes the conjunction in the label; the not-filing-jointly condition is applied in cp_marriage_ended."
+  - key: "cp_unmarried"
+    status: MATCH
+    reason: "This is false when married at the end of 2025 and otherwise takes the part-year community property marriage answer. That matches the label."
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "This is false for married filing jointly and otherwise takes cp_not_joint. That restricts the case to returns that are not joint, as the label states."
+  - key: "rdp_community_property"
+    status: MATCH
+    reason: "Pub. 555 says \"RDPs in Nevada, Washington, or California must generally follow state community property laws and report half the combined community income,\" and that RDPs file as single or head of household. The condition requires community property domicile and Nevada/Washington/California RDP status on a return that is not joint, which fits."
+  - key: "mfs_living"
+    status: MATCH
+    reason: "The categories match the tests in the text: \"lived apart from your spouse for the last 6 months of 2025,\" \"lived apart from your spouse for all of 2025,\" and \"lived with your spouse at any time in 2025.\" The absence rule matches \"Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home.\""
+  - key: "mfs_living_if_mfs"
+    status: MATCH
+    reason: "This is asked only on a married filing separately return, which is where the line 6d and social security worksheet lived-apart tests apply. The default of together_late means neither lived-apart test is met, consistent with those tests applying only to married filing separately."
+  - key: "mfs_community_property"
+    status: MATCH
+    reason: "This is limited to married filing separately with any community property connection. That fits \"Different rules apply to people in community property states; see Pub. 555\" in the married filing separately instructions."
+```

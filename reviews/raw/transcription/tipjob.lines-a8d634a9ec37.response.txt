@@ -1,0 +1,40 @@
+```yaml
+lines:
+  - id: tipjob.h_mixed
+    printed: "(helper)"
+    label: "Tips from this employer include amounts that are not qualified tips and that the worksheet cannot separate (work not on the list, service charges or automatic gratuities, negotiated or noncash tips, or unlawful work, mixed with tips from listed work)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [tipjob.listed, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [tipjob.other_work, {const: true}]}
+            - {op: test, eq: [tipjob.charged, {const: true}]}
+            - {op: test, eq: [tipjob.unlawful, {const: true}]}
+    note: "Open point: the IRS text says to leave out of column (b) tips from work not on the list, and tips that are not qualified (service charges, automatic gratuities, negotiated amounts, noncash items, and tips for unlawful services, prostitution or pornography). The supplied inputs give only one total per employer, so the qualified part cannot be separated from the rest. Choice: when the work is on the list but any of these situations applies, the tool refuses the entry rather than guessing the qualified part."
+  - id: tipjob.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: tipjob.amount
+    printed: "1(b)"
+    label: "Amount of qualified tips reported by this employer on Form W-2, or reported by you to this employer on Form(s) 4070"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [tipjob.listed, {const: true}]}
+          then: tipjob.tips
+        - guard: {op: test, eq: [tipjob.listed, {const: false}]}
+          then: tipjob.h_zero
+    refuses: [tipjob.h_mixed]
+    note: "Choice: when the work is not on the list of occupations that customarily and regularly received tips, no tips from this employer are qualified, so the line is zero. When the work is on the list and none of the excluding situations applies, the line uses the supplied tip amount (Form W-2 box 7, a box 14 amount, the employer's separate statement, or Forms 4070). The mixed case is refused through tipjob.h_mixed."
+  - id: tipjob.col_d
+    printed: "1(d)"
+    label: "Enter the greater of column (b) or column (c)"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [tipjob.amount, tipjob.col_c]}
+```

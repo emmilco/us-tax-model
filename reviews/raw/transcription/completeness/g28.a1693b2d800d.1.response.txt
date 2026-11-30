@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "g28.line1"
+    sentences:
+      - quote: "Include on the worksheet any gain (but not loss) from the sale or exchange of an interest in a partnership, S corporation, or trust held for more than 1 year and attributable to unrealized appreciation of collectibles."
+        page: "i1040sd p. 11"
+      - quote: "Also, attach the statement required under Regulations section 1.1(h)-1(e)."
+        page: "i1040sd p. 11"
+    why_uncovered: "Line 1 only totals collectibles gain or (loss) from items reported on Form 8949, Part II. Line 4 only totals collectibles gain reported to the filer on Form 1099-DIV, Form 2439 or a Schedule K-1. No line, question or refusal adds the look-through gain from selling a partnership, S corporation or trust interest that is attributable to collectibles. The selling interest is not itself a collectible, so a Part II sale of such an interest would be left out of the 28% gain. Nothing asks for or produces the Regulations section 1.1(h)-1(e) statement. No HANDLED ELSEWHERE refusal names the sale of a pass-through interest; the Schedule D refusal covers only additional source forms."
+    effect: "amount"
+```

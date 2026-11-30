@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "(screen) (ira.special)"
+    status: MATCH
+    reason: "The four special cases are each in the IRS text: item 5 (nonqualified deferred compensation), Pub. 590-A on non-tuition fellowship and stipend payments, item 9 (qualified reservist repayments), and Pub. 590-A on difficulty of care payments. Combining them with \"or\" correctly feeds the special-case refusal."
+  - key: "(screen) (ira.deferred_comp)"
+    status: MATCH
+    reason: "This follows item 5 of the line 20 instructions: income from a nonqualified deferred compensation plan or nongovernmental section 457 plan \"should be shown in (a) box 11 of your Form W-2, (b) box 12 of your Form W-2 with code Z, or (c) box 15 of Form 1099-MISC.\""
+  - key: "(screen) (ira.fellowship)"
+    status: MATCH
+    reason: "This matches Pub. 590-A: \"taxable non-tuition fellowship and stipend payments made to aid you in the pursuit of graduate or postdoctoral study\" that are \"not reported to you on Form W-2\" count as compensation."
+  - key: "(screen) (ira.reservist_repaid)"
+    status: UNCLEAR
+    reason: "The IRS text says only \"Don't include any repayments of qualified reservist distributions\" and refers to Pub. 590-A. Nothing in the pages given sets the repayment period or service window, so the text cannot confirm that limiting the question to service \"since the start of 2022\" catches every 2025 repayment."
+  - key: "(screen) (ira.care_payments)"
+    status: MATCH
+    reason: "This matches Pub. 590-A and the Form 8606 instructions: \"you may elect to increase the nondeductible IRA contribution limit by some or all of the amount of difficulty of care payments, which are a type of qualified foster care payment.\""
+  - key: "12a"
+    status: MATCH
+    reason: "The worksheet says \"On line 12a, enter the smallest of line 7a, 10, or 11a.\" The restatement takes the smaller of line 7 and line 10, then the smaller of that and line 11, for the taxpayer's column. A column with no contributions gives zero, as it would through line 11. The distribution and conversion case is excluded by a named refusal."
+  - key: "12b"
+    status: MATCH
+    reason: "The worksheet says \"On line 12b, enter the smallest of line 7b, 10, or 11b.\" The restatement applies the same smallest-of-three computation to the spouse's column. Excluded cases are covered by named refusals."
+```

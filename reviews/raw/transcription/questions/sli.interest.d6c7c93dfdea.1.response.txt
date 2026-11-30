@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer took out a loan years ago for a child whom the filer could not have claimed in the year the loan was taken out, but could have claimed in 2025 except that the child had gross income of at least the exemption amount, and must decide whether that interest counts."
+    source_text: "i1040gi p. 99: '3. Any person you could have claimed as a dependent for the year the loan was taken out except that: ...'"
+    why: "The question says 'a person you could have claimed as a dependent for that year' without naming the year, and the only year it names elsewhere is 2025, so a filer could read 'that year' as 2025. Under that reading the filer would include interest the text excludes, or leave out interest it includes, which changes line 1."
+    bound: ""

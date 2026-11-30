@@ -1,0 +1,55 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "IRS line 1 says to enter the smaller of Form 4797 line 22 or line 24 for the property, or go to line 4 if none; the restatement always enters div.screen $0 and does not exclude Form 4797 property."
+  - key: "2"
+    status: MISMATCH
+    reason: "IRS line 2 says 'Enter the amount from Form 4797, line 26g, for the property for which you made an entry on line 1'; the restatement always enters div.screen $0 and does not exclude Form 4797 property."
+  - key: "3"
+    status: MISMATCH
+    reason: "IRS line 3 says 'Subtract line 2 from line 1'; the restatement always enters div.screen $0, so it is wrong whenever line 1 or line 2 is nonzero."
+  - key: "4"
+    status: MISMATCH
+    reason: "IRS line 4 requires the total unrecaptured section 1250 gain included on line 26 or line 37 of Form(s) 6252 from installment sales; the restatement always enters div.screen $0 and does not exclude Form 6252 amounts."
+  - key: "5"
+    status: MISMATCH
+    reason: "IRS line 5 requires the total of any amounts reported on a Schedule K-1 from a partnership or S corporation as unrecaptured section 1250 gain; the restatement always enters div.screen $0 and does not exclude such K-1 amounts."
+  - key: "6"
+    status: MISMATCH
+    reason: "IRS line 6 says 'Add lines 3 through 5'; the restatement always enters div.screen $0, rather than adding lines 3 through 5."
+  - key: "7"
+    status: MISMATCH
+    reason: "IRS line 7 says 'Enter the smaller of line 6 or the gain from Form 4797, line 7'; the restatement always enters div.screen $0 and does not exclude Form 4797 gain."
+  - key: "8"
+    status: MISMATCH
+    reason: "IRS line 8 says 'Enter the amount, if any, from Form 4797, line 8'; the restatement always enters div.screen $0 and does not exclude Form 4797 line 8 amounts."
+  - key: "9"
+    status: MISMATCH
+    reason: "IRS line 9 says 'Subtract line 8 from line 7. If zero or less, enter -0-'; the restatement always enters div.screen $0, so it is wrong when lines 7 or 8 are nonzero."
+  - key: "10"
+    status: MISMATCH
+    reason: "IRS line 10 requires the amount of any gain from the sale or exchange of an interest in a partnership attributable to unrecaptured section 1250 gain; the restatement always enters div.screen $0 and does not exclude such gain."
+  - key: "12"
+    status: MISMATCH
+    reason: "IRS line 12 requires the total unrecaptured section 1250 gain from sales or other dispositions of section 1250 property held more than 1 year for which no Part I Form 4797 entry was made; the restatement always enters div.screen $0 and does not exclude such amounts."
+  - key: "16"
+    status: MISMATCH
+    reason: "IRS line 16 includes long-term capital loss carryovers from Schedule D line 14 and Schedule K-1 (Form 1041), box 11, code D; the restatement only uses Schedule D line 14, omitting the K-1 carryover."
+  - key: "11"
+    status: MISMATCH
+    reason: "IRS line 11 includes amounts reported as unrecaptured section 1250 gain on Schedule K-1, Form 1099-DIV, or Form 2439, or in connection with Form 1099-R; the restatement only uses Form 1099-DIV box 2b and omits the other sources."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 says 'Add lines 9 through 12'; the restatement adds lines 9, 10, 11, and 12, which is the same computation."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 calls for the total of lines 1 through 4 of the 28% Rate Gain Worksheet when section 1202 or collectibles gain applies, otherwise -0-; the restatement adds g28 lines 1 through 4, which yields that total, with zero if none apply."
+  - key: "15"
+    status: MATCH
+    reason: "IRS line 15 asks for the Schedule D line 7 loss if any, otherwise -0-; g28 line 6 has the same instruction, so using it matches."
+  - key: "17"
+    status: MATCH
+    reason: "IRS line 17 says to combine lines 14 through 16 and enter a loss as a positive amount, zero or gain as -0-; subtracting the combined lines from zero and flooring at -0- produces that result."
+  - key: "18"
+    status: MATCH
+    reason: "IRS line 18 says 'Subtract line 17 from line 13. If zero or less, enter -0-'; the restatement does exactly that."

@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer gives a single clothing or household item that is not in good used condition, claims more than $500 for it, and attaches a qualified appraisal and Form 8283; the question tells them to leave it out."
+    source_text: "i1040sca p. 11: \"A deduction for these contributions will be allowed only if the items are in good used condition or better. However, this rule doesn't apply to a contribution of any single item for which a deduction of more than $500 is claimed and for which you include a qualified appraisal and Form 8283 with your tax return.\"; i8283 p. 3: \"You must file Form 8283, Section B, if you are contributing a single article of clothing or household item that is not in good used condition or better and for which you are claiming a deduction of over $500.\""
+    why: "The question excludes every clothing or household item not in good used condition, with no exception for an appraised single item over $500. That allowed deduction is therefore dropped from gift.allowed and Schedule A line 12, and the item is missed by the Section B test."
+    bound: ""

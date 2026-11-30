@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A statutory employee (Form W-2 with the box 13 'Statutory employee' box checked) reports that income on this Schedule C, but the question only asks for gross receipts or sales and amounts on Forms 1099."
+    source_text: "i1040sc (2025) p. 5, Line 1, Statutory employees: \"Enter your statutory employee income from box 1 of Form W-2 on line 1 of Schedule C and check the box on that line.\""
+    why: "The wording names Forms 1099-NEC and 1099-K but never W-2 box 1 statutory employee wages, so an ordinary filer would not think of W-2 wages as 'gross receipts or sales' and could answer zero or leave them out. Line 1, and so line 3, would then be understated."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Spouses who elected qualified joint venture treatment each file a separate Schedule C, but the question asks for the gross receipts 'of this business', which a filer would answer with the whole business's receipts."
+    source_text: "i1040sc (2025) p. 3, Making the election: \"divide all items of income, gain, loss, deduction, and credit attributable to the business between you and your spouse based on your respective interests in the business... Enter your share of the applicable income, deduction, or (loss) on the appropriate lines of your separate Schedule C\""
+    why: "The question says \"Gross receipts or sales of this business for 2025\" with no limit to the filer's own share, so a qualified joint venture spouse would enter 100% of the receipts. Line 1 on each spouse's schedule must carry only that spouse's share, so the receipts would be overstated or counted twice."
+    bound: ""

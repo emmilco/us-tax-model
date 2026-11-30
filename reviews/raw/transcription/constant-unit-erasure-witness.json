@@ -1,0 +1,68 @@
+{
+  "project": [
+    {
+      "id": "unit_probe.months",
+      "printed": "(helper)",
+      "label": "Months",
+      "type": "Count",
+      "expr": {
+        "op": "input",
+        "source": "Months"
+      }
+    },
+    {
+      "id": "unit_probe.result",
+      "printed": "1",
+      "label": "More than six months",
+      "type": "Bool",
+      "expr": {
+        "op": "test",
+        "gt": [
+          "unit_probe.months",
+          {
+            "const": 6,
+            "type": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "second": [
+    {
+      "id": "unit_probe.months",
+      "printed": "(helper)",
+      "label": "Months",
+      "type": "Count",
+      "expr": {
+        "op": "input",
+        "source": "Months"
+      }
+    },
+    {
+      "id": "unit_probe.result",
+      "printed": "1",
+      "label": "More than six months",
+      "type": "Bool",
+      "expr": {
+        "op": "test",
+        "gt": [
+          "unit_probe.months",
+          {
+            "const": 6
+          }
+        ]
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "printed": "1",
+      "label": "More than six months",
+      "status": "AGREE",
+      "project": "{\"args\": [{\"const\": 6}, {\"input\": \"unit_probe.months\"}], \"test\": \"lt\"}",
+      "second": "{\"args\": [{\"const\": 6}, {\"input\": \"unit_probe.months\"}], \"test\": \"lt\"}",
+      "note": null
+    }
+  ],
+  "limitation": "The comparison erases the literal type. At runtime a Count compared with the default money literal is unknown, not the intended Boolean."
+}

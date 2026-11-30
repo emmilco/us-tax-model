@@ -1,0 +1,20 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only ABLE distribution came after the due date (including extensions) of the 2025 return answers YES to 'get money out of it in 2023 or later', but that distribution belongs on no line, so the tool's zero is correct."
+    irs_text: "f8880 p. 2, Line 4: \"Enter the total amount of distributions you ... received after 2022 and before the due date of your 2025 return (including extensions)\""
+    why: "The question has no end date ('2023 or later'), but the IRS window closes at the 2025 return's due date. A later distribution forces a YES and a refusal for an amount that is correctly zero."
+  - kind: "WIDE"
+    situation: "A beneficiary whose only ABLE activity was a rollover, such as a 529-to-ABLE rollover in or an ABLE-to-ABLE rollover or transfer out, answers YES to 'put money into it' or 'get money out of it'. These amounts are excluded from lines 1 and 4."
+    irs_text: "f8880 p. 1, line 1: \"ABLE account contributions by the designated beneficiary for 2025. Do not include rollover contributions\"; p. 2, Line 4: \"Don't include ... Distributions not taxable as the result of a rollover or a trustee-to-trustee transfer\""
+    why: "The question does not carve out rollovers or transfers, so the filer must answer YES and is refused. Yet the correct amount on both lines is zero, which the tool would compute."
+  - kind: "WIDE"
+    situation: "A beneficiary whose only ABLE withdrawal was a return of excess contributions (with allocable income) answers YES to 'get money out of it', although that distribution is excluded from line 4."
+    irs_text: "f8880 p. 2, Line 4: \"Don't include ... Distributions of excess contributions or deferrals (and income allocable to such contributions or deferrals)\""
+    why: "The question counts any money out, including amounts that line 4 excludes. This refuses a case where zero is correct."
+  - kind: "UNCLEAR"
+    situation: "An ABLE beneficiary whose account paid a provider directly for qualified disability expenses might answer NO to 'did you ... get money out of it', reasoning that the money went to the provider and not to them."
+    irs_text: "f8880 p. 2, Line 4: \"distributions you ... received ... from ... Traditional or Roth IRAs, or ABLE accounts\""
+    why: "'Get money out of it' can be read as the filer personally receiving cash. A distribution paid to a third party for the beneficiary is still a distribution, and if the filer answers NO it would wrongly be treated as zero on line 4."
+```

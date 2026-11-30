@@ -1,0 +1,151 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Matches the IRS line: enter the amount from Form 1040 line 11a."
+  - key: "2a"
+    status: MATCH
+    reason: "Within the no-excluded-income case, the IRS line is zero; the refusal names Puerto Rico excluded income."
+  - key: "2b"
+    status: MATCH
+    reason: "Within the supported case, Form 2555 amounts are excluded by the refusal, so zero matches."
+  - key: "2c"
+    status: MATCH
+    reason: "Within the supported case, Form 4563 amounts are excluded by the refusal, so zero matches."
+  - key: "2d"
+    status: MATCH
+    reason: "Matches the IRS line: add lines 2a through 2c."
+  - key: "3"
+    status: MATCH
+    reason: "Matches the IRS line: add lines 1 and 2d."
+  - key: "4"
+    status: MATCH
+    reason: "Matches the IRS line by counting dependents who meet the child tax credit conditions."
+  - key: "5"
+    status: MATCH
+    reason: "Matches line 4 times $2,200."
+  - key: "6"
+    status: MATCH
+    reason: "Matches the other-dependent count under the ODC conditions and excludes line 4 children."
+  - key: "7"
+    status: MATCH
+    reason: "Matches line 6 times $500."
+  - key: "8"
+    status: MATCH
+    reason: "Matches the IRS line: add lines 5 and 7."
+  - key: "9"
+    status: MATCH
+    reason: "Matches the filing-status thresholds: $400,000 for MFJ and $200,000 for all others."
+  - key: "10"
+    status: MATCH
+    reason: "Matches the IRS line by subtracting line 9 from line 3, flooring at zero, and rounding up to the next $1,000."
+  - key: "11"
+    status: MATCH
+    reason: "Matches the IRS line: multiply line 10 by 5%."
+  - key: "12"
+    status: MATCH
+    reason: "Matches the IRS line by subtracting line 11 from line 8 when line 8 exceeds line 11, otherwise zero."
+  - key: "(CLW A 1)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet A line 1: enter Form 1040 line 18."
+  - key: "(CLW A 2)"
+    status: MATCH
+    reason: "Matches the supported Schedule 3 lines; the refusal excludes the omitted Schedule 3 lines 6d, 6f, 6l, and 6m."
+  - key: "(CLW A 3)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet A line 3: subtract line 2 from line 1."
+  - key: "(CLW A 4)"
+    status: MATCH
+    reason: "Matches the worksheet by entering Credit Limit Worksheet B line 15 when Worksheet B is completed, otherwise zero; the refusal excludes the other Worksheet B credits."
+  - key: "(CLW A 5)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet A line 5: subtract line 4 from line 3."
+  - key: "13"
+    status: MATCH
+    reason: "Matches the IRS line: line 13 is Credit Limit Worksheet A line 5."
+  - key: "14"
+    status: MATCH
+    reason: "Matches the IRS line: enter the smaller of line 12 or line 13."
+  - key: "16a"
+    status: MATCH
+    reason: "Matches the IRS line: subtract line 14 from line 12, with zero floor."
+  - key: "16b"
+    status: MATCH
+    reason: "Matches line 4 times $1,700 using the qualifying-child amount."
+  - key: "17"
+    status: MATCH
+    reason: "Matches the IRS line: enter the smaller of line 16a or line 16b."
+  - key: "18a"
+    status: MISMATCH
+    reason: "The Earned Income Chart says a filer with net earnings from self-employment who uses either optional method enters the Earned Income Worksheet amount 'even if you are also taking the EIC,' and its Worksheet B branch is for filers who 'completed Worksheet B.' The restatement instead always uses Worksheet B line 4b whenever its self-employed helper is true."
+  - key: "18b"
+    status: MATCH
+    reason: "Within the supported case, nontaxable combat pay is refused, so zero matches."
+  - key: "19"
+    status: MATCH
+    reason: "Matches the IRS line by subtracting $2,500 from line 18a with a zero floor."
+  - key: "20"
+    status: MATCH
+    reason: "Matches the IRS line: multiply line 19 by 15%."
+  - key: "21"
+    status: MISMATCH
+    reason: "The Additional Medicare Tax and RRTA Tax Worksheet line 16 says 'Add lines 6, 7, 11, and 15' and enter on line 21. The restatement adds only worksheet lines 6 and 7, omitting Tier 1 RRTA lines 11 and 15, with no RRTA refusal."
+  - key: "22"
+    status: MATCH
+    reason: "Matches the supported Schedule 1 line 15 amount; the refusal excludes the Schedule 2 lines 5, 6, and 13 amounts."
+  - key: "23"
+    status: MATCH
+    reason: "Matches the IRS line: add lines 21 and 22."
+  - key: "24"
+    status: MATCH
+    reason: "Matches the Form 1040/1040-SR instruction: add Form 1040 line 27a and Schedule 3 line 11."
+  - key: "25"
+    status: MATCH
+    reason: "Matches the IRS line: subtract line 24 from line 23 with a zero floor."
+  - key: "26"
+    status: MATCH
+    reason: "Matches the IRS line: enter the larger of line 20 or line 25."
+  - key: "27"
+    status: MATCH
+    reason: "Matches the line 27 paths for fewer than three and three or more qualifying children; the refusal excludes the Puerto Rico Part II-B path."
+  - key: "(CLW B 1)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet B line 1: enter Schedule 8812 line 12."
+  - key: "(CLW B 2)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet B line 2, which is the same $1,700-per-child amount as Schedule 8812 line 16b."
+  - key: "(CLW B 3)"
+    status: MATCH
+    reason: "Matches Credit Limit Worksheet B line 3: enter the Earned Income Worksheet line 7 amount."
+  - key: "(CLW B 4)"
+    status: MATCH
+    reason: "Matches the IRS line by subtracting $2,500 from line 3 with a zero floor."
+  - key: "(CLW B 5)"
+    status: MATCH
+    reason: "Matches the IRS line: multiply line 4 by 15%."
+  - key: "(CLW B 7)"
+    status: MATCH
+    reason: "Matches the worksheet instruction that the line 7 amount is the same as the amount entered on Schedule 8812 line 21."
+  - key: "(CLW B 8)"
+    status: MATCH
+    reason: "Matches the Schedule 8812 line 22 total, which consists of Schedule 1 line 15 and Schedule 2 lines 5, 6, and 13."
+  - key: "(CLW B 9)"
+    status: MATCH
+    reason: "Matches the IRS line: add lines 7 and 8."
+  - key: "(CLW B 10)"
+    status: MATCH
+    reason: "Matches the Form 1040/1040-SR instruction: add Form 1040 line 27a and Schedule 3 line 11."
+  - key: "(CLW B 11)"
+    status: MATCH
+    reason: "Matches the line 6/line 11 logic for non-Puerto-Rico filers; the refusal excludes the Puerto Rico path."
+  - key: "(CLW B 12)"
+    status: MATCH
+    reason: "Matches the IRS line: enter the larger of line 5 or line 11."
+  - key: "(CLW B 13)"
+    status: MATCH
+    reason: "Matches the IRS line: enter the smaller of line 2 or line 12."
+  - key: "(CLW B 14)"
+    status: MATCH
+    reason: "Matches the IRS line: subtract line 13 from line 1 with a zero floor."
+  - key: "(CLW B 15)"
+    status: MATCH
+    reason: "Within the supported cases, only Schedule 3 line 5a remains because the refusal excludes the other Worksheet B credits."

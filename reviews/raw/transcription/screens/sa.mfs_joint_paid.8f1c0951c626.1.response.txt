@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A separate filer's home, owned with the spouse as tenants by the entirety, has a casualty loss from a federally declared disaster. Nothing was 'paid' from a joint account, so the filer answers NO and the tool takes the full loss."
+    irs_text: "p504 (2025) p. 5, Table 1: casualty loss ... 'on a home you own as tenants by the entirety' → 'half of the loss, subject to the deduction limits. Neither spouse may report the total casualty loss.'"
+    why: "The question asks only how amounts were paid and about a joint state return. A loss on jointly owned property involves no payment from an account, so the halving rule is never triggered."
+  - kind: "NARROW"
+    situation: "A separate filer in a community property state pays deductible expenses from community funds held in an account in the filer's name alone, and so truthfully answers NO."
+    irs_text: "p504 (2025) p. 5, Table 1: 'Caution: If you live in a community property state, these rules don't apply. See Community Property.'"
+    why: "Community funds are owned by both spouses no matter whose name is on the account. Because the wording turns on who holds the account, these shared-money payments are missed and the tool deducts the full amount."
+  - kind: "WIDE"
+    situation: "The filer files a joint state return but either deducts no state income tax (for example, elects general sales tax instead) or is jointly and individually liable for the state tax, so only the state tax the filer alone paid is deductible."
+    irs_text: "p504 (2025) p. 5, Table 1: 'file a joint state income tax return and you and your spouse are jointly and individually liable for the full amount of the state income tax' → 'the state income tax you alone paid during the year.'"
+    why: "The question 'or do the two of you file a joint 2025 state income tax return?' forces a YES even when no state income tax is deducted. It also forces YES when the rule matches the separate-return case the tool already handles: you deduct only what you alone paid, so no division is needed."
+  - kind: "UNCLEAR"
+    situation: "The filer paid a deductible expense (for example, property tax or mortgage interest on a tenants-by-the-entirety home) from a joint account, but contributed all of the money in it."
+    irs_text: "p504 (2025) p. 5, Table 1: medical expenses paid from a joint account → 'half of the total medical expenses ... unless you can show that you alone paid the expenses'; property tax / mortgage interest → 'the ... you alone paid.'"
+    why: "The help says 'On a separate return you deduct what you alone paid,' so a filer who can trace the funds may think the joint account is irrelevant and answer NO. Another filer reads the question literally and answers YES."
+```

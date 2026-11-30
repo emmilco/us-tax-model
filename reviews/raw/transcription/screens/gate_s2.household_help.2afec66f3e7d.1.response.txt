@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid an occasional babysitter or gardener small amounts in 2025: under $2,800 to any one worker, under $1,000 in every calendar quarter of 2024 and 2025, and no income tax withheld."
+    irs_text: "Household employment taxes. Attach Schedule H (f1040s2 2025, p.1, line 9)"
+    why: "The gate is answered yes, but the filer owes no household employment taxes, so line 9 stays zero. The gated threshold question catches this, so it costs only one extra question."
+```

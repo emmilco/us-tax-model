@@ -1,0 +1,13 @@
+claims:
+  - item: "f4952.line4d"
+    sentences:
+      - quote: "When figuring this amount, include capital gain distributions from mutual funds and capital loss carryovers."
+        page: "f4952 p. 3"
+    why_uncovered: "Line 4d is described only as net gain from investment-property dispositions 'including distributions'. No line, question or refusal brings capital loss carryovers into the line 4d figure. Without them, line 4d, and so lines 4e, 4f, 4h, 6, 7 and 8, can be overstated. No refusal stops a return that has a capital loss carryover."
+    effect: "amount"
+  - item: "f4952.line4g"
+    sentences:
+      - quote: "Once made, the election can be revoked only with IRS consent."
+        page: "f4952 p. 4"
+    why_uncovered: "The line 4g question covers making the election on a timely return or on an amended return under section 301.9100-2. It never asks whether an election made earlier is being lowered or removed, for example on an amended return. Nothing requires or confirms IRS consent before the elected amount is reduced, so the software could accept a revocation that isn't allowed and change the investment income and deduction."
+    effect: "amount"

@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer receives only exempt-interest dividends from a mutual fund or other regulated investment company reported in Form 1099-DIV box 12, with no Form 1099-INT box 8 or Form 1099-OID tax-exempt interest."
+    irs_text: "Also include on line 2a any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV." (i1040gi Instructions for Form 1040, p. 25, line 2a)
+    why: "The gate's help says exempt-interest dividends are asked with dividends, so a filer with only those dividends could truthfully answer no; the IRS text nonetheless puts that amount on line 2a."
+  - kind: "WIDE"
+    situation: "A filer receives tax-exempt interest that is entirely offset by amortized bond premium, so the net line 2a amount is zero."
+    irs_text: "if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year)." (i1040gi Instructions for Form 1040, p. 25, line 2a)
+    why: "The gate condition is true because tax-exempt interest was received, but the gated line is zero after netting the premium."

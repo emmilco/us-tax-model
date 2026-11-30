@@ -1,0 +1,185 @@
+```yaml
+lines:
+  - id: person.h_sc_net
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31 (this person's Schedules C)"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+  - id: person.h_box3
+    printed: "(helper)"
+    label: "Total social security wages (Form(s) W-2, box 3)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+  - id: person.h_box7
+    printed: "(helper)"
+    label: "Total social security tips (Form(s) W-2, box 7)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+  - id: person.h_ss_wages
+    printed: "(helper)"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) and railroad retirement (tier 1) compensation"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_box3, person.h_box7]}
+    refuses: [person.rrta]
+    note: "Railroad retirement (tier 1) compensation is part of Schedule SE line 8a; the tool does not compute it and refuses through person.rrta."
+  - id: person.h_tips_ss
+    printed: "(helper)"
+    label: "Unreported tips subject to social security tax from Form 4137, line 10"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137, field: f4137.line10}
+  - id: person.h_8919_ss
+    printed: "(helper)"
+    label: "Wages subject to social security tax from Form 8919, line 10"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8919, field: f8919.line10}
+  - id: person.h_se_line3
+    printed: "(helper)"
+    label: "Schedule SE, line 3: Combine lines 1a, 1b, and 2"
+    type: Dollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages, line8b: person.h_tips_ss, line8c: person.h_8919_ss}, line: line3}
+    refuses: [person.se_screen]
+  - id: person.se_line6
+    printed: "(helper)"
+    label: "Schedule SE, line 6: Add lines 4c and 5b"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages, line8b: person.h_tips_ss, line8c: person.h_8919_ss}, line: line6}
+    refuses: [person.se_screen]
+  - id: person.se_line12
+    printed: "(helper)"
+    label: "Schedule SE, line 12: Self-employment tax. Add lines 10 and 11"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages, line8b: person.h_tips_ss, line8c: person.h_8919_ss}, line: line12}
+    refuses: [person.se_screen]
+  - id: person.se_line13
+    printed: "(helper)"
+    label: "Schedule SE, line 13: Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.h_sc_net, line8a: person.h_ss_wages, line8b: person.h_tips_ss, line8c: person.h_8919_ss}, line: line13}
+    refuses: [person.se_screen]
+  - id: person.sep_s2
+    printed: "Step 2"
+    label: "Enter your deduction for self-employment tax from Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr: {op: copy, from: person.se_line13}
+    shown_when: person.sep_shown
+    note: "Schedule 1 line 15 combines both spouses on a joint return; this worksheet is per person, so the person's own Schedule SE line 13 (the amount entered on Schedule 1 line 15 for this person) is used. Shown with the rest of the worksheet (person.sep_shown)."
+  - id: person.eic_se
+    printed: "(helper)"
+    label: "EIC Worksheet B, line 1e: Schedule SE line 3 plus lines 4b and 5a, minus Schedule SE line 13"
+    type: Dollars
+    expr: {op: subtract, from: person.h_se_line3, take: person.se_line13}
+    note: "Lines 4b (optional methods) and 5a (church employee income) are outside scope (person.se_screen), so they are zero. When no Schedule SE is required, Worksheet B Part 2 uses Schedule C line 31, which equals SE line 3 here, and line 13 is then zero, so the same expression serves both parts."
+  - id: person.h_w2_box1
+    printed: "(helper)"
+    label: "Total amount from Form(s) W-2, box 1"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box1}
+  - id: person.h_4137_line4
+    printed: "(helper)"
+    label: "Form 4137, line 4 (unreported tips included on Form 1040, line 1c)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137, field: f4137.line4}
+  - id: person.h_1c
+    printed: "(helper)"
+    label: "Tip income not reported on line 1a (Form 4137 line 4 plus noncash tips)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_4137_line4, person.tips_noncash]}
+  - id: person.h_1d
+    printed: "(helper)"
+    label: "Medicaid waiver payments not reported on Form(s) W-2, box 1 (Form 1040, line 1d)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.mw_business, {const: true}]}
+          then: person.zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [person.mw_business, {const: false}]}
+              - {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.mw_not_box1
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [person.mw_business, {const: false}]}
+              - {op: test, eq: [person.mw_earned, {const: false}]}
+          then: person.mw_1099
+  - id: person.h_8919_wages
+    printed: "(helper)"
+    label: "Wages from Form 8919, line 6"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8919, field: f8919.line6}
+  - id: person.h_dis_pension
+    printed: "(helper)"
+    label: "Disability pensions shown on Form 1099-R received before minimum retirement age (part of line 1h)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: retirement
+      field: retirement.taxable
+      where: {op: test, eq: [retirement.dis_wages, {const: true}]}
+    note: "Read retirement.dis_wages as marking a disability pension reported as wages on line 1h, and retirement.taxable as its taxable amount."
+  - id: person.h_1z
+    printed: "(helper)"
+    label: "This person's part of Form 1040, line 1z (lines 1a, 1b, 1c, 1d, 1g and 1h)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_w2_box1, person.household_wages, person.h_1c, person.h_1d, person.h_8919_wages, person.strike, person.h_dis_pension]}
+    note: "Line 1e (taxable dependent care benefits, Form 2441 line 26) is a return-level amount that the catalog cannot attribute per person; it is left out. Line 1f and the line 1h excess deferrals are screened (scope.adoption_benefits, scope.excess_deferral). The nontaxable combat pay election is not made."
+  - id: person.dc_earned
+    printed: "(helper)"
+    label: "Form 2441 earned income (lines 4/5): line 1z amounts plus Schedule SE line 3 minus the Schedule 1 line 15 deduction"
+    type: Dollars
+    expr: {op: sum, of: [person.h_1z, person.eic_se]}
+    note: "Net earnings are SE line 3 minus this person's SE line 13 (Schedule 1 line 15), counted even below $400 and reduced by a net loss. Clergy and statutory-employee amounts are screened. Line 1e is not included (see person.h_1z); deemed student or disabled income is not computed here."
+  - id: person.dc_earned_b
+    printed: "(helper)"
+    label: "Form 2441 earned income for lines 18/19 (same as for the credit, but not including dependent care benefits shown on line 12)"
+    type: Dollars
+    expr: {op: copy, from: person.dc_earned}
+    note: "The pages do not determine a separate per-person amount. Because line 1e is already left out of person.dc_earned, that amount carries no line 12 benefits, so this line copies it."
+  - id: person.h_sep_ded
+    printed: "(helper)"
+    label: "SEP contributions deducted on Schedule 1, line 16 (actual contribution, not more than the maximum deductible contribution)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_contrib, person.sep_s21]}
+  - id: person.h_simple_total
+    printed: "(helper)"
+    label: "SIMPLE IRA contributions for yourself (salary reduction plus employer contributions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.simple_deferral, person.simple_employer]}
+  - id: person.h_line16
+    printed: "(helper)"
+    label: "This person's deduction on Schedule 1, line 16 (self-employed SEP, SIMPLE)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.plan, {const: "none"}]}
+          then: person.zero
+        - guard: {op: test, eq: [person.plan, {const: "sep"}]}
+          then: person.h_sep_ded
+        - guard: {op: test, eq: [person.plan, {const: "simple"}]}
+          then: person.h_simple_total
+    refuses: [person.plan_screen]
+    note: "SIMPLE contributions above the maximum deductible amount are screened by person.plan_screen, so the actual contributions are the deduction."
+  - id: person.h_ira_ded
+    printed: "(helper)"
+    label: "Deductions on Schedule 1, lines 15 and 16 for this person"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.se_line13, person.h_line16]}
+  - id: person.ira_se
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet line 9 (this person's part): net earnings from self-employment minus deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_se_line3, take: person.h_ira_ded}
+    note: "The text says only 'net earnings from self-employment'. This reads it as net profit, Schedule SE line 3, before the 92.35% factor. Businesses where personal services are not a material income-producing factor are screened at return level (ira.se_capital)."
+```

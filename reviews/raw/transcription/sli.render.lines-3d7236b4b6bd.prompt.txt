@@ -1,0 +1,313 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: sli
+Title: Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "1" (NonNegDollars): Enter the smaller of helper "Total interest you paid in 2025 on qualified student loans" or helper "Year parameter sli.max ($2,500)".
+    refusal: when sa.excluded_income is true, cannot complete Pub. 970 (student loan interest with Form 2555 or 4563, or excluded Puerto Rico income). Use Pub. 970 instead of the worksheet; it is outside this tool.
+- printed "8" (NonNegDollars): Choose — [helper "Is the amount on line 4 more than the amount on line 5?" = true → helper "Divide line 6 by $15,000 ($30,000 if married filing jointly), rounded to three places, not more than 1.000; multiply line 1 by the result"] [helper "Is the amount on line 4 more than the amount on line 5?" = false → helper "Year parameter sales.zero"]
+- printed "9" (NonNegDollars): Subtract line 8 from line 1. If zero or less, enter -0-.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- sli.qualified "Total interest you paid in 2025 on qualified student loans" (NonNegDollars): Subtract helper "Interest that is not counted (on loans that are not qualified student loans, and paid from tax-free earnings or repayment assistance)" from helper "Total interest paid in 2025 on student loans, asked only when interest was paid on a student loan (zero otherwise)". If zero or less, enter -0-.
+- sli.max "Year parameter sli.max ($2,500)" (NonNegDollars): Enter $2,500 (sli.max).
+- sa.excluded_income "Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or have income excluded as a bona fide resident of Puerto Rico?" (on sa) (Bool): Input — Do you (or, on a joint return, your spouse) file Form 2555 or Form 4563, or have income excluded as a bona fide resident of Puerto Rico?
+- sli.over "Is the amount on line 4 more than the amount on line 5?" (Bool): line 4 > line 5
+- sli.line8_figured "Divide line 6 by $15,000 ($30,000 if married filing jointly), rounded to three places, not more than 1.000; multiply line 1 by the result" (NonNegDollars): Divide line 6 by helper "$15,000 ($30,000 if married filing jointly)", rounded to 3 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply line 1 by the result.
+- sli.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- line 4 "Subtract line 3 from line 2" (a line of this form judged separately) (Dollars): Subtract line 3 from line 2.
+- line 5 "Enter the amount shown below for your filing status. Single, head of household, or qualifying surviving spouse—$85,000. Married filing jointly—$170,000" (a line of this form judged separately) (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Year parameter sli.base_other ($85,000)"] [f1040 line Filing Status = 'mfj' → helper "Year parameter sli.base_joint ($170,000)"] [f1040 line Filing Status = 'mfs' → helper "Year parameter sales.zero"] [f1040 line Filing Status = 'hoh' → helper "Year parameter sli.base_other ($85,000)"] [f1040 line Filing Status = 'qss' → helper "Year parameter sli.base_other ($85,000)"]
+- line 6 "Subtract line 5 from line 4" (a line of this form judged separately) (Dollars): Subtract line 5 from line 4.
+- sli.not_counted "Interest that is not counted (on loans that are not qualified student loans, and paid from tax-free earnings or repayment assistance)" (NonNegDollars): Add helper "The interest on loans that are not qualified student loans, asked only when there is such a loan (zero otherwise)" and helper "The interest paid from tax-free qualified tuition program earnings or loan repayment assistance, asked only when there is some (zero otherwise)".
+- sli.interest_if_any "Total interest paid in 2025 on student loans, asked only when interest was paid on a student loan (zero otherwise)" (NonNegDollars): Choose — [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = true → helper "Total interest you paid in 2025 on student loans"] [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = false → helper "Year parameter sales.zero"]
+- sli.divisor "$15,000 ($30,000 if married filing jointly)" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'mfj' → helper "Year parameter sli.divisor_joint ($30,000)"] [f1040 line Filing Status = 'mfs' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'hoh' → helper "Year parameter sli.divisor_other ($15,000)"] [f1040 line Filing Status = 'qss' → helper "Year parameter sli.divisor_other ($15,000)"]
+- sli.unqualified_if_some "The interest on loans that are not qualified student loans, asked only when there is such a loan (zero otherwise)" (NonNegDollars): Choose — [helper "Whether any of the interest was on a loan that is not a qualified student loan, asked only when interest was paid on a student loan (false otherwise)" = true → helper "The part of that interest paid on loans that are not qualified student loans"] [helper "Whether any of the interest was on a loan that is not a qualified student loan, asked only when interest was paid on a student loan (false otherwise)" = false → helper "Year parameter sales.zero"]
+- sli.assisted_if_some "The interest paid from tax-free qualified tuition program earnings or loan repayment assistance, asked only when there is some (zero otherwise)" (NonNegDollars): Choose — [helper "Whether any of the interest was paid from tax-free qualified tuition program earnings or through tax-free loan repayment assistance, asked only when interest was paid on a student loan (false otherwise)" = true → helper "The part of that interest paid from tax-free qualified tuition program earnings or through tax-free student loan repayment assistance"] [helper "Whether any of the interest was paid from tax-free qualified tuition program earnings or through tax-free loan repayment assistance, asked only when interest was paid on a student loan (false otherwise)" = false → helper "Year parameter sales.zero"]
+- sli.any "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" (Bool): Input — Did you (or, on a joint return, your spouse) pay interest on a student loan in 2025?
+- sli.interest "Total interest you paid in 2025 on student loans" (NonNegDollars): Input — How much interest did you (or, on a joint return, your spouse) pay on student loans in 2025? Each lender reports it in box 1 of Form 1098-E; add the forms together.
+- sli.divisor_other "Year parameter sli.divisor_other ($15,000)" (NonNegDollars): Enter $15,000 (sli.divisor_other).
+- sli.divisor_joint "Year parameter sli.divisor_joint ($30,000)" (NonNegDollars): Enter $30,000 (sli.divisor_joint).
+- sli.unqualified_any_if_any "Whether any of the interest was on a loan that is not a qualified student loan, asked only when interest was paid on a student loan (false otherwise)" (Bool): Choose — [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = true → helper "Any of that interest was on a loan that is not a qualified student loan"] [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = false → helper "Year parameter household.no (false)"]
+- sli.unqualified "The part of that interest paid on loans that are not qualified student loans" (NonNegDollars): Input — How much of the interest was on those loans?
+- sli.assisted_any_if_any "Whether any of the interest was paid from tax-free qualified tuition program earnings or through tax-free loan repayment assistance, asked only when interest was paid on a student loan (false otherwise)" (Bool): Choose — [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = true → helper "Any of that interest was paid from tax-free qualified tuition program earnings or through tax-free student loan repayment assistance"] [helper "You (or, on a joint return, your spouse) paid interest on a student loan in 2025" = false → helper "Year parameter household.no (false)"]
+- sli.assisted "The part of that interest paid from tax-free qualified tuition program earnings or through tax-free student loan repayment assistance" (NonNegDollars): Input — How much of the interest was paid that way?
+- sli.unqualified_any "Any of that interest was on a loan that is not a qualified student loan" (Bool): Input — Was any of those loans one of these?
+
+    - a loan from a relative, or from someone who borrowed the money from an employer's plan
+    - a loan used partly for something other than school costs
+    - a loan taken out for someone who was not you, your spouse or your dependent at the time
+- sli.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- sli.assisted_any "Any of that interest was paid from tax-free qualified tuition program earnings or through tax-free student loan repayment assistance" (Bool): Input — Was any of that interest paid for you (or, on a joint return, your spouse) by a loan repayment program for health workers, or with tax-free earnings of a 529 plan?
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 98 of 126, in reading order =====
+IRA Deduction Worksheet—Continued
+7.
+Multiply lines 6a and 6b by the percentage below that applies to you. If the result isn’t a multiple of $10, increase it to the next multiple of $10 (for example, increase $490.30 to $500). If the result is $200 or more, enter the result. But if it is less than $200, enter $200. • Single, head of household, or married filing separately, multiply by 70% (0.70) (or by 80% (0.80) in the column for the IRA of a person who is age 50 or older at the end of 2025). • Married filing jointly or qualifying surviving spouse, multiply by 35% (0.35) (or by 40% (0.40) in the column for the IRA of a person who is age 50 or older at the end of 2025). But if you checked “No” on either line 1a or 1b, then in the column for the IRA of the person who wasn’t covered by a retirement plan, multiply by 70% (0.70) (or by 80% (0.80) if age 50 or older at the end of 2025). Enter the total of your (and your spouse’s if filing jointly): • Wages, salaries, tips, etc. Generally, this is the amount reported in box 1 of Form W-2. Exceptions are explained earlier in these instructions for line 20. 8. • Alimony and separate maintenance payments reported on Schedule 1, line 2a. • Nontaxable combat pay. This amount should be reported in box 12 of Form W-2 with code Q or reported on Form 1040, line 1i. Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner. Generally, this is your (and your spouse’s if filing jointly) net earnings from self-employment if your personal services were a material income-producing factor, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-. For more details, see Pub. 590-A . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9. Add lines 8 and 9 . . . . . . . . . . . . . . . . . . . . . . . . . 10.
+7a.
+8.
+9.
+10.
+If married filing jointly and line 10 is less than $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025), stop here and use the worksheet in Pub. 590-A to figure your IRA deduction.
+!
+CAUTION
+Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025 to your IRA on line 11a and to your spouse’s IRA on line 11b . . . . . 11a. On line 12a, enter the smallest of line 7a, 10, or 11a. On line 12b, enter the smallest of line 7b, 10, or 11b. This is the most you can deduct. Add the amounts on lines 12a and 12b and enter the total on Schedule 1, line 20. Or, if you want, you can deduct a smaller amount and treat the rest as a nondeductible contribution (see Form 8606) . . . . . . . . . . . . . . . . . . . . . . . . . . 12a.
+11.
+12.
+surviving spouse; $200,000 if married filing jointly. Use lines 2 through 4 of the worksheet in these instructions to figure your modified AGI. • You, or your spouse if filing jointly, aren’t claimed as a dependent on someone else's (such as your parent’s) 2025 tax return.
+Line 21
+Student Loan Interest Deduction
+You can take this deduction only if all of the following apply. • You paid interest in 2025 on a qualified student loan (defined later). • Your filing status is any status except married filing separately. • Your modified adjusted gross income (AGI) is less than $100,000 if single, head of household, or qualifying
+Don’t include any amount paid from a distribution of earnings made from a qualified tuition program (QTP) after 2018 to the extent the earnings are treated as tax free because they were used to pay student loan interest.
+Your IRA
+Spouse’s IRA
+7b.
+11b.
+12b.
+Use the worksheet in these instructions to figure your student loan interest deduction. Exception. Use Pub. 970 instead of the worksheet in these instructions to figure your student loan interest deduction if you file Form 2555 or 4563, or you exclude income from sources within Puerto Rico. Qualified student loan. A qualified student loan is any loan you took out to pay the qualified higher education expenses for any of the following individuals who were eligible students. 1. Yourself or your spouse.
+98
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 99 of 126, as laid out =====
+Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+
+ Before you begin:                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                        write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                        Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet
+                                        instead of Pub. 970 to figure your deduction.
+  1.   Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don’t
+       enter more than $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+  2.   Enter the amount from Form 1040 or 1040-SR, line 9 . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+  3.   Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and
+       25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+  4.   Subtract line 3 from line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+  5.   Enter the amount shown below for your filing status.
+       • Single, head of household, or qualifying
+        surviving spouse—$85,000                                                                                       ...........
+                                                                                                                                               5.
+       • Married filing jointly—$170,000
+  6.   Is the amount on line 4 more than the amount on line 5?
+             No. Skip lines 6 and 7, enter -0- on line 8, and go to line 9.
+             Yes. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+  7.   Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at
+       least three places). If the result is 1.000 or more, enter 1.000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.                                 .
+  8.   Multiply line 1 by line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+  9.   Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on Schedule 1,
+       line 21.
+       Don’t include this amount in figuring any other deduction on your return (such as on Schedule A, C,
+       E, etc.) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+   2. Any person who was your de-                                   books and supplies. The expenses must                                      Line 24b
+pendent when the loan was taken out.                                be for education in a degree, certificate,
+                                                                    or similar program at an eligible educa-                                   Enter the deductible expenses related to
+   3. Any person you could have
+                                                                    tional institution. An eligible education-                                 income reported on line 8l from the rent-
+claimed as a dependent for the year the
+                                                                    al institution includes most colleges,                                     al of personal property you engaged in
+loan was taken out except that:
+                                                                    universities, and certain vocational                                       for profit but were not in the business of
+   a. The person filed a joint return;                                                                                                         renting such property.
+                                                                    schools. For details, see Pub. 970.
+   b. The person had gross income that
+                                                                                                                                               Line 24c
+was equal to or more than the exemption
+amount for that year or $5,200 for 2025;
+                                                                    Line 22
+                                                                    Line 22 has been reserved for future use.                                  Enter the nontaxable amount of the val-
+or                                                                                                                                             ue of Olympic and Paralympic medals
+   c. You, or your spouse if filing
+                                                                    Line 23
+                                                                                                                                               and USOC prize money reported on
+jointly, could be claimed as a dependent                                                                                                       line 8m.
+on someone else’s return.
+                                                                    Archer MSA Deduction
+   However, a loan isn’t a qualified stu-                                                                                                      Line 24d
+                                                                    See Form 8853.
+dent loan if (a) any of the proceeds were                                                                                                      Enter reforestation amortization and ex-
+used for other purposes, or (b) the loan
+                                                                    Lines 24a Through 24z                                                      penses (see the Instructions for Form
+was from either a related person or a                                                                                                          4562).
+person who borrowed the proceeds un-                                Line 24a
+der a qualified employer plan or a con-
+                                                                    Jury duty pay. Enter your jury duty                                        Line 24e
+tract purchased under such a plan. For
+                                                                    pay if you gave the pay to your employ-                                    Enter repayment of supplemental unem-
+details, see Pub. 970.
+                                                                    er because your employer paid your sal-                                    ployment benefits under the Trade Act
+Qualified higher education expenses.                                ary while you served on the jury.                                          of 1974 (see Pub. 525).
+Qualified higher education expenses
+generally include tuition, fees, room and
+board, and related expenses such as
+
+
+
+                                                                                                                                                                                       99
+
+
+===== f1040sa (2025; created 2025-11-20) page 1 of 1, as laid out =====
+SCHEDULE A                                                       Itemized Deductions                                                                      OMB No. 1545-0074
+(Form 1040)
+Department of the Treasury
+                                                             Attach to Form 1040 or 1040-SR.
+                                          Go to www.irs.gov/ScheduleA for instructions and the latest information.                                         2025
+                                                                                                                                                          Attachment
+Internal Revenue Service       Caution: If you are claiming a net qualified disaster loss on Form 4684, see the instructions for line 16.                 Sequence No. 07
+Name(s) shown on Form 1040 or 1040-SR                                                                                                              Your social security number
+
+
+Medical                     Caution: Do not include expenses reimbursed or paid by others.
+and                      1  Medical and dental expenses (see instructions) . . . . .                                   1
+Dental                   2  Enter amount from Form 1040 or 1040-SR,
+Expenses                    line 11b . . . . . . . . . . .                   2
+                         3  Multiply line 2 by 7.5% (0.075) . . . . . . . . . . .                                      3
+                         4  Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- .                    . .   .     .   .   .   .      4
+Taxes You                5  State and local taxes (SALT).
+Paid                      a State and local income taxes or general sales taxes. You may
+                            include either income taxes or general sales taxes on line 5a,
+                            but not both. If you elect to include general sales taxes instead
+                            of income taxes, check this box         . . . . . . . . .                                  5a
+                          b State and local real estate taxes (see instructions)      . . . .                          5b
+                          c State and local personal property taxes . . . . . . . .                                    5c
+                          d Add lines 5a through 5c . . . . . . . . . . . . .                                          5d
+                          e   Enter the smaller of line 5d or $40,000 ($20,000 if married filing
+                              separately). If Form 1040 or 1040-SR, line 11b is more than $500,000
+                              ($250,000 if married filing separately), or if you completed Form 2555,
+                              Form 4563, or excluded income from Puerto Rico, see instructions .                       5e
+                         6    Other taxes. List type and amount:
+
+                                                                                                                       6
+                         7     Add lines 5e and 6        .   .   .   .   .   .   .   .   .   .   .    .   .   .   .    . .   .     .   .   .   .      7
+Interest                 8  Home mortgage interest and points. If you didn’t use all of your
+You Paid                    home mortgage loan(s) to buy, build, or improve your home, see
+Caution: Your               instructions and check this box . . . . . . . . . .
+mortgage interest
+deduction may be          a Home mortgage interest and points reported to you on Form
+limited. See                1098. See instructions if limited . . . . . . . . . . .                                    8a
+instructions.
+                          b Home mortgage interest not reported to you on Form 1098. See
+                            instructions if limited. If paid to the person from whom you
+                            bought the home, see instructions and show that person’s
+                            name, identifying no., and address . . . . . . . . . .                                     8b
+
+
+
+                          c Points not reported to you on Form 1098. See instructions for
+                            special rules . . . . . . . . . . . . . . . . .                     8c
+                          d Reserved for future use . . . . . . . . . . . . .                   8d
+                          e Add lines 8a through 8c . . . . . . . . . . . . .                   8e
+                         9  Investment interest. Attach Form 4952 if required. See instructions  9
+                        10  Add lines 8e and 9 . . . . . . . . . . . . . . . . . .                                           .     .   .   .   .     10
+Gifts to                11    Gifts by cash or check. If you made any gift of $250 or more,
+Charity                       see instructions . . . . . . . . . . . . . . . .               11
+Caution: If you         12    Other than by cash or check. If you made any gift of $250 or
+made a gift and
+got a benefit for it,         more, see instructions. You must attach Form 8283 if over $500 12
+see instructions.       13    Carryover from prior year . . . . . . . . . . . . .            13
+                        14    Add lines 11 through 13 . . . . . . . . . . . . . . . .                                        .     .   .   .   .     14
+Casualty                15    Casualty and theft loss(es) from a federally declared disaster (other than net qualified
+and Theft                     disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See
+Losses                        instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                         15
+Other                   16    Other—from list in instructions. List type and amount:
+Itemized
+Deductions                                                                                                                                           16
+Total                   17    Add the amounts in the far right column for lines 4 through 16. Also, enter this amount
+Itemized                      on Form 1040 or 1040-SR, line 12e . . . . . . . . . . . . . . . . .                                                    17
+Deductions              18    If you elect to itemize deductions even though they are less than your standard
+                              deduction, check this box    . . . . . . . . . . . . . . . . . . .
+For Paperwork Reduction Act Notice, see the Instructions for Form 1040.                              Cat. No. 17145C             Schedule A (Form 1040) 2025 Created 11/20/25
+
+
+===== p4681 (2025) page 5 of 18, in reading order =====
+faculty and curriculum and normally has a regularly enrolled body of students in attendance at the place where it carries on its educational activities.
+Qualified lenders. These include the following.
+1. The United States, or an instrumentality or agency thereof.
+2. A state or territory of the United States; or the District of Columbia; or any political subdivision thereof.
+3. A public benefit corporation that is tax-exempt under section 501(c)(3); and that has assumed control of a state, county, or municipal hospital; and whose employees are considered public employees under state law.
+4. An educational organization described in section 170(b)(1)(A)(ii), if the loan is made:
+a. As part of an agreement with an entity described in (1), (2), or (3) under which the funds to make the loan were provided to the educational organization; or
+b. Under a program of the educational organization that is designed to encourage its students to serve in occupations with unmet needs or in areas with unmet needs where services provided by the students (or former students) are for or under the direction of a governmental unit or a tax-exempt section 501(c)(3) organization.
+Student loan repayment assistance. Student loan repayments made to you are tax free if you received them for any of the following. • The National Health Service Corps (NHSC) Loan Repayment Program. • A state education loan repayment program eligible for funds under the Public Health Service Act. • Any other state loan repayment or loan forgiveness program that is intended to provide for the increased availability of health services in underserved or health professional shortage areas (as determined by such state).
+You can’t deduct the interest you paid on a student loan to the extent payments were made through your participation in any of the above programs.
+!
+CAUTION
+Cancellation due to death or total and permanent disability of the student. If a student loan was discharged, the amount of the debt discharged on account of death or total and permanent disability of the student may be nontaxable. If the student loan is discharged after 2025, you will have to include your SSN on your tax return. The SSN must be valid for employment and must have been issued before the due date of the return.
+Special rule for student loan discharges for 2021 through 2025. The American Rescue Plan Act of 2021 modified the treatment of student loan forgiveness for discharges in 2021 through 2025. Generally, if you are responsible
+for making loan payments, and the loan is canceled or repaid by someone else, you must include the amount that was canceled or paid on your behalf in your gross income for tax purposes. However, in certain circumstances, you may be able to exclude this amount from gross income if the loan was one of the following. • A loan for postsecondary educational expenses. • A private education loan. • A loan from an educational organization described in section 170(b)(1)(A)(ii). • A loan from an organization exempt from tax under section 501(a) to refinance a student loan.
+Loan for postsecondary educational expenses. This is any loan provided expressly for postsecondary education, regardless of whether provided through the educational organization or directly to the borrower, if such loan was made, insured, or guaranteed by one of the following. • The United States, or an instrumentality or agency thereof. • A state or territory of the United States; or the District of Columbia; or any political subdivision thereof. • An eligible educational organization.
+Eligible educational organization. An eligible educational organization is generally any accredited public, nonprofit, or proprietary (privately owned profit-making) college, university, vocational school, or other postsecondary educational organization. Also, the organization must be eligible to participate in a student aid program administered by the U.S. Department of Education. An eligible educational organization also includes certain educational organizations located outside the United States that are eligible to participate in a student aid program administered by the U.S. Department of Education.
+The educational organization should
+be able to tell you if it is an eligible edu-
+TIP
+cational organization.
+Private education loan. A private education loan is a loan provided by a private educational lender that: • Is not made, insured, or guaranteed under Title IV of the Higher Education Act of 1965; and • Is issued expressly for postsecondary educational expenses to a borrower, regardless of whether the loan is provided through the educational organization that the student attends or directly to the borrower from the private educational lender. A private education loan does not include an extension of credit under an open end consumer credit plan, a reverse mortgage transaction, a residential mortgage transaction, or any other loan that is secured by real property or a dwelling.
+Private educational lender. A private educational lender is one of the following. • A financial institution that solicits, makes, or extends private education loans. • A federal credit union that solicits, makes, or extends private education loans.
+• Any other person engaged in the business
+of soliciting, making, or extending private education loans.
+The cancellation of your loan won’t qualify for tax-free treatment if it is canceled because of services you performed for the private educational lender that made the loan or other organization that provided the funds.
+!
+CAUTION
+Loan from an educational organization described in section 170(b)(1)(A)(ii). This is any loan made by the organization if the loan is made: • As part of an agreement with an entity described earlier under which the funds to make the loan were provided to the educational organization; or • Under a program of the educational organization that is designed to encourage its students to serve in occupations with unmet needs or in areas with unmet needs where the services provided by the students (or former students) are for or under the direction of a governmental unit or a tax-exempt section 501(c)(3) organization.
+Educational organization described in section 170(b)(1)(A)(ii). This is an educational organization that maintains a regular faculty and curriculum and normally has a regularly enrolled body of students in attendance at the place where it carries on its educational activities.
+The cancellation of your loan won’t qualify for tax-free treatment if it was made by an educational organization, a tax-exempt section 501(c)(3) organization, or a private education lender (as defined in section 140(a)(7) of the Truth in Lending Act) and was canceled because of the services you performed for either such organization or private education lender. See Exception, later.
+!
+CAUTION
+Section 501(c)(3) organization. This is any corporation, community chest, fund, or foundation organized and operated exclusively for one or more of the following purposes. • Charitable. • Religious. • Educational. • Scientific. • Literary. • Testing for public safety. • Fostering national or international amateur sports competition (but only if none of its activities involve providing athletic facilities or equipment). • The prevention of cruelty to children or animals.
+Exception. In most cases, the cancellation of a student loan made by an educational organization because of services you performed for that organization or another organization that provided the funds for the loan must be included in gross income on your tax return.
+Refinanced loan. If you refinanced a student loan with another loan from an eligible educational organization or a tax-exempt organization, that loan may also be considered as made by a qualified lender. The refinanced loan is considered made by a qualified lender if it’s
+Publication 4681 (2025)
+5
+

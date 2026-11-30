@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is married filing separately meets all three tests to be treated as unmarried but leaves line A unchecked, for example because they claim only the exclusion and no credit, so the tool asks for the spouse's earnings even though line 19 should hold the filer's own earnings."
+    irs_text: "i2441 p. 5, Line 19: \"Are you considered unmarried under that rule? Yes. Enter your earned income (from line 18) on line 19.\" p. 2, Line A: \"If your filing status is married filing separately and you meet the requirements to claim the credit ... you must check the box on line A.\""
+    why: "Line A is tied to claiming the credit, while the line 19 rule depends only on being treated as unmarried. The computed condition can therefore hold when the IRS text gives the spouse's earnings and the spouse's student or disabled status no role. This is the cheap direction: it asks extra questions and drops no amount."
+  - kind: "WIDE"
+    situation: "On a separate return, the spouse was enrolled full time for fewer than 5 months, or was not a student or disabled at all; the deemed-income question is still reached, and the spouse's earnings question is reached for every such filer."
+    irs_text: "i2441 p. 4: \"Your spouse was a full-time student if they were enrolled as a full-time student at a school for some part of each of 5 calendar months during 2025.\""
+    why: "The gate covers every separate filer who is not treated as unmarried, which is the whole group the line 19 'No' branch applies to, plus a few cases where these lines have no effect. That leans to yes, as gates are meant to."

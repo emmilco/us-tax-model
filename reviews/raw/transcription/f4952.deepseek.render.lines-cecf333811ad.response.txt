@@ -1,0 +1,10 @@
+lines:
+  - key: "4g"
+    status: MATCH
+    reason: "IRS line 4g asks for the amount from lines 4b and 4e elected into investment income, and the instructions give the same timely-filed or amended-return election timing and section 301.9100-2 statement."
+  - key: "4h"
+    status: MATCH
+    reason: "IRS line 4h says to add lines 4c, 4f, and 4g; the helper equals the validated line 4g amount when line 4g is entered and zero otherwise, which is equivalent within the supported cases."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 says to enter the smaller of line 3 or line 6; the restatement computes that when the form is used, and its zero result when the form is not used matches because line 3 is then zero."

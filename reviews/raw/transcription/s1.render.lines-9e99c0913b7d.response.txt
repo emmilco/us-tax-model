@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "8g"
+    status: MATCH
+    reason: "Pub. 525 says to report the Alaska Permanent Fund dividend 'on Schedule 1 (Form 1040), line 8g' and not to 'reduce the amount on line 8g by the energy relief payment portion.' Leaving out a child's dividend agrees with the Form 8814 instructions, under which a child's Alaska dividends are the child's income or go on line 8z through Form 8814."
+  - key: "8i"
+    status: MATCH
+    reason: "The instructions say 'Enter prizes and awards but see the instructions for line 8m.' The helper's exclusions all have support in the text given: gambling winnings go to line 8b, employer awards are wages, a refused prize is left out, section 74(b) transfers are excluded, and business prizes go on Schedule C line 6. Valuing goods at FMV and counting prize points when paid or made available both follow Pub. 525."
+  - key: "8r"
+    status: MISMATCH
+    reason: "The helper always adds any part that is payment for required teaching, research or other services. Pub. 525 says otherwise: 'You don't have to include in income the part of any scholarship or fellowship that represents payment for teaching, research, or other services if you receive the amount under: The National Health Services Corps Scholarship Program, The Armed Forces Health Professions Scholarship and Financial Assistance Program, or a comprehensive student work-learning-service program... operated by a work college.' There is no refusal for these exceptions, so the program would overstate line 8r for those recipients."
+  - key: "8c"
+    status: MATCH
+    reason: "The instruction is 'Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C,' and Pub. 4681 sends taxable nonbusiness canceled debt to line 8c. Within the supported cases (fully taxable nonbusiness debt), the helper follows the text. Counting a joint debt once and counting a debt in the year it is actually discharged agree with Pub. 4681 and the Form 1099-C instructions. The refusal names what is excluded: exceptions and exclusions, business or farm debt, foreclosures, deductible interest, nonrecourse debt and debt owed jointly with others."
+```

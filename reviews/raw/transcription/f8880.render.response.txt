@@ -1,0 +1,64 @@
+lines:
+  - key: "1(a)"
+    status: MATCH
+    reason: "Sums your traditional and Roth IRA contributions for 2025, excluding rollovers, as line 1 says. ABLE contributions are refused and named, as are excess or recharacterized IRA contributions."
+  - key: "1(b)"
+    status: MATCH
+    reason: "Same as 1(a) for your spouse's entries. The instruction 'Complete column (b) only if you're filing a joint return' is respected because spouse entries apply only on a joint return."
+  - key: "2(a)"
+    status: MATCH
+    reason: "Counts box 12 elective deferrals and designated Roth contributions, voluntary employee contributions (not section 414(h)(2) amounts), and self-employed SIMPLE salary reduction contributions, per the line 2 instructions. 501(c)(18)(D) contributions, USERRA make-up amounts and excess deferrals are refused and named."
+  - key: "2(b)"
+    status: MATCH
+    reason: "Same computation as 2(a) for your spouse's entries."
+  - key: "3(a)"
+    status: MATCH
+    reason: "'Add lines 1 and 2' for column (a)."
+  - key: "3(b)"
+    status: MATCH
+    reason: "'Add lines 1 and 2' for column (b)."
+  - key: "4(a)"
+    status: MATCH
+    reason: "Counts distributions received after 2022 and before the due date: 2025 Forms 1099-R less rollovers and the excluded kinds (military, 404(k), nonspouse inherited IRA), plus joint-year amounts in both columns and your own non-joint-year amounts. This follows 'If married filing jointly, include both spouses' amounts in both columns' and the stated exception. Roth conversions, plan loans, excess and returned contributions, and ABLE distributions are refused."
+  - key: "4(b)"
+    status: MATCH
+    reason: "On a joint return, column (b) gets the shared amounts plus your spouse's own non-joint-year distributions, matching the instruction example ($7,000 in column (b)). The column is zero otherwise, per 'Complete column (b) only if you're filing a joint return.'"
+  - key: "5(a)"
+    status: MATCH
+    reason: "'Subtract line 4 from line 3. If zero or less, enter -0-.'"
+  - key: "5(b)"
+    status: MATCH
+    reason: "'Subtract line 4 from line 3. If zero or less, enter -0-.'"
+  - key: "6(a)"
+    status: MATCH
+    reason: "'Enter the smaller of line 5 or $2,000.' Zero applies where the contributing person was born after January 1, 2008, is claimed as a dependent, or was a student, per the Caution that such a person cannot take the credit."
+  - key: "6(b)"
+    status: MATCH
+    reason: "Same as 6(a) for your spouse's column."
+  - key: "7"
+    status: MATCH
+    reason: "'Add the amounts on line 6.'"
+  - key: "8"
+    status: MATCH
+    reason: "Enters Form 1040 line 11a only when line 7 is not zero ('If zero, stop'). Filers with Form 2555, Form 4563 or a Puerto Rico exclusion, who must refigure line 8 under Pub. 590-A, are refused."
+  - key: "9"
+    status: MATCH
+    reason: "Looks up the decimal amount from the table using line 8 ('Over... But not over') and the filing-status column, where Single, MFS and QSS share a column."
+  - key: "10"
+    status: MATCH
+    reason: "'Multiply line 7 by line 9,' reached only when line 9 is not zero ('If line 9 is zero, stop')."
+  - key: "(CLW 1)"
+    status: MATCH
+    reason: "'Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18.'"
+  - key: "(CLW 2)"
+    status: MISMATCH
+    reason: "The worksheet says 'Enter the total of your credits from Schedule 3, lines 1 through 3, 6d, and 6l', but the restatement adds only lines 1, 2 and 3. It omits 6d (credit for the elderly or the disabled) and 6l, and no refusal names them."
+  - key: "(CLW 3)"
+    status: MATCH
+    reason: "'Subtract line 2 from line 1.' When the result is zero or less, the credit is not taken; line 12's gate handles that case."
+  - key: "11"
+    status: MATCH
+    reason: "'Enter the amount from the Credit Limit Worksheet' (its line 3)."
+  - key: "12"
+    status: MATCH
+    reason: "'Enter the smaller of line 10 or line 11,' when line 8 is within the limit, Credit Limit Worksheet line 3 is positive and line 7 is positive. In every other case the IRS text says the credit cannot be taken."

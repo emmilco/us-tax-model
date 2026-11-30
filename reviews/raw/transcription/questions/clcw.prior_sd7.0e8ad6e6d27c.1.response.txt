@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who filed jointly for 2024 and files separately for 2025 would truthfully enter line 7 of the joint 2024 Schedule D, which includes the spouse's short-term gains and losses."
+    source_text: "i1040sd p. 10: \"If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss.\" Question: \"The amount on line 7 of your 2024 Schedule D (net short-term capital gain or loss)\""
+    why: "The question and its help ask for the joint return's line 7 as printed and never limit it to the filer's own share. A loss that belongs to the other spouse therefore flows into worksheet lines 5 and 10 and into the carryover the filer claims."
+    bound: ""
+```

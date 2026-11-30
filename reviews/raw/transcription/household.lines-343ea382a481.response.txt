@@ -1,0 +1,65 @@
+lines:
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Check the \"Head of household\" box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [household.married_dec31, {const: true}]}
+            - {op: test, eq: [household.considered_unmarried, {const: false}]}
+        - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+    note: "The source does not say which head of household requirements this result covers. This line covers only the marital-status requirement. It is true when the filer was married at the end of 2025 and is not considered unmarried. It is also true when the filer's spouse died in 2025, because Pub. 501 says the filer is then considered married for the whole year. The cost-of-keeping-up-a-home test and the qualifying-person tests (Test 1 and Test 2) are per-dependent conditions, carried in dependent.hoh_test1 and dependent.hoh_test2. They are not repeated here. For Test 1, the parent's home is not the filer's own home, so household.home_cost would be the wrong test there."
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "If you were considered married for part of the year and lived in a community property state, special rules may apply in determining your income and expenses. See Pub. 555."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+        - {op: test, eq: [household.cp_married, {const: true}]}
+    note: "This is read as: married for part of 2025 while domiciled in a community property state, with the marriage ended before year end. The test follows the conditions under which household.cp_married is asked."
+  - id: household.rdp_community_property
+    printed: "(helper)"
+    label: "A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555."
+    type: Bool
+    expr: {op: test, eq: [household.rdp, {const: true}]}
+  - id: household.mfs_apart_all_year
+    printed: "(helper)"
+    label: "If you are married filing separately and you lived apart from your spouse for all of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.mfs_living, {const: "apart_all_year"}]}
+  - id: household.mfs_apart_last6
+    printed: "(helper)"
+    label: "You lived apart from your spouse for the last 6 months of 2025 (married, filing a separate return)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.mfs_living, {const: "apart_last6"}]}
+            - {op: test, eq: [household.mfs_living, {const: "apart_all_year"}]}
+    note: "Living apart for all of 2025 also means living apart for the last 6 months, so both mfs_living values count. Only married filing separately is covered here, because household.mfs_living is asked only for that status."
+  - id: household.mfs_community_property
+    printed: "(helper)"
+    label: "If you live in a community property state and file separately, your income may be considered separate income or community income for income tax purposes. See Pub. 555."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.community_property, {const: true}]}
+            - {op: test, eq: [household.spouse_cp_domicile, {const: true}]}
+    note: "Pub. 555 says that if you and your spouse have different domiciles, you check the laws of each. So the spouse's community property domicile also counts. The result is limited to married filing separately. The other ways a married person can file separately (head of household while considered unmarried) are not covered by this result."

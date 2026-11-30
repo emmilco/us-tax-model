@@ -1,0 +1,19 @@
+lines:
+  - id: f8960.line9b
+    printed: "9b"
+    label: "State, local, and foreign income tax (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8960.allocated_taxes}
+    note: >-
+      Open: the i8960 text has line 9b include the portion, allocated to NII by any reasonable
+      method, of state, local and foreign income taxes, state, local and foreign real property
+      taxes, and state and local personal property taxes. It also says the Schedule A limits may
+      apply and that no foreign income tax may be deducted if a credit was taken for any of it.
+      The text gives no single allocation formula, and the closed interface supplies the
+      allocated, deductible amount as f8960.allocated_taxes. Chosen: line 9b copies that input.
+      Any limitation or allocation is applied by the filer when supplying it.
+      Foreign income or real property taxes deducted rather than credited are not named in the
+      input's wording. They are not separately computed here, since the tool claims foreign tax
+      only as a credit and treats a foreign tax deduction as outside scope on Schedule A.
+      The supplied text does not tie the refund screening (f8960.refund) to line 9b, so it is
+      not listed under refuses here.

@@ -1,0 +1,54 @@
+```yaml
+lines:
+  - id: refund.h_uses_worksheet
+    printed: "(helper)"
+    label: "Refund received for which you itemized deductions on 2024 Schedule A and deducted state and local income taxes, not general sales taxes. The worksheet applies; otherwise none of the refund is taxable."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [refund.any, {const: true}]}
+        - {op: test, eq: [refund.itemized, {const: true}]}
+        - {op: test, eq: [refund.sales, {const: false}]}
+    note: "Schedule 1 line 1 TIP: none of the refund is taxable if, in the year you paid the tax, you didn't itemize or elected to deduct general sales taxes. The worksheet is used only otherwise."
+
+  - id: refund.line1
+    printed: "1"
+    label: "Enter the income tax refund from Form(s) 1099-G (or similar statement). But don't enter more than the amount of your state and local income taxes shown on your 2024 Schedule A, line 5d"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [refund.received, refund.line5d_prior_year]
+    refuses: [refund.box8, refund.other_year, refund.paid_other_time, refund.exc_tax, refund.exc_who]
+    shown_when: refund.h_uses_worksheet
+    note: "Open point: the cap is worded 'state and local income taxes shown on your 2024 Schedule A, line 5d'. Line 5d is the total of 5a to 5c, and the interface supplies only that total (refund.line5d_prior_year), so it is used as the cap. Refusals: refund.box8 covers trade or business refunds (reported on Schedule C or F). refund.other_year, refund.paid_other_time, refund.exc_tax and refund.exc_who cover the Exception items (Pub. 525 instead of this worksheet). Exception item 2, a non-income-tax refund such as a sales or real property tax refund, has no screening input in the interface and is not encoded."
+
+  - id: refund.has
+    printed: "(helper)"
+    label: "You received a refund, credit, or offset of state or local income taxes in 2025"
+    type: Bool
+    expr:
+      op: test
+      eq: [refund.any, {const: true}]
+    note: "Read as whether a 2025 state or local income tax refund, credit or offset was received (Schedule 1, line 1 instructions). This is the answer to refund.any."
+
+  - id: refund.h_zero
+    printed: "(helper)"
+    label: "None of your refund is taxable"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "No refund-specific zero parameter is supplied, so the zero-valued money parameter sales.zero is used."
+
+  - id: refund.taxable
+    printed: "(helper)"
+    label: "Taxable part of your refund (Schedule 1, line 1)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [refund.h_uses_worksheet, {const: true}]}
+          then: refund.line9
+        - guard: {op: test, eq: [refund.h_uses_worksheet, {const: false}]}
+          then: refund.h_zero
+    note: "Line 9 is entered on Schedule 1, line 1 when the worksheet applies. Without a refund, or when 2024 deductions were not itemized or sales taxes were deducted, none of the refund is taxable (zero). The STOPs at lines 3 and 8 are left to lines 3, 8 and 9, which are transcribed separately."
+```

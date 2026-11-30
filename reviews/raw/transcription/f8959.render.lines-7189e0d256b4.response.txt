@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The instructions say to 'Enter unreported tips from line 6 of Form 4137' and, on a joint return, to 'also include the amount from line 6 of your spouse's Form 4137.' The restatement sums each person's Form 4137 line 6 (line 4 minus line 5) and uses zero for a person with no Form 4137 tips. The territory wage-statement refusal only narrows the supported cases."
+  - key: "3"
+    status: MATCH
+    reason: "The instructions say to 'Enter wages from line 6 of Form 8919' and, on a joint return, to include the spouse's line 6. Form 8919 line 6 combines column (f) for lines 1 through 5. The restatement sums each person's column (f) firm wages and uses zero for a person with no such firm."
+  - key: "4"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 3,' and the restatement adds line 1, line 2 and line 3."
+```

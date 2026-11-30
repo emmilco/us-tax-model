@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "4"
+    who: "A partner whose Schedule K-1 (Form 1065), often a substitute form from a large or tiered partnership, shows only \"STMT\" or \"See attached\" in box 5. The interest amount appears only on the attached supplemental statement, for example because it is broken out by source or includes clean renewable energy bond credit interest."
+    why_no: "The question asks whether box 5 itself \"show[s] an amount\". The box holds a reference, not a number, so a literal reader answers no and never opens the statement."
+    line: "k1p.box5_if_any"
+    irs_text: "i1065sk1 (2025) p. 15, Box 5: \"Report interest income on Form 1040 or 1040-SR, line 2b. If the amount of interest income included in box 5 includes interest from the credit for holders of clean renewable energy bonds, the partnership will attach a statement to Schedule K-1 showing your share\""
+    severity: "medium"
+    fix: "Ask: \"Does box 5 (interest income) show an amount, or does it refer to an attached statement (for example 'STMT' or 'See attached')? If it refers to a statement, use the box 5 interest total from that statement.\""
+  - kind: "UNCLEAR"
+    pattern: "other"
+    who: "A partner whose K-1 is a substitute or software-generated form that does not follow the official box layout or numbering. Interest income appears under a label such as \"Interest\" or \"Portfolio income – interest\" rather than in a box numbered 5."
+    why_no: "The filer looks for a box numbered 5, does not find one with an amount, and answers no."
+    line: "k1p.box5_if_any"
+    irs_text: "i1065sk1 (2025) p. 15, Portfolio Income: \"Portfolio income or loss (shown in boxes 5 through 9b ...) ... Portfolio income includes income ... from interest\"; Box 5: \"Report interest income on Form 1040 or 1040-SR, line 2b.\""
+    severity: "low"
+    fix: "Add help text: \"Box 5 is the interest income line. On a substitute K-1 it may be labeled 'Interest income' rather than numbered; answer yes if any interest income is shown on the K-1 or its statements.\""
+```

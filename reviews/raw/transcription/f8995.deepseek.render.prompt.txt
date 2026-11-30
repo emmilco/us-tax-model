@@ -1,0 +1,329 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8995
+Title: Form 8995 — Qualified Business Income Deduction Simplified Computation
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "2" (Dollars): Add person.qbi over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- printed "3" (Dollars): Subtract qbi line 3 from qbi helper "Year parameter sales.zero".
+- printed "4" (NonNegDollars): Subtract qbi helper "Year parameter sales.zero" from helper "Combine lines 2 and 3". If zero or less, enter -0-.
+- printed "5" (NonNegDollars): Multiply line 4 by 1/5 (qbi.rate).
+- printed "7" (NonNegDollars): Enter the amount from qbi helper "Year parameter sales.zero".
+- printed "16" (Dollars): Choose — [helper "Lines 2 and 3 combine to less than zero" = true → helper "Combine lines 2 and 3"] [helper "Lines 2 and 3 combine to less than zero" = false → qbi helper "Year parameter sales.zero"]
+- printed "17" (NonNegDollars): Enter the amount from qbi helper "Year parameter sales.zero".
+- printed "6" (NonNegDollars): Enter the amount from qbi helper "Amount from qbi.dividends".
+- printed "8" (NonNegDollars): Enter the amount from line 6.
+- printed "9" (NonNegDollars): Multiply line 8 by 1/5 (qbi.rate).
+- printed "10" (NonNegDollars): Add line 5 and line 9.
+- printed "11" (NonNegDollars): Enter the amount from qbi helper "Taxable income before the QBI deduction; Form 1040 line 11a minus lines 12e and 13b, floored at zero".
+- printed "12" (NonNegDollars): Enter the amount from qbi helper "Add sd.net_gain, f1040.line3a".
+- printed "13" (NonNegDollars): Subtract line 12 from line 11. If zero or less, enter -0-.
+- printed "14" (NonNegDollars): Multiply line 13 by 1/5 (qbi.rate).
+- printed "15" (NonNegDollars): Enter the smaller of line 10 or line 14.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+- person.qbi "Qualified business income or loss of this person's businesses" (on person) (Dollars): Add sc.qbi over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- qbi.zero "Year parameter sales.zero" (on qbi) (NonNegDollars): Enter $0 (sales.zero).
+- f8995.line4_sum "Combine lines 2 and 3" (Dollars): Add line 2 and line 3.
+- f8995.loss "Lines 2 and 3 combine to less than zero" (Bool): helper "Combine lines 2 and 3" < $0 (sales.zero)
+- qbi.eligible "Amount from qbi.dividends" (on qbi) (NonNegDollars): Enter the amount from helper "Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements".
+    refusal: when qbi.unsupported is true, cannot complete Forms 8995 / 8995-A business or PTP path. Only section 199A dividend income without loss carryovers is supported.
+- qbi.taxable_before "Taxable income before the QBI deduction; Form 1040 line 11a minus lines 12e and 13b, floored at zero" (on qbi) (NonNegDollars): Subtract helper "Form 1040 lines 12e and 13b, the deductions taken before the QBI deduction" from sa helper "Form 1040 line 11b adjusted gross income". If zero or less, enter -0-.
+- qbi.net_capital_gain "Add sd.net_gain, f1040.line3a" (on qbi) (NonNegDollars): Add sd helper "Nonnegative net capital gain for QDCGT" and f1040 line 3a.
+- sc line 1(c) "Qualified business income or (loss) of this business" (on sc) (Dollars): Subtract helper "Deductions attributable to this business: self-employment tax, retirement plan and health insurance (Form 7206 for this business)" from helper "The amount for Schedule 1, line 3 and Schedule SE, line 2".
+- qbi.dividends "Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements" (on qbi) (NonNegDollars): Input — Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements
+- qbi.unsupported "Do you have any of these: qualified business income or loss, or PTP income or loss, other than section 199A dividends and the Schedule C businesses entered in this tool; a prior-year REIT or PTP loss carryforward, or losses or deductions suspended in an earlier year by another provision and allowed this year; or are you a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?" (on qbi) (Bool): Input — Do you have any of these: qualified business income or loss, or PTP income or loss, other than section 199A dividends and the Schedule C businesses entered in this tool; a prior-year REIT or PTP loss carryforward, or losses or deductions suspended in an earlier year by another provision and allowed this year; or are you a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?
+- qbi.deductions_before "Form 1040 lines 12e and 13b, the deductions taken before the QBI deduction" (on qbi) (NonNegDollars): Add sa helper "Deduction selected for Form 1040 line 12e" and f1040 line 13b.
+- sa.agi "Form 1040 line 11b adjusted gross income" (on sa) (Dollars): Enter the amount from f1040 line 11b.
+- sd.net_gain "Nonnegative net capital gain for QDCGT" (on sd) (NonNegDollars): Subtract $0 from helper "Smaller of Schedule D lines 15 and 16". If zero or less, enter -0-.
+- sc.qbi_ded "Deductions attributable to this business: self-employment tax, retirement plan and health insurance (Form 7206 for this business)" (on sc) (NonNegDollars): Add helper "Deductible part of self-employment tax attributable to this business", helper "SEP or SIMPLE deduction attributable to this business", and line 14 (sc.f7206_line14).
+- sc.result "The amount for Schedule 1, line 3 and Schedule SE, line 2" (on sc) (Dollars): Choose — [helper "Line 31 is a loss" = false → line 31] [helper "Line 31 is a loss" = true → helper "The loss on line 31 when all investment is at risk"]
+- sa.deduction "Deduction selected for Form 1040 line 12e" (on sa) (NonNegDollars): Choose — [helper "Itemize if elected, required, or itemized total exceeds standard" = true → line 17] [helper "Itemize if elected, required, or itemized total exceeds standard" = false → helper "Standard deduction, zero when MFS spouse itemizes"]
+- sd.net_gain_raw "Smaller of Schedule D lines 15 and 16" (on sd) (Dollars): Enter the smaller of line 15 or line 16.
+- sc.qbi_se "Deductible part of self-employment tax attributable to this business" (on sc) (NonNegDollars): Choose — [helper "This business has a net profit" = true → helper "This person's deductible part of self-employment tax attributable to this business (by share of net profits)"] [helper "This business has a net profit" = false → helper "Zero"]
+- sc.qbi_plan "SEP or SIMPLE deduction attributable to this business" (on sc) (NonNegDollars): Choose — [helper "This business has a net profit" = true → helper "This person's SEP or SIMPLE deduction attributable to this business (by share of net profits)"] [helper "This business has a net profit" = false → helper "Zero"]
+- sc.loss "Line 31 is a loss" (on sc) (Bool): line 31 < helper "Zero"
+- sc.loss_allowed "The loss on line 31 when all investment is at risk" (on sc) (Dollars): Enter the amount from line 31.
+    refusal: when sc.not_at_risk is true, cannot complete Form 6198 (At-Risk Limitations). A loss with amounts not at risk is outside this tool.
+- sa.itemizes "Itemize if elected, required, or itemized total exceeds standard" (on sa) (Bool): (helper "Elect to itemize even if the standard deduction is larger?" = true or helper "MFS with spouse itemizing" = true or line 17 > helper "Standard deduction, zero when MFS spouse itemizes")
+- sa.standard "Standard deduction, zero when MFS spouse itemizes" (on sa) (NonNegDollars): Choose — [helper "MFS with spouse itemizing" = true → helper "Year parameter sales.zero"] [helper "MFS with spouse itemizing" = false → helper "Add sa.standardbase, sa.extra_age65, sa.extra_blind"]
+    refusal: when sa.dependent is true, cannot complete Standard Deduction Worksheet for Dependents / dual-status rules. Dependent and dual-status standard deductions are outside this resident nondependent slice.
+    refusal: when sa.mfs_spouse_extra is true, cannot complete Standard Deduction Chart spouse boxes on a separate return. Checking age or blindness boxes for your spouse on a married filing separately return is outside this tool.
+- sc.qbi_has "This business has a net profit" (on sc) (Bool): helper "Net profit of this business (zero for a loss)" > helper "Zero"
+- sc.qbi_se_pos "This person's deductible part of self-employment tax attributable to this business (by share of net profits)" (on sc) (NonNegDollars): Divide helper "Net profit of this business (zero for a loss)" by person helper "Total of all net profits of this person's businesses (losses not included)", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply person helper "Schedule SE line 13 (deduction for one-half of self-employment tax) for this person" by the result.
+- sc.zero "Zero" (on sc) (NonNegDollars): Enter $0 (sales.zero).
+- sc.qbi_plan_pos "This person's SEP or SIMPLE deduction attributable to this business (by share of net profits)" (on sc) (NonNegDollars): Divide helper "Net profit of this business (zero for a loss)" by person helper "Total of all net profits of this person's businesses (losses not included)", rounded to 6 decimal places; if the result is 1 or more, use 1 (and 0 if it is less than 0). Multiply person helper "Schedule 1 line 16 for this person" by the result.
+- sc.not_at_risk "Some investment is not at risk (box 32b)" (on sc) (Bool): line 32 = false
+- sa.elect_itemize "Elect to itemize even if the standard deduction is larger?" (on sa) (Bool): Input — Elect to itemize even if the standard deduction is larger?
+- sa.mfs_spouse_itemizes "MFS with spouse itemizing" (on sa) (Bool): helper "Married filing separately" = true and helper "Married filing separately with a spouse who itemizes?" = true
+- sa.zero "Year parameter sales.zero" (on sa) (NonNegDollars): Enter $0 (sales.zero).
+- sa.standardraw "Add sa.standardbase, sa.extra_age65, sa.extra_blind" (on sa) (NonNegDollars): Add helper "Year parameter sa.standard_base", helper "Additional standard deduction for each box checked for age", and helper "Additional standard deduction for each box checked for blindness".
+- sa.dependent "Can someone claim you or your spouse as a dependent for 2025, or are you a dual-status alien? (Answer no if the person who could claim you is not required to file and does not file, or files only to claim a refund of withheld or estimated tax.)" (on sa) (Bool): Input — Can someone claim you or your spouse as a dependent for 2025, or are you a dual-status alien? (Answer no if the person who could claim you is not required to file and does not file, or files only to claim a refund of withheld or estimated tax.)
+- sa.mfs_spouse_extra "Married filing separately and claiming age or blindness boxes for your spouse" (on sa) (Bool): f1040 line Filing Status = 'mfs' and helper "Married filing separately and claiming age or blindness boxes for your spouse (who had no income, isn't filing a return and can't be claimed as a dependent)?" = true
+- sc.profit_pos "Net profit of this business (zero for a loss)" (on sc) (NonNegDollars): Subtract helper "Zero" from helper "The amount for Schedule 1, line 3 and Schedule SE, line 2". If zero or less, enter -0-.
+- person.positive_profits "Total of all net profits of this person's businesses (losses not included)" (on person) (NonNegDollars): Add sc.profit_pos over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person.se_line13 "Schedule SE line 13 (deduction for one-half of self-employment tax) for this person" (on person) (NonNegDollars): Choose — [helper "This person has at least one Schedule C" = true → "line13" of Schedule SE (Form 1040) — Self-Employment Tax, one per person with line2 = helper "Schedule SE line 2 for this person" and line8a = line wages] [helper "This person has at least one Schedule C" = false → line zero]
+    refusal: when person.se_rrta is true, cannot complete Schedule SE with railroad retirement (tier 1) compensation. Schedule SE line 8a adds railroad retirement (tier 1) compensation to the social security wages, and this tool does not take railroad compensation. Prepare Schedule SE with the railroad retirement instructions.
+- person.s16 "Schedule 1 line 16 for this person" (on person) (NonNegDollars): Choose — [helper "This person has at least one Schedule C" = true → helper "Self-employed SEP or SIMPLE deduction for this person"] [helper "This person has at least one Schedule C" = false → line zero]
+- sa.mfs "Married filing separately" (on sa) (Bool): f1040 line Filing Status = 'mfs'
+- sa.spouse_itemizes "Married filing separately with a spouse who itemizes?" (on sa) (Bool): Input — Married filing separately with a spouse who itemizes?
+- sa.standardbase "Year parameter sa.standard_base" (on sa) (NonNegDollars): Enter single $15,750; mfj $31,500; mfs $15,750; hoh $23,625; qss $31,500 (sa.standard_base).
+- sa.extra_age65 "Additional standard deduction for each box checked for age" (on sa) (NonNegDollars): Multiply helper "Year parameter sa.standard_extra" by the number on helper "Number of boxes checked for born before January 2, 1961 (you, and your spouse if filing jointly), not counting a person who died in 2025 before reaching 65".
+- sa.extra_blind "Additional standard deduction for each box checked for blindness" (on sa) (NonNegDollars): Multiply helper "Year parameter sa.standard_extra" by the number on helper "Number of boxes checked for blindness (you, and your spouse if filing jointly)".
+- sa.spouse_extra "Married filing separately and claiming age or blindness boxes for your spouse (who had no income, isn't filing a return and can't be claimed as a dependent)?" (on sa) (Bool): Input — Married filing separately and claiming age or blindness boxes for your spouse (who had no income, isn't filing a return and can't be claimed as a dependent)?
+- sc.profit_pos "Net profit of this business (zero for a loss)" (on sc) (NonNegDollars): Subtract helper "Zero" from helper "The amount for Schedule 1, line 3 and Schedule SE, line 2". If zero or less, enter -0-.
+- person.has_sc "This person has at least one Schedule C" (on person) (Bool): helper "Number of Schedules C for this person" > 0 (a count)
+- person.se_line2 "Schedule SE line 2 for this person" (on person) (Dollars): Enter the amount from helper "This person's Schedule C net profit or loss (all businesses)".
+    refusal: when person.se_screened is true, cannot complete Schedule SE items outside this tool (church employee income, clergy, Forms 4361 and 4029, partnership and other self-employment income, farm income, optional methods, chapter 11, community income, exempt income, Forms 4137 and 8919). These self-employment tax items are outside this tool.
+- person.se_rrta "Self-employment and railroad retirement compensation together" (on person) (Bool): helper "Number of this person's Schedules C while this person has railroad retirement compensation" > 0 (a count)
+- se line 2 "Net profit or (loss) from Schedule C, line 31" (on se) (Dollars): Input — Bound by the calling line (this person's Schedule C results).
+- se line 8a "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) and railroad retirement (tier 1) compensation" (on se) (NonNegDollars): Input — Bound by the calling line (this person's Forms W-2, boxes 3 and 7; railroad retirement compensation is refused, person.se_rrta).
+- zero "Zero" (on se) (NonNegDollars): Enter $0 (sales.zero).
+- se line 3 "Combine lines 1a, 1b, and 2" (on se) (Dollars): Enter the amount from line 2.
+- positive "Line 3 is more than zero" (on se) (Bool): line 3 > $0 (sales.zero)
+- rate9235 "92.35%" (on se) (Rate): Enter 9235/10000 (se.rate_9235).
+- line3pos "Line 3 when more than zero" (on se) (NonNegDollars): Subtract helper "Zero" from line 3. If zero or less, enter -0-.
+- line4a_pos "Line 3 times 92.35%" (on se) (NonNegDollars): Multiply helper "Line 3 when more than zero" by helper "92.35%".
+- se line 4a "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3" (on se) (Dollars): Choose — [helper "Line 3 is more than zero" = true → helper "Line 3 times 92.35%"] [helper "Line 3 is more than zero" = false → line 3]
+- se line 4b "If you elect one or both of the optional methods, enter the total of lines 15 and 17" (on se) (NonNegDollars): Enter the amount from helper "Zero".
+- line4c_sum "Combine lines 4a and 4b" (on se) (Dollars): Add line 4a and line 4b.
+- floor "$400" (on se) (NonNegDollars): Enter $400 (se.floor).
+- owes "Line 4c is $400 or more" (on se) (Bool): helper "Combine lines 4a and 4b" ≥ helper "$400"
+- line4c_owes "Line 4c when $400 or more" (on se) (NonNegDollars): Subtract helper "Zero" from helper "Combine lines 4a and 4b". If zero or less, enter -0-.
+- se line 4c "Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax" (on se) (NonNegDollars): Choose — [helper "Line 4c is $400 or more" = true → helper "Line 4c when $400 or more"] [helper "Line 4c is $400 or more" = false → helper "Zero"]
+- se line 5b "Multiply line 5a by 92.35% (0.9235)" (on se) (NonNegDollars): Enter the amount from helper "Zero".
+- se line 6 "Add lines 4c and 5b" (on se) (NonNegDollars): Add line 4c and line 5b.
+- se line 7 "Maximum amount of combined wages and self-employment earnings subject to social security tax for 2025" (on se) (NonNegDollars): Enter $176,100 (se.wage_base).
+- se line 8d "Add lines 8a, 8b, and 8c" (on se) (NonNegDollars): Enter the amount from line 8a.
+- se line 9 "Subtract line 8d from line 7. If zero or less, enter -0-" (on se) (NonNegDollars): Subtract line 8d from line 7. If zero or less, enter -0-.
+- ss_base "The smaller of line 6 or line 9" (on se) (NonNegDollars): Enter the smaller of line 6 or line 9.
+- rate124 "12.4%" (on se) (Rate): Enter 124/1000 (se.rate_124).
+- se line 10 "Multiply the smaller of line 6 or line 9 by 12.4% (0.124)" (on se) (NonNegDollars): Multiply helper "The smaller of line 6 or line 9" by helper "12.4%".
+- rate029 "2.9%" (on se) (Rate): Enter 29/1000 (se.rate_029).
+- se line 11 "Multiply line 6 by 2.9% (0.029)" (on se) (NonNegDollars): Multiply line 6 by helper "2.9%".
+- se line 12 "Self-employment tax. Add lines 10 and 11" (on se) (NonNegDollars): Add line 10 and line 11.
+- rate50 "50%" (on se) (Rate): Enter 50% (0.50) (se.rate_50).
+- se line 13 "Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50)" (on se) (NonNegDollars): Multiply line 12 by helper "50%".
+- person.plan_deduction "Self-employed SEP or SIMPLE deduction for this person" (on person) (NonNegDollars): Choose — [helper "Retirement plan of this self-employed person" = 'none' → line zero] [helper "Retirement plan of this self-employed person" = 'sep' → helper "SEP deduction for yourself"] [helper "Retirement plan of this self-employed person" = 'simple' → helper "SIMPLE deduction for yourself"]
+- sa.extra "Year parameter sa.standard_extra" (on sa) (NonNegDollars): Enter single $2,000; mfj $1,600; mfs $1,600; hoh $2,000; qss $1,600 (sa.standard_extra).
+- sa.boxes_age65 "Number of boxes checked for born before January 2, 1961 (you, and your spouse if filing jointly), not counting a person who died in 2025 before reaching 65" (on sa) (Count): Add person.one over every confirmed person entry for which helper "Were you born before January 2, 1961?" = true and helper "Is this the final return of a person born between January 2, 1960, and January 1, 1961, who died in 2025 before reaching age 65?" = false, within the current person when parent-bound. An unanswered roster is unknown.
+- sa.boxes_blind "Number of boxes checked for blindness (you, and your spouse if filing jointly)" (on sa) (Count): Add person.one over every confirmed person entry for which helper "Are you blind under the standard-deduction instructions?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- person.sc_count "Number of Schedules C for this person" (on person) (Count): Add sc.one over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person.sc_total "This person's Schedule C net profit or loss (all businesses)" (on person) (Dollars): Add sc.result over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person.se_screened "This person's self-employment tax is outside this tool" (on person) (Bool): column (screen) (person.se_screen) = true
+- person.sc_rrta_count "Number of this person's Schedules C while this person has railroad retirement compensation" (on person) (Count): Add sc.one over every confirmed sc entry for which helper "This business's owner has railroad retirement compensation" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- zero "Zero" (on se) (NonNegDollars): Enter $0 (sales.zero).
+- line3pos "Line 3 when more than zero" (on se) (NonNegDollars): Subtract helper "Zero" from line 3. If zero or less, enter -0-.
+- rate9235 "92.35%" (on se) (Rate): Enter 9235/10000 (se.rate_9235).
+- positive "Line 3 is more than zero" (on se) (Bool): line 3 > $0 (sales.zero)
+- line4a_pos "Line 3 times 92.35%" (on se) (NonNegDollars): Multiply helper "Line 3 when more than zero" by helper "92.35%".
+- line4c_sum "Combine lines 4a and 4b" (on se) (Dollars): Add line 4a and line 4b.
+- floor "$400" (on se) (NonNegDollars): Enter $400 (se.floor).
+- owes "Line 4c is $400 or more" (on se) (Bool): helper "Combine lines 4a and 4b" ≥ helper "$400"
+- line4c_owes "Line 4c when $400 or more" (on se) (NonNegDollars): Subtract helper "Zero" from helper "Combine lines 4a and 4b". If zero or less, enter -0-.
+- ss_base "The smaller of line 6 or line 9" (on se) (NonNegDollars): Enter the smaller of line 6 or line 9.
+- rate124 "12.4%" (on se) (Rate): Enter 124/1000 (se.rate_124).
+- rate029 "2.9%" (on se) (Rate): Enter 29/1000 (se.rate_029).
+- rate50 "50%" (on se) (Rate): Enter 50% (0.50) (se.rate_50).
+- person.plan "Retirement plan of this self-employed person" (on person) (Enum(retire_plan)): Input — Did you (this person) contribute for yourself, as a self-employed person, to a SEP IRA (sep) or a SIMPLE IRA (simple) for 2025, or to neither (none)?
+- person.sep_deduction "SEP deduction for yourself" (on person) (NonNegDollars): Enter the amount from helper "Contributions to your own SEP IRA for 2025".
+    refusal: when person.sep_excess is true, cannot complete SEP contributions above the maximum deductible contribution. Excess SEP contributions are outside this tool.
+- person.simple_deduction "SIMPLE deduction for yourself" (on person) (NonNegDollars): Add helper "Salary reduction contributions (allowed)" and helper "Employer contributions for yourself to your SIMPLE IRA".
+    refusal: when person.simple_excess is true, cannot complete SIMPLE contributions above the limits. Excess SIMPLE contributions are outside this tool.
+- sa.age65 "Were you born before January 2, 1961?" (on sa) (Bool): helper "Your entry, if the answer is yes" > 0 (a count)
+- person.one "One entry for this person" (on person) (Count): Enter 1 (person.one).
+- sc.one "One business" (on sc) (Count): Enter 1 (sc.one).
+- sc.result "The amount for Schedule 1, line 3 and Schedule SE, line 2" (on sc) (Dollars): Choose — [helper "Line 31 is a loss" = false → line 31] [helper "Line 31 is a loss" = true → helper "The loss on line 31 when all investment is at risk"]
+- person.sep_contrib "Contributions to your own SEP IRA for 2025" (on person) (NonNegDollars): Input — The contributions you made for yourself to your SEP IRA for 2025 (by the due date of the return, including extensions)
+    refusal: when person.plan_screened is true, cannot complete Retirement plan contributions outside this tool (SARSEP, other plan rates, higher SIMPLE limits, more than one plan, a plan with more than one Schedule C, other elective deferrals, Roth contributions, excess contributions). These retirement contributions are outside this tool.
+- person.sep_excess "The SEP contributions are more than the maximum deductible contribution" (on person) (Bool): helper "Contributions to your own SEP IRA for 2025" > line Step 21
+- person.deferrals_total "Salary reduction contributions (allowed)" (on person) (NonNegDollars): Add helper "Salary reduction contributions that are not catch-up contributions" and helper "Catch-up contributions".
+- person.simple_employer "Employer contributions for yourself to your SIMPLE IRA" (on person) (NonNegDollars): Input — The employer matching or nonelective contributions you made for yourself to your SIMPLE IRA for 2025
+- person.simple_excess "Contributions above the SIMPLE limits" (on person) (Bool): (helper "Catch-up contributions" > helper "Maximum catch-up contribution" or helper "Employer contributions for yourself to your SIMPLE IRA" > helper "Maximum employer contribution for the plan's formula" or helper "Salary reduction contributions that are not catch-up contributions" > helper "Compensation: net earnings from self-employment (Schedule SE, line 4)")
+- sa.age65_count "Your entry, if the answer is yes" (on sa) (Count): Add person.one over every confirmed person entry for which helper "Whose entry is this, yours or your spouse's?" = 'taxpayer' and helper "Were you born before January 2, 1961?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- person.plan_screened "This person's retirement contributions are outside this tool (screened, or a plan with more than one Schedule C)" (on person) (Bool): (column (screen) (person.plan_screen) = true or not helper "Retirement plan of this self-employed person" = 'none' and helper "Number of Schedules C for this person" > 1 (a count))
+- person.simple_regular "Salary reduction contributions that are not catch-up contributions" (on person) (NonNegDollars): Enter the smaller of helper "Salary reduction contributions for yourself to your SIMPLE IRA (including catch-up)" or helper "Salary reduction limit".
+- person.simple_catchup "Catch-up contributions" (on person) (NonNegDollars): Subtract helper "Salary reduction contributions that are not catch-up contributions" from helper "Salary reduction contributions for yourself to your SIMPLE IRA (including catch-up)". If zero or less, enter -0-.
+- person.catchup_max "Maximum catch-up contribution" (on person) (NonNegDollars): Enter the smaller of helper "Catch-up contribution limit" or helper "Compensation less the salary reduction contributions that are not catch-up contributions".
+- person.employer_max "Maximum employer contribution for the plan's formula" (on person) (NonNegDollars): Choose — [helper "Employer contribution formula of your SIMPLE IRA plan" = 'match' → helper "Maximum matching contribution"] [helper "Employer contribution formula of your SIMPLE IRA plan" = 'nonelective' → helper "Maximum nonelective contribution"]
+- person.simple_comp "Compensation: net earnings from self-employment (Schedule SE, line 4)" (on person) (NonNegDollars): Enter the amount from helper "Schedule SE line 4c for this person".
+- person.simple_deferral "Salary reduction contributions for yourself to your SIMPLE IRA (including catch-up)" (on person) (NonNegDollars): Input — The salary reduction contributions you made for yourself to your SIMPLE IRA for 2025, including any catch-up contributions
+    refusal: when person.plan_screened is true, cannot complete Retirement plan contributions outside this tool. These retirement contributions are outside this tool.
+- person.simple_cap "Salary reduction limit" (on person) (NonNegDollars): Enter $16,500 (ret.simple_limit).
+- person.catchup_limit "Catch-up contribution limit" (on person) (NonNegDollars): Find the entry in SIMPLE IRA catch-up contribution limit, 2025 (Pub. 560, chapter 3) for age helper "Catch-up eligibility".
+- person.comp_after_regular "Compensation less the salary reduction contributions that are not catch-up contributions" (on person) (NonNegDollars): Subtract helper "Salary reduction contributions that are not catch-up contributions" from helper "Compensation: net earnings from self-employment (Schedule SE, line 4)". If zero or less, enter -0-.
+- person.simple_kind "Employer contribution formula of your SIMPLE IRA plan" (on person) (Enum(simple_formula)): Input — The employer contribution formula of your SIMPLE IRA plan for 2025: matching contributions (match) or 2% nonelective contributions (nonelective)
+- person.match_max "Maximum matching contribution" (on person) (NonNegDollars): Enter the smaller of helper "Salary reduction contributions (allowed)" or helper "3% of compensation".
+- person.ne_max "Maximum nonelective contribution" (on person) (NonNegDollars): Multiply helper "Compensation taken into account (not more than $350,000)" by helper "2%".
+- person.se_line4c "Schedule SE line 4c for this person" (on person) (NonNegDollars): Choose — [helper "This person has at least one Schedule C" = true → "line4c" of Schedule SE (Form 1040) — Self-Employment Tax, one per person with line2 = helper "Schedule SE line 2 for this person" and line8a = line wages] [helper "This person has at least one Schedule C" = false → line zero]
+    refusal: when person.se_rrta is true, cannot complete Schedule SE with railroad retirement (tier 1) compensation. Schedule SE line 8a adds railroad retirement (tier 1) compensation to the social security wages, and this tool does not take railroad compensation. Prepare Schedule SE with the railroad retirement instructions.
+- person.simple_age "Catch-up eligibility" (on person) (Enum(catchup_age)): Input — Your age at the end of 2025 for SIMPLE catch-up contributions: under 50 (under50), 50 to 59 or 64 and over (age50), or 60, 61, 62 or 63 (age60_63)
+- person.match_3pct "3% of compensation" (on person) (NonNegDollars): Multiply helper "Compensation: net earnings from self-employment (Schedule SE, line 4)" by helper "3%".
+- person.ne_comp "Compensation taken into account (not more than $350,000)" (on person) (NonNegDollars): Enter the smaller of helper "Compensation: net earnings from self-employment (Schedule SE, line 4)" or helper "$350,000".
+- person.rate2 "2%" (on person) (Rate): Enter 2% (0.02) (ret.nonelective_rate).
+- person.rate3 "3%" (on person) (Rate): Enter 3% (0.03) (ret.match_rate).
+- person.comp_limit "$350,000" (on person) (NonNegDollars): Enter $350,000 (ret.comp_limit).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- f1040 line 3a: "Qualified dividends"
+- f1040 line 11b: "Amount from line 11a (adjusted gross income)"
+- f1040 line 13b: "Additional deductions from Schedule 1-A, line 38"
+- qbi line 3: "Qualified business net (loss) carryforward from the prior year (as a positive amount)"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8995 (2025; created 2025-09-12) page 1 of 1, as laid out =====
+Form     8995                            Qualified Business Income Deduction                                                   OMB No. 1545-0074
+
+                                                 Simplified Computation
+                                                        Attach to your tax return.
+                                                                                                                                2025
+Department of the Treasury                                                                                                     Attachment
+Internal Revenue Service           Go to www.irs.gov/Form8995 for instructions and the latest information.                     Sequence No. 55
+
+Name(s) shown on return                                                                                      Your taxpayer identification number
+
+
+Note: You can claim the qualified business income deduction only if you have qualified business income from a qualified trade or
+business, real estate investment trust dividends, publicly traded partnership income, or a domestic production activities deduction
+passed through from an agricultural or horticultural cooperative. See instructions.
+Use this form if your taxable income, before your qualified business income deduction, is at or below $197,300 ($394,600 if married
+filing jointly), and you aren’t a patron of an agricultural or horticultural cooperative.
+
+  1                               (a) Trade, business, or aggregation name                           (b) Taxpayer           (c) Qualified business
+                                                                                                 identification number         income or (loss)
+
+
+
+    i
+
+   ii
+
+   iii
+
+   iv
+
+   v
+  2      Total qualified business income or (loss). Combine lines 1i through 1v,
+         column (c)     . . . . . . . . . . . . . . . . . . . . . .                            2
+  3      Qualified business net (loss) carryforward from the prior year . . . . . .            3 (                )
+  4      Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-    4
+  5      Qualified business income component. Multiply line 4 by 20% (0.20) . . . . . . . . . . .                         5
+  6      Qualified REIT dividends and publicly traded partnership (PTP) income or (loss)
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                            6
+  7      Qualified REIT dividends and qualified PTP (loss) carryforward from the prior
+         year . . . . . . . . . . . . . . . . . . . . . . . . .                                7 (                )
+  8      Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero
+         or less, enter -0- . . . . . . . . . . . . . . . . . . . .                            8
+  9      REIT and PTP component. Multiply line 8 by 20% (0.20) . . . . . . . . . . . . . . .                               9
+ 10      Qualified business income deduction before the income limitation. Add lines 5 and 9 . . . . . .                  10
+ 11      Taxable income before qualified business income deduction (see instructions)         11
+ 12      Enter your net capital gain, if any, increased by any qualified dividends
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                           12
+ 13      Subtract line 12 from line 11. If zero or less, enter -0- . . . . . . . .            13
+ 14      Income limitation. Multiply line 13 by 20% (0.20) . . . . . . . . . . . . . . . . . .                            14
+ 15      Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on
+         the applicable line of your return (see instructions) . . . . . . . . . . . . . . . . .                          15
+ 16      Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0- . .         16 (                       )
+ 17      Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than
+         zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        17 (                       )
+For Privacy Act and Paperwork Reduction Act Notice, see instructions.              Cat. No. 37806C                Form 8995 (2025) Created 9/12/25
+
+
+===== i8995 (2025; printed date 2026-01-26) page 3 of 11, in reading order =====
+• Amounts received as guaranteed payments. • Amounts received as payments by a partner for services other
+than in a capacity as a partner. • Items treated as capital gains or losses under any provision of the Internal Revenue Code (Code). • Dividends and dividend equivalents. • Interest income not properly allocable to a trade or business. • Commodities transactions or foreign currency gains or losses. • Income, loss, or deductions from notional principal contracts. • Annuities (unless received in connection with the trade or business). • Qualified REIT dividends. • Qualified PTP income. • Tip income under section 224 that is excluded from the net profit of the trade or business.
+See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income.
+When losses or deductions are suspended, you must determine the qualified portion of the losses or deductions that must be included in QBI in subsequent years when allowed in calculating your taxable income. In general, losses and deductions incurred prior to 2018 are not qualified losses or deductions and are not included in QBI in the year they are included in calculating taxable income.
+If a loss or deduction is partially suspended, only the portion of the allowed loss or deduction attributable to QBI must be considered when determining QBI from the trade or business in the year the loss or deduction is incurred. The portion of the allowed loss or deduction attributable to QBI is determined by first calculating the percentage of the total loss attributable to QBI by dividing the portion of the total loss attributable to QBI by the overall total loss. The allowed loss or deduction is then multiplied by this percentage to determine the portion of the allowed loss or deduction attributable to QBI.
+If your trade or business is an SSTB, whether the trade or business is a qualified trade or business is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction.
+Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each category of loss or deduction until the loss or deduction is no longer suspended. For an example of a reasonable method to track and compute the amount of previously disallowed losses or deductions to be included in your QBI deduction calculation in the year allowed, see Tracking Losses or Deductions Suspended by Other Provisions, later.
+When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward from a separate trade or business when calculating the current year’s QBI deduction. See Line 3.
+Any qualified loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A
+(Form 8995-A) as the applicable percentage was previously determined and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Determining if items included on Schedule K-1 are included in QBI. The amounts reported on your Schedule K-1 as “QBI/Qualified PTP Items Subject to Taxpayer-Specific Determinations” from a partnership, S corporation, estate, or trust aren’t automatically included in your QBI. To figure if the item of income, gain, deduction, or loss is included in QBI, you must look to how it’s reported on your federal income tax return. For example, ordinary business income or loss is generally included in QBI if it was used in computing your taxable income, not excluded, suspended, or disallowed under any other section of the Code. Also, a section 1231 gain or loss is only includible in QBI if it isn’t capital gain or loss. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining if information reported on your Form 1099-PATR is included in QBI. The amounts reported to you as your share of patronage dividends and similar payments on Form 1099-PATR aren’t automatically included in your QBI. Payments may be included in QBI to the extent they are (1) related to your trade or business, (2) reported to you by the cooperative as qualified income items on an attachment to Form 1099-PATR, and (3) not payments reported as from an SSTB, unless your taxable income is at or below the threshold, in which case payments from SSTBs are included in your QBI. If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.
+Determining if items on Schedule C (Form 1040) are included in QBI. The net gain or loss reported on your Schedule C (Form 1040) isn’t automatically included in your QBI. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining Your Qualified REIT Dividends and Qualified PTP Income/ Loss
+Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn’t obligated to someone else and that isn’t a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC). This amount is reported to you on Form 1099-DIV, line 5.
+Qualified PTP income or loss includes your share of qualified items of income, gain, deduction, and loss from a PTP that is not treated as a corporation for federal income tax purposes. It may also include gain or loss recognized on the disposition of your partnership interest that isn’t treated as a capital gain or loss.
+Note: PTP income generated by an SSTB may be limited to the applicable percentage or excluded if your taxable income exceeds the threshold, in which case you may need to complete Part II of Schedule A (Form 8995-A). See the Instructions for Form 8995-A for more information. When losses or deductions from a PTP are suspended in the year incurred, you must determine the qualified portion of the losses or deductions that must be included as qualified PTP losses or deductions in subsequent years when allowed in calculating your taxable income. In general, losses and deductions that were incurred prior to 2018 are not qualified PTP losses or deductions and are not included in calculating taxable income.
+3
+Instructions for Form 8995 (2025)
+
+
+===== i8995 (2025; printed date 2026-01-26) page 4 of 11, in reading order =====
+If your PTP is an SSTB, whether the PTP loss is a qualified loss is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction. Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each loss or deduction from a PTP until the loss or deduction is no longer suspended. When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed for each PTP is treated as a qualified net loss carryforward from a separate PTP when calculating the current year’s QBI deduction. See Line 7. Any qualified PTP loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A (Form 8995-A) as the applicable percentage was previously calculated and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Specific Instructions
+Line 1
+If you aggregated multiple trades or businesses into a single business, enter the aggregation group name. For example, Aggregation 1, 2, 3, etc., instead of entering the business name, and leave line 1(b) blank.
+Note: If you aggregated trades or businesses, you must attach Schedule B (Form 8995-A) or similar schedule.
+If you’re relying on the safe harbor contained in Rev. Proc. 2019-38, enter each enterprise as identified on the statement required for use on the safe harbor. For example, Enterprise 1, 2, 3, etc.
+Enter on line 1(b) the employer identification number (EIN). If you don’t have an EIN, enter your social security number (SSN) or individual taxpayer identification number (ITIN). If you’re the sole owner of an LLC that isn’t treated as a separate entity for federal income tax purposes, enter the EIN given to the LLC. If you don’t have an EIN, enter the owner's name and tax identification number.
+Enter on line 1(c) the net QBI or (loss) for the trade, business, or aggregation reported in the corresponding row. Do not include here any losses or deductions suspended from use in calculating taxable income in the current year or any portion of qualified losses or deductions previously suspended by other Code provisions that are allowed in calculating taxable income in the current year. For qualified business net (loss) carryforward from the prior year, see instructions for line 3.
+Line 2
+If you have more than five trades or businesses, attach a statement with the name and taxpayer identification number of the trade(s) or business(es) and include the income and loss from those trade(s) or business(es) in the total for line 2.
+Line 3
+Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a trade or business that is no longer in existence. See Determining Your Qualified Business Income, earlier, and Tracking Losses or Deductions Suspended by Other Provisions, later. Losses and deductions that remain suspended by other Code provisions are not qualified losses and
+deductions and must be tracked separately for use when subsequently allowed in calculating taxable income.
+Line 4
+If you have a qualified business net loss for the year, you don’t qualify for the QBI deduction unless you have qualified REIT dividends or qualified PTP income. The loss will be carried forward to next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 6
+Enter income as a positive number and losses as a negative number.
+Line 7
+Include here the qualified portion of PTP (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a PTP that you no longer hold an interest in or is no longer in existence. Losses and deductions that remain suspended by other Code provisions are not qualified losses and deductions and must be tracked separately from any qualified trade or business losses for use when subsequently allowed in calculating taxable income.
+Line 8
+Any negative amount will be carried forward to the next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 11
+Enter your taxable income figured before any QBI deduction, computed as follows. • Form 1040 or 1040-SR filers: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b. • 1040-NR filers: 1040-NR, line 11a, minus lines 12, 13b, and 13c. • Form 1041 filers: Form 1041, line 17, minus lines 18, 19, and 21. • Form 1041-N filers: Form 1041-N, line 5, minus lines 12 (except for any QBI that would be reported on line 9). • Form 990-T filers: Form 990-T, Part I, line 7, minus line 8. • S-corporation portion of ESBT filers: ESBT Tax Worksheet, line 5, minus lines 6 through 10.
+Line 12
+Enter the amount from your tax return as follows. • Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net capital gain. If you’re not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a. If you file Schedule D (Form 1040), your net capital gain is the smaller of Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to the qualified dividends. • Form 1041, line 2b(2), plus your net capital gain. For estates or trusts required to file Schedule D (Form 1041), add the qualified dividends to the smaller of Schedule D (Form 1041), line 18a(2), or line 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case nothing is added to the qualified dividends. • Form 1041-N, line 2b, plus the smaller of Form 1041-N, Schedule D, line 10 or 11, unless line 10 or 11 is zero or less, in which case nothing is added to the qualified dividends. • Form 990-T filers who are trusts, Schedule D (Form 1041), the smaller of line 18a(2) or 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case the net capital gain for purposes of section 199A is zero. • S-corporation portion of an ESBT, your ESBT Tax Worksheet, line 2b, plus the smaller of your ESBT’s Schedule D (Form
+4
+Instructions for Form 8995 (2025)
+

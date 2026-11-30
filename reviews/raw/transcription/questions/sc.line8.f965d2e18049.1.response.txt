@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who produced property or bought goods for resale and had to capitalize some advertising-related costs into inventory or other property would report the full advertising spending, including the capitalized part."
+    source_text: "i1040sc (2025) p. 6, Part II: \"you must generally capitalize certain expenses in inventory or other property... Reduce the amounts on lines 8 through 27a and Part V by amounts capitalized.\""
+    why: "The question asks for advertising expenses without telling the filer to leave out amounts capitalized into inventory or property. Those amounts reach line 28 and also flow through cost of goods sold, so they would be counted twice."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who paid for advertising across several years, or who paid in advance for future campaigns, could report all of it because the question names no tax year."
+    source_text: "f1040sc (2025) p. 1, Part II, line 8 \"Advertising\" on Schedule C for 2025; question: \"Advertising expenses of this business; zero if none\""
+    why: "Line 8 needs only the 2025 advertising expense for this business. The question has no time frame, so amounts from other years could be included."
+    bound: ""
+```

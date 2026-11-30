@@ -1,0 +1,41 @@
+```yaml
+lines:
+  - id: div.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: div.h_box2_asked
+    printed: "(helper)"
+    label: "Boxes 2b, 2c, 2d, 3, 9, 10 or 13 of a Form 1099-DIV were reported (shares owned or Form 1099-DIV received, and an amount shown in one of those boxes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [div.any, {const: true}]}
+        - {op: test, eq: [div.other_boxes, {const: true}]}
+  - id: div.box2b_if_capital_gain
+    printed: "(helper)"
+    label: "Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.h_box2_asked, {const: true}]}
+          then: div.box2b
+        - guard: {op: test, eq: [div.h_box2_asked, {const: false}]}
+          then: div.h_zero
+    note: "The Form 1099-DIV text says only that box 2b is the part of box 2a that is unrecaptured section 1250 gain; it does not define a conditional result. Read as the box 2b amount when the filer owned shares or got a Form 1099-DIV (div.any) and reported an amount in box 2b, 2c, 2d, 3, 9, 10 or 13 (div.other_boxes), so that the box 2b input is asked; otherwise zero (no box 2b amount, being a portion of box 2a capital gain distributions). Whether the consumer also needs it gated on a Schedule D being filed is not determined by these pages."
+  - id: div.box2d_if_capital_gain
+    printed: "(helper)"
+    label: "Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040)."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [div.h_box2_asked, {const: true}]}
+          then: div.box2d
+        - guard: {op: test, eq: [div.h_box2_asked, {const: false}]}
+          then: div.h_zero
+    note: "The Form 1099-DIV text says only that box 2d is the part of box 2a that is 28% rate (collectibles) gain. Read as the box 2d amount when div.any and div.other_boxes are both true, so that the box 2d input is asked; otherwise zero. Whether the consumer also needs it gated on a Schedule D being filed is not determined by these pages."
+```

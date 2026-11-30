@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer received the property in a trade-in (like-kind exchange or involuntary conversion), by gift, or by inheritance, so its basis is not what the filer paid for it."
+    source_text: "i4562 p. 14, Column (d): \"Enter the property's actual cost (including sales tax) or other basis ... If you traded in old property, see Property acquired in a like-kind exchange\"; p946 p. 37: \"If you trade property, your unadjusted basis in the property received is the cash paid plus the adjusted basis of the property traded\""
+    why: "The question asks only what the property cost, and its help covers only property converted from personal use. A truthful filer enters the price or cash paid, not the carryover or other basis the lines need."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer claimed an alternative motor vehicle credit on a vehicle, or a credit that reduces basis (disabled access credit, section 50(c) investment credit, section 48D credit, section 179D deduction, childcare facilities credit) on the property."
+    source_text: "i4562 p. 14, Column (d): \"For a vehicle, reduce your basis by ... any alternative motor vehicle credit allowed\"; i4562 p. 11, Column (c): \"From that result, subtract any credits and deductions allocable to the property ... Disabled access credit ... Any basis adjustment for investment credit property\""
+    why: "The question \"What did it cost, including sales tax, delivery and installation?\" yields the gross cost. The downstream lines subtract only section 179 and the special allowance, so these credit reductions are never taken and the basis is overstated."
+    bound: ""
+  - kind: "WIDE"
+    situation: "For property placed in service in an earlier year, the filer took amortization on it or reduced its basis for a casualty loss."
+    source_text: "p946 p. 37: \"you do reduce your original basis by other amounts, including ... Any amortization taken on the property\"; \"If you reduce the basis of your property because of a casualty ... you must figure the depreciation yourself using the property's adjusted basis\""
+    why: "Original cost leaves out these basis reductions. Lines 17 and 19 would then figure depreciation on more than the allowable basis."
+    bound: ""
+```

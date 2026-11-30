@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The filer paid mortgage interest on the rental to a bank but received no Form 1098 for that loan, for example because the interest was under $600 or the lender never sent one."
+    irs_text: "i1040se p. 7: \"If you paid $600 or more in interest on a mortgage during 2025, the recipient should send you a Form 1098 ... Note: If the recipient was not a financial institution or you did not receive a Form 1098 from the recipient, report your deductible mortgage interest on line 13.\""
+    why: "With no Form 1098, a filer may read \"more than your Forms 1098 show in total\" as more than zero and answer YES, or as not applying to them and answer NO. On a NO, the tool puts interest that needs the no-1098 treatment on line 12 as ordinary 1098-backed interest."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, one spouse's payments or Form 1098 on the rental loan are in that spouse's name only, so it is unclear whether \"you\" and \"your Forms 1098\" mean the filer alone or both spouses together."
+    irs_text: "i1040se p. 7: \"If you paid more mortgage interest than is shown on your Form 1098 or similar statement ... Attach a statement to your return explaining the difference.\" and \"(other than your spouse if you file a joint return)\""
+    why: "If the filer compares only their own payments to only their own 1098 (or the reverse), the comparison can come out NO even though the couple's combined interest is more than their combined Forms 1098. The help text does not say to include the spouse's payments and statements."
+```

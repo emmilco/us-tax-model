@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Schedule K-3 reports foreign taxes paid or accrued for Form 1116 even though box 21 itself shows no amount."
+    irs_text: "Don’t use this amount to complete your Form 1116, Foreign Tax Credit; or Form 1118, Foreign Tax Credit—Corporations. See Schedule K-3 to complete your Form 1116 or 1118. (i1065sk1 p. 32)"
+    why: "The question asks only whether box 21 shows an amount; a filer whose foreign-tax item is on Schedule K-3 could truthfully answer NO, causing the tool to ignore the foreign taxes that the IRS text directs to Schedule K-3."

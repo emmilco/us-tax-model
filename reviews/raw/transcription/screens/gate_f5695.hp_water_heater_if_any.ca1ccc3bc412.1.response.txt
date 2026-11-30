@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installs an electric or natural gas heat pump water heater in 2025 that does not meet the highest CEE efficiency tier, so the gate is true."
+    irs_text: "i5695 p. 7: 'Line 29c. Enter the QMID and amount you paid for the most expensive electric or natural gas heat pump water heater that achieves the highest efficiency tier established by the CEE...'"
+    why: "The gate only asks whether a heat pump water heater was installed; the IRS allows line 29c or 29d only for units meeting the highest CEE tier, so the gate can ask these lines when no amount belongs there."
+  - kind: "WIDE"
+    situation: "A filer installs a used heat pump water heater, or installs one at a home outside the United States, and the gate is true."
+    irs_text: "i5695 p. 3: 'Residential energy property expenditures are costs of new qualified energy property that is installed on or in connection with a home that you used during 2025 located in the United States.'"
+    why: "The gate does not require new qualified property or a U.S. home, so it can be true for property that the IRS lines exclude."

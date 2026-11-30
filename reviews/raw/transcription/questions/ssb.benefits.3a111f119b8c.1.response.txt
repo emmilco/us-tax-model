@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receiving SSDI for injuries caused directly by a terrorist attack, such as the September 11 firefighter in the instructions' example, has box 5 of their SSA-1099 showing all benefits, including the excludable part."
+    source_text: "i1040gi p. 31: \"Don't include in your income any disability payments (including Social Security Disability Insurance (SSDI) payments) you receive for injuries incurred as a direct result of a terrorist attack ... If these payments are incorrectly reported as taxable on Form SSA-1099, don't include the nontaxable portion of income on your tax return ... you can exclude only 4 months ... ($6,000). You must report the remaining $12,000 on line 6a.\""
+    why: "The question asks for the plain \"Total of box 5 (net benefits) of all your Forms SSA-1099 and RRB-1099\". A truthful answer would be $18,000 in the example, but worksheet line 1 and line 6a must hold only the $12,000 that is not excluded. Nothing in the help or the listed refusals removes the excludable portion."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A married couple filing jointly where both spouses received Forms SSA-1099 or RRB-1099."
+    source_text: "i1040gi p. 32, worksheet line 8: \"Married filing jointly, enter $32,000\"; line 1: \"Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099\""
+    why: "On a joint return, line 1 must include both spouses' box 5 amounts. An ordinary filer answering a question addressed to \"your\" forms could reasonably enter only their own forms. Nothing in the help says to include the spouse's forms."
+    bound: ""
+```

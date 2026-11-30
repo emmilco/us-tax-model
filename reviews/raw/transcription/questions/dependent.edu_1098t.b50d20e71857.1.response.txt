@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The institution was required to furnish a 2025 Form 1098-T but did not, and the filer or student asked for it on February 1 or February 2, 2026, before filing, and met the other required steps; the question's 'after February 2, 2026' leads this filer to answer no."
+    source_text: "i8863 (2025) p. 1: \"After January 31, 2026, but before you file the return, you or the student must request that the educational institution furnish a Form 1098-T.\""
+    why: "The recorded reading chose the i8863 date (after January 31, 2026), but the question uses the Pub. 970 date (after February 2, 2026). A request made on February 1 or 2 meets the instructions but fails the question's wording, so the lines lose a yes they need."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The institution was not required to furnish a Form 1098-T, but the filer cannot show that the student was enrolled or cannot substantiate payment of qualified tuition; the question still has this filer answer yes."
+    source_text: "i8863 (2025) p. 1: \"If a student's educational institution isn't required to provide a Form 1098-T to the student, you may claim one of these education benefits without a Form 1098-T if you otherwise qualify, can demonstrate that you (or a dependent) were enrolled at an eligible educational institution, and can substantiate the payment of qualified tuition and related expenses.\" Question: \"Answer yes also if the institution was not required to furnish one (for example ...)\""
+    why: "The question attaches the enrollment and payment proof condition only to the not-furnished exception. Under the not-required exception, a filer who lacks that proof would truthfully answer yes, and the credit lines would receive a yes the text does not allow."
+    bound: ""
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A filer divorced under a 2020 decree who in 2025 receives (or pays) fixed cash installments that the decree calls an equitable-distribution or equalization payment. The decree does not say the payments are not alimony, and they stop if the recipient dies."
+    why_no: "The help says 'a division of property are not alimony', and the payments are not 'support'. The filer answers no. Under former IRC section 71(b)(1), which NY adopts, a cash payment under a divorce instrument is alimony when it is not designated as non-alimony, the parties are not in the same household, and liability ends at death. How the parties label the payment does not matter."
+    line: "ny_it201.alimony_later_if_any"
+    irs_text: "ny_it225i p. 10, A-119: 'An applicable alimony or separate maintenance payment is a payment made under an alimony or separation instrument (as defined in IRC § 71 as it was in effect immediately prior to the enactment of Public Law 115-97) that was executed after December 31, 2018.'"
+    severity: "medium"
+    fix: "Ask about facts the filer can check: 'Did you (or your spouse) pay or receive any cash payments to or for a spouse or former spouse under a divorce decree, court order or written separation agreement, including installments described as a property settlement?' Then classify only payments the instrument expressly calls not alimony, or that continue after the recipient's death, as outside the line."
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A filer paying a former spouse in 2025 under a 2021 written agreement signed incident to their divorce. Examples are a post-decree modification agreement or a stipulation the parties signed but did not have entered as a court order."
+    why_no: "The gate names only 'a court order or a written separation agreement'. The filer thinks of the document as a settlement or modification agreement, neither an order nor a 'separation agreement', and reads the list as complete."
+    line: "ny_it201.alimony_later_if_any"
+    irs_text: "ny_it225i p. 10, A-119: 'alimony or separation instrument (as defined in IRC § 71 as it was in effect immediately prior to the enactment of Public Law 115-97)', which includes a written instrument incident to a divorce decree."
+    severity: "low"
+    fix: "Broaden the wording to 'under a divorce or separation decree, a court order, or any written agreement between you and the spouse or former spouse, including one signed at or after the divorce'."
+```

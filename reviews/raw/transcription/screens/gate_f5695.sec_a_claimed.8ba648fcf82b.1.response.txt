@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose only Section A improvement in 2025 was an air sealing material or system, with no insulation, doors, windows or skylights, could truthfully answer no to the 'Insulation, exterior doors or exterior windows or skylights were installed' helper. The condition would then be false and line 17e would never be asked."
+    irs_text: "f5695 (2025) p. 2, line 18: 'Insulation or air sealing material or system... Enter the cost of insulation material or system (include air sealing material or system)'; i5695 p. 5, Line 18a: 'any insulation material or air sealing material or system (including any vapor retarder or seal to limit infiltration)'"
+    why: "Section A, and with it the line 17e new-construction test, applies to air sealing systems. The upstream helper names only insulation, doors, windows and skylights, so a filer with air sealing alone could read it either way. A no silently skips Section A, including the 17e answer that decides whether those costs are barred."
+```

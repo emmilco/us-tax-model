@@ -1,0 +1,73 @@
+```yaml
+lines:
+  - id: line3
+    printed: "3"
+    label: "Enter your New York State tax on the line 2 amount from the New York State tax rate schedule"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [status, {const: "mfj"}]}
+              - {op: test, eq: [status, {const: "qss"}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: mfj.result}
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [status, {const: "single"}]}
+              - {op: test, eq: [status, {const: "mfs"}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: single.result}
+        - guard: {op: test, eq: [status, {const: "hoh"}]}
+          then: {def: ny_rs, bind: {amount: ti}, line: hoh.result}
+    note: "The instructions group the worksheets by filing status: married filing jointly and qualifying surviving spouse (worksheets 2-5), single and married filing separately (worksheets 8-10), and head of household (worksheets 13-15). The tax is read from the matching column of the New York State tax rate schedule, with the schedule's amount bound to line 2."
+  - id: line6
+    printed: "6"
+    label: "Enter the excess of line 1 over the worksheet's printed amount ($161,550, $323,200, $2,155,350, $5,000,000, $215,400, $1,077,550, $269,300 or $1,616,450)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: agi, take: start}
+    note: "An 'excess' is never negative, so this line is floored at zero. The worksheet's conditions make line 1 more than the printed amount anyway."
+  - id: ny_tcw.h_phase_param
+    printed: "(helper)"
+    label: "$50,000"
+    type: Dollars
+    expr: {op: param, ref: ny.tcw.phase}
+  - id: phase
+    printed: "(7)"
+    label: "$50,000"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ny_tcw.h_phase_param, take: {const: 0}}
+  - id: line7
+    printed: "7"
+    label: "Enter the lesser of line 6 or $50,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [line6, phase]}
+  - id: hundred
+    printed: "(scale) (hundred)"
+    label: "100 (scale factor)"
+    type: Count
+    expr: {op: param, ref: ny.hundred}
+  - id: line9_scaled
+    printed: "(scale) (line9_scaled)"
+    label: "Incremental Benefit amount (line 5) times 100"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: incremental, count: hundred}
+  - id: line9_exact
+    printed: "8, 9"
+    label: "Divide line 7 by $50,000 and round the result to the fourth decimal place; multiply line 5 by line 8 (scaled by 100)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: line9_scaled, part: line7, whole: phase, places: 4}
+    note: "Line 8 is rounded to the fourth decimal place as printed. The product is computed on line 5 times 100, so that it is exact in cents before being scaled back down."
+  - id: line9
+    printed: "9"
+    label: "Multiply line 5 by line 8"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: line9_exact, rate: {param: ny.hundredth}}
+    note: "The instructions give no rounding rule for line 9. This line rounds to the cent, half up. The scaled product times 1/100 is the exact product of line 5 and line 8."
+  - id: tax
+    printed: "10"
+    label: "Add lines 3, 4, and 9. Enter here and on line 39."
+    type: NonNegDollars
+    expr: {op: sum, of: [line3, recapture, line9]}
+```

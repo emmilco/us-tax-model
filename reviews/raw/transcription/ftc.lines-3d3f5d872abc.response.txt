@@ -1,0 +1,51 @@
+```yaml
+lines:
+  - id: ftc.h_regular_tax
+    printed: "(helper)"
+    label: "Regular tax for the election: the total of Form 1040 or 1040-SR, line 16, and Schedule 2 (Form 1040), Part I, line 1z (see the instructions for Form 1116, line 20)"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f1040.line16, s2.line1z]
+    note: "The Form 1116 instructions for the election say 'See the instructions for line 20 ... for how to figure your regular tax'. Line 20 is Form 1040 line 16 plus Schedule 2, Part I, line 1z, less any tax from Form 4972. The Schedule 3 instructions instead name Schedule 2, line 1a. This line follows the Form 1116 instructions (line 1z), which govern the election. Form 4972 tax is not subtracted because no supplied interface carries it."
+  - id: ftc.h_election
+    printed: "(helper)"
+    label: "Election to claim the foreign tax credit without filing Form 1116 is available and taken"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.all_passive, {const: true}]}
+        - {op: test, eq: [ftc.statements, {const: true}]}
+        - {op: test, eq: [ftc.eligible, {const: true}]}
+        - {op: test, le: [ftc.taxes, {param: ftc.limit}]}
+        - {op: test, eq: [ftc.carryover, {const: false}]}
+        - {op: test, eq: [sa.excluded_income, {const: false}]}
+    note: "The conditions are: all foreign-source gross income was passive category income; it and the taxes were reported on qualified payee statements; and total creditable foreign taxes are not more than $300 ($600 if married filing jointly). The Schedule 3 exception also requires that you are not filing Form 4563 and not excluding Puerto Rico income; sa.excluded_income is used for that. The election is optional. With it, no foreign taxes can be carried to or from the election year. This line therefore takes the election only when no carryover is brought into 2025, so a carryover goes through Form 1116. That choice is a reading, not stated text."
+  - id: ftc.h_election_credit
+    printed: "(helper)"
+    label: "Smaller of (a) your total foreign tax, or (b) your regular tax"
+    type: Dollars
+    expr:
+      op: smaller_of
+      of: [ftc.taxes, ftc.h_regular_tax]
+  - id: ftc.h_form_credit
+    printed: "(helper)"
+    label: "Foreign tax credit figured on Form 1116 (line 33: the smaller of line 20 or line 32)"
+    type: Dollars
+    expr:
+      op: copy
+      from: f1116.line33
+    note: "The supplied text describes Form 1116 line 33 ('Enter the smaller of line 20 or line 32') as the last computed credit. It does not describe line 34 or line 35, or which line goes to Schedule 3, line 1. Line 33 is used. If line 35 (line 33 less a line 34 reduction) is the amount carried to Schedule 3, this reference should change; the supplied pages do not settle it."
+  - id: ftc.credit
+    printed: "(helper)"
+    label: "Foreign tax credit (Schedule 3 (Form 1040), Part I, line 1)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ftc.h_election, {const: true}]}
+          then: ftc.h_election_credit
+        - guard: {op: test, eq: [ftc.h_election, {const: false}]}
+          then: ftc.h_form_credit
+```

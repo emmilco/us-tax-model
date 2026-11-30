@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "4h"
+    status: MATCH
+    reason: "The form says 'Investment income. Add lines 4c, 4f, and 4g'. The election helper equals line 4g when an amount is entered and zero otherwise, so the sum is the same."
+  - key: "8"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 3 or line 6'. When the form is not used, line 1 is zero and there is no carryforward, so line 3 and the smaller amount are also zero, and the gated result agrees."
+```

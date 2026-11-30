@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A joint filer whose spouse itemized and deducted state and local income taxes on their own 2024 return, but for whom the Form 1040 worksheet would stop at zero, must still answer YES to “Did either of you itemize deductions on your own 2024 federal return and deduct state and local income taxes there (not general sales taxes)?” and stop the interview."
+    irs_text: "i1040gi p. 90, State and Local Income Tax Refund Worksheet—Schedule 1, Line 1, line 8: “No. STOP None of your refund is taxable.”"
+    why: "The question asks only whether either spouse itemized and deducted SALT, not whether any part of the refund is taxable; the worksheet would correctly compute zero for this filer, so the YES answer over-refuses."

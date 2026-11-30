@@ -1,0 +1,32 @@
+lines:
+  - id: mq.h_q4
+    printed: "(helper)"
+    label: "Total depreciable bases of MACRS property placed in service in the last 3 months of 2025"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.mq_q4}
+  - id: mq.h_total
+    printed: "(helper)"
+    label: "Total depreciable bases of all MACRS property placed in service in 2025"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.mq_total}
+  - id: mq.h_one
+    printed: "(helper)"
+    label: "One cent"
+    type: NonNegDollars
+    expr: {op: param, ref: sc.one_cent}
+  - id: mq.h_denom
+    printed: "(helper)"
+    label: "Total bases, or one cent if the total is zero"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [mq.h_total, mq.h_one]}
+  - id: mq.h_percent
+    printed: "(helper)"
+    label: "Last-3-month bases as a whole-number percentage of total bases, capped at 41"
+    type: Count
+    expr: {op: percent_floor, part: mq.h_q4, whole: mq.h_denom, cap: 40}
+  - id: mq.applies
+    printed: "(helper)"
+    label: "Mid-quarter convention applies"
+    type: Bool
+    expr: {op: test, gt: [mq.h_percent, {const: 40, type: Count}]}
+    note: "The mid-quarter convention applies when the last-3-month bases exceed 40% of the total bases. The denominator is forced to one cent when the total is zero so the test is false rather than unknown; with zero total the numerator is also zero."

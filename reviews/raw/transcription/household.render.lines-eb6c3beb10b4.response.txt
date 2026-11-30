@@ -1,0 +1,99 @@
+```yaml
+lines:
+  - key: "roster_ok"
+    status: MATCH
+    reason: "Form 1040 has entries for you and, on a joint return, your spouse, so one taxpayer entry plus a spouse entry exactly when filing jointly is consistent. The birth-year and under-16 refusals are program entry checks that the IRS text neither requires nor contradicts, and the under-16 one is disclosed as an owner decision."
+  - key: "roster_bad"
+    status: MATCH
+    reason: "It is the plain negation of roster_ok."
+  - key: "hsa_step1_sum"
+    status: MATCH
+    reason: "It sums each spouse's Step 1 refigured line 5, which follows the line 6 instructions: 'Refigure the contribution limit that would have been entered on line 5 if you had entered on line 3 the total of the worksheet amounts only for the months you were treated as having family coverage.' It uses the $8,550 family amount without the age-55 amount, which per the line 3 note goes on line 7 for married filers with family coverage."
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "It sums each spouse's Steps 2–3 share (Step 1 less the part allocated to the spouse, split equally or by agreement), as the line 6 instructions describe."
+  - key: "birth_year_bad_count"
+    status: MATCH
+    reason: "This is a program validity count over the person entries and is computed as its label states. The IRS text has no rule on this, and nothing in it contradicts the count."
+  - key: "birth_year_bad"
+    status: MATCH
+    reason: "It is true when the count is above zero. The person entries are you and, on a joint return, your spouse, as the label says."
+  - key: "under16_count"
+    status: MATCH
+    reason: "It counts the person entries flagged under 16 at the end of 2025, as labeled. This is a program scope count."
+  - key: "filer_under16"
+    status: MATCH
+    reason: "It is true when the count is above zero. This matches the label, and the related refusal is disclosed as an owner decision."
+  - key: "considered_unmarried"
+    status: MATCH
+    reason: "The question tracks the IRS 'considered unmarried' rules in i1040gi and Pub. 501: lived apart for the last 6 months, separate return, paid over half the cost of the home, home was the main home of a child, stepchild or foster child for over half the year, and could claim the child. It also covers the nonresident-alien spouse without an election, the temporary-absence rules, and Pub. 501's 'If your spouse died during the year, you are considered married for the whole year.'"
+  - key: "considered_unmarried_if_married"
+    status: MATCH
+    reason: "It asks the considered-unmarried question only of a person married at year end and is false otherwise, which is consistent with the HOH rules."
+  - key: "not_married"
+    status: MATCH
+    reason: "It is the negation of the married helper."
+  - key: "unmarried"
+    status: MATCH
+    reason: "It is true when the filer is unmarried or considered unmarried, matching 'Check the Head of household box only if you are unmarried (or considered unmarried)'."
+  - key: "ever_married"
+    status: MATCH
+    reason: "The input's definition of marriage follows Pub. 501: a common law marriage recognized where you live or where it began counts, and a registered domestic partnership or civil union does not."
+  - key: "status_states_marriage"
+    status: MATCH
+    reason: "MFJ, MFS and QSS can each be taken only by a person who is or was married, per the i1040gi filing status rules."
+  - key: "marriage_possible"
+    status: MATCH
+    reason: "For single and HOH it uses the ever-married answer, and for MFJ, MFS and QSS it is true. This is consistent with the filing status rules."
+  - key: "married_dec31"
+    status: MATCH
+    reason: "The question follows the Pub. 501 marital status rules: state-law recognition, foreign or tribal marriages, common law marriage, an interlocutory decree still means married, a final divorce, separate maintenance decree or annulment means unmarried, domestic partnerships are not marriages, and divorce-and-remarry means married in both years."
+  - key: "married"
+    status: MATCH
+    reason: "It asks the year-end marriage question only where a marriage is possible and is false otherwise."
+  - key: "hoh_cp_married"
+    status: MATCH
+    reason: "It is true for a married filer who lived in a community property state, which matches Pub. 501's caution about married HOH filers in community property states (Pub. 555)."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "It applies only to the HOH status and correctly gates the Form 8958/Pub. 555 refusal."
+  - key: "eic_claimed"
+    status: MATCH
+    reason: "It is true only when Steps 1–5 pass in order and the credit on line 6 is more than zero, as labeled."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "It applies only to an unmarried or considered-unmarried filer and identifies cases that turn on a temporary absence. Pub. 501 limits such absences ('It must be reasonable to assume the absent person will return... You must continue to keep up the home'), and these cases are refused."
+  - key: "hoh_eligible"
+    status: UNCLEAR
+    reason: "The formula matches 'only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.' However, Pub. 501 says 'If your spouse died during the year, you are considered married for the whole year for filing status purposes,' and married_dec31 leaves that case to separate handling. Whether a filer widowed in 2025 is kept out of HOH depends on a use of widowed_this_year that this review does not show."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "It is true when HOH is checked but the HOH test is not met."
+  - key: "spouse_died_this_year"
+    status: MATCH
+    reason: "This is a plain input question, and it is asked in the cases where the filing status rules for a spouse who died in 2025 matter."
+  - key: "spouse_died_this_year_if_ever_married"
+    status: MATCH
+    reason: "It is asked only where a marriage is possible and is false otherwise."
+  - key: "widowed_this_year"
+    status: MATCH
+    reason: "It flags single or HOH filers whose spouse died in 2025. i1040gi limits Single to persons 'widowed before January 1, 2025', and Pub. 501 treats such a filer as married for the whole year."
+  - key: "cp_married_if_ever_married"
+    status: MATCH
+    reason: "It asks the community-property question only where a marriage is possible, consistent with Pub. 501's caution for those 'considered married for part of the year and lived in a community property state.'"
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "It is true when the filer lived in a community property state and was married for part of the year but not at year end. The 'not filing jointly' condition is carried by when the underlying cp_married question is asked, not by this formula itself."
+  - key: "cp_unmarried"
+    status: MATCH
+    reason: "It is false if married at year end, and otherwise uses the part-year community-property marriage answer, as labeled."
+  - key: "joint_unmarried"
+    status: MATCH
+    reason: "It is true when the filer was not married at year end and no spouse died in 2025. This is the case where i1040gi permits no joint return ('married at the end of 2025... Your spouse died in 2025')."
+  - key: "no_spouse_died"
+    status: MATCH
+    reason: "It is the negation of the spouse-died helper."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "The Single and MFJ branches match i1040gi, but MFS and QSS always return false. i1040gi says 'Check the Married filing separately box... if you are married at the end of 2025', so MFS with married at year end = No is a conflict. QSS requires 'Your spouse died in 2023 or 2024 and you didn't remarry before the end of 2025' and says 'If your spouse died in 2025, you can't file as qualifying surviving spouse', but a QSS filer married at year end or widowed in 2025 is not flagged."
+```

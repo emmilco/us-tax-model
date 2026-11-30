@@ -1,0 +1,37 @@
+```yaml
+claims:
+  - item: "ira.line11a"
+    sentences:
+      - quote: "7. Don’t include rollover contributions in figuring your deduction."
+        page: "i1040gi p. 95"
+      - quote: "8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA."
+        page: "i1040gi p. 95"
+    why_uncovered: "Lines 11a/11b and ira.contrib_total take the filer's traditional IRA contributions for 2025. No question, screen or refusal tells the filer to leave out rollover contributions or separately billed trustees' fees paid to the IRA trustee. The reservist-repayment screen covers only qualified reservist repayments."
+    effect: "amount"
+  - item: "ira.over_comp"
+    sentences:
+      - quote: "10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules."
+        page: "i1040gi p. 95"
+      - quote: "If you aren’t married filing jointly, your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,000 ($8,000 if age 50 or older at the end of 2025) or your taxable compensation (defined below)."
+        page: "i8606 p. 5"
+      - quote: "Generally, an excess contribution is the amount contributed to your traditional IRAs for the year that is more than the smaller of: • $7,000 ($8,000 if you are age 50 or older), or • Your taxable compensation for the year."
+        page: "p590a p. 35"
+      - quote: "In general, if the excess contributions for a year aren’t withdrawn by the date your return for the year is due (including extensions), you are subject to a 6% tax."
+        page: "p590a p. 35"
+    why_uncovered: "ira.over_comp refuses only when contributions exceed the compensation on line 10. Nothing refuses or handles contributions above the $7,000/$8,000 dollar limit when compensation is higher. Examples: a single filer contributing more than $7,000 to traditional IRAs, or a combined traditional and Roth total above the limit on a non-joint return. In these cases line 12 silently caps the deduction, and the excess-contribution special rules are never triggered."
+    effect: "amount"
+  - item: "ira.line1a"
+    sentences:
+      - quote: "You are also covered by a plan if you were self-employed and had a SEP, SIMPLE, or qualified retirement plan."
+        page: "i1040gi p. 96"
+    why_uncovered: "Line 1a and ira.cov_you show no filer question defining coverage. Only the married-filing-separately spouse question mentions coverage through self-employment. Nothing ensures a self-employed filer (or a joint-return spouse, line 1b) with their own SEP, SIMPLE or qualified plan is treated as covered."
+    effect: "amount"
+  - item: "ira.line20"
+    sentences:
+      - quote: "If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20."
+        page: "i1040gi p. 96"
+      - quote: "If you don’t check the box on line 20, you may get a math error notice from the IRS."
+        page: "i1040gi p. 96"
+    why_uncovered: "The encoding computes the line 20 amount and uses the lived-apart fact for coverage and line 2. However, no item produces the line 20 checkbox entry for a married-filing-separately filer who lived apart all year."
+    effect: "presentation"
+```

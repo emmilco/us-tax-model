@@ -1,0 +1,148 @@
+```yaml
+lines:
+  - id: sche.h_23a_rents
+    printed: "(helper)"
+    label: "Total of line 3 over the rental real estate properties reported on Schedule E"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line3
+      where: {op: test, eq: [rental.reported, {const: true}]}
+    note: "Open point: which rentals to include. The page supplied says that if you used the unit as a home and rented it out for fewer than 15 days, you do not report the rental income. Chosen reading: total only entries whose rental.reported is true."
+  - id: sche.line23a
+    printed: "23a"
+    label: "Total of all amounts reported on line 3 for all rental properties"
+    type: NonNegDollars
+    expr: {op: copy, from: sche.h_23a_rents}
+    note: "Limitation: the supplied archived page (i1040se p. 5) does not include the instructions for lines 23a to 26 or 41. Label and reading follow the line's own wording: the line 3 column total."
+  - id: sche.line23b
+    printed: "23b"
+    label: "Total of all amounts reported on line 4 for all royalty properties"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: royalty, field: royalty.line4}
+    note: "Limitation: the supplied text does not include this line's instructions; it is encoded as the column total of royalty line 4."
+  - id: sche.line23c
+    printed: "23c"
+    label: "Total of all amounts reported on line 12 for all properties"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line12
+      where: {op: test, eq: [rental.reported, {const: true}]}
+    note: "Royalty entries have no line 12 field in the catalog, so only rental entries are totaled. Rentals are filtered as on line 23a."
+  - id: sche.line23d
+    printed: "23d"
+    label: "Total of all amounts reported on line 18 for all properties"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line18
+      where: {op: test, eq: [rental.reported, {const: true}]}
+    note: "Royalty entries have no line 18 field. Royalty depreciation and depletion are screened out (royalty.depreciation, royalty.depletion), so only rental entries are totaled."
+  - id: sche.h_23e_rental
+    printed: "(helper)"
+    label: "Total of line 20 over reported rental properties"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line20
+      where: {op: test, eq: [rental.reported, {const: true}]}
+  - id: sche.h_23e_royalty
+    printed: "(helper)"
+    label: "Total of line 20 over royalty properties"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: royalty, field: royalty.line20}
+  - id: sche.line23e
+    printed: "23e"
+    label: "Total of all amounts reported on line 20 for all properties"
+    type: NonNegDollars
+    expr: {op: sum, of: [sche.h_23e_rental, sche.h_23e_royalty]}
+  - id: sche.h_24_rental_raw
+    printed: "(helper)"
+    label: "Total of positive line 21 amounts of reported rental properties"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line21
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rental.reported, {const: true}]}
+          - {op: test, gt: [rental.line21, {const: 0}]}
+  - id: sche.h_24_rental
+    printed: "(helper)"
+    label: "Positive rental line 21 amounts (not below zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sche.h_24_rental_raw, take: {const: 0}}
+  - id: sche.h_24_royalty_raw
+    printed: "(helper)"
+    label: "Total of positive line 21 amounts of royalty properties"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: royalty
+      field: royalty.line21
+      where: {op: test, gt: [royalty.line21, {const: 0}]}
+  - id: sche.h_24_royalty
+    printed: "(helper)"
+    label: "Positive royalty line 21 amounts (not below zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sche.h_24_royalty_raw, take: {const: 0}}
+  - id: sche.line24
+    printed: "24"
+    label: "Income. Add positive amounts shown on line 21. Do not include any losses"
+    type: NonNegDollars
+    expr: {op: sum, of: [sche.h_24_rental, sche.h_24_royalty]}
+    note: "Limitation: the supplied text does not include this line's instructions; it is encoded from the line's own wording."
+  - id: sche.h_25_royalty
+    printed: "(helper)"
+    label: "Royalty losses from line 21"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: royalty
+      field: royalty.line21
+      where: {op: test, lt: [royalty.line21, {const: 0}]}
+  - id: sche.h_25_rental
+    printed: "(helper)"
+    label: "Rental real estate losses from line 22"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.line22
+      where:
+        op: test
+        all:
+          - {op: test, eq: [rental.reported, {const: true}]}
+          - {op: test, lt: [rental.line22, {const: 0}]}
+  - id: sche.line25
+    printed: "25"
+    label: "Losses. Add royalty losses from line 21 and rental real estate losses from line 22. Enter total losses here"
+    type: Dollars
+    expr: {op: sum, of: [sche.h_25_royalty, sche.h_25_rental]}
+    note: "Open point: the sign of the losses. Chosen reading: losses are carried as negative amounts, as rental.line22 and royalty.line21 hold them, so line 25 is zero or less. Limitation: the supplied text does not include this line's instructions."
+  - id: sche.line26
+    printed: "26"
+    label: "Total rental real estate and royalty income or (loss). Combine lines 24 and 25"
+    type: Dollars
+    expr: {op: sum, of: [sche.line24, sche.line25]}
+    note: "Line 25 is negative, so adding it combines the two lines."
+  - id: sche.line41
+    printed: "41"
+    label: "Total income or (loss). Combine lines 26, 32, 37, 39, and 40"
+    type: Dollars
+    expr: {op: copy, from: sche.line26}
+    note: "Limitation: the supplied text does not cover Parts II to V (lines 32, 37, 39, 40). Under this closed interface, partnership, S corporation, estate, trust, REMIC and farm items are outside scope (scope.k1, scope.remic, scope.farm), so line 41 equals line 26. This is an assumption, not text-determined."
+  - id: sche.royalty_count
+    printed: "(helper)"
+    label: "Number of royalty properties reported in Schedule E, Part I"
+    type: Count
+    expr: {op: sum_over, collection: royalty, field: royalty.one}
+    note: "Open point: the supplied pages do not define this interface. Chosen reading: the number of royalty property entries (columns) on Part I, counted by adding royalty.one over the royalty collection."
+```

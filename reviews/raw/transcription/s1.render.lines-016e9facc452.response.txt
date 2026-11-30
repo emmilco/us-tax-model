@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "Schedule 1 line 3 is 'Business income or (loss). Attach Schedule C', and the Schedule C line 31 instructions say to 'include it on Schedule 1 (Form 1040), line 3'. The restatement sums each business's line 31 (a profit, or a loss only when all investment is at risk). The not-at-risk (Form 6198) case and the excess business loss (Form 461) case are both refused by name, so the result is right within the cases the program supports."
+  - key: "5"
+    status: MATCH
+    reason: "Schedule E line 41 says to enter the result 'here and on Schedule 1 (Form 1040), line 5', and the restatement takes sche line 41 when the filer has rentals or royalties, otherwise zero. Partnership, S corporation and trust income also flow through line 41 but are not gated by this rental question; that scope is handled outside this line."
+  - key: "10"
+    status: MISMATCH
+    reason: "The IRS line says 'Combine lines 1 through 7 and 9.' The helper is labeled 'Lines 1 through 4, 6, 7 and 9', but it adds only lines 1, 2a, 3, 7 and 9, so lines 4 ('Other gains or (losses)') and 6 ('Farm income or (loss)') are left out. No refusal is shown that excludes Form 4797/4684 gains or Schedule F income."
+```

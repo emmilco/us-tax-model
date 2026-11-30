@@ -1,0 +1,1489 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 2814,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 47,
+  "return_states": {
+   "completed": 1612,
+   "incomplete": 417,
+   "refused": 1332
+  },
+  "seed": 20261026
+ },
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "royalty",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 71,
+   "branches": {
+    "differing_choose_lines": 6,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "royalty.income",
+   "candidate_shown_when": null,
+   "compared": 91,
+   "completed_witnesses": [],
+   "differ": 20,
+   "handle": "royalty.income",
+   "in_scope": 85,
+   "in_scope_agree": 69,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 4,
+    "project-unknown": 16
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "project-unknown": 8
+    },
+    "refused": {
+     "project-refuses": 4,
+     "project-unknown": 8
+    }
+   },
+   "open_at_triage": false,
+   "project": "royalty.income",
+   "shown_when": null,
+   "sources": {
+    "fixture": 21,
+    "partial": 70
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 6, \"You may be able to treat amounts received as 'royalties' for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset\""
+      },
+      "form": "Form 4797 or Schedule D (patent transfer, or coal or iron ore)",
+      "gate": "royalty[r].capital",
+      "kind": "refusal",
+      "remedy": "Royalties that may be treated as the sale of a capital asset (from a patent you transferred, or coal or iron ore you disposed of) are outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 6, \"You may be able to treat amounts received as 'royalties' for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset\""
+        },
+        "form": "Form 4797 or Schedule D (patent transfer, or coal or iron ore)",
+        "gate": "royalty[r].capital",
+        "kind": "refusal",
+        "remedy": "Royalties that may be treated as the sale of a capital asset (from a patent you transferred, or coal or iron ore you disposed of) are outside this tool."
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.capital_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 4, Line 6"
+      },
+      "form": "Schedule E, line 6 (auto and travel)",
+      "gate": "royalty[r].vehicle",
+      "kind": "refusal",
+      "remedy": "Car, truck and travel costs of a royalty are outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 4, Line 6"
+        },
+        "form": "Schedule E, line 6 (auto and travel)",
+        "gate": "royalty[r].vehicle",
+        "kind": "refusal",
+        "remedy": "Car, truck and travel costs of a royalty are outside this tool."
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.vehicle_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "f1040se",
+       "locator": "Schedule E (2025), line 18, \"Depreciation expense or depletion\""
+      },
+      "form": "Schedule E, line 18 (depreciation)",
+      "gate": "royalty[r].depreciation",
+      "kind": "refusal",
+      "remedy": "Depreciation or amortization for a royalty is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cite": {
+         "doc": "f1040se",
+         "locator": "Schedule E (2025), line 18, \"Depreciation expense or depletion\""
+        },
+        "form": "Schedule E, line 18 (depreciation)",
+        "gate": "royalty[r].depreciation",
+        "kind": "refusal",
+        "remedy": "Depreciation or amortization for a royalty is outside this tool."
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.depreciation_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p925",
+       "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+      },
+      "form": "Form 6198 (at-risk limits, earlier year)",
+      "gate": "royalty[r].at_risk_prior",
+      "kind": "refusal",
+      "remedy": "A royalty with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cite": {
+         "doc": "p925",
+         "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+        },
+        "form": "Form 6198 (at-risk limits, earlier year)",
+        "gate": "royalty[r].at_risk_prior",
+        "kind": "refusal",
+        "remedy": "A royalty with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198."
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "rentals25.royalty_at_risk_prior_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 412500,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 87500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].capital",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].capital"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "input": "royalty[r].capital",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].capital"
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[r].capital"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 412500,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 87500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].vehicle",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].vehicle"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "input": "royalty[r].vehicle",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].vehicle"
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[r].vehicle"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 412500,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line4",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line20",
+       "value": {
+        "cents": 87500,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].depreciation",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].depreciation"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "input": "royalty[r].depreciation",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].depreciation"
+       }
+      },
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[r].depreciation"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[s].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].line4",
+       "value": {
+        "cents": 20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].line20",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[s]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[s].capital",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[s].capital"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[s].line21",
+       "value": {
+        "input": "royalty[s].capital",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[s].capital"
+       }
+      },
+      {
+       "ref": "royalty[s].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[s].capital"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[s].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].line4",
+       "value": {
+        "cents": 20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].line20",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[s]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[s].vehicle",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[s].vehicle"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[s].line21",
+       "value": {
+        "input": "royalty[s].vehicle",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[s].vehicle"
+       }
+      },
+      {
+       "ref": "royalty[s].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[s].vehicle"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[s].business",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].depletion",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].line4",
+       "value": {
+        "cents": 20000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].line20",
+       "value": {
+        "cents": 50000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[s]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[s].depreciation",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[s].depreciation"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[s].line21",
+       "value": {
+        "input": "royalty[s].depreciation",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[s].depreciation"
+       }
+      },
+      {
+       "ref": "royalty[s].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[s].depreciation"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 58,
+   "branches": {
+    "differing_choose_lines": 7,
+    "untaken": 0,
+    "untaken_examples": []
+   },
+   "candidate": "royalty.loss",
+   "candidate_shown_when": null,
+   "compared": 79,
+   "completed_witnesses": [],
+   "differ": 21,
+   "handle": "royalty.loss",
+   "in_scope": 71,
+   "in_scope_agree": 52,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 2,
+    "project-unknown": 19
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "project-unknown": 19
+    },
+    "refused": {
+     "project-refuses": 2
+    }
+   },
+   "open_at_triage": true,
+   "pass": "3a5ffb6be4e3",
+   "project": "royalty.loss",
+   "shown_when": null,
+   "sources": {
+    "fixture": 21,
+    "partial": 58
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 240000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 240000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 240000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 240000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p925",
+       "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+      },
+      "form": "Form 6198 (at-risk limits, earlier year)",
+      "gate": "royalty[r].at_risk_prior",
+      "kind": "refusal",
+      "remedy": "A royalty with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "cite": {
+         "doc": "p925",
+         "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\""
+        },
+        "form": "Form 6198 (at-risk limits, earlier year)",
+        "gate": "royalty[r].at_risk_prior",
+        "kind": "refusal",
+        "remedy": "A royalty with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "rentals25.royalty_at_risk_prior_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[s].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[s].line21",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].line21",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[s]",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 3, At-Risk Rules; p925 p. 19, At-Risk Limits, \"If your losses from an at-risk activity are allowed, they\u2019re subject to recapture in later years if your amount at risk is reduced below zero\""
+      },
+      "form": "Form 6198 (at-risk limits)",
+      "gate": "royalty[s].not_at_risk",
+      "kind": "refusal",
+      "remedy": "A royalty with an amount not at risk is outside this tool, in a year with a loss and in a year with income (when the amount at risk falls below zero, losses deducted earlier are recaptured)."
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[s].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[s].loss_abs",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 3, At-Risk Rules; p925 p. 19, At-Risk Limits, \"If your losses from an at-risk activity are allowed, they\u2019re subject to recapture in later years if your amount at risk is reduced below zero\""
+        },
+        "form": "Form 6198 (at-risk limits)",
+        "gate": "royalty[s].not_at_risk",
+        "kind": "refusal",
+        "remedy": "A royalty with an amount not at risk is outside this tool, in a year with a loss and in a year with income (when the amount at risk falls below zero, losses deducted earlier are recaptured)."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "royalty.not_at_risk.income_year",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[s].line4"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "royalty[r].h_at_risk",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].line21",
+       "value": {
+        "cents": 412500,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "royalty[r]",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "royalty[r].zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "royalty[r].loss_abs",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "royalty[s].expenses_any"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "e4cbd5f46633d6a1e98f70666ca4f1dfad0ee7bf48c3e9b78765bc0e405bb630",
+ "passes": {
+  "3a5ffb6be4e3": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2814,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 35,
+    "return_states": {
+     "completed": 1612,
+     "incomplete": 428,
+     "refused": 1309
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/royalty.lines-97163ac9b879",
+   "response_sha256": "2bbf4fb1b680f5dd1f12a63787772fe319a9ea99a8e50a96c8b0c2d3ce6c4a48",
+   "review_scope": [
+    "royalty.loss",
+    "royalty.loss_abs"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "32d1aaae565ee7fbd703f2dc500521d24fb00c2e8522677b19eba783f6ef6e4d",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "d83409a03d8f8513326e2a722d25c3acbed186424e148e85496245bf676578b5"
+}

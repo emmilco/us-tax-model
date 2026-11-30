@@ -1,0 +1,115 @@
+```yaml
+lines:
+  - id: s1.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s1.line7
+    printed: "7"
+    label: "Unemployment compensation. If you received an overpayment of unemployment compensation in 2025, subtract the amount you repaid from the total amount you received. Enter the result on line 7."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s1.uc_paid, take: s1.uc_repaid}
+    refuses: [s1.uc_unsupported]
+    note: "Open: the instructions say to subtract the 2025 repayment from the total received and do not say what to do if the result is below zero. A repayment of a 2025 overpayment cannot exceed what was received in 2025, so the result is floored at zero. The tool refuses two cases: contributions to a governmental unemployment compensation program (which reduce line 7) and repayment of unemployment compensation included in an earlier year (Pub. 525)."
+
+  - id: s1.line7_box
+    printed: "7 (box)"
+    label: "If you repaid a 2025 overpayment (see instructions), check here"
+    type: Bool
+    expr: {op: test, gt: [s1.uc_repaid, {const: 0}]}
+
+  - id: s1.line7_repaid
+    printed: "7 (amount repaid)"
+    label: "and enter amount repaid"
+    type: NonNegDollars
+    expr: {op: copy, from: s1.uc_repaid}
+    shown_when: s1.line7_box
+
+  - id: s1.line8b
+    printed: "8b"
+    label: "Gambling. Enter gambling winnings not attributable to a trade or business."
+    type: NonNegDollars
+    expr: {op: copy, from: s1.gambling_winnings}
+    note: "The input already excludes winnings attributable to a trade or business (those go on Schedule C). Professional status (s1.gambling_pro) does not change the nonbusiness winnings reported here, so this line does not refuse on it."
+
+  - id: s1.has_gambling
+    printed: "(helper)"
+    label: "Gambling winnings are reported on Schedule 1, line 8b"
+    type: Bool
+    expr: {op: test, gt: [s1.line8b, {const: 0}]}
+    note: "The IRS pages do not define this interface. Chosen reading: true when line 8b shows gambling winnings. This matters because gambling losses are deductible on Schedule A, line 16, only up to the amount of winnings."
+
+  - id: s1.h_alimony_refused
+    printed: "(helper)"
+    label: "Alimony under a pre-2019 agreement with a situation this tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.alimony, {const: true}]}
+        - {op: test, eq: [s1.alimony_unsupported, {const: true}]}
+
+  - id: s1.line2a
+    printed: "2a"
+    label: "Alimony received"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.alimony, {const: true}]}
+          then: s1.alimony_received
+        - guard: {op: test, eq: [s1.alimony, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_alimony_refused]
+    note: "Alimony is included only under an agreement entered into on or before December 31, 2018 that was not changed to expressly apply the post-2018 rules. Otherwise the line is zero. Recapture of alimony and the other unsupported cases are refused."
+
+  - id: s1.h_cod_refused
+    printed: "(helper)"
+    label: "Canceled debt with a situation this tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s1.cod_any, {const: true}]}
+        - {op: test, eq: [s1.cod_unsupported, {const: true}]}
+
+  - id: s1.line8c
+    printed: "8c"
+    label: "Cancellation of debt. Enter any canceled debt."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.cod_any, {const: true}]}
+          then: s1.cod_amount
+        - guard: {op: test, eq: [s1.cod_any, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_cod_refused]
+    note: "Only nonbusiness debt is reported on line 8c (Pub. 525, Pub. 4681). The tool refuses these cases: exclusions (Form 982), the exceptions for deductible debt, student loans, gifts and price reductions, business debt, foreclosure, and joint liability."
+
+  - id: s1.line9
+    printed: "9"
+    label: "Total other income. Add lines 8a through 8z"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [s1.line8b, s1.line8c, s1.line8f, s1.line8g, s1.line8h, s1.line8i, s1.line8j, s1.line8r, s1.line8z]
+    refuses: [s1.line8_other]
+    note: "Lines 8a, 8d, 8e, 8k to 8q and 8s to 8v are outside the tool's scope (s1.line8_other refuses them), so they are omitted here rather than entered as zero."
+
+  - id: s1.line19a
+    printed: "19a"
+    label: "Alimony paid"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.alimony, {const: true}]}
+          then: s1.alimony_paid
+        - guard: {op: test, eq: [s1.alimony, {const: false}]}
+          then: s1.h_zero
+    refuses: [s1.h_alimony_refused]
+    note: "The deduction applies only to payments under an agreement entered into on or before December 31, 2018 that was not changed to expressly apply the post-2018 rules. Otherwise the line is zero."
+```

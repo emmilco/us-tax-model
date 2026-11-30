@@ -1,0 +1,438 @@
+```yaml
+lines:
+  - id: rec.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: rec.h_w2a_income_refund_counts
+    printed: "(helper)"
+    label: "A state or local income tax refund was received and the 2024 deduction was for state and local income taxes, not general sales taxes"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [refund.any, {const: true}]}
+        - {op: test, eq: [refund.sales, {const: false}]}
+
+  - id: rec.w2a_line1
+    printed: "2a:1"
+    label: "Enter the income tax refund from Form(s) 1099-G (or similar statement)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_w2a_income_refund_counts, {const: true}]}
+          then: refund.received
+        - guard: {op: test, eq: [rec.h_w2a_income_refund_counts, {const: false}]}
+          then: rec.h_zero
+    note: "Worksheet 2, footnote 1, caps line 1a at the excess of the 2024 income tax deduction over the general sales taxes that could have been deducted. Pub. 525 Example 27 says an income tax refund is not included at all when sales taxes were deducted. I therefore enter zero when refund.sales is true. The case where the refund is more than that excess is refused through refund.exc_tax on line 11."
+
+  - id: rec.w2a_line2
+    printed: "2a:2"
+    label: "Enter the refunds received for state and local real estate taxes and state and local personal property taxes"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.has_property_tax, {const: true}]}
+          then: rec.property_tax
+        - guard: {op: test, eq: [rec.has_property_tax, {const: false}]}
+          then: rec.h_zero
+
+  - id: rec.h_w2a_capped
+    printed: "(helper)"
+    label: "The 2024 Schedule A line 5d amount is more than the line 5e amount (Worksheet 2a, line 4, Yes)"
+    type: Bool
+    expr: {op: test, gt: [refund.line5d_prior_year, refund.line5e_prior_year]}
+
+  - id: rec.w2a_line6
+    printed: "2a:6"
+    label: "Add lines 1 and 2 and enter the result here"
+    type: NonNegDollars
+    expr: {op: sum, of: [rec.w2a_line1, rec.w2a_line2]}
+    shown_when: rec.h_w2a_go
+
+  - id: rec.w2a_line3
+    printed: "2a:3"
+    label: "Total state and local refunds. Add lines 1 and 2. But don't enter more than the amount of your state and local taxes shown on your 2024 Schedule A (Form 1040), line 5d"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [rec.w2a_line6, refund.line5d_prior_year]}
+
+  - id: rec.h_w2a_l4_yes
+    printed: "(helper)"
+    label: "2024 Schedule A line 5d minus line 5e"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: refund.line5d_prior_year, take: refund.line5e_prior_year}
+
+  - id: rec.w2a_line4
+    printed: "2a:4"
+    label: "Is the amount of state and local taxes paid in 2024 (2024 Schedule A, line 5d) more than the amount on your 2024 Schedule A, line 5e? No: enter the amount from line 3 on line 4 and go to line 6. Yes: subtract line 5e from line 5d and enter the result"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_w2a_capped, {const: true}]}
+          then: rec.h_w2a_l4_yes
+        - guard: {op: test, eq: [rec.h_w2a_capped, {const: false}]}
+          then: rec.w2a_line3
+
+  - id: rec.h_w2a_l5_amount
+    printed: "(helper)"
+    label: "Line 4 answered Yes and line 3 is more than line 4 (an amount is entered on line 5)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rec.h_w2a_capped, {const: true}]}
+        - {op: test, gt: [rec.w2a_line3, rec.w2a_line4]}
+
+  - id: rec.h_w2a_stop
+    printed: "(helper)"
+    label: "Line 5 No: STOP. None of the refunds on line 1 or 2 are taxable"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rec.h_w2a_capped, {const: true}]}
+        - {op: test, le: [rec.w2a_line3, rec.w2a_line4]}
+
+  - id: rec.h_w2a_go
+    printed: "(helper)"
+    label: "Worksheet 2a continues past line 5"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [rec.h_w2a_stop, {const: true}]}}
+
+  - id: rec.w2a_line5
+    printed: "2a:5"
+    label: "Is the amount on line 3 more than the amount on line 4? No: STOP, none of the refunds on line 1 or 2 are taxable. Yes: subtract line 4 from line 3 and enter the result"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.w2a_line3, take: rec.w2a_line4}
+    shown_when: rec.h_w2a_l5_amount
+
+  - id: rec.h_w2a_l7_prorated
+    printed: "(helper)"
+    label: "Divide line 1 by line 6, then multiply by the amount on line 5"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rec.w2a_line5, part: rec.w2a_line1, whole: rec.w2a_line6, places: 4}
+    note: "The text gives no rounding for the ratio. I chose to round it to four decimal places."
+
+  - id: rec.w2a_line7
+    printed: "2a:7"
+    label: "Amount to include on Worksheet 2, line 1a: if line 5 is blank, enter the amount from line 1; if there is an amount on line 5, divide line 1 by line 6, then multiply by the amount on line 5"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_w2a_capped, {const: false}]}
+          then: rec.w2a_line1
+        - guard: {op: test, eq: [rec.h_w2a_l5_amount, {const: true}]}
+          then: rec.h_w2a_l7_prorated
+        - guard: {op: test, eq: [rec.h_w2a_stop, {const: true}]}
+          then: rec.h_zero
+    shown_when: rec.h_w2a_go
+
+  - id: rec.h_w2a_l8_prorated
+    printed: "(helper)"
+    label: "Divide line 2 by line 6, then multiply by the amount on line 5"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rec.w2a_line5, part: rec.w2a_line2, whole: rec.w2a_line6, places: 4}
+    note: "The text gives no rounding for the ratio. I chose to round it to four decimal places. Line 8 is prorated on its own as printed, not computed as line 5 minus line 7."
+
+  - id: rec.w2a_line8
+    printed: "2a:8"
+    label: "Amount to include on Worksheet 2, line 1b: if line 5 is blank, enter the amount from line 2; if there is an amount on line 5, divide line 2 by line 6, then multiply by the amount on line 5"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_w2a_capped, {const: false}]}
+          then: rec.w2a_line2
+        - guard: {op: test, eq: [rec.h_w2a_l5_amount, {const: true}]}
+          then: rec.h_w2a_l8_prorated
+        - guard: {op: test, eq: [rec.h_w2a_stop, {const: true}]}
+          then: rec.h_zero
+    shown_when: rec.h_w2a_go
+
+  - id: rec.line1a
+    printed: "1a"
+    label: "State/local income tax refund or credit"
+    type: NonNegDollars
+    expr: {op: copy, from: rec.w2a_line7}
+
+  - id: rec.line1b
+    printed: "1b"
+    label: "State/local real estate and personal property taxes"
+    type: NonNegDollars
+    expr: {op: copy, from: rec.w2a_line8}
+
+  - id: rec.h_mortgage
+    printed: "(helper)"
+    label: "Refund of 2024 home mortgage interest (not more than the amount deducted)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.has_mortgage, {const: true}]}
+          then: rec.mortgage
+        - guard: {op: test, eq: [rec.has_mortgage, {const: false}]}
+          then: rec.h_zero
+
+  - id: rec.h_medical_capped
+    printed: "(helper)"
+    label: "Medical reimbursement, not more than the amount deducted for 2024"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [rec.medical, rec.medical_deducted]}
+
+  - id: rec.h_medical
+    printed: "(helper)"
+    label: "Medical and dental reimbursements entered on line 2"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.has_medical, {const: true}]}
+          then: rec.h_medical_capped
+        - guard: {op: test, eq: [rec.has_medical, {const: false}]}
+          then: rec.h_zero
+
+  - id: rec.h_other_capped
+    printed: "(helper)"
+    label: "Other Schedule A refunds or reimbursements, not more than the amount deducted for 2024"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [rec.other, rec.other_deducted]}
+
+  - id: rec.h_other
+    printed: "(helper)"
+    label: "Other Schedule A refunds or reimbursements entered on line 2"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.has_other, {const: true}]}
+          then: rec.h_other_capped
+        - guard: {op: test, eq: [rec.has_other, {const: false}]}
+          then: rec.h_zero
+
+  - id: rec.line2
+    printed: "2"
+    label: "Enter the total of all other Schedule A (Form 1040) refunds or reimbursements (excluding the amounts you entered on lines 1a and 1b)"
+    type: NonNegDollars
+    expr: {op: sum, of: [rec.h_mortgage, rec.h_medical, rec.h_other]}
+    note: "Footnote 2 says not to enter more than the amount deducted. I cap medical and other recoveries at the deducted amounts. The mortgage input is already capped. General sales tax refunds are refused through rec.sales_tax."
+
+  - id: rec.line3
+    printed: "3"
+    label: "Add lines 1a, 1b, and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [rec.line1a, rec.line1b, rec.line2]}
+
+  - id: rec.line4
+    printed: "4"
+    label: "Itemized deductions for the prior year. For 2024: Schedule A (Form 1040), line 17"
+    type: NonNegDollars
+    expr: {op: copy, from: refund.line17_prior_year}
+
+  - id: rec.line5
+    printed: "5"
+    label: "Enter any amount previously refunded to you (don't enter an amount from line 1a, 1b, or 2)"
+    type: NonNegDollars
+    expr: {op: copy, from: rec.h_zero}
+    note: "The closed input interface supplies no figure for amounts of 2024 deductions refunded before 2025, and no screening input covers that case. I enter zero. This is a limitation of the interface, not a reading of the text."
+
+  - id: rec.line6
+    printed: "6"
+    label: "Subtract line 5 from line 4"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.line4, take: rec.line5}
+
+  - id: rec.line7
+    printed: "7"
+    label: "Standard deduction for the prior year"
+    type: NonNegDollars
+    expr: {op: copy, from: refund.line7}
+    note: "The rec interface has no input for the 2024 standard deduction. I take it from the State and Local Income Tax Refund Worksheet's line 7 (2024 standard deduction plus additional amounts). Whether that line is computed outside the refund worksheet's own path is not determined by these pages."
+
+  - id: rec.line8
+    printed: "8"
+    label: "Subtract line 7 from line 6. If the result is zero or less, stop here. The amounts on lines 1a, 1b, and 2 aren't taxable"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.line6, take: rec.line7}
+
+  - id: rec.h_past8
+    printed: "(helper)"
+    label: "Line 8 is more than zero (the worksheet continues past line 8)"
+    type: Bool
+    expr: {op: test, gt: [rec.line8, {const: 0}]}
+
+  - id: rec.line9
+    printed: "9"
+    label: "Enter the smaller of line 3 or line 8"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [rec.line3, rec.line8]}
+    shown_when: rec.h_past8
+
+  - id: rec.line10
+    printed: "10"
+    label: "Taxable income for prior year (2024 Form 1040, line 15). If taxable income is a negative amount, enter that amount in brackets"
+    type: Dollars
+    expr: {op: subtract, from: rec.agi_prior, take: rec.ded_prior}
+    shown_when: rec.h_past8
+    note: "A negative 2024 taxable income is defined as Form 1040 lines 12 and 13 together exceeding line 11. I compute line 10 as line 11 minus line 14. NOL carryover adjustments (footnote 4) are not modeled."
+
+  - id: rec.h_neg_ti
+    printed: "(helper)"
+    label: "Amount by which 2024 Form 1040 line 14 exceeds line 11 (the negative taxable income, as a positive amount)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.ded_prior, take: rec.agi_prior}
+
+  - id: rec.h_l11_neg
+    printed: "(helper)"
+    label: "Add lines 9 and 10 (but not less than zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.line9, take: rec.h_neg_ti}
+
+  - id: rec.h_ti_conflict
+    printed: "(helper)"
+    label: "The answer on whether 2024 taxable income was more than zero disagrees with 2024 Form 1040 lines 11 and 14"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [rec.ti_positive, {const: true}]}
+            - {op: test, le: [rec.agi_prior, rec.ded_prior]}
+        - op: test
+          all:
+            - {op: test, eq: [rec.ti_positive, {const: false}]}
+            - {op: test, gt: [rec.agi_prior, rec.ded_prior]}
+
+  - id: rec.line11
+    printed: "11"
+    label: "Amount to include in income for 2025: if line 10 is zero or more, enter the amount from line 9; if line 10 is a negative amount, add lines 9 and 10 and enter the result (but not less than zero)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.ti_positive, {const: true}]}
+          then: rec.line9
+        - guard: {op: test, eq: [rec.ti_positive, {const: false}]}
+          then: rec.h_l11_neg
+    refuses:
+      - rec.not_2024
+      - rec.nonitemized
+      - rec.sales_tax
+      - rec.two_returns
+      - refund.exc_tax
+      - refund.exc_who
+      - {when: rec.h_ti_conflict, when_known: true}
+    shown_when: rec.h_past8
+    note: "Several cases are refused instead of computed. Unused credits and AMT in 2024 (refund.exc_tax) require refiguring 2024 tax. Recoveries for other years need a separate worksheet. Nonitemized recoveries must first be added to AGI. Sales tax refunds and two separate 2024 returns are also refused."
+
+  - id: rec.h_all_included
+    printed: "(helper)"
+    label: "Line 11 equals line 3"
+    type: Bool
+    expr: {op: test, eq: [rec.line11, rec.line3]}
+
+  - id: rec.h_rest
+    printed: "(helper)"
+    label: "Lines 1b and 2 added"
+    type: NonNegDollars
+    expr: {op: sum, of: [rec.line1b, rec.line2]}
+
+  - id: rec.h_case_1a_zero
+    printed: "(helper)"
+    label: "Line 11 is less than line 3 and line 1a is zero"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rec.h_all_included, {const: false}]}
+        - {op: test, eq: [rec.line1a, {const: 0}]}
+
+  - id: rec.h_case_rest_zero
+    printed: "(helper)"
+    label: "Line 11 is less than line 3, there is an amount on line 1a, and lines 1b and 2 are zero"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rec.h_all_included, {const: false}]}
+        - {op: test, gt: [rec.line1a, {const: 0}]}
+        - {op: test, eq: [rec.h_rest, {const: 0}]}
+
+  - id: rec.h_split
+    printed: "(helper)"
+    label: "Line 11 is less than line 3, and there are amounts on line 1a and on line 1b or 2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rec.h_all_included, {const: false}]}
+        - {op: test, gt: [rec.line1a, {const: 0}]}
+        - {op: test, gt: [rec.h_rest, {const: 0}]}
+    note: "The text says 'either line 1a or line 1b or line 2 is zero'. I read the second case as line 1a being zero, or lines 1b and 2 both being zero. The split worksheet (A to C) applies when line 1a and at least one of lines 1b or 2 have amounts."
+
+  - id: rec.line_b
+    printed: "B"
+    label: "Multiply the amount on line 11 by the percentage on line A (line 1a divided by line 3). Enter the result here and on Schedule 1 (Form 1040), line 1"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rec.line11, part: rec.line1a, whole: rec.line3, places: 4}
+    shown_when: rec.h_split
+    note: "Line A ('Enter the percentage') states no rounding. I chose to round the decimal to four places (two decimals of a percentage)."
+
+  - id: rec.line_c
+    printed: "C"
+    label: "Subtract the amount on line B from the amount on line 11. Enter the result here and on Schedule 1 (Form 1040), line 8z"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.line11, take: rec.line_b}
+    shown_when: rec.h_split
+
+  - id: rec.path
+    printed: "(helper)"
+    label: "A recovery other than a state or local income tax refund (real estate or personal property tax, mortgage interest, medical, or other Schedule A item) was received, so Worksheet 2 must be used instead of the State and Local Income Tax Refund Worksheet"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [rec.has_property_tax, {const: true}]}
+        - {op: test, eq: [rec.has_mortgage, {const: true}]}
+        - {op: test, eq: [rec.has_medical, {const: true}]}
+        - {op: test, eq: [rec.has_other, {const: true}]}
+    note: "From Pub. 525's list of cases requiring this discussion (statement 2, a refund other than an income tax refund). When this is true, the state income tax refund also goes through Worksheet 2 (line 1a) and rec.to_line1 replaces the refund worksheet's result."
+
+  - id: rec.to_line1
+    printed: "(helper)"
+    label: "Amount from Worksheet 2 to enter on Schedule 1 (Form 1040), line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_all_included, {const: true}]}
+          then: rec.line1a
+        - guard: {op: test, eq: [rec.h_case_1a_zero, {const: true}]}
+          then: rec.h_zero
+        - guard: {op: test, eq: [rec.h_case_rest_zero, {const: true}]}
+          then: rec.line11
+        - guard: {op: test, eq: [rec.h_split, {const: true}]}
+          then: rec.line_b
+
+  - id: rec.to_line8z
+    printed: "(helper)"
+    label: "Amount from Worksheet 2 to enter on Schedule 1 (Form 1040), line 8z"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rec.h_all_included, {const: true}]}
+          then: rec.h_rest
+        - guard: {op: test, eq: [rec.h_case_1a_zero, {const: true}]}
+          then: rec.line11
+        - guard: {op: test, eq: [rec.h_case_rest_zero, {const: true}]}
+          then: rec.h_zero
+        - guard: {op: test, eq: [rec.h_split, {const: true}]}
+          then: rec.line_c
+```

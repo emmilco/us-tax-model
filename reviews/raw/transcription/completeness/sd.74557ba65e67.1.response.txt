@@ -1,0 +1,33 @@
+```yaml
+claims:
+  - item: "sd.distributions"
+    sentences:
+      - quote: "If you received capital gain distributions as a nominee (that is, they were paid to you but actually belong to someone else), report on Schedule D, line 13, only the amount that belongs to you."
+        page: "i1040sd p. 2"
+      - quote: "Attach a statement showing the full amount you received and the amount you received as a nominee."
+        page: "i1040sd p. 2"
+    why_uncovered: "sd.distributions only asks for Form 1099-DIV box 2a. It does not ask whether any of that amount was received as a nominee for someone else. No refusal covers nominee distributions, so the whole box 2a amount flows to line 13. The required statement is not produced either."
+    effect: "amount"
+  - item: "sd.carryover"
+    sentences:
+      - quote: "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "i1040sd p. 10"
+      - quote: "If you excluded canceled debt from income in 2025, see Pub. 4681."
+        page: "i1040sd p. 10"
+    why_uncovered: "The sd.carryover question tells joint 2025 filers how to answer but gives no rule for a 2025 separate return following a 2024 joint return. Nothing allocates the joint carryover to the spouse who actually had the loss, so a separate filer could claim the whole joint carryover. Nothing asks about canceled debt excluded in 2025 either, and that exclusion can reduce the capital loss carryover (attribute reduction). No refusal covers either case."
+    effect: "amount"
+  - item: "sd.special_any"
+    sentences:
+      - quote: "However, beginning in 2018, the long-term holding period for certain gains with respect to “applicable partnership interests” is more than 3 years."
+        page: "i1040sd p. 2"
+    why_uncovered: "The special-situations screen asks about partnership interests that hold collectibles or section 1250 property. It does not ask about gains on applicable partnership interests (carried interests). Such a gain held more than 1 year but not more than 3 years must be treated as short-term, and nothing screens for it or refuses it."
+    effect: "amount"
+  - item: "sd.sec1256"
+    sentences:
+      - quote: "Use Form 6781 to report conversion transactions."
+        page: "p550 p. 79"
+      - quote: "You can net gains and losses only if you identify the conversion transaction as an identified netting transaction on your books and records."
+        page: "p550 p. 79"
+    why_uncovered: "The sd.sec1256 gate asks only about section 1256 contracts and straddles. A conversion transaction need not be either one, but part of its gain is treated as ordinary income and it must be reported on Form 6781. No question routes conversion transactions to the Form 6781 refusal, so such gains would be reported as capital gain on the Form 8949 lines."
+    effect: "amount"
+```

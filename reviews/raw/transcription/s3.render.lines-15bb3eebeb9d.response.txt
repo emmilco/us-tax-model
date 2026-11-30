@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 is 'Add lines 6a through 6z'. Each line from 6a through 6m that could be nonzero is covered by a named refusal: 6a (Form 3800), 6b (Form 8801), 6c (Form 8839), 6d (Schedule R), 6f and 6m (Form 8936), 6g (Form 8396), 6h and 6i (via 2024 forms 8859 and 8582-CR), 6j (Form 8911), 6k (Form 8912) and 6l (Form 8978). Within the supported cases $0 is correct."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is 'Add lines 13a through 13z'. Refusals cover 13a (Form 2439 box 2), 13b (section 1341 credit for repayments over $3,000), 13c (Form 3800 elective payment), 13d (net 965 deferred amount) and the 13z items the instructions name (960(c), Form 8689, Form 1062). Within the supported cases $0 is correct."
+```

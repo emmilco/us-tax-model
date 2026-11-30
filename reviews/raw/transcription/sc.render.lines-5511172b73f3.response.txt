@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "32"
+    status: MATCH
+    reason: "The question follows the line 32 instructions for checking box 32b. It covers nonrecourse loans not secured by your own property other than property used in the business and that you aren't personally responsible to repay, with the real-property financing exception (Pub. 925 confirms qualified nonrecourse financing is at risk). It also covers amounts protected by a guarantee or stop-loss arrangement, excluding casualty and tort-liability insurance, and amounts borrowed from someone with a non-creditor interest or a person related to them under section 465(b)(3)(C)."
+  - key: "4 (sc.f7206_line4)"
+    status: MATCH
+    reason: "Form 7206 line 4 says 'Enter your net profit ... from the trade or business under which the insurance plan is established'; the restatement uses this Schedule C's line 31 result, entering zero for a loss. The optional-method footnote and other self-employment income are excluded by the Schedule SE screen refusal."
+  - key: "5 (sc.f7206_line5)"
+    status: MATCH
+    reason: "Line 5 asks for 'the total of all net profits from Schedule C (Form 1040), line 31 ... Don't include any net losses'; the restatement adds each of the person's Schedule C profits and counts losses as zero. Schedule F and K-1 income are excluded by the self-employment screen."
+  - key: "7 (sc.f7206_line7)"
+    status: MATCH
+    reason: "Line 7 says 'Multiply Schedule 1 (Form 1040), line 15, deductible part of self-employment tax, by the percentage on line 6' (line 4 divided by line 5). Schedule 1 line 15 is Schedule SE line 13, which the restatement uses for this person, and it enters zero when line 4 is zero. Rounding the ratio to 6 places and capping it at 1 does not change the result materially."
+  - key: "9 (sc.f7206_line9)"
+    status: MATCH
+    reason: "Line 9 asks for the Schedule 1 line 16 SEP or SIMPLE amount 'attributable to the same trade or business in which the insurance plan is established.' A plan with more than one Schedule C is refused (person.plan_screened), so within supported cases the ratio is 1 for a profitable business, giving the full plan deduction, or zero when there is no profit."
+  - key: "1(c)"
+    status: MATCH
+    reason: "The Form 8995 instructions say QBI includes 'all items that are attributable to the trade or business,' including the 'deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans.' The restatement subtracts these three from the Schedule C result, and losses limited by the at-risk rules are refused."
+```

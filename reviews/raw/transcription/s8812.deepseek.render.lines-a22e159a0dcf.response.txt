@@ -1,0 +1,10 @@
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "The restatement follows the IRS branch on line 16b under $5,100 vs $5,100 or more, including the smaller of lines 17 and 20, line 17 when line 20 covers it, or the smaller of lines 17 and 26 through Part II-B, with zero after a stop; the Puerto Rico path is expressly refused."
+  - key: "(CLW B 11)"
+    status: MATCH
+    reason: "For line 2 of Credit Limit Worksheet B at least $5,100, it correctly uses zero when line 5 is at least line 1 and otherwise subtracts line 10 from line 9 with a zero floor; otherwise it uses zero, while the Puerto Rico exception path is expressly refused."
+  - key: "(CLW B 12)"
+    status: MATCH
+    reason: "Credit Limit Worksheet B line 12 says to enter the larger of line 5 or line 11, which is exactly what the restatement says."

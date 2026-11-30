@@ -1,0 +1,217 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Restates qualified solar electric property costs and the solar roofing/structural and pool limits in the IRS instructions."
+  - key: "2"
+    status: MATCH
+    reason: "Restates qualified solar water heating property costs, including the half-solar-energy and certification requirements."
+  - key: "3"
+    status: MATCH
+    reason: "Restates qualified small wind energy property costs; the home need not be the main home."
+  - key: "4"
+    status: MATCH
+    reason: "Restates qualified geothermal heat pump property costs and the Energy Star requirement."
+  - key: "5a"
+    status: MATCH
+    reason: "Restates the battery-storage capacity gate and the timing rule for when costs count."
+  - key: "5b"
+    status: MATCH
+    reason: "Enters qualified battery storage technology costs only when line 5a is Yes; otherwise zero."
+  - key: "6a"
+    status: MATCH
+    reason: "Adds lines 1 through 5b; the refusals narrow business-use and later-year construction cases."
+  - key: "6b"
+    status: MATCH
+    reason: "Multiplies line 6a by 30%."
+  - key: "7a"
+    status: MATCH
+    reason: "Restates the qualified fuel cell property question for the main home."
+  - key: "11"
+    status: MATCH
+    reason: "Within the no-fuel-cell case supported here, line 11 is zero; fuel cell cases are refused."
+  - key: "12"
+    status: MISMATCH
+    reason: "IRS line 12 says 'Enter the amount, if any, from your 2024 Form 5695, line 16'; it does not provide for adding the line 16 amounts from more than one such form."
+  - key: "13"
+    status: MATCH
+    reason: "Adds line 6b, line 11, and line 12; the helpers implement the skip-if-only-carryforward rule."
+  - key: "14"
+    status: MATCH
+    reason: "Uses the Residential Clean Energy Credit Limit Worksheet line 3 amount, with a zero floor."
+  - key: "15"
+    status: MATCH
+    reason: "Enters the smaller of line 13 or line 14."
+  - key: "16"
+    status: MATCH
+    reason: "Subtracts line 15 from line 13, with a zero floor."
+  - key: "17a"
+    status: MATCH
+    reason: "Restates the main-home qualified energy efficiency improvement question and one-main-home rule."
+  - key: "17b"
+    status: MATCH
+    reason: "Restates the original-user requirement."
+  - key: "17c"
+    status: MATCH
+    reason: "Restates the five-year remaining-in-use requirement."
+  - key: "17e"
+    status: MATCH
+    reason: "Restates the new-construction limitation for Section A improvements."
+  - key: "18a"
+    status: MATCH
+    reason: "Restates the insulation or air-sealing cost, excluding labor."
+  - key: "18b"
+    status: MATCH
+    reason: "Multiplies line 18a by 30% and caps it at $1,200."
+  - key: "19a"
+    status: MATCH
+    reason: "Restates the most expensive qualifying exterior door cost, excluding labor."
+  - key: "19c"
+    status: MATCH
+    reason: "Multiplies line 19a by 30% and caps it at $250."
+  - key: "19d (i)"
+    status: MATCH
+    reason: "Restates the next most expensive qualifying exterior door cost."
+  - key: "19d (ii)"
+    status: MATCH
+    reason: "Restates the third most expensive qualifying exterior door cost."
+  - key: "19e"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying exterior doors."
+  - key: "19f"
+    status: MATCH
+    reason: "Adds the line 19d door costs and line 19e."
+  - key: "19g"
+    status: MATCH
+    reason: "Multiplies line 19f by 30%."
+  - key: "19h"
+    status: MATCH
+    reason: "Adds lines 19c and 19g and caps the result at $500."
+  - key: "20a (i)"
+    status: MATCH
+    reason: "Restates the most expensive qualifying exterior window or skylight cost."
+  - key: "20a (ii)"
+    status: MATCH
+    reason: "Restates the second most expensive qualifying exterior window or skylight cost."
+  - key: "20a (iii)"
+    status: MATCH
+    reason: "Restates the third most expensive qualifying exterior window or skylight cost."
+  - key: "20a (iv)"
+    status: MATCH
+    reason: "Restates the fourth most expensive qualifying exterior window or skylight cost."
+  - key: "20b"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying exterior windows and skylights."
+  - key: "20c"
+    status: MATCH
+    reason: "Adds the line 20a costs and line 20b."
+  - key: "20d"
+    status: MATCH
+    reason: "Multiplies line 20c by 30% and caps it at $600."
+  - key: "21a"
+    status: MATCH
+    reason: "Restates the qualified energy property cost question, including second-home and rental use."
+  - key: "21b"
+    status: MATCH
+    reason: "Restates the original-placed-in-service requirement."
+  - key: "22a"
+    status: MATCH
+    reason: "Restates the most expensive central air conditioner cost at the required CEE tier."
+  - key: "22b"
+    status: MATCH
+    reason: "Restates the cost of all other central air conditioners at the required CEE tier."
+  - key: "22c"
+    status: MATCH
+    reason: "Adds lines 22a and 22b."
+  - key: "22d"
+    status: MATCH
+    reason: "Multiplies line 22c by 30% and caps it at $600."
+  - key: "23a (i)"
+    status: MATCH
+    reason: "Restates the most expensive qualifying water heater cost."
+  - key: "23a (ii)"
+    status: MATCH
+    reason: "Restates the second most expensive qualifying water heater cost."
+  - key: "23b"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying water heaters."
+  - key: "23c"
+    status: MATCH
+    reason: "Adds lines 23a and 23b."
+  - key: "23d"
+    status: MATCH
+    reason: "Multiplies line 23c by 30% and caps it at $600."
+  - key: "24a"
+    status: MATCH
+    reason: "Restates the most expensive qualifying furnace or hot water boiler cost, including the oil-furnace conditions."
+  - key: "24b"
+    status: MATCH
+    reason: "Restates the cost of all other such furnaces and hot water boilers."
+  - key: "24c"
+    status: MATCH
+    reason: "Adds lines 24a and 24b."
+  - key: "24d"
+    status: MATCH
+    reason: "Multiplies line 24c by 30% and caps it at $600."
+  - key: "25a"
+    status: MATCH
+    reason: "Restates the enabling-property relationship and the 2024/2025 safe harbor."
+  - key: "25c"
+    status: MATCH
+    reason: "Restates the enabling-property cost, including NEC, 200-amp, and enabled-property requirements."
+  - key: "25e"
+    status: MATCH
+    reason: "Multiplies line 25c by 30% and caps it at $600."
+  - key: "26a"
+    status: MATCH
+    reason: "Restates the home energy audit requirements, including the Qualified Home Energy Auditor and report contents."
+  - key: "26b"
+    status: MATCH
+    reason: "Restates the cost of home energy audits paid in 2025."
+  - key: "26c"
+    status: MATCH
+    reason: "Multiplies line 26b by 30% and caps it at $150."
+  - key: "27"
+    status: MATCH
+    reason: "Adds exactly the lines the IRS line 27 lists."
+  - key: "28"
+    status: MATCH
+    reason: "Enters the smaller of line 27 or $1,200."
+  - key: "29a"
+    status: MATCH
+    reason: "Restates the most expensive qualifying heat pump cost."
+  - key: "29b"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying heat pumps."
+  - key: "29c"
+    status: MATCH
+    reason: "Restates the most expensive qualifying heat pump water heater cost."
+  - key: "29d"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying heat pump water heaters."
+  - key: "29e"
+    status: MATCH
+    reason: "Restates the most expensive qualifying biomass stove or boiler cost."
+  - key: "29f"
+    status: MATCH
+    reason: "Restates the cost of all other qualifying biomass stoves and boilers."
+  - key: "29g"
+    status: MATCH
+    reason: "Adds lines 29a through 29f."
+  - key: "29h"
+    status: MATCH
+    reason: "Multiplies line 29g by 30% and caps it at $2,000."
+  - key: "30"
+    status: MATCH
+    reason: "Adds lines 28 and 29h; the refusals name excluded allocation and new-home cases."
+  - key: "31"
+    status: MATCH
+    reason: "Uses the Energy Efficient Home Improvement Credit Limit Worksheet line 3 amount, with a zero floor."
+  - key: "32"
+    status: MATCH
+    reason: "Enters the smaller of line 30 or line 31 when Part II is completed; otherwise zero."
+  - key: "32a"
+    status: MATCH
+    reason: "Matches the joint-occupant checkbox; joint-occupancy allocation cases are refused at line 30."
+  - key: "32b"
+    status: MATCH
+    reason: "Matches the condominium or cooperative fractional-share checkbox."

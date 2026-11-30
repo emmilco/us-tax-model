@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "1"
+    status: UNCLEAR
+    reason: "The IRS line says \"Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15,\" enclosed in parentheses if it would have been a loss. The restatement instead computes 2024 line 11 minus line 14, and nothing in the text given says line 15 equals line 11 minus line 14. The restatement also leaves out Form 1040-NR without a refusal."
+  - key: "2"
+    status: MATCH
+    reason: "This matches \"Enter the loss from your 2024 Schedule D, line 21, as a positive amount.\" The refusal only screens out inconsistent entries."
+  - key: "3"
+    status: MATCH
+    reason: "Adding line 1 and line 2, with a floor at zero, matches \"Combine lines 1 and 2. If zero or less, enter -0-.\""
+  - key: "4"
+    status: MATCH
+    reason: "This matches \"Enter the smaller of line 2 or line 3.\""
+  - key: "5"
+    status: MATCH
+    reason: "Zero minus 2024 line 7, floored at zero, gives the loss as a positive amount. It also gives -0- when line 7 is not a loss, which matches \"otherwise, enter -0- on line 5.\""
+  - key: "6"
+    status: MATCH
+    reason: "Line 15 floored at zero matches \"Enter any gain from your 2024 Schedule D, line 15. If a loss, enter -0-.\" The gate on a line 7 loss reflects the instruction to skip to line 9 otherwise."
+  - key: "7"
+    status: MATCH
+    reason: "This matches \"Add lines 4 and 6.\""
+  - key: "8"
+    status: MATCH
+    reason: "This matches \"Subtract line 7 from line 5. If zero or less, enter -0-.\""
+  - key: "9"
+    status: MATCH
+    reason: "Zero minus line 15, floored at zero, matches \"Enter the loss from your 2024 Schedule D, line 15, as a positive amount.\" The line is gated on line 15 being a loss, as the IRS text directs."
+  - key: "10"
+    status: MATCH
+    reason: "Line 7 floored at zero matches \"Enter any gain from your 2024 Schedule D, line 7. If a loss, enter -0-.\""
+  - key: "11"
+    status: MATCH
+    reason: "This matches \"Subtract line 5 from line 4. If zero or less, enter -0-.\""
+  - key: "12"
+    status: MATCH
+    reason: "This matches \"Add lines 10 and 11.\""
+  - key: "13"
+    status: MATCH
+    reason: "This matches \"Subtract line 12 from line 9. If zero or less, enter -0-.\""
+```

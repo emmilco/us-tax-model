@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who took out a car loan in 2025 and refinanced it later in 2025 may report this loan's interest as the combined interest on the original and new loans, or as only the new loan's interest, and the two readings give different amounts."
+    source_text: "fr-2025-24154 p. 21, Proposed § 1.163-16(d)(4): \"The amount of the new loan that is an SPVL is limited to the outstanding balance of the refinanced loan as of the date of the refinancing. A taxpayer allocates principal and interest between the amount of the new loan that is an SPVL and the remaining portion of the indebtedness on a pro rata basis.\""
+    why: "carloan.refi_interest applies the new loan's qualifying ratio to the answer. If the filer combines both loans, that ratio also cuts the original loan's interest, which fully qualifies. If the filer reports only the new loan, nothing in the question says where the original loan's 2025 interest goes."
+    bound: ""
+```

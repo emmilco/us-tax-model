@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "4"
+    status: MATCH
+    reason: "The instructions say to 'Enter on line 4 the gross amount of royalty income, even if state or local taxes were withheld' and to report the Form 1099-MISC amount, and 'If you own a part interest... report only your part.' The restatement's gross-before-withholding, your-share input matches; the specific 'box 2' citation is not in the given text but does not change the amount."
+  - key: "10"
+    status: MISMATCH
+    reason: "The helper takes all legal and professional fees paid for the royalty. The instructions exclude some of them: 'Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees,' and no refusal or helper wording removes them."
+  - key: "16"
+    status: MATCH
+    reason: "Line 16 is 'Taxes', and the instructions say 'Include taxes withheld by the producer on line 16.' The helper's taxes paid, including any the payer withheld, matches; when there are no expenses the line is zero."
+  - key: "19"
+    status: MISMATCH
+    reason: "The helper takes all 'Other costs of it (not depletion)', with only line 10 and line 16 broken out. The IRS limits line 19 to 'any ordinary and necessary expenses not listed on lines 5 through 18', so costs belonging on, for example, line 8 commissions, line 11 management fees, line 13 other interest or line 17 utilities would be put on line 19 instead of their own lines."
+  - key: "20"
+    status: MATCH
+    reason: "The form says 'Total expenses. Add lines 5 through 19.' Lines 6 and 18 are excluded by refusals, and the program routes every other expense through lines 10, 16 and 19. Adding those three gives the same total for the supported cases."
+  - key: "21"
+    status: MISMATCH
+    reason: "The form says 'Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198,' and the instructions say 'If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss. Enter that...'. The at_risk_prior refusal covers only Form 6198 history on earlier returns, so a 2025 loss with amounts not at risk is neither refused nor limited."
+```

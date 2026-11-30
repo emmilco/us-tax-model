@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The S corporation has a fiscal tax year ending in 2026 (for example, February 2026), and a shareholder’s personal use of a rental home in January 2026 exceeds the greater of 14 days or 10% of the fair-rental days."
+    irs_text: "i1120ssk p. 5: 'The rental of a dwelling unit any shareholder used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value'; p. 6: 'if the corporation files a return for a fiscal year, report the amounts on your tax return for the year in which the corporation’s fiscal year ends.'"
+    why: "The IRS rule applies to the corporation’s tax year, not calendar 2025. The question asks only about use 'In 2025,' so a filer can truthfully answer NO to January 2026 use even though the IRS text requires the refusal."

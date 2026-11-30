@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A wind turbine was installed in 2024 on a home under construction or reconstruction, and the filer's original use of the home began in 2025."
+    irs_text: "i5695 p. 1, Costs: \"costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins\"; also \"in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins\""
+    why: "These costs count as 2025 costs on line 3, but nothing was installed in 2025. A filer could truthfully answer no to the outer question \"Anything was installed in 2025...\", so line 3 is zeroed."
+  - kind: "NARROW"
+    situation: "A condominium management association or housing cooperative installed a small wind turbine, and the member or tenant-stockholder is treated as paying a proportionate share."
+    irs_text: "i5695 p. 2, Association or cooperative costs: \"you are treated as having paid your proportionate share of any costs of such association or corporation\""
+    why: "The filer did not install anything, and the turbine may not be 'at a home' they think of as their own. Such a filer could truthfully answer no to the outer question even though line 3 gets their share of the costs."
+  - kind: "UNCLEAR"
+    situation: "A wind turbine was put up on land near the home, such as a separate tower on the property or nearby land, rather than on the house itself."
+    irs_text: "i5695 pp. 2-3, Qualified small wind energy property costs: \"property that uses a wind turbine to generate electricity for use in connection with your home\""
+    why: "The gate asks whether something was installed 'at a home'. The IRS text only requires the property to be 'in connection with' the home, so a filer could reasonably read 'at a home' as excluding a turbine away from the house."
+```

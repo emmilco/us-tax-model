@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "4b"
+    status: MATCH
+    reason: "The IRS line reads \"Qualified dividends included on line 4a\" and says to \"Enter the portion of ordinary dividends included on line 4a that are qualified dividends\" per the Form 1040 line 3a definition. Line 4a is restated as Form 1040 lines 2b plus 3b, so taking Form 1040 line 3a (zero when there are no ordinary dividends) matches."
+  - key: "4c"
+    status: MATCH
+    reason: "The IRS line reads \"Subtract line 4b from line 4a.\" The refusal when 4b exceeds 4a only rejects inputs that contradict the text, which says 4b is \"included on line 4a.\""
+  - key: "4h"
+    status: MATCH
+    reason: "The IRS line reads \"Investment income. Add lines 4c, 4f, and 4g.\" The election helper equals line 4g when it is above zero and zero otherwise, so its value is line 4g. Its refusals narrow support to the default allocation and to elections of no more than lines 4b plus 4e (\"don't enter more than the sum of lines 4b and 4e\"), and they name what is excluded."
+```

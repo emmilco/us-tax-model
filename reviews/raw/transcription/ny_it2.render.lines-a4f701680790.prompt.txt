@@ -1,0 +1,253 @@
+Jurisdiction: New York State. The forms, worksheets and instructions in this request are New York State
+personal income tax documents (Form IT-201 and its instructions, from the New York State Department of
+Taxation and Finance), not IRS documents. Wherever the request below says IRS, read it as the New York
+State tax department and its archived pages. An amount the New York text says to take from the federal
+return (for example "federal Form 1040, line 1z") is a line of another form; where the request lists
+that federal line, it is referenced by the id listed.
+
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ny_it2
+Title: Form IT-2 (2025), Summary of W-2 Statements — one record per Form W-2
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "17a" (NonNegDollars): Input — New York State income tax withheld on this Form W-2 (box 17 for New York State; the corrected amount if you received a Form W-2c for it; 0 if none)
+    reported on this line only for an entry where: This W-2 shows New York State tax withheld, so box 17a is completed (blank otherwise) (otherwise the line is left out for that entry)
+- printed "17a (whole dollars)" (NonNegDollars): Round line 17a to the nearest multiple of (half up) $1.
+    reported on this line only for an entry where: This W-2 shows New York State tax withheld, so box 17a is completed (blank otherwise) (otherwise the line is left out for that entry)
+- printed "19" (NonNegDollars): Input — Form W-2 box 19, local income tax withheld for New York City (the corrected amount if you received a Form W-2c for it; 0 if none)
+    reported on this line only for an entry where: This W-2 shows New York City tax withheld, so box 19 for New York City is completed (blank otherwise) (otherwise the line is left out for that entry)
+    refusal: when ny_it2.yonkers_gate is true, cannot complete Yonkers tax withheld (Form IT-201 line 74). Yonkers withholding means Yonkers tax may be owed, which is outside this tool.
+- printed "19 (whole dollars)" (NonNegDollars): Round line 19 to the nearest multiple of (half up) $1.
+    reported on this line only for an entry where: This W-2 shows New York City tax withheld, so box 19 for New York City is completed (blank otherwise) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ny_it2.yonkers_gate "This W-2 shows Yonkers tax withheld" (Bool): line 19 (Yonkers) > $0
+- line 19 (Yonkers) "Local income tax withheld for Yonkers" (a line of this form judged separately) (NonNegDollars): Input — Form W-2 box 19, local income tax withheld for Yonkers (the corrected amount if you received a Form W-2c for it; 0 if none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== ny_it2 (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26) page 1 of 2, as laid out =====
+                                                                                                                                                          IT-2
+                                                Department of Taxation and Finance
+
+                                                Summary of W-2 Statements
+                                   New York State • New York City • Yonkers
+Do not detach or separate the W-2 Records below. File Form IT-2 as an entire page with your return. See instructions on the back.
+                                              Box c Employer’s information
+W-2 Record 1                                  Employer’s name
+
+Box a Employee’s Social Security number
+for this W-2 Record                           Employer’s address (number and street)
+
+
+Box b Employer identification number (EIN)    City                                              State   ZIP code                  Country
+
+
+Box 1 Wages, tips, other compensation        Box 12a Amount		                       Code            Box 14a Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 8 Allocated tips                         Box 12b Amount		                       Code            Box 14b Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 10 Dependent care benefits               Box 12c Amount		                       Code            Box 14c Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 11 Nonqualified plans                    Box 12d Amount		                       Code            Box 14d Amount		                        Description
+                                 .00                                         .00                                                      .00
+
+Box 13 Statutory employee           Retirement plan          Third-party sick pay                                                                Corrected (W-2c)
+                                                      Box 16a NYS wages, tips, etc.		             Box 17a NYS income tax withheld
+NY State information:         Box 15a
+                              NY State       N Y                                        .00		                                       .00
+                                                      Box 16b Other state wages, tips, etc.		     Box 17b Other state income tax withheld
+Other state information:      Box 15b
+                              other state                                               .00		                                       .00
+
+NYC and Yonkers 		 Box 18 Local wages, tips, etc.			 Box 19 Local income tax withheld			 Box 20 Locality name
+information (see instr.):
+                          Locality a		            .00 Locality a		                   .00 Locality a
+
+                          Locality b		            .00 Locality b		                   .00 Locality b
+
+
+
+                       Do not detach.         Box c Employer’s information
+W-2 Record 2                                  Employer’s name
+
+Box a Employee’s Social Security number
+for this W-2 Record                           Employer’s address (number and street)
+
+
+Box b Employer identification number (EIN)    City                                              State   ZIP code                  Country
+
+
+Box 1 Wages, tips, other compensation        Box 12a Amount		                       Code            Box 14a Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 8 Allocated tips                         Box 12b Amount		                       Code            Box 14b Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 10 Dependent care benefits               Box 12c Amount		                       Code            Box 14c Amount		                        Description
+                                 .00                                         .00                                                      .00
+Box 11 Nonqualified plans                    Box 12d Amount		                       Code            Box 14d Amount		                        Description
+                                 .00                                         .00                                                      .00
+
+Box 13 Statutory employee           Retirement plan          Third-party sick pay                                                                Corrected (W-2c)
+                                                      Box 16a NYS wages, tips, etc.		             Box 17a NYS income tax withheld
+NY State information:         Box 15a
+                              NY State       N Y                                        .00		                                       .00
+                                                      Box 16b Other state wages, tips, etc.		     Box 17b Other state income tax withheld
+Other state information:      Box 15b
+                              other state                                               .00		                                       .00
+
+NYC and Yonkers 		 Box 18 Local wages, tips, etc.			 Box 19 Local income tax withheld			 Box 20 Locality name
+information (see instr.):
+                          Locality a		            .00 Locality a		                   .00 Locality a
+
+                          Locality b		            .00 Locality b		                   .00 Locality b
+
+
+
+
+         102001250094
+
+
+===== ny_it2 (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26) page 2 of 2, in reading order =====
+IT-2 (2025) (back)
+Instructions
+General instructions
+Who must file this form – You must complete Form IT-2, Summary of W-2 Statements, if you file a New York State (NYS) income tax return and you received federal Form(s) W-2, Wage and Tax Statement. Complete one W-2 Record section for each federal Form W-2 you (and if filing jointly, your spouse) received even if your federal Form W-2 does not show any NYS, New York City (NYC), or Yonkers wages or tax withheld.
+If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements.
+Specific instructions
+How to complete each W-2 Record – each box in the W-2 Record corresponds to a similarly named or numbered box or area on federal Form W-2. Enter the amount, code, or description provided on your federal Form W-2 in the corresponding boxes in the W-2 Record. Enter only the information requested on Form IT-2. Complete additional Forms IT-2 if necessary.
+Multiple W-2 Records for one federal Form W-2 – If your federal Form W-2 shows more than four items in box 12 or box 14, complete an additional W-2 Record. Fill in boxes a, b, and c with the same information as on the first W-2 Record for the same federal Form W-2. Then enter the additional items in box 12 or box 14. Do not fill in additional W-2 Records to report withholding by more than one other state for the same wages.
+Entering whole dollar amounts – When entering amounts, enter whole dollar amounts only (zeros have been preprinted). Use the following rounding rules when entering your amounts; drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+Enter in box a your entire 9-digit SSN (or your spouse’s SSN) depending on whose federal Form W-2 it is. Enter in boxes b and c the EIN and employer’s name and address (including ZIP code) as they appear on the federal Form W-2. Filers with foreign earned income: if the employer’s identification number exceeds the space allowed, leave box b blank.
+Box 1 – Enter federal wages, tips, and other compensation shown in Box 1 of federal Form W-2.
+Boxes 8, 10, and 11 – If applicable, enter the amounts from federal Form W-2 for allocated tips, dependent care benefits, and nonqualified plans.
+Boxes 12a through 12d – Enter the amount(s) and code(s), if any, shown in the corresponding boxes on federal Form W-2 (such as code J, nontaxable sick pay, or code AA, designated Roth contributions under a section 401(k) plan, etc.). If there are more than four coded amounts, see Multiple W-2 Records for one federal Form W-2 above.
+Box 13 – If your federal Form W-2 has a check mark in any of the following boxes: Statutory employee, Retirement plan, or Third-party sick pay, mark an X in the corresponding box of the W-2 Record. Otherwise, leave blank.
+Corrected (W-2c) box – Mark an X in this box if the W-2 Record is for a federal Form W-2c, Corrected Wage and Tax Statement. Enter the corrected information from the W-2c in addition to all other requested information from your federal Form W-2.
+102002250094
+Boxes 14a through 14d – Enter the amount(s) and description(s), if any, shown in box 14 of federal Form W-2 (such as 414(h) or IRC 125 contributions, union dues, or uniform allowances, etc.). If there are more than four amounts and descriptions, see Multiple W-2 Records for one federal Form W-2 above.
+Boxes 15a through 17a (NYS only) – Complete only for New York State wage and withholding information (the corresponding box 15a has been prefilled with NY). Enter in box 16a the New York State wages exactly as reported on federal Form W-2. Enter in box 17a the NYS withholding, labeled as State income tax on federal Form W-2. If you have no New York State wages or withholding, leave boxes 16a and 17a blank.
+Boxes 15b through 17b (Other state information) – If the federal Form W-2 has wages and withholding for a state other than New York, complete boxes 15b, 16b, and 17b with the corresponding W-2 box information for the other state information only.
+Boxes 18 through 20 (NYC or Yonkers only) – Complete the locality boxes 18 through 20 only for NYC or Yonkers (or both) wages and withholding, if reported on federal Form W-2. Do not enter locality information from any other state. If applicable, enter in the Locality a boxes the local wages, income tax, and locality name (write NYC for New York City or Yonkers for Yonkers) from Form W-2. To report both localities, enter the other local wages, income tax, and locality name (NYC or Yonkers) in the Locality b boxes.
+Transfer the tax withheld amounts to your income tax return. Include the total NYS tax withheld amounts, the total NYC tax withheld amounts, and the total Yonkers tax withheld amounts from all your Form(s) IT-2 as follows: • NYS tax withheld – Include on Form IT-201, line 72; Form IT-203, line 62; or Form IT-205, line 34. • NYC tax withheld – Include on Form IT-201, line 73; Form IT-203, line 63; or Form IT-205, line 35. • Yonkers tax withheld – Include on Form IT-201, line 74; Form IT-203, line 64; or Form IT-205, line 36.
+Submit Form(s) IT-2 (as an entire page; do not separate records; however, you do not need to submit instructions from the back page) with your New York State income tax return. Do not submit your federal Form(s) W-2; keep them for your records. See the instructions for Form IT-201, IT-203, or IT-205 for information on assembling your return.
+
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 17 of 41, in reading order =====
+• services performed by a church employee if the church or other qualified church-controlled organization has a certificate in effect electing an exemption from employer Social Security and Medicare taxes; and • qualified services performed by a minister, a member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner or reader.
+If your net earnings from self-employment are not subject to federal self-employment tax (for example, nonresident noncitizens), use federal Schedule SE (Form 1040) to calculate your net earnings from self-employment as if they were subject to the tax.
+Note: In determining if the exclusion under IRC § 1402(a)(13) applies, an individual shall not be considered a limited partner if they directly, or indirectly, take part in the control, or participate in the management or operations of the partnership such that they are not a passive investor, regardless of their title or characterization in a partnership or operating agreement. In this case, you must include the distributive share from such partnership in your net earnings from self-employment [Tax Law § 800(e)].
+Line 54c: MCTMT for Zone 1 Multiply the amount on line 54a by 0.60% (0.0060).
+Line 54d: MCTMT for Zone 2 Multiply the amount on line 54b by 0.34% (0.0034).
+Example: You have net earnings from self-employment totaling $110,000 in the MCTD with $40,000 allocated to Zone 1, and $70,000 allocated to Zone 2. The amount allocated to Zone 1, $40,000, is exempt from the MCTMT since it is less than the $50,000 threshold. However, the amount allocated to Zone 2, $70,000, exceeds the $50,000 threshold. Therefore, you calculate your MCTMT as follows: • $70,000 (amount allocated to Zone 2) x 0.0034 (Zone 2 rate) = $238 (amount entered on line 54d)
+Example: You have net earnings from self-employment totaling $110,000 in the MCTD with $53,000 allocated to Zone 1, and $57,000 allocated to Zone 2. The net earnings allocated to both zones exceed the $50,000 threshold. Therefore, you calculate your MCTMT as follows: • $53,000 (amount allocated to Zone 1) x 0.0060 (Zone 1 rate) = $318 (amount entered on line 54c) • $57,000 (amount allocated to Zone 2) x 0.0034 (Zone 2 rate) = $194 (amount entered on line 54d) • $318 + $194 = $512 (amount entered on line 54e)
+Line 55: Yonkers resident income tax surcharge
+If you were a resident of Yonkers, did you enter an amount that is more than 0 on line 46? • If No, go to line 56. • If Yes, complete the Yonkers worksheet below and enter the amount from line o on line 55.
+IT-201-I (2025)
+Page 17 of 41
+Yonkers worksheet
+a Amount from line 46....................................... a b Amount from Form IT-213, Claim for Empire State Child Credit, line 9.................... b c Amount from Form IT-214, Claim for Real Property Tax Credit, line 20............................ c d Amount from Form IT-216, Claim for Child and Dependent Care Credit, line 14 (New York filing status  taxpayers, see instructions for Form IT-216).................... d e Amount from Form IT-215, Claim for Earned Income Credit, line 16 (New York filing status  taxpayers transfer the amount from Form IT-215, line 17).............................. e f Amount from Form IT-209, Claim for Noncustodial Parent New York State Earned Income Credit, line 32 or, if an amount is entered on line 42, the larger of line 32 or line 42............................................................. f g If you elected to claim the college tuition credit, the amount from Form IT-272, Claim for College Tuition Credit or Itemized Deduction, line 5 or 7, whichever applies....... g h Total from lines 69 and 69a from Form IT-201. h i Amount from Form IT-201-ATT, Other Tax Credits and Taxes, line 13.............................. i j Add lines b through i ...................................... j k STAR reconciliation amount (Form IT-119, line 3) ............................................................. k l Subtract line k from line j................................ l m Subtract line l from line a ............................... m n Yonkers resident tax rate (16.75%)................ n o Multiply line m by line n. Enter this amount on Form IT-201, line 55 ................................. o
+0 . 1675
+If you are filing jointly (filing status ) and only one spouse was a Yonkers resident and the other spouse was a Yonkers nonresident for all of 2025: 1. Enter special condition code Y1 on Form IT-201, Item G. 2. Calculate on a separate sheet the Yonkers resident income tax surcharge on the New York State tax of the Yonkers resident as if you had filed separate federal returns. 3. Enter the amount calculated on line 55. 4. Write the name and Social Security number of the Yonkers resident and Yonkers resident income tax surcharge on that sheet. 5. Submit that sheet with your return.
+Line 56: Yonkers nonresident earnings tax
+If you were not a resident of Yonkers, did you earn wages there? • If No, go to line 57. • If Yes, complete Form Y-203, Yonkers Nonresident Earnings Tax Return. Enter the amount of tax on line 56 and submit Form Y-203 with your return.
+
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 21 of 41, in reading order =====
+If you are a New York City resident or part-year resident and marked No at item C on the front of Form IT-201, use your New York City taxable income (see below) to calculate your credit.
+Joint returns You must calculate and use the combined New York City taxable income of both spouses: • If both spouses were city residents for all of 2025, use the amount from Form IT-201, line 47. • If both spouses were part-year city residents in 2025, use the amount from Form IT-360.1, line 47. (If each spouse was required to complete a separate Form IT-360.1, combine the line 47 amounts from both forms.) • If only one spouse was a city resident for all of 2025, use a separate sheet to calculate the New York City taxable income of the full-year city resident spouse as if they had filed a separate federal return. If the other spouse was a part-year city resident in 2025, add the amount of their New York City taxable income (from Form IT-360.1, line 47) to the result.
+All others: • If you were a city resident for all of 2025, use the amount from Form IT-201, line 47. • If you were a part-year city resident in 2025, use the amount from Form IT-360.1, line 47.
+Calculation of NYC school tax credit (rate reduction amount) for married filing jointly  and qualifying surviving spouse 
+If city taxable income is:
+over
+but not over The credit is:
+$ 21,600
+0.171% of taxable income
+$
+0
+		21,600		 500,000
+$ 37
+plus 0.228% of the excess over $21,600
+Calculation of NYC school tax credit (rate reduction amount) for single  and married filing separately 
+If city taxable income is: 			 over but not over The credit is:
+$
+0
+$ 12,000
+0.171% of taxable income
+		12,000		 500,000
+$ 21
+plus 0.228% of the excess over $12,000
+Calculation of NYC school tax credit (rate reduction amount) for head of household 
+If city taxable income is: 			 over but not over The credit is:
+$
+0
+$ 14,400
+0.171% of taxable income
+		14,400		 500,000
+$ 25
+plus 0.228% of the excess over $14,400
+Line 70: New York City earned income credit (New York City residents only)
+Did you claim the federal earned income credit for 2025 on your federal return, or could you have claimed it based on your federal adjusted gross income? • If No, you do not qualify to claim this credit. Go to line 71. • If Yes, review the instructions for Form IT-215, Claim for Earned Income Credit, or Form IT-209, Claim for Noncustodial Parent New York State Earned Income Credit, to see if
+IT-201-I (2025)
+Page 21 of 41
+you qualify for either credit. If you qualify, complete either Form IT-215 or Form IT-209, and transfer the amount from either Form IT-215 or Form IT-209 to Form IT-201, line 70. Submit Form IT-215 or Form IT-209 with your return.
+For more information, see the instructions for Form IT-215 or the instructions for Form IT-209.
+Is the IRS calculating your federal earned income tax credit? If the IRS is calculating your federal earned income tax credit, write EIC in the box to the left of the money column, and leave the money column blank on line 70. You must complete Form IT-201, lines 71 through 75, but do not complete lines 76 through 80. The Tax Department will calculate your New York City earned income credit and the resulting refund or amount due.
+If you are due a refund, we will send you the refund along with an explanatory statement. If you owe tax, you will receive a bill that must be paid within 21 days, or by April 15, 2026, whichever is later.
+Line 70a: New York City income tax elimination credit
+Review the instructions for Form IT-270, New York City Income Tax Elimination Credit, to see if you qualify for this credit. If you qualify, complete Form IT-270 and transfer the credit amount from Form IT-270 to Form IT-201, line 70a. Submit Form IT-270 with your return.
+Line 71: Other refundable credits
+Enter the total amount of other refundable credits from Form IT-201-ATT, Part 1, Section D, line 18.
+Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld
+Forms W-2 and IT-2 If you received a federal Form W-2, Wage and Tax Statement: 1. Confirm that your Social Security number on your federal Form W-2 is correct. If there is an error, contact your employer to issue you a corrected form (Form W-2c, Corrected Wage and Tax Statement). 2. Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received. You must complete a W-2 record for each W-2 you receive, even if it does not show any New York State, New York City (NYC), or Yonkers wages or tax withheld. Submit as many Forms IT-2 as you need to report all your W-2s.
+Foreign income If you received foreign income but did not receive a federal Form W-2, you must complete Form IT-2.
+Form IT-1099-R If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R, Summary of Federal Form 1099-R Statements. Submit as many Forms IT-1099-R as you need to report all the Forms 1099-R you received.
+Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following: • Form IT-2, Summary of W-2 Statements • Form IT-1099-R, Summary of Federal Form 1099-R Statements • Form 1099-G, Certain Government Payments
+

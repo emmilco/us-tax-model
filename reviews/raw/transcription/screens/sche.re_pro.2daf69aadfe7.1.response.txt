@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer works more than 750 hours, and more than half of their work time, in real estate businesses, but does not materially participate in those businesses (for example, a minority partner or passive investor in several real estate firms)."
+    irs_text: "i1040se p. 3: \"More than half of the personal services you performed in trades or businesses during the year were performed in real property trades or businesses in which you materially participated\" and \"You performed more than 750 hours of services during the year in real property trades or businesses in which you materially participated.\""
+    why: "The question asks only about hours 'in real estate businesses' and drops the 'in which you materially participated' condition, so filers who are not real estate professionals answer YES. Their rentals stay passive, and the tool's computation of line 26 is correct for them."
+  - kind: "WIDE"
+    situation: "A filer meets both real estate professional tests through a brokerage or construction business but does not materially participate in any of their own rental properties (for example, the rentals are run by a property manager)."
+    irs_text: "i1040se p. 3: \"If you qualify as a real estate professional, rental real estate activities in which you materially participated are not passive activities.\" f1040se line 43: \"from all rental real estate activities in which you materially participated\""
+    why: "Professional status changes nothing for rentals in which the filer did not materially participate. Those rentals stay passive, line 43 is zero, and the tool computes line 26 correctly, yet the question forces a YES."
+  - kind: "UNCLEAR"
+    situation: "A filer is unsure whether 'your own work time' includes hours worked as an employee in an unrelated job, which affects whether real estate work is more than half."
+    irs_text: "i1040se p. 3: \"More than half of the personal services you performed in trades or businesses during the year\""
+    why: "The help explains how employee work counts toward real estate hours but does not say that all employee hours elsewhere count in the total. A filer could leave out a salaried job from the total and wrongly answer YES."
+```

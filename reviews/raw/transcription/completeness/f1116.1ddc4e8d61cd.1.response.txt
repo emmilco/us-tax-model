@@ -1,0 +1,33 @@
+```yaml
+claims:
+  - item: "f1116.line35"
+    sentences:
+      - quote: "Generally, if you take the credit for any eligible foreign taxes, you can’t take any part of that year’s foreign taxes as a deduction."
+        page: "i1116 p. 2"
+      - quote: "In a given year, you must either claim a credit for all foreign taxes that qualify for the credit or claim a deduction for all of them."
+        page: "p514 p. 38"
+      - quote: "Don’t use Form 1116 to figure a credit for taxes paid to the U.S. Virgin Islands."
+        page: "i1116 p. 2"
+      - quote: "Instead, use Form 8689, Allocation of Individual Income Tax to the U.S. Virgin Islands."
+        page: "i1116 p. 2"
+    why_uncovered: "Nothing asks whether any 2025 foreign income tax was also deducted on Schedule A. Line 3a reads only Schedule A lines 4 and 5e, and no gate looks at foreign taxes deducted elsewhere on Schedule A. Nothing asks whether any of the tax entered was paid to the U.S. Virgin Islands, which must go on Form 8689 instead. The not_creditable gate addresses taxes that are not creditable, not taxes that are creditable but belong on a different form."
+    effect: "eligibility"
+  - item: "f1116.line9"
+    sentences:
+      - quote: "If you report on the cash basis, you can choose to take the credit for accrued taxes by checking the “Accrued” box in Part II on a timely filed original return."
+        page: "i1116 p. 18"
+      - quote: "You can’t make this choice on an amended return."
+        page: "i1116 p. 18"
+      - quote: "Once you choose to do this, you must credit foreign taxes in the year they accrue on all future returns."
+        page: "i1116 p. 18"
+      - quote: "Enter in Part II the foreign taxes that were previously suspended under section 909 and that are allowed in 2025 because the related income is taken into account in 2025."
+        page: "i1116 p. 18"
+    why_uncovered: "The encoding takes the foreign tax shown on payee statements as the taxes paid. It never asks whether an earlier accrual election requires crediting taxes in the year they accrue rather than the year they are paid. It also never asks about previously suspended section 909 taxes that become allowable in 2025. The reduction question covers only current-year splitting-event taxes, which reduce line 12; it does not cover released 909 taxes, which increase Part II."
+    effect: "amount"
+  - item: "f1116.high_taxed"
+    sentences:
+      - quote: "All passive income received during the taxable year that is subject to no withholding tax but is subject to a foreign tax other than a withholding tax shall be treated as one item of income."
+        page: "cfr-26-1-904-4 p. 4"
+    why_uncovered: "The high-tax test sorts passive income into only two groups: withholding of 15 percent or more, and withholding below 15 percent. Income subject to a non-withholding foreign tax (for example, a net-basis income tax) is not kept as its own group. It is folded into one of the rate groups, so the comparison against 37 percent can come out differently than under the regulation's grouping. No question or refusal identifies non-withholding foreign tax."
+    effect: "amount"
+```

@@ -1,0 +1,97 @@
+lines:
+  - id: clcw.line1
+    printed: "1"
+    label: "Enter the amount from your 2024 Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would have been a loss if you could enter a negative number on that line, enclose the amount in parentheses."
+    type: Dollars
+    expr: {op: subtract, from: clcw.prior_11, take: clcw.prior_14}
+    note: "The interface supplies 2024 Form 1040 lines 11 and 14 rather than line 15; line 15 is computed as line 11 minus line 14."
+  - id: clcw.line2
+    printed: "2"
+    label: "Enter the loss from your 2024 Schedule D, line 21, as a positive amount."
+    type: NonNegDollars
+    expr: {op: copy, from: clcw.prior_sd21}
+  - id: clcw.line3
+    printed: "3"
+    label: "Combine lines 1 and 2. If zero or less, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line2, take: clcw.h_line1_neg}
+  - id: clcw.line4
+    printed: "4"
+    label: "Enter the smaller of line 2 or line 3."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [clcw.line2, clcw.line3]}
+  - id: clcw.line5
+    printed: "5"
+    label: "Enter the loss from your 2024 Schedule D, line 7, as a positive amount."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.h_zero, take: clcw.prior_sd7}
+  - id: clcw.line6
+    printed: "6"
+    label: "Enter any gain from your 2024 Schedule D, line 15. If a loss, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.prior_sd15, take: clcw.h_zero}
+    shown_when: clcw.h_sd7_is_loss
+  - id: clcw.line7
+    printed: "7"
+    label: "Add lines 4 and 6."
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw.line4, clcw.line6]}
+    shown_when: clcw.h_sd7_is_loss
+  - id: clcw.line8
+    printed: "8"
+    label: "Short-term capital loss carryover for 2025. Subtract line 7 from line 5. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 6."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line5, take: clcw.line7}
+    refuses: [clcw.spouse_screen]
+    shown_when: clcw.h_sd7_is_loss
+  - id: clcw.line9
+    printed: "9"
+    label: "Enter the loss from your 2024 Schedule D, line 15, as a positive amount."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.h_zero, take: clcw.prior_sd15}
+    shown_when: clcw.h_sd15_is_loss
+  - id: clcw.line10
+    printed: "10"
+    label: "Enter any gain from your 2024 Schedule D, line 7. If a loss, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.prior_sd7, take: clcw.h_zero}
+    shown_when: clcw.h_sd15_is_loss
+  - id: clcw.line11
+    printed: "11"
+    label: "Subtract line 5 from line 4. If zero or less, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line4, take: clcw.line5}
+    shown_when: clcw.h_sd15_is_loss
+  - id: clcw.line12
+    printed: "12"
+    label: "Add lines 10 and 11."
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw.line10, clcw.line11]}
+    shown_when: clcw.h_sd15_is_loss
+  - id: clcw.line13
+    printed: "13"
+    label: "Long-term capital loss carryover for 2025. Subtract line 12 from line 9. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 14."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line9, take: clcw.line12}
+    refuses: [clcw.spouse_screen]
+    shown_when: clcw.h_sd15_is_loss
+  - id: clcw.h_line1_neg
+    printed: "(helper)"
+    label: "Negative of line 1, expressed as 2024 Form 1040 line 14 minus line 11."
+    type: Dollars
+    expr: {op: subtract, from: clcw.prior_14, take: clcw.prior_11}
+  - id: clcw.h_zero
+    printed: "(helper)"
+    label: "Zero amount helper."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.line2, take: clcw.line2}
+  - id: clcw.h_sd7_is_loss
+    printed: "(helper)"
+    label: "2024 Schedule D line 7 is a loss."
+    type: Bool
+    expr: {op: test, lt: [clcw.prior_sd7, {const: 0}]}
+  - id: clcw.h_sd15_is_loss
+    printed: "(helper)"
+    label: "2024 Schedule D line 15 is a loss."
+    type: Bool
+    expr: {op: test, lt: [clcw.prior_sd15, {const: 0}]}

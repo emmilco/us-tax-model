@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose 2024 return had an AMT liability caused only by exclusion items (for example, the standard deduction or tax-exempt interest) passes the gate, but the deferral-item question then gets a no and the line stays false."
+    irs_text: "i8801 p. 1: \"The minimum tax credit is allowed only for the AMT caused by deferral items.\""
+    why: "The gate asks only about an AMT liability, which is broader than the cited two-part condition; the gated question then applies the second part. This costs extra questions but drops no amount."
+```

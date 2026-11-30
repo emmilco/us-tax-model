@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid a 2024 care bill in 2025 but had already claimed the maximum credit on 2024 qualified expenses, so no additional amount belongs on line 9b."
+    irs_text: "i2441 (2025) p. 4, Line 9b: \"If you had qualified expenses for 2024 that you didn't pay until 2025 and you didn't claim a credit on the maximum amount of qualified expenses for 2024, you may be able to increase...\""
+    why: "The screen asks only whether the filer paid a 2024 care bill in 2025, without the instruction's condition that the 2024 maximum was not already claimed. Such a filer answers YES and is refused, even though line 9b would correctly be zero."

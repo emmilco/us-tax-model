@@ -260,7 +260,7 @@ see `.transcription/proposed/s1a.findings.md`. Project lines otherwise unchanged
 ## Landing round (2026-11-14)
 
 The interview redraft's line-scoped Claude review (pass 83265de2d095) of lines 4b, 5, 14b and 36b, ruled by the
-land3-adj5 lane against `.transcription/triage/2025/s1a.json` (executable-triage-v2; 2,597 comparisons; not rebuilt).
+land3-adj5 lane against `reviews/raw/transcription/triage/2025/s1a.json` (executable-triage-v2; 2,597 comparisons; not rebuilt).
 The redraft replaced age questions by `person.birth_year` with parameterized cut-offs. Rulings in
 `/tmp/land3-adj5/s1a.json`, applied with rule.py.
 

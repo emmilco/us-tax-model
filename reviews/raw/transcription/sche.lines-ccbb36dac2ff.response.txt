@@ -1,0 +1,34 @@
+```yaml
+lines:
+  - id: sche.line26
+    printed: "26"
+    label: "Total rental real estate and royalty income or (loss). Combine lines 24 and 25. Enter the result here. If Parts II, III, and IV, and line 40 on page 2 do not apply to you, also enter this amount on Schedule 1 (Form 1040), line 5. Otherwise, include this amount in the total on line 41 on page 2."
+    type: Dollars
+    expr: {op: sum, of: [sche.line24, sche.line25]}
+    note: "The text does not say how the parenthesized line 25 loss is stored. It is declared Dollars, so this reading takes it as a signed (zero or negative) amount. 'Combine' is read as adding line 24 and line 25 with their signs. Where the line 26 amount is entered (Schedule 1, line 5 directly, or through line 41) is a routing instruction, not part of this computation."
+  - id: sche.h_rental_count
+    printed: "(helper)"
+    label: "Number of rental real estate properties reported in Part I"
+    type: Count
+    expr:
+      op: sum_over
+      collection: rental
+      field: rental.one
+      where: {op: test, eq: [rental.reported, {const: true}]}
+    note: "Line 2 instructions say: if you used the unit as a home and rented it fewer than 15 days, do not report the rental income and do not deduct any rental expenses. So only rentals that are reported are counted, read from the catalog field rental.reported."
+  - id: sche.h_royalty_count
+    printed: "(helper)"
+    label: "Number of royalty properties reported in Part I"
+    type: Count
+    expr: {op: sum_over, collection: royalty, field: royalty.one}
+  - id: sche.any
+    printed: "(helper)"
+    label: "You are filing Schedule E (Part I has a rental real estate or royalty property to report)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [sche.h_rental_count, {const: 0, type: Count}]}
+        - {op: test, gt: [sche.h_royalty_count, {const: 0, type: Count}]}
+    note: "The pages do not define this interface. It is read as 'You are filing Schedule E' (Form 1040 instructions, EIC Step 2, question 4), limited to this slice: Part I has at least one reported rental or royalty property. Parts II to V (partnerships, S corporations, estates, trusts, REMICs, farm rental) are not in this slice. Their effect on whether Schedule E is filed is not covered here."
+```

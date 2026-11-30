@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer keeps rental books on the accrual basis for bookkeeping but reports the rental activity on the cash method for tax."
+    irs_text: "p527 (2025), p. 4, When To Deduct: \"You generally deduct your rental expenses in the year you pay them. If you use the accrual method, see Pub. 538 for more information.\""
+    why: "The question asks whether the filer keeps \"rental books on the accrual method,\" so an accrual-book/cash-tax filer truthfully answers YES and the tool refuses; but the IRS text keys the exception to using the accrual method for tax, and the tool computes the cash-method return correctly."

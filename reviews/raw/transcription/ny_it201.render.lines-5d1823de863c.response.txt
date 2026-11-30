@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say line 1 'should be the same as the amount reported on federal Form 1040, line 1z', and 'Enter only whole dollar amounts.' The refusals exclude part-year, nonresident-spouse, special-accrual, Yonkers, decedent and special-code cases, and each names what is excluded."
+  - key: "11"
+    status: MATCH
+    reason: "Line 11, 'Rental real estate, royalties, partnerships, S corporations, trusts, etc.', is the same item as Schedule 1 line 5, rounded to whole dollars."
+  - key: "12"
+    status: MISMATCH
+    reason: "The form asks for 'Rental real estate included in line 11'. The helper starts from Schedule E line 41, which 'Combine[s] lines 26, 32, 37, 39, and 40', and removes only royalties. That leaves partnership and S corporation income (line 32), estate and trust income (line 37), REMIC income (line 39) and farm rental income (line 40) inside the amount. Nothing in the glossary refuses those parts."
+  - key: "17"
+    status: MATCH
+    reason: "Follows 'Add lines 1 through 11 and 13 through 16'; line 12 is correctly left out."
+  - key: "23"
+    status: MATCH
+    reason: "Line 23 is 'Other (Form IT-225, line 9)'. The program enters zero only after refusing three cases: 168(k) property (A-209), the SUV section 179 deduction (A-208), and any other IT-225 addition, asked as a catch-all question. Within the cases it supports, zero is right."
+  - key: "24"
+    status: MATCH
+    reason: "Follows 'Add lines 19 through 23'."
+  - key: "28"
+    status: MATCH
+    reason: "The instruction asks 'Did you include interest income from U.S. government bonds or other U.S. government obligations on lines 2, 6, or 11?' and also covers qualifying fund dividends. The program refuses whenever such interest or dividends were included, so zero is right in every case it computes."
+  - key: "31"
+    status: MATCH
+    reason: "Line 31 is 'Other (Form IT-225, line 18)'. The program enters zero only after refusing 168(k) property (S-213) and any other IT-225 subtraction, which is asked as a catch-all question."
+  - key: "32"
+    status: MATCH
+    reason: "Follows 'Add lines 25 through 31'."
+```

@@ -10,9 +10,7 @@
 # rendered/, and the figure blocks its last wave writes: tools/doc_figures.py --blocks-changed) changed while it
 # ran; an edit made mid-run gets no marker. A run
 # for a year other than the default (--year N) is checked but never marked
-# green: a commit must have passed on the default year. It refuses to run when a
-# git-ignored raw review file the review logs reference is missing
-# (tools/worktree_data.py check; a linked worktree has none until cloned in). At most
+# green: a commit must have passed on the default year. At most
 # CHECK_ALL_MAX_RUNS runs, in any worktree and either script, execute at once (unset: two, and more
 # while the machine's measured load and memory leave room for one); the others wait their turn
 # (tools/check_slot.py). A green full run made in release mode
@@ -53,7 +51,6 @@ if [ -z "${CHECK_ALL_SLOT:-}" ]; then
 fi
 
 rm -f "$marker"
-python3 tools/worktree_data.py check || exit 1
 timeout 300 python3 tools/worktree_gc.py check || true  # listed, not failed: a release fails on it (release.sh)
 year_of() { python3 -I -c 'import sys; sys.path.insert(0, "tools"); import taxyear; print(taxyear.Y)' "$@"; }
 year="$(year_of "$@")"

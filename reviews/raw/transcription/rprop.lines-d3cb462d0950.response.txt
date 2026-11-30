@@ -1,0 +1,66 @@
+```yaml
+lines:
+  - id: rprop.h_year
+    printed: "(helper)"
+    label: "Year of recovery in 2025 for real property, by the year it was placed in service"
+    type: Count
+    expr: {op: keyed_lookup, table: realty_recovery_year, keys: [rprop.year]}
+  - id: rprop.h_rate
+    printed: "(helper)"
+    label: "Applicable rate from the appropriate mid-month straight line table (Pub. 946 Table A-6, residential rental property, 27.5 years; Table A-7a, nonresidential real property, 39 years), by month placed in service and year of recovery"
+    type: Rate
+    expr: {op: keyed_lookup, table: macrs_mm, keys: [rprop.kind, rprop.month, rprop.h_year]}
+  - id: rprop.h_table_dep
+    printed: "(helper)"
+    label: "Multiply column (c) by the applicable rate from the appropriate table"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: rprop.basis, rate: rprop.h_rate}
+    note: "The text does not say how to round the product. Chosen reading: round half-up to the cent, the multiply_rate default."
+  - id: rprop.h_zero
+    printed: "(helper)"
+    label: "Zero (cost or other basis fully recovered)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: rprop.h_recovered
+    printed: "(helper)"
+    label: "Residential rental property past the last year of its 27.5-year recovery period (Table A-6 ends at year 29): stop depreciating when the cost or other basis is fully recovered"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rprop.kind, {const: "residential"}]}
+        - {op: test, gt: [rprop.h_year, {const: 29, type: Count}]}
+  - id: rprop.h_pre1987
+    printed: "(helper)"
+    label: "Placed in service before 1987 (MACRS generally applies only to tangible property placed in service after 1986)"
+    type: Bool
+    expr: {op: test, eq: [rprop.year, {const: "before1987"}]}
+  - id: rprop.h_personal
+    printed: "(helper)"
+    label: "Not residential rental or nonresidential real property (the mid-month tables do not apply)"
+    type: Bool
+    expr: {op: test, eq: [rprop.kind, {const: "personal"}]}
+  - id: rprop.h_old_nonres
+    printed: "(helper)"
+    label: "Nonresidential real property placed in service in 1993 or earlier (possibly 31.5-year property, Pub. 946 Table A-7)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rprop.kind, {const: "nonresidential"}]}
+        - {op: test, ge: [rprop.h_year, {const: 33, type: Count}]}
+    note: "Pub. 946 prints Table A-7 (nonresidential real property, 31.5 years), but the supplied pages do not say which placed-in-service dates use it, and the macrs_mm table covers only Tables A-6 and A-7a. Chosen reading: refuse nonresidential property placed in service in 1993 or earlier rather than apply the 39-year rates to it."
+  - id: rprop.dep
+    printed: "(g)"
+    label: "Depreciation deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rprop.h_recovered, {const: true}]}
+          then: rprop.h_zero
+        - guard: {op: test, eq: [rprop.h_recovered, {const: false}]}
+          then: rprop.h_table_dep
+    refuses: [rprop.h_personal, rprop.h_pre1987, rprop.h_old_nonres, rprop.short_class, rprop.qip, rprop.disposed, rprop.fast, rprop.ads, rprop.basis_changed, rprop.credit, rprop.coop, rprop.exchanged]
+    note: "Open point 1: for property disposed of in 2025 the text says to multiply by a decimal from the Step 3 table; that case is refused (rprop.disposed). Open point 2: for residential property in recovery year 29 placed in months 1 to 6, Table A-6 shows a blank, read as no depreciation; this relies on the macrs_mm table encoding that blank. Open point 3: residential property past year 29 is taken as fully recovered and gets zero."
+```

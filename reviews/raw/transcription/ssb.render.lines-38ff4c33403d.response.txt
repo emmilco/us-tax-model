@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "8"
+    status: MATCH
+    reason: "The IRS amounts are $32,000 for married filing jointly and $25,000 for single, head of household, qualifying surviving spouse, or married filing separately who lived apart all year, as restated. For married filing separately living together at any time, the IRS says to skip lines 8 through 15, and the restatement leaves the line out in that case."
+  - key: "9"
+    status: MATCH
+    reason: "The IRS says 'Subtract line 8 from line 7' when line 8 is less than line 7, and otherwise STOP. The restatement subtracts and floors at zero, and the gates stop lines 10 to 18 after line 9, so the result is the same."
+  - key: "10"
+    status: MATCH
+    reason: "The IRS says 'Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025.' The restatement gives these amounts, and the together case is skipped."
+  - key: "11"
+    status: MATCH
+    reason: "The IRS says 'Subtract line 10 from line 9. If zero or less, enter -0-.' The restatement says the same."
+  - key: "12"
+    status: MATCH
+    reason: "The IRS says 'Enter the smaller of line 9 or line 10.' The restatement says the same."
+  - key: "13"
+    status: MATCH
+    reason: "The IRS says 'Enter one-half of line 12.' The restatement multiplies line 12 by 1/2."
+  - key: "14"
+    status: MATCH
+    reason: "The IRS says 'Enter the smaller of line 2 or line 13.' The restatement says the same."
+  - key: "15"
+    status: MATCH
+    reason: "The IRS says 'Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-.' The restatement multiplies by 0.85, which gives zero when line 11 is zero."
+  - key: "16"
+    status: MATCH
+    reason: "The IRS says 'Add lines 14 and 15.' For married filing separately living with the spouse at any time, the line 8 instruction says 'multiply line 7 by 85% (0.85) and enter the result on line 16.' The restatement covers both cases."
+  - key: "17"
+    status: MATCH
+    reason: "The IRS says 'Multiply line 1 by 85% (0.85).' The restatement says the same."
+  - key: "18"
+    status: MATCH
+    reason: "The IRS says 'Enter the smaller of line 16 or line 17.' The restatement does this when line 1 is more than zero and enters $0 otherwise. Line 17 would be $0 in that case anyway, so the smaller amount is the same."
+```

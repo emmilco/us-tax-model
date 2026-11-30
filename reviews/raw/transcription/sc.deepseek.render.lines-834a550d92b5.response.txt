@@ -1,0 +1,19 @@
+lines:
+  - key: "(screen) (sc.special)"
+    status: MATCH
+    reason: "The listed special items correspond to the IRS instructions and are used only as a screen to exclude cases outside the tool; no computation is restated."
+  - key: "1 (sc.line1)"
+    status: MATCH
+    reason: "The restatement includes gross receipts and collected seller sales tax, while excluding line 6 other business income and non-self-employment NIL income reported on Schedule E, consistent with the line 1 instructions."
+  - key: "24a"
+    status: MATCH
+    reason: "Lodging, transportation, incidental expenses, the $5 incidental method, spousal/dependent limits, and the North American convention rule match the line 24a instructions."
+  - key: "28"
+    status: MATCH
+    reason: "It adds Schedule C lines 8 through 27b, matching the instruction to add lines 8 through 27b for total expenses before home-office expenses."
+  - key: "5 (sc.ho_line5)"
+    status: MATCH
+    reason: "Within the supported cases, the condition yields the smaller of line 1 or line 4 as the Simplified Method Worksheet requires; the remaining case is refused under the Pub. 946 two-limit rule."
+  - key: "12 (sc.s179_allowed)"
+    status: MATCH
+    reason: "It uses the elected section 179 amount when the Form 4562 line 12 deduction equals elected cost, and otherwise uses the return's line 12 deduction for a single Schedule C, consistent with the line 12 cap and allocation rules."

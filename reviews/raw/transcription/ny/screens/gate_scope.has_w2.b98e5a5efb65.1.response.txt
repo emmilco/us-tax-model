@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has a W-2 from a New York public employer but is not a member of any retirement system listed on line 21 and has no 414(h) contributions."
+    irs_text: "ny_it201i p. 8, Line 21: 'Are you a public employee of New York State or its local governments? ... enter the amount of 414(h) retirement contributions, if shown on any federal Form W-2 ... if you are: – a member of [the listed retirement systems]'"
+    why: "The gate and public-employer question can be yes for any New York public employer, but line 21 gives an amount only for members of the listed systems with contributions shown on a W-2."
+  - kind: "WIDE"
+    situation: "A filer has a Form W-2 from a private employer, so the W-2 gate is true but the public-employer question is answered no."
+    irs_text: "i1040gi p. 23, Line 1a: 'Enter the total amount from Form(s) W-2, box 1.'"
+    why: "The computed gate is only W-2 presence; it does not itself require a New York public employer, so it asks the gated question in many returns with no line 21 amount."

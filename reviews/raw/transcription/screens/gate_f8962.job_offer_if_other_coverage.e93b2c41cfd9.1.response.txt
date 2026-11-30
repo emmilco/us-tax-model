@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A tax-family member turned down an employer offer, but the Marketplace, given accurate information about the offer, found them eligible for APTC; the computed condition still holds and the gated question is asked."
+    irs_text: "i8962 p. 5: \"employer-sponsored coverage is not considered affordable if, when you or a family member enrolled in a qualified health plan, you gave accurate information about the availability of employer coverage to the Marketplace, and the Marketplace determined that you were eligible for APTC\""
+    why: "Here the offer is treated as unaffordable, so the gated line should be false, but the condition is true and a filer may answer Yes. That is extra questions or an unneeded stop, not a dropped amount."
+  - kind: "WIDE"
+    situation: "Someone was offered employer coverage they did not take, but only in months with no Marketplace coverage, or only during a waiting period, or only as post-employment COBRA or retiree coverage."
+    irs_text: "i8962 p. 6: \"you are not treated as eligible for that coverage during the waiting period\" and \"you are not considered eligible for that post-employment coverage unless you actually enroll in the coverage\""
+    why: "The second helper does not limit the offer to a month of Marketplace coverage or exclude these cases, so the condition can be true when the gated line has no effect."
+```

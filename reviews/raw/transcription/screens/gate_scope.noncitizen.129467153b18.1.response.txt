@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer (or spouse) who was a resident alien all of 2025, such as a green card holder or someone meeting the substantial presence test, answers yes to the noncitizen question even though the nonresident answer will be no."
+    irs_text: "i1040gi p. 8: \"Resident aliens. These rules also apply if you were a resident alien... Generally, you are a resident alien if you meet either the green card test or the substantial presence test for 2025.\""
+    why: "A full-year resident alien is not a citizen, so the gate opens, but the Form 1040 rules apply to them as to citizens and the gated line stays false. This costs only one extra question."

@@ -1,0 +1,57 @@
+```yaml
+claims:
+  - item: "ny_it201.line69a"
+    sentences:
+      - quote: "If you are a New York City resident or part-year resident and you marked Yes at item C on the front of Form IT-201 indicating that you can be claimed as a dependent on another taxpayer’s federal return, or your income (see below) is more than $500,000, you do not qualify to claim this credit."
+        page: "ny_it201i p. 20"
+    why_uncovered: "The encoding refuses line 69a only above $500,000 (ny_it201.gate.stc_rr_income). The rate-reduction nodes (stc_rr, stc_rr_low, stc_rr_high and stc_rr_low_band) compute the credit from New York City taxable income and filing status alone. No listed gate or helper zeroes line 69a when item C is Yes. The item C exclusion is encoded only for line 69 (stc_fixed_eligible) and lines 40 and 48."
+    effect: "amount"
+  - item: "ny_it201.line16"
+    sentences:
+      - quote: "Write each type of income and each adjustment and its amount in the Identify areas on lines 16 and 18."
+        page: "ny_it201i p. 7"
+      - quote: "If you need more room, submit a list on a separate sheet showing each type of income and each adjustment and its amount."
+        page: "ny_it201i p. 7"
+    why_uncovered: "Line 16 is encoded only as an amount. No node produces the required Identify entries (each type of other income and its amount) or the overflow list."
+    effect: "presentation"
+  - item: "ny_it201.line18"
+    sentences:
+      - quote: "Write each type of income and each adjustment and its amount in the Identify areas on lines 16 and 18."
+        page: "ny_it201i p. 7"
+      - quote: "If you need more room, submit a list on a separate sheet showing each type of income and each adjustment and its amount."
+        page: "ny_it201i p. 7"
+    why_uncovered: "Line 18 is encoded only as a total. No node lists each federal adjustment and its amount in the Identify area, or on an attached sheet."
+    effect: "presentation"
+  - item: "ny_it201.line69"
+    sentences:
+      - quote: "New York City residents and part-year residents only: Enter in the applicable box the number of months you and your spouse (if filing a joint return) lived in New York City during 2025."
+        page: "ny_it201i p. 5"
+    why_uncovered: "Item F (months lived in New York City) is not encoded. Its stated purpose is to verify the New York City school tax credit on line 69. The encoding computes line 69 for full-year city residents but never enters the 12 months in item F."
+    effect: "presentation"
+  - item: "ny_it201.item_h_count"
+    sentences:
+      - quote: "If you have more than seven dependents and are filing a paper return, attach a separate sheet marked Form IT-201: Item H continued to your return with:"
+        page: "ny_it201i p. 6"
+    why_uncovered: "Only a count of item H dependents is encoded. Nothing produces the per-dependent item H information or the required continuation sheet for more than seven dependents."
+    effect: "presentation"
+  - item: "ny_it201.line78b"
+    sentences:
+      - quote: "You can choose either direct deposit to have the funds deposited directly into your bank account, or a paper check mailed to you. Mark an X in one box to indicate your choice."
+        page: "ny_it201i p. 23"
+      - quote: "If you choose direct deposit, enter your personal or business account information on line 83 for a fast and secure direct deposit of your refund (see line 83 instructions)."
+        page: "ny_it201i p. 23"
+      - quote: "If your payment (or refund) would come from (or go to) an account within the U.S., supply the information requested for lines 83a, 83b, and 83c."
+        page: "ny_it201i p. 24"
+    why_uncovered: "Line 78b is computed as an amount only. No question asks for direct deposit or a paper check, and no node produces line 83 account information (account type, routing number, account number, or the outside-U.S. indicator)."
+    effect: "presentation"
+  - item: "ny_it201.line80"
+    sentences:
+      - quote: "If you choose to have your payment withdrawn directly from your bank account (paying by electronic funds withdrawal), complete the following:"
+        page: "ny_it201i p. 23"
+      - quote: "You must specify a future payment date up to and including April 15, 2026."
+        page: "ny_it201i p. 24"
+      - quote: "You must submit Form IT-201-V, Payment Voucher for Income Tax Returns, if you are making a payment by check or money order."
+        page: "ny_it201i p. 24"
+    why_uncovered: "Line 80 is computed as an amount only. No question asks how the balance due will be paid. No node produces the electronic funds withdrawal box, line 83 and 84 information, or the withdrawal date, and none requires Form IT-201-V for a check or money order."
+    effect: "presentation"
+```

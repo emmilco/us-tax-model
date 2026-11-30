@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose substantially equal periodic payment series started at 57 changes the payments in 2025 at age 61, before the 5th anniversary, and the 2025 Form 1099-R shows code 7 (normal distribution); or the payer reports the changed series with code 1. The computed condition is false, so the recapture question is never asked."
+    irs_text: "p590b p. 26: \"The recapture tax applies if you modify the series of payments ... before the later of these two dates: 1. The 5th anniversary of the date of the first distribution of the series; or 2. The date you reach age 59½.\" and \"The recapture tax is imposed in the tax year in which the modification occurs.\""
+    why: "Recapture depends on when the series was changed, not on the box 7 code of this year's distribution. A change made after 59½ but before the 5th anniversary, or a change the payer codes 1, still owes recapture on earlier years, but the gate only asks when the code is 2."
+  - kind: "WIDE"
+    situation: "A filer with code 2 who made a one-time switch to the RMD method, or whose account was fully used up, answers yes to 'changed in 2025', and the interview ends."
+    irs_text: "p590b p. 26: \"the following two situations are not treated as a modification of the series for purposes of the recapture tax: (a) if your account is completely depleted of all assets; or (b) if you make a one-time change to the RMD method from one of the other methods.\""
+    why: "The question's 'changed' includes changes that p590b says owe no recapture, so the yes branch can be reached when no amount is due."
+```

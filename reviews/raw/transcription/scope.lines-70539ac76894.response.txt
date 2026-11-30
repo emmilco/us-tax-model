@@ -1,0 +1,13 @@
+```yaml
+lines:
+  - id: scope.f8978_if_business_before
+    printed: "(helper)"
+    label: "Tax from Form 8978, line 14 (relating to partner's audit liability under section 6226): a partnership sent a Form 8986 about audit changes, asked only of a filer who owned a business, farm, rental property or a share of a partnership or S corporation before 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.business_before, {const: true}]}
+        - {op: test, eq: [scope.f8978, {const: true}]}
+    note: "The Form 1040 instructions for line 16 name 'Tax from Form 8978, line 14 (relating to partner's audit liability under section 6226)'. They do not say how the screening question is gated. A Form 8986 can reach a filer only for a partnership interest held in an earlier reviewed year. I read this result as true only when scope.business_before is true and scope.f8978 is true. When scope.business_before is false, the result is false. This reading assumes the `all` test gives false as soon as its first entry is known false, so scope.f8978 need not be answered. The pages do not say whether this result is used as a refusal gate; that is left to the lines that read it."
+```

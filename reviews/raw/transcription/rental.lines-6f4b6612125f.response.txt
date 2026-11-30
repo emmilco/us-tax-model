@@ -1,0 +1,29 @@
+```yaml
+lines:
+  - id: rental.h_loss
+    printed: "(helper)"
+    label: "Line 21 result is a (loss): line 20 is more than line 3"
+    type: Bool
+    expr:
+      op: test
+      lt: [rental.line3, rental.line20]
+  - id: rental.h_not_at_risk_loss
+    printed: "(helper)"
+    label: "A loss on line 21 with amounts not at risk (Form 6198 determines the deductible loss)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.h_loss, {const: true}]}
+        - {op: test, eq: [rental.not_at_risk, {const: true}]}
+  - id: rental.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr:
+      op: subtract
+      from: rental.line3
+      take: rental.line20
+    refuses: [rental.at_risk_prior, rental.h_not_at_risk_loss]
+    note: "Several points were open. (1) This document covers one rental real estate property, so line 4 (royalties) does not apply to it; line 21 is line 3 minus line 20. (2) The instructions say that if you have amounts for which you are not at risk, Form 6198 determines the deductible loss, and that amount is entered on line 21. The tool does not compute Form 6198, so it refuses this line when there is a loss and rental.not_at_risk is true. (3) A loss disallowed in an earlier year under the at-risk rules is treated as a deduction from the same activity this year (Pub. 925). That also needs Form 6198, so the line refuses on rental.at_risk_prior."
+```

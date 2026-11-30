@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A business changes only how it physically counts inventory during 2025, such as moving from an annual physical count to cycle counting, without changing its tax inventory method or valuation method."
+    irs_text: "\"If you are changing your method of accounting beginning with 2025, refigure last year’s closing inventory using your new method of accounting and enter the result on line 35.\" (i1040sc (2025) p. 15, Line 35)"
+    why: "Line 35 requires a refiguring only for an inventory method change beginning with 2025; a mid-year physical counting change does not affect beginning inventory, which the tool computes as the prior year's closing inventory. The question's wording, \"did the way it counts or values inventory change during 2025,\" makes the filer answer YES and stop even though the line could be computed correctly."

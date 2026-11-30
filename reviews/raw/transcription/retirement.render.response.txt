@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "(SMW 1)"
+    status: MATCH
+    reason: "Line 1 is 'the total pension or annuity payments from Form 1099-R, box 1', which is the box 1 gross distribution."
+  - key: "(SMW 2)"
+    status: MISMATCH
+    reason: "The cost input does not add the death benefit exclusion the worksheet requires: 'If you are the beneficiary of a deceased employee or former employee who died before August 21, 1996, include any death benefit exclusion that you are entitled to (up to $5,000) in the amount entered on line 2.' No refusal excludes these filers."
+  - key: "(SMW 4)"
+    status: MISMATCH
+    reason: "Using last year's line 4 matches the Note, but the Table 1 branch always uses the 'after November 18, 1996' divisors (360/310/260/210/160). The IRS table gives different numbers when the annuity starting date was 'before November 19, 1996' (300/260/240/170/120), and no refusal excludes those dates. The Table 2 brackets and divisors match."
+  - key: "(SMW 5)"
+    status: MATCH
+    reason: "Matches 'Multiply line 4 by the number of months for which this year's payments were made.'"
+  - key: "(SMW 6)"
+    status: MATCH
+    reason: "Matches 'Enter the amount, if any, recovered tax free in years after 1986. If you completed this worksheet last year, enter the amount from line 10 of last year's worksheet.' The program does not apply the pre-1987 skip of this line, but that skip changes the result only through line 8."
+  - key: "(SMW 7)"
+    status: MATCH
+    reason: "Matches 'Subtract line 6 from line 2.' The pre-1987 skip of this line affects the result only through line 8."
+  - key: "(SMW 8)"
+    status: MISMATCH
+    reason: "The program always takes the smaller of lines 5 and 7. The IRS text says 'If your annuity starting date was before 1987, skip lines 6 and 7 and enter this amount [line 5] on line 8.' No refusal excludes pre-1987 starting dates, so the cost limit is wrongly applied to them."
+  - key: "(SMW 9)"
+    status: MATCH
+    reason: "Matches 'Subtract line 8 from line 1. Enter the result, but not less than zero.'"
+  - key: "(SMW 10)"
+    status: MISMATCH
+    reason: "The program computes line 10 for every entry. The IRS text says 'Was your annuity starting date before 1987? Yes. STOP Do not complete the rest of this worksheet.' No refusal excludes pre-1987 starting dates; for later dates 'Add lines 6 and 8' matches."
+  - key: "(SMW 11)"
+    status: MISMATCH
+    reason: "'Subtract line 10 from line 2' matches, but the IRS text says to STOP before this line when the annuity starting date was before 1987. The program computes it for those entries with no refusal."
+```

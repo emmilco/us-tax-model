@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "An employer contributes more for employees than the plan's deduction limits allow (for example, above the SEP percentage-of-compensation limit), and a filer answering truthfully enters the full amount contributed."
+    source_text: "i1040sc p. 8, Line 19: \"Enter your deduction for the contributions you made ... This deduction may be subject to limitations. For more information on potential limitations, see Pub. 560.\""
+    why: "The question asks for \"Contributions you made for your employees\", but line 19 takes only the deductible amount. Any nondeductible excess flows into lines 28 and 28_pre179 and overstates expenses."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "An employer pays a 2024 plan contribution in early 2025, or pays a 2025 contribution in early 2026 before the return is filed, and cannot tell which year's amount to report."
+    source_text: "Question: \"Contributions you made for your employees to a pension, profit-sharing or annuity plan ...\"; i1040sc p. 8, Line 19: \"Enter your deduction for the contributions you made\""
+    why: "The question gives no tax year. A filer could reasonably report contributions paid during 2025 or contributions deducted for 2025, and these give different amounts."
+    bound: ""
+```

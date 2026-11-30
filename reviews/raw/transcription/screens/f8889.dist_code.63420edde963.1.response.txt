@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has a deemed HSA distribution from a prohibited transaction that is not reported on any 2025 Form 1099-SA (for example, alongside an ordinary code 1 distribution), so no box 3 shows code 5."
+    irs_text: "i8889 (2025), p. 3: You engaged in any transaction prohibited by section 4975 with respect to any of your HSAs ... You must include the fair market value of all assets in the account as of January 1, 2025, on line 14a."
+    why: "The question asks only about box 3 of Forms 1099-SA, so a truthful filer with no such form or code answers NO. The tool then computes line 16 from line 14c less line 15 without adding the deemed distribution; the listed code 5 refusal does not apply because it requires a Form 1099-SA showing code 5."

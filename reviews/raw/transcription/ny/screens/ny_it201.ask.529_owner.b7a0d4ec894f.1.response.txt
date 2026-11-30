@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who owns a New York 529 account also received, as the beneficiary, a withdrawal from a different New York 529 account owned by someone else (for example a parent), and part of that withdrawal was included in federal AGI; the filer answers NO because nothing went into or out of 'that' account they own."
+    irs_text: "ny_it201i p. 10, Line 30: \"Beneficiary During 2025, did you, as a beneficiary, receive a withdrawal from one or more tuition savings accounts established under New York's 529 college savings program? ... If Yes, and you included part of the withdrawal in your federal adjusted gross income ... then enter that amount on line 30.\""
+    why: "The question asks only about money put into or taken out of 'that' account, meaning the one the filer owns. A withdrawal received as beneficiary of another person's account is a line 30 subtraction, but the tool sets line 30 to $0 when the filer answers NO."
+  - kind: "UNCLEAR"
+    situation: "A filer who owns more than one New York 529 account, or whose spouse owns a separate one, contributed to or withdrew from an account other than the one they think 'that account' refers to."
+    irs_text: "ny_it201i p. 10, Line 30: \"make contributions to or a withdrawal from one or more tuition savings accounts established under New York's 529 college savings program\""
+    why: "The singular 'that New York 529 account' can be read as one specific account. A filer could therefore answer NO even though activity in another owned account produces a line 30 deduction or subtraction."
+  - kind: "WIDE"
+    situation: "An account owner took only a qualified withdrawal, none of which was included in federal AGI, and made no contributions, so line 30 is $0 as the tool computes, yet the filer must answer YES."
+    irs_text: "Question: \"put money into that New York 529 account, or take any out?\"; ny_it201i p. 10, Line 30: \"made a withdrawal and part of the withdrawal was included in your federal adjusted gross income, then enter that amount on line 2 of the Line 30 worksheet.\""
+    why: "Any withdrawal triggers a YES and the refusal. However, a withdrawal adds to line 30 only to the extent it was included in federal AGI, so a fully excluded withdrawal leaves the line at zero, which the tool would compute correctly."
+```

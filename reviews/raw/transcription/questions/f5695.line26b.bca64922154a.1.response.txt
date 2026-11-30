@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid in 2025 for one qualifying audit of their main home and a second audit that does not qualify, such as one of a vacation home or one not done by or under a Qualified Home Energy Auditor, and truthfully enters both costs."
+    source_text: "Question: 'The cost of the home energy audits you paid in 2025'; i5695 (2025) p. 7: 'a home energy audit must have included an inspection of your main home located in the United States and a written report prepared by a Qualified Home Energy Auditor or under the supervision of a Qualified Home Energy Auditor' and 'Home energy audits must be performed by a Qualified Home Energy Auditor or under the supervision of a Qualified Home Energy Auditor. The Qualified Home Energy Auditor must be certified by a Qualified Certification Program at the time of the home energy audit.'"
+    why: "The line 26a gate is a single yes for the filer as a whole, so it does not screen out each non-qualifying audit. The question and its help never limit the amount to audits of the main home, with a written report, by a certified Qualified Home Energy Auditor, so costs of non-qualifying audits flow into line 26c."
+    bound: ""
+```

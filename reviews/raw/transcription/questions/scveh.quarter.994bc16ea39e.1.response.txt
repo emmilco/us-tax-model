@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with a fiscal tax year, say July 1, 2025 to June 30, 2026, places the vehicle in service in November 2025, so it falls in the second quarter of the tax year. Reading the question, the filer answers October to December (q4)."
+    source_text: "p946 p. 41: \"The first quarter in a year begins on the first day of the tax year. The second quarter begins on the first day of the fourth month of the tax year... A calendar year is divided into the following quarters.\""
+    why: "The question fixes the quarters to calendar months of 2025, but the mid-quarter percentages and the last-3-months test use quarters of the tax year. Fiscal-year filers would pick the wrong quarter, which feeds the wrong qconv rate and wrongly includes or excludes q4_basis."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer bought the car in February 2025 for personal use and began using it for business in August 2025. The filer could reasonably answer January to March (the purchase date) instead of July to September (the conversion date)."
+    source_text: "i4562 p. 11, Column (b): \"If you converted property held for personal use to use in a trade or business or for the production of income, treat the property as being placed in service on the conversion date.\""
+    why: "The question and its help do not say that the placed-in-service date of a converted personal vehicle is the conversion date. A filer could read the question either way and get a different quarter and convention percentage."
+    bound: ""
+```

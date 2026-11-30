@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "(screen) (person.se_screen)"
+    status: MATCH
+    reason: "Each item matches a Schedule SE case its instructions treat specially: church employee income (with the IRS definition), ministers and religious orders, Forms 4361/4029, partnership income from box 14 code A, other included income (director's fees, fiduciary fees, fee-basis government employee), farm income and CRP payments, the optional methods, chapter 11, community income, income exempt under an international agreement, and U.S. citizens employed by foreign governments. As a screen it only routes these cases out of the tool."
+  - key: "Step 1"
+    status: MATCH
+    reason: "Pub. 560 Step 1 says 'Enter your net profit from Schedule C (Form 1040), line 31'. Within the supported cases, the sum of this person's Schedule C line 31 results is that amount. A plan with more than one Schedule C is screened out, consistent with 'only the earned income from that business is considered for that plan'. Schedule F, K-1 and other self-employment income are refused by name."
+  - key: "Step 2"
+    status: MATCH
+    reason: "Step 2 says 'Enter your deduction for self-employment tax from Schedule 1 (Form 1040), line 15'. Schedule SE line 13 says 'Enter here and on Schedule 1 (Form 1040), line 15', so this person's Schedule SE line 13 (zero when the person has no Schedule C) is the same amount."
+```

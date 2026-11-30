@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer gives ordinary income property, such as short-term-held stock or inventory-like property, with FMV over $5,000 but a deduction of $5,000 or less after the required reduction, and truthfully answers yes because the property is 'worth more than $5,000'."
+    source_text: "i8283 p. 2: \"Use Section A to report donations of property for which you claimed a deduction of $5,000 or less per item or group of similar items\"; p. 1: \"Make any required reductions to the amount of the contributions before you determine if you must file Form 8283.\""
+    why: "Which section applies, and whether an appraisal is needed, turns on the deduction claimed after reductions, not on FMV. The question's alternative 'or property worth more than $5,000' brings in Section A cases that need no appraisal, so the line refuses them. The p. 3 sentence about property 'valued in excess of $5,000' sits inside the Section B paragraph, which is limited to items with a deduction over $5,000."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer donates securities over $5,000 that are not publicly traded under the question's three-part definition but are covered by the 'certain other securities' rule, and answers yes."
+    source_text: "i8283 p. 3, Section A item 2.d: \"Certain other securities even though the securities do not meet any of the criteria described in paragraphs 2.a through 2.c above (for more information, see Regulations section 1.170A-13(c)(7)(xi)(B))\""
+    why: "The question exempts only publicly traded securities as it defines them. The text also places these other securities in Section A even when the deduction is over $5,000, so a truthful yes refuses a case the text treats as Section A."
+    bound: ""

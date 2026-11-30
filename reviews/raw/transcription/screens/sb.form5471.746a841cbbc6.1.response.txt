@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who owns 10% or more of a foreign partnership, or of a foreign LLC taxed as a partnership, has no foreign corporation, so the tool computes lines 2, 3 and 6 correctly, but the filer must answer YES because the question says 'company'."
+    irs_text: "i1040sb p. 2, Part II TIP: \"You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation's stock, or (b) combined voting power of all classes of a foreign corporation's stock with voting rights.\""
+    why: "The question asks about 'a company organized outside the 50 states and the District of Columbia', and 'company' includes partnerships and LLCs that are not corporations. The IRS text is limited to a foreign corporation's stock, and Form 5471 does not apply to foreign partnerships."
+  - kind: "WIDE"
+    situation: "A filer who was a 'manager' of a foreign company, but not an officer or director, must answer YES even though the IRS text does not name that role."
+    irs_text: "i1040sb p. 2, Part II TIP: \"You may have to file Form 5471 if, in 2025, you were an officer or director of a foreign corporation.\""
+    why: "The question asks about an 'officer, director or manager'. A non-officer manager, such as a branch or department manager employed by a foreign company, falls outside the officer-or-director trigger in the IRS text, so the tool would refuse a case it computes correctly."

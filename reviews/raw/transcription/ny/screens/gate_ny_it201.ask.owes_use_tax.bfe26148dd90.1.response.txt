@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "On a joint return, only the spouse bought an item online with no New York tax, and the filer reading the helper question thinks only of their own purchases and answers no."
+    irs_text: "ny_it201i p. 18, Line 59: 'Report your sales or use tax liability on this line. You owe sales or compensating use tax if you: • purchased an item or service subject to tax that is delivered to you in New York State without payment of New York State and local tax to the seller'"
+    why: "Line 59 on a joint IT-201 carries the use tax liability of both spouses. The helper question (and the 'where you lived' clause) never mentions the spouse, so a truthful no can drop the spouse's purchases and zero the abode proration line."
+  - kind: "WIDE"
+    situation: "A filer bought an item out of state while not a New York resident and later brought it into New York."
+    irs_text: "ny_it201i p. 18, Line 59: 'purchased an item or service outside New York State that is subject to tax in New York State (and you were a resident of New York State at the time of purchase) with subsequent use in New York State'"
+    why: "The helper's 'out of state and brought into New York' does not require New York residence at the time of purchase, so the gate can open where no use tax is owed. This leans to yes and does not change the verdict."
+  - kind: "WIDE"
+    situation: "A filer's only untaxed purchase was a trailer, ATV or snowmobile whose tax is paid at the DMV."
+    irs_text: "ny_it201i p. 18, Line 59: 'any unpaid sales and use tax on motor vehicles, trailers, all-terrain vehicles, vessels, or snowmobiles. This tax is paid directly to the Department of Motor Vehicles (DMV).'"
+    why: "The helper's 'vehicle or vessel' could be read as not covering trailers or snowmobiles, so the gate could open with no line 59 amount. This errs toward yes."
+```

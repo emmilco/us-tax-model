@@ -1,0 +1,221 @@
+```yaml
+lines:
+  - id: ssb.lived_apart
+    printed: "(helper)"
+    label: "Married filing separately and you lived apart from your spouse for all of 2025 (the box on Form 1040 or 1040-SR, line 6d)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.mfs_living_if_mfs, {const: "apart_all_year"}]}
+    note: "The worksheet and the line 6d instructions describe this condition as 'married filing separately and you lived apart from your spouse for all of 2025'. This reads the household answer on living apart all year, together with filing status mfs."
+
+  - id: ssb.h_joint
+    printed: "(helper)"
+    label: "Married filing jointly"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+
+  - id: ssb.h_mfs_together
+    printed: "(helper)"
+    label: "Married filing separately and you lived with your spouse at any time in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [ssb.lived_apart, {const: false}]}
+
+  - id: ssb.h_continue7
+    printed: "(helper)"
+    label: "Line 7: is the amount on line 6 less than the amount on line 5? (No: STOP)"
+    type: Bool
+    expr: {op: test, lt: [ssb.line6, ssb.line5]}
+
+  - id: ssb.h_show8
+    printed: "(helper)"
+    label: "Lines 8 through 15 are completed (line 7 did not STOP, and you are not married filing separately having lived with your spouse in 2025)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ssb.h_continue7, {const: true}]}
+        - {op: test, eq: [ssb.h_mfs_together, {const: false}]}
+
+  - id: ssb.h_show9
+    printed: "(helper)"
+    label: "Line 9: is the amount on line 8 less than the amount on line 7? (No: STOP)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ssb.h_show8, {const: true}]}
+        - {op: test, lt: [ssb.line8, ssb.line7]}
+
+  - id: ssb.h_show16
+    printed: "(helper)"
+    label: "Lines 16 through 18 are completed"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ssb.h_show9, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [ssb.h_continue7, {const: true}]}
+            - {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+
+  - id: ssb.h_base_joint
+    printed: "(helper)"
+    label: "$32,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_joint}
+
+  - id: ssb.h_base_single
+    printed: "(helper)"
+    label: "$25,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.base_single}
+
+  - id: ssb.h_adjust_joint
+    printed: "(helper)"
+    label: "$12,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_joint}
+
+  - id: ssb.h_adjust_single
+    printed: "(helper)"
+    label: "$9,000"
+    type: NonNegDollars
+    expr: {op: param, ref: ssb.adjust_single}
+
+  - id: ssb.h_zero
+    printed: "(helper)"
+    label: "Zero (line skipped)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: ssb.line8
+    printed: "8"
+    label: "If you are: Married filing jointly, enter $32,000; Single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025, enter $25,000; Married filing separately and you lived with your spouse at any time in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and enter the result on line 16. Then, go to line 17"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_joint, {const: true}]}
+          then: ssb.h_base_joint
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [ssb.h_joint, {const: false}]}
+              - {op: test, eq: [ssb.h_mfs_together, {const: false}]}
+          then: ssb.h_base_single
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+          then: ssb.h_zero
+    shown_when: ssb.h_show8
+    note: "When the filer is married filing separately and lived with the spouse, lines 8 through 15 are skipped. These lines are kept at zero and are not shown, and line 16 takes 85% of line 7 directly."
+
+  - id: ssb.line9
+    printed: "9"
+    label: "Is the amount on line 8 less than the amount on line 7? No. STOP None of your social security benefits are taxable. Enter -0- on Form 1040 or 1040-SR, line 6b. Yes. Subtract line 8 from line 7"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ssb.line7, take: ssb.line8}
+    shown_when: ssb.h_show9
+    note: "The STOP case (line 8 not less than line 7) gives zero here. That zero carries through lines 11 to 16, so line 18 is zero, as the STOP requires."
+
+  - id: ssb.line10
+    printed: "10"
+    label: "Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving spouse, or married filing separately and you lived apart from your spouse for all of 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_joint, {const: true}]}
+          then: ssb.h_adjust_joint
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [ssb.h_joint, {const: false}]}
+              - {op: test, eq: [ssb.h_mfs_together, {const: false}]}
+          then: ssb.h_adjust_single
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+          then: ssb.h_zero
+    shown_when: ssb.h_show9
+
+  - id: ssb.line11
+    printed: "11"
+    label: "Subtract line 10 from line 9. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ssb.line9, take: ssb.line10}
+    shown_when: ssb.h_show9
+
+  - id: ssb.line12
+    printed: "12"
+    label: "Enter the smaller of line 9 or line 10"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line9, ssb.line10]}
+    shown_when: ssb.h_show9
+
+  - id: ssb.line13
+    printed: "13"
+    label: "Enter one-half of line 12"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line12, rate: {param: ssb.half}}
+    shown_when: ssb.h_show9
+
+  - id: ssb.line14
+    printed: "14"
+    label: "Enter the smaller of line 2 or line 13"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line2, ssb.line13]}
+    shown_when: ssb.h_show9
+
+  - id: ssb.line15
+    printed: "15"
+    label: "Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0-"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line11, rate: {param: ssb.rate85}}
+    shown_when: ssb.h_show9
+
+  - id: ssb.h_sum1415
+    printed: "(helper)"
+    label: "Add lines 14 and 15"
+    type: NonNegDollars
+    expr: {op: sum, of: [ssb.line14, ssb.line15]}
+
+  - id: ssb.h_line7_85
+    printed: "(helper)"
+    label: "Married filing separately and lived with spouse: multiply line 7 by 85% (0.85)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line7, rate: {param: ssb.rate85}}
+
+  - id: ssb.line16
+    printed: "16"
+    label: "Add lines 14 and 15"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: true}]}
+          then: ssb.h_line7_85
+        - guard: {op: test, eq: [ssb.h_mfs_together, {const: false}]}
+          then: ssb.h_sum1415
+    shown_when: ssb.h_show16
+
+  - id: ssb.line17
+    printed: "17"
+    label: "Multiply line 1 by 85% (0.85)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line1, rate: {param: ssb.rate85}}
+    shown_when: ssb.h_show16
+
+  - id: ssb.line18
+    printed: "18"
+    label: "Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount on Form 1040 or 1040-SR, line 6b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [ssb.line16, ssb.line17]}
+    refuses: [ssb.ira_covered, ssb.lump_elect]
+    shown_when: ssb.h_show16
+    note: "The STOPs at lines 7 and 9 give zero through the chain: line 7 is zero when line 6 is not less than line 5, and line 9 floors at zero. The instructions' Exception sends filers who made traditional IRA contributions while covered by a plan to Pub. 590-A, so those filers are refused. The lump-sum election (Pub. 915) is not computed, so those filers are refused too. The other exceptions (repayments above benefits, and terrorist-attack disability payments) affect line 1 and are left to the lines that handle it."
+```

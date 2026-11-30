@@ -1,0 +1,48 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "The IRS instruction says to enter the Form 8962, line 29 amount, if any, on line 1a. The restatement uses f8962 line 29 when a Form 1095-A exists, and $0 otherwise."
+  - key: "1z"
+    status: MATCH
+    reason: "The form says 'Add lines 1a through 1y'. The restatement carries only line 1a, but the s2.other refusal catches every other addition. That covers clean vehicle repayments, EPE recapture through the credit-recapture question, the catch-all 'any other additional tax for Schedule 2' question, and line 1y."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is the AMT from Form 6251, line 11. The restatement enters $0 and refuses when Form 6251 is or may be required. It does this by comparing line 7 at its largest with line 10 at its smallest, and by catching ISO and invisible AMT items. Within the supported cases the AMT is therefore zero."
+  - key: "3"
+    status: MATCH
+    reason: "This matches 'Add lines 1z and 2'."
+  - key: "4"
+    status: MATCH
+    reason: "The IRS instruction says to enter the tax from Schedule SE, line 12. For joint returns it says to enter the combined SE tax. The restatement sums each person's Schedule SE line 12."
+  - key: "5"
+    status: MATCH
+    reason: "The IRS instruction says to enter the total of any taxes from Form 4137, which is Form 4137 line 13. The restatement sums line 13 across persons."
+  - key: "6"
+    status: MATCH
+    reason: "The IRS instruction says to include the amount from line 13 of Form 8919. The restatement sums Form 8919 line 13 across persons."
+  - key: "7"
+    status: MATCH
+    reason: "This matches 'Add lines 5 and 6'."
+  - key: "8"
+    status: MATCH
+    reason: "The IRS lists Form 5329 additional taxes, each with the instruction 'Include this amount on Schedule 2 (Form 1040), line 8'. The restatement sums line 4 (early distributions, with 25% for SIMPLE within 2 years) and line 49 (HSA excess). The other Form 5329 parts are refused. With code 1 only, line 4 equals the 10% of taxable amount the instructions describe."
+  - key: "8 (box)"
+    status: MATCH
+    reason: "The IRS says to check the box when Form 5329 isn't required, that is, code 1 is shown correctly and the full additional tax is owed. The restatement checks the box when line 8 > 0 and no one must file Form 5329. Filing is required if an exception is claimed, a code S distribution exists, or there is an HSA excess."
+  - key: "11"
+    status: MATCH
+    reason: "Additional Medicare Tax comes from Form 8959. The restatement uses Form 8959 line 18, the total Additional Medicare Tax."
+  - key: "12"
+    status: MATCH
+    reason: "Net investment income tax comes from Form 8960. The restatement uses Form 8960 line 17, the NIIT."
+  - key: "17c"
+    status: MATCH
+    reason: "The IRS says to 'Enter any additional tax on HSA distributions … from Form 8889, line 17b.' The restatement sums each person's Form 8889 line 17b."
+  - key: "18"
+    status: MATCH
+    reason: "The form says 'Add lines 17a through 17z'. The restatement carries only line 17c. The other line-17 taxes (credit recapture, mortgage subsidy, Part III HSA, 409A, parachute, look-back, and other write-ins) are caught by the s2.other gate, which refuses the schedule at lines 1z and 21."
+  - key: "21"
+    status: MATCH
+    reason: "The form says 'Add lines 4, 7 through 16, 18, and 19'. The restatement adds lines 4, 7, 8, 11, 12 and 18. Lines 9, 13 through 16 and 19 (household employment, W-2 box 12 A/B/M/N, installment interest, LIHC and EPE recapture) are covered by the s2.other refusal, and line 10 is reserved."
+```

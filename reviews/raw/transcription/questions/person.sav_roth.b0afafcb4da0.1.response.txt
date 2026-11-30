@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "In 2025 the filer repaid a qualified birth or adoption distribution, a qualified disaster distribution or an emergency personal expense distribution into a Roth IRA, and reports the repayment as a Roth contribution because the question excludes only \"rollover contributions or conversions\" and does not say these repayments count as rollovers."
+    source_text: "i8606 p. 5: \"Note: Rollovers, Roth IRA conversions, Roth IRA rollovers from qualified retirement plans, and repayments of qualified reservist distributions, qualified disaster distributions ..., qualified birth or adoption distributions, emergency personal expense distributions ... don't affect your contribution limit\"; f8880 line 1: \"Do not include rollover contributions\""
+    why: "The text treats these repayments like rollovers, so they belong neither on Form 8880 line 1 nor in the contribution-limit total. A filer who does not know they are treated as rollovers will include them under the question as worded, which overstates line 1 and ira_own_total."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer made a 2025 Roth IRA contribution and had it returned, with its earnings, by the due date of the return, but still reports the amount as a contribution made for 2025."
+    source_text: "f8880 p. 2, Line 4: \"Don't include ... Distributions of contributions made to an IRA during a tax year and returned ... on or before the due date\"; p590a p. 35: \"withdrawn contributions are no longer treated as having been contributed\""
+    why: "A contribution returned by the due date is treated as never made, and its return is left out of line 4. Counting it on line 1 therefore raises the credit base without any offset, yet the question does not tell the filer to leave such contributions out."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The filer contributed to a traditional IRA for 2025 and later recharacterized the contribution as a Roth IRA contribution, then leaves it out because it was not made to a Roth IRA."
+    source_text: "Help: \"A contribution later recharacterized as a traditional IRA contribution is a traditional IRA contribution.\""
+    why: "The help covers recharacterization only from Roth to traditional. A filer whose traditional contribution became a Roth contribution may report it under neither question, or may report it only as a traditional contribution."
+    bound: ""
+```

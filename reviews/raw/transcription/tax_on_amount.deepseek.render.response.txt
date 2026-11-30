@@ -1,0 +1,13 @@
+lines:
+  - key: "(a) (amount)"
+    status: MATCH
+    reason: "The IRS worksheet column (a) directs entering the amount from line 15, or from the calling form or worksheet under the Note, so this input restatement matches."
+  - key: "(a) (table_tax)"
+    status: MATCH
+    reason: "The Tax Table is read using the taxable-income amount and the filing-status column, with the qualifying surviving spouse footnote routing to the married filing jointly column."
+  - key: "(a) (worksheet_tax)"
+    status: MATCH
+    reason: "The Tax Computation Worksheet sections for filing status compute the line 16 tax using the amount, rates, thresholds, and subtraction amounts reproduced in the glossary."
+  - key: "(b)"
+    status: MATCH
+    reason: "The worksheet applies at $100,000 and above, so using the Tax Table below $100,000 and the worksheet otherwise is consistent with the provided IRS text."

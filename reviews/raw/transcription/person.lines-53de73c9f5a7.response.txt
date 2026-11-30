@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - id: person.x_e05
+    printed: "(helper)"
+    label: "Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses during the year minus 7.5% of your adjusted gross income (AGI) for the year (exception 05): this person's total claimed under that exception"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: retirement
+      field: retirement.l2_e05
+      where:
+        op: test
+        eq: [retirement.is_e05, {const: true}]
+    note: "The IRS page does not define this interface. Exception 05 is limited to unreimbursed medical expenses minus 7.5% of AGI. That cap applies to all of a person's distributions together, so another form needs this person's total under exception 05 before applying the cap. This line reads it as the sum of retirement.l2_e05 over this person's Form 1099-R entries for which retirement.is_e05 is true. It does not apply the cap itself, because the medical expense and AGI figures are return-level lines of another form. If the interface is meant to hold the capped amount, the cap must be applied where those figures are available."
+```

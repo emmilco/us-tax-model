@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer, or a spouse on a joint return, bought undyed kerosene (not from a blocked pump) and burned it at home for heating, lighting or cooking, and wants the Form 4136 credit for it."
+    irs_text: "i4136 p. 2, Line A: \"Exemption: If you are claiming a credit for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home during the tax period for heating, lighting, or cooking. Answer \"Yes\" on line A\"; i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels ... Attach Form 4136.\""
+    why: "The question asks only about this business, and its help says personal use does not count. A filer with a home kerosene claim truthfully answers NO, or never sees the screen because they have no business, so a Form 4136 credit goes uncomputed."
+  - kind: "UNCLEAR"
+    situation: "A business that used fuel off-highway and already got the excise tax back during the year through Form 8849 or Form 720 has nothing left to claim on Form 4136, yet may still read itself as one that 'wants fuel tax back'."
+    irs_text: "i4136 p. 3: \"Claims by registered credit card issuers and registered ultimate vendors ... must be made on Form 8849; or Form 720, Schedule C\"; i1040gi p. 117, Line 12: \"Attach Form 4136.\""
+    why: "The question asks whether the business 'want[s] the federal fuel tax back', not whether it is claiming the credit on this income tax return through Form 4136. A filer whose refund is already settled through another form could answer YES and be refused needlessly, or answer NO; the wording supports either reading."
+```

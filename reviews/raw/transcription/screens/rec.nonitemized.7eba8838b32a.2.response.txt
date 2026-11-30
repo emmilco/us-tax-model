@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who itemized in 2023 (or another year other than 2024) gets a refund in 2025 of property tax, mortgage interest or medical costs deducted that year, and truthfully answers NO because the refund is for an itemized deduction that lowered tax."
+    irs_text: "p525 p. 27, Worksheet 2: \"If you recovered amounts from more than 1 year, such as a state income tax refund from 2024 and a casualty loss reimbursement from 2023, complete a separate worksheet for each year\"; p525 p. 25: \"the total of all other recoveries as other income on Schedule 1 (Form 1040), line 8z\""
+    why: "The tool computes line 8z only through a 2024 Worksheet 2 and otherwise enters zero, so a taxable itemized recovery for an earlier year is dropped. The question asks only about non-itemized deductions and credits, so nothing in its wording leads this filer to answer YES."
+  - kind: "UNCLEAR"
+    situation: "A filer who itemized for 2024 recovers an amount deducted above the line that year, such as a bad debt or a business expense, and reads \"taken without itemizing\" as meaning \"in a year you did not itemize,\" so answers NO."
+    irs_text: "p525 p. 28, Nonitemized Deduction Recoveries: \"If you recover an amount that you deducted in an earlier year when you were figuring your AGI, you must generally include the full amount of the recovery in your income\""
+    why: "\"A deduction taken without itemizing\" can mean either a deduction that does not require itemizing or a deduction taken in a year the filer did not itemize. Under the second reading, an itemizer answers NO, and the tool's Worksheet 2 line C then leaves out the AGI-deduction recovery."
+  - kind: "WIDE"
+    situation: "A filer who received a rebate or downward price adjustment on an item for which a credit was claimed in 2024 must answer YES, although that recovery does not belong on line 8z, so the tool's line 8z computation would be correct."
+    irs_text: "p525 p. 28, Amounts Recovered for Credits: \"you must increase your 2024 tax by the amount of the recovery, up to the amount by which the credit reduced your tax in the earlier year\""
+    why: "The question's wording \"or for something you took a credit for\" forces a YES and a refusal of line 8z. The IRS text treats a credit recovery as an increase in tax, not as other income on Schedule 1, line 8z."
+```

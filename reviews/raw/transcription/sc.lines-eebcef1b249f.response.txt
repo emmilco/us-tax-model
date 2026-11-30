@@ -1,0 +1,58 @@
+```yaml
+lines:
+  - id: sc.h_f4562_line14
+    printed: "(helper)"
+    label: "Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year (Form 4562, line 14), this business"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f4562
+      field: f4562.line14
+    cite: "i4562 (2025) p. 5, Line 14"
+  - id: sc.h_f4562_line25
+    printed: "(helper)"
+    label: "Special depreciation allowance for qualified listed property placed in service during the tax year (Form 4562, line 25), this business"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f4562
+      field: f4562.line25
+    cite: "i4562 (2025) p. 13, Line 25"
+  - id: sc.bonus_all
+    printed: "(helper)"
+    label: "Total special depreciation allowance claimed for 2025 for this business (Form 4562 line 14 plus line 25)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [sc.h_f4562_line14, sc.h_f4562_line25]
+    cite: "i4562 (2025) p. 5, Line 14; p. 13, Line 25"
+    note: "The pages do not define this interface by name. Read as the whole special depreciation allowance taken this year: Form 4562 line 14 (property that is not listed) plus line 25 (qualified listed property). Line 25 is the listed-property allowance that line 14's definition points to."
+  - id: sc.prior_bonus_assets
+    printed: "(helper)"
+    label: "Special depreciation allowance taken in the placed-in-service year on this business's depreciable property (other than vehicles) placed in service before 2025"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: asset
+      field: asset.prior_bonus
+      where:
+        op: test
+        eq: [asset.placed_this_year, {const: false}]
+    cite: "p946 (2025) p. 37, Figuring the Unadjusted Basis of Your Property; i4562 (2025) p. 5, Line 14"
+    note: "The pages do not define this interface by name. Read as the total, over assets placed in service in earlier years, of the special depreciation allowance taken in their first year. Pub. 946 says this allowance reduces the unadjusted basis to which later-year table rates apply. Vehicles are not included, because the vehicle collection records only whether a prior allowance was taken (a Bool), not its amount."
+  - id: sc.suv179
+    printed: "(helper)"
+    label: "Section 179 expense elected for 2025 on SUVs and certain other vehicles rated more than 6,000 and not more than 14,000 pounds gross vehicle weight, this business"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: scveh
+      field: scveh.s179_this_year
+      where:
+        op: test
+        all:
+          - {op: test, eq: [scveh.passenger, {const: false}]}
+          - {op: test, eq: [scveh.suv, {const: true}]}
+    cite: "i4562 (2025) p. 16, Column (i)—Elected section 179 cost"
+    note: "The pages do not define this interface by name. Read as the section 179 cost elected in column (i) for vehicles subject to the $31,300 SUV rule: vehicles that are not passenger automobiles under the limits and that are SUVs as defined there. The amount is per business and not checked against the per-vehicle limit here."
+```

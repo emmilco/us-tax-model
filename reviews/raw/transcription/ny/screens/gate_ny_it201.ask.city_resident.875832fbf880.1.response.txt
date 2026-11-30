@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who lived all of 2025 in Albany or Buffalo (outside New York City) truthfully answers No to the city question, so the State question is never asked and the line is set to false."
+    irs_text: "ny_it201i p. 30, Resident: \"You are a New York State resident for income tax purposes if: • You maintain a permanent place of abode in New York State for substantially all of the tax year and spend 184 days or more in New York State ... • Your domicile is New York State.\""
+    why: "The line's own description says it is the State question asked only after a No to the city question. The gate does the opposite: it asks it only after a Yes. Inside that branch, a city resident gets \"No\", so the State residency answer can never reach the filers it is meant for."
+  - kind: "NARROW"
+    situation: "On a joint return, the filer lived in New York City all year but the spouse did not. The filer answers Yes for themselves, and the residency status that matters for the spouse is never determined."
+    irs_text: "ny_it201i p. 31, New York City and Yonkers: \"see the definitions of a New York State resident, nonresident, and part-year resident above, and substitute New York City or Yonkers in place of New York State.\""
+    why: "The gate question asks only about \"you\". The gated helper asks about \"you (and your spouse, on a joint return)\", so the gate does not cover the spouse."
+  - kind: "SOURCE"
+    situation: "A person domiciled outside New York City keeps a permanent place of abode in the city for substantially all of the year and spends 184 or more days there. That person is a city resident under the cited test, but may truthfully say they did not 'live in' the city all year."
+    irs_text: "ny_it201i p. 30: \"You maintain a permanent place of abode in New York State for substantially all of the tax year and spend 184 days or more ... whether or not you were domiciled in New York State\"; p. 31: \"substitute New York City ... in place of New York State\""
+    why: "The cited text defines residence by domicile, or by a permanent place of abode plus 184 days. The gate instead asks whether the filer 'lived in' the city all year, which is a different condition."
+  - kind: "UNCLEAR"
+    situation: "A New York City domiciliary spent most of 2025 on a temporary work assignment elsewhere and does not count it as 'time away' while their 'home stayed in the city'. Such a filer could reasonably answer No."
+    irs_text: "ny_it201i p. 30, Domicile: \"If you move to a new location but intend to stay there only for a limited amount of time (no matter how long), your domicile does not change.\""
+    why: "'Did you live in New York City' reads as physical presence. The help text's reference to time away does not clearly tell a filer on a long-term relocation that domicile governs."
+```

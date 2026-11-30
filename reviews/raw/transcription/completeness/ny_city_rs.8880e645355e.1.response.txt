@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "status"
+    sentences:
+      - quote: "The only exceptions are for certain married couples filing a joint federal return in the following situations: • One spouse is a New York State resident and the other is a nonresident or part-year resident."
+        page: "ny_it201i p. 4"
+      - quote: "In this case, you must either: – file separate New York returns using filing status ; or – file jointly, as if you both were New York State residents, using filing status ."
+        page: "ny_it201i p. 4"
+    why_uncovered: "The status item takes the federal filing status unchanged and cites only the general rule (\"In most cases, you must use the same filing status you used on your federal return\"). Nothing in the encoding covers the exception for a joint federal filer whose spouse is a nonresident or part-year resident of New York. No question asks about the spouses' residency, and no refusal covers the case. The HANDLED ELSEWHERE refusals are about federal filing-status tests and nonresident aliens for the EIC, so they do not cover it either. In this case New York requires married filing separately, or a joint return as if both spouses were residents, so the federal status cannot simply be carried over."
+    effect: "amount"
+```

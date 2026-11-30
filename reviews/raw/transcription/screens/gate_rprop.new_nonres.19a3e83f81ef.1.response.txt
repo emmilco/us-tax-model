@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer lists a whole nonresidential building, such as a newly built or newly bought office building first placed in service in 2018 through 2025, so the computed condition holds and the QIP question is asked, though a whole building is not an improvement to an existing building."
+    irs_text: "p946 p. 31: \"any improvement to an interior part of a building that is nonresidential real property ... placed in service by you after 2017 and after the date the building was first placed in service by any person\""
+    why: "The gate asks about every nonresidential row with a recovery year of 8 or less (placed in service 2018 or later). QIP covers only later interior improvements, so some gated rows have nothing to report. This is acceptable over-asking."
+  - kind: "WIDE"
+    situation: "An interior improvement to a nonresidential building placed in service after 2017 but not made by the filer, or not section 1250 property, still meets the computed condition."
+    irs_text: "p946 p. 31: \"the improvement is section 1250 property, is made by you, and is placed in service by you after 2017\""
+    why: "The gate tests only the nonresidential classification and the placed-in-service year. Rows that fail the 'made by you' or section 1250 tests are asked about without being QIP, which is harmless over-asking."
+```

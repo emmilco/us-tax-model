@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with an oil or gas royalty property had state or local taxes withheld by the producer from royalty payments. The gate asks only about taxes 'For this rental property', so a royalty owner could truthfully answer no."
+    irs_text: "i1040se p. 6, Line 4: \"Enter on line 4 the gross amount of royalty income, even if state or local taxes were withheld from oil or gas payments you received. Include taxes withheld by the producer on line 16.\""
+    why: "The IRS text puts producer-withheld taxes on royalty property on line 16. The gate is framed around a rental property, and the gated question asks about 'Property tax and other taxes on it, paid in 2025', which does not clearly reach taxes withheld from royalty payments."
+  - kind: "UNCLEAR"
+    situation: "A filer whose taxes on the property were withheld or paid by someone else, such as a producer or payer, sees only the bare label 'Taxes'. They could reasonably read it as taxes they paid themselves and answer no."
+    irs_text: "i1040se p. 6, General Instructions for Lines 5 Through 21: \"You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs...\"; Line 4: \"Include taxes withheld by the producer on line 16.\""
+    why: "The gate question gives no description of which taxes count, so a filer cannot tell whether withheld taxes or taxes on a property that is only partly rented make the answer yes."
+```

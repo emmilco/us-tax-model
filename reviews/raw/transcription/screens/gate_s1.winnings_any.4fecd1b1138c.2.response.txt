@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A salesperson's dealer-incentive prize points were credited and usable in 2025 but not redeemed for merchandise until 2026."
+    irs_text: "p525 p. 35, Prize points: \"The prize points are taxable in the year they're paid or made available to you, rather than in the year you redeem them for merchandise\""
+    why: "The gate asks whether the filer 'received' a prize in 2025, and its help does not mention prize points. A filer could reasonably think the prize is received only at redemption and answer no, which drops the line 8i amount. The 'count prize points when you can use them' guidance appears only behind the gate."
+  - kind: "WIDE"
+    situation: "A professional gambler, or a filer whose only prize is related to a trade or business, answers yes."
+    irs_text: "p525 p. 33: \"If you're in the trade or business of gambling, use Schedule C (Form 1040)\"; i1040sc p. 6, Line 6: \"Prizes and awards related to your trade or business\""
+    why: "These amounts go on Schedule C, not on lines 8b or 8i, so the gated lines stay zero."
+  - kind: "WIDE"
+    situation: "A filer whose only award is an employer cash award, a reward for information, a refused prize, or a qualifying Pulitzer/Nobel-type prize transferred to charity answers yes."
+    irs_text: "p525 p. 35: \"Cash awards or bonuses given to you by your employer ... must generally be included in your income as wages\"; \"If you refuse to accept a prize, don't include its value in your income\"; \"you don't include this prize in your income if you meet all of the following requirements\""
+    why: "None of these amounts belongs on lines 8b, 8i or 8m, so the yes only adds questions."
+```

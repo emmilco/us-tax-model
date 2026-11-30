@@ -43,11 +43,49 @@ working tree to its tier's marker and list of green trees (the last 50 of the cl
 `.git/check-all-green` and `.git/check-all-green-trees` for the full tier,
 `check-all-green-light` and `check-all-green-light-trees` for light, and the same with
 `docs`. The run counts as green only if nothing outside the suite's own outputs
-(`reports/`, `rendered/`, and the figure blocks of the last wave, below) changed while it ran. It refuses to start when a git-ignored
-raw review file the review logs reference (`.transcription/`, `.classm/`) is missing
-(`python3 tools/worktree_data.py check`; `check --list` prints every reference): a
-linked worktree has none of them, and the review checks would otherwise pass on what
-little it has.
+(`reports/`, `rendered/`, and the figure blocks of the last wave, below) changed while it ran.
+
+### Raw review evidence and the scratch folders
+
+The raw model requests, replies and metadata the review records name are tracked under `reviews/raw/`, at the
+path each had below its scratch folder: `.transcription/<p>` is `reviews/raw/transcription/<p>` and `.classm/<p>`
+is `reviews/raw/classm/<p>` (`tools/transcription/raw_evidence.py`). The review records are the `.md` and `.json`
+files under `reviews/` but `reviews/raw/`, the adjudication notes and the findings files (prose). A record names a
+raw file by path, or, for a transcription or render index, its whole-form receipt by its stem
+(`reviews/raw/transcription/<stem>[.render]`: `.prompt.txt`, `.response.txt`, `.meta.json`). The review tools write
+there: `transcribe.py`, `render_compare.py` and `classm.py` their receipts (`RAW`); `question_review.py`,
+`false_no_review.py`, `screen_review.py` and `completeness_review.py` the replies their records name; a fresh clone
+therefore holds every file a review record rests on. The light-tier step `raw_evidence` fails when a record names a
+raw file that is not in the tree a commit would hold (tracked, or untracked and not ignored), or names one by a
+scratch path; `raw_evidence.py --list` prints every reference and its state.
+
+`python3 tools/transcription/raw_move.py` (`--check` first; `--self-test`) moves what a record still names by a
+scratch path, as reviews written by a tool that predates this layout do: it copies each named file into
+`reviews/raw/` (the scratch copy stays) and rewrites the scratch-path names in the files under `reviews/` (records,
+adjudication notes, findings), never in the raw files themselves; the bookkeeping and the dated records outside
+`reviews/` keep the paths they were written with. It is idempotent and safe on a partial tree
+(a file in neither place is reported as lost). Where both copies of a receipt exist and differ, it takes the one
+whose prompt hash the naming records hold; a single file that differs is a conflict, settled with
+`--prefer-scratch` or `--prefer-evidence PATH...`. Run it after integrating a branch whose reviews were written to
+scratch, then commit `reviews/raw/` with the records.
+
+`.transcription/` and `.classm/` are scratch: no check reads them, and any of it may be deleted at any time except
+the cost ledger. What remains there:
+
+- `.transcription/costs.jsonl`: the paid-call cost ledger (`transcribe.ledger_path()`), a local record that
+  `costs.py`, `spend.py`, `review_yield.py` and the rerun estimates read (no check does); keep it, and carry a
+  worktree's rows back with `worktree_data.py carry-back`;
+- `.transcription/logs/`: the generated views of the review store (`review_store.py render`);
+- `.transcription/triage/`: the executable triage records (`triage.py`), regenerated on demand;
+- `.transcription/archive/` and `.classm/archive/`: archives of earlier reviews and raw replies, the only copy of
+  the replies older reviews returned (kept by the owner's choice; not needed to verify);
+- `.transcription/adjudication/`: rubrics and batch working files of adjudication agents;
+- `.classm/jobs.json`: the class M jobs (`classm-jobs`), read by `classm.py` and `rule.py`;
+- the prompts of the sampled reviews (`.transcription/{questions,false_no,screens,completeness}/`, New York under
+  `.transcription/ny/`), dry-run previews (`*.preview.prompt.txt`), `.transcription/tables/`, `proposed/` and the
+  copies `raw_move.py` left behind.
+
+`.extraction-review/` and `.direct-file/` are scratch as well.
 
 The agent-run ledger, `research/costs/agent_runs.jsonl`, is tracked, but no hook writes it: the Claude Code hook
 (`tools/claude_hooks/agents.py`, under "Process hooks") writes each agent run's row to the untracked pending file
@@ -62,21 +100,21 @@ leave the working tree as it is. The `check_agent_runs` step checks the ledger a
 pending file holds finished rows dated before yesterday. `--self-test` runs in check-all.
 
 A linked worktree (an agent's) gets its git-ignored data from the main worktree with
-`python3 tools/worktree_data.py clone <worktree>`: complete copy-on-write clones
-(`cp -cR`, never links) of the review data (`.transcription/`, `.classm/`,
-`.extraction-review/`, `.direct-file/`) and the installs
-(`node_modules/`, `.engines/`, `lean/.lake/`), and a record of the clone's base (the
-hash of every untracked review file, each ledger's length and hash, and the hash of each
-row of main's ledger) in the worktree's
-git directory. Reviews run there write their raw files and cost rows into the
-worktree's copies; `python3 tools/worktree_data.py carry-back <worktree>` (`--dry-run`
-first) brings them back: it appends to the main `costs.jsonl` the rows the
+`python3 tools/worktree_data.py clone <worktree>`: copy-on-write clones (`cp -cR`, never links) of the installs
+(`node_modules/`, `.engines/` but `.engines/work`, `lean/.lake/`), the cost ledger and the small working files the
+review tools read (`.classm/jobs.json`, `.transcription/adjudication/`), and a record of the clone's base (the
+hash of every untracked scratch file cloned, each ledger's length and hash, and the hash of each row of main's
+ledger) in the worktree's git directory. `--scratch` clones the scratch folders (`.transcription/`, `.classm/`,
+`.extraction-review/`, `.direct-file/`) whole instead. Reviews run there write their raw evidence under the
+worktree's `reviews/raw/`, which travels with its commits, and their cost rows and scratch into the worktree's
+copies; `python3 tools/worktree_data.py carry-back <worktree>` (`--dry-run` first) brings those back: it appends to the main `costs.jsonl` the rows the
 worktree appended since the clone, less any row main already holds as the same line (one
 carried back first through another worktree). It refuses if the worktree's ledger no longer
 begins with the ledger as cloned or last carried, or if main's ledger has lost or reordered
 any row it held then; rows other worktrees added between those rows are accepted, and
-nothing in main's ledger is rewritten or dropped. It copies each raw file the worktree changed since the base where the
-main copy is unchanged, refusing everything if any file changed on both sides. Naming
+nothing in main's ledger is rewritten or dropped. It copies each scratch file the worktree changed since the base where the
+main copy is unchanged, refusing everything if any file changed on both sides; after a default clone, a file the
+clone did not bring that main holds differently keeps main's copy and is reported, not refused. Naming
 such a non-ledger file after `--prefer-worktree PATH...` (repo-relative; shell globs are fine)
 copies the worktree's version over main's instead, with one report line per file; a ledger
 name is an error, a named file not in conflict is reported and handled as usual, every other
@@ -131,7 +169,8 @@ The suite has three tiers, chosen with `--tier` (`tools/check_all.sh --tier full
   reports (`gate_frequencies`, `person_wording`, `coverage_tree`, `doc_figures`), the year-label lint
   (`label_year`, "Year-label lint" below), four checks of seconds that would otherwise fail only at a release
   (`hermetic_env`, `twins`, `refusal_reach`, and `engine_cases`: a sample of the engine differential's generated
-  returns evaluated by the build, `generate_cases.py --check-project`), the static guards below, and the interview
+  returns evaluated by the build, `generate_cases.py --check-project`), the raw review evidence (`raw_evidence`,
+  "Raw review evidence and the scratch folders" above), the static guards below, and the interview
   checks `interview_rules`, `interview_coverage`, `tick_groups` and `spouse_phrase` scoped to the forms the change
   touches.
   The static guards read the tree and the build and evaluate no return: `year_changes` and `ny_year_changes` (the next
@@ -251,12 +290,13 @@ kept); `.git/check-all-bg/last` is a copy of the latest finished run's status an
 `.git/check-all-bg/log` a link to the latest started run's log, so a run that finishes just
 before another starts loses nothing. The snapshot is the tree
 `git add -A` would commit; the worktree is the script's own and is reset before each
-run; ignored data the suite reads is copied in as copy-on-write clones, and the build
-outputs are rebuilt from the snapshot. One background run at a time per clone. It runs from the
-main worktree or a linked one: the snapshot and the review data come from the worktree
-it is run in (which must hold the review data in full), and the installs
+run; the installs the suite reads are copied in as copy-on-write clones (the scratch folders are not: no check
+reads them), and the build outputs are rebuilt from the snapshot. One background run at a time per clone. It runs
+from the main worktree or a linked one: the snapshot comes from the worktree it is run in, and the installs
 (`node_modules`, `.engines`, `lean/.lake`) from the main worktree when that one has
-none. When it is green,
+none. `tools/engines/run.sh` removes the engine differential's intermediates in `.engines/work` (cases, results,
+the OpenTaxSolver and UsTaxes working folders) once the comparison has run, keeping `coverage_flags.npz`, the cache
+of `tools/coverage/estimate.py`; a failed run leaves them for inspection. When it is green,
 `tools/commit_tested.sh -F <file>` commits exactly that tree, leaving edits made since
 the snapshot uncommitted (it reads `last`; `COMMIT_TESTED_TREE=<tree>` names another run's
 snapshot tree instead); it refuses if another worktree started the run, if the run's
@@ -567,10 +607,10 @@ name a directory holding the tree before the rename. Without `--write` it only r
   line's verdict comes from a new record.
 - **A renamed document.** The `document` entries of `tools/year_free_names.json` (`--documents FILE`, `none` to skip)
   also move the document's review files to its new name: logs, rulings sidecars and second-family variants,
-  adjudication, the per-form questions and false-no files, the top-level raw replies in `.transcription/` and
-  `.classm/`, and the class M case ids (`classm.<old>.<n>`) of the fixtures and logs (shown from their old
-  sections, with a rename marker; sidecar contexts re-stamped where they were current). Records keep the old
-  document name; `review_store.py check` accepts it for a renamed document. Lines whose proof holds are carried;
+  adjudication, the per-form questions and false-no files, and the class M case ids (`classm.<old>.<n>`) of the fixtures and logs (shown from their old
+  sections, with a rename marker; sidecar contexts re-stamped where they were current). The top-level raw replies in
+  `reviews/raw/transcription/` and `reviews/raw/classm/` are copied to the new name, the old kept for the records
+  that name them. Records keep the old document name; `review_store.py check` accepts it for a renamed document. Lines whose proof holds are carried;
   the rest stay stale.
 - **Not covered.** A second family's transcription and render logs (line carries load the Claude index only;
   class M rulings and a renamed document's variants do move), definition lines' local ids, and the seeded

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A manufacturer or producer buys raw materials or parts that it builds into finished products, then sells those products. A filer could truthfully leave these purchases out because the materials were not themselves bought 'for sale'."
+    source_text: "f1040sc 2025 p.2, line 36: \"Purchases less cost of items withdrawn for personal use\""
+    why: "Line 36 asks for 'Purchases' with no limit to resale goods. The question narrows this to 'merchandise or materials for sale', so a producer's purchases of components for manufacture may be left out of line 40."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer is not sure whether to report only purchases made in 2025 or all purchases on record for the business, including those from earlier years."
+    source_text: "f1040sc 2025 p.2, line 35: \"Inventory at beginning of year\"; line 41: \"Inventory at end of year\""
+    why: "Part III measures cost of goods sold from beginning to end of the 2025 tax year, so line 36 needs purchases made during the year. The question says only 'For this business' and gives no time frame."
+    bound: ""
+```

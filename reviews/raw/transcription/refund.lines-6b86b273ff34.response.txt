@@ -1,0 +1,13 @@
+```yaml
+lines:
+  - id: refund.line1
+    printed: "1"
+    label: "Enter the income tax refund from Form(s) 1099-G (or similar statement). But don't enter more than the amount of your state and local income taxes shown on your 2024 Schedule A, line 5d"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [refund.received, refund.line5d_prior_year]
+    refuses: [refund.box8, refund.exc_tax, refund.exc_who, refund.other_year, refund.paid_other_time]
+    cite: "Form 1040 instructions (2025), Schedule 1, line 1, State and Local Income Tax Refund Worksheet, line 1; Exception items 1-9 (p. 89); Form 1099-G instructions, box 8"
+    note: "Open point 1: line 1 caps the refund at 'the amount of your state and local income taxes shown on your 2024 Schedule A, line 5d'. Line 5d is the total of income (or general sales) taxes, real estate taxes and personal property taxes, as worksheet line 2 says. The supplied inputs have only the 2024 Schedule A line 5d total (refund.line5d_prior_year) and no separate line 5a income-tax figure, so the cap uses the full line 5d amount. Open point 2: the refuses list covers what the instructions send to Pub. 525 instead of this worksheet: a refund for a year other than 2024 (Exception 1); 2024 tax paid in 2025, which includes a last 2024 estimated payment made in 2025 (Exception 5); and Exceptions 3, 4, 6, 7, 8 and 9 (through refund.exc_tax and refund.exc_who). It also covers a box 8 trade-or-business refund, which goes on Schedule C or F, not Schedule 1. Exception 2 (refunds other than income tax refunds) is outside this worksheet's input: refund.received holds only income tax refunds."
+```

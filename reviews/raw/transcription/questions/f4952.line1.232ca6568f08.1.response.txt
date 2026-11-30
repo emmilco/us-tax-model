@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's partnership or S corporation reports investment interest expense to them on Schedule K-1, but the filer took out no loan and paid no interest themselves."
+    source_text: "f4952 p. 3, Line 1: \"Include investment interest expense reported to you on Schedule K-1 from a partnership or an S corporation.\""
+    why: "The question asks how much interest 'you' paid on money 'you' borrowed, and the help points only to a broker's margin statement. A truthful filer would leave out the K-1 amount that line 1 must include."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer holds a working interest in an oil or gas property, directly or through an entity that does not limit liability, does not materially participate, and paid interest on a loan used to acquire it."
+    source_text: "f4952 p. 3, Property held for investment: \"A working interest in an oil or gas property that you held directly or through an entity that didn't limit your liability is property held for investment, but only if you didn't materially participate in the activity.\""
+    why: "The question tells the filer to leave out interest on money that 'went into ... a business'. A working interest is an oil or gas business, so the filer would exclude interest that the text counts as investment interest."
+    bound: ""
+```

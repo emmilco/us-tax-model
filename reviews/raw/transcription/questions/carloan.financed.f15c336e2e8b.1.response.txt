@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who refinanced a car loan could report the original purchase loan amount instead of the new loan's principal, because the question asks for the amount 'when it was taken out' and mentions a 'down payment', which only fits a purchase loan."
+    source_text: "fr-2025-24154 p. 22, Example 3: 'Of the $38,000 amount financed by Loan 2 ... Only $30,000 of the $38,000 balance of Loan 2 is an SPVL'; p. 21, § 1.163-16(d)(4): 'A taxpayer allocates principal and interest between the amount of the new loan that is an SPVL and the remaining portion of the indebtedness on a pro rata basis'"
+    why: "The lines carloan.refi_qualifying, refi_interest and sc_refi need the new loan's full principal, $38,000 in Example 3, as the denominator and as the cap. Neither the question nor its help says which loan 'this loan' means after a refinancing, and the down-payment wording points the filer to the original purchase loan, which gives a different ratio."
+    bound: ""
+```

@@ -1,0 +1,118 @@
+```yaml
+lines:
+  - id: clcw_next_year.line1
+    printed: "1"
+    label: "Enter the amount from your Form 1040, 1040-SR, or 1040-NR, line 15. If the amount would have been a loss if you could enter a negative number on that line, enclose the amount in parentheses"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11b, take: f1040.line14}
+    note: "Applied to this 2025 return to figure the carryover to 2026. Form 1040 line 15 is floored at zero, but this line needs the amount line 15 would have shown if it could be negative. I compute line 11b (the adjusted gross income repeated from line 11a) minus line 14, held as a signed amount."
+  - id: clcw_next_year.line2
+    printed: "2"
+    label: "Enter the loss from your Schedule D, line 21, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.zero, take: sd.line21}
+    note: "Schedule D line 21 is held as a negative amount. Zero minus line 21, floored at zero, gives the loss as a positive amount, or zero when there is no loss."
+  - id: clcw_next_year.h_combined
+    printed: "(helper)"
+    label: "Combine lines 1 and 2"
+    type: Dollars
+    expr: {op: sum, of: [clcw_next_year.line1, clcw_next_year.line2]}
+  - id: clcw_next_year.line3
+    printed: "3"
+    label: "Combine lines 1 and 2. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw_next_year.h_combined, take: clcw.zero}
+  - id: clcw_next_year.line4
+    printed: "4"
+    label: "Enter the smaller of line 2 or line 3"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [clcw_next_year.line2, clcw_next_year.line3]}
+  - id: clcw_next_year.h_st_loss
+    printed: "(helper)"
+    label: "Line 7 of Schedule D is a loss"
+    type: Bool
+    expr: {op: test, lt: [sd.line7, {const: 0}]}
+  - id: clcw_next_year.h_lt_loss
+    printed: "(helper)"
+    label: "Line 15 of Schedule D is a loss"
+    type: Bool
+    expr: {op: test, lt: [sd.line15, {const: 0}]}
+  - id: clcw_next_year.line5
+    printed: "5"
+    label: "Enter the loss from your Schedule D, line 7, as a positive amount (if line 7 of your Schedule D is not a loss, enter -0- on line 5 and go to line 9)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.zero, take: sd.line7}
+    note: "This one expression covers both branches. It gives the loss on Schedule D line 7 as a positive amount, or -0- when line 7 is not a loss."
+  - id: clcw_next_year.line6
+    printed: "6"
+    label: "Enter any gain from your Schedule D, line 15. If a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sd.line15, take: clcw.zero}
+    shown_when: clcw_next_year.h_st_loss
+  - id: clcw_next_year.line7
+    printed: "7"
+    label: "Add lines 4 and 6"
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw_next_year.line4, clcw_next_year.line6]}
+    shown_when: clcw_next_year.h_st_loss
+  - id: clcw_next_year.h_line8_figured
+    printed: "(helper)"
+    label: "Subtract line 7 from line 5. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw_next_year.line5, take: clcw_next_year.line7}
+  - id: clcw_next_year.line8
+    printed: "8"
+    label: "Short-term capital loss carryover for 2026. Subtract line 7 from line 5. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 6"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [clcw_next_year.final_return, {const: true}]}
+          then: clcw.zero
+        - guard: {op: test, eq: [clcw_next_year.final_return, {const: false}]}
+          then: clcw_next_year.h_line8_figured
+    shown_when: clcw_next_year.h_st_loss
+    note: "Pub. 550 says a decedent's capital loss can be deducted only on the final return, and the estate cannot carry it over. On a decedent's final return the carryover is therefore zero. When line 7 of Schedule D is not a loss, the worksheet skips this line; the computed value is then 0, because line 5 is 0."
+  - id: clcw_next_year.line9
+    printed: "9"
+    label: "Enter the loss from your Schedule D, line 15, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw.zero, take: sd.line15}
+    shown_when: clcw_next_year.h_lt_loss
+  - id: clcw_next_year.line10
+    printed: "10"
+    label: "Enter any gain from your Schedule D, line 7. If a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sd.line7, take: clcw.zero}
+    shown_when: clcw_next_year.h_lt_loss
+  - id: clcw_next_year.line11
+    printed: "11"
+    label: "Subtract line 5 from line 4. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw_next_year.line4, take: clcw_next_year.line5}
+    shown_when: clcw_next_year.h_lt_loss
+  - id: clcw_next_year.line12
+    printed: "12"
+    label: "Add lines 10 and 11"
+    type: NonNegDollars
+    expr: {op: sum, of: [clcw_next_year.line10, clcw_next_year.line11]}
+    shown_when: clcw_next_year.h_lt_loss
+  - id: clcw_next_year.h_line13_figured
+    printed: "(helper)"
+    label: "Subtract line 12 from line 9. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: clcw_next_year.line9, take: clcw_next_year.line12}
+  - id: clcw_next_year.line13
+    printed: "13"
+    label: "Long-term capital loss carryover for 2026. Subtract line 12 from line 9. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 14"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [clcw_next_year.final_return, {const: true}]}
+          then: clcw.zero
+        - guard: {op: test, eq: [clcw_next_year.final_return, {const: false}]}
+          then: clcw_next_year.h_line13_figured
+    shown_when: clcw_next_year.h_lt_loss
+    note: "On a decedent's final return there is no carryover (Pub. 550, Decedent's capital loss). When line 15 of Schedule D is not a loss, the worksheet skips lines 9 through 13; the computed value is then 0, because line 9 is 0."
+```

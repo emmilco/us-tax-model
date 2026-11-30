@@ -185,7 +185,7 @@ Counts — claude transcription: ambiguity 3, interface gap 1, model error 2, re
 
 BUG-0176 check: person.sep_s1's se_screened refusal fires only where Step 2 (person.se_line2) already refuses; its project-unknown and project-refuses records on completed returns are persons without a Schedule C, where Step 1 is not read. No finding.
 
-Findings: one, low severity — F1, person.sep_s3 (Step 3) floors at zero where p560 p. 39 prints no floor; printed worksheet steps only, no Form 1040 amount (`.transcription/proposed/round4/person.findings.md`). Project lines unchanged.
+Findings: one, low severity — F1, person.sep_s3 (Step 3) floors at zero where p560 p. 39 prints no floor; printed worksheet steps only, no Form 1040 amount (`reviews/raw/transcription/proposed/round4/person.findings.md`). Project lines unchanged.
 
 ## Stage 19 (superseded subject)
 
@@ -1615,7 +1615,7 @@ Counts: claude transcription ambiguity 6, model error 27, representation 11, sco
 
 ## Landing round (2026-11-14)
 
-Lane land3-adj6 (claude-opus-5-5, judgment; tax year 2025, us). Open lines of the Claude transcription log after the line-scoped pass 1b9b7f0d8800 of the interview redraft, rerun after the fix that keys two or more computed `(screen)` lines as `(screen) (<id>)` (`docs/provisional/lanes/land3-screen.md`). Evidence: the executable triage record of that pass (`.transcription/triage/2025/person.json`, executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026), `triage.py --explain` derivations where cited, the archived sources and `forms/2025/person.yaml`. Triage applies the project's display condition only; the reply's own display conditions were ruled by reading its expressions. Full ruling text: the log and its sidecar; rulings file `/tmp/land3-adj6/person.json`. The deepseek log is dormant and not ruled.
+Lane land3-adj6 (claude-opus-5-5, judgment; tax year 2025, us). Open lines of the Claude transcription log after the line-scoped pass 1b9b7f0d8800 of the interview redraft, rerun after the fix that keys two or more computed `(screen)` lines as `(screen) (<id>)` (`docs/provisional/lanes/land3-screen.md`). Evidence: the executable triage record of that pass (`reviews/raw/transcription/triage/2025/person.json`, executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026), `triage.py --explain` derivations where cited, the archived sources and `forms/2025/person.yaml`. Triage applies the project's display condition only; the reply's own display conditions were ruled by reading its expressions. Full ruling text: the log and its sidecar; rulings file `/tmp/land3-adj6/person.json`. The deepseek log is dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1675,7 +1675,7 @@ Observation (no finding): every person class M case drawn from a stage fixture h
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (b7d917e801a4 (line-scoped)), ruled against `.transcription/triage/2025/person.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/person.yaml`. Rulings `/tmp/b1-adj-b/person.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
+Lane b1-adj-b (claude-opus-5-5, judgment; tax year 2025, us), B1 merge worktree nx-b1. Open lines of the Claude transcription log (b7d917e801a4 (line-scoped)), ruled against `reviews/raw/transcription/triage/2025/person.json` (executable-triage-v2, log sha matches), the archived sources and `forms/2025/person.yaml`. Rulings `/tmp/b1-adj-b/person.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1720,7 +1720,7 @@ Counts: claude classm model error 4. Findings: none. Left open: none. The other 
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review, ruled against `.transcription/triage/2025/person.json` (rerun at 21:05 for this reply; carry.py declined to run, reporting the log stale), the archived sources and `forms/2025/person.yaml`. Rulings `/tmp/xadj/e/person.transcription.json`, applied with `rule.py --kind transcription`.
+Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review, ruled against `reviews/raw/transcription/triage/2025/person.json` (rerun at 21:05 for this reply; carry.py declined to run, reporting the log stale), the archived sources and `forms/2025/person.yaml`. Rulings `/tmp/xadj/e/person.transcription.json`, applied with `rule.py --kind transcription`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

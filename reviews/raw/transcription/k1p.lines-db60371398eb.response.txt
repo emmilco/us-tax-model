@@ -1,0 +1,262 @@
+```yaml
+lines:
+  - id: k1p.h_zero
+    printed: "(helper)"
+    label: "Zero amount"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: k1p.h_b1_prior
+    printed: "(helper)"
+    label: "Prior-year unallowed loss from the box 1 activity (2024 Form 8582, Part VII, column (c))"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b1_any, {const: true}]}]}
+          then: k1p.prior_b1
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b1_any, {const: true}]}]}}
+          then: k1p.h_zero
+
+  - id: k1p.h_b2_prior
+    printed: "(helper)"
+    label: "Prior-year unallowed loss from the box 2 activity (2024 Form 8582, Part VII, column (c))"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b2_any, {const: true}]}]}
+          then: k1p.prior_b2
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b2_any, {const: true}]}]}}
+          then: k1p.h_zero
+
+  - id: k1p.h_b3_prior
+    printed: "(helper)"
+    label: "Prior-year unallowed loss from the box 3 activity (2024 Form 8582, Part VII, column (c))"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b3_any, {const: true}]}]}
+          then: k1p.prior_b3
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [k1p.prior_any, {const: true}]}, {op: test, eq: [k1p.prior_b3_any, {const: true}]}]}}
+          then: k1p.h_zero
+
+  - id: k1p.h_mfs_together
+    printed: "(helper)"
+    label: "Married filing separately and lived with spouse at any time during the year"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, ne: [household.mfs_living, {const: "apart_all_year"}]}
+
+  - id: k1p.h_mp
+    printed: "(helper)"
+    label: "Material participation (tests 1-7; limited partners only tests 1, 5 or 6)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, all: [{op: test, eq: [k1p.work, {const: true}]}, {op: test, eq: [k1p.hours500, {const: true}]}]}
+        - {op: test, eq: [k1p.five_of_ten, {const: true}]}
+        - {op: test, eq: [k1p.t6, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [k1p.general, {const: true}]}
+            - {op: test, eq: [k1p.work, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [k1p.nearly_all, {const: true}]}
+                - {op: test, eq: [k1p.most_hours, {const: true}]}
+                - {op: test, eq: [k1p.t4, {const: true}]}
+                - {op: test, eq: [k1p.t7, {const: true}]}
+    note: "Open: whether an 'other LLC member' (item G second box) is a limited partner. Chosen: only item G first box (general partner or LLC member-manager) gets tests 2, 3, 4 and 7."
+
+  - id: k1p.h_b2_part4
+    printed: "(helper)"
+    label: "Box 2 rental real estate activity is passive and reported in Form 8582 Part IV (active participation)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          not:
+            op: test
+            any:
+              - {op: test, all: [{op: test, eq: [k1p.re_pro, {const: true}]}, {op: test, eq: [k1p.h_mp, {const: true}]}]}
+              - {op: test, eq: [k1p.dwelling, {const: true}]}
+        - {op: test, eq: [k1p.decisions, {const: true}]}
+        - {op: test, eq: [k1p.tenth, {const: true}]}
+        - {op: test, eq: [k1p.general, {const: true}]}
+        - {op: test, eq: [k1p.h_mfs_together, {const: false}]}
+    note: "Limited partners can't actively participate; item G first box is taken as not a limited partner. MFS living with spouse at any time must use Part V."
+
+  - id: k1p.p4_prior
+    printed: "IV (c)"
+    label: "Prior-year unallowed losses (Part IV, column (c)): enter the prior-year unallowed losses for each activity, from Part VII, column (c), of your 2024 Form 8582; only if you actively participated in both the year the loss arose and the current year"
+    type: NonNegDollars
+    shown_when: k1p.h_b2_part4
+    refuses: [k1p.ptp, k1p.r_b2223]
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [k1p.h_b2_part4, {const: true}]}
+              - {op: test, eq: [k1p.prior_any, {const: true}]}
+              - {op: test, eq: [k1p.prior_b2_any, {const: true}]}
+              - {op: test, eq: [k1p.prior_not_active, {const: false}]}
+          then: k1p.h_b2_prior
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [k1p.h_b2_part4, {const: true}]}
+                - {op: test, eq: [k1p.prior_any, {const: true}]}
+                - {op: test, eq: [k1p.prior_b2_any, {const: true}]}
+                - {op: test, eq: [k1p.prior_not_active, {const: false}]}
+          then: k1p.h_zero
+
+  - id: k1p.h_b2_prior5
+    printed: "(helper)"
+    label: "Box 2 prior-year unallowed loss entered in Part V, column (c)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: k1p.h_b2_prior, take: k1p.p4_prior}
+
+  - id: k1p.p5_prior
+    printed: "V (c)"
+    label: "Prior-year unallowed losses (Part V, column (c)): enter the unallowed losses for the prior years for each activity, from Part VII, column (c), of your 2024 Form 8582"
+    type: NonNegDollars
+    refuses: [k1p.ptp, k1p.r_b2223]
+    expr: {op: sum, of: [k1p.h_b1_prior, k1p.h_b2_prior5, k1p.h_b3_prior]}
+    note: "Open: where a prior-year loss of a former passive activity (now nonpassive) goes. Chosen: Part V, because i8582 says to enter it on Form 8582 and Part IV is only for active participation in both years."
+
+  - id: k1p.h_b1_sum
+    printed: "(helper)"
+    label: "Box 1 activity: current-year net loss plus prior-year unallowed loss"
+    type: NonNegDollars
+    expr: {op: sum, of: [k1p.b1_net_loss, k1p.h_b1_prior]}
+
+  - id: k1p.b1_overall_loss
+    printed: "(e) (k1p.b1_overall_loss)"
+    label: "Combine income and losses in columns (a) through (c) for each activity and enter the overall loss in column (e)"
+    type: NonNegDollars
+    shown_when: k1p.h_b1_e_shown
+    refuses: [k1p.ptp, k1p.r_b2223]
+    expr: {op: subtract_floor0, from: k1p.h_b1_sum, take: k1p.b1_net_income}
+
+  - id: k1p.h_b1_e_shown
+    printed: "(helper)"
+    label: "Box 1 activity has an overall loss"
+    type: Bool
+    expr: {op: test, gt: [k1p.b1_overall_loss, {const: 0}]}
+
+  - id: k1p.h_b2_sum
+    printed: "(helper)"
+    label: "Box 2 activity: current-year net loss plus prior-year unallowed loss"
+    type: NonNegDollars
+    expr: {op: sum, of: [k1p.b2_net_loss, k1p.h_b2_prior]}
+
+  - id: k1p.b2_overall_loss
+    printed: "(e) (k1p.b2_overall_loss)"
+    label: "Combine income and losses in columns (a) through (c) for each activity and enter the overall loss in column (e)"
+    type: NonNegDollars
+    shown_when: k1p.h_b2_e_shown
+    refuses: [k1p.ptp, k1p.r_b2223]
+    expr: {op: subtract_floor0, from: k1p.h_b2_sum, take: k1p.b2_net_income}
+    note: "Open: when the current year is in Part IV but the prior-year loss goes in Part V (no active participation in the year it arose). Chosen: one overall loss combining all of the activity's columns (a) to (c)."
+
+  - id: k1p.h_b2_e_shown
+    printed: "(helper)"
+    label: "Box 2 activity has an overall loss"
+    type: Bool
+    expr: {op: test, gt: [k1p.b2_overall_loss, {const: 0}]}
+
+  - id: k1p.h_b3_sum
+    printed: "(helper)"
+    label: "Box 3 activity: current-year net loss plus prior-year unallowed loss"
+    type: NonNegDollars
+    expr: {op: sum, of: [k1p.b3_net_loss, k1p.h_b3_prior]}
+
+  - id: k1p.b3_overall_loss
+    printed: "(e) (k1p.b3_overall_loss)"
+    label: "Combine income and losses in columns (a) through (c) for each activity and enter the overall loss in column (e)"
+    type: NonNegDollars
+    shown_when: k1p.h_b3_e_shown
+    refuses: [k1p.ptp, k1p.r_b2223]
+    expr: {op: subtract_floor0, from: k1p.h_b3_sum, take: k1p.b3_net_income}
+
+  - id: k1p.h_b3_e_shown
+    printed: "(helper)"
+    label: "Box 3 activity has an overall loss"
+    type: Bool
+    expr: {op: test, gt: [k1p.b3_overall_loss, {const: 0}]}
+
+  - id: k1p.prior_total
+    printed: "(helper)"
+    label: "Total prior-year unallowed losses from this partnership (Parts IV and V, column (c))"
+    type: NonNegDollars
+    expr: {op: sum, of: [k1p.p4_prior, k1p.p5_prior]}
+
+  - id: k1p.passive_loss
+    printed: "(helper)"
+    label: "This partnership has a passive activity loss (current-year loss or prior-year unallowed loss) to be figured on Form 8582"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [k1p.b1_net_loss, {const: 0}]}
+        - {op: test, gt: [k1p.b2_net_loss, {const: 0}]}
+        - {op: test, gt: [k1p.b3_net_loss, {const: 0}]}
+        - {op: test, gt: [k1p.prior_total, {const: 0}]}
+    note: "Open: whether this means any passive loss or an overall loss. Chosen: any passive current-year loss (Part IV/V column (b)) or prior-year unallowed loss, which the instructions send to Form 8582."
+
+  - id: k1p.sche_row
+    printed: "(helper)"
+    label: "This partnership needs a row on Schedule E, line 28"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [k1p.has_b1, {const: true}]}
+        - {op: test, eq: [k1p.has_b2, {const: true}]}
+        - {op: test, eq: [k1p.has_b3, {const: true}]}
+        - {op: test, eq: [k1p.has_b4a, {const: true}]}
+        - {op: test, gt: [k1p.prior_total, {const: 0}]}
+    note: "Boxes 1, 2, 3 and 4a and prior-year unallowed losses are reported on Schedule E, line 28. Other line 28 items (UPE, debt-financed interest, fuel credit) are screened out."
+
+  - id: k1p.screened
+    printed: "(helper)"
+    label: "This Schedule K-1 involves a situation the tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [k1p.ptp, {const: true}]}
+        - {op: test, eq: [k1p.fiscal, {const: true}]}
+        - {op: test, eq: [k1p.r_b4b, {const: true}]}
+        - {op: test, eq: [k1p.r_b7, {const: true}]}
+        - {op: test, eq: [k1p.r_b10, {const: true}]}
+        - {op: test, eq: [k1p.r_b11, {const: true}]}
+        - {op: test, eq: [k1p.r_b12, {const: true}]}
+        - {op: test, eq: [k1p.r_b13, {const: true}]}
+        - {op: test, eq: [k1p.r_b14bc, {const: true}]}
+        - {op: test, eq: [k1p.r_b15, {const: true}]}
+        - {op: test, eq: [k1p.r_b16, {const: true}]}
+        - {op: test, eq: [k1p.r_b17, {const: true}]}
+        - {op: test, eq: [k1p.r_b20, {const: true}]}
+        - {op: test, eq: [k1p.r_b21, {const: true}]}
+        - {op: test, eq: [k1p.r_b2223, {const: true}]}
+        - {op: test, eq: [k1p.r_foreign, {const: true}]}
+        - {op: test, eq: [k1p.r_disposed, {const: true}]}
+        - {op: test, eq: [k1p.upe, {const: true}]}
+        - {op: test, eq: [k1p.interest_buy, {const: true}]}
+        - {op: test, eq: [k1p.basis_carry, {const: true}]}
+        - {op: test, eq: [k1p.risk_carry, {const: true}]}
+        - {op: test, eq: [k1p.fuel_prior_year, {const: true}]}
+    note: "The pages do not define this interface. Chosen: true when any declared k1p screening input is yes. Conditionally asked inputs (basis_short, not_at_risk, dist_over, b19_other, z_other) are left out because their gating is not given here."
+```

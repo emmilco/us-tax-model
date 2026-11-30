@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has income from exercising stock options that are not employee stock options, such as options received for services as an independent contractor, and that income is not in W-2 box 1."
+    irs_text: "i1040gi p. 91, Line 8k: 'Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.'"
+    why: "The IRS line covers income from the exercise of any stock options; the gate asks only about employee stock options, so a truthful 'no' makes the condition false and drops the line even though line 8k would take the income."

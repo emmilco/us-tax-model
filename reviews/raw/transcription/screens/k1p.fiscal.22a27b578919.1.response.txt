@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A calendar-year partnership has a short 2025 tax year, for example because it started or ended mid-2025, so the top of the K-1 shows beginning and ending dates inside 2025. The filer cannot tell whether 'something other than the calendar year 2025' or the parenthetical '(a fiscal year)' decides the answer."
+    irs_text: "i1065sk1 p. 13: \"If you file your tax return on a calendar-year basis, but your partnership files a return for a fiscal year, report the amounts on your tax return for the year in which the partnership's fiscal year ends\""
+    why: "The IRS concern is a partnership year that ends in a different year than the filer's, and a short year ending in 2025 belongs on the 2025 return like a calendar year. The wording 'something other than the calendar year 2025' and the help's note that dates are filled in push this filer to YES. That would refuse a K-1 the tool can compute, while '(a fiscal year)' suggests NO."
+  - kind: "UNCLEAR"
+    situation: "The K-1 is printed on the 2025 form but shows a fiscal year beginning in 2025 and ending in 2026. A filer who reads the large '2025' at the top as 'the tax year at the top' could answer NO."
+    irs_text: "i1065sk1 p. 13: \"For example, if the partnership's tax year ends in February 2026, report the amounts on your 2026 tax return.\""
+    why: "The question points to 'the tax year at the top', where the form year '2025' is printed most prominently. A filer can match that label and miss the fiscal dates beside it. Answering NO would put amounts that belong on the 2026 return onto the 2025 return."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who runs five or more vehicles at once, or who owns this vehicle but used actual expenses in its first year in service, prefers the standard mileage rate and answers 'standard'."
+    source_text: "i1040sc p. 6, Line 9: \"You must use actual expenses if you used five or more vehicles simultaneously in your business (such as in fleet operations).\" and \"You can take the standard mileage rate for 2025 only if you: • Owned the vehicle and used the standard mileage rate for the first year you placed the vehicle in service, or • Leased the vehicle and are using the standard mileage rate for the entire lease period.\""
+    why: "The question asks only \"do you take the standard mileage rate (standard) or deduct actual expenses (actual)?\" Its help does not mention these limits. A filer can therefore truthfully choose 'standard' when it is not allowed, and line 9 then uses the mileage amount instead of actual expenses."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer leases the vehicle, used the standard mileage rate for it in an earlier year, and now answers 'actual'."
+    source_text: "i1040sc p. 6, Line 9: \"You can't use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle.\""
+    why: "Nothing in the question or help warns that a leased vehicle stays on the standard rate. The 'actual' answer flows into line 9 and the lease payments on line 20a, which the text does not allow for this vehicle."
+    bound: ""
+```

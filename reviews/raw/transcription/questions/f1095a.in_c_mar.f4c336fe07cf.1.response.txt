@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose Form 1095-A policy is shared with another tax family (for example, a 2025 divorce or legal separation, or a policy covering someone claimed by another taxpayer), with the APTC allocated in Form 8962 Part IV, would truthfully enter the full March column C amount, although line 14(f) may include only the share allocated to them."
+    source_text: "i8962 p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for the March column C amount as shown on the form, and the lines add it to 14(f) and 11(f) without applying any Part IV allocation percentage. In shared-policy cases that the married-filing-separately refusal does not cover, this overstates the filer's APTC."
+    bound: ""

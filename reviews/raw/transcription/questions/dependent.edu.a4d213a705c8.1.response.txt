@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "In December 2025 a parent prepays tuition for the dependent's academic period beginning in August 2026, and pays nothing for any period beginning in 2025 or January–March 2026."
+    source_text: "i8863 p. 2: \"the credits are based on the amount of adjusted qualified education expenses paid for the student in 2025 for academic periods beginning in 2025 or beginning in the first 3 months of 2026.\""
+    why: "The question asks only whether anyone 'pay[s] qualified education expenses in 2025' and never limits this to academic periods beginning in 2025 or the first 3 months of 2026, so a truthful yes opens the credit lines for expenses that cannot count for 2025."
+    bound: ""
+```

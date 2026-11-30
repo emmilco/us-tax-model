@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only Part II item is a home energy audit of their main home meets the condition and is asked the condominium/cooperative question and the reconstruction question, though neither line can matter for them."
+    irs_text: "i5695 p. 7, Line 32b: 'Occupants of a condominium or cooperative who are claiming a fractional share of the qualified energy efficiency improvements or residential energy property costs must check the box on line 32b'"
+    why: "Line 32b covers only shares of improvement or residential energy property costs, not audits. The reconstruction timing rule concerns installed work, so an audit-only filer is asked both questions for nothing."
+  - kind: "WIDE"
+    situation: "A filer who installed Part II property in a home they occupied throughout 2025, with no association and no reconstruction, meets the condition and is asked both gated questions."
+    irs_text: "i5695 p. 1, Costs: 'in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins'; p. 2, Association or cooperative costs: 'you are treated as having paid your proportionate share of any costs of such association or corporation'"
+    why: "Every filer who completes Part II is asked both questions, though only condominium or cooperative members and people rebuilding a home can answer yes. Both lines are zero or no for everyone else. This is an acceptable lean to yes."
+```

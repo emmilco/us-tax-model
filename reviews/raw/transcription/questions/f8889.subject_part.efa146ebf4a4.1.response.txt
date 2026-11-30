@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer under 65 and not disabled reports taxable distributions made after the account beneficiary died (for example, from an inherited HSA or on a decedent's return) and truthfully enters the full amount as having come out before they turned 65 or became disabled."
+    source_text: "i8889 (2025) p. 9, Exceptions to the Additional 20% Tax: \"The additional 20% tax does not apply to distributions made after the account beneficiary: • Dies, • Becomes disabled or • Turns age 65.\""
+    why: "The question (\"came out before you turned 65 or became disabled\") and its help (\"Zero if all of it came out after\") name only two of the three exceptions and tie them to \"you\" rather than the account beneficiary. Distributions excepted because of death are therefore entered as subject to the tax, and line 17b charges 20% on amounts that the text says \"does not meet any of the exceptions\" should exclude."
+    bound: ""

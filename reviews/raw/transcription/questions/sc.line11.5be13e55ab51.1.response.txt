@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An accrual-method business incurs contract labor costs in 2025 that it has not paid by year end, or pays in 2025 for services accrued and deducted in 2024."
+    source_text: "i1040sc p. 7, Line 11: \"Enter the total cost of contract labor for the tax year.\" (f1040sc p. 1, line F, Accounting method: Cash / Accrual)"
+    why: "The question asks for \"Payments\" and gives no year, so an accrual filer would report cash paid instead of the cost incurred for the tax year. Unpaid 2025 costs are left out, and payments for prior-year costs may be pulled in."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer pays an independent contractor for work that is deducted somewhere other than lines 17, 21, 26 or 37, such as repairs to a home office claimed through Form 8829 on line 30, or labor capitalized into an asset's basis."
+    source_text: "i1040sc p. 7, Line 11: \"Do not include contract labor deducted elsewhere on your return, such as contract labor includible on line 17, 21, 26, or 37.\" Question: \"(not included on lines 17, 21, 26 or 37)\""
+    why: "The instructions give those four lines only as examples (\"such as\"), but the question makes them a closed list. A truthful filer would include contract labor deducted or capitalized elsewhere, so it would be counted twice."
+    bound: ""

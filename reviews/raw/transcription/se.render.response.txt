@@ -1,0 +1,54 @@
+```yaml
+lines:
+  - key: "2"
+    status: UNCLEAR
+    reason: "IRS line 2 is \"Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than farming)\". The instructions also exclude statutory-employee Schedule C profit and add minister income. The restatement takes only 'this person's Schedule C results', and the calling line is not shown, so it can't be confirmed that partnership income and these adjustments are handled or refused."
+  - key: "8a"
+    status: MATCH
+    reason: "IRS: \"Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) and railroad retirement (tier 1) compensation\". The restatement uses W-2 boxes 3 and 7 and refuses railroad retirement compensation by name."
+  - key: "8b"
+    status: MATCH
+    reason: "IRS: \"Unreported tips subject to social security tax from Form 4137, line 10\". The restatement uses the same source."
+  - key: "8c"
+    status: MATCH
+    reason: "IRS: \"Wages subject to social security tax from Form 8919, line 10\". The restatement uses the same source."
+  - key: "3"
+    status: MISMATCH
+    reason: "IRS: \"Combine lines 1a, 1b, and 2\". The instructions also add dotted-line adjustments (Chapter 11, community income, notary). The restatement uses line 2 alone and names no refusal for farm profit (1a), CRP payments (1b) or those adjustments."
+  - key: "4a"
+    status: MATCH
+    reason: "IRS: \"If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3\". The restatement computes the same."
+  - key: "4b"
+    status: MISMATCH
+    reason: "IRS: \"If you elect one or both of the optional methods, enter the total of lines 15 and 17 here\". The restatement always enters $0 and names no refusal excluding the optional methods."
+  - key: "4c"
+    status: MATCH
+    reason: "IRS: \"Combine lines 4a and 4b. If less than $400, stop; you don't owe self-employment tax.\" The restatement enters the sum when it is $400 or more and $0 otherwise, which gives zero tax. The church-employee exception also enters -0-."
+  - key: "5b"
+    status: MISMATCH
+    reason: "IRS: \"Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-\". The restatement always enters $0 with no church-employee-income input and no refusal naming that case."
+  - key: "6"
+    status: MATCH
+    reason: "IRS: \"Add lines 4c and 5b\"."
+  - key: "7"
+    status: MATCH
+    reason: "The form prints $176,100 for 2025."
+  - key: "8d"
+    status: MATCH
+    reason: "IRS: \"Add lines 8a, 8b, and 8c\"."
+  - key: "9"
+    status: MATCH
+    reason: "IRS: \"Subtract line 8d from line 7. If zero or less, enter -0-\". The skip to line 11 when 8a is $176,100 or more gives the same zero result on line 10."
+  - key: "10"
+    status: MATCH
+    reason: "IRS: \"Multiply the smaller of line 6 or line 9 by 12.4% (0.124)\"."
+  - key: "11"
+    status: MATCH
+    reason: "IRS: \"Multiply line 6 by 2.9% (0.029)\"."
+  - key: "12"
+    status: MATCH
+    reason: "IRS: \"Self-employment tax. Add lines 10 and 11\"."
+  - key: "13"
+    status: MATCH
+    reason: "IRS: \"Multiply line 12 by 50% (0.50)\"."
+```

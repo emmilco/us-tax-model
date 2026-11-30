@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A child whose biological parents both died before the end of 2025, but whose stepparent was alive, could read 'was a parent of yours alive' as asking only about biological or adoptive parents and answer no."
+    irs_text: "i8615 p. 1: 'At least one of the child's parents was alive at the end of 2025.' ... 'For these rules, the term \"child\" includes a legally adopted child and a stepchild.'"
+    why: "The instructions treat stepchildren as children, so a living stepparent can satisfy condition 4. The question does not say that stepparents and adoptive parents count, so a filer could answer no and drop Form 8615."
+  - kind: "WIDE"
+    situation: "A filer with more than $2,700 of tax-exempt interest or nontaxable benefits, but not more than $2,700 of taxable unearned income, answers yes to the unearned-income question."
+    irs_text: "i8615 p. 1: 'It includes taxable interest, dividends, capital gains ... the taxable part of social security and pension payments'"
+    why: "The question asks about any income that was not pay for work, without limiting it to taxable amounts. This over-includes, which is acceptable for a gate that leans to yes."
+  - kind: "WIDE"
+    situation: "A child born January 1, 2002 counts as age 24 at the end of 2025 but may answer yes to an under-24 question; a non-student born January 1, 2007 counts as 19 but may answer yes as '18'."
+    irs_text: "i8615 p. 1: 'January 1, 2002 ... 24*** ... Don't use Form 8615 for this child.'"
+    why: "Calendar age and the IRS's age convention differ by a day, so these filers are asked questions they do not need. This over-includes, which is acceptable for a gate that leans to yes."
+  - kind: "WIDE"
+    situation: "A child who meets all the other conditions but is not required to file a return, for example because a parent elects Form 8814, still passes the gate."
+    irs_text: "i8615 p. 1: '2. The child is required to file a tax return.' ... 'If the parent makes this election, the child won't have to file a return or Form 8615.'"
+    why: "Neither the gate nor the gated question tests the filing requirement; only the help text mentions it. This over-includes, which is acceptable for a gate that leans to yes."
+```

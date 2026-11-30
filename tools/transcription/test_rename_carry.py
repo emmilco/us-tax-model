@@ -18,7 +18,7 @@ The ids are then renamed (t.a_2025, t.c_2025, h.k_2025, h.m_2025) and line 2's l
   render review of line 1 and carries its transcription review (dry run, nothing written);
 - a second run: nothing more carried, nothing changed;
 - a renamed document (`zz` to `yy`, planted files of its own): its review files, raw replies and class M fixture case
-  ids move to the new name, the "form" field of a moved index follows, the class M case keys of its index and sidecar are renamed (shown from their old sections), a file already at the new name refuses the
+  ids move to the new name (its raw files copied), the "form" field of a moved index follows, the class M case keys of its index and sidecar are renamed (shown from their old sections), a file already at the new name refuses the
   whole move, and a dry run moves nothing.
 Afterwards the currency checks (review_store.state, as check_logs uses it; review_store.check; rulings.check;
 the question subjects) accept every carried entry and still report the line whose proof failed.
@@ -216,8 +216,8 @@ def step_documents():
     planted = [os.path.join(reviews, "zz.index.json"), os.path.join(reviews, "zz.deepseek.index.json"),
                os.path.join(reviews, "zz.rulings.json"), os.path.join(reviews, "zzz.index.json"),
                str(jurisdiction.ypath("reviews", year, "questions")) + "/zz.json",
-               ".transcription/zz.meta.json", ".transcription/zz.render.response.txt", ".transcription/zzz.meta.json",
-               ".classm/classm.zz.1.meta.json"]
+               "reviews/raw/transcription/zz.meta.json", "reviews/raw/transcription/zz.render.response.txt",
+               "reviews/raw/transcription/zzz.meta.json", "reviews/raw/classm/classm.zz.1.meta.json"]
     for path in planted:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
@@ -239,6 +239,8 @@ def step_documents():
     out["dry moved nothing"] = all(os.path.exists(p) for p in planted)
     rename_carry.move_documents(docs, True)
     out["moved"] = sorted(p for p in planted if not os.path.exists(p))
+    out["raw copied"] = sorted(p for p in planted if p.startswith("reviews/raw/") and "zzz" not in p and os.path.exists(p)
+                               and os.path.exists(p.replace("/zz.", "/yy.").replace("classm.zz.", "classm.yy.")))
     out["forms"] = [json.load(open(p.replace("/zz.", "/yy.")))["form"] for p in planted[:3] + planted[4:5]]
     out["fixture"] = open(fixture).read()
     index = json.load(open(os.path.join(classm, "yy.index.json")))["lines"]
@@ -355,8 +357,9 @@ def main():
         expect(inside(root, "state") == after, "a second run changes nothing")
         docs_out = inside(root, "documents")
         expect(docs_out["dry moves"] == 9 and docs_out["dry moved nothing"], f"a dry run lists the moves only: {docs_out}")
-        expect(len(docs_out["moved"]) == 9 and not any("zzz" in p for p in docs_out["moved"]),
+        expect(len(docs_out["moved"]) == 6 and not any("zzz" in p or "reviews/raw/" in p for p in docs_out["moved"]),
                f"the document's files move and a longer name is left: {docs_out['moved']}")
+        expect(len(docs_out["raw copied"]) == 3, f"the raw files are copied to the new name, the old kept: {docs_out['raw copied']}")
         expect(docs_out["forms"] == ["yy"] * 4, f"the form field of a moved review file follows: {docs_out['forms']}")
         expect('"classm.yy.1"' in docs_out["fixture"] and '"classm.zzz.1"' in docs_out["fixture"]
                and "classm.zz.1 in prose" in docs_out["fixture"], f"only the class M case ids are renamed: {docs_out['fixture']}")

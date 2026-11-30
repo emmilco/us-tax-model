@@ -1,0 +1,160 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: rprop
+Title: Form 4562 — one building or improvement of a rental property
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "(screen) (rprop.short_class)" (Bool): Input — Is it a farm building (such as a barn, a silo or a greenhouse), or a building where gasoline or other motor fuel is sold (such as a gas station or a store with fuel pumps), or an improvement to one?
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i4562 (2025) page 10 of 24, in reading order =====
+GDS, except for automobiles and other listed property (which are reported in Part V).
+Note: If you elect not to claim the special depreciation allowance for qualified production property, include the deduction for MACRS depreciation for this property in the total reported on line 19j and enter “See attachment” in the bottom margin of the form. On the attached statement identify the property as “QPP” and indicate the amount of MACRS depreciation claimed for this property. See Qualified Production Property, earlier, for details on which property qualifies as qualified production property.
+Column (a)—Classification of property. Sort the property you acquired and placed in service during the tax year beginning in 2025 according to its classification (3-year property, 5-year property, etc.) as shown in column (a) of lines 19a through 19j. The classifications for some property are shown below. For property not shown, see Determining the classification, later. 3-year property includes the following. • A race horse that is more than 2 years old at the time it is placed in service. • Any horse (other than a race horse) that is more than 12 years old at the time it is placed in service. • Any qualified rent-to-own property (as defined in section 168(i)(14)). 5-year property includes the following. • Automobiles. • Light general purpose trucks. • Typewriters, calculators, copiers, and duplicating equipment. • Any semi-conductor manufacturing equipment. • Any qualified technological equipment. • Any section 1245 property used in connection with research and experimentation. • Certain energy property specified in section 168(e)(3)(B) (vi). • Appliances, carpets, furniture, etc., used in a rental real estate activity. • Any new machinery or equipment (other than any grain bin, cotton ginning asset, fence, or other land improvement) used in a farming business and placed in service after 2017, in tax years ending after 2017. The original use of the property must begin with you after 2017. • Any qualified facility (as defined in section 45Y(b)(1)(A)), any qualified property (as defined in subsection (b)(2) of section 48E) which is a qualified investment (as defined in subsection (b)(1) of such section), or any energy storage technology (as defined in subsection (c)(2) of such section) and placed in service after 2025. 7-year property includes the following. • Office furniture and equipment. • Railroad track. • Any motorsports entertainment complex (as defined in section 168(i)(15)). • Any natural gas gathering line (as defined in section 168(i) (17)) placed in service after April 11, 2005, the original use of which begins with you after April 11, 2005, and is not under self-construction or subject to a binding contract in existence before April 12, 2005. Also, no AMT adjustment is required. • Any used agricultural machinery and equipment placed in service after 2017, grain bins, cotton ginning assets, or fences used in a farming business (but no other land improvements).
+• Any property that does not have a class life and is not otherwise classified. 10-year property includes the following. • Vessels, barges, tugs, and similar water transportation equipment. • Any single purpose agricultural or horticultural structure (see section 168(i)(13)). • Any tree or vine bearing fruits or nuts. • Any qualified smart electric meter property. • Any qualified smart electric grid system property. 15-year property includes the following. • Any municipal wastewater treatment plant. • Any telephone distribution plant and comparable equipment used for 2-way exchange of voice and data communications. • Any section 1250 property that is a retail motor fuels outlet (whether or not food or other convenience items are sold there). • Initial clearing and grading land improvements for gas utility property. • Certain electric transmission property specified in section 168(e)(3)(E)(v) placed in service after April 11, 2005, the original use of which begins with you after April 11, 2005, and is not under self-construction or subject to a binding contract in existence before April 12, 2005. • Qualified improvement property, as defined in section 168(e)(6), placed in service by you after December 31, 2017. 20-year property includes the following. • Farm buildings (other than single purpose agricultural or horticultural structures). • Municipal sewers not classified as 25-year property. • Initial clearing and grading land improvements for electric utility transmission and distribution plants. 25-year property is water utility property, which is: • Property that is an integral part of the gathering, treatment, or commercial distribution of water that, without regard to this classification, would be 20-year property; and • Municipal sewers. This classification does not apply to property placed in service under a binding contract in effect at all times since June 9, 1996. Residential rental property is a building in which 80% or more of the total rent is from dwelling units. Nonresidential real property is any real property that is neither residential rental property nor property with a class life of less than 27.5 years. 50-year property includes any improvements necessary to construct or improve a roadbed or right-of-way for railroad track that qualifies as a railroad grading or tunnel bore under section 168(e)(4).
+Determining the classification. If your depreciable property is not listed above, determine the classification as follows. 1. Find the property’s class life. See the Table of Class Lives and Recovery Periods in Pub. 946. 2. Use the following table to find the classification in column (b) that corresponds to the class life of the property in column (a).
+10
+Instructions for Form 4562 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 16 of 113, in reading order =====
+Tangible personal property. Tangible personal property is any tangible property that is not real property. It includes the following property.
+• Machinery and equipment. • Property contained in or attached to a building (other
+than structural components), such as refrigerators, grocery store counters, office equipment, printing presses, testing equipment, and signs.
+• Gasoline storage tanks and pumps at retail service
+stations.
+• Livestock, including horses, cattle, hogs, sheep,
+goats, and mink and other fur-bearing animals.
+• Portable air conditioners or heaters placed in service
+by you in tax years beginning after 2015.
+• Certain property used predominantly to furnish lodg-
+ing or in connection with the furnishing of lodging (except as provided in section 50(b)(2)).
+The treatment of property as tangible personal property for the section 179 deduction is not controlled by its treatment under local law. For example, property may not be tangible personal property for the deduction even if treated so under local law, and some property (such as fixtures) may be tangible personal property for the deduction even if treated as real property under local law.
+Off-the-shelf computer software. Off-the-shelf computer software is qualifying property for purposes of the section 179 deduction. This is computer software that is readily available for purchase by the general public, is subject to a nonexclusive license, and has not been substantially modified. It includes any program designed to cause a computer to perform a desired function. However, a database or similar item is not considered computer software unless it is in the public domain and is incidental to the operation of otherwise qualifying software.
+Qualified section 179 real property. You can elect to treat certain qualified real property you placed in service during the tax year as section 179 property. If this election is made, the term “section 179 property” will include any qualified real property that is:
+• Qualified improvement property, as described in sec-
+tion 168(e)(6) of the Internal Revenue Code; and
+• Any of the following improvements to nonresidential
+real property placed in service after the date the nonresidential real property was first placed in service.
+1. Roofs.
+2. Heating, ventilation, and air-conditioning property.
+3. Fire protection and alarm systems.
+4. Security systems.
+For more information, see Special rules for qualified section 179 real property, later.
+Qualified improvement property. Generally, this is any improvement to an interior portion of a building that is nonresidential real property if the improvement is placed
+in service after the date the building was first placed in service. Also, qualified improvement property does not include the cost of any improvement attributable to the following.
+• The enlargement of the building. • Any elevator or escalator. • The internal structural framework of the building.
+Property Acquired for Business Use
+To qualify for the section 179 deduction, your property must have been acquired for use in your trade or business. Property you acquire only for the production of income, such as investment property, rental property (if renting property is not your trade or business), and property that produces royalties, does not qualify.
+Partial business use. When you use property for both business and nonbusiness purposes, you can elect the section 179 deduction only if you use the property more than 50% for business in the year you place it in service. If you use the property more than 50% for business, multiply the cost of the property by the percentage of business use. Use the resulting business cost to figure your section 179 deduction.
+Example. May Oak bought and placed in service an item of section 179 property costing $11,000. May used the property 80% for business and 20% for personal purposes. The business part of the cost of the property is $8,800 (80% (0.80) × $11,000).
+Property Acquired by Purchase
+To qualify for the section 179 deduction, your property must have been acquired by purchase. For example, property acquired by gift or inheritance does not qualify.
+Property is not considered acquired by purchase in the following situations.
+1. It is acquired by one component member of a controlled group from another component member of the same group.
+2. Its basis is determined either:
+a. In whole or in part by its adjusted basis in the hands of the person from whom it was acquired, or
+b. Under the stepped-up basis rules for property acquired from a decedent.
+3. It is acquired from a related person.
+Related persons. Related persons are described under Related persons, earlier. However, to determine whether property qualifies for the section 179 deduction, treat as an individual’s family only their spouse, ancestors, and lineal descendants and substitute "50%" for "10%" each place it appears.
+16
+Chapter 2
+Electing the Section 179 Deduction
+Publication 946 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 31 of 113, in reading order =====
+good working order with no further obligations and no entitlement to a return of any prior payments.
+• Provides that legal title to the property remains with
+the rent-to-own dealer until the customer makes either all the required payments or the early purchase payments required under the contract to acquire legal title.
+• Provides that the customer has no right to sell, sub-
+lease, mortgage, pawn, pledge, or otherwise dispose of the property until all contract payments have been made.
+Motorsports entertainment complex. This is a racing track facility permanently situated on land that hosts one or more racing events for automobiles, trucks, or motorcycles during the 36-month period after the first day of the month in which the facility is placed in service. The events must be open to the public for the price of admission.
+Qualified smart electric grid system. A qualified smart electric grid system means any smart grid property used as part of a system for electric distribution grid communications, monitoring, and management placed in service after October 3, 2008, by a taxpayer who is a supplier of electrical energy or a provider of electrical energy services. Smart grid property includes electronics and related equipment that is capable of:
+• Sensing, collecting, and monitoring data of or from all
+portions of a utility’s electric distribution grid;
+• Providing real-time, two-way communications to moni-
+tor or to manage the grid; and
+• Providing real-time analysis of an event prediction
+based on collected data that can be used to provide electric distribution system reliability, quality, and performance.
+Retail motor fuels outlet. Real property is a retail motor fuels outlet if it is used to a substantial extent in the retail marketing of petroleum or petroleum products (whether or not it is also used to sell food or other convenience items) and meets any one of the following three tests.
+• It is not larger than 1,400 square feet. • 50% or more of the gross revenues generated from
+the property are derived from petroleum sales.
+• 50% or more of the floor space in the property is devo-
+ted to petroleum marketing sales.
+A retail motor fuels outlet does not include any facility related to petroleum and natural gas trunk pipelines.
+Qualified improvement property. Generally, this is any improvement to an interior part of a building that is nonresidential real property, and the improvement is section 1250 property, is made by you, and is placed in service by you after 2017 and after the date the building was first placed in service by any person.
+However, a qualified improvement does not include any improvement for which the expenditure is attributable to any of the following.
+• The enlargement of the building. • Any elevator or escalator. • The internal structural framework of the building.
+Qualified smart electric meter. A qualified smart electric meter is any time-based meter and related communication equipment, which is placed in service by a supplier of electric energy or a provider of electric energy services and which is capable of being used by you as part of a system that meets all of the following requirements.
+• Measures and records electricity usage data on a
+time-differentiated basis in at least 24 separate time segments per day.
+• Provides for the exchange of information between the
+supplier or provider and the customer’s smart electric meter in support of time-based rates or other forms of demand response.
+• Provides data to the supplier or provider so that the
+supplier or provider can provide energy usage information to customers electronically.
+• Provides all commercial and residential customers of
+such supplier or provider with net metering. Net metering means allowing a customer a credit, if any, as complies with applicable federal and state laws and regulations for providing electricity to the supplier or provider.
+Natural gas gathering line and electric transmission property. Any natural gas gathering line placed in service after April 11, 2005, is treated as 7-year property, and electric transmission property (that is section 1245 property) used in the transmission at 69 or more kilovolts of electricity and any natural gas distribution line placed in service after April 11, 2005, are treated as 15-year property, if the following requirements are met.
+• The original use of the property must have begun with
+you after April 11, 2005. Original use means the first use to which the property is put, whether or not by you. Therefore, property used by any person before April 12, 2005, is not original use. Original use in- cludes additional capital expenditures you incurred to recondition or rebuild your property. However, original use does not include the cost of reconditioned or rebuilt property you acquired. Property containing used parts will not be treated as reconditioned or rebuilt if the cost of the used parts is not more than 20% of the total cost of the property.
+• The property must not be placed in service under a
+binding contract in effect before April 12, 2005.
+• The property must not be self-constructed property
+(property you manufacture, construct, or produce for your own use) if you began the manufacture, construction, or production of the property before April 12, 2005. Property that is manufactured, constructed, or
+Publication 946 (2025)
+Chapter 4
+Figuring Depreciation Under MACRS
+31
+

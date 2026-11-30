@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 is 'Total other nonrefundable credits. Add lines 6a through 6z.' The program enters $0. Its refusals name each credit line the text describes and route it to its form: 6a (Form 3800), 6b (Form 8801), 6c (Form 8839), 6d (Schedule R), 6f/6m (Form 8936), 6g (Form 8396), 6h/6i (Form 8859, Form 8834 via 8582-CR carryforwards), 6j (Form 8911), 6k (Form 8912) and 6l (Form 8978). Within the cases it supports, $0 is right."
+  - key: "8"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 4, 5a, 5b, and 7.' The restatement adds lines 1, 2, 3, 4, 5a, 5b and 7."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 is 'Total other payments or refundable credits. Add lines 13a through 13z.' The program enters $0, and its refusals cover each item the instructions describe: 13a (Form 2439, box 2), 13b (section 1341 credit for repayments over $3,000), 13c (Form 3800 elective payment amount), 13d (net 965 deferred amount), and 13z (section 960(c) credit, Form 8689, Form 1062)."
+```

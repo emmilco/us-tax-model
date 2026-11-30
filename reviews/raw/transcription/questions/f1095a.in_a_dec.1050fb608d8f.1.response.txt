@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Column A shows -0- for December and the filer later pays their own share of that month's premium by the return due date, while the rest of the enrollment premium was covered by APTC; the filer enters only the amount they personally paid."
+    source_text: "i8962 p. 16, Column (a): \"This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\" and \"If the enrollment premiums for the month are paid by the due date of your return ... enter the enrollment premiums for the month\""
+    why: "The question asks for \"the premiums you paid,\" so a truthful filer reports only their out-of-pocket amount. Column (a) needs the full enrollment premium for the month, including any part paid by APTC."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Column A shows -0- for December and the filer paid only part of that month's premium by the return due date; the question has them enter that partial amount."
+    source_text: "i8962 p. 16: \"You are not allowed a monthly credit amount for any month that the enrollment premiums for the month were not paid by the due date of your return ... If so, and the premiums for the month are not paid by the due date of your return ... enter -0-\""
+    why: "The question says \"zero only if no premiums were paid for that month by that date,\" so a partial payment produces a positive amount. The text allows a non-zero entry only when the month's enrollment premiums were paid, and otherwise requires -0-."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Column A shows -0- for December; the filer later pays the full monthly bill, which includes a portion for benefits that are not essential health benefits (or adult dental), and enters the whole payment."
+    source_text: "i1095a p. 2, Column A: \"Enter the total monthly enrollment premiums for the policy ... Include only the premiums allocable to essential health benefits.\""
+    why: "\"The premiums you paid\" takes in the full amount billed and paid. Column A enrollment premiums are limited to the part allocable to essential health benefits, plus pediatric dental."
+    bound: ""
+```

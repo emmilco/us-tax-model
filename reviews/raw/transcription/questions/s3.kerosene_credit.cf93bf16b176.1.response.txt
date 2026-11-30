@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose home kerosene in 2025 was dyed (untaxed), was bought from a blocked pump, or was bought by someone else (for example a landlord) truthfully answers yes because they want the fuel tax back."
+    source_text: "i4136 p. 2: \"If you are claiming a credit for the tax on undyed kerosene you purchased (other than from a blocked pump) and used in your home during the tax period for heating, lighting, or cooking\""
+    why: "The question as shown, \"want to claim back the federal fuel tax on that kerosene (Form 4136)?\", refers only to kerosene used in the home and drops the conditions that it be undyed, purchased by the filer, and not from a blocked pump. Those conditions appear only in the label, and neither the gate question nor the help text states them, so a yes brings in kerosene the line must not cover."
+    bound: ""

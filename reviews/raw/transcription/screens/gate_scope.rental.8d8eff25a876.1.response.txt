@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only activity in 2025 was receiving royalties, or renting out real estate only, answers yes to the gate and is asked the personal-property question, which has no effect for them."
+    irs_text: "i1040se p. 5: \"Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles\""
+    why: "The gated line matters only when personal property such as equipment or vehicles was rented out. Royalties and real-estate-only rentals reach the question without needing it, which costs only one question."
+  - kind: "WIDE"
+    situation: "A filer who only offered property for rent in 2025 and never rented it out or received rent answers yes to the gate."
+    irs_text: "p527 p. 3: \"Rental income is any payment you receive for the use or occupation of property.\""
+    why: "With no rental and no payment, there is nothing about personal property rental to report, so the gate holds where the gated line has no amount."
+```

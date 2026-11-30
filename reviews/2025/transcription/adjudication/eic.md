@@ -10,7 +10,7 @@ package added the `amb.2025.eic_below_table` link. No other eic expression chang
 
 Fresh reviews of 2026-11-03 (Claude, deepseek-flash and gpt-6-astra). The previous logs are archived in
 `.transcription/archive/before-p4-persondep-2026-11-03/`. Rulings are in `.transcription/proposed/bklg/` (`transcription.eic.json`,
-`.deepseek.json`, `.gpt.json` and `render.eic.deepseek.json`). Findings are in `.transcription/proposed/bklg/eic.findings.md`.
+`.deepseek.json`, `.gpt.json` and `render.eic.deepseek.json`). Findings are in `reviews/raw/transcription/proposed/bklg/eic.findings.md`.
 
 Triage records `../triage/eic.json`, `eic.deepseek.json` and `eic.gpt.json` are executable-triage-v2, rerun today: 1,495
 fixtures, 500 generated returns seed 20261026, and 140 / 159 / 140 partial records. Completed-return witnesses were listed with
@@ -389,7 +389,7 @@ Counts:
 
 ## Landing round (2026-11-14)
 
-Lane land3-adj3 (claude-opus-5-5, judgment), interview redraft landing (uncommitted over main 83c7d1c0). Open lines of the line-scoped Claude pass 3f7b5a85aafa, ruled on `.transcription/triage/2025/eic.json` (executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026, 120 partial records; 2,606 comparisons per line), `--explain` witnesses, the reply (`.transcription/eic.lines-*.response.txt`) and the sources. Rulings `/tmp/land3-adj3/eic.json`, applied with `rule.py`; full text in the log and sidecar. The reply now declares shown_when on most worksheet lines, but none of them tests Steps 1 to 4 (its own eic.h_r5), and Step 5 lines 1, 3 and 5 have none; the triage applies only the project's shown_when, so the reply's was read and the shows-skipped counts on returns its own condition hides (no Schedule C for Worksheet B, a Schedule C for Worksheet A) are artifacts. eic.credit, the Form 1040 line 27a amount, agrees on every completed return.
+Lane land3-adj3 (claude-opus-5-5, judgment), interview redraft landing (uncommitted over main 83c7d1c0). Open lines of the line-scoped Claude pass 3f7b5a85aafa, ruled on `reviews/raw/transcription/triage/2025/eic.json` (executable-triage-v2; 1,986 fixtures, 500 generated returns seed 20261026, 120 partial records; 2,606 comparisons per line), `--explain` witnesses, the reply (`.transcription/eic.lines-*.response.txt`) and the sources. Rulings `/tmp/land3-adj3/eic.json`, applied with `rule.py`; full text in the log and sidecar. The reply now declares shown_when on most worksheet lines, but none of them tests Steps 1 to 4 (its own eic.h_r5), and Step 5 lines 1, 3 and 5 have none; the triage applies only the project's shown_when, so the reply's was read and the shows-skipped counts on returns its own condition hides (no Schedule C for Worksheet B, a Schedule C for Worksheet A) are artifacts. eic.credit, the Form 1040 line 27a amount, agrees on every completed return.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -417,7 +417,7 @@ Findings: none.
 
 ## Goal-1 round (2026-11-15)
 
-Lane b1-adj-d (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree (nx-b1, uncommitted). Open lines of the Claude transcription log (pass 72610e26e3ba), ruled on `.transcription/triage/2025/eic.json` (executable-triage-v2; 2,028 fixtures, 500 generated, 121 partial; 2,649 comparisons per line) and `--explain` witnesses, the reply, the archived sources and `forms/2025/eic.yaml`. Rulings `/tmp/b1-adj-d/eic.json`, applied with rule.py; full text in the log and sidecar.
+Lane b1-adj-d (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in the B1 integration worktree (nx-b1, uncommitted). Open lines of the Claude transcription log (pass 72610e26e3ba), ruled on `reviews/raw/transcription/triage/2025/eic.json` (executable-triage-v2; 2,028 fixtures, 500 generated, 121 partial; 2,649 comparisons per line) and `--explain` witnesses, the reply, the archived sources and `forms/2025/eic.yaml`. Rulings `/tmp/b1-adj-d/eic.json`, applied with rule.py; full text in the log and sidecar.
 
 The reply's eic.eligible refuses on household.eic_disallowed_claim, which reads household.eic_claimed and so eic.eligible: a cycle that leaves eligible and credit unknown on Schedule C returns. Its worksheet shown_when conditions split Worksheet A from B by Schedule C but test no Step 1-4 STOP, as in the landing round.
 
@@ -445,7 +445,7 @@ Counts: model error 14, representation 1, scope 1. Findings: none.
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-a (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint (uncommitted). Open lines of the Claude transcription log (line-scoped pass of 2026-11-15), ruled on `.transcription/triage/2025/eic.json` (3,000 comparisons per line), its completed-return witnesses, the reply, the archived sources and `forms/2025/eic.yaml`. Rulings `/tmp/xadj/a/eic.transcription.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar. New this round: on a separate return the reply answers Step 3 question 4 from the eic.same_home input, not from household.mfs_living as the project does, and so allows the credit on two MFS returns whose spouse lived with the filer in the last 6 months (stage9.mut.eic_mfs_child_same_home, $3,261; stage15.refuse.f2441.mfs_benefits, $65); the project's $0 follows Step 3 questions 4 and 5.
+Lane xadj-a (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint (uncommitted). Open lines of the Claude transcription log (line-scoped pass of 2026-11-15), ruled on `reviews/raw/transcription/triage/2025/eic.json` (3,000 comparisons per line), its completed-return witnesses, the reply, the archived sources and `forms/2025/eic.yaml`. Rulings `/tmp/xadj/a/eic.transcription.json`, applied with `rule.py --kind transcription`; full text in the log and sidecar. New this round: on a separate return the reply answers Step 3 question 4 from the eic.same_home input, not from household.mfs_living as the project does, and so allows the credit on two MFS returns whose spouse lived with the filer in the last 6 months (stage9.mut.eic_mfs_child_same_home, $3,261; stage15.refuse.f2441.mfs_benefits, $65); the project's $0 follows Step 3 questions 4 and 5.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

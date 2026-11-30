@@ -1,0 +1,544 @@
+You are filling in one IRS form or worksheet by hand for one taxpayer, working ONLY from the IRS
+text provided below and the amounts given here. Do not rely on memory of the tax law or of any
+software. Follow the printed line instructions exactly, including every "if zero or less, enter -0-",
+every "smaller of" and "larger of", every skip instruction, and every filing-status choice.
+
+# The document
+
+Form id: f2441
+Title: Form 2441 — Child and Dependent Care Expenses (Parts I to III)
+Tax year: 2025
+Filing status: Head of household
+
+# Amounts given
+
+These are the amounts that flow into this document from the rest of the return, and the amounts the
+filer supplies. Use them as they are; they are already correct. Amounts are dollars and cents.
+
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 11a (Subtract line 10 from line 9. This is your adjusted gross income): $5,000.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 18 (Add lines 16 and 17): $0.00
+- Household facts for dependents and head of household: Did you pay over half the cost of keeping up your home for 2025?: yes
+- Household facts for dependents and head of household: Filing status married filing separately: no
+- Household facts for dependents and head of household: Married filing separately, and your spouse did not live with you at any time in the last 6 months of 2025: no
+- Schedule 3 — selected lines, line 1 (Foreign tax credit): $0.00
+- a record the filer supplies: Did you (or your spouse, if filing jointly) receive dependent care benefits for 2025 — amounts shown in box 10 of a Form W-2, or an amount from your 2024 dependent care plan that you used in 2025 during a grace period?: yes
+- a record the filer supplies: In 2025, did you (or, on a joint return, your spouse) pay for, or incur expenses for, the care of a qualifying person so that you (or, on a joint return, your spouse) could work or look for work? On a joint return, this includes care that let one of you work or look for work while the other was a full-time student or was not able to care for themselves. A qualifying person is your child under age 13; your spouse who was not able to care for themselves; or any other person who was not able to care for themselves, lived with you for more than half of 2025, and is your dependent or would be except that they had gross income of $5,200 or more, they filed a joint return, or you (or, on a joint return, your spouse) could be claimed as a dependent on someone else's 2025 return. Include 2024 care you paid for in 2025 and 2025 care you will pay for in 2026.: yes
+- a record the filer supplies: In 2025, were you (or, on a joint return, your spouse) a full-time student at a school for some part of each of 5 calendar months?: no
+- a record the filer supplies: In 2025, were you (or, on a joint return, your spouse) physically or mentally not able to care for yourself at any time? (This includes paying for the care of your spouse who was not able to care for themselves.): no
+- a record the filer supplies: Was any of that care for anyone other than your (or, on a joint return, your spouse's) children under age 13 whom you listed on this return as dependents?: no
+- a record the filer supplies: Did you (or, on a joint return, your spouse) pay in 2025 any qualified expenses for care provided in 2024?: no
+- line 13: The amount, if any, carried forward from 2024 under a dependent care plan of your (or, on a joint return, your spouse's) employer and used in 2025 during the plan's grace period; the total if there is more than one such plan; zero if none: $0.00
+- line 14: Of the dependent care benefits on line 12, the total of the amounts you (or, on a joint return, your spouse) forfeited (did not receive because the expense was not incurred) and the amounts not received that an employer permits to be carried forward and used in 2026; do not include amounts expected to be received later; zero if none: $0.00
+- a record the filer supplies: Qualified expenses incurred in 2025 for the care of your qualifying persons that are not already included in the care amounts you entered for each person. Include all such expenses, regardless of when they were paid or will be paid, including expenses still unpaid. Do not include the value of care your employer furnished itself (at your workplace or through a care provider your employer hired); this tool does not count it as an expense you incurred. Do not count any expense twice; zero if none: $0.00
+- a record the filer supplies: Were you (or your spouse, if filing jointly) covered in 2025 by two or more dependent care plans that allow different maximum amounts to be excluded?: no
+- a record the filer supplies: Did your (or, on a joint return, your spouse's) employer furnish dependent care itself, at the workplace or by hiring a care provider (rather than paying you, or a provider you chose, for care you arranged)?: no
+- a record the filer supplies: The maximum amount your (or, on a joint return, your spouse's) dependent care plan (or plans, if they all allow the same maximum) allows to be excluded for 2025; enter $5,000 if the plan allows $5,000 or more, or if you do not know of a lower plan maximum: $5,000.00
+
+Entries of the keyed collections the document totals (each entry with the fields it reads):
+- dependent[a]: A qualifying person for Form 2441 (you have care expenses, and this person is your dependent and either your qualifying child under 13 or not able to care for themselves and living with you for more than half the year) = yes; One, for every entry (counted as a qualifying person only where dependent.dc_qp holds) = 1; Lived with you more than half of 2025, or, for a person other than a qualifying child born or who died in 2025, more than half of the part of 2025 they were alive = yes; A qualifying person for Form 2441 (you have care expenses, and this person is your dependent and either your qualifying child under 13 or not able to care for themselves and living with you for more than half the year) = yes; One, for every entry (counted as a qualifying person only where dependent.dc_qp holds) = 1; A qualifying person for Form 2441 (you have care expenses, and this person is your dependent and either your qualifying child under 13 or not able to care for themselves and living with you for more than half the year) = yes; Qualified expenses you incurred and paid in 2025 for the person listed in column (a) = $6,000.00
+- dcprov[p0]: One care provider = 1; Was the provider a person to whom payments do not count (a person you or your spouse can claim as a dependent, your child under 19 at the end of 2025, a person who was your spouse at any time in 2025, or the parent of your qualifying child under 13)? = no; One care provider = 1; One care provider = 1; Column (c) reads "See Attached Statement" = no; One care provider = 1; Was the care provider your household employee in 2025? = no; Amount paid = $6,000.00
+- person[taxpayer]: One entry for this person = 1; This person's Forms W-2 show dependent care benefits in box 10 = yes; Whose entry is this, yours or your spouse's? = taxpayer; This person's earned income for Form 2441 lines 4 and 5: Form W-2 box 1, the person's share of line 1e, and Schedule SE line 3 less the deduction on Schedule 1 line 15 (or the Schedule C profit or loss when no Schedule SE is filed) = $5,000.00; Whose entry is this, yours or your spouse's? = taxpayer; This person's earned income for Form 2441 lines 4 and 5: Form W-2 box 1, the person's share of line 1e, and Schedule SE line 3 less the deduction on Schedule 1 line 15 (or the Schedule C profit or loss when no Schedule SE is filed) = $5,000.00; This person's dependent care benefits from Forms W-2 box 10, less the part reported in box 1 = $5,000.00; Whose entry is this, yours or your spouse's? = taxpayer; This person's earned income for Form 2441 lines 18 and 19: as for lines 4 and 5, without line 1e (the taxable benefits of line 12; when a line 13 grace-period amount could make part of line 1e earned income and change the excluded benefits, Form 2441 line 25 refuses) = $3,000.00; Whose entry is this, yours or your spouse's? = taxpayer; This person's earned income for Form 2441 lines 18 and 19: as for lines 4 and 5, without line 1e (the taxable benefits of line 12; when a line 13 grace-period amount could make part of line 1e earned income and change the excluded benefits, Form 2441 line 25 refuses) = $3,000.00
+
+# Lines to fill
+
+Work these lines of the document in order. Each is named by its printed number as it appears in the
+IRS text (where two lines share a number, followed by a name in parentheses: answer with the whole
+handle, exactly as given), with its value type: a money line takes a dollar amount; a Bool line takes yes or no; a
+Count line takes a whole number. A line the instructions tell you to skip, or that is blank, is
+written as blank.
+
+Only printed IRS output lines are requested. Work any intermediate steps you need from the source, but do not report unrequested implementation helpers.
+
+- line A: You can't claim a credit for child and dependent care expenses if your filing status is married filing separately unless you meet the requirements listed in the instructions under Married Persons Filing Separately. If you meet these requirements, check this box [value type: Bool]
+- line 1 (box): If you have more than three care providers, see the instructions and check this box [value type: Bool]
+- line 2 (box): If you have more than three qualifying persons, see the instructions and check this box [value type: Bool]
+- line 3: Add the amounts in column (d) of line 2. Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more persons. If you completed Part III, enter the amount from line 31 [value type: NonNegDollars]
+- line 4: Enter your earned income [value type: Dollars]
+- line 5: If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions); all others, enter the amount from line 4 [value type: Dollars]
+- line 6: Enter the smallest of line 3, 4, or 5. If zero or less, enter -0- [value type: NonNegDollars]
+- line 7: Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11a [value type: Dollars]
+- line 8: Enter on line 8 the decimal amount shown below that applies to the amount on line 7 [value type: Rate]
+- line 9a: Multiply line 6 by the decimal amount on line 8 [value type: NonNegDollars]
+- line 9b: If you paid 2024 expenses in 2025, complete Worksheet A in the instructions. Enter the amount from line 13 of the worksheet here. Otherwise, enter -0- on line 9b and go to line 9c [value type: NonNegDollars]
+- line 9c: Add lines 9a and 9b and enter the result [value type: NonNegDollars]
+- line CLW 1: Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18 [value type: Dollars]
+- line CLW 2: Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit) and line 6l (Form 8978, line 14) [value type: Dollars]
+- line CLW 3: Subtract line 2 from line 1. Also enter this amount on Form 2441, line 10. But if zero or less, stop; you can't take the credit [value type: NonNegDollars]
+- line 10: Tax liability limit. Enter the amount from the Credit Limit Worksheet in the instructions [value type: NonNegDollars]
+- line 11: Credit for child and dependent care expenses. Enter the smaller of line 9c or line 10 here and on Schedule 3 (Form 1040), line 2 [value type: NonNegDollars]
+- line 12: Enter the total amount of dependent care benefits you received in 2025. Amounts you received as an employee should be shown in box 10 of your Form(s) W-2. Don't include amounts reported as wages in box 1 of Form(s) W-2 [value type: NonNegDollars]
+- line 15: Combine lines 12 through 14 [value type: Dollars]
+- line 16: Enter the total amount of qualified expenses incurred in 2025 for the care of the qualifying person(s) [value type: NonNegDollars]
+- line 17: Enter the smaller of line 15 or 16 [value type: Dollars]
+- line 18: Enter your earned income [value type: Dollars]
+- line 19: If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions for line 5). If married filing separately, see instructions. All others, enter the amount from line 18 [value type: Dollars]
+- line 20: Enter the smallest of line 17, 18, or 19. If zero or less, enter -0- [value type: NonNegDollars]
+- line 21: Enter $5,000 ($2,500 if married filing separately and you were required to enter your spouse's earned income on line 19). However, don't enter more than the maximum amount allowed under your dependent care plan [value type: NonNegDollars]
+- line 22: Is any amount on line 12 or 13 from your sole proprietorship or partnership? No. Enter -0-. Yes. Enter the amount here [value type: NonNegDollars]
+- line 23: Subtract line 22 from line 15 [value type: Dollars]
+- line 24: Deductible benefits. Enter the smallest of line 20, 21, or 22. Also, include this amount on the appropriate line(s) of your return [value type: NonNegDollars]
+- line 25: Excluded benefits. If you checked "No" on line 22, enter the smaller of line 20 or line 21. Otherwise, subtract line 24 from the smaller of line 20 or line 21. If zero or less, enter -0- [value type: NonNegDollars]
+- line 26: Taxable benefits. Subtract line 25 from line 23. If zero or less, enter -0-. Also, enter this amount on Form 1040, 1040-SR, or 1040-NR, line 1e [value type: NonNegDollars]
+- line 27: Enter $3,000 ($6,000 if two or more qualifying persons) [value type: NonNegDollars]
+- line 28: Add lines 24 and 25 [value type: NonNegDollars]
+- line 29: Subtract line 28 from line 27. If zero or less, stop. You can't take the credit. Exception. If you paid 2024 expenses in 2025, see the instructions for line 9b [value type: NonNegDollars]
+- line 30: Complete line 2 on page 1 of this form. Don't include in column (d) any benefits shown on line 28 above. Then, add the amounts in column (d) and enter the total here [value type: NonNegDollars]
+- line 31: Enter the smaller of line 29 or 30. Also, enter this amount on line 3 on page 1 of this form and complete lines 4 through 11 [value type: NonNegDollars]
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - printed: "<printed>"
+    value: "<dollars.cents, or yes/no, or a whole number, or blank>"
+    work: "<one short line showing the arithmetic or the rule applied>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f2441 (2025; created 2025-03-18) page 1 of 2, as laid out =====
+Form   2441                                      Child and Dependent Care Expenses
+                                                                                                                                                     OMB No. 1545-0074
+
+
+                                                                                                                                                         2025
+Department of the Treasury
+                                                        Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                                      Attachment
+Internal Revenue Service                   Go to www.irs.gov/Form2441 for instructions and the latest information.                                    Sequence No. 21
+Name(s) shown on return                                                                                                                  Your social security number
+
+
+A You can’t claim a credit for child and dependent care expenses if your filing status is married filing separately unless you meet the
+requirements listed in the instructions under Married Persons Filing Separately. If you meet these requirements, check this box . .
+B If you or your spouse was a student or was disabled during 2025 and you’re entering deemed income of $250 or $500 a month on
+Form 2441 based on the income rules listed in the instructions under If You or Your Spouse Was a Student or Disabled, check this box .
+ Part I        Persons or Organizations Who Provided the Care—You must complete this part.
+               If you have more than three care providers, see the instructions and check this box . . . . . . . .
+                                                                                                                    (d) Was the care provider your
+                                                                                                                     household employee in 2025?
+  1 (a) Care provider’s                               (b) Address                          (c) Identifying number
+                                                                                                                  For example, this generally includes
+                                                                                                                                                         (e) Amount paid
+             name                  (number, street, apt. no., city, state, and ZIP code)        (SSN or EIN)                                             (see instructions)
+                                                                                                                   nannies but not daycare centers.
+                                                                                                                          (see instructions)
+
+
+                                                                                                                           Yes                No
+
+                                                                                                                           Yes                No
+
+                                                                                                                           Yes                No
+
+                                Did you receive                               No                      Complete only Part II below.
+                            dependent care benefits?
+                                                                              Yes                     Complete Part III on page 2 next.
+
+Caution: If the care provider is your household employee, you may owe employment taxes. For details, see the Instructions for
+Schedule H (Form 1040). If you incurred care expenses in 2025 but didn’t pay them until 2026, or if you prepaid in 2025 for care to be
+provided in 2026, don’t include these expenses in column (d) of line 2 for 2025. See the instructions.
+ Part II            Credit for Child and Dependent Care Expenses
+  2     Information about your qualifying person(s). If you have more than three qualifying persons, see the instructions and check this box
+                                                                                                                        (c) Check here if the      (d) Qualified expenses
+                             (a) Qualifying person’s name                                  (b) Qualifying person’s    qualifying person was over    you incurred and paid
+                                                                                           social security number     age 12 and was disabled.      in 2025 for the person
+                    First                                         Last                                                     (see instructions)         listed in column (a)
+
+
+
+
+  3     Add the amounts in column (d) of line 2. Don’t enter more than $3,000 if you had one qualifying person
+        or $6,000 if you had two or more persons. If you completed Part III, enter the amount from line 31 .                                3
+  4     Enter your earned income. See instructions . . . . . . . . . . . . . . . . .                                                        4
+  5     If married filing jointly, enter your spouse’s earned income (if you or your spouse was a student
+        or was disabled, see the instructions); all others, enter the amount from line 4 . . . . . .                                        5
+  6     Enter the smallest of line 3, 4, or 5. If zero or less, enter -0- . . . . . . . . .                                 .    .   .      6
+  7     Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11a . . .          7
+  8     Enter on line 8 the decimal amount shown below that applies to the amount on line 7.
+        If line 7 is:                            If line 7 is:                              If line 7 is:
+                    But not       Decimal                        But not     Decimal                        But not    Decimal
+        Over        over          amount is      Over            over        amount is      Over            over       amount is
+              $0—15,000              .35          $25,000—27,000                 .29         $37,000—39,000                .23
+           15,000—17,000             .34           27,000—29,000                 .28          39,000—41,000                .22
+                                                                                                                                            8                     X.
+           17,000—19,000             .33           29,000—31,000                 .27          41,000—43,000                .21
+           19,000—21,000             .32           31,000—33,000                 .26          43,000—No limit              .20
+           21,000—23,000             .31           33,000—35,000                 .25
+           23,000—25,000             .30           35,000—37,000                 .24
+  9a Multiply line 6 by the decimal amount on line 8 . . . . . . . . . . . . . . . .                                                       9a
+   b If you paid 2024 expenses in 2025, complete Worksheet A in the instructions. Enter the amount
+     from line 13 of the worksheet here. Otherwise, enter -0- on line 9b and go to line 9c . . . .                                         9b
+    c   Add lines 9a and 9b and enter the result            . . . . . . . . . . . . . . . . . .                                            9c
+ 10     Tax liability limit. Enter the amount from the Credit Limit Worksheet in the instructions 10
+ 11     Credit for child and dependent care expenses. Enter the smaller of line 9c or line 10 here and
+        on Schedule 3 (Form 1040), line 2 . . . . . . . . . . . . . . . . . . . . .                                                        11
+For Paperwork Reduction Act Notice, see your tax return instructions.                                         Cat. No. 11862M             Form 2441 (2025) Created 3/18/25
+
+
+===== f2441 (2025; created 2025-03-18) page 2 of 2, as laid out =====
+Form 2441 (2025)                                                                                                                 Page 2
+Part III           Dependent Care Benefits
+ 12     Enter the total amount of dependent care benefits you received in 2025. Amounts you received
+        as an employee should be shown in box 10 of your Form(s) W-2. Don’t include amounts
+        reported as wages in box 1 of Form(s) W-2. If you were self-employed or a partner, include
+        amounts you received under a dependent care assistance program from your sole proprietorship
+        or partnership . . . . . . . . . . . . . . . . . . . . . . . . . . .                                     12
+ 13     Enter the amount, if any, you carried over from 2024 and used in 2025 during the grace period.
+        See instructions . . . . . . . . . . . . . . . . . . . . . . . . . . .                                   13
+ 14     Enter the amount, if any, you forfeited or carried forward to 2026. See instructions .   .   .   .   .   14 (                  )
+ 15     Combine lines 12 through 14. See instructions . . . . . . . . . . . .                    .   .   .   .   15
+ 16     Enter the total amount of qualified expenses incurred in 2025 for
+        the care of the qualifying person(s) . . . . . . . . . .                  16
+ 17     Enter the smaller of line 15 or 16 . . . . . . . . . . .                  17
+ 18     Enter your earned income. See instructions . . . . . . .                  18
+
+
+
+
+                                                        }
+ 19     Enter the amount shown below that applies to you.
+        • If married filing jointly, enter your spouse’s
+          earned income (if you or your spouse was a
+          student or was disabled, see the
+          instructions for line 5).                            . . . . .          19
+        • If married filing separately, see instructions.
+        • All others, enter the amount from line 18.
+ 20     Enter the smallest of line 17, 18, or 19. If zero or less, enter -0- .   20
+ 21     Enter $5,000 ($2,500 if married filing separately and you were
+        required to enter your spouse’s earned income on line 19).
+        However, don’t enter more than the maximum amount allowed
+        under your dependent care plan. See instructions . . . . .                  21
+ 22     Is any amount on line 12 or 13 from your sole proprietorship or partnership?
+            No. Enter -0-.
+            Yes. Enter the amount here . . . . . . . . . . . . . . . . . . . . . .                               22
+ 23     Subtract line 22 from line 15     . . . . . . . . . . . .                   23
+ 24     Deductible benefits. Enter the smallest of line 20, 21, or 22. Also, include this amount on the
+        appropriate line(s) of your return. See instructions . . . . . . . . . . . . . . .                       24
+ 25     Excluded benefits. If you checked “No” on line 22, enter the smaller of line 20 or line 21.
+        Otherwise, subtract line 24 from the smaller of line 20 or line 21. If zero or less, enter -0-  . .      25
+ 26     Taxable benefits. Subtract line 25 from line 23. If zero or less, enter -0-. Also, enter this amount
+        on Form 1040, 1040-SR, or 1040-NR, line 1e . . . . . . . . . . . . . . . . .                             26
+                                            To claim the child and dependent care credit,
+                                                complete lines 27 through 31 below.
+ 27     Enter $3,000 ($6,000 if two or more qualifying persons) . . . . . . . . . . . . . .                      27
+ 28     Add lines 24 and 25 . . . . . . . . . . . . . . . . . . . . . . . . .                                    28
+ 29     Subtract line 28 from line 27. If zero or less, stop. You can’t take the credit. Exception. If you
+        paid 2024 expenses in 2025, see the instructions for line 9b . . . . . . . . . . . .                     29
+ 30     Complete line 2 on page 1 of this form. Don’t include in column (d) any benefits shown on line
+        28 above. Then, add the amounts in column (d) and enter the total here . . . . . . . .                   30
+ 31     Enter the smaller of line 29 or 30. Also, enter this amount on line 3 on page 1 of this form and
+        complete lines 4 through 11 . . . . . . . . . . . . . . . . . . . . . . .                                31
+                                                                                                                        Form 2441 (2025)
+
+
+===== i2441 (2025) page 1 of 7, in reading order =====
+2025
+Instructions for Form 2441
+Child and Dependent Care Expenses
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 2441 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form2441.
+Reminders
+Married persons filing separately checkbox on line A. Generally, married persons must file a joint return to claim the credit. If you claim the credit and your filing status is married filing separately, you are required to show you meet the special requirements listed later under Married Persons Filing Separately by checking the checkbox located on line A above Part I on Form 2441. See Line A, later, for more information.
+Purpose of Form
+If you paid someone to care for your child or other qualifying person so you (or your spouse if filing jointly) could work or look for work in 2025, you may be able to take the credit for child and dependent care expenses.
+In addition, if you (or your spouse if filing jointly) received any dependent care benefits for 2025, you must use Form 2441 to figure the amount, if any, of the benefits you can exclude from your income. You must complete Part III of Form 2441 before you can figure the credit, if any, in Part II.
+You (and your spouse if filing jointly) must have earned income to take the credit or exclude dependent care benefits from your income. But see If You or Your Spouse Was a Student or Disabled, later, if either of these circumstances applies.
+Additional information. See Pub. 503 for more details.
+Definitions
+Dependent Care Benefits
+Dependent care benefits may include: • Amounts your employer paid directly to either you or your care provider for the care of your qualifying person(s) while you worked, • The fair market value of care in a daycare facility provided or sponsored by your employer, and • Pre-tax contributions you made under a dependent care flexible spending account.
+Your salary may have been reduced to pay for these benefits. If you received dependent care benefits as an employee, they should be shown in box 10 of your Form W-2, Wage and Tax Statement. Benefits you received as a partner should be shown in box 13 of your Schedule K-1 (Form 1065) with code O.
+Qualifying Person(s)
+A qualifying person is any of the following. 1. A qualifying child under age 13 whom you can claim as a dependent. If the child turned 13 during the year, the child is a qualifying person for the part of the year they were under age 13.
+2. Your disabled spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year. 3. Any disabled person who wasn't physically or mentally able to care for themselves who lived with you for more than half the year and whom you can claim as a dependent or could claim as a dependent except: a. The disabled person had gross income of $5,200 or more, b. The disabled person filed a joint return, or c. You (or your spouse if filing jointly) could be claimed as a dependent on another taxpayer's 2025 tax return.
+If you are divorced or separated, see Special rule for children of divorced or separated parents or parents who live apart below.
+To find out who is a qualifying child and who is a dependent and for information about an adopted child or foster child, see Pub. 501, Dependents, Standard Deduction, and Filing Information. See Pub. 503 for information about the birth or death of an otherwise qualifying person.
+To be a qualifying person, generally the person must have lived with you for more than half of 2025.
+!
+CAUTION
+Physically or mentally not able to care for oneself. Persons who can't dress, clean, or feed themselves because of physical or mental disabilities are considered not able to care for themselves. Also, persons who must have constant attention to prevent them from injuring themselves or others are considered not able to care for themselves.
+Special rule for children of divorced or separated parents or parents who live apart. Even if you can't claim your child as a dependent, they are treated as your qualifying person if: • The child was under age 13 or wasn't physically or mentally able to care for themselves; • The child received over half of their support during the calendar year from one or both parents who are divorced or legally separated under a decree of divorce or separate maintenance, are separated under a written separation agreement, or lived apart at all times during the last 6 months of the calendar year; • The child was in the custody of one or both parents for more than half the year; and • You were the child's custodial parent. Generally, the custodial parent is the parent with whom the child lived for the greater number of nights in 2025. If the child was with each parent for an equal number of nights, the custodial parent is the parent with the higher adjusted gross income. For details and an exception for a parent who works at night, see Pub. 501. Generally, the noncustodial parent can't treat the child as a qualifying person even if that parent is entitled to claim the child as a dependent under the special rules for a child of divorced or separated parents or parents who live apart.
+Qualified Expenses
+These include amounts paid for household services and care of the qualifying person while you worked or looked for work. Your
+Instructions for Form 2441 (2025) Catalog Number 10842K
+Jul 22, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i2441 (2025) page 2 of 7, in reading order =====
+work can be for others or in your own business and it can be either in or out of your home. Child support payments aren't qualified expenses. Also, expenses reimbursed by a state social service agency aren't qualified expenses.
+Generally, if you worked or actively looked for work during only part of the period in which you incurred the expenses, you must figure your expenses for each day. However, there are special rules for temporary absences or part-time work. Also, if part of an expense is work related (for either household services or the care of a qualifying person) and part is for other purposes, you have to divide the expense. However, you don't have to divide the expense if only a small part is for other purposes. See Pub. 503 for more details.
+Household services. These are services needed to care for the qualifying person as well as to run the home while you worked or looked for work. They include, for example, the services of a cook, maid, babysitter, housekeeper, or cleaning person if the services were partly for the care of the qualifying person. However, they don't include the services of a chauffeur, bartender, or gardener. You can also include your share of the employment taxes paid on wages for qualifying child and dependent care services.
+Care of the qualifying person. Expenses are for the care of a qualifying person while you worked or looked for work only if their main purpose is for the person's well-being and protection. It doesn't include the cost of food, lodging, education, clothing, or entertainment. You can include the cost of care provided outside your home for your dependent under age 13, or any other qualifying person who regularly spends at least 8 hours a day in your home. If the care was provided by a dependent care center, the center must meet all applicable state and local regulations. A dependent care center is a place that provides care for more than six persons (other than persons who live there) and receives a fee, payment, or grant for providing services for any of those persons, even if the center isn't run for profit. You can include amounts paid for items other than the care of your child (such as food and schooling) only if the items are incidental to the care of the child and can't be separated from the total cost. But don't include the cost of schooling for a child in kindergarten or above. You can include the cost of a day camp, even if it specializes in a particular activity, such as computers or soccer. But don't include any expenses for sending your child to an overnight camp, a summer school, or a tutoring program. See Pub. 503 for more details.
+Medical expenses. Some disabled spouse and dependent care expenses can qualify as medical expenses if you itemize deductions on Schedule A (Form 1040). However, you can't claim the same expense as both a dependent care expense and a medical expense. See Pub. 502, Medical and Dental Expenses, and Pub. 503 for details.
+Who Can Take the Credit or Exclude Dependent Care Benefits?
+You can take the credit or the exclusion if all five of the following apply. 1. Your filing status may be single, head of household, qualifying surviving spouse, or married filing jointly. If your filing status is married filing separately, see Married Persons Filing Separately, later. 2. The care was provided so you (or your spouse if filing jointly) could work or look for work. However, if you didn't find a job and have no earned income for the year, you can't take the credit or the exclusion. But if you or your spouse was a full-time student or disabled, see the instructions for lines 4 and 5, later.
+3. The care must be for one or more qualifying persons. See Qualifying Person(s), earlier. 4. The person who provided the care wasn't your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child (including stepchild or foster child) provided the care, they must have been age 19 or older by the end of 2025 and they can't be your dependent. 5. You report the required information about the care provider on line 1 and, if taking the credit, the information about the qualifying person on line 2.
+Married Persons Filing Separately
+Generally, married persons must file a joint return to claim the credit. If your filing status is married filing separately and all of the following apply, you are considered unmarried for purposes of claiming the credit on Form 2441. • You lived apart from your spouse during the last 6 months of 2025. • Your home was the qualifying person's main home for more than half of 2025. • You paid more than half of the cost of keeping up that home for 2025.
+If you meet all of the requirements to be treated as unmarried and meet items 2 through 5 listed earlier, you can generally take the credit or the exclusion. If you don't meet all of the requirements to be treated as unmarried, you can’t generally take the credit. However, you can generally take the exclusion if you meet items 2 through 5.
+See Pub. 503 for examples of when married persons filing separately may claim the credit.
+Line Instructions
+Line A
+If your filing status is married filing separately and you meet the requirements to claim the credit for child and dependent care expenses, you must check the box on line A. By checking the box, you are confirming that you meet the requirements listed earlier under Married Persons Filing Separately.
+Line B
+If you or your spouse was a student or was disabled during the year and you're entering deemed income of $250 or $500 a month on Form 2441, line 4, 5, 18, or 19, based on the income rules listed later in the instructions under If You or Your Spouse Was a Student or Disabled, check the box on line B.
+Part I. Persons or Organizations Who Provided the Care
+Line 1
+Complete columns (a) through (e) for each person or organization that provided the care. You can use Form W-10, Dependent Care Provider's Identification and Certification, or any other source listed in its instructions to get the information from the care provider. If you don't give correct or complete information, your credit (and exclusion, if applicable) may be disallowed unless you can show you used due diligence in trying to get the required information.
+If you have more than three care providers, check the box above line 1 and attach a statement to your return with the required information. Be sure to put your name and social security number (SSN) on the statement. In this situation, all the lines on line 1 of Form 2441 must be completed with information for the three highest paid providers. The attached statement must provide the same information for the additional providers
+2
+Instructions for Form 2441 (2025)
+
+
+===== i2441 (2025) page 3 of 7, in reading order =====
+not listed on the form. The attached statement may optionally include the full list of providers including the ones already listed on the form, but you should indicate which providers listed on the statement are also listed on the form.
+If you had neither a qualifying person nor any care providers for 2025, and you are filing Form 2441 only to report taxable income in Part III, enter “none” on line 1, column (a).
+Due Diligence
+You can show a serious and earnest effort (due diligence) by getting and keeping the provider’s completed Form W-10 or one of the other sources of information listed in the instructions for Form W-10. If the provider doesn't give you the information, complete the entries you can on line 1. For example, enter the provider's name and address. Enter “See Attached Statement” in the columns for which you don't have the information. Then, attach a statement to your return explaining that the provider didn't give you the information you requested.
+Don't list an ineligible related individual as a care provider on line 1. No credit is allowed for any amount paid to your spouse, the parent of your qualifying child, or a person whom you can claim as a dependent. If your child (including stepchild or foster child) provided the care, they must have been age 19 or older by the end of the year and they can't be your dependent.
+!
+CAUTION
+Columns (a) and (b)
+Enter the care provider's name and address. If you were covered by your employer's dependent care plan and your employer furnished the care (either at your workplace or by hiring a care provider), enter your employer's name in column (a). Then, enter “See W-2” in column (b), leave column (c) blank, check the “No” box in column (d), and enter -0- in column (e). But if your employer paid a third party (not hired by your employer) on your behalf to provide the care, you must provide information on the third party in columns (a) through (e).
+Column (c)
+If the care provider is an individual, enter their SSN or individual taxpayer identification number (ITIN). Otherwise, enter the provider's employer identification number (EIN). If the provider is a tax-exempt organization, enter “Tax-Exempt” in column (c).
+U.S. citizens and resident aliens living abroad. If you are living abroad, your care provider may not have, and may not be required to get, a U.S. taxpayer identification number (for example, an SSN or EIN). If so, enter “LAFCP” (Living Abroad Foreign Care Provider) in the space for the care provider's taxpayer identification number.
+Column (d)
+You must check either the "Yes" or "No" box in column (d) to indicate whether or not the care provider listed in column (a) was your household employee during the year. If you pay someone to come to your home and care for your dependent or spouse and you can control not only what work is done but how it is done, that person is probably a household employee and you may need to file Schedule H (Form 1040), Household Employment Taxes, with your tax return and pay household employment taxes. For example, nannies are generally household employees, while daycare centers are not. For more information on a household employer's tax responsibilities, see Schedule H (Form 1040) and its instructions, and Pub. 926, Household Employer’s Tax Guide.
+Column (e)
+Enter the total amount you actually paid in 2025 to the care provider. Also, include amounts your employer paid to a third party on your behalf. It doesn't matter when the expenses were incurred. Don't reduce this amount by any reimbursement you received.
+Part II. Credit for Child and Dependent Care Expenses
+Line 2
+Complete columns (a) through (d) for each qualifying person. If you have more than three qualifying persons, check the box on line 2 and attach a statement to your return with the required information. Be sure to put your name and SSN on the statement. In this situation, all the lines on line 2 of Form 2441 must be completed with information for the three people with the highest qualifying expenses. The attached statement must provide the same information for the additional qualifying people not listed on the form. The attached statement may optionally include the full list of qualifying people including the ones already listed on the form, but you should indicate which qualifying people listed on the statement are also listed on the form.
+Don't list a person on line 2 unless they are listed as an eligible person under Qualifying Person(s), earlier.
+!
+CAUTION
+Column (b)
+You must enter the qualifying person's SSN. Be sure the name and SSN entered agree with the person's social security card. Otherwise, at the time we process your return, we may reduce or disallow your credit. If the child was born and died in 2025 and didn't have an SSN, enter “Died” in column (b) and attach a copy of the child's birth certificate, death certificate, or hospital medical records.
+To find out how to get an SSN, see Social Security Number (SSN) in the Instructions for Form 1040. If the name or SSN on the person's social security card isn't correct, call the Social Security Administration at 800-772-1213.
+If the qualifying person has an ITIN or adoption taxpayer identification number (ATIN), see Taxpayer identification number in Pub. 503.
+Column (c)
+Check the box in column (c) if the qualifying person listed in column (a) was over age 12 at the time the care was provided and was disabled. A person was disabled if they were physically or mentally incapable of caring for themselves. A person over age 12 at the time the care was provided must be physically or mentally incapable of caring for themselves to be listed on line 2. Don’t enter your spouse on line 2 unless they were physically or mentally incapable of caring for themselves. See Qualifying Person(s), earlier.
+Column (d)
+Enter the qualified expenses you incurred and paid in 2025 for the person listed in column (a). If you completed Part III, don't include in column (d) any benefits shown on line 28. Don't include in column (d) the following qualified expenses. • Expenses you incurred in 2024 but didn't pay until 2025. Instead, see the instructions for line 9b, later.
+3
+Instructions for Form 2441 (2025)
+
+
+===== i2441 (2025) page 4 of 7, in reading order =====
+• Expenses you incurred in 2025 but didn't pay until 2026. You may be able to use these expenses to increase your 2026 credit. • Expenses you prepaid in 2025 for care to be provided in 2026. These expenses can only be used to figure your 2026 credit.
+To qualify for the credit, you must have one or more qualifying persons. You should enter the expenses for each qualifying person in column (d) of line 2. The maximum amount of work-related expenses you can take into account for purposes of the credit is $6,000 if you have two or more qualifying persons even if you only incurred expenses for just one of them. For example, if you have two qualifying children, one age 3 and one age 11, and you incur $6,000 of qualifying work-related expenses for the 3-year-old and no qualifying work-related expenses for the 11-year-old, you can use $6,000 to figure the credit. In this situation, you should list $6,000 for the 3-year-old child and -0- for the 11-year-old child. The $6,000 limit would be used to compute your credit unless you have already excluded or deducted, in Part III, certain dependent care benefits paid to you (or on your behalf) by your employer.
+Lines 4 and 5
+If filing jointly, figure your and your spouse's earned income separately. Enter your earned income on line 4 and your spouse's earned income on line 5.
+Earned income for figuring the credit generally includes the following amounts. 1. The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z, minus any amount: a. Excluded as foreign earned income (including any housing exclusion) on Form 2555, line 43; or b. Also reported on Schedule SE (Form 1040) because you were a member of the clergy or you received $108.28 or more of church employee income. 2. The amount shown on Schedule SE (Form 1040), line 3, minus any deduction you claim on Schedule 1 (Form 1040), line 15. If you use either optional method to figure self-employment tax, subtract any deduction you claim on Schedule 1 (Form 1040), line 15, from the total of the amounts shown on Schedule SE (Form 1040), lines 3 and 4b. If you received church employee income of $108.28 or more, subtract any deduction you claim on Schedule 1 (Form 1040), line 15, from the total of the amounts shown on Schedule SE (Form 1040), lines 3, 4b, and 5a. 3. If you are filing Schedule C (Form 1040) as a statutory employee, the amount shown on line 1 of the schedule. 4. Nontaxable combat pay if you elect to include it in earned income. However, including this income will only give you a larger credit if your (or your spouse's) other earned income is less than the amount entered on line 3. To make the election, include all of your nontaxable combat pay in the amount you enter on line 4 (line 5 for your spouse if filing jointly). If you are filing jointly and both you and your spouse received nontaxable combat pay, you can each make your own election. (In other words, if one of you makes the election, the other one can also make it but doesn't have to.) The amount of your nontaxable combat pay should be shown in box 12 of your Form(s) W-2 with code Q.
+You can elect to include your nontaxable combat pay in
+earned income when figuring your credit, even if you
+TIP
+elect not to include it in earned income for the earned income credit (EIC) or the exclusion or deduction for child and dependent care benefits.
+You must reduce your earned income by any loss from self-employment.
+!
+CAUTION
+Child support payments received by you aren't included in your gross income and aren't considered as earned income for figuring this credit.
+See Pub. 503 for additional details on what is considered earned income.
+If You or Your Spouse Was a Student or Disabled
+Your spouse's earned income. For each month or part of a month your spouse was a student or was disabled, they are considered to have worked and earned income. Their earned income for each month is considered to be at least $250 ($500 if you had two or more qualifying persons at any time during 2025). Enter that amount on line 5. If your spouse also worked during that month, use the higher of $250 (or $500) or their actual earned income for that month. For any month that your spouse wasn't a student or disabled, use your spouse's actual earned income if they worked during the month. Your spouse was a full-time student if they were enrolled as a full-time student at a school for some part of each of 5 calendar months during 2025. The months need not be consecutive. A school doesn't include an on-the-job training course, a correspondence school, or a school offering courses only through the Internet. Your spouse was disabled if they weren’t physically or mentally capable of caring for themselves. Figure your spouse's earned income on a monthly basis.
+Your earned income. These rules for a spouse who was a student or disabled also apply to you if you were a student or disabled. For each month or part of a month you were a student or disabled, your earned income is considered to be at least $250 ($500 if you had two or more qualifying persons at any time during 2025). Enter that amount on line 4. If you also worked during that month, enter the higher of $250 (or $500) or your actual earned income for that month.
+Both spouses were students or disabled. If, in the same month, both you and your spouse were either students or disabled, only one of you can be treated as having earned income in that month under these rules.
+Special Situations
+• If you are filing jointly, disregard community property laws in determining the earned income of an individual. Community property laws are explained in Pub. 555. • If your spouse died in 2025, see Pub. 503.
+If you enter deemed income of $250 or $500 a month on
+Form 2441, you must check the box on Form 2441, line
+TIP
+B.
+Line 9b
+If you had qualified expenses for 2024 that you didn't pay until 2025 and you didn't claim a credit on the maximum amount of qualified expenses for 2024, you may be able to increase the amount of the credit you can take in 2025. To figure the credit, complete Worksheet A at the end of these instructions. Enter on line 9b the amount from line 13 of Worksheet A.
+Example. In 2024, you had childcare expenses of $2,600 for your 4-year-old child. Of the $2,600, you paid $2,000 in 2024 and $600 in 2025. You will use Worksheet A to figure your credit on the 2024 expenses paid in 2025. The credit for these expenses will be entered on your 2025 Form 2441, line 9b.
+4
+Instructions for Form 2441 (2025)
+
+
+===== i2441 (2025) page 5 of 7, in reading order =====
+Line 10 Credit Limit Worksheet
+Complete this worksheet to figure the amount to enter on line 10.
+1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18 . . . . . . . . . . . . . . . . . . . . . . 2. Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit) and line 6l (Form 8978, line 14) . . 3. Subtract line 2 from line 1. Also enter this amount on Form 2441, line 10. But if zero or less, stop; you can’t take the credit . . . . . . . . . . . . . . . . . . . . . . .
+1.
+2.
+3.
+Part III. Dependent Care Benefits
+Line 12
+Enter the total amount of dependent care benefits you received in 2025. Amounts you received as an employee should be shown in box 10 of your Form(s) W-2; however, don’t include amounts reported in box 10 that exceed your plan's exclusion and are therefore reported as wages in box 1 of Form(s) W-2. If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership.
+Line 13
+If you had an employer-provided dependent care plan, your employer may have permitted you to carry forward any unused amount from 2024 to use during a grace period in 2025, as described in Notice 2005–42, 2005–23 I.R.B. 1204, available at IRS.gov/irb/2005–23_IRB#NOT–2005–42. Enter on line 13 the amount you carried forward and used in 2025 during the grace period.
+Line 14
+If you had an employer-provided dependent care plan, enter on line 14 the total of the following amounts included on line 12. • Any amount you forfeited. You forfeited an amount if you didn't receive it because you didn't incur the expense. Don't include amounts you expect to receive at a future date. • Any amount you didn't receive but are permitted by your employer to carry forward and use in the following year.
+Example. Under your employer's dependent care plan, you chose to have your employer set aside $5,000 to cover your 2025 dependent care expenses. The $5,000 is shown in box 10 of your Form W-2. In 2025, you incurred and were reimbursed for $4,950 of qualified expenses. You would enter $5,000 on line 12 and $50, the amount forfeited, on line 14. You would also enter $50 on line 14 if, instead of forfeiting the amount, your employer permitted you to carry the $50 forward to use during the grace period in 2026.
+Line 15
+Add the amounts on lines 12 and 13 and subtract from that total the amount on line 14. Enter the result on line 15.
+Line 16
+Enter the total of all qualified expenses incurred in 2025 for the care of your qualifying person(s). It doesn't matter when the expenses were paid.
+Example. You received $2,000 in cash under your employer's dependent care plan for 2025. The $2,000 is shown in box 10 of your Form W-2. Only $900 of qualified expenses were incurred in 2025 for the care of your 5-year-old dependent child. You would enter $2,000 on line 12 and $900 on line 16.
+Line 18
+If filing jointly, figure your and your spouse's earned income separately. Enter your earned income on line 18 and your spouse's earned income on line 19. If your filing status is married filing separately or you or your spouse was a student or disabled, see the instructions for line 19, later.
+Earned income for figuring the amount of dependent care benefits you are able to exclude or deduct from your income is determined in the same way as earned income for figuring the credit is determined, as described earlier in the instructions for lines 4 and 5; however, for purposes of lines 18 and 19, earned income doesn’t include any dependent care benefits shown on line 12.
+You can elect to include your nontaxable combat pay in earned income when figuring your exclusion or deduction, even if you elect not to include it in earned income for the EIC or the credit for child and dependent care expenses. However, including this income will only give you a larger exclusion or deduction if your (or your spouse's) other earned income is less than the amount entered on line 17. To make the election, include all of your nontaxable combat pay in the amount you enter on line 18 (line 19 for your spouse if filing jointly). If you are filing jointly and both you and your spouse received nontaxable combat pay, you can each make your own election. (In other words, if one of you makes the election, the other one can also make it but doesn't have to.) The amount of your nontaxable combat pay should be shown in box 12 of your Form(s) W-2 with code Q.
+Special Situations
+• If you are filing jointly, disregard community property laws in determining the earned income of an individual. • If your spouse was a full-time student or disabled in 2025, see the instructions for lines 4 and 5, earlier.
+Line 19
+If your filing status is married filing separately, see Married Persons Filing Separately, earlier. Are you considered unmarried under that rule?
+Yes. Enter your earned income (from line 18) on line 19.
+No. Enter your spouse's earned income on line 19. If you or your spouse was a full-time student or disabled in 2025, see the instructions for lines 4 and 5.
+Line 21
+Enter on line 21 the maximum amount that you may exclude for the year under your dependent care plan. For 2025, the maximum amount that can be excluded from your income through a dependent care assistance program is $5,000 ($2,500 if married filing separately). Don't enter more than the maximum amount allowed under your dependent care plan. For example, if your dependent care plan only allows a maximum of $4,000 to be excluded, substitute $4,000 for the $5,000 amount to enter on line 21.
+Line 24
+Include your deductible benefits in the total entered on Schedule C (Form 1040), line 14; Schedule E (Form 1040), line 19 or line 28; or Schedule F (Form 1040), line 15, whichever applies.
+5
+Instructions for Form 2441 (2025)
+
+
+===== i2441 (2025) page 6 of 7, in reading order =====
+Line 26
+If line 26 is more than zero, you have taxable dependent care benefits. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 1e.
+Lines 27 Through 31
+If you are reporting dependent care benefits in Part III of the form, you will need to complete lines 27 through 31 if you are also claiming the credit for child and dependent care expenses in Part II of the form.
+6
+Instructions for Form 2441 (2025)
+
+
+===== p503 (For use in preparing 2025 returns) page 3 of 20, in reading order =====
+is limited to $5,000. See Reduced Dollar Limit under How To Figure the Credit, later.)
+These tests are presented in Figure A and are also explained in detail in this publication.
+Who Is a Qualifying Person?
+Your child and dependent care expenses must be for the care of one or more qualifying persons.
+A qualifying person is:
+1. Your qualifying child who is your dependent and who was under age 13 when the care was provided (but see Child of divorced or separated parents or parents living apart, later);
+2. Your spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year; or
+3. A person who wasn't physically or mentally able to care for themselves, lived with you for more than half the year, and either:
+a. Was your dependent, or
+b. Would have been your dependent except that:
+i. They received gross income of $5,200 or more,
+ii. They filed a joint return, or
+iii. You, or your spouse if filing jointly, could be claimed as a dependent on someone else's 2025 return.
+Dependent defined. To be your dependent, a person must be your qualifying child or your qualifying relative. In determining whether you may claim a person as a qualifying relative for 2025, the person's gross income must be less than $5,200.
+Qualifying child. To be your qualifying child, a child must live with you for more than half the year and meet other requirements.
+More information. For more information about who is a dependent or a qualifying child, see Pub. 501.
+Physically or mentally not able to care for oneself. Persons who can't dress, clean, or feed themselves because of physical or mental disabilities are considered not able to care for themselves. Also, persons who must have constant attention to prevent them from injuring themselves or others are considered not able to care for themselves.
+Person qualifying for part of year. You determine a person's qualifying status each day. For example, if your child for whom you pay child and dependent care expenses turns 13 years old and no longer qualifies on September 16, count only those expenses through September 15. Also see Yearly limit under Dollar Limit, later.
+Birth or death of otherwise qualifying person. In determining whether a person is a qualifying person, a person who was born or died in 2025 is treated as having lived with you for more than half of 2025 if your home was the person's home more than half the time they were alive in 2025.
+Taxpayer identification number. You must include on your return the name and taxpayer identification number (generally, the SSN) of the qualifying person(s). If the correct information isn't shown, the credit may be reduced or disallowed.
+Individual taxpayer identification number (ITIN) for aliens. If your qualifying person is a nonresident or resident alien who doesn't have and can't get an SSN, use that person's ITIN. The ITIN is entered wherever an SSN is requested on a tax return. If the alien doesn't have an ITIN, they must apply for one. See Form W-7, Application for IRS Individual Taxpayer Identification Number, for details. An ITIN is for tax use only. It doesn't entitle the holder to social security benefits or change the holder's employment or immigration status under U.S. law.
+Caution: If your ITIN wasn’t included on at least one U.S. federal tax return for the last 3 consecutive tax years, it expires on December 31 of the third consecutive tax year, and must be renewed before being used again on a U.S. federal tax return. See the Instructions for Form W-7 or go to IRS.gov/ITIN for more information.
+Adoption taxpayer identification number (ATIN). If your qualifying person is a child who was placed in your home for adoption and for whom you don't have an SSN, you must get an ATIN for the child. File Form W-7A, Application for Taxpayer Identification Number for Pending U.S. Adoptions.
+Child of divorced or separated parents or parents living apart. Even if you can't claim your child as a dependent, they are treated as your qualifying person if:
+• The child was under age 13 or wasn't physically or
+mentally able to care for themselves;
+• The child received over half of their support during the
+calendar year from one or both parents who are divorced or legally separated under a decree of divorce or separate maintenance, are separated under a written separation agreement, or lived apart at all times during the last 6 months of the calendar year;
+• The child was in the custody of one or both parents for
+more than half the year; and
+• You were the child's custodial parent.
+The custodial parent is the parent with whom the child lived for the greater number of nights in 2025. If the child was with each parent for an equal number of nights, the custodial parent is the parent with the higher adjusted gross income. For details and an exception for a parent who works at night, see Pub. 501.
+Publication 503 (2025)
+3
+
+
+===== p503 (For use in preparing 2025 returns) page 8 of 20, in reading order =====
+Expenses partly work related. If part of an expense is work related (for either household services or the care of a qualifying person) and part is for other purposes, you have to divide the expense. To figure your credit, count only the part that is work related. However, you don't have to divide the expense if only a small part is for other purposes.
+Example. You pay a housekeeper to care for your 9-year-old and 14-year-old children so you can work. The housekeeper spends most of the time doing normal household work and spends 30 minutes a day driving you to and from work. You don't have to divide the expenses. You can treat the entire expense of the housekeeper as work related because the time spent driving is minimal. Nor do you have to divide the expenses between the two children, even though the expenses are partly for the 14-year-old child who isn't a qualifying person, because the expense is also partly for the care of your 9-year-old child, who is a qualifying person. However, the dollar limit (discussed later) is based on one qualifying person, not two.
+Meals and lodging provided for housekeeper. If you have expenses for meals that your housekeeper eats in your home because of their employment, count these as work-related expenses. If you have extra expenses for providing lodging in your home to the housekeeper, count these as work-related expenses also.
+Example. To provide lodging to the housekeeper, you move to an apartment with an extra bedroom. You can count the extra rent and utility expenses for the housekeeper's bedroom as work related. However, if your housekeeper moves into an existing bedroom in your home, you can count only the extra utility expenses as work related.
+Taxes paid on wages. The taxes you pay on wages for qualifying child and dependent care services are work-related expenses. For more information on a household employer's tax responsibilities, see Do You Have Household Employees, later.
+Payments to Relatives or Dependents
+You can count work-related payments you make to relatives who aren't your dependents, even if they live in your home. However, don't count any amounts you pay to:
+1. A person for whom you (or your spouse if filing jointly) can claim as a dependent;
+2. Your child (including stepchild or foster child) who was under age 19 at the end of the year, even if they aren’t your dependent;
+3. A person who was your spouse any time during the year; or
+4. The parent of your qualifying person if your qualifying person is your child and under age 13.
+What’s Your Filing Status?
+Generally, married couples must file a joint return to take the credit. However, if you are legally separated or living apart from your spouse, you may be able to file a separate return and still take the credit.
+Legally separated. You aren't considered married if you are legally separated from your spouse under a decree of divorce or separate maintenance. You may be eligible to take the credit on your return using head of household filing status.
+Married and living apart. You aren't considered married and are eligible to take the credit if all the following apply.
+1. You file a return apart from your spouse.
+2. Your home is the home of a qualifying person for more than half the year.
+3. You pay more than half the cost of keeping up your home for the year.
+4. Your spouse doesn't live in your home for the last 6 months of the year.
+Example 1. Amy separated from her spouse in March. She isn't separated under a decree of divorce or separate maintenance agreement and uses the married filing separate filing status. Amy maintains a home for herself and Sam, her disabled father. Sam is permanently and totally disabled and unable to care for himself. Because Sam earns $6,600 in interest income, Amy can't claim him as a dependent (his gross income is greater than $5,200). And, because Amy isn't able to claim Sam as a dependent and she is still married as of the end of the year, she can't use the head of household filing status. Amy’s filing status is married filing separately and Sam qualifies as a qualifying person for the child and dependent care credit. Because of the following facts, Amy is able to claim the credit for child and dependent care expenses even though Amy uses the married filing separately filing status.
+• Amy didn't live with her spouse for the last 6 months of
+the year.
+• She has maintained a home for herself and Sam (a
+qualifying person) since she separated from her spouse in March.
+• She maintains her own household and provides more
+than half of the cost of maintaining that home for her and Sam.
+• Amy pays an adult daycare center to care for Sam to
+allow her to work.
+Example 2. Dean separated from his spouse in April. He isn't separated under a decree of divorce or separate maintenance agreement. He and his spouse haven't lived together since April, and Dean maintains his own home and provides more than half the cost of maintaining that home for himself and his daughter, Nicole, who is permanently and totally disabled.
+8
+Publication 503 (2025)
+
+
+===== p503 (For use in preparing 2025 returns) page 11 of 20, in reading order =====
+The definition of earned income for the exclusion or deduction is the same as the definition used when figuring the credit except that earned income for the exclusion or deduction doesn't include any dependent care benefits you receive.
+Tip: You can elect to include your nontaxable combat pay in earned income when figuring your exclusion or deduction, even if you elect not to include it in earned income for the earned income credit or the credit for child and dependent care expenses.
+Statement for employee. Your employer must give you a Form W-2 (or similar statement), showing in box 10 the total amount of dependent care benefits provided to you during the year under a qualified plan. Your employer will also include in your wages shown in box 1 of your Form W-2 any dependent care benefits that exceed the maximum amount of dependent care benefits allowed to be excluded. The maximum amount is $5,000 ($2,500 if married filing separately).
+Effect of exclusion on credit. If you exclude dependent care benefits from your income, the amount of the excluded benefits:
+1. Isn't included in your work-related expenses; and
+2. Reduces the dollar limit, discussed later.
+Earned Income Limit
+The amount of work-related expenses you use to figure your credit can't be more than:
+1. Your earned income for the year if you are single at the end of the year, or
+2. The smaller of your or your spouse's earned income for the year if you are married at the end of the year.
+Earned income for the purpose of figuring the credit is defined under You Must Have Earned Income, earlier.
+Tip: For purposes of item (2), use your spouse's earned income for the entire year, even if you were married for only part of the year.
+Example. You remarried on December 3. Your earned income for the year was $18,000. Your new spouse's earned income for the year was $2,000. You paid work-related expenses of $3,000 for the care of your 5-year-old child and qualified to claim the credit. The amount of expenses you use to figure your credit can't be more than $2,000 (the smaller of your earned income or that of your spouse).
+Separated spouse. If you are legally separated or married and living apart from your spouse (as described under What’s Your Filing Status, earlier), you aren't considered married for purposes of the earned income limit. Use only your income in figuring the earned income limit.
+Surviving spouse. If your spouse died during the year and you file a joint return as a surviving spouse, you may,
+but aren't required to, take into account the earned income of your spouse who died during the year.
+Community property laws. Disregard community property laws when you figure earned income for this credit. Community property laws are explained in Pub. 555.
+Self-employment earnings. If you are self-employed, include your net earnings in earned income. For purposes of the child and dependent care credit, net earnings from self-employment generally means the amount from Schedule SE (Form 1040), line 3, minus any deduction for self-employment tax on Schedule 1 (Form 1040), line 15. Include your self-employment earnings in earned income, even if they are less than $400 and you didn't file Schedule SE (Form 1040).
+Clergy or church employee. If you are a member of the clergy or a church employee, see the Instructions for Form 2441 for details.
+Statutory employee. If you filed Schedule C (Form 1040) to report income as a statutory employee, also include as earned income the amount from line 1 of that Schedule C (Form 1040).
+Net loss. You must reduce your earned income by any net loss from self-employment.
+Optional method if earnings are low or a net loss. If your net earnings from self-employment are low or you have a net loss, you may be able to figure your net earnings by using an optional method instead of the regular method. See Pub. 334, Tax Guide for Small Business, for details. If you use an optional method to figure net earnings for self-employment tax purposes, include those net earnings in your earned income for this credit. In this case, subtract any deduction you claimed on Schedule 1 (Form 1040), line 15, from the total of the amounts on Schedule SE (Form 1040), lines 3 and 4b, to figure your net earnings.
+You or your spouse is a student or not able to care for self. Your spouse who is either a full-time student or not able to care for themselves is treated as having earned income. Their earned income for each month is considered to be at least $250 if there is one qualifying person in your home, or at least $500 if there are two or more qualifying persons at any time during the year.
+Spouse works. If your spouse works during that month, use the higher of $250 (or $500) or their actual earned income for that month.
+Spouse qualifies for part of month. If your spouse is a full-time student or not able to care for themselves for only part of a month, the full $250 (or $500) still applies for that month.
+You are a student or not able to care for yourself. These rules also apply if you are a student or not able to care for yourself and are filing a joint return. For each month or part of a month you are a student or not able to care for yourself, your earned income is considered to be at least $250 (or $500). If you also work during that month,
+Publication 503 (2025)
+11
+
+
+===== p503 (For use in preparing 2025 returns) page 12 of 20, in reading order =====
+use the higher of $250 (or $500) or your actual earned income for that month.
+Both spouses qualify. If, in the same month, both you and your spouse are either full-time students or not able to care for yourselves, only one spouse can be considered to have this earned income of $250 (or $500) for that month.
+Example 1. Jim works and keeps up a home for himself and his wife, Sharon. Because of an accident, Sharon isn't able to care for herself for 11 months during the tax year. During the 11 months, Jim pays $3,300 of work-related expenses for Sharon's care. These expenses also qualify as medical expenses. Their adjusted gross income is $29,000 and the entire amount is Jim's earned income. Jim and Sharon's earned income limit is the smallest of the following amounts.
+Jim and Sharon's Earned Income Limit
+1) Work-related expenses Jim paid . . . . . . . . . $ 2) Jim's earned income . . . . . . . . . . . . . . . . . $ 3) Income considered earned by Sharon (11 × $250) . . . . . . . . . . . . . . . . . . . . . $
+3,300 29,000
+2,750
+Jim and Sharon can use $2,750 to figure the credit and treat the balance of $550 ($3,300 − $2,750) as a medical expense. However, if they use the $3,300 first as a medical expense, they can't use any part of that amount to figure the credit.
+Example 2. For all of the year, Karen is a full-time student and Mark, Karen's husband, is an individual who is incapable of self-care. Karen and Mark have no earned income and pay expenses of $5,000 for Mark's care. Either Karen or Mark may be deemed to have $3,000 of earned income. However, earned income may be attributed to only one spouse. Therefore, the lesser of Karen's and Mark's earned income is zero. Karen and Mark may not take the expenses into account and may not claim the credit for the year.
+Dollar Limit
+There is a dollar limit on the amount of your work-related expenses you can use to figure the credit. This limit is $3,000 if you had one qualifying person, or $6,000 if you had two or more qualifying persons.
+Tip: The maximum amount of work-related expenses you can take into account for purposes of the credit is $6,000 if you have two or more qualifying persons even if you only incurred expenses for just one of them. For example, if you have two qualifying children, one age 3 and one age 11, and you incur $6,000 of qualifying work-related expenses for the 3-year-old, and no qualifying work-related expenses for the 11-year-old, you can use $6,000 to figure the credit. In this situation, you should list $6,000 for the 3-year-old child and -0- for the 11-year-old child. The $6,000 limit would be used to compute your credit unless you have already excluded or deducted dependent care benefits paid to you (or on your behalf) by your employer.
+Yearly limit. The dollar limit is a yearly limit. The amount of the dollar limit remains the same no matter how long, during the year, you have a qualifying person in your household. Use the $3,000 limit if you had one qualifying person at any time during the year. Use $6,000 if you had more than one qualifying person at any time during the year.
+Example 1. You pay $500 a month for after-school care for your son. He turned 13 on May 1 and is no longer a qualifying person. You can use the $2,000 of expenses for his care January through April to figure your credit because it isn't more than the $3,000 yearly limit.
+Example 2. In July of this year, to permit your spouse to begin a new job, you enrolled your 3-year-old daughter in a nursery school that provides preschool childcare. You paid $400 per month for the childcare. You can use the full $2,400 you paid ($400 × 6 months) as qualified expenses because it isn't more than the $3,000 yearly limit.
+Reduced Dollar Limit
+If you received dependent care benefits that you exclude or deduct from your income, you must subtract that amount from the dollar limit that applies to you. Your reduced dollar limit is figured on Form 2441, Part III. See Dependent Care Benefits, earlier, for information on excluding or deducting these benefits.
+Example 1. George is a widower with one child and earns $24,000 a year. He pays work-related expenses of $2,900 for the care of his 4-year-old child and qualifies to claim the credit for child and dependent care expenses. His employer pays directly to his dependent care provider an additional $1,000 under a qualified dependent care benefit plan. This $1,000 is excluded from George's income. Although the dollar limit for his work-related expenses is $3,000 (one qualifying person), George figures his credit on only $2,000 of the $2,900 work-related expenses he paid. This is because his dollar limit is reduced as shown next.
+George's Reduced Dollar Limit
+1)
+Maximum allowable expenses for one qualifying person . . . . . . . . . . . . . . . . . . . . . . Minus: Dependent care benefits George excludes from income . . . . . . . . . . . . . . . . . . . Reduced dollar limit on expenses George can use for the credit . . . . . . . . . . . . . . . . . . .
+$3,000
+2)
+−1,000
+3)
+$2,000
+Example 2. Randall is married and both he and his wife are employed. Each has earned income in excess of $6,000. They have two children, Anne and Andy, ages 2 and 4, who attend a daycare facility licensed and regulated by the state. Randall's work-related expenses are $6,000 for the year. Randall's employer has a dependent care assistance program as part of its cafeteria plan, which allows employees to make pre-tax contributions to a dependent care flexible spending arrangement. Randall has elected to
+12
+Publication 503 (2025)
+

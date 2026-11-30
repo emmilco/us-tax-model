@@ -1,0 +1,144 @@
+lines:
+  - id: line3
+    printed: "3"
+    label: "Combine lines 1a, 1b, and 2"
+    type: Dollars
+    expr: {op: copy, from: line2}
+    note: "Lines 1a and 1b are outside the supplied interface; in this slice line 3 is line 2."
+  - id: line4a
+    printed: "4a"
+    label: "If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [line3, {const: 0}]}
+          then: se.h_line4a_positive
+        - guard: {op: test, le: [line3, {const: 0}]}
+          then: line3
+  - id: line4b
+    printed: "4b"
+    label: "If you elect one or both of the optional methods, enter the total of lines 15 and 17 here"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "The optional methods of Part II are outside the supplied interface; line 4b is zero in this slice."
+  - id: line4c
+    printed: "4c"
+    label: "Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If less than $400 and you had church employee income, enter -0- and continue"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: se.h_line4c_combined
+      take: {const: 0}
+    note: "The combined amount is floored at zero to satisfy the NonNegDollars type; the $400 stop is carried to lines 10, 11 and 13."
+  - id: line5b
+    printed: "5b"
+    label: "Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "Church employee income (line 5a) is outside the supplied interface; line 5b is zero in this slice."
+  - id: line6
+    printed: "6"
+    label: "Add lines 4c and 5b"
+    type: NonNegDollars
+    expr: {op: sum, of: [line4c, line5b]}
+  - id: line7
+    printed: "7"
+    label: "Maximum amount of combined wages and self-employment earnings subject to social security tax or the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.base}
+  - id: line8d
+    printed: "8d"
+    label: "Add lines 8a, 8b, and 8c"
+    type: NonNegDollars
+    expr: {op: copy, from: line8a}
+    note: "Lines 8b and 8c are outside the supplied interface; line 8d is line 8a."
+  - id: line9
+    printed: "9"
+    label: "Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: line7
+      take: line8d
+  - id: line10
+    printed: "10"
+    label: "Multiply the smaller of line 6 or line 9 by 12.4% (0.124)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [se.h_continue, {const: true}]}
+          then: se.h_line10_product
+        - guard: {op: test, eq: [se.h_continue, {const: false}]}
+          then: se.h_zero
+  - id: line11
+    printed: "11"
+    label: "Multiply line 6 by 2.9% (0.029)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [se.h_continue, {const: true}]}
+          then: se.h_line11_product
+        - guard: {op: test, eq: [se.h_continue, {const: false}]}
+          then: se.h_zero
+  - id: line12
+    printed: "12"
+    label: "Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or Form 1040-SS, Part I, line 3"
+    type: NonNegDollars
+    expr: {op: sum, of: [line10, line11]}
+  - id: line13
+    printed: "13"
+    label: "Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: line12
+      rate: {param: se.rate_50}
+  - id: se.h_zero
+    printed: "(helper)"
+    label: "Zero amount"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: se.h_line4a_positive
+    printed: "(helper)"
+    label: "Line 3 multiplied by 92.35%"
+    type: Dollars
+    expr:
+      op: multiply_rate
+      amount: line3
+      rate: {param: se.rate_9235}
+  - id: se.h_line4c_combined
+    printed: "(helper)"
+    label: "Combined line 4a and line 4b before the zero floor"
+    type: Dollars
+    expr: {op: sum, of: [line4a, line4b]}
+  - id: se.h_continue
+    printed: "(helper)"
+    label: "Whether line 4c is at least $400"
+    type: Bool
+    expr:
+      op: test
+      ge: [line4c, {const: 40000}]
+  - id: se.h_line10_base
+    printed: "(helper)"
+    label: "Smaller of line 6 and line 9"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [line6, line9]}
+  - id: se.h_line10_product
+    printed: "(helper)"
+    label: "Line 10 amount before the $400 stop"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: se.h_line10_base
+      rate: {param: se.rate_124}
+  - id: se.h_line11_product
+    printed: "(helper)"
+    label: "Line 11 amount before the $400 stop"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: line6
+      rate: {param: se.rate_029}

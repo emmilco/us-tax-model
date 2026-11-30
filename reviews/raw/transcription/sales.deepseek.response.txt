@@ -1,0 +1,128 @@
+lines:
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [sales.h_basis_reported, {const: true}]
+          then: sales.reported_basis
+        - guard:
+            op: test
+            eq: [sales.h_basis_reported, {const: false}]
+          then: sales.correct_basis
+    refuses: [sales.special, sales.h_other_code, sales.h_aggregate_bad]
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment"
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_basis_adj, sales.h_wash_adj]
+    refuses: [sales.special, sales.h_other_code, sales.h_aggregate_bad]
+    note: "Only adjustment codes none, B, W and BW are computed; any other code is refused."
+  - id: sales.h
+    printed: "(h)"
+    label: "Gain or (loss)"
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_gain_before_adj, sales.g]
+    refuses: [sales.special, sales.h_other_code, sales.h_aggregate_bad]
+  - id: sales.one
+    printed: "(helper)"
+    label: "One sale transaction"
+    type: Count
+    expr: {op: param, ref: sales.one}
+  - id: sales.h_basis_reported
+    printed: "(helper)"
+    label: "Basis was reported to the IRS for this Form 8949 box"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+  - id: sales.h_basis_code
+    printed: "(helper)"
+    label: "Basis-adjustment code applies"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "B"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+  - id: sales.h_wash_code
+    printed: "(helper)"
+    label: "Wash-sale code applies"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "W"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+  - id: sales.h_other_code
+    printed: "(helper)"
+    label: "An unsupported adjustment code applies"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}
+  - id: sales.h_aggregate_bad
+    printed: "(helper)"
+    label: "Aggregate reporting was chosen without all aggregate conditions"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.route, {const: "aggregate"}]}
+        - {op: test, eq: [sales.aggregate_eligible, {const: false}]}
+  - id: sales.h_zero
+    printed: "(helper)"
+    label: "Zero dollars"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sales.h_basis_adj_applies
+    printed: "(helper)"
+    label: "A basis correction belongs in column (g)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_basis_reported, {const: true}]}
+        - {op: test, eq: [sales.h_basis_code, {const: true}]}
+  - id: sales.h_basis_adj_raw
+    printed: "(helper)"
+    label: "Reported basis less correct basis"
+    type: Dollars
+    expr: {op: subtract, from: sales.reported_basis, take: sales.correct_basis}
+  - id: sales.h_basis_adj
+    printed: "(helper)"
+    label: "Basis adjustment for column (g)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_basis_adj_applies, {const: true}]}
+          then: sales.h_basis_adj_raw
+        - guard: {op: test, eq: [sales.h_basis_adj_applies, {const: false}]}
+          then: sales.h_zero
+  - id: sales.h_wash_adj
+    printed: "(helper)"
+    label: "Wash-sale adjustment for column (g)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_wash_code, {const: true}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.h_wash_code, {const: false}]}
+          then: sales.h_zero
+  - id: sales.h_gain_before_adj
+    printed: "(helper)"
+    label: "Proceeds less column (e) basis"
+    type: Dollars
+    expr: {op: subtract, from: sales.proceeds, take: sales.e}

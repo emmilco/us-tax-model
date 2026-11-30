@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A section 1231 loss from this S corporation was suspended in a prior year because of basis, at-risk or passive limits and becomes allowable this year, but box 9 of this year's Schedule K-1 is blank, so the filer truthfully answers NO and the carried-over loss is never reported."
+    irs_text: "i1120ssk p. 6: \"If you have losses, deductions, or credits from a prior year that weren't deductible or usable because of certain limitations, such as the basis limitations or the at-risk limitations, take them into account in determining your income, loss, or credits for this year.\" i7203 p. 4: \"Loss and deductions in excess of basis are suspended and carried forward indefinitely and the character of the loss and deduction items is retained.\""
+    why: "The question asks only whether this year's box 9 shows an amount. A suspended section 1231 loss keeps its character and belongs on Form 4797 in the year it is allowed, even when the current box 9 is empty, so the tool's zero treatment drops it."
+  - kind: "UNCLEAR"
+    situation: "Box 9 shows an asterisk and \"STMT\" instead of a dollar figure, or the filer has a statement allocating section 1231 gain or loss among activities, and the filer is unsure whether that counts as \"an amount\"."
+    irs_text: "i1120ssk p. 6: \"the corporation will enter an asterisk in the left column and enter \"STMT\" in the dollar amount entry space to indicate the information is provided on an attached statement\"; i1120ssk p. 8: \"If the corporation had net section 1231 gain (loss) from more than one activity, it will attach a statement that will identify the section 1231 gain (loss) from each activity.\""
+    why: "The screen heading says \"an amount or STMT\", but the question under the box asks only whether box 9 \"show[s] an amount\". A filer whose box 9 reads STMT could reasonably answer NO."
+```

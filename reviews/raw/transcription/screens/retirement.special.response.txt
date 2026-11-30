@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer receives a nonqualified distribution from a Roth IRA, or a code T distribution, and has made no conversion, recharacterization or rollover this year, so none of the listed items applies and they answer NO."
+    irs_text: "i1040gi p. 27, Exception 2: \"2. You received a distribution from a Roth IRA. But if either (a) or (b) below applies, enter -0- on line 4b ... a. Distribution code T is shown in box 7 ... and you made a contribution (including a conversion) to a Roth IRA for 2020 or an earlier year. b. Distribution code Q ...\""
+    why: "Any Roth IRA distribution other than code Q, or code T with a pre-2021 contribution, needs Form 8606 to find the taxable part, and the question never mentions it. The tool would treat everything not rolled over as taxable, or treat the distribution as a qualified Roth distribution and tax none of it."
+  - kind: "NARROW"
+    situation: "A filer receives a distribution from one traditional IRA in a year when they converted a different traditional IRA to a Roth IRA, and answers NO because this distribution was not itself a conversion."
+    irs_text: "i1040gi p. 27, Exception 2: \"If any of the following apply, enter the total distribution on line 4a and see Form 8606 ... 3. You converted part or all of a traditional IRA or traditional SIMPLE IRA to a Roth IRA in 2025.\""
+    why: "Exception 2 is triggered by a conversion anywhere in the filer's year, and it then governs every IRA distribution. The question asks whether \"this distribution\" involves a conversion, so a filer can truthfully answer NO for a separate distribution that still needs Form 8606."
+  - kind: "NARROW"
+    situation: "A filer takes a non-annuity distribution, before the annuity starting date, from a 401(k) or other qualified plan that holds after-tax contributions (box 5 or 9b), or rolls over such a distribution, and answers NO because only post-start-date nonperiodic payments are listed."
+    irs_text: "p575 p. 17: \"If you receive a nonperiodic distribution before the annuity starting date from a qualified retirement plan, you can generally allocate only part of it to the cost of the contract ... Cost of contract x Amount received / Account balance = Tax-free amount\"; i1040gi p. 30, Rollovers: \"From this amount, subtract any contributions (usually shown in box 5) that were taxable to you when made.\""
+    why: "The tool figures cost recovery only by the Simplified Method for an annuity, so it would tax the whole distribution or the whole part not rolled over. The question names only nonperiodic payments made on or after the annuity starting date."
+  - kind: "UNCLEAR"
+    situation: "A filer with nondeductible contributions to a traditional IRA receives a pension or 401(k) distribution, or a code Q Roth IRA distribution, and is unsure whether that distribution 'involves' the nondeductible contributions."
+    irs_text: "i1040gi p. 27, Exception 2: \"1. You received a distribution from an IRA (other than a Roth IRA) and you made nondeductible contributions to any of your traditional IRAs\""
+    why: "The IRS condition applies only to distributions from non-Roth IRAs. The bullet \"nondeductible contributions to any traditional IRA\" can be read as a filer-level fact, which would wrongly refuse pension and qualified Roth distributions that the tool computes correctly."
+```

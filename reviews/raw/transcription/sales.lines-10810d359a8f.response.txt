@@ -1,0 +1,209 @@
+```yaml
+lines:
+  - id: sales.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sales.h_detail
+    printed: "(helper)"
+    label: "Transaction reported in detail on Form 8949 (not aggregated on Schedule D line 1a or 8a)"
+    type: Bool
+    expr: {op: test, eq: [sales.route, {const: "detail"}]}
+
+  - id: sales.h_box_reported
+    printed: "(helper)"
+    label: "Box A, D, G or J: basis shown and reported to the IRS"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+
+  - id: sales.h_code_b
+    printed: "(helper)"
+    label: "Code B entered in column (f)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "B"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_w
+    printed: "(helper)"
+    label: "Code W entered in column (f)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "W"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_other
+    printed: "(helper)"
+    label: "An adjustment code other than B or W applies"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}
+    note: "Codes other than B and W (such as E, D, O, N, L, Q) need adjustments this tool does not compute. The tool refuses these transactions instead of treating them as zero."
+
+  - id: sales.h_aggregate_bad
+    printed: "(helper)"
+    label: "Aggregated on Schedule D line 1a/8a although Exception 1 does not apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.route, {const: "aggregate"}]}
+        - op: test
+          any:
+            - {op: test, eq: [sales.aggregate_eligible, {const: false}]}
+            - {op: test, ne: [sales.code, {const: "none"}]}
+            - {op: test, eq: [sales.h_box_reported, {const: false}]}
+    note: "Exception 1 applies only to transactions reported with basis reported to the IRS (boxes A, D, G, J) that need no adjustments or codes."
+
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis. See the Note below and see Column (e) in the separate instructions."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_box_reported, {const: true}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.h_box_reported, {const: false}]}
+          then: sales.correct_basis
+    shown_when: sales.h_detail
+    note: "With box A, D, G or J checked, column (e) is the basis as reported to the IRS, even if it is incorrect; code B corrects it in column (g). With other boxes, column (e) is the correct basis. Aggregated transactions also carry the reported basis, which by Exception 1 needs no adjustment. The line is shown on Form 8949 only for detail-route entries."
+
+  - id: sales.h_basis_diff
+    printed: "(helper)"
+    label: "Basis adjustment worksheet: line 1 (reported basis) minus line 2 (correct basis); positive is line 4, negative is line 3"
+    type: Dollars
+    expr: {op: subtract, from: sales.reported_basis, take: sales.correct_basis}
+
+  - id: sales.h_basis_adj
+    printed: "(helper)"
+    label: "Code B adjustment in column (g)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [sales.h_box_reported, {const: true}]}
+              - {op: test, eq: [sales.h_code_b, {const: true}]}
+          then: sales.h_basis_diff
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [sales.h_box_reported, {const: true}]}
+                - {op: test, eq: [sales.h_code_b, {const: true}]}
+          then: sales.h_zero
+    note: "With box B, E, H or K and code B, the correct basis goes in column (e) and the code B part of column (g) is -0-."
+
+  - id: sales.h_wash_adj
+    printed: "(helper)"
+    label: "Code W: nondeductible wash sale loss as a positive number in column (g)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_code_w, {const: true}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.h_code_w, {const: false}]}
+          then: sales.h_zero
+
+  - id: sales.h_loss
+    printed: "(helper)"
+    label: "Loss on this sale after any code B basis correction (correct basis less proceeds; zero if none)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sales.correct_basis, take: sales.proceeds}
+
+  - id: sales.h_wash_excess
+    printed: "(helper)"
+    label: "Wash sale loss entered is more than the loss on this sale"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_code_w, {const: true}]}
+        - {op: test, gt: [sales.wash_loss, sales.h_loss]}
+
+  - id: sales.h_adj_sum
+    printed: "(helper)"
+    label: "Net adjustment for all codes entered (More than one code: enter the net adjustment)"
+    type: Dollars
+    expr: {op: sum, of: [sales.h_basis_adj, sales.h_wash_adj]}
+
+  - id: sales.h_g_shown
+    printed: "(helper)"
+    label: "Columns (f) and (g) completed (detail row with a code)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_detail, {const: true}]}
+        - {op: test, ne: [sales.code, {const: "none"}]}
+
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.route, {const: "aggregate"}]}
+          then: sales.h_zero
+        - guard: {op: test, eq: [sales.route, {const: "detail"}]}
+          then: sales.h_adj_sum
+    refuses:
+      - sales.special
+      - sales.h_code_other
+      - sales.h_aggregate_bad
+      - {when: sales.h_wash_excess, when_known: true}
+    shown_when: sales.h_g_shown
+    note: "When there are no adjustments, columns (f) and (g) are left blank. The value is then zero. Aggregated transactions have no column (g)."
+
+  - id: sales.h_d_minus_e
+    printed: "(helper)"
+    label: "Subtract column (e) from column (d)"
+    type: Dollars
+    expr: {op: subtract, from: sales.proceeds, take: sales.e}
+
+  - id: sales.h
+    printed: "(h)"
+    label: "Gain or (loss). Subtract column (e) from column (d) and combine the result with column (g)"
+    type: Dollars
+    expr: {op: sum, of: [sales.h_d_minus_e, sales.g]}
+    shown_when: sales.h_detail
+
+  - id: sales.digital
+    printed: "(helper)"
+    label: "Digital asset transaction (box G, H, I, J, K or L)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "H"}]}
+        - {op: test, eq: [sales.box, {const: "I"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+        - {op: test, eq: [sales.box, {const: "K"}]}
+        - {op: test, eq: [sales.box, {const: "L"}]}
+    note: "The pages do not define this interface. It is read as the digital asset boxes G to L, which the instructions reserve for digital asset transactions."
+
+  - id: sales.one
+    printed: "(helper)"
+    label: "One (this transaction counted once)"
+    type: Count
+    expr: {op: param, ref: sales.one}
+    note: "The pages do not define this interface. It is read as a per-entry count of one, used to count transactions."
+```

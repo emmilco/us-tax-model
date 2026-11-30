@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "9b"
+    status: MATCH
+    reason: "The instructions tell the filer to include state, local, and foreign income taxes, real property taxes, and state and local personal property taxes 'attributable to NII' using 'any reasonable method'. They also say 'Sales taxes aren't deductible in computing NII', that foreign taxes are not deductible if a credit was taken, and that totals may be limited under 164(b)(6) per the Schedule A instructions. Within the supported scope the restatement does this: it uses only taxes deductible on Schedule A, enters zero for a filer who does not itemize, and refuses an allocation above Schedule A line 5e (foreign-tax deductions on line 6 are refused upstream, and foreign real property taxes are not deductible on Schedule A)."
+```

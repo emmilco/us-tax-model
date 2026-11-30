@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer sells a long-term holding of collectible tangible property that is not on the question's list, such as sports memorabilia, trading cards or comic books, and answers NO."
+    irs_text: "Collectibles include works of art, rugs, antiques, metals (such as gold, silver, and platinum bullion), gems, stamps, coins, alcoholic beverages, and certain other tangible property. (i1040sd 2025, p. 11, Line 18)"
+    why: "The question gives a closed list with no catch-all for 'certain other tangible property.' A filer whose item is not named can truthfully answer NO, and the tool then leaves out the code C reporting and the 28% Rate Gain Worksheet."
+  - kind: "NARROW"
+    situation: "A filer sells depreciated real property held more than 1 year that was used in their own business or farm, not rented out and not a home office, and answers NO."
+    irs_text: "You sold or otherwise disposed of section 1250 property (generally, real property that you depreciated) held more than 1 year. (i1040sd 2025, p. 11, Line 19)"
+    why: "The question limits real estate to property 'you once rented out or took a home office deduction for.' Other depreciated real property, such as a building used in a sole proprietorship or a farm building, needs the Unrecaptured Section 1250 Gain Worksheet but falls outside that wording."
+  - kind: "UNCLEAR"
+    situation: "A filer who excludes 100% of the gain on qualified small business stock may read 'exclude part of the gain' as not covering a full exclusion and answer NO."
+    irs_text: "You sold or exchanged QSB stock and can exclude part of the gain ... enter the amount of the exclusion as a negative number (in parentheses) in column (g). (i8949 2025, p. 9, code Q); Don't make an entry for any section 1202 exclusion that is 100% of the gain. (i1040sd 2025, p. 11)"
+    why: "'Part of the gain' can be read to exclude a full exclusion. A 100% exclusion still needs code Q and a column (g) adjustment, and the tool would instead treat the whole gain as taxable."
+```

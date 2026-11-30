@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid mortgage interest on the rental to a bank but got no Form 1098 (for example, under $600 paid), so the gate is ticked although the IRS text sends that interest to line 13."
+    irs_text: "i1040se p. 7: \"If the recipient was not a financial institution or you did not receive a Form 1098 from the recipient, report your deductible mortgage interest on line 13.\""
+    why: "The gate holds, but line 12 and the excess question get no amount, so the filer answers questions for nothing. This costs only questions and drops no amount."
+  - kind: "WIDE"
+    situation: "A co-borrower who is not the filer's spouse received the Form 1098, so the filer's share goes on line 13, yet the filer may still tick 'Mortgage interest paid to banks, etc.'"
+    irs_text: "i1040se p. 7: \"If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on the mortgage, and the other person received Form 1098, report your share of the deductible interest on line 13.\""
+    why: "The gate holds where neither gated line gets an amount. This is harmless over-asking."

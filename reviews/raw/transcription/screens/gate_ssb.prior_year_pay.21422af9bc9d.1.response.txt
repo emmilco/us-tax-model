@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose earlier-year lump-sum payment was a railroad retirement benefit treated as social security, reported on Form RRB-1099 rather than Form SSA-1099, may answer no because the question tells them to look for the description on Form SSA-1099."
+    irs_text: "i1040gi p. 31, Lines 6a and 6b: \"If you received railroad retirement benefits treated as social security, you should receive a Form RRB-1099.\"; p. 32 worksheet line 1: \"Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099.\""
+    why: "The first sentence of the question covers any benefit, but the second points only to the SSA-1099 box 3 description. An RRB-1099 recipient with an earlier-year payment could read the question as not applying to them, which would drop the lump-sum election."
+  - kind: "WIDE"
+    situation: "The benefits include a payment for an earlier year, but none of the 2025 benefits are taxable (for example, the worksheet stops at line 7 or line 9)."
+    irs_text: "i1040gi p. 31, Line 6c: \"If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year, you may be able to reduce the taxable amount with the lump-sum election.\""
+    why: "The lump-sum election only reduces a taxable amount, so it does not matter when nothing is taxable, yet the gate still asks the question."

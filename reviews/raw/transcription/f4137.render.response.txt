@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 is the total of line 1, column (c). The helper adds column (c) over this person's employer rows and is zero only when the filer has no unreported tips."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is the total of line 1, column (d). The helper adds column (d) over this person's employer rows."
+  - key: "4"
+    status: MATCH
+    reason: "IRS: \"Subtract line 3 from line 2.\" Column (c) includes the reported tips in column (d), so the added floor at zero does not change the value."
+  - key: "5"
+    status: MATCH
+    reason: "The input asks for the cash and charge tips not reported because they totaled less than $20 in a calendar month at one job. This matches the line 5 wording and its instructions."
+  - key: "6"
+    status: MATCH
+    reason: "IRS: \"Subtract line 5 from line 4.\" The refusal covers the case where line 5 is more than line 4, which the IRS text implies cannot happen, so the floor never applies."
+  - key: "7"
+    status: MATCH
+    reason: "The form prints 176,100 as the maximum wages, including tips, subject to social security tax."
+  - key: "8"
+    status: UNCLEAR
+    reason: "IRS line 8 is the \"total of your Form(s) W-2, boxes 3 and 7\" plus RRTA compensation, and the RRTA part is properly excluded by the refusal. The glossary only says \"Total w2.wages for this person\" and does not say whether that is box 1 or boxes 3 and 7, so it cannot be confirmed."
+  - key: "9"
+    status: MATCH
+    reason: "IRS: \"Subtract line 8 from line 7. If line 8 is more than line 7, enter -0-.\" The restatement gives the same value."
+  - key: "10"
+    status: MATCH
+    reason: "IRS: \"Enter the smaller of line 6 or line 9.\" Tips earned as a government employee subject only to the 1.45% Medicare tax, which the instructions handle separately, are excluded by a refusal that names them."
+  - key: "11"
+    status: MATCH
+    reason: "IRS: \"Multiply line 10 by 0.062.\""
+  - key: "12"
+    status: MATCH
+    reason: "IRS: \"Multiply line 6 by 0.0145.\""
+  - key: "13"
+    status: MATCH
+    reason: "IRS: \"Add lines 11 and 12.\""
+```

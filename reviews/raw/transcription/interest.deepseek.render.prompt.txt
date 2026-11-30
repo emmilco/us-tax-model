@@ -1,0 +1,159 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: interest
+Title: Schedule B — interest payer entries
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- amount helper "Taxable interest from this payer, including Treasury interest; exclude tax-exempt interest" (NonNegDollars): Input — Taxable interest from this payer, including Treasury interest; exclude tax-exempt interest
+- penalty helper "Early withdrawal penalty charged by this payer (Form 1099-INT box 2, or the penalty shown on Form 1099-OID)" (NonNegDollars): Input — Penalty on early withdrawal of savings this payer charged you (box 2 of Form 1099-INT, or the early withdrawal penalty shown on Form 1099-OID); zero if none. Do not subtract it from the interest.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040sb (TY2025; printed April 23, 2025) page 1 of 3, in reading order =====
+2025
+Instructions for Schedule B (Form 1040)
+Interest and Ordinary Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleB.
+General Instructions
+Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends. • You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID. • You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium. • You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989. • You received interest or ordinary dividends as a nominee. • You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+You can list more than one payer on each entry
+space for lines 1 and 5, but be sure to clearly
+TIP
+show the amount paid next to each payer’s name. Add the separate amounts paid by the payers listed on an entry space and enter the total in the “Amount” column. If you still need more space, attach separate statements using the same format as lines 1 and 5, but show your totals on Schedule B. Put your name and social security number (SSN) on the statements and attach them at the end of your return.
+Specific Instructions
+Interest and Ordinary Dividends
+Part I. Interest
+Line 1. Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income. List each payer’s name and the amount. Don't report on line 1 any tax-exempt interest. See Tax-exempt interest, later, for more information. For more information on stated interest, original issue discount (OID), market discount, contingent payment debt instruments, and premium, see Pub. 550 and Pub. 1212.
+The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.
+!
+CAUTION
+Seller-financed mortgages. If you sold your home or other property and the buyer used the property as a personal residence, list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer’s name, address, and SSN. You must also let the buyer know your SSN. If you don't show the buyer’s name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty. If you or the buyer do not have an SSN, use the appropriate TIN for the filer or recipient of Form 1098. For more information, see General Instructions for Certain Information Returns (2025). Nominees. If you received a Form 1099-INT that includes interest you received as a nominee (that is, in your name, but the interest actually belongs to someone else), report the total on line 1. Do this even if you later distributed some or all of this income to others. Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter “Nominee Distribution” and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.
+Instructions for Schedule B (Form 1040) (2025) Catalog Number 70541Y
+Apr 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 2 of 3, in reading order =====
+If you received interest as a nominee, you must
+give the actual owner a Form 1099-INT (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-INT with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Forms 1099-INT and 1099-OID.
+Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller, this interest is taxable to the seller. If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees to see how to report the accrued interest. But identify the amount to be subtracted as “Accrued Interest.” Original issue discount (OID). If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees to see how to report the OID. But identify the amount to be subtracted as “OID Adjustment.” However, if the payer reported to you a net amount of OID on the bond reflecting the offset of the gross amount of OID by any acquisition premium, no reduction of the amount of OID income reported to you by the payer is permitted on Schedule B for the bond. Amortizable bond premium. If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees to see how to report the interest. But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond. Tax-exempt interest. If you received any tax-exempt interest (including any tax-exempt OID), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium. Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV. If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251. See the Instructions for Form 6251 at IRS.gov/Form6251 for details.
+Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses for yourself, your spouse, or your dependents, you may be able to exclude part or all of the interest on those bonds. See Form 8815 at IRS.gov/ Form8815 for details.
+Part II. Ordinary Dividends
+You may have to file Form 5471 if, in 2025, you
+were an officer or director of a foreign corporation.
+TIP
+You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation’s stock, or (b) combined voting power of all classes of a foreign corporation’s stock with voting rights. For details, see Form 5471 and its instructions at IRS.gov/ Form5471.
+Line 5. Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements. Nominees. If you received a Form 1099-DIV that includes ordinary dividends you received as a nominee (that is, in your name, but the ordinary dividends actually belong to someone else), report the total on line 5. Do this even if you later distributed some or all of this income to others. Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter “Nominee Distribution” and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.
+If you received dividends as a nominee, you must
+give the actual owner a Form 1099-DIV (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-DIV with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Form 1099-DIV.
+Part III. Foreign Accounts and Trusts
+Regardless of whether you are required to file
+FinCEN Form 114 (FBAR), you may be required to
+TIP
+file Form 8938, Statement of Specified Foreign Financial Assets, with your income tax return. Failure to file Form 8938 may result in penalties and extension of the statute of limitations. See IRS.gov/Form8938 for more information.
+Line 7a—Question 1. Check the “Yes” box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. See the definitions that follow. Check the “Yes” box even if you aren't required to file FinCEN Form 114. Financial account. A financial account includes, but isn't limited to, a securities, brokerage, savings, demand, checking, deposit, time deposit, or other account maintained with a financial institution (or other person performing the services of a financial institution). A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund (that is, a fund that is available to the general
+2
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 3 of 3, in reading order =====
+public with a regular net asset value determination and regular redemptions). Financial account located in a foreign country. A financial account is located in a foreign country if the account is physically located outside of the United States. For example, an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account. An account maintained with a branch of a foreign bank that is physically located in the United States isn't a foreign financial account. Signature authority. “Signature authority” is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets held in a foreign financial account by direct communication (whether in writing or otherwise) to the bank or other financial institution that maintains the financial account. See the FinCEN Form 114 instructions for exceptions. Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a. Other definitions. For definitions of “financial interest,” “United States,” and other relevant terms, see the instructions for FinCEN Form 114.
+Line 7a—Question 2. See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form. Check the “Yes” box if you are required to file the form. Check the “No” box if you aren't required to file the form. If you checked the “Yes” box to Question 2 on line 7a, you must electronically file FinCEN Form 114 with Treasury's Financial Crimes Enforcement Network. A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds
+$10,000 at any time during 2025. Do not attach FinCEN Form 114 to your tax return. For the due date and more information about FinCEN Form 114, see FINCEN.gov.
+If you are required to file FinCEN Form 114 but don't properly do so, you may have to pay a civil penalty up to $10,000. A person who willfully fails to report an account or provide account identifying information may be subject to a civil penalty equal to the greater of $100,000 or 50% of the balance in the account at the time of the violation. Willful violations may also be subject to criminal penalties.
+!
+CAUTION
+Line 7b. If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b. Attach a separate statement if you need more space.
+Line 8. If you received a distribution from a foreign trust, you must provide additional information. For this purpose, a loan of cash or marketable securities is generally considered to be a distribution. See the Instructions for Form 3520 at IRS.gov/Form3520 for details. If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520. Don't attach Form 3520 to Form 1040 or Form 1040-SR. Instead, file it at the address shown in its instructions. If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A. Form 3520-A is due on March 16, 2026, for a calendar year trust. See the Instructions for Form 3520-A at IRS.gov/ Form3520A for details.
+3
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 95 of 126, in reading order =====
+Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction. Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction.
+For more details, see Instructions for Form 7206.
+If you qualify to take the deduction, use the Self-Employed Health Insurance Deduction Worksheet to figure the amount you can deduct. Exceptions. Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction. Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.
+Line 18
+Penalty on Early Withdrawal of Savings
+The Form 1099-INT or Form 1099-OID you received will show the amount of any penalty you were charged.
+Lines 19a, 19b, and 19c
+Alimony Paid
+Line 19a
+If you made payments to or for your spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018, you may be able to take this deduction. You can’t take a deduction for alimony payments you made to or for your spouse if you
+entered into your divorce or separation agreement after December 31, 2018, or if you entered into the agreement on or before December 31, 2018, and the agreement was changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income. Use Tax Topic 452 or see Pub. 504.
+Line 19c
+On line 19c, enter the month and year of your original divorce or separation agreement that relates to this deduction for alimony paid.
+Line 20
+IRA Deduction
+If you made any nondeductible
+contributions to a traditional
+TIP
+individual retirement arrangement (IRA) for 2025, you must report them on Form 8606.
+You are entitled to a deduction
+for your contribution to a tradi-
+TIP
+tional IRA regardless of age.
+If you made contributions to a traditional IRA for 2025, you may be able to take an IRA deduction. But you, or your spouse if filing a joint return, must have had earned income to do so. For IRA purposes, earned income includes alimony and separate maintenance payments reported on Schedule 1, line 2a. If you were a member of the U.S. Armed Forces, earned income includes any nontaxable combat pay you received. If you were self-employed, earned income is generally your net earnings from self-employment if your personal services were a material income-producing factor. For more details, see Pub. 590-A. A statement should be sent to you by June 1, 2026, that shows all contributions to your traditional IRA for 2025.
+Use the IRA Deduction Worksheet to figure the amount, if any, of your IRA deduction. But read the following list before you fill in the worksheet. 1. You can’t deduct contributions to a Roth IRA. But you may be able to take the retirement savings contributions credit (saver’s credit). See the instructions for Schedule 3, line 4.
+2. If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don’t use the IRA Deduction Worksheet in these instructions. Instead, see Pub. 590-A to figure the amount, if any, of your IRA deduction. 3. You can’t deduct elective deferrals to a 401(k) plan, 403(b) plan, section 457 plan, SIMPLE IRA plan, or the federal Thrift Savings Plan. Except for designated Roth contributions, these amounts aren’t included as income in box 1 of your Form W-2. 4. If you made contributions to your IRA in 2025 that you deducted for 2024, don’t include them in the worksheet. 5. If you received income from a nonqualified deferred compensation plan or nongovernmental section 457 plan that is included in box 1 of your Form W-2, or in box 1 of Form 1099-NEC, don’t include that income on line 8 of the worksheet. The income should be shown in (a) box 11 of your Form W-2, (b) box 12 of your Form W-2 with code Z, or (c) box 15 of Form 1099-MISC. If it isn’t, contact your employer or the payer for the amount of the income. 6. You must file a joint return to deduct contributions to your spouse’s IRA. Enter the total IRA deduction for you and your spouse on line 20. 7. Don’t include rollover contributions in figuring your deduction. Instead, see the instructions for Form 1040 or 1040-SR, lines 4a and 4b. 8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA. 9. Don’t include any repayments of qualified reservist distributions. You can’t deduct them. For information on how to report these repayments, see Qualified reservist repayments in Pub. 590-A. 10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.
+Were You Covered by a Retirement Plan? If you were covered by a retirement plan (qualified pension,
+95
+
+
+===== f1099int (January 2024 (continuous-use form)) page 5 of 7, in reading order =====
+Instructions for Recipient
+The information provided may be different for covered and noncovered securities. For a description of covered securities, see the Instructions for Form 8949. For a taxable covered security acquired at a premium, unless you notified the payer in writing in accordance with Regulations section 1.6045-1(n)(5) that you did not want to amortize the premium under section 171, or for a tax-exempt covered security acquired at a premium, your payer must generally report either (1) a net amount of interest that reflects the offset of the amount of interest paid to you by the amount of premium amortization allocable to the payment(s), or (2) a gross amount for both the interest paid to you and the premium amortization allocable to the payment(s). If you did notify your payer that you did not want to amortize the premium on a taxable covered security, then your payer will only report the gross amount of interest paid to you. For a noncovered security acquired at a premium, your payer is only required to report the gross amount of interest paid to you. Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (social security number (SSN), individual taxpayer identification number (ITIN), adoption taxpayer identification number (ATIN), or employer identification number (EIN)). However, the issuer has reported your complete TIN to the IRS. FATCA filing requirement. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its chapter 4 account reporting requirement. You may also have a filing requirement. See the Instructions for Form 8938. Account number. May show an account or other unique number the payer assigned to distinguish your account. Payer’s Routing Transit Number (RTN). A payer may include the RTN to identify the bank or financial institution where your account is held. Box 1. Shows taxable interest paid to you during the calendar year by the payer. This does not include interest shown in box 3. May also show the total amount of the credits from clean renewable energy bonds, new clean renewable energy bonds, qualified energy conservation bonds, qualified zone academy bonds, qualified school construction bonds, and build America bonds that must be included in your interest income. These amounts were treated as paid to you during the calendar year on the credit allowance dates (March 15, June 15, September 15, and December 15). For more information, see Form 8912. See the instructions above for a taxable covered security acquired at a premium. Box 2. Shows interest or principal forfeited because of early withdrawal of time savings. You may deduct this amount to figure your adjusted gross income on your income tax return. See the Instructions for Form 1040 to see where to take the deduction.
+Box 3. Shows interest on U.S. Savings Bonds, Treasury bills, Treasury bonds, and Treasury notes. This may or may not all be taxable. See Pub. 550. This interest is exempt from state and local income taxes. This interest is not included in box 1. See the instructions above for a taxable covered security acquired at a premium. Box 4. Shows backup withholding. Generally, a payer must backup withhold if you did not furnish your TIN or you did not furnish the correct TIN to the payer. See Form W-9. Include this amount on your income tax return as tax withheld. Box 5. Any amount shown is your share of investment expenses of a singleclass REMIC. This amount is included in box 1. Note: This amount is not deductible. Box 6. Shows foreign tax paid. You may be able to claim this tax as a deduction or a credit on your Form 1040 or 1040-SR. See your tax return instructions. Box 7. Shows the country or U.S. territory to which the foreign tax was paid. Box 8. Shows tax-exempt interest paid to you during the calendar year by the payer. See how to report this amount in the Instructions for Form 1040. This amount may be subject to backup withholding. See Box 4 above. See the instructions above for a tax-exempt covered security acquired at a premium. Box 9. Shows tax-exempt interest subject to the alternative minimum tax. This amount is included in box 8. See the Instructions for Form 6251. See the instructions above for a tax-exempt covered security acquired at a premium. Box 10. For a taxable or tax-exempt covered security, if you made an election under section 1278(b) to include market discount in income as it accrues and you notified your payer of the election in writing in accordance with Regulations section 1.6045-1(n)(5), shows the market discount that accrued on the debt instrument during the year while held by you, unless it was reported on Form 1099-OID. For a taxable or tax-exempt covered security acquired on or after January 1, 2015, accrued market discount will be calculated on a constant yield basis unless you notified your payer in writing in accordance with Regulations section 1.6045-1(n)(5) that you did not want to make a constant yield election for market discount under section 1276(b). Report the accrued market discount on your income tax return as directed in the Instructions for Form 1040. Market discount on a tax-exempt security is includible in taxable income as interest income.
+(Continued on the back of Copy 2.)
+

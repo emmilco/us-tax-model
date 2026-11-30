@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The corporation has a 52-53 week tax year that ends within a few days of December 31. For example, it begins 12/29/2024 and ends 1/3/2026, or it ends 12/27/2025."
+    irs_text: "i1120ssk p. 6: \"If you file your tax return on a calendar-year basis, but the corporation files a return for a fiscal year, report the amounts on your tax return for the year in which the corporation's fiscal year ends.\""
+    why: "A filer may see a year that is essentially 2025 as \"the calendar year 2025\" and answer NO. A year that ends in early January 2026 belongs on the 2026 return, so the tool would wrongly report it for 2025. Other filers would treat the same dates as a fiscal year and answer YES."
+  - kind: "UNCLEAR"
+    situation: "The Schedule K-1 covers a short tax year inside 2025, such as 1/1/2025–9/30/2025 for a final return or a terminated S election, with dates filled in at the top."
+    irs_text: "i1120ssk p. 6: \"report the amounts on your tax return for the year in which the corporation's fiscal year ends\"; i7203 p. 1: \"The basis of your stock is generally figured at the end of the corporation's tax year.\""
+    why: "The label \"not calendar 2025\" and the help (\"fills in its beginning and ending dates at the top\") suggest YES. The parenthetical \"(a fiscal year)\" suggests NO, because a short year ending in 2025 is reported on the 2025 return just like a calendar year. Filers will split, and some will refuse a K-1 that the fiscal-year rule cited for the refusal does not reach."
+```

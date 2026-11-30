@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 10 shows a code (for example D, I, M, N or O, or A with a REMIC or other portfolio statement) with \"STMT\" in the dollar space instead of a number, and the filer answers NO because the question asks only whether box 10 shows an amount."
+    irs_text: "i1120ssk p. 6: \"For those informational items that can't be reported as a single dollar amount, the corporation will enter an asterisk in the left column and enter \"STMT\" in the dollar amount entry space\"; p. 9, Code O: \"The corporation should also give you (a) the name of the corporation that issued the QSB stock, (b) your share of the corporation's adjusted basis and sales price of the QSB stock, and (c) the dates...\""
+    why: "The screen heading says \"amount or STMT\", but the question under the box asks only \"Does box 10 ... show an amount?\", so a filer whose box 10 shows only STMT can truthfully answer NO. The tool then ignores items that must be reported on Form 8949, Schedule D, Form 4797 or Schedule E line 38, or that must be recaptured."
+```

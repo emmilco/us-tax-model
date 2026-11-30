@@ -1,0 +1,113 @@
+```yaml
+lines:
+  - id: household.mfs
+    printed: "(helper)"
+    label: "Married filing separately: you are married at the end of 2025 and file a separate return"
+    type: Bool
+    expr:
+      op: test
+      eq: [f1040.status, {const: "mfs"}]
+  - id: household.mfs_apart_all_year
+    printed: "(helper)"
+    label: "Married filing separately and you lived apart from your spouse for all of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.mfs, {const: true}]}
+        - {op: test, eq: [household.mfs_living, {const: "apart_all_year"}]}
+  - id: household.mfs_apart_last6
+    printed: "(helper)"
+    label: "Married filing separately and you lived apart from your spouse for the last 6 months of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.mfs, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.mfs_living, {const: "apart_last6"}]}
+            - {op: test, eq: [household.mfs_living, {const: "apart_all_year"}]}
+    note: "Open: whether this interface means only the enum value apart_last6 (lived together only before July 1) or the IRS condition 'lived apart from your spouse for the last 6 months of 2025'. Chose the IRS condition, which a filer who lived apart all year also meets, so both apart_last6 and apart_all_year count."
+  - id: household.mfs_community_property
+    printed: "(helper)"
+    label: "Married filing separately and you lived in a community property state in 2025 (different rules apply; see Pub. 555)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.mfs, {const: true}]}
+        - {op: test, eq: [household.community_property, {const: true}]}
+    note: "Read from 'If you are married and file a separate return ... Different rules apply to people in community property states; see Pub. 555.' The registered domestic partner rule (household.rdp) is not tied to MFS status and is not included."
+  - id: household.h_single_conflict
+    printed: "(helper)"
+    label: "Single checked, but you were married on December 31, 2025, or your spouse died in 2025 (considered married for the whole year)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "single"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.married_dec31, {const: true}]}
+            - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+  - id: household.h_mfj_conflict
+    printed: "(helper)"
+    label: "Married filing jointly checked, but you were not married at the end of 2025 and your spouse did not die in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+        - {op: test, eq: [household.spouse_died_this_year, {const: false}]}
+  - id: household.h_mfs_conflict
+    printed: "(helper)"
+    label: "Married filing separately checked, but you were not married at the end of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.mfs, {const: true}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+    note: "Follows the Form 1040 instruction 'Check the Married filing separately box ... if you are married at the end of 2025'. Pub. 501 treats a filer whose spouse died in 2025 as married for the whole year, but no supplied input is asked of an MFS filer about a spouse's death, so that case is not excepted here."
+  - id: household.h_hoh_conflict
+    printed: "(helper)"
+    label: "Head of household checked, but you are not unmarried or considered unmarried, or you did not pay over half the cost of keeping up your home"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.home_cost, {const: false}]}
+            - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [household.married_dec31, {const: true}]}
+                - {op: test, eq: [household.considered_unmarried, {const: false}]}
+    note: "Both Test 1 and Test 2 require paying over half the cost of keeping up a home. household.home_cost asks about 'your home', so it is used for both tests. The qualifying-person part of Tests 1 and 2 is evaluated per dependent elsewhere and is not checked here."
+  - id: household.h_qss_conflict
+    printed: "(helper)"
+    label: "Qualifying surviving spouse checked, but not all five tests apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "qss"}]}
+        - {op: test, eq: [household.qss_eligible, {const: false}]}
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "The filing status checked conflicts with your answers about marital status and household"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [household.h_single_conflict, {const: true}]}
+        - {op: test, eq: [household.h_mfj_conflict, {const: true}]}
+        - {op: test, eq: [household.h_mfs_conflict, {const: true}]}
+        - {op: test, eq: [household.h_hoh_conflict, {const: true}]}
+        - {op: test, eq: [household.h_qss_conflict, {const: true}]}
+    note: "Open: the pages do not define this interface. Read it as the checked filing status (f1040.status) being inconsistent with the Form 1040 and Pub. 501 filing-status conditions, as far as the supplied household inputs can test them."
+```

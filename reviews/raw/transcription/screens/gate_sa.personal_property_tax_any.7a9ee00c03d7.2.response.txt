@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid only U.S. territory personal property tax that belongs to income excluded from the return. The help says territory tax counts, so they answer yes, but line 5c gets nothing."
+    irs_text: "i1040sca p. 3: \"However, don't include any U.S. territory taxes you paid that are allocable to excluded income.\""
+    why: "The gate holds, but this tax cannot go on line 5c. That costs only extra questions."
+  - kind: "WIDE"
+    situation: "A filer paid a yearly value-based car tax in 2025, but the tax was assessed for 2026 (a prepayment). They answer yes, but nothing is deductible for 2025."
+    irs_text: "i1040sca p. 7: \"Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025.\""
+    why: "The gate question does not ask about the assessment date, so it says yes when line 5c is zero. The gated amount question handles this."

@@ -1,0 +1,37 @@
+```yaml
+lines:
+  - id: ssb.h_zero
+    printed: "(helper)"
+    label: "Zero, used where no social security or railroad retirement benefits were received"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: ssb.line1
+    printed: "1"
+    label: "Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099. Also enter this amount on Form 1040 or 1040-SR, line 6a"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.any, {const: true}]}
+          then: ssb.benefits
+        - guard: {op: test, eq: [ssb.any, {const: false}]}
+          then: ssb.h_zero
+    refuses: [ssb.terror_disability, ssb.ira_covered]
+    note: "Line 1 is gated by ssb.any, so a return with no Form SSA-1099 or RRB-1099 gives zero and does not ask for box 5. The line refuses ssb.terror_disability because the instructions exclude those disability payments from income and box 5 would include them. It refuses ssb.ira_covered because the Exception sends that filer to the worksheets in Pub. 590-A instead of this worksheet. The repayments-exceed-benefits Exception (ssb.repaid_more) is not encoded on lines 1 and 2. Its effect, that none of the benefits are taxable, belongs to the result lines reviewed separately."
+  - id: ssb.line2
+    printed: "2"
+    label: "Multiply line 1 by 50% (0.50)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line1, rate: {param: ssb.half}}
+  - id: ssb.lump_sum
+    printed: "(helper)"
+    label: "Form 1040 line 6c: check the box if you elect to use the lump-sum election method for your benefits"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ssb.any, {const: true}]}
+        - {op: test, eq: [ssb.prior_year_pay, {const: true}]}
+        - {op: test, eq: [ssb.lump_elect, {const: true}]}
+    note: "The text says to check line 6c if you elect the lump-sum election method. That method is available only where the benefits include a lump-sum payment for an earlier year. This line is true when benefits were received, they include a payment for an earlier year (ssb.prior_year_pay), and the filer elects the method (ssb.lump_elect). The instructions also say the method applies 'if any of your benefits are taxable'. That condition depends on line 18, which is out of this slice, so it is not tested here. The election computation itself (Pub. 915) is not given in the supplied text."
+```

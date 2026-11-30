@@ -6,7 +6,7 @@ Adjudication of the review logs of royalty (new form of the coverage expansion, 
 
 Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x1-sche (uncommitted). Whole-form reviews of a new form; rulings /tmp/xrev-new/royalty.tr.json, applied with rule.py; full text in the log and sidecar.
 
-Evidence: .transcription/triage/2025/royalty.json (8 inputs; generated returns hold no royalty entry); forms/2025/royalty.yaml.
+Evidence: reviews/raw/transcription/triage/2025/royalty.json (8 inputs; generated returns hold no royalty entry); forms/2025/royalty.yaml.
 
 | family | kind | line | class | reason |
 | --- | --- | --- | --- | --- |

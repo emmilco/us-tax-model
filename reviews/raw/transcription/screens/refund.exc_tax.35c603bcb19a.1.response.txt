@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Filer made the last payment of 2024 estimated state or local income tax in 2025, and none of the question's four listed conditions applies."
+    irs_text: "i1040gi p. 89, Exception item 5: 'You made your last payment of 2024 estimated state or local income tax in 2025.'"
+    why: "The question does not ask about the timing of the 2024 estimated tax payment, so a truthful filer can answer NO; the IRS says to use Pub. 525 Worksheet 2 in that case, but the tool computes the simplified Form 1040 worksheet amount."
+  - kind: "WIDE"
+    situation: "Filer owed alternative minimum tax on the 2024 federal return but received no 2025 state or local income tax refund and had no itemized deduction recovery."
+    irs_text: "p525 p. 24: 'If you recover any itemized deduction that you claimed in an earlier year...' and item 6: 'You owed AMT in 2024.'"
+    why: "The question's bullet 'you owed alternative minimum tax' makes the filer answer YES even with no recovery; Pub. 525's refiguring rule applies to a recovery, and with no refund or recovery the tool correctly computes zero."

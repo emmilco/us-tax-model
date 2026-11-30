@@ -1,0 +1,13 @@
+lines:
+  - key: "8"
+    status: MATCH
+    reason: "The IRS line 8 asks for wages, salaries, tips, etc. (generally W-2 box 1) and alimony from Schedule 1, line 2a. The restatement adds W-2 box 1, the other wage lines 1b, 1c and 1g, and Schedule 1 line 2a. It omits nontaxable combat pay and the nonqualified deferred compensation exclusion, but the ira.combat_gate and ira.special_gate refusals name both, so the line is right within the supported cases."
+  - key: "10"
+    status: MATCH
+    reason: "The worksheet says \"Add lines 8 and 9\", which is what the restatement does."
+  - key: "12a"
+    status: MATCH
+    reason: "The worksheet says \"On line 12a, enter the smallest of line 7a, 10, or 11a.\" The taxpayer's person.ira_deduction is the smaller of (the smaller of line 7 and line 10) and line 11, which is the same value. It is zero when the person made no traditional contributions, which agrees with line 11 being zero."
+  - key: "12b"
+    status: MATCH
+    reason: "The worksheet says \"On line 12b, enter the smallest of line 7b, 10, or 11b.\" The restatement takes the spouse's person.ira_deduction, which is the minimum of the spouse's line 7, line 10 and the spouse's line 11."

@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "4g"
+    status: MATCH
+    reason: "It matches 'Enter the amount from lines 4b and 4e that you elect to include in investment income' and the line 4g timing rules (timely filed return including extensions, or an amended return within 6 months citing section 301.9100-2). The 'don't enter more than the sum of lines 4b and 4e' limit is enforced by the bad_election refusal."
+  - key: "4h"
+    status: MATCH
+    reason: "It matches 'Investment income. Add lines 4c, 4f, and 4g'. The election helper passes through line 4g when an amount is entered and zero otherwise, which is the same value. Refusals only narrow the line to the supported default allocation and name what is excluded."
+  - key: "8"
+    status: MATCH
+    reason: "It matches 'Enter the smaller of line 3 or line 6'. When the form is not used, there is no line 1 interest and no 2024 carryforward, so line 3 is 0 and the smaller amount is $0, the same value. The royalty, trade-or-business and Form 6198 cases in the line 8 instructions are excluded by the unsupported refusal."
+```

@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "1(c)"
+    status: MATCH
+    reason: "The instructions give each choice: the SSN/ITIN or EIN, \"Tax-Exempt\" for a tax-exempt organization, \"LAFCP\" for a foreign provider abroad without a U.S. TIN, and \"See Attached Statement\" with an attached statement when the provider didn't give the information. For employer-furnished care they say to enter \"See W-2\" in column (b), \"leave column (c) blank\" and \"enter -0- in column (e)\"."
+  - key: "1(d)"
+    status: MATCH
+    reason: "Column (d) asks \"whether or not the care provider listed in column (a) was your household employee during the year.\" The restatement's guidance repeats the control test and the nanny/daycare example from the instructions."
+  - key: "1(e)"
+    status: MATCH
+    reason: "Column (e) says \"Enter the total amount you actually paid in 2025 to the care provider,\" to \"include amounts your employer paid to a third party on your behalf,\" that \"It doesn't matter when the expenses were incurred,\" and \"Don't reduce this amount by any reimbursement.\" The Columns (a) and (b) instructions say to \"enter -0- in column (e)\" when the employer furnished the care."
+```

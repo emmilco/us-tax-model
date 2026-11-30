@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner's trade or business activity reports only deductions, losses or credits on the K-1 (for example in box 12, 13 or 15), so box 1 is blank or zero, and the partner meets only test 6."
+    irs_text: "i1065sk1 p. 9: \"Income (loss), deductions, and credits from an activity are nonpassive if you determine that: • You materially participated in a trade or business activity of the partnership\""
+    why: "Material participation, including test 6, sets the passive or nonpassive character of every item from the activity, not only box 1. A gate that needs a box 1 amount skips the test 6 question when other items still depend on it."
+  - kind: "NARROW"
+    situation: "The partnership has several activities listed on an attached statement, and the box 1 net is zero even though one activity has ordinary income or loss and meets test 6."
+    irs_text: "i1065sk1 p. 9: \"You must determine if you materially participated (a) in each trade or business activity held through the partnership\" and \"it'll attach a statement ... that ... specifies the income (loss), deductions, and credits from each activity\""
+    why: "The test applies to each activity separately, so the box 1 total can be zero while one activity's amount turns on test 6. The box 1 condition then never reaches the question."
+  - kind: "NARROW"
+    situation: "A limited partner meets test 2 or test 3 but not test 1 or 5, and the activity is a personal service activity in which they materially participated for 3 earlier years."
+    irs_text: "i1065sk1 p. 9: \"If you're a limited partner, you must meet item 1, 5, or 6 above to qualify as having materially participated.\""
+    why: "Tests 2 and 3 do not count for limited partners. If the computed condition treats a met test 2 or 3 as ending the inquiry, test 6 is never asked even though it alone decides material participation for this filer."
+```

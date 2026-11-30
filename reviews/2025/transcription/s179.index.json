@@ -81,14 +81,14 @@
    "key": "10",
    "record": "406f68bdff146d72a8ba43962c2a6a0d0be15ff6ef35e99b6d56d4961564b64a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i4562 p. 5, Line 10: \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer whose business existed before 2025 (scope.business_before), the reply reads it directly. executable triage (.transcription/triage/2025/s179.json, executable-triage-v2): 2,069 of 2,560 agree; 459 candidate-unknown (14 completed), 1 candidate-shows-skipped (the line's display, s179.show10), 2 project-unknown, 29 project-refuses; no value difference. Project stands.",
+   "ruling": "Ruling: representation; i4562 p. 5, Line 10: \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer whose business existed before 2025 (scope.business_before), the reply reads it directly. executable triage (reviews/raw/transcription/triage/2025/s179.json, executable-triage-v2): 2,069 of 2,560 agree; 459 candidate-unknown (14 completed), 1 candidate-shows-skipped (the line's display, s179.show10), 2 project-unknown, 29 project-refuses; no value difference. Project stands.",
    "subject_key": "3e160ff8b6d958caa040825b41b4964bf4a61d276dc16b77d397e815aecaa174"
   },
   {
    "key": "11",
    "record": "406f68bdff146d72a8ba43962c2a6a0d0be15ff6ef35e99b6d56d4961564b64a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i4562 p. 5, Line 11, and p946 p. 19, Taxable income, \"Interest from working capital of your trade or business\". Both take the smaller of line 5 and the business income (wages, the businesses' net income without the section 179 deduction, and working-capital interest), floored at zero. The project asks the working-capital interest only where it can change line 12 (lines 9 and 10 above zero, the other income under line 5, and taxable interest on Form 1040 line 2b); the reply reads s179.wc_interest on every return. executable triage (.transcription/triage/2025/s179.json, executable-triage-v2): 1,929 of 2,560 agree; 623 candidate-unknown (25 completed), 8 project-refuses; no value difference. Project stands.",
+   "ruling": "Ruling: representation; i4562 p. 5, Line 11, and p946 p. 19, Taxable income, \"Interest from working capital of your trade or business\". Both take the smaller of line 5 and the business income (wages, the businesses' net income without the section 179 deduction, and working-capital interest), floored at zero. The project asks the working-capital interest only where it can change line 12 (lines 9 and 10 above zero, the other income under line 5, and taxable interest on Form 1040 line 2b); the reply reads s179.wc_interest on every return. executable triage (reviews/raw/transcription/triage/2025/s179.json, executable-triage-v2): 1,929 of 2,560 agree; 623 candidate-unknown (25 completed), 8 project-refuses; no value difference. Project stands.",
    "subject_key": "8a78b096462250d000738cc5e78d2c02f1925e24729188e5796eab2cdc019c34"
   },
   {

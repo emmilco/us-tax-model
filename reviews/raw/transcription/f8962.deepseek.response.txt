@@ -1,0 +1,719 @@
+lines:
+  - id: f8962.line1
+    printed: "1"
+    label: "Tax family size. Enter your tax family size. See instructions"
+    type: Count
+    expr: {op: copy, from: household.persons}
+  - id: f8962.line2a
+    printed: "2a"
+    label: "Modified AGI. Enter your modified AGI. See instructions"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line11a, f1040.tax_exempt_interest, f8962.ws1_ss]}
+    note: "Worksheet 1-1 line 3 (Form 2555 amounts) is not available in the supplied interface; omitted rather than guessed."
+  - id: f8962.line2b
+    printed: "2b"
+    label: "Enter the total of your dependents’ modified AGI. See instructions"
+    type: Dollars
+    expr: {op: sum_over, collection: dependent, field: dependent.ptc_magi_counted}
+  - id: f8962.line3
+    printed: "3"
+    label: "Household income. Add the amounts on lines 2a and 2b. See instructions"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line3_sum, take: {const: 0}}
+  - id: f8962.line4
+    printed: "4"
+    label: "Federal poverty line. Enter the federal poverty line amount from Table 1-1, 1-2, or 1-3. See instructions. Check the appropriate box for the federal poverty table used."
+    type: NonNegDollars
+    expr: {op: keyed_lookup, table: ptc_poverty_line, keys: [f8962.fpl_table, f8962.line1]}
+  - id: f8962.line5
+    printed: "5"
+    label: "Household income as a percentage of federal poverty line (see instructions)"
+    type: Count
+    expr: {op: percent_floor, part: f8962.line3, whole: f8962.line4, cap: 400}
+  - id: f8962.line7
+    printed: "7"
+    label: "Applicable figure. Using your line 5 percentage, locate your “applicable figure” on the table in the instructions"
+    type: Rate
+    expr: {op: keyed_lookup, table: ptc_applicable_figure, keys: [f8962.line5]}
+  - id: f8962.line8a
+    printed: "8a"
+    label: "Annual contribution amount. Multiply line 3 by line 7. Round to nearest whole dollar amount"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8962.line3, rate: f8962.line7, unit: 100}
+  - id: f8962.line8b
+    printed: "8b"
+    label: "Monthly contribution amount. Divide line 8a by 12. Round to nearest whole dollar amount"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8962.line8a, rate: {param: ptc.twelfth}, unit: 100}
+  - id: f8962.line9
+    printed: "9"
+    label: "Are you allocating policy amounts with another taxpayer or do you want to use the alternative calculation for year of marriage? See instructions."
+    type: Bool
+    expr: {op: test, any: [{op: test, eq: [f8962.alloc, {const: true}]}, {op: test, eq: [f8962.married_in_2025, {const: true}]}]}
+    refuses: [f8962.alloc]
+    note: "Allocation under Part IV is outside this tool; f8962.alloc refuses. The alternative calculation for year of marriage is reflected only by line 9 and line 26's zeroing, not by Part V."
+  - id: f8962.line10
+    printed: "10"
+    label: "See the instructions to determine if you can use line 11 or must complete lines 12 through 23."
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [f8962.any, {const: true}]}, {op: test, eq: [f8962.uniform_forms, f8962.forms]}, {op: test, eq: [f8962.line9, {const: false}]}]}
+    shown_when: f8962.line10_shown
+  - id: f8962.line11a
+    printed: "11(a)"
+    label: "Annual Totals — (a) Annual enrollment premiums (Form(s) 1095-A, line 33A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.line33a, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.line10
+  - id: f8962.line11b
+    printed: "11(b)"
+    label: "Annual Totals — (b) Annual applicable SLCSP premium (Form(s) 1095-A, line 33B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.line33b, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.line10
+  - id: f8962.line11c
+    printed: "11(c)"
+    label: "Annual Totals — (c) Annual contribution amount (line 8a)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8a}
+    shown_when: f8962.line10
+  - id: f8962.line11d
+    printed: "11(d)"
+    label: "Annual Totals — (d) Annual maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line11b, take: f8962.line11c}
+    shown_when: f8962.line10
+  - id: f8962.line11e
+    printed: "11(e)"
+    label: "Annual Totals — (e) Annual PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line11a, f8962.line11d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.line10
+  - id: f8962.line11f
+    printed: "11(f)"
+    label: "Annual Totals — (f) Annual advance payment of PTC (Form(s) 1095-A, line 33C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.line33c, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.line10
+  - id: f8962.line12a
+    printed: "12(a)"
+    label: "January — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jan, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line12b
+    printed: "12(b)"
+    label: "January — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jan, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line12c
+    printed: "12(c)"
+    label: "January — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line12d
+    printed: "12(d)"
+    label: "January — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line12b, take: f8962.line12c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line12e
+    printed: "12(e)"
+    label: "January — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line12a, f8962.line12d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line12f
+    printed: "12(f)"
+    label: "January — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_jan, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line13a
+    printed: "13(a)"
+    label: "February — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_feb, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line13b
+    printed: "13(b)"
+    label: "February — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_feb, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line13c
+    printed: "13(c)"
+    label: "February — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line13d
+    printed: "13(d)"
+    label: "February — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line13b, take: f8962.line13c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line13e
+    printed: "13(e)"
+    label: "February — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line13a, f8962.line13d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line13f
+    printed: "13(f)"
+    label: "February — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_feb, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line14a
+    printed: "14(a)"
+    label: "March — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_mar, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line14b
+    printed: "14(b)"
+    label: "March — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_mar, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line14c
+    printed: "14(c)"
+    label: "March — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line14d
+    printed: "14(d)"
+    label: "March — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line14b, take: f8962.line14c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line14e
+    printed: "14(e)"
+    label: "March — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line14a, f8962.line14d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line14f
+    printed: "14(f)"
+    label: "March — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_mar, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line15a
+    printed: "15(a)"
+    label: "April — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_apr, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line15b
+    printed: "15(b)"
+    label: "April — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_apr, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line15c
+    printed: "15(c)"
+    label: "April — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line15d
+    printed: "15(d)"
+    label: "April — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line15b, take: f8962.line15c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line15e
+    printed: "15(e)"
+    label: "April — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line15a, f8962.line15d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line15f
+    printed: "15(f)"
+    label: "April — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_apr, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line16a
+    printed: "16(a)"
+    label: "May — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_may, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line16b
+    printed: "16(b)"
+    label: "May — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_may, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line16c
+    printed: "16(c)"
+    label: "May — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line16d
+    printed: "16(d)"
+    label: "May — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line16b, take: f8962.line16c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line16e
+    printed: "16(e)"
+    label: "May — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line16a, f8962.line16d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line16f
+    printed: "16(f)"
+    label: "May — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_may, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line17a
+    printed: "17(a)"
+    label: "June — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jun, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line17b
+    printed: "17(b)"
+    label: "June — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jun, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line17c
+    printed: "17(c)"
+    label: "June — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line17d
+    printed: "17(d)"
+    label: "June — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line17b, take: f8962.line17c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line17e
+    printed: "17(e)"
+    label: "June — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line17a, f8962.line17d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line17f
+    printed: "17(f)"
+    label: "June — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_jun, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line18a
+    printed: "18(a)"
+    label: "July — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_jul, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line18b
+    printed: "18(b)"
+    label: "July — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_jul, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line18c
+    printed: "18(c)"
+    label: "July — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line18d
+    printed: "18(d)"
+    label: "July — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line18b, take: f8962.line18c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line18e
+    printed: "18(e)"
+    label: "July — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line18a, f8962.line18d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line18f
+    printed: "18(f)"
+    label: "July — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_jul, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line19a
+    printed: "19(a)"
+    label: "August — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_aug, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line19b
+    printed: "19(b)"
+    label: "August — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_aug, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line19c
+    printed: "19(c)"
+    label: "August — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line19d
+    printed: "19(d)"
+    label: "August — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line19b, take: f8962.line19c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line19e
+    printed: "19(e)"
+    label: "August — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line19a, f8962.line19d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line19f
+    printed: "19(f)"
+    label: "August — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_aug, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line20a
+    printed: "20(a)"
+    label: "September — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_sep, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line20b
+    printed: "20(b)"
+    label: "September — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_sep, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line20c
+    printed: "20(c)"
+    label: "September — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line20d
+    printed: "20(d)"
+    label: "September — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line20b, take: f8962.line20c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line20e
+    printed: "20(e)"
+    label: "September — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line20a, f8962.line20d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line20f
+    printed: "20(f)"
+    label: "September — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_sep, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line21a
+    printed: "21(a)"
+    label: "October — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_oct, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line21b
+    printed: "21(b)"
+    label: "October — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_oct, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line21c
+    printed: "21(c)"
+    label: "October — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line21d
+    printed: "21(d)"
+    label: "October — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line21b, take: f8962.line21c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line21e
+    printed: "21(e)"
+    label: "October — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line21a, f8962.line21d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line21f
+    printed: "21(f)"
+    label: "October — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_oct, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line22a
+    printed: "22(a)"
+    label: "November — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_nov, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line22b
+    printed: "22(b)"
+    label: "November — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_nov, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line22c
+    printed: "22(c)"
+    label: "November — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line22d
+    printed: "22(d)"
+    label: "November — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line22b, take: f8962.line22c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line22e
+    printed: "22(e)"
+    label: "November — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line22a, f8962.line22d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line22f
+    printed: "22(f)"
+    label: "November — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_nov, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line23a
+    printed: "23(a)"
+    label: "December — (a) Monthly enrollment premiums (Form(s) 1095-A, lines 21–32, column A)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.a_dec, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.premium_adjust, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line23b
+    printed: "23(b)"
+    label: "December — (b) Monthly applicable SLCSP premium (Form(s) 1095-A, lines 21–32, column B)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.b_dec, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.b_used, {const: true}]}]}}
+    refuses: [f8962.same_state_counted, f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line23c
+    printed: "23(c)"
+    label: "December — (c) Monthly contribution amount (amount from line 8b or alternative marriage monthly calculation)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line8b}
+    shown_when: f8962.use_monthly
+  - id: f8962.line23d
+    printed: "23(d)"
+    label: "December — (d) Monthly maximum premium assistance (subtract (c) from (b); if zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line23b, take: f8962.line23c}
+    shown_when: f8962.use_monthly
+  - id: f8962.line23e
+    printed: "23(e)"
+    label: "December — (e) Monthly PTC allowed (smaller of (a) or (d))"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line23a, f8962.line23d]}
+    refuses: [f8962.premium_adjust, f8962.other, f8962.same_state_counted]
+    shown_when: f8962.use_monthly
+  - id: f8962.line23f
+    printed: "23(f)"
+    label: "December — (f) Monthly advance payment of PTC (Form(s) 1095-A, lines 21–32, column C)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1095a, field: f1095a.in_c_dec, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+    refuses: [f8962.other]
+    shown_when: f8962.use_monthly
+  - id: f8962.line24
+    printed: "24"
+    label: "Total PTC. Enter the amount from line 11, column (e), or add lines 12 through 23, column (e), and enter the total here"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, eq: [f8962.applicable_taxpayer, {const: true}]}, then: f8962.line24_normal}, {guard: {op: test, eq: [f8962.applicable_taxpayer, {const: false}]}, then: f8962.zero}]}
+  - id: f8962.line25
+    printed: "25"
+    label: "Advance payment of PTC. Enter the amount from line 11, column (f), or add lines 12 through 23, column (f), and enter the total here"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, eq: [f8962.line10, {const: true}]}, then: f8962.line11f}, {guard: {op: test, eq: [f8962.line10, {const: false}]}, then: f8962.monthly_total_f}]}
+  - id: f8962.line26
+    printed: "26"
+    label: "Net PTC. If line 24 is greater than line 25, subtract line 25 from line 24. Enter the difference here and on Schedule 3 (Form 1040), line 9. If line 24 equals line 25, enter -0-. Stop here. If line 25 is greater than line 24, leave this line blank and continue to line 27"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, eq: [f8962.married_in_2025, {const: true}]}, then: f8962.zero}, {guard: {op: test, eq: [f8962.married_in_2025, {const: false}]}, then: f8962.line26_diff}]}
+    shown_when: f8962.line26_shown
+  - id: f8962.line27
+    printed: "27"
+    label: "Excess advance payment of PTC. If line 25 is greater than line 24, subtract line 24 from line 25. Enter the difference here"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line25, take: f8962.line24}
+    shown_when: f8962.excess
+  - id: f8962.line28
+    printed: "28"
+    label: "Repayment limitation (see instructions)"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, ge: [f8962.line5, {const: 400, type: Count}]}, then: f8962.zero}, {guard: {op: test, lt: [f8962.line5, {const: 200, type: Count}]}, then: f8962.repay_200}, {guard: {op: test, all: [{op: test, ge: [f8962.line5, {const: 200, type: Count}]}, {op: test, lt: [f8962.line5, {const: 300, type: Count}]}]}, then: f8962.repay_300}, {guard: {op: test, all: [{op: test, ge: [f8962.line5, {const: 300, type: Count}]}, {op: test, lt: [f8962.line5, {const: 400, type: Count}]}]}, then: f8962.repay_400}]}
+    shown_when: f8962.line28_shown
+  - id: f8962.line29
+    printed: "29"
+    label: "Excess advance PTC repayment. Enter the smaller of line 27 or line 28 here and on Schedule 2 (Form 1040), line 1a"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, ge: [f8962.line5, {const: 400, type: Count}]}, then: f8962.line27}, {guard: {op: test, lt: [f8962.line5, {const: 400, type: Count}]}, then: f8962.repay_limited}]}
+    shown_when: f8962.excess
+  - id: f8962.ws1_ss
+    printed: "(helper)"
+    label: "Worksheet 1-1 line 4: social security benefits less taxable portion"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1040.line6a, take: f1040.line6b}
+  - id: f8962.line3_sum
+    printed: "(helper)"
+    label: "Sum of lines 2a and 2b before applying the zero floor"
+    type: Dollars
+    expr: {op: sum, of: [f8962.line2a, f8962.line2b]}
+  - id: f8962.uniform_forms
+    printed: "(helper)"
+    label: "Count of non-void Forms 1095-A with uniform full-year column A and B"
+    type: Count
+    expr: {op: sum_over, collection: f1095a, field: f1095a.one, where: {op: test, all: [{op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}, {op: test, eq: [f1095a.uniform, {const: true}]}]}}
+  - id: f8962.forms
+    printed: "(helper)"
+    label: "Count of non-void Forms 1095-A"
+    type: Count
+    expr: {op: sum_over, collection: f1095a, field: f1095a.one, where: {op: test, not: {op: test, eq: [f1095a.void, {const: true}]}}}
+  - id: f8962.any
+    printed: "(helper)"
+    label: "Whether any non-void Form 1095-A is present"
+    type: Bool
+    expr: {op: test, gt: [f8962.forms, {const: 0, type: Count}]}
+  - id: f8962.use_monthly
+    printed: "(helper)"
+    label: "Whether the monthly calculation lines are used"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [f8962.line10, {const: true}]}}
+  - id: f8962.line10_shown
+    printed: "(helper)"
+    label: "Whether line 10 is displayed"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [f8962.line9, {const: true}]}}
+  - id: f8962.excess
+    printed: "(helper)"
+    label: "Whether APTC exceeds the PTC"
+    type: Bool
+    expr: {op: test, gt: [f8962.line25, f8962.line24]}
+  - id: f8962.line26_shown
+    printed: "(helper)"
+    label: "Whether line 26 is displayed"
+    type: Bool
+    expr: {op: test, ge: [f8962.line24, f8962.line25]}
+  - id: f8962.line28_shown
+    printed: "(helper)"
+    label: "Whether line 28 is displayed"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [f8962.excess, {const: true}]}, {op: test, lt: [f8962.line5, {const: 400, type: Count}]}]}
+  - id: f8962.zero
+    printed: "(helper)"
+    label: "Zero dollars"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f8962.repay_200
+    printed: "(helper)"
+    label: "Repayment limitation for household income under 200% of the federal poverty line"
+    type: NonNegDollars
+    expr: {op: param, ref: ptc.repay_200}
+  - id: f8962.repay_300
+    printed: "(helper)"
+    label: "Repayment limitation for household income at least 200% but under 300% of the federal poverty line"
+    type: NonNegDollars
+    expr: {op: param, ref: ptc.repay_300}
+  - id: f8962.repay_400
+    printed: "(helper)"
+    label: "Repayment limitation for household income at least 300% but under 400% of the federal poverty line"
+    type: NonNegDollars
+    expr: {op: param, ref: ptc.repay_400}
+  - id: f8962.line24_normal
+    printed: "(helper)"
+    label: "Total PTC before the applicable-taxpayer zero floor"
+    type: NonNegDollars
+    expr: {op: choose, alternatives: [{guard: {op: test, eq: [f8962.line10, {const: true}]}, then: f8962.line11e}, {guard: {op: test, eq: [f8962.line10, {const: false}]}, then: f8962.monthly_total_e}]}
+  - id: f8962.monthly_total_e
+    printed: "(helper)"
+    label: "Sum of lines 12 through 23, column (e)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8962.line12e, f8962.line13e, f8962.line14e, f8962.line15e, f8962.line16e, f8962.line17e, f8962.line18e, f8962.line19e, f8962.line20e, f8962.line21e, f8962.line22e, f8962.line23e]}
+  - id: f8962.monthly_total_f
+    printed: "(helper)"
+    label: "Sum of lines 12 through 23, column (f)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8962.line12f, f8962.line13f, f8962.line14f, f8962.line15f, f8962.line16f, f8962.line17f, f8962.line18f, f8962.line19f, f8962.line20f, f8962.line21f, f8962.line22f, f8962.line23f]}
+  - id: f8962.line26_diff
+    printed: "(helper)"
+    label: "Line 24 less line 25, not below zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8962.line24, take: f8962.line25}
+  - id: f8962.repay_limited
+    printed: "(helper)"
+    label: "Smaller of excess APTC and the repayment limitation"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8962.line27, f8962.line28]}
+  - id: f8962.below100_exception
+    printed: "(helper)"
+    label: "Whether a below-100%-of-poverty-line taxpayer qualifies under the estimated-income or lawfully-present-alien exception"
+    type: Bool
+    expr: {op: test, any: [{op: test, eq: [f8962.estimate_100, {const: true}]}, {op: test, eq: [f8962.alien_below, {const: true}]}]}
+  - id: f8962.applicable_taxpayer
+    printed: "(helper)"
+    label: "Whether the taxpayer is an applicable taxpayer for the PTC"
+    type: Bool
+    expr: {op: test, any: [{op: test, ge: [f8962.line5, {const: 100, type: Count}]}, {op: test, all: [{op: test, lt: [f8962.line5, {const: 100, type: Count}]}, {op: test, eq: [f8962.below100_exception, {const: true}]}]}]}

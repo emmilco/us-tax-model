@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose Form 1099-R shows code 1, J, or S in box 7 but who was age 59½ or older when they received the money is never asked the age question, because the gate requires code 7."
+    irs_text: "i5329 (2025) p. 5, Line 2, exception 12: \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\""
+    why: "The only place the cited Line 2 text makes the recipient's age at receipt decide an amount is for codes 1, J, and S. Under the code-7 gate, those filers get false and the question is not asked, so the line 2 exclusion they are owed is dropped."
+  - kind: "SOURCE"
+    situation: "The cited Line 2 text ties the age-59½ test to codes 1, J, or S, but the gate ties it to code 7 ('normal_7')."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"incorrectly indicated as early distributions by code 1, J, or S in box 7 ... Include on line 2 the amount you received when you were age 59 1/2 or older\"; gate: helper \"Distribution code in box 7\" = 'normal_7'"
+    why: "The cited text names box 7 codes 1, J, and S. The gate tests a different code (7), which the cited text never mentions."
+  - kind: "WIDE"
+    situation: "A filer with code 7 (normal distribution) is asked whether they were under 59½, although the cited Line 2 text gives code-7 distributions no exclusion amount and no age-based rule."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"Enter on line 2 the amount that you can exclude.\""
+    why: "Nothing on the cited page attaches an amount to a code-7 distribution, so asking the question under this condition adds questions without supporting any line 2 amount."
+```

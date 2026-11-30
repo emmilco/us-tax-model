@@ -1,0 +1,90 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Enters unreimbursed medical and dental expenses for the people the instructions list, with the instructions' reductions, premium tax credit treatment and long-term care limits. When the gate is false the program enters zero; in that case line 4 would be zero anyway."
+  - key: "5a"
+    status: MATCH
+    reason: "Adds income tax withheld from pay and income taxes paid in other ways (estimated payments, prior-year tax, mandatory fund contributions, territory tax), as the line 5a instructions list. The sales-tax election is refused through sa.unsupported."
+  - key: "5b"
+    status: MATCH
+    reason: "Enters qualifying real estate taxes, less nondeductible items (foreign tax, service charges, improvements, refunds, prepayments not assessed). It adds the personal-use share of taxes on rentals not taken on Schedule E, as the line 5b instructions and Pub. 527 describe."
+  - key: "5c"
+    status: MATCH
+    reason: "Enters personal property taxes 'based on value alone and ... imposed on a yearly basis', counting only the value-based part of a car registration fee, as the instructions say."
+  - key: "8a"
+    status: MISMATCH
+    reason: "The input never applies the mortgage interest credit reduction, and no refusal names it. The instructions say: 'If you are claiming the mortgage interest credit ... subtract the amount shown on Form 8396, line 3, from the total deductible interest you paid on your home mortgage. Enter the result on line 8a.'"
+  - key: "11"
+    status: MISMATCH
+    reason: "The input leaves out the whole part of a gift for which a state or local tax credit was received. Pub. 526 says: 'If the state or local tax credit you receive or expect to receive doesn't exceed 15% of your payment amount ... your charitable contribution deduction isn't reduced.' The input also excludes all gifts to foreign organizations, but the instructions allow gifts to 'certain Canadian, Israeli, and Mexican charities.'"
+  - key: "2 (sa.line2)"
+    status: MISMATCH
+    reason: "The form says 'Enter amount from Form 1040 or 1040-SR, line 11b' with no floor. The restatement floors adjusted gross income at zero, which changes line 2 (and line 3) when adjusted gross income is negative."
+  - key: "3 (sa.line3)"
+    status: MATCH
+    reason: "Multiplies line 2 by 0.075, as the form says: 'Multiply line 2 by 7.5% (0.075)'."
+  - key: "4"
+    status: MATCH
+    reason: "Subtracts line 3 from line 1 and enters zero if line 3 is larger, matching the form."
+  - key: "5d"
+    status: MATCH
+    reason: "Adds lines 5a through 5c, matching the form."
+  - key: "5e"
+    status: MATCH
+    reason: "Enters the smaller of line 5d or the worksheet ceiling. The ceiling is $40,000 reduced by 30% of adjusted gross income over $500,000 ($250,000 for married filing separately), not below $10,000, and halved for married filing separately. This matches the State and Local Tax Deduction Worksheet; the excluded-income cases are refused."
+  - key: "6"
+    status: MISMATCH
+    reason: "Line 6 is always zero, and only the foreign-tax deduction case is refused. The instructions also say to include 'generation-skipping tax (GST) imposed on certain income distributions', and no refusal names that case."
+  - key: "8b"
+    status: MATCH
+    reason: "Line 8b is zero, and any home mortgage interest not reported on Form 1098 is refused through sa.unsupported (sa.mortgage_unreported)."
+  - key: "8c"
+    status: MATCH
+    reason: "Line 8c is zero, and points not reported on Form 1098, including earlier points deducted over the life of the loan, are refused through sa.unsupported."
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 is zero, and any carryover from an earlier year is refused through sa.gift_carryover_if_no_gifts."
+  - key: "15"
+    status: MISMATCH
+    reason: "Line 15 is always zero, and none of the listed refusals covers casualty or theft losses. The form says 'Casualty and theft loss(es) from a federally declared disaster ... Attach Form 4684 and enter the amount from line 18 of that form.'"
+  - key: "16"
+    status: MISMATCH
+    reason: "Gambling losses are limited to Schedule 1, line 8b winnings, which is correct. But the following items on the line 16 list are neither computed nor refused: 'Casualty and theft losses of income-producing property ... from Form 4684, lines 32 and 38b, or Form 4797, line 18a', 'Deduction for repayment of amounts under a claim of right if over $3,000', and a net qualified disaster loss from Form 4684, line 15."
+  - key: "7"
+    status: MATCH
+    reason: "Adds lines 5e and 6, matching the form."
+  - key: "8e"
+    status: MATCH
+    reason: "Adds lines 8a through 8c, matching the form."
+  - key: "9"
+    status: UNCLEAR
+    reason: "The restatement takes Form 4952 line 8, which is labeled 'zero when Form 4952 is not used'. The instructions excuse some filers from filing Form 4952 but still allow their investment interest. The text given does not show whether such a filer's interest reaches Form 4952 line 8."
+  - key: "10"
+    status: MATCH
+    reason: "Adds lines 8e and 9, matching the form."
+  - key: "12"
+    status: MATCH
+    reason: "Totals noncash gift deductions before income limits, after valuation and basis reductions and the good-used-condition and written-acknowledgment rules. Income limits, appraisal (Section B) cases and special property are refused."
+  - key: "14"
+    status: MATCH
+    reason: "Adds lines 11 through 13, matching the form."
+  - key: "17"
+    status: MATCH
+    reason: "Adds lines 4, 7, 10, 14, 15 and 16, which are the far-right-column lines the form names ('lines 4 through 16')."
+  - key: "2 (sa.dep_line2)"
+    status: MISMATCH
+    reason: "Taking the larger of earned income plus $450 or $1,350 is equivalent to the worksheet's over-$900 test. But earned income is built only from Form 1040 line 1z and Schedule 1 lines 3 and 8r, less line 15. The worksheet says earned income is 'Form 1040 or 1040-SR, line 1z, and Schedule 1, lines 3, 6, 8r, 8t, and 8u minus the amount, if any, on Schedule 1, line 15', so lines 6, 8t and 8u are missing."
+  - key: "3 (sa.dep_line3)"
+    status: MATCH
+    reason: "Enters $15,750 for single or married filing separately, $31,500 for married filing jointly and $23,625 for head of household, as the worksheet lists."
+  - key: "4a"
+    status: MATCH
+    reason: "Enters the smaller of worksheet line 2 or line 3, matching the worksheet."
+  - key: "4b"
+    status: MATCH
+    reason: "Multiplies the boxes checked for age and blindness by $1,600 ($2,000 if single or head of household), as the worksheet says. It does not check a box for someone born before January 2, 1961 who died in 2025 before reaching 65, per the line 12d instructions."
+  - key: "4c"
+    status: MATCH
+    reason: "Adds lines 4a and 4b, matching the worksheet."
+```

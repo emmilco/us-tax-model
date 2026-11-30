@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed a second electric heat pump in 2025 that does not reach the highest CEE efficiency tier and reports its cost, since neither the question nor its help says what makes a heat pump 'such'."
+    source_text: "i5695 (2025) p. 7, Line 29b: \"Enter the amounts you paid for all other electric or natural gas heat pumps that achieve the highest efficiency tier established by the CEE that is in effect as of the beginning of the calendar year in which the property is placed in service.\""
+    why: "Line 29b, and so line 29g, counts only heat pumps that meet the highest CEE tier in effect at the start of the year placed in service. The question's 'such heat pumps' does not state this, so a truthful answer can include heat pumps that do not qualify."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who installed a geothermal heat pump, already reported on Part I line 4, includes its cost here because the question says only 'heat pumps' and does not limit it to electric or natural gas units."
+    source_text: "f5695 (2025) p. 1, line 4: \"Qualified geothermal heat pump property costs\"; f5695 p. 4, line 29b: \"Enter the cost of all other electric or natural gas heat pumps.\""
+    why: "The question's wording leaves out 'electric or natural gas,' so geothermal heat pump costs can enter line 29g. Those costs belong on line 4, so they would be counted twice."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer with two qualifying heat pumps may not know whether 'all other' means everything except the single most expensive unit reported on line 29a, and may enter the total cost of both."
+    source_text: "i5695 (2025) p. 7, Line 29a: \"Enter the QMID and amount you paid for the most expensive electric or natural gas heat pump\"; Line 29b: \"all other electric or natural gas heat pumps\""
+    why: "The question and its help never say that the most expensive unit belongs on line 29a and must be left out here. A filer could count it again, and line 29g, which adds 29a and 29b, would then include it twice."
+    bound: ""
+```

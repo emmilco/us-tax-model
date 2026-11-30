@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "On a joint return, one spouse gambles as a trade or business and the other has only casual gambling winnings (for example, a lottery prize or fantasy sports winnings); the filer truthfully answers yes because the spouse is a professional, so the gate marks the household's gambling winnings as a professional gambler's winnings."
+    source_text: "Question: \"Are you (or, on a joint return, your spouse) in the trade or business of gambling (a professional gambler)?\"; p525 (2025) p. 33: \"You must include your gambling winnings in your income on Schedule 1 (Form 1040), line 8b... If you itemize your deductions on Schedule A (Form 1040), you can deduct gambling losses... If you're in the trade or business of gambling, use Schedule C (Form 1040).\""
+    why: "Schedule C treatment applies only to the winnings of the person who is in the trade or business of gambling. The non-professional spouse's winnings belong on Schedule 1, line 8b, with any losses on Schedule A. The question asks about either spouse, so one spouse's professional status turns on the professional-gambler treatment for all of the household's gambling winnings."
+    bound: ""
+```

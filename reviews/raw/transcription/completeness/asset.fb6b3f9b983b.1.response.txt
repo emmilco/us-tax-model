@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "asset.rate_prior"
+    sentences:
+      - quote: "If you place personal property in service in a farming business after 1988, and before 2018, you must generally depreciate it under GDS using the 150% declining balance method unless you are a farmer who must depreciate the property under ADS using the straight line method or you elect to depreciate the property under GDS or ADS using the straight line method."
+        page: "p946 p. 35"
+      - quote: "15- and 20-year property and property used in a farming business. The applicable method is the 150% declining balance method, switching to the straight line method in the first tax year that the straight line rate exceeds the declining balance rate."
+        page: "i4562 p. 12"
+    why_uncovered: "The encoding excludes the Agriculture asset classes (01.x) through asset.outside. It does not ask whether property in a Table B-1 class (for example office furniture 00.11 or information systems 00.12) is used in a farming business. A placed-in-service year of 2005–2017 is accepted, and the 200% declining balance Table A-1 to A-5 rate is applied to 3-, 5-, 7- and 10-year property. Such property used in a farming business and placed in service before 2018 is required to use the 150% declining balance method. The asset.ads_required and asset.method_other screens only cover farming elections (section 263A(d)(3), electing farming business) and methods the filer chose. They do not cover this mandatory method."
+    effect: "amount"
+```

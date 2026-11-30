@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer claimed an alternative motor vehicle credit (or, for a vehicle placed in service before 2007, a qualified electric vehicle credit) for the vehicle and truthfully reports its full cost, reduced only by the gas guzzler tax as the question directs."
+    source_text: "i4562 p. 14, Column (d): \"For a vehicle, reduce your basis by any qualified electric vehicle credit you claimed for property placed in service before January 1, 2007, or by any alternative motor vehicle credit allowed.\"; p946 p. 62, line 12: \"Cost or other basis (reduced by any alternative motor vehicle credit or credit for electric vehicles)\"; p463 p. 26: \"Decrease your basis by any ... gas guzzler tax, and vehicle credits claimed\""
+    why: "The question names the gas guzzler tax as the only reduction and leaves out the vehicle credits. The credit amount therefore stays in the answer and inflates the business cost on line 13, the 100% cost and the unrecovered basis."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer acquired the vehicle by trading in an old car and could read 'cost' as the full purchase price, when the basis the lines need is the old car's adjusted basis plus the cash paid, or the separately tracked carryover and excess basis."
+    source_text: "i4562 p. 14, Column (d): \"If you traded in old property, see Property acquired in a like-kind exchange or involuntary conversion, earlier.\"; p463 p. 26: \"The depreciable basis of the new car is the adjusted basis of the old car (figured as if 100% of the car's use had been for business purposes) plus any additional amount you paid for the new car.\""
+    why: "The question says only 'cost ... or other basis' and gives no trade-in guidance, so a filer could enter the sticker price or the adjusted-basis-plus-cash figure. These give different amounts, and the trade-in adjustment for a partly-business old car makes the gap wider."
+    bound: ""

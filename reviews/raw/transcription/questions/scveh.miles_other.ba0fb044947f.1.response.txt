@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer converted a personally used vehicle to business use partway through 2025, and truthfully counts all personal miles driven in 2025, including those before the conversion date."
+    source_text: "i4562 (2025) p. 14, Column (c): \"If during the tax year you convert property used solely for personal purposes to business/investment use (or vice versa), figure the percentage of business/investment use only for the number of months you use the property in your business or for the production of income. Multiply that percentage by the number of months you use the property in your business ... and divide the result by 12.\" Question: \"How many other miles did you drive it in 2025 (personal driving that is not commuting)?\""
+    why: "The other-miles count (scveh.om_c, cited to i4562 Column (c)) feeds the business-use percentage behind scveh.bus_cost, scveh.line9w and Form 4562 line 26(h). For a converted vehicle, Column (c) counts only miles in the months of business use and then prorates by months. A whole-year 2025 count adds pre-conversion personal miles to the denominator, so the percentage and the depreciation come out too low, unless the tool separately limits the period, which these lines do not show."
+    bound: ""
+```

@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "This follows Pub. 946 Appendix B: use Table B-2 when the property is specifically included under your activity, otherwise Table B-1. It also matches Pub. 946's definition of qualified improvement property and its rule that an addition or improvement takes the class of the property it improves."
+  - key: "(d)"
+    status: MATCH
+    reason: "Pub. 946 says GDS recovery periods for property not listed in its table 'can be found in Appendix B, Table of Class Lives and Recovery Periods'. The restatement looks up the GDS column for the class in column (a)."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "This is a filer input that keeps out cases the text treats separately. Those include ADS-required property, other methods, basis adjustments that stop use of the tables, short tax years, used or 168(k)(9) property for the special allowance, and qualified business use of 50% or less. Each item agrees with the cited instruction and Pub. 946 text."
+  - key: "(c)"
+    status: MATCH
+    reason: "Pub. 946: 'The basis for depreciation of MACRS property is the property's cost or other basis multiplied by the percentage of business/investment use'. The restatement figures this business cost before the later reductions, which are taken on 19(c)."
+  - key: "6(c)"
+    status: MISMATCH
+    reason: "The restatement lists only some kinds of section 179 property. It omits a category the instructions include, 'Single purpose agricultural (livestock) or horticultural structures', so a filer with such a structure would be told to enter zero."
+  - key: "14"
+    status: MATCH
+    reason: "The instructions allow 100% for qualified property 'acquired after January 19, 2025', a 40% election 'instead of the 100%', 40% for property 'acquired after September 27, 2017, and before January 20, 2025', and an election out. The allowance is applied to the basis after section 179, matching 'after any section 179 expense deduction'."
+  - key: "26(i)"
+    status: MATCH
+    reason: "Line 6 instructions: 'Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.'"
+  - key: "19(c)"
+    status: MATCH
+    reason: "Column (c) instructions: multiply cost by the business/investment use percentage, then subtract the section 179 expense deduction and 'Any special depreciation allowance included on line 14'. Other reductions are screened out."
+  - key: "19(g)"
+    status: MATCH
+    reason: "The instructions say to 'Multiply column (c) by the applicable rate from the appropriate table'. Mid-quarter applies when bases (after section 179, before the special allowance) placed in service in the last 3 months 'exceed 40%' of all bases; the test of five times the fourth-quarter bases against two times the total is the same. Otherwise half-year applies."
+  - key: "17"
+    status: MATCH
+    reason: "Line 17 refers to the line 19(g) method, and Pub. 946 applies 'the rates in the percentage tables to your property's unadjusted basis'. Unadjusted basis is reduced by the section 179 deduction and the special allowance. The deduction is zero once the recovery period has ended, which is consistent with non-automobile property."
+```

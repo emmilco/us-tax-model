@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A sole proprietor who pays accident and health insurance premiums for employees could read the question as asking for those premiums, because it excludes only health insurance 'for yourself'. Those premiums also belong on line 14, so they would be counted twice in lines 28 and 28_pre179."
+    source_text: "i1040sc p. 8, Line 15: \"Deduct on line 14 amounts paid for employee accident and health insurance.\" Question: \"Premiums for business insurance (not health insurance for yourself, ...)\""
+    why: "The question excludes only the filer's own health insurance, so employee accident and health premiums seem to belong in the answer. Line 14 (sc.line14), which feeds the same sums, already holds them, so this figure would be too large."
+    bound: ""
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer uses the vehicle partly in a rental activity or a farm and deducts part of this loan's 2025 interest on Schedule E or Schedule F instead of Schedule C."
+    source_text: "i1040gi p. 110, line 22: \"On line 22, column (ii), enter the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F).\""
+    why: "Column (ii) needs QPVLI deducted anywhere else on the return, but the question and its gate ask only about Schedule C. Interest deducted on Schedule E or F is left out of column (ii), so column (iii) is overstated and the same interest is deducted twice."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Part of the interest the filer deducts on Schedule C is not QPVLI, for example interest on a portion of the loan that does not qualify, yet the filer reports the full Schedule C amount."
+    source_text: "Question: \"The part of this loan's 2025 interest you deduct on Schedule C\"; i1040gi p. 110: \"enter the amount of the QPVLI, if any, that was deducted elsewhere\"; fr-2025-24154 p. 23, Proposed § 1.163-16(g)(1): \"Independently deductible interest is limited to interest that is QPVLI\""
+    why: "Column (ii) should hold only the QPVLI portion of the interest deducted elsewhere, but the question asks for all of this loan's interest deducted on Schedule C. Any non-qualifying interest would be subtracted from the QPVLI total on column (iii)."
+    bound: ""
+```

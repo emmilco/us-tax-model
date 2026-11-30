@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose property is not qualified property (for example nonresidential real property with a recovery period over 20 years, property that must use ADS, or listed property used 50% or less for business) has not elected out, so 'none' does not truthfully fit, and they may pick 'full'; the lines would then give a 100% or 40% allowance the property cannot have."
+    source_text: "i4562 p. 6: 'Qualified property is: • Tangible property depreciated under MACRS with a recovery period of 20 years or less'; p. 7: 'Exceptions. Qualified property does not include: • Listed property used 50% or less... • Any property required to be depreciated under the Alternative Depreciation System'"
+    why: "The question offers only claimed, elected 40%, or elected out. It never asks whether the property qualifies, and the line computes an allowance for any 'full' answer. Ineligible property can therefore receive a special allowance it must not have."
+    bound: ""
+  - kind: "TYPE"
+    situation: "Property with a long production period or certain aircraft gets a 60% allowance, either because the filer elected the reduced rate after January 19, 2025 or because it was acquired after September 27, 2017 and before January 20, 2025; qualified reuse and recycling property gets 50%. None of the listed choices produces these rates."
+    source_text: "i4562 p. 6: 'you can elect to take a 40% special depreciation allowance for certain qualified property (60% for property with a long production period and certain aircraft)'; 'Property with a long production period and certain aircraft ... is eligible for a special depreciation allowance of 60%'; 'Certain qualified reuse and recycling property ... is eligible for a 50% special depreciation allowance.'"
+    why: "The value set full/forty/none maps only to 100%, 40% or zero. A filer in these situations has no choice that yields the required 60% or 50%."
+    bound: "Applicable percentages stated: 100%, 60% (long production period/certain aircraft, elected or pre-January 20, 2025), 50% (reuse and recycling property), 40%, or 0% (elected out)"
+```

@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose qualifying windows were part of building their new main home answers with the window's cost, because nothing in the question or its help excludes construction-related improvements."
+    source_text: "f5695 (2025) p. 2, line 17e: \"If you checked the 'Yes' box, you can only claim the energy efficient home improvement credit for qualifying improvements that were not related to the construction of the home. Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\""
+    why: "The question asks for 'The cost of the second most expensive exterior window or skylight that meets the Energy Star certification requirements'. A truthful answer therefore includes construction-related windows that line 20c must exclude. The help mentions only reconstruction timing, not this exclusion."
+    bound: ""
+```

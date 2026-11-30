@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer paid expenses in 2024 or 2025 to adopt a U.S. stepchild without special needs, and the adoption was not final by the end of 2025 (or never became final), so the gate is false and the stepchild line defaults to false, which leaves the expenses treated as qualified."
+    irs_text: "i8839 p. 3: \"If the eligible child is a U.S. citizen or resident, you can take the adoption credit or exclusion even if the adoption never became final\"; p. 2: \"Qualified adoption expenses don’t include expenses: ... For the adoption of your spouse’s child\""
+    why: "The spouse's-child exclusion applies whether or not the adoption is final. A U.S.-child credit or exclusion can arise without finality, so the stepchild refusal matters in exactly the case where this gate's finality condition is false."
+  - kind: "NARROW"
+    situation: "A filer paid domestic adoption expenses in 2024 for an adoption that was not final in 2025, so the credit is taken in 2025, but the inner helper only asks whether the adoption became final in 2025 or expenses were paid in 2025."
+    irs_text: "i8839 p. 3, Domestic Adoption: \"any year before the year the adoption becomes final\" → \"the year after the year of the payment.\""
+    why: "Expenses paid in 2024 before finality produce a 2025 credit. A filer whose adoption neither became final in 2025 nor had 2025 payments truthfully answers no, so the computed condition is false while the stepchild exclusion still governs that credit."
+  - kind: "NARROW"
+    situation: "A filer adopted a stepchild and the employer paid adoption benefits in 2025 for an adoption that is not final, so the exclusion is taken in the year of payment without regard to finality."
+    irs_text: "i8839 p. 3, Domestic Adoption: \"IF your employer pays for qualifying expenses under an adoption assistance program in... any year\" → \"the year of the payment.\""
+    why: "The domestic exclusion does not depend on finality. Expenses for a spouse's child are not qualified adoption expenses, but the gate drops the stepchild question whenever the adoption was not final."
+  - kind: "UNCLEAR"
+    situation: "A filer with more than one adoption, some final by the end of 2025 and some not, must answer \"Was such an adoption final by the end of 2025?\""
+    irs_text: "i8839 p. 3, Line 1: \"If you can’t give complete information about an eligible child you tried to adopt in 2024 because the adoption was either unsuccessful or wasn’t final by the end of 2025\""
+    why: "\"Such an adoption\" can be read as any one adoption or all of them. The gated question then asks only about children \"whose adoption was final\", so it never reaches a stepchild whose adoption was not final."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer had a 2024 net capital loss, or a loss carried into 2024, but filed no 2024 return or no 2024 Schedule D (or one that left out the carryover), so line 21 showed no loss and the filer truthfully answers no."
+    source_text: "p550 p. 102: \"you must take the current year's allowable deduction into account, whether or not you claimed it and whether or not you filed a return for the current year\""
+    why: "The carryover depends on what a correct 2024 Schedule D line 21 would have shown, not what was actually filed. The question asks what line 21 'showed', so these filers answer no and lose lines 6 and 14. The clcw notice that warns about this only appears after a yes, so they never see it."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Spouses filed jointly in 2024 and the other spouse had the capital loss; one spouse now files a separate 2025 return and truthfully answers yes because the joint 2024 Schedule D line 21 showed a loss."
+    source_text: "i1040sd p. 10: \"If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss.\" Question: \"Did line 21 of your 2024 Schedule D show a loss?\""
+    why: "The question only tells joint 2025 filers how to answer. A separate 2025 filer is not told to answer only for losses they personally had, so the yes brings in a carryover the lines must not have on that return."
+    bound: ""
+```

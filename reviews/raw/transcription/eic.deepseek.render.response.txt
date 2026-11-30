@@ -1,0 +1,40 @@
+lines:
+  - key: "(Step 5, 1)"
+    status: MATCH
+    reason: "The IRS worksheet line 1 says to enter the amount from Form 1040 line 1z, and the refusal excludes the clergy, church-employee, and statutory-employee cases where the IRS adjusts that amount."
+  - key: "(Step 5, 2)"
+    status: MATCH
+    reason: "The IRS line 2 is the excluded Medicaid waiver payment amount; with any Medicaid waiver payments refused, the supported value is $0."
+  - key: "(Step 5, 3)"
+    status: MATCH
+    reason: "IRS line 3 says to subtract line 2 from line 1, and the restatement does that."
+  - key: "(Step 5, 4)"
+    status: MATCH
+    reason: "IRS line 4 is elective nontaxable combat pay; with combat pay refused, the supported value is $0."
+  - key: "(Step 5, 5)"
+    status: MATCH
+    reason: "IRS line 5 says to add lines 3 and 4, and the restatement does that."
+  - key: "4b"
+    status: MATCH
+    reason: "Worksheet B line 4b combines lines 1e, 2c, 3, and 4a; statutory-employee line 3 is excluded by the form refusal, so using Step 5 line 5 plus the 1e/2c helper matches within supported cases."
+  - key: "6 (eic.wsb_6)"
+    status: MATCH
+    reason: "Worksheet B line 6 is total earned income from line 4b; once the credit is reached line 4b is positive, so subtracting the $0 helper with a zero floor has no effect."
+  - key: "1"
+    status: MATCH
+    reason: "Worksheet A line 1 enters earned income from Step 5; within the Worksheet A gate, Step 5 question 2 is No, so the restatement uses Step 5 line 5."
+  - key: "2"
+    status: MATCH
+    reason: "Worksheet A line 2 looks up line 1 in the EIC Table; below the table's first $1 the credit is zero, which is the No amount helper."
+  - key: "3"
+    status: MATCH
+    reason: "Worksheet A line 3 is the amount from Form 1040 line 11b."
+  - key: "4"
+    status: MATCH
+    reason: "Worksheet A line 4 asks whether lines 3 and 1 are the same, which the restatement expresses as line3 = line1."
+  - key: "5"
+    status: MATCH
+    reason: "When line 5 is not left blank, Worksheet A line 5 is the EIC Table credit for line 3 in the column for the number of qualifying children with valid SSNs."
+  - key: "6 (eic.line6)"
+    status: MATCH
+    reason: "Worksheet A line 6 is line 2 if line 4 is Yes; if line 4 is No, it is line 2 when line 5 is blank and otherwise the smaller of lines 5 and 2."

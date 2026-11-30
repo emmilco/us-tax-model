@@ -1,0 +1,13 @@
+```yaml
+lines:
+  - id: sche.line26
+    printed: "26"
+    label: "Total rental real estate and royalty income or (loss). Combine lines 24 and 25. Enter the result here. If Parts II, III, and IV, and line 40 on page 2 do not apply to you, also enter this amount on Schedule 1 (Form 1040), line 5. Otherwise, include this amount in the total on line 41 on page 2."
+    type: Dollars
+    expr:
+      op: sum
+      of:
+        - sche.line24
+        - sche.line25
+    note: "The text does not say whether the line 25 amount, printed in parentheses, is held as a negative number or as a positive magnitude. Line 25 is declared Dollars (signed), while line 24, which can only be zero or more, is NonNegDollars. This line reads line 25 as already holding the losses as a negative amount, so 'Combine lines 24 and 25' is written as their sum. If line 25 instead holds the losses as a positive magnitude, this line must subtract line 25 from line 24. The routing to Schedule 1, line 5 or to line 41 changes where the amount goes, not its value, so it is not encoded here."
+```

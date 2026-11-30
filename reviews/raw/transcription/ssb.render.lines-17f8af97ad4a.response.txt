@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The worksheet says to 'Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099'. The input asks for that total, and its two additions have support in Pub. 915: Canadian/German benefits are 'include[d] ... on line 1', and the child's part is left out because only 'your part of the benefits' is used. Zero when there are no benefits and the Pub. 915/590-A refusal (IRA with plan coverage, box 4 more than box 3) are consistent with the Exception."
+  - key: "2"
+    status: MATCH
+    reason: "The IRS line reads 'Multiply line 1 by 50% (0.50)', and 1/2 is the same rate. The refusals for the lump-sum election (Pub. 915) and for disability payments from terrorist attacks (Pub. 3920) name the excluded cases the instructions point to those publications for."
+```

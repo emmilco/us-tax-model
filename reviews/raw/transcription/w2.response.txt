@@ -1,0 +1,66 @@
+```yaml
+lines:
+  - id: w2.one
+    printed: "(helper)"
+    label: "One for each Form W-2 (counts the employers that furnished a Form W-2)"
+    type: Count
+    expr: {op: param, ref: ss.one}
+    note: "The IRS text (Schedule 3 line 11 instructions) asks whether the filer 'had more than one employer for 2025'. Read as a count of 1 per Form W-2 entry, summed elsewhere. The text does not say how to count two Forms W-2 from the same employer; that question is left to the consumer."
+
+  - id: w2.wages
+    printed: "(helper)"
+    label: "Social security wages and tips from this Form W-2 (box 3 plus box 7)"
+    type: NonNegDollars
+    expr: {op: sum, of: [w2.box3, w2.box7]}
+    note: "Open: 'wages' could mean box 1 or the social security wages. Chose boxes 3 + 7 for these reasons. The Schedule 3 line 11 test reads 'total wages of more than $176,100', which is the social security wage base. The W-2 instructions say 'The total of boxes 3 and 7 cannot exceed $176,100'. Box 1 remains available directly as w2.box1."
+
+  - id: w2.over
+    printed: "(helper)"
+    label: "This employer withheld more than $10,918.20 of social security tax (box 4)"
+    type: Bool
+    expr: {op: test, gt: [w2.box4, {param: ss.limit}]}
+    note: "Schedule 3 line 11: 'if any one employer withheld more than $10,918.20, you can't claim the excess on your return.' Encoded as box 4 > ss.limit."
+
+  - id: w2.dc_benefits
+    printed: "(helper)"
+    label: "Dependent care benefits from box 10, not including amounts over the plan's exclusion reported as wages in box 1"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: w2.box10, take: w2.box10_wages}
+    note: "Form 2441 line 12: 'Amounts you received as an employee should be shown in box 10 of your Form(s) W-2; however, don't include amounts reported in box 10 that exceed your plan's exclusion and are therefore reported as wages in box 1.' A zero floor is applied in case the supplied excess exceeds box 10."
+
+  - id: w2.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: w2.h_g_elective_capped
+    printed: "(helper)"
+    label: "Elective deferrals within the code G amount (not more than the code G amount)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [w2.g_elective, w2.box12_g]}
+    note: "Code G includes 'Elective deferrals and employer contributions (including nonelective deferrals)'. Form 8880 line 2 counts only elective deferrals to a governmental 457(b). The supplied elective part is limited to the code G amount."
+
+  - id: w2.h_g_qualified
+    printed: "(helper)"
+    label: "Code G elective deferrals to a governmental section 457(b) plan"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [w2.g_governmental, {const: true}]}
+          then: w2.h_g_elective_capped
+        - guard: {op: test, eq: [w2.g_governmental, {const: false}]}
+          then: w2.h_zero
+    note: "Form 8880 lists 'governmental 457(b)' only. Code G amounts from a nongovernmental 457(b) plan are excluded."
+
+  - id: w2.sav_deferral
+    printed: "(helper)"
+    label: "Elective deferrals (including designated Roth contributions) and 501(c)(18)(D) contributions from box 12 for Form 8880, line 2"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [w2.box12_d, w2.box12_e, w2.box12_f, w2.h_g_qualified, w2.box12_h, w2.box12_s, w2.box12_aa, w2.box12_bb, w2.box12_ee]
+    refuses: [w2.box12_userra]
+    note: "Form 8880 line 2 counts 'Elective deferrals (including designated Roth contributions under section 402A, if applicable) to a 401(k), 403(b), governmental 457(b), SEP, SIMPLE, or the federal TSP' and 'Contributions to a 501(c)(18)(D) plan' for 2025, which 'may be shown in box 12'. Mapped to codes D, E, F, G (governmental, elective part), H, S, AA, BB and EE. USERRA make-up amounts carrying a prior-year designation are not 2025 contributions, so this line refuses when the box 12 shows them. Voluntary after-tax contributions (box 14) are not on this form; they are supplied per person (person.sav_voluntary)."
+```

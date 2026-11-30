@@ -1,0 +1,102 @@
+lines:
+  - id: f5329.l1
+    printed: "1"
+    label: "Early distributions includible in income (see instructions). For Roth IRA distributions, see instructions."
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_l1}
+    shown_when: f5329.h_part1_shown
+  - id: f5329.l2
+    printed: "2"
+    label: "Early distributions included on line 1 that are not subject to the additional tax (see instructions). Enter the appropriate exception number from the instructions."
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_l2_all}
+    shown_when: f5329.h_part1_shown
+  - id: f5329.l3
+    printed: "3"
+    label: "Amount subject to additional tax. Subtract line 2 from line 1."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f5329.l1, take: f5329.l2}
+    shown_when: f5329.h_part1_shown
+  - id: f5329.l4
+    printed: "4"
+    label: "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 8."
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_tax}
+    shown_when: f5329.h_part1_shown
+  - id: f5329.l47
+    printed: "47"
+    label: "Excess contributions for 2025 (see instructions)."
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_hsa_excess}
+    refuses: [person.x_other]
+    shown_when: f5329.h_part7_shown
+  - id: f5329.l48
+    printed: "48"
+    label: "Total excess contributions. Add lines 46 and 47."
+    type: NonNegDollars
+    expr: {op: sum, of: [f5329.l47, f5329.h_prior_hsa]}
+    refuses: [person.x_other]
+    shown_when: f5329.h_part7_shown
+  - id: f5329.l49
+    printed: "49"
+    label: "Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026). Include this amount on Schedule 2 (Form 1040), line 8."
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5329.h_hsa_base, rate: {param: f5329.excess_rate}}
+    refuses: [person.x_other]
+    shown_when: f5329.h_part7_shown
+  - id: f5329.h_part1_shown
+    printed: "(helper)"
+    label: "Whether Part I is shown."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [f5329.l1, {const: 0}]}
+        - {op: test, gt: [f5329.l2, {const: 0}]}
+        - {op: test, gt: [f5329.l4, {const: 0}]}
+  - id: f5329.h_part7_shown
+    printed: "(helper)"
+    label: "Whether Part VII is shown."
+    type: Bool
+    expr: {op: test, gt: [f5329.l48, {const: 0}]}
+  - id: f5329.h_prior_hsa
+    printed: "(helper)"
+    label: "Prior-year excess HSA contributions carried to line 46; supported cases have none."
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f5329.h_hsa_smaller
+    printed: "(helper)"
+    label: "Smaller of total HSA excess contributions and HSA year-end value."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5329.l48, person.x_hsa_value]}
+  - id: f5329.h_hsa_base
+    printed: "(helper)"
+    label: "Amount on which the 6% HSA excess contribution tax is figured."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5329.l48, {const: 0}]}
+          then: f5329.h_prior_hsa
+        - guard: {op: test, gt: [f5329.l48, {const: 0}]}
+          then: f5329.h_hsa_smaller
+  - id: f5329.tax
+    printed: "(helper)"
+    label: "Total additional tax from the Form 5329 parts transcribed here."
+    type: NonNegDollars
+    expr: {op: sum, of: [f5329.l4, f5329.l49]}
+  - id: f5329.must
+    printed: "(helper)"
+    label: "Whether Form 5329 must be filed for the situations transcribed here."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [f5329.l2, {const: 0}]}
+        - {op: test, gt: [f5329.l4, {const: 0}]}
+        - {op: test, gt: [f5329.l48, {const: 0}]}
+  - id: f5329.one
+    printed: "(helper)"
+    label: "One Form 5329 for this person."
+    type: Count
+    expr: {op: param, ref: ss.one}

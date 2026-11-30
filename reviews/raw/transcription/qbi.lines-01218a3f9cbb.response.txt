@@ -1,0 +1,47 @@
+```yaml
+lines:
+  - id: qbi.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    cite: "i8995 (2025) p. 4, Line 3"
+
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified REIT dividends (Form 1099-DIV, box 5) that are qualified for the QBI deduction: dividends from a REIT held for more than 45 days and for which the payment isn't obligated to someone else"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.dividends}
+    cite: "i8995 (2025) p. 3, Determining Your Qualified REIT Dividends and Qualified PTP Income/Loss; f1099div box 5"
+    note: "Open: the pages do not name this interface. Chosen reading: it is the qualified REIT dividend amount that may be entered on Form 8995 line 6 or Form 8995-A line 28. That amount is the box 5 figure already reduced by the 45-day and obligated-payment exclusions, which is the supplied input qbi.dividends. Qualified PTP income on line 6 comes from Schedules K-1 and is not part of this amount. Those other forms carry it."
+
+  - id: qbi.carryforward_if_prior_form
+    printed: "(helper)"
+    label: "Qualified business net (loss) carryforward from the prior year (Form 8995, line 3), from line 16 of the latest Form 8995 or line 6 of Schedule C (Form 8995-A); zero if no earlier return included Form 8995 or 8995-A"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [qbi.prior_form, {const: true}]}
+          then: qbi.carryforward
+        - guard: {op: test, eq: [qbi.prior_form, {const: false}]}
+          then: qbi.h_zero
+    refuses: [qbi.unreported_loss, qbi.suspended]
+    cite: "f8995 (2025) line 3; i8995 (2025) p. 4, Line 3; i8995a (2025) p. 6, Schedule C line 2 and line 6"
+    note: "The tool refuses two cases. (1) Line 3 also includes loss carryforwards that were never reported on a Form 8995 or 8995-A (i8995a p. 6, 'even if the loss was unreported'). (2) It also includes the qualified portion of losses or deductions suspended in earlier years by other Code provisions and allowed this year (i8995 p. 3). The tool supplies neither amount, so it refuses in those cases. When no earlier return included either form and neither case applies, there is no carryforward, and the amount is zero."
+
+  - id: qbi.deduction
+    printed: "(helper)"
+    label: "Qualified business income deduction (Form 8995, line 15, or Form 8995-A, line 39), entered on Form 1040, line 13a"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [f8995.line11, {param: qbi.threshold}]}
+          then: f8995.line15
+        - guard: {op: test, gt: [f8995.line11, {param: qbi.threshold}]}
+          then: f8995a.line39
+    refuses: [qbi.coop_patron, qbi.reit_loss]
+    cite: "f8995 (2025) heading and line 15; i8995 (2025) p. 1, Who Can Take the Deduction, and p. 5, Line 15; i8995a (2025) p. 1, Who Can Take the Deduction"
+    note: "Form choice: use Form 8995 when taxable income before the QBI deduction is at or below $197,300 ($394,600 MFJ) and the filer is not a cooperative patron. Otherwise use Form 8995-A. The tool refuses for patrons of an agricultural or horticultural cooperative, because Schedule D (Form 8995-A) and the patron reduction are not computed. Open point: the Form 8995 text says 'specified' cooperative in the instructions, but the form heading says any agricultural or horticultural cooperative. The input asks about any cooperative, and the tool refuses on either reading. It also refuses when the latest prior form shows a REIT/PTP loss carryforward, because no amount input exists for Form 8995 line 7 or Form 8995-A line 29. Taxable income before the deduction is read from Form 8995 line 11, which is 1040 line 11a minus lines 12e and 13b, per the 2026-01-27 correction; the same figure is Form 8995-A line 33."
+```

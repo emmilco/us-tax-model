@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer finances stock or a shareholder loan with qualified nonrecourse financing and is not personally liable on it."
+    irs_text: "i1120ssk p. 3: \"covered by nonrecourse indebtedness (except for certain qualified nonrecourse financing, as defined in section 465(b)(6))\""
+    why: "The help treats any loan the filer is not personally liable for as a YES, but the IRS at-risk text expressly excepts qualified nonrecourse financing. No Form 6198 is needed for that financing, so the tool computes it correctly."
+  - kind: "WIDE"
+    situation: "A filer borrows from their own relative, who is not a shareholder or other interested person, to buy stock or make a loan to the S corporation."
+    irs_text: "i1120ssk p. 3: \"from a person related to a person (except you) having such an interest\""
+    why: "The question counts a relative of anyone with a stake, including the filer, but the IRS related-person rule excludes the taxpayer. The loan is at risk unless the relative is related to another interested person, so the tool computes it correctly without Form 6198."

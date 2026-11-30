@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - id: ira.h_covered
+    printed: "(helper)"
+    label: "If you were covered by a retirement plan (line 1a Yes, or line 1b Yes if married filing jointly)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ira.line1a, {const: true}]}
+        - {op: test, eq: [ira.line1b, {const: true}]}
+    note: "The IRS sentence reads 'If you were covered by a retirement plan'. On a joint return the worksheet has a column for each spouse, so a covered spouse (line 1b) is also counted here. Chosen reading: either line 1a or line 1b is Yes."
+  - id: ira.h_excluded_income
+    printed: "(helper)"
+    label: "you file Form 2555 or 8815, or you exclude employer-provided adoption benefits"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.excluded_income, {const: true}]}
+        - {op: test, eq: [scope.adoption_benefits_if_adoption, {const: true}]}
+    note: "This uses only inputs already in the supplied interface. (1) Form 2555 is tested through sa.excluded_income. That input also covers Form 4563 and Puerto Rico income, so it is broader than the IRS text. (2) Excluded employer-provided adoption benefits are tested through scope.adoption_benefits_if_adoption (box 12 code T). (3) No supplied input asks whether Form 8815 (excluded savings bond interest) is filed, so that case is not tested here. This is a limitation of the interface; no new input was added."
+  - id: ira.excl_gate
+    printed: "(helper)"
+    label: "If you were covered by a retirement plan and you file Form 2555 or 8815, or you exclude employer-provided adoption benefits, see Pub. 590-A to figure the amount, if any, of your IRA deduction."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ira.h_covered, {const: true}]}
+        - {op: test, eq: [ira.h_excluded_income, {const: true}]}
+    note: "Reading chosen: the gate is true when the IRS text sends the filer to Pub. 590-A instead of this worksheet. That is a covered person plus an excluded-income situation. The Form 8815 limitation is noted on ira.h_excluded_income."
+```

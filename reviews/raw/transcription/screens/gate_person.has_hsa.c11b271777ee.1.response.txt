@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A person still had an uncorrected HSA excess from an earlier year in the account during 2025, but made no 2025 HSA contributions or distributions, so they enter no Form 8889 and the count is 0."
+    irs_text: "f5329 (2025) p. 2, Part VII: \"Complete this part if you ... contributed more to your HSAs for 2025 than is allowable or you had an amount on line 49 of your 2024 Form 5329\"; line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329\"; line 49: \"Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025\""
+    why: "The carried-over excess gives Part VII an amount and a 6% tax whether or not the filer had 2025 HSA activity. A filer with an idle HSA has no reason to enter a Form 8889, so the computed condition is false and the prior-excess question is never asked."
+  - kind: "SOURCE"
+    situation: "The cited text sets the condition as having an amount on the 2024 Form 5329, but the gate tests whether a 2025 Form 8889 was entered."
+    irs_text: "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\" vs gate: \"Number of Forms 8889 entered for this person > 0\""
+    why: "The gate tests a different event (a 2025 Form 8889 being entered) from the one the cited text states (a prior-year Form 5329 HSA excess tax). The two can diverge."
+```

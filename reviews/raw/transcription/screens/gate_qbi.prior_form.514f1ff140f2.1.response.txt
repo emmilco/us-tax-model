@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer had a qualified business loss in 2018 or later but never filed Form 8995 or 8995-A for it (for example, no deduction was available that year), and the loss still carries forward."
+    irs_text: "i8995a p. 6, Schedule C: \"This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence\"; Line 6: \"This amount will offset QBI in subsequent tax years regardless of whether it is reported\""
+    why: "The IRS says the carryforward exists even when the loss was never reported on the form. This filer truthfully answers No to whether a prior return included Form 8995 or 8995-A, and the help text tells them to, so line 3 is set to zero."
+  - kind: "NARROW"
+    situation: "A filer has a 2018-or-later business loss that was suspended (for example under sections 465 or 469) and is allowed in calculating taxable income in 2025, and no prior return included Form 8995 or 8995-A."
+    irs_text: "i8995 p. 3: \"When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion ... is treated as a qualified net loss carryforward from a separate trade or business when calculating the current year's QBI deduction. See Line 3.\""
+    why: "Line 3 takes this amount whether or not any earlier Form 8995 was filed. The gate asks only about a prior form, so this filer answers No and the amount is dropped."
+  - kind: "NARROW"
+    situation: "A filer has a 2018-or-later PTP loss that was suspended and is allowed in 2025, and no prior return included Form 8995 or 8995-A."
+    irs_text: "i8995 p. 4: \"the qualified portion of the loss or deduction allowed for each PTP is treated as a qualified net loss carryforward from a separate PTP when calculating the current year's QBI deduction. See Line 7.\""
+    why: "Line 7 has an amount, which should trigger the REIT/PTP refusal. The prior-form gate is No, so the REIT/PTP loss line is set to false and the refusal is never reached."
+  - kind: "UNCLEAR"
+    situation: "A filer whose prior Form 8995 showed no loss, but who has suspended losses that become allowed this year, reads the help text \"A loss on it carries forward\"."
+    irs_text: "i8995 p. 4, Line 3: \"Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year\""
+    why: "The help text ties the carryforward only to a loss shown on a prior form. A filer could reasonably conclude that previously suspended losses allowed now are not covered and treat them as irrelevant to the question."
+```

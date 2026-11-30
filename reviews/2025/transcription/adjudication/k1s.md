@@ -4,7 +4,7 @@ Adjudication of the review logs of k1s, a form new in the coverage expansion (la
 
 ## Goal-1 round (2026-11-15)
 
-Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in worktree x2-k1s (uncommitted). First (whole-form) Claude transcription review of the new form; open lines ruled on `.transcription/triage/2025/k1s.json` (only k1s fixtures reach the form: scope.k1 still refuses every K-1 filer, so generated returns do not), `--explain` witnesses, the reply, the archived sources and the form YAML. Rulings `/tmp/xrev-new/k1s.tr.json`, applied with rule.py; full text in the log and sidecar.
+Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), in worktree x2-k1s (uncommitted). First (whole-form) Claude transcription review of the new form; open lines ruled on `reviews/raw/transcription/triage/2025/k1s.json` (only k1s fixtures reach the form: scope.k1 still refuses every K-1 filer, so generated returns do not), `--explain` witnesses, the reply, the archived sources and the form YAML. Rulings `/tmp/xrev-new/k1s.tr.json`, applied with rule.py; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | reason |
 | --- | --- | --- | --- | --- | --- |

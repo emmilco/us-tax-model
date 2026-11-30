@@ -1,0 +1,63 @@
+```yaml
+lines:
+  - id: s1a.h_zero
+    printed: "(helper)"
+    label: "Zero amount (no qualified tips or overtime entered)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: s1a.h_tip_employers
+    printed: "(helper)"
+    label: "Number of employers from which you and/or your spouse received tips as employees"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.tip_employers}
+  - id: s1a.h_tip_one_larger
+    printed: "(helper)"
+    label: "If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [s1a.line4a, s1a.line4b]}
+  - id: s1a.h_tip_worksheet
+    printed: "(helper)"
+    label: "Qualified Tips From More Than One Employer Worksheet, line 2: Add lines 1A through 1E, column (d), and enter this amount on Schedule 1-A, line 4c"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.tip_total}
+    note: "The catalog gives no computation for person.tip_total. Its name suggests it is each person's total of worksheet column (d) over that person's tipjob entries, where column (d) is the greater of column (b) or column (c). I read it that way and summed it over the persons on the return. A nested tipjob collection cannot be summed directly at return level."
+  - id: s1a.line4c
+    printed: "4c"
+    label: "If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b. Otherwise, see the instructions to determine the amount to enter on line 4c. If you received tips as an employee in more than one occupation, see the instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.tips, {const: false}]}
+          then: s1a.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1a.tips, {const: true}]}
+              - {op: test, le: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_tip_one_larger
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [s1a.tips, {const: true}]}
+              - {op: test, gt: [s1a.h_tip_employers, {const: 1, type: Count}]}
+          then: s1a.h_tip_worksheet
+    note: "With more than one employer (counted across both spouses on a joint return), I take line 4c from the More Than One Employer Worksheet, line 2, as the instructions direct. With one employer or none, I use the larger of lines 4a and 4b. The more-than-one-occupation case is handled by the tipjob entry gates (tipjob.mixed, tipjob.other_work), not here. Line 4c is zero when s1a.tips is false."
+  - id: s1a.h_ot_worksheet
+    printed: "(helper)"
+    label: "Qualified Overtime Compensation From More Than One Employer Worksheet, line 2: Add the amounts from lines 1A through 1E, column (b), and enter this amount on Schedule 1-A, line 14a"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.ot_total}
+    note: "The catalog gives no computation for person.ot_total. I read it as each person's total of otjob column (b) (otjob.col_b) over that person's employers, and summed it over the persons on the return. That total includes qualified overtime not in Form W-2 box 1, which the line 14a instructions say to enter here. A single employer is treated as a one-row worksheet, so its column (b) equals the line 14a amount."
+  - id: s1a.line14a
+    printed: "14a"
+    label: "Qualified overtime compensation included in Form W-2, box 1. If you received qualified overtime compensation not reported on Form W-2, box 1, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1a.overtime, {const: false}]}
+          then: s1a.h_zero
+        - guard: {op: test, eq: [s1a.overtime, {const: true}]}
+          then: s1a.h_ot_worksheet
+```

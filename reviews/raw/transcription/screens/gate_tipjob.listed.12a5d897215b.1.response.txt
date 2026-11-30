@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the spouse—not the filer—received qualified tips from this employer in a listed occupation, so the filer can truthfully answer no to the singular 'you got tips' wording while the IRS still allows the spouse's amount."
+    irs_text: "i1040gi p. 101: “Fill out Schedule 1-A, Part II, only if: • You (and/or your spouse if filing a joint return) received qualified tips in 2025.”; p. 104: “If you and/or your spouse received qualified tips as employees with respect to employment with more than one employer...”"
+    why: "The gate asks whether any of “these tips” were for a listed job and the help refers to “the work you got tips for,” without covering the spouse. A spouse's listed-occupation tips from the same employer are still qualified tips on a joint return, so the condition can be false while the gated line has an amount."
+  - kind: "WIDE"
+    situation: "A married filer with qualified tips in a listed occupation files separately instead of jointly."
+    irs_text: "i1040gi p. 101: “If you are married, you must file a joint return with your spouse to claim this deduction.”"
+    why: "The occupation-list gate would be true, but the IRS gives no deduction amount for married filing separately; this is a deliberately broad gate rather than a missed amount."

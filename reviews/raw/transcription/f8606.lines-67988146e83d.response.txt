@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - id: f8606.dist
+    printed: "3 (question)"
+    label: "In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?"
+    type: Bool
+    expr: {op: copy, from: person.ira_dist}
+    shown_when: f8606.files
+    note: "The question is asked of the same person whose Form 8606 this entry is (one per person). The interview question person.ira_dist on that person's entry has the same wording, and its exclusions (rollovers, QCDs, HSA funding distributions, recharacterizations and returned contributions) match the Part I definition of distributions. So the question copies that answer instead of adding a new input. It is shown with the rest of Part I, which is completed only when the form is filed (f8606.files)."
+  - id: f8606.line14
+    printed: "14"
+    label: "Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2025 and earlier years (if the line 3 question is answered No: Enter the amount from line 3 on line 14. Do not complete the rest of Part I.)"
+    type: NonNegDollars
+    expr: {op: copy, from: f8606.line3}
+    refuses: [f8606.dist]
+    shown_when: f8606.files
+    note: "This slice covers nondeductible contributions with no 2025 distribution. On the No branch the form says to enter the amount from line 3 on line 14 and skip lines 4 to 13, so line 14 is a copy of line 3. On the Yes branch line 14 is line 3 minus line 13 (lines 4 to 13). Those lines need figures that are not in this slice's closed input interface: the year-end IRA value, the distributions and the conversions. That case is therefore refused through f8606.dist rather than computed with a zero line 13."
+```

@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer has both a Form 8582 prior-year unallowed passive loss and an excess-expense carryover from an earlier Worksheet 5-1 home-use year. The filer may answer NO because the Form 8582 held-back loss did not itself come from those home-use costs."
+    irs_text: "p527 p. 28: \"Renting a dwelling unit that is considered a home isn't a passive activity... The excess expenses that can't be used to offset income from other sources are carried forward to the next year and treated as rental expenses for the same property... This limitation will apply to expenses carried forward to another year even if you don't use the property as your home for that subsequent year.\"; i8582 p. 10: \"You find these amounts in Part VII, column (c), of your 2024 Form 8582\""
+    why: "Worksheet 5-1 carryovers are excess rental expenses from a non-passive home-use year, so they never appear in the Form 8582 Part VII figure a filer would think of as the 'held-back loss.' Asking whether 'any of the held-back loss came from' those costs lets a filer holding both kinds of carryover truthfully answer NO, and the tool then ignores the Worksheet 5-1 carryover. The question should ask directly whether any such Worksheet 5-1 expenses were carried over, whatever else was held back."
+```

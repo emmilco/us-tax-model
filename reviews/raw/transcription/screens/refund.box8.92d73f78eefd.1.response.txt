@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A sole proprietor whose only income is business income gets a refund of the state's ordinary individual income tax, which has no Form 1099-G box 8 check, and may answer YES because the tax was charged only on their business income."
+    irs_text: "f1099g p. 5, Box 8: \"the amount in box 2 is attributable to an income tax that applies exclusively to income from a trade or business and is not a tax of general application\""
+    why: "\"A tax charged only on income from a business\" can be read as describing this filer's own tax base, not a tax that by law applies only to business income. A general-application income tax refund is one the tool computes, so a YES here would wrongly end the interview."
+  - kind: "UNCLEAR"
+    situation: "A farmer who got no Form 1099-G, or one without box 8 checked, receives a refund of a state or local income tax imposed only on farming or trade income and may answer NO because they do not think of the farm as a \"business.\""
+    irs_text: "f1099g p. 5, Box 8: \"applies exclusively to income from a trade or business ... If taxable, report the amount in box 2 on Schedule C or F (Form 1040), as appropriate\""
+    why: "The question asks only about \"income from a business.\" The Schedule F case appears only in the help text, so a filer reading just the question could leave out a farm-only tax. The tool would then send that refund through the Schedule 1, line 1 computation."
+```

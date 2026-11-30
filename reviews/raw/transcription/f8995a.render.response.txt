@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "Line 27 is the line 16 total QBI component. The qbi.unsupported refusal excludes all business QBI, so the component is $0 in every supported case."
+  - key: "29"
+    status: MATCH
+    reason: "Line 29 is the 'Qualified REIT dividends and PTP (loss) carryforward from prior years.' The refusal excludes prior-year REIT/PTP loss carryovers, so $0 is correct within the supported cases."
+  - key: "38"
+    status: MATCH
+    reason: "Line 38 is the 'DPAD under section 199A(g) allocated from an agricultural or horticultural cooperative.' The refusal excludes cooperative patronage, so $0 is correct within the supported cases."
+  - key: "40"
+    status: MATCH
+    reason: "Line 40 says to 'Combine lines 28 and 29. If zero or greater, enter -0-.' With line 29 at $0 and line 28 nonnegative in the supported cases, the result is always -0-."
+  - key: "28"
+    status: MATCH
+    reason: "The instructions say qualified REIT dividends are 'reported to you on Form 1099-DIV, line 5,' subject to the more-than-45-day holding and no-obligated-payment conditions, which the input confirms. The refusal excludes PTP income."
+  - key: "30"
+    status: MATCH
+    reason: "Line 30 says to 'Combine lines 28 and 29. If less than zero, enter -0-.' With line 29 at $0 and line 28 nonnegative, this equals line 28."
+  - key: "31"
+    status: MATCH
+    reason: "Line 31 says 'Multiply line 30 by 20% (0.20)', and 1/5 is the same rate."
+  - key: "32"
+    status: MATCH
+    reason: "Line 32 says 'Add lines 27 and 31.'"
+  - key: "33"
+    status: MATCH
+    reason: "The instructions define taxable income before the QBI deduction as 'Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b.' Form 1040 line 11b is the 'Amount from line 11a,' so the program uses the same amount."
+  - key: "34"
+    status: UNCLEAR
+    reason: "The instructions say 'If you're not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040... line 7a,' but the restatement uses only the smaller of Schedule D lines 15 and 16. The text given does not show whether Schedule D is always computed, including any capital gain distributions, when the filer is not required to file it."
+  - key: "35"
+    status: MATCH
+    reason: "Line 35 says 'Subtract line 34 from line 33. If zero or less, enter -0-.'"
+  - key: "36"
+    status: MATCH
+    reason: "Line 36 says 'Multiply line 35 by 20% (0.20)', and 1/5 is the same rate."
+  - key: "37"
+    status: MATCH
+    reason: "Line 37 says 'Enter the smaller of line 32 or line 36.'"
+  - key: "39"
+    status: MATCH
+    reason: "Line 39 says 'Add lines 37 and 38.'"
+```

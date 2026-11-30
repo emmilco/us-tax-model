@@ -1,0 +1,77 @@
+```yaml
+claims:
+  - item: "f5695.part1_some"
+    sentences:
+      - quote: "In the section above line 1, enter the complete address of the home where you installed the qualified residential clean energy property or technology associated with lines 1 through 4 and 5b."
+        page: "i5695 p. 4"
+      - quote: "If you made improvements to more than one home, list the complete address of the home with the greatest total cost in the section above line 1. Then, attach a statement listing the additional addresses to Form 5695."
+        page: "i5695 p. 4"
+    why_uncovered: "No line, question or refusal asks for the address of the home where the Part I property was installed. Nothing picks the home with the greatest total cost when there is more than one, and nothing produces the statement listing the other addresses. The Part I cost questions only collect amounts."
+    effect: "presentation"
+  - item: "f5695.line17a"
+    sentences:
+      - quote: "Line 17d. Enter the complete address of your main home during 2025."
+        page: "i5695 p. 5"
+    why_uncovered: "Line 17a asks whether the improvements are on a main home in the United States and limits the claim to one main home. No item collects or enters the main home's address required on line 17d."
+    effect: "presentation"
+  - item: "f5695.line21a"
+    sentences:
+      - quote: "Line 21c. Enter the full address of each home where you installed qualified energy property."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 21a asks whether the property is at a US home used as a residence. No item collects the address of each home for line 21c."
+    effect: "presentation"
+  - item: "f5695.line25a"
+    sentences:
+      - quote: "Line 25b. Enter the code for the type(s) of enabled property from the following list."
+        page: "i5695 p. 6"
+    why_uncovered: "The line 25a question lists the kinds of enabled property, but it only gets a Yes or No answer. No item records which enabled-property code(s) A through G go on line 25b."
+    effect: "presentation"
+  - item: "f5695.line19e"
+    sentences:
+      - quote: "If you enter an amount on line 19e, attach a statement to your return listing the QMID and cost of each item included on line 19e."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 19e collects only a total cost, and the QMID question only asks whether the filer has the QMIDs. Nothing produces the required statement listing each door's QMID and cost."
+    effect: "presentation"
+  - item: "f5695.line20b"
+    sentences:
+      - quote: "If you enter an amount on line 20b, attach a statement to your return listing the QMID and cost of each item included on line 20b."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 20b collects only a total cost. No item gathers each item's QMID and cost, and nothing generates the attached statement."
+    effect: "presentation"
+  - item: "f5695.line22b"
+    sentences:
+      - quote: "If you enter an amount on line 22b, attach a statement to your return listing the QMID and cost of each item included on line 22b."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 22b collects only a total cost. Nothing gathers each air conditioner's QMID and cost or produces the attached statement."
+    effect: "presentation"
+  - item: "f5695.line23b"
+    sentences:
+      - quote: "If you enter an amount on line 23b, attach a statement to your return listing the QMID and cost of each item included on line 23b."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 23b collects only a total cost. Nothing gathers each water heater's QMID and cost or produces the attached statement."
+    effect: "presentation"
+  - item: "f5695.line24b"
+    sentences:
+      - quote: "If you enter an amount on line 24b, attach a statement to your return listing the QMID and cost of each item included on line 24b."
+        page: "i5695 p. 6"
+    why_uncovered: "Line 24b collects only a total cost. Nothing gathers each furnace or boiler's QMID and cost or produces the attached statement."
+    effect: "presentation"
+  - item: "f5695.line29b"
+    sentences:
+      - quote: "If you enter an amount on line 29b, attach a statement to your return listing the QMID and cost of each item included on line 29b."
+        page: "i5695 p. 7"
+    why_uncovered: "Line 29b collects only a total cost. Nothing gathers each heat pump's QMID and cost or produces the attached statement."
+    effect: "presentation"
+  - item: "f5695.line29d"
+    sentences:
+      - quote: "If you enter an amount on line 29d, attach a statement to your return listing the QMID and cost of each item included on line 29d."
+        page: "i5695 p. 7"
+    why_uncovered: "Line 29d collects only a total cost. Nothing gathers each heat pump water heater's QMID and cost or produces the attached statement."
+    effect: "presentation"
+  - item: "f5695.line29f"
+    sentences:
+      - quote: "If you enter an amount on line 29f, attach a statement to your return listing the QMID and cost of each item included on line 29f."
+        page: "i5695 p. 7"
+    why_uncovered: "Line 29f collects only a total cost. Nothing gathers each biomass stove or boiler's QMID and cost or produces the attached statement."
+    effect: "presentation"
+```

@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "(screen) (person.plan_screen)"
+    status: MATCH
+    reason: "Pub. 560 ch. 5 says its table and worksheets apply only to self-employed people with one defined contribution plan, not to SARSEPs. Its Rate Table covers whole-percentage rates up to 25%. The SECURE 2.0 higher limits, Roth SEP/SIMPLE and excess contributions are outside that simple computation. This screen narrows the program to the supported cases."
+  - key: "Step 1"
+    status: MATCH
+    reason: "Step 1 is 'Enter your net profit from Schedule C (Form 1040), line 31; Schedule F...; or Schedule K-1 (Form 1065), box 14, code A.' The restatement uses Schedule C line 31 results. A refusal excludes the other self-employment sources, and a plan with more than one Schedule C is screened out, consistent with 'only the earned income from that business is considered for that plan.'"
+  - key: "Step 2"
+    status: MATCH
+    reason: "Step 2 is 'Enter your deduction for self-employment tax from Schedule 1 (Form 1040), line 15.' Schedule SE line 13 says to enter the amount 'here and on Schedule 1 (Form 1040), line 15', so using Schedule SE line 13 for this person matches."
+  - key: "(screen) (person.ira_excess)"
+    status: MATCH
+    reason: "Pub. 590-A defines an excess contribution as the amount over the smaller of $7,000 ($8,000 if 50 or older) or taxable compensation, including amounts from a spouse, an employer or an improper rollover. The 6% tax applies if the excess is not withdrawn with its income by the due date including extensions. Screening out excess contributions and recharacterizations only narrows the supported cases."
+  - key: "(screen) (person.ira_extra_left)"
+    status: MATCH
+    reason: "This input restates the Pub. 590-A excess-contribution definition and the withdrawal-by-due-date condition. The parts not in the given pages (the Roth income limit and the joint-return compensation rule) only widen what is screened out."
+  - key: "27"
+    status: MATCH
+    reason: "Line 27 is 'Adjusted qualified education expenses... Don't enter more than $4,000.' The program takes worksheet line 1 (tuition, fees and course materials, which count for the AOC whether or not bought from the institution), subtracts line 3 (2a+2b+2c), floors at zero, and caps at $4,000. It applies this only to students who pass lines 23–26, the TIN test and the EIN test. A refusal covers the multiple-academic-period case."
+  - key: "28"
+    status: MATCH
+    reason: "Matches 'Subtract $2,000 from line 27. If zero or less, enter -0-.'"
+  - key: "29"
+    status: MATCH
+    reason: "Matches 'Multiply line 28 by 25% (0.25).'"
+  - key: "30"
+    status: MATCH
+    reason: "Matches 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29.'"
+  - key: "31"
+    status: MATCH
+    reason: "For the lifetime learning credit, qualified expenses are tuition and required fees, with books, supplies and equipment only if 'required to be paid to the institution'. The restatement takes those expenses less worksheet line 3, floored at zero, for eligible students not taking the AOC. Refusals cover a student whose TIN was only applied for ('Students must have been issued a TIN by the due date') and the multiple-period case."
+```

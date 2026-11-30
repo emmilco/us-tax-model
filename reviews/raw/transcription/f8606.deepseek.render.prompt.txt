@@ -1,0 +1,352 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8606
+Title: Form 8606 — Nondeductible IRAs, Part I (nondeductible contributions with no 2025 distribution), one per person
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (NonNegDollars): Enter the amount from person helper "This person's nondeductible traditional IRA contributions for 2025 (Form 8606 line 1)".
+    reported on this line only for an entry where: This person files Form 8606 (nondeductible contributions to a traditional IRA for 2025) (otherwise the line is left out for that entry)
+- printed "2" (NonNegDollars): Enter the amount from person helper "Form 8606 line 2 for this person (asked only when the person files Form 8606)".
+    reported on this line only for an entry where: This person files Form 8606 (nondeductible contributions to a traditional IRA for 2025) (otherwise the line is left out for that entry)
+- printed "3" (NonNegDollars): Add line 1 and line 2.
+    reported on this line only for an entry where: This person files Form 8606 (nondeductible contributions to a traditional IRA for 2025) (otherwise the line is left out for that entry)
+- printed "3 (question)" (Bool): person helper "Nondeductible contributions for 2025 with a 2025 traditional IRA distribution or Roth conversion" = true
+    reported on this line only for an entry where: This person files Form 8606 (nondeductible contributions to a traditional IRA for 2025) (otherwise the line is left out for that entry)
+- printed "14" (NonNegDollars): Enter the amount from line 3.
+    reported on this line only for an entry where: This person files Form 8606 (nondeductible contributions to a traditional IRA for 2025) (otherwise the line is left out for that entry)
+    refusal: when f8606.dist is true, cannot complete Form 8606 lines 4 to 13 (a 2025 traditional IRA distribution or Roth conversion with nondeductible contributions). With nondeductible contributions and a 2025 distribution from a traditional IRA or a Roth IRA conversion, the nontaxable part is figured on Form 8606 lines 4 to 13, which this tool does not prepare.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+- person.ira_nondeductible "This person's nondeductible traditional IRA contributions for 2025 (Form 8606 line 1)" (on person) (NonNegDollars): Choose — [helper "This person made traditional IRA contributions for 2025" = true → helper "Nondeductible contributions figured from the worksheet (the smaller of line 10 or 11, less line 12)"] [helper "This person made traditional IRA contributions for 2025" = false → line zero]
+- person.ira_8606_line2 "Form 8606 line 2 for this person (asked only when the person files Form 8606)" (on person) (NonNegDollars): Choose — [helper "This person files Form 8606 for nondeductible contributions to a traditional IRA for 2025" = true → helper "Your total basis in traditional IRAs before 2025 (Form 8606 line 2)"] [helper "This person files Form 8606 for nondeductible contributions to a traditional IRA for 2025" = false → line zero]
+    refusal: when person.ira_basis_gate is true, cannot complete Form 8606, line 2 (basis adjustments). Adjusting the Form 8606 line 2 basis for a Line 15c Worksheet amount, a return of excess contributions, a transfer incident to divorce or a rollover of a nontaxable part of a qualified plan is outside this tool.
+- person.ira_dist_gate "Nondeductible contributions for 2025 with a 2025 traditional IRA distribution or Roth conversion" (on person) (Bool): helper "This person made traditional IRA contributions for 2025" = true and helper "This person files Form 8606 for nondeductible contributions to a traditional IRA for 2025" = true and helper "In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?" = true
+- person.ira_has "This person made traditional IRA contributions for 2025" (on person) (Bool): helper "This person's traditional IRA contributions for 2025 (zero if the traditional IRA question was answered No)" > $0 (sales.zero)
+- person.ira_nd_figured "Nondeductible contributions figured from the worksheet (the smaller of line 10 or 11, less line 12)" (on person) (NonNegDollars): Subtract helper "Worksheet line 12 for this person's column (the smallest of line 7, 10 or 11). This is the most you can deduct" from helper "The smaller of line 10 or line 11 of the worksheet for this person". If zero or less, enter -0-.
+- person.ira_files_8606 "This person files Form 8606 for nondeductible contributions to a traditional IRA for 2025" (on person) (Bool): helper "This person's nondeductible traditional IRA contributions for 2025 (Form 8606 line 1)" > $0 (sales.zero)
+- person.ira_basis "Your total basis in traditional IRAs before 2025 (Form 8606 line 2)" (on person) (NonNegDollars): Input — Your total basis in traditional IRAs (Form 8606 line 2): zero if this is the first year you file Form 8606; otherwise the amount the Total Basis Chart in the Form 8606 instructions gives for the last Form 8606 you filed (generally line 14 of that form)
+- person.ira_basis_gate "A person who files Form 8606 and whose traditional IRA basis changed other than by nondeductible contributions" (on person) (Bool): helper "This person files Form 8606 for nondeductible contributions to a traditional IRA for 2025" = true and helper "Your traditional IRA basis changed other than by nondeductible contributions" = true
+- person.ira_dist "In 2025, did you take a distribution from a traditional IRA, or make a Roth IRA conversion?" (on person) (Bool): Input — In 2025, did you take a distribution from a traditional IRA (including a SEP or SIMPLE IRA), or make a Roth IRA conversion? Do not count rollovers, qualified charitable distributions, a one-time distribution to fund an HSA, recharacterizations, or returns of contributions made by the due date of the return.
+- person.ira_contrib "This person's traditional IRA contributions for 2025 (zero if the traditional IRA question was answered No)" (on person) (NonNegDollars): Choose — [helper "Did you make contributions (other than rollover contributions) to a traditional IRA for 2025?" = true → helper "Your traditional IRA contributions for 2025 (not rollovers)"] [helper "Did you make contributions (other than rollover contributions) to a traditional IRA for 2025?" = false → line zero]
+- person.ira_line12 "Worksheet line 12 for this person's column (the smallest of line 7, 10 or 11). This is the most you can deduct" (on person) (NonNegDollars): Enter the smaller of helper "The smaller of line 7 for this column and line 10" or helper "Worksheet line 11 for this person's column (traditional IRA contributions for 2025)".
+- person.ira_10or11 "The smaller of line 10 or line 11 of the worksheet for this person" (on person) (NonNegDollars): Enter the smaller of ira line 10 or helper "Worksheet line 11 for this person's column (traditional IRA contributions for 2025)".
+- person.ira_basis_adjusted "Your traditional IRA basis changed other than by nondeductible contributions" (on person) (Bool): Input — Did your traditional IRA basis change other than by nondeductible contributions? That is: did the last Form 8606 you filed with Part I completed have a Line 15c Worksheet with an amount on line 6; did you have a return of excess traditional IRA contributions; did you transfer or receive a traditional IRA incident to divorce; or did you roll over a nontaxable part of a qualified retirement plan to a traditional IRA that wasn't previously reported on Form 8606, line 2?
+- person.sav_trad "Did you make contributions (other than rollover contributions) to a traditional IRA for 2025?" (on person) (Bool): Input — Did you make contributions (other than rollover contributions) to a traditional IRA for 2025, deductible or not, including contributions made by the due date of your 2025 return for 2025?
+- person.ira_trad "Your traditional IRA contributions for 2025 (not rollovers)" (on person) (NonNegDollars): Input — Your contributions to your traditional IRAs for 2025, made in 2025 or made by April 15, 2026, and designated for 2025; do not include rollover contributions, contributions made in 2025 that you deducted for 2024, contributions withdrawn (with their earnings) by the due date of your return, trustees' fees billed separately, or employer contributions to a SEP or SIMPLE IRA
+- person.ira_7or10 "The smaller of line 7 for this column and line 10" (on person) (NonNegDollars): Enter the smaller of helper "Worksheet line 7 for this person's column" or ira line 10.
+- person.ira_line11 "Worksheet line 11 for this person's column (traditional IRA contributions for 2025)" (on person) (NonNegDollars): Enter the amount from helper "This person's traditional IRA contributions for 2025 (zero if the traditional IRA question was answered No)".
+    refusal: when ira.both_kinds is true, cannot complete Traditional and Roth IRA contributions on a joint return (Pub. 590-A). On a joint return where you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, the IRA deduction is figured with Pub. 590-A, which this tool does not prepare.
+    refusal: when ira.kbh_short is true, cannot complete IRA deduction on a joint return with little compensation (Pub. 590-A worksheet). On a joint return with line 10 of the IRA Deduction Worksheet under $14,000 ($15,000 or $16,000 with spouses age 50 or older), the IRA deduction is figured with the worksheet in Pub. 590-A, which this tool does not prepare.
+    refusal: when person.ira_excess_gate is true, cannot complete Excess or recharacterized IRA contributions (Form 5329 Parts III and IV, Pub. 590-A). Traditional or Roth IRA contributions for 2025 that are more than allowed or were recharacterized, and an excess contribution from an earlier year still in an IRA, are outside this tool.
+    refusal: when person.ira_over_limit is true, cannot complete Excess IRA contributions (Form 5329 Part III, Pub. 590-A). Your traditional and Roth IRA contributions for 2025 are together more than $7,000 ($8,000 if age 50 or older), an excess contribution, which is outside this tool.
+    refusal: when ira.over_comp is true, cannot complete Excess IRA contributions (Form 5329 Part III, Pub. 590-A). The traditional and Roth IRA contributions for 2025 on this return are more than the compensation on line 10 of the IRA Deduction Worksheet, an excess contribution, which is outside this tool.
+    refusal: when ira.special_gate is true, cannot complete IRA deduction special cases (Pub. 590-A). Nonqualified deferred compensation in box 1 (Form W-2 box 11 or code Z, Form 1099-MISC box 15), fellowship or stipend payments not on a Form W-2, repayments of qualified reservist distributions and difficulty of care payments change the IRA compensation or contribution limits; they are outside this tool.
+    refusal: when ira.excl_gate is true, cannot complete IRA deduction with excluded foreign or possession income (Pub. 590-A). With a retirement plan coverage and Form 2555 (or excluded income from Form 4563 or Puerto Rico), the IRA deduction is figured with Pub. 590-A, which this tool does not prepare.
+    refusal: when ira.combat_gate is true, cannot complete Nontaxable combat pay in IRA compensation (IRA Deduction Worksheet, line 8). Nontaxable combat pay counts as compensation for the IRA deduction; it is outside this tool.
+- person.ira_line7 "Worksheet line 7 for this person's column" (on person) (NonNegDollars): Choose — [ira helper "You (or, on a joint return, your spouse) were covered by a retirement plan (Yes on line 1a or 1b)" = true → helper "Line 7 when someone is covered by a retirement plan (lines 2 through 6 completed)"] [ira helper "You (or, on a joint return, your spouse) were covered by a retirement plan (Yes on line 1a or 1b)" = false → helper "The applicable amount for this person ($7,000 if under age 50 at the end of 2025; $8,000 if age 50 or older)"]
+- ira.both_kinds "A joint return on which you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025" (on ira) (Bool): helper "Married filing jointly" = true and helper "Anyone on the return made traditional IRA contributions for 2025" = true and helper "Roth IRA contributions for 2025 on this return (you and your spouse)" > $0 (sales.zero)
+- ira.kbh_short "Married filing jointly with traditional IRA contributions and line 10 less than the amount in the caution" (on ira) (Bool): helper "Anyone on the return made traditional IRA contributions for 2025" = true and helper "Married filing jointly" = true and line 10 < helper "The amount in the caution below line 10 ($14,000; $15,000 if one spouse is age 50 or older; $16,000 if both are)"
+- person.ira_excess_gate "This person's IRA contributions for 2025 are excess or recharacterized, or an earlier excess remains (screen)" (on person) (Bool): helper "This person made traditional or Roth IRA contributions for 2025" = true and column (screen) (person.ira_excess) = true
+- person.ira_over_limit "This person's traditional and Roth IRA contributions for 2025 together are more than the applicable amount" (on person) (Bool): helper "This person made traditional IRA contributions for 2025" = true and helper "This person's traditional and Roth IRA contributions for 2025" > helper "The applicable amount for this person ($7,000 if under age 50 at the end of 2025; $8,000 if age 50 or older)"
+- ira.over_comp "Traditional and Roth IRA contributions for 2025 more than the compensation on line 10" (on ira) (Bool): helper "Anyone on the return made traditional IRA contributions for 2025" = true and helper "Traditional and Roth IRA contributions for 2025 on this return" > line 10
+- ira.special_gate "Traditional IRA contributions with an IRA deduction special case (screen)" (on ira) (Bool): helper "Anyone on the return made traditional IRA contributions for 2025" = true and column (screen) (ira.special) = true
+- ira.excl_gate "Traditional IRA contributions, someone covered by a retirement plan, and Form 2555 or 4563 or income excluded as a bona fide resident of Puerto Rico" (on ira) (Bool): helper "Anyone on the return made traditional IRA contributions for 2025" = true and helper "You (or, on a joint return, your spouse) were covered by a retirement plan (Yes on line 1a or 1b)" = true and sa helper "Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?" = true
+- ira.combat_gate "Traditional IRA contributions with nontaxable combat pay" (on ira) (Bool): helper "Anyone on the return made traditional IRA contributions for 2025" = true and s8812 helper "Any nontaxable combat pay (Form W-2, box 12, code Q)?" = true
+- ira.anyone_covered "You (or, on a joint return, your spouse) were covered by a retirement plan (Yes on line 1a or 1b)" (on ira) (Bool): helper "Number of persons on the return covered by a retirement plan" > 0 (a count)
+- person.ira_line7_figured "Line 7 when someone is covered by a retirement plan (lines 2 through 6 completed)" (on person) (NonNegDollars): Choose — [helper "The line 6 result is at or above the threshold (enter the applicable amount on line 7)" = true → helper "The applicable amount for this person ($7,000 if under age 50 at the end of 2025; $8,000 if age 50 or older)"] [helper "The line 6 result is at or above the threshold (enter the applicable amount on line 7)" = false → helper "Line 7 when the line 6 result is under the threshold (zero when line 6 is No)"]
+- person.ira_limit "The applicable amount for this person ($7,000 if under age 50 at the end of 2025; $8,000 if age 50 or older)" (on person) (NonNegDollars): Choose — [helper "Were you age 50 or older at the end of 2025?" = true → helper "$8,000"] [helper "Were you age 50 or older at the end of 2025?" = false → helper "$7,000"]
+- ira.joint "Married filing jointly" (on ira) (Bool): f1040 line Filing Status = 'mfj'
+- ira.any_trad "Anyone on the return made traditional IRA contributions for 2025" (on ira) (Bool): helper "Traditional IRA contributions for 2025 on this return (you and your spouse)" > $0 (sales.zero)
+- ira.roth_total "Roth IRA contributions for 2025 on this return (you and your spouse)" (on ira) (NonNegDollars): Add person.sav_roth over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- ira.kbh_amount "The amount in the caution below line 10 ($14,000; $15,000 if one spouse is age 50 or older; $16,000 if both are)" (on ira) (NonNegDollars): Choose — [helper "Number of spouses age 50 or older at the end of 2025" ≥ 0 (a count) and helper "Number of spouses age 50 or older at the end of 2025" < 1 (a count) → helper "$14,000"] [helper "Number of spouses age 50 or older at the end of 2025" ≥ 1 (a count) and helper "Number of spouses age 50 or older at the end of 2025" < 2 (a count) → helper "$15,000"] [helper "Number of spouses age 50 or older at the end of 2025" ≥ 2 (a count) → helper "$16,000"]
+- person.ira_any_contrib "This person made traditional or Roth IRA contributions for 2025" (on person) (Bool): (helper "This person made traditional IRA contributions for 2025" = true or helper "Your contributions to a Roth IRA for 2025 (not rollovers or conversions)" > $0 (sales.zero))
+- person.ira_own_total "This person's traditional and Roth IRA contributions for 2025" (on person) (NonNegDollars): Add helper "This person's traditional IRA contributions for 2025 (zero if the traditional IRA question was answered No)" and helper "Your contributions to a Roth IRA for 2025 (not rollovers or conversions)".
+- ira.all_total "Traditional and Roth IRA contributions for 2025 on this return" (on ira) (NonNegDollars): Add helper "Traditional IRA contributions for 2025 on this return (you and your spouse)" and helper "Roth IRA contributions for 2025 on this return (you and your spouse)".
+- sa.excluded_income "Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?" (on sa) (Bool): Input — Are you filing Form 2555 or Form 4563, or do you have income excluded as a bona fide resident of Puerto Rico?
+- s8812.combat_pay "Any nontaxable combat pay (Form W-2, box 12, code Q)?" (on s8812) (Bool): Input — Did you receive any nontaxable combat pay in 2025 (it is generally shown in Form W-2, box 12, code Q)?
+- ira.cov_count "Number of persons on the return covered by a retirement plan" (on ira) (Count): Add person.one over every confirmed person entry for which helper "Covered by a retirement plan (worksheet line 1a or 1b for this person)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- person.ira_at_full "The line 6 result is at or above the threshold (enter the applicable amount on line 7)" (on person) (Bool): helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" ≥ helper "The line 6 result at or above which this column takes the applicable amount ($10,000 or $20,000)"
+- person.ira_below "Line 7 when the line 6 result is under the threshold (zero when line 6 is No)" (on person) (NonNegDollars): Choose — [helper "Line 5 is less than line 2 in this person's column (line 6, Yes)" = true → helper "If the result is $200 or more, enter the result; but if it is less than $200, enter $200"] [helper "Line 5 is less than line 2 in this person's column (line 6, Yes)" = false → line zero]
+- person.ira_age50 "Were you age 50 or older at the end of 2025?" (on person) (Bool): Input — Were you age 50 or older at the end of 2025?
+- person.ira_limit_over50 "$8,000" (on person) (NonNegDollars): Enter $8,000 (ira.limit_50).
+- person.ira_limit_under50 "$7,000" (on person) (NonNegDollars): Enter $7,000 (ira.limit).
+- ira.contrib_total "Traditional IRA contributions for 2025 on this return (you and your spouse)" (on ira) (NonNegDollars): Add person.ira_contrib over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person.sav_roth "Your contributions to a Roth IRA for 2025 (not rollovers or conversions)" (on person) (NonNegDollars): Input — Your contributions to a Roth IRA for 2025, including contributions made by the due date of your 2025 return that are for 2025; do not include rollover contributions or conversions; zero if none
+- ira.age50_count "Number of spouses age 50 or older at the end of 2025" (on ira) (Count): Add person.one over every confirmed person entry for which helper "Were you age 50 or older at the end of 2025?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- ira.kbh_none "$14,000" (on ira) (NonNegDollars): Enter $14,000 (ira.kbh_none).
+- ira.kbh_one "$15,000" (on ira) (NonNegDollars): Enter $15,000 (ira.kbh_one).
+- ira.kbh_both "$16,000" (on ira) (NonNegDollars): Enter $16,000 (ira.kbh_both).
+- person.sav_roth "Your contributions to a Roth IRA for 2025 (not rollovers or conversions)" (on person) (NonNegDollars): Input — Your contributions to a Roth IRA for 2025, including contributions made by the due date of your 2025 return that are for 2025; do not include rollover contributions or conversions; zero if none
+- person.one "One entry for this person" (on person) (Count): Enter 1 (person.one).
+- person.ira_line6 "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" (on person) (NonNegDollars): Subtract ira line 5 from helper "Worksheet line 2 for this person's column". If zero or less, enter -0-.
+- person.ira_full "The line 6 result at or above which this column takes the applicable amount ($10,000 or $20,000)" (on person) (NonNegDollars): Choose — [helper "This column takes the single rule (70% or 80%, the $10,000 threshold) — not married filing jointly or qualifying surviving spouse, or the column of a person who wasn't covered by a retirement plan" = true → helper "$10,000"] [helper "This column takes the single rule (70% or 80%, the $10,000 threshold) — not married filing jointly or qualifying surviving spouse, or the column of a person who wasn't covered by a retirement plan" = false → helper "$20,000"]
+- person.ira_line6_yes "Line 5 is less than line 2 in this person's column (line 6, Yes)" (on person) (Bool): helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" > $0 (sales.zero)
+- person.ira_floor "If the result is $200 or more, enter the result; but if it is less than $200, enter $200" (on person) (NonNegDollars): Enter the larger of helper "If the result isn't a multiple of $10, increase it to the next multiple of $10" or helper "$200".
+- person.ira_contrib "This person's traditional IRA contributions for 2025 (zero if the traditional IRA question was answered No)" (on person) (NonNegDollars): Choose — [helper "Did you make contributions (other than rollover contributions) to a traditional IRA for 2025?" = true → helper "Your traditional IRA contributions for 2025 (not rollovers)"] [helper "Did you make contributions (other than rollover contributions) to a traditional IRA for 2025?" = false → line zero]
+- person.ira_line2 "Worksheet line 2 for this person's column" (on person) (NonNegDollars): Choose — [helper "Married filing jointly and this person was not covered by a retirement plan" = true → helper "$246,000"] [helper "Married filing jointly and this person was not covered by a retirement plan" = false → helper "The line 2 amount for the filing status ($89,000; $146,000 if married filing jointly or qualifying surviving spouse)"]
+- person.ira_wide "This column takes the single rule (70% or 80%, the $10,000 threshold) — not married filing jointly or qualifying surviving spouse, or the column of a person who wasn't covered by a retirement plan" (on person) (Bool): (ira helper "Married filing jointly or qualifying surviving spouse" = false or helper "Covered by a retirement plan (worksheet line 1a or 1b for this person)" = false)
+- person.ira_full_narrow "$10,000" (on person) (NonNegDollars): Enter $10,000 (ira.full_narrow).
+- person.ira_full_joint "$20,000" (on person) (NonNegDollars): Enter $20,000 (ira.full_joint).
+- person.ira_rounded "If the result isn't a multiple of $10, increase it to the next multiple of $10" (on person) (NonNegDollars): Round helper "Line 6 multiplied by the percentage that applies to this column" up to the next multiple of $10.
+- person.ira_min "$200" (on person) (NonNegDollars): Enter $200 (ira.min).
+- person.ira_not_covered_joint "Married filing jointly and this person was not covered by a retirement plan" (on person) (Bool): ira helper "Married filing jointly" = true and helper "Covered by a retirement plan (worksheet line 1a or 1b for this person)" = false
+- person.ira_line2_nc "$246,000" (on person) (NonNegDollars): Enter $246,000 (ira.line2_not_covered).
+- person.ira_line2_status "The line 2 amount for the filing status ($89,000; $146,000 if married filing jointly or qualifying surviving spouse)" (on person) (NonNegDollars): Enter single $89,000; mfj $146,000; mfs $10,000; hoh $89,000; qss $146,000 (ira.line2).
+- ira.joint_type "Married filing jointly or qualifying surviving spouse" (on ira) (Bool): (f1040 line Filing Status = 'mfj' or f1040 line Filing Status = 'qss')
+- person.ira_cov "Covered by a retirement plan (worksheet line 1a or 1b for this person)" (on person) (Bool): (helper "Were you covered by a retirement plan at work in 2025?" = true or helper "This person contributed for themselves to a SEP or SIMPLE IRA as a self-employed person (person.plan)" = true)
+- person.ira_prod "Line 6 multiplied by the percentage that applies to this column" (on person) (NonNegDollars): Choose — [helper "This column takes the single rule (70% or 80%, the $10,000 threshold) — not married filing jointly or qualifying surviving spouse, or the column of a person who wasn't covered by a retirement plan" = true → helper "Line 6 multiplied by 70% (0.70), or by 80% (0.80) for a person age 50 or older at the end of 2025"] [helper "This column takes the single rule (70% or 80%, the $10,000 threshold) — not married filing jointly or qualifying surviving spouse, or the column of a person who wasn't covered by a retirement plan" = false → helper "Line 6 multiplied by 35% (0.35), or by 40% (0.40) for a person age 50 or older at the end of 2025"]
+- person.ira_work_plan "Were you covered by a retirement plan at work in 2025?" (on person) (Bool): Input — Were you covered by a retirement plan at work for 2025 (a qualified pension, profit-sharing or 401(k), annuity, SEP, SIMPLE or other employer plan), even if you were not vested in it?
+- person.ira_se_plan "This person contributed for themselves to a SEP or SIMPLE IRA as a self-employed person (person.plan)" (on person) (Bool): helper "This person has at least one Schedule C" = true and not helper "Retirement plan of this self-employed person" = 'none'
+- person.ira_prod_wide "Line 6 multiplied by 70% (0.70), or by 80% (0.80) for a person age 50 or older at the end of 2025" (on person) (NonNegDollars): Choose — [helper "Were you age 50 or older at the end of 2025?" = true → helper "Line 6 multiplied by 80% (0.80)"] [helper "Were you age 50 or older at the end of 2025?" = false → helper "Line 6 multiplied by 70% (0.70)"]
+- person.ira_prod_joint "Line 6 multiplied by 35% (0.35), or by 40% (0.40) for a person age 50 or older at the end of 2025" (on person) (NonNegDollars): Choose — [helper "Were you age 50 or older at the end of 2025?" = true → helper "Line 6 multiplied by 40% (0.40)"] [helper "Were you age 50 or older at the end of 2025?" = false → helper "Line 6 multiplied by 35% (0.35)"]
+- person.has_sc "This person has at least one Schedule C" (on person) (Bool): helper "Number of Schedules C for this person" > 0 (a count)
+- person.plan "Retirement plan of this self-employed person" (on person) (Enum(retire_plan)): Input — Did you (this person) contribute for yourself, as a self-employed person, to a SEP IRA (sep) or a SIMPLE IRA (simple) for 2025, or to neither (none)?
+- person.ira_p80 "Line 6 multiplied by 80% (0.80)" (on person) (NonNegDollars): Multiply helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" by 80% (0.80) (ira.rate_80).
+- person.ira_p70 "Line 6 multiplied by 70% (0.70)" (on person) (NonNegDollars): Multiply helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" by 70% (0.70) (ira.rate_70).
+- person.ira_p40 "Line 6 multiplied by 40% (0.40)" (on person) (NonNegDollars): Multiply helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" by 40% (0.40) (ira.rate_40).
+- person.ira_p35 "Line 6 multiplied by 35% (0.35)" (on person) (NonNegDollars): Multiply helper "Worksheet line 6 for this person's column: is line 5 less than line 2? If yes, subtract line 5 from line 2 (if no, zero: none of the contributions are deductible)" by 35% (0.35) (ira.rate_35).
+- person.sc_count "Number of Schedules C for this person" (on person) (Count): Add sc.one over every confirmed sc entry, within the current person when parent-bound. An unanswered roster is unknown.
+- sc.one "One business" (on sc) (Count): Enter 1 (sc.one).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- ira line 5: "Subtract line 4 from line 3. If married filing jointly, enter the result in both columns"
+- ira line 10: "Add lines 8 and 9"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i8606 (2025) page 2 of 20, in reading order =====
+General Instructions
+Purpose of Form
+Use Form 8606 to report: • Nondeductible contributions you made to traditional IRAs; • Distributions from traditional IRAs, if you have a basis in these IRAs; • Conversions from traditional IRAs to Roth IRAs; and • Distributions from Roth IRAs.
+Nondeductible contributions to a traditional IRA do not include employer contributions (including contributions made pursuant to a salary reduction arrangement) made to a SEP IRA under a SEP arrangement or to a SIMPLE IRA under a SIMPLE IRA plan.
+!
+CAUTION
+Additional information. For more details on IRAs, see Pub. 590-A, Contributions to Individual Retirement Arrangements (IRAs); Pub. 590-B, Distributions from Individual Retirement Arrangements (IRAs); and Pub. 560, Retirement Plans for Small Business.
+If you received distributions from a traditional IRA in 2025 and you have never made nondeductible contributions (including nontaxable amounts you rolled over from a qualified retirement plan) to these IRAs, don’t report the distributions on 2025 Form 8606. Instead, see Lines 4a and 4b in the 2025 Instructions for Form 1040 or the 2025 Instructions for Form 1040-NR. Also, to find out if any of your contributions to traditional IRAs are deductible, see the instructions for Schedule 1 in the Instructions for Form 1040.
+TIP
+Who Must File
+File 2025 Form 8606 if any of the following apply. • You made nondeductible contributions to a traditional IRA for 2025. Nondeductible contributions to a traditional IRA do not include employer contributions (including contributions made pursuant to a salary reduction arrangement) made to a SEP IRA under a SEP arrangement or to a SIMPLE IRA under a SIMPLE IRA plan. • You received distributions from a traditional IRA in 2025; your basis in these IRAs is more than zero; and you made a repayment to an IRA of a qualified reservist distribution or a repayment of “any 2025 retirement plan distributions whose repayments are treated as rollovers” (see Definitions, later). However, you do not need to file 2025 Form 8606 if your only distributions made in 2025 were qualified birth or adoption distributions, emergency personal expense distributions, domestic abuse distributions, and/or terminal illness distributions, and you repaid them in full in 2025. • You received distributions from a traditional IRA in 2025 and your basis in these IRAs is more than zero. For this purpose, a distribution doesn’t include a distribution that is rolled over (other than a repayment of certain 2025 retirement plan distribution repayments treated as rollovers (see Special Terms under Definitions, later)), qualified charitable distribution, one-time distribution to
+fund an HSA, conversion, recharacterization, or return of certain contributions. • You or your spouse transferred all or part of their traditional IRA in 2025 to the other spouse under a divorce or separation agreement where the transfer resulted in a change in the basis of the IRA of either spouse. • You converted an amount from a traditional IRA to a Roth IRA in 2025. • You received distributions from a Roth IRA in 2025 (other than a rollover, recharacterization, or return of certain contributions—see the instructions for Part III, later). • You received a distribution from an inherited traditional IRA that has a basis, or you received a distribution from an inherited Roth IRA that wasn’t a qualified distribution. You may need to file more than one Form 8606. See IRA with basis under What if You Inherit an IRA? in Pub. 590-B for more information.
+Note: If you recharacterized a 2025 Roth IRA contribution as a traditional IRA contribution, or vice versa, treat the contribution as having been made to the second IRA, not the first IRA. See Recharacterizations, later.
+You don’t have to file Form 8606 solely to report
+regular contributions to Roth IRAs. But see What
+TIP
+Records Must I Keep, later.
+When and Where To File
+File 2025 Form 8606 with your 2025 Form 1040, 1040-SR, or 1040-NR by the due date, including extensions, of your return.
+If you aren’t required to file an income tax return but are required to file 2025 Form 8606, sign 2025 Form 8606 and send it to the IRS at the same time and place you would otherwise file 2025 Form 1040, 1040-SR, or 1040-NR. Be sure to include your address on page 1 of the form and your signature and the date on page 2 of the form.
+Definitions
+This section contains the following definitions. • IRAs Generally. • Deemed IRAs. • Traditional IRAs. • Roth IRAs. • SEP IRAs: Traditional and Roth. • SIMPLE IRAs: Traditional and Roth. • Special Terms.
+IRAs Generally
+An IRA is an individual retirement account or an individual retirement annuity. • An individual retirement account is a trust or custodial account set up in the United States for the exclusive benefit of you or your beneficiaries. The account is created by a written document showing the account meets certain requirements. • You can open an individual retirement annuity by purchasing an annuity contract or an endowment contract from a life insurance company. An individual retirement annuity must be issued in your name as the owner, and either you or your beneficiaries who survive you are the only ones who can receive the benefits or payments. An
+2
+Instructions for Form 8606 (2025)
+
+
+===== i8606 (2025) page 9 of 20, in reading order =====
+Part I—Nondeductible Contributions to Traditional IRAs and Distributions From Traditional IRAs
+Line 1
+If you used the IRA Deduction Worksheet in the Form 1040 instructions or as referred to in the Form 1040-NR instructions, subtract line 12 of the worksheet (or the amount you chose to deduct on Schedule 1 (Form 1040), line 20, if less) from the smaller of line 10 or line 11 of the worksheet. Enter the result on line 1 of Form 8606. You can’t deduct the amount included on line 1.
+If you used the worksheet Figuring Your Reduced IRA Deduction for 2025 in Pub. 590-A, enter on line 1 of Form 8606 any nondeductible contributions from the appropriate lines of that worksheet.
+If you didn’t have any deductible contributions, you can make nondeductible contributions up to your contribution limit (see Overall Contribution Limit for Traditional and Roth IRAs, earlier). Enter on line 1 of Form 8606 your nondeductible contributions.
+Include on line 1 any repayment of a qualified reservist distribution.
+Don’t include on line 1 contributions that you had returned to you with the related earnings (or less any loss). See Return of IRA Contributions, earlier.
+Line 2
+Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise, use the Total Basis Chart to find the amount to enter on line 2.
+However, you may need to enter an amount that is more than -0- (even if this is the first year you are required to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the following. • You had a return of excess traditional IRA contributions (see Return of Excess Traditional IRA Contributions, earlier). • Incident to divorce, you transferred or received part or all of a traditional IRA (see the last bulleted item under Line 7, later).
+Total Basis Chart—Line 2
+IF the last Form 8606 you filed was for . . .
+a year after 2023 and before 2025
+a year after 2000 and before 2024
+a year after 1992 and before 2001
+a year after 1988 and before 1993
+1988
+1987
+• You rolled over any nontaxable portion of your qualified retirement plan to a traditional IRA that wasn’t previously reported on Form 8606, line 2. Include the nontaxable portion on line 2.
+Line 4
+If you made contributions to traditional IRAs for 2025 in 2025 and 2026 and you have both deductible and nondeductible contributions, you can choose to treat the contributions made in 2025 first as nondeductible contributions and then as deductible contributions, or vice versa. Example. You made contributions for 2025 of $2,000 in May 2025 and $2,000 in January 2026, of which $3,000 is deductible and $1,000 is nondeductible. You choose $1,000 of your contribution in 2025 to be nondeductible. You enter the $1,000 on line 1, but not line 4, and it becomes part of your basis for 2025. Although the contributions to traditional IRAs for 2025 that you made from January 1, 2026, through April 15, 2025, can be treated as nondeductible, they aren’t included in figuring the nontaxable part of any distributions you received in 2025.
+Line 6
+Enter the total value of all your traditional IRAs as of December 31, 2025, plus any outstanding rollovers. A statement should be sent to you by January 31, 2026, showing the value of each IRA on December 31, 2025. However, if you recharacterized any amounts originally contributed, enter on line 6 the total value, taking into account all recharacterizations of those amounts, including recharacterizations made after December 31, 2025. For purposes of line 6, a rollover is a tax-free distribution from any traditional IRA that is contributed to another traditional IRA. The rollover must be completed within 60 days after receiving the distribution from the first IRA. An outstanding rollover is generally the amount of any distribution received in 2025 after November 1, 2025, that was rolled over in 2026, but within the 60-day rollover period. A rollover between a traditional SIMPLE IRA and a qualified retirement plan or an IRA (other than a traditional SIMPLE IRA) can only take place after your first 2 years of participation in the traditional SIMPLE IRA. See Pub. 590-A for more details.
+THEN enter on line 2 . . .
+the amount from line 14 of that Form 8606 as adjusted to include the amount from line 6 of the Line 15c Worksheet, if any, you completed the last time you filed a Form 8606 with Part I completed. See Line 14, earlier.
+the amount from line 14 of that Form 8606.
+the amount from line 12 of that Form 8606.
+the amount from line 14 of that Form 8606.
+the total of the amounts on lines 7 and 16 of that Form 8606.
+the total of the amounts on lines 4 and 13 of that Form 8606.
+9
+Instructions for Form 8606 (2025)
+
+
+===== f8606 (2025) page 1 of 2, as laid out =====
+       8606                                                        Nondeductible IRAs                                                                  OMB No. 1545-0074
+
+
+                                                                                                                                                        2025
+Form
+                                                     Attach to 2025 Form 1040, 1040-SR, or 1040-NR.
+Department of the Treasury                                                                                                                             Attachment
+                                           Go to www.irs.gov/Form8606 for instructions and the latest information.
+Internal Revenue Service                                                                                                                               Sequence No. 48
+Name. If married, file a separate form for each spouse required to file 2025 Form 8606. See instructions.                                 Your social security number
+
+
+                             Home address (number and street, or P.O. box if mail is not delivered to your home)                                       Apt. no.
+Fill in Your Address
+Only if You Are              City, town or post office, state, and ZIP code. If you have a foreign address, also complete the spaces below. See instructions.
+Filing This Form by
+Itself and Not With
+                             Foreign country name                                      Foreign province/state/county                      Foreign postal code
+Your Tax Return
+
+Note: Except where stated otherwise, “traditional IRA” includes traditional SEP IRAs and traditional SIMPLE IRAs. “Roth IRA” includes
+Roth SEP IRAs and Roth SIMPLE IRAs.
+ Part I         Nondeductible Contributions to Traditional IRAs and Distributions From Traditional IRAs
+                Complete this part only if one or more of the following apply.
+                • You made nondeductible contributions to a traditional IRA for 2025. Nondeductible contributions to a traditional IRA do
+                  not include employer contributions made to a SEP IRA pursuant to a SEP arrangement or to a SIMPLE IRA pursuant to
+                  a SIMPLE IRA plan.
+                • You took distributions from a traditional IRA in 2025 and you made nondeductible contributions to a traditional IRA in
+                  2025 or an earlier year. For this purpose, “distributions” does not include rollovers (but does include certain 2025
+                  retirement plan distribution repayments treated as rollovers (see instructions)). Also, it does not include qualified
+                  charitable distributions, one-time distributions to fund an HSA, conversions, recharacterizations, or returns of certain
+                  contributions.
+                • You converted part, but not all, of your traditional IRAs to Roth IRAs in 2025 and you made nondeductible contributions
+                  to a traditional IRA in 2025 or an earlier year.
+   1     Enter your nondeductible contributions to traditional IRAs for 2025, including those made for 2025
+         from January 1, 2026, through April 15, 2026. See instructions . . . . . . . . . . . . .                                                 1
+   2     Enter your total basis in traditional IRAs. See instructions . . . . . . . . . . . . . . .                                               2
+   3     Add lines 1 and 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                3
+
+          In 2025, did you take a distribution                         No             Enter the amount from line 3 on line 14.
+          from a traditional IRA, or make a                                           Do not complete the rest of Part I.
+          Roth IRA conversion?                                        Yes             Go to line 4.
+
+   4     Enter those contributions included on line 1 that were made from January 1, 2026, through April 15,
+         2026 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                     4
+   5     Subtract line 4 from line 3 . . . . . . . . . . . . . . . . . . . . . . . . .                                                            5
+   6     Enter the value of all your traditional IRAs as of December 31, 2025, plus any outstanding rollovers.
+         Subtract certain 2025 retirement plan distribution repayments treated as rollovers, if any. See
+         instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                 6
+   7     Enter your distributions from traditional IRAs in 2025. Do not include rollovers (but do include certain
+         2025 retirement plan distribution repayments treated as rollovers (see instructions)). Also, do not include
+         qualified charitable distributions; a one-time distribution to fund an HSA; conversions to a Roth IRA;
+         certain returned contributions; or recharacterizations of traditional IRA contributions. See instructions .                              7
+   8     Enter the net amount you converted from traditional IRAs to Roth IRAs in 2025. Also, enter this amount
+         on line 16 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                 8
+  9      Add lines 6, 7, and 8 . . . . . . . . . . . . . . . . . . .                           9
+ 10      Divide line 5 by line 9. Enter the result as a decimal rounded to at least 3
+         places. If the result is 1.000 or more, enter “1.000” . . . . . . . . .              10      ×    .
+ 11      Multiply line 8 by line 10. This is the nontaxable portion of the amount you
+         converted to Roth IRAs. Also, enter this amount on line 17 . . . . . . .             11
+ 12      Multiply line 7 by line 10. This is the nontaxable portion of your distributions
+         that you did not convert to a Roth IRA . . . . . . . . . . . . .                     12
+ 13      Add lines 11 and 12. This is the nontaxable portion of all your distributions . . . . . . . . .                                          13
+ 14      Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2025 and earlier years .                                  14
+For Privacy Act and Paperwork Reduction Act Notice, see separate instructions.                                Cat. No. 63966F             Form 8606 (2025) Created 5/7/25
+
+
+===== f8606 (2025) page 2 of 2, as laid out =====
+Form 8606 (2025)                                                                                                                                                 Page 2
+ Part I       Nondeductible Contributions to Traditional IRAs and Distributions From Traditional IRAs (continued)
+ 15a Subtract line 12 from line 7 . . . . . . . . . . . . . . . . . . . . . . . . .                                                          15a
+   b Enter the amount on line 15a attributable to qualified disaster distributions, if any, from 2025 Form(s)
+     8915-F. See instructions. Also, enter this amount on 2025 Form(s) 8915-F, line 18, as applicable. See
+     instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                                15b
+    c   Taxable amount. Subtract line 15b from line 15a. Reduce that amount by certain 2025 retirement
+        plan distribution repayments (other than those reported on Form 8915-F) that are treated as rollovers.
+        See instructions. If more than zero, also include this amount on 2025 Form 1040, 1040-SR, or
+        1040-NR, line 4b . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                             15c
+        Note: You may be subject to an additional 10% tax on the amount on line 15c if you were under age
+        59½ at the time of the distribution. See instructions.
+ Part II      2025 Conversions From Traditional IRAs to Roth IRAs
+              Complete this part if you converted part or all of your traditional IRAs to a Roth IRA in 2025.
+ 16     If you completed Part I, enter the amount from line 8. Otherwise, enter the net amount you converted
+        from traditional IRAs to Roth IRAs in 2025 . . . . . . . . . . . . . . . . . . . .                                                    16
+ 17     If you completed Part I, enter the amount from line 11. Otherwise, enter your basis in the amount on
+        line 16. See instructions . . . . . . . . . . . . . . . . . . . . . . . . . .                                                         17
+ 18     Taxable amount. Subtract line 17 from line 16. If more than zero, also include this amount on 2025
+        Form 1040, 1040-SR, or 1040-NR, line 4b . . . . . . . . . . . . . . . . . . . .                                                       18
+Part III      Distributions From Roth IRAs
+              Complete this part only if you took a distribution from a Roth IRA in 2025. For this purpose, a distribution does not
+              include a rollover (but does include certain 2025 retirement plan distribution repayments treated as rollovers (see
+              instructions)). Also, it does not include a qualified charitable distribution, one-time distribution to fund an HSA,
+              recharacterization, or return of certain contributions. See instructions.
+ 19   Enter your total nonqualified distributions from Roth IRAs in 2025, including any qualified first-time
+      homebuyer distributions, and any 2025 retirement plan distributions whose repayments are treated as
+      rollovers. See instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                           19
+ 20   Qualified first-time homebuyer expenses (see instructions). Do not enter more than $10,000 reduced
+      by the total of all your prior qualified first-time homebuyer distributions . . . . . . . . . .                                         20
+ 21   Subtract line 20 from line 19. If zero or less, enter -0- . . . . . . . . . . . . . . . .                                               21
+ 22   Enter your basis in Roth IRA contributions. See instructions. If line 21 is zero, stop here . . . . .                                   22
+ 23   Subtract line 22 from line 21. If zero or less, enter -0- and skip lines 24 and 25. If more than zero, you
+      may be subject to an additional tax. See instructions . . . . . . . . . . . . . . . .                                                   23
+ 24   Enter your basis in conversions from traditional IRAs and rollovers from qualified retirement plans to a
+      Roth IRA. See instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                            24
+ 25a Subtract line 24 from line 23. If zero or less, enter -0- and skip lines 25b and 25c . . . . . . .                                      25a
+    b Enter the amount on line 25a attributable to qualified disaster distributions, if any, from 2025 Form(s)
+      8915-F. See instructions. Also, enter this amount on 2025 Form(s) 8915-F, line 19, as applicable. See
+      instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                               25b
+    c   Taxable amount. Subtract line 25b from line 25a. Reduce that amount by certain 2025 retirement
+        plan distribution repayments (other than those reported on Form 8915-F) that are treated as rollovers.
+        See instructions. If more than zero, also include this amount on 2025 Form 1040, 1040-SR, or
+        1040-NR, line 4b . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                             25c
+Sign Here Only             Under penalties of perjury, I declare that I have examined this form, including accompanying attachments, and to the best of my knowledge and
+                           belief, it is true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any
+if You Are Filing          knowledge.
+This Form by Itself
+and Not With Your
+Tax Return                   Your signature                                                                                   Date
+                   Print/Type preparer’s name                  Preparer’s signature                            Date                              if PTIN
+Paid                                                                                                                                 Check
+                                                                                                                                     self-employed
+Preparer
+                   Firm’s name                                                                                                       Firm’s EIN
+Use Only           Firm’s address                                                                                                    Phone no.
+                                                                                                                                                     Form 8606 (2025)
+

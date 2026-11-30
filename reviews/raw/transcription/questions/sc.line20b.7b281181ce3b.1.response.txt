@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer who figures the home office deduction on Form 8829 (actual expenses) rather than the simplified method rents their home, and includes the business part of that rent in this answer because the question's stated reason for leaving out home rent mentions only the simplified method."
+    source_text: "f1040sc (2025) p. 1, Part II: \"Enter expenses for business use of your home only on line 30.\"; line 30: \"Do not report these expenses elsewhere. Attach Form 8829 unless using the simplified method.\""
+    why: "The question ties the exclusion to the simplified method. It can be read as allowing Form 8829 filers to put home rent on line 20b, but the form keeps all home-use expenses off line 20b whichever method is used. Including it would count the same rent in line 28 and again through Form 8829 on line 30."
+    bound: ""
+```

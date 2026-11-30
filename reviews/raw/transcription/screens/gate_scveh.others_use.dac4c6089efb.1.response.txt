@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer alone drives the vehicle partly for business and partly for investment (for example 40% business, 30% investment), with no other user and no entertainment use."
+    irs_text: "i4562 (2025) p. 14: 'Generally, a qualified business use is any use in your trade or business. However, it does not include any of the following. • Investment use.' p463 p. 25: 'It doesn't include use for the production of income (investment use)'"
+    why: "Investment use by the filer alone removes miles from qualified business use and can bring it to 50% or less, yet the filer truthfully answers no to the gate. qbu_low is then forced false and the vehicle goes on line 26 instead of line 27."
+  - kind: "NARROW"
+    situation: "The filer is regularly engaged in the business of leasing passenger automobiles, and this vehicle is held for lease but was not leased or used by anyone else during the year."
+    irs_text: "i4562 (2025) p. 15: 'The business use requirement and the limits for passenger automobiles generally do not apply to passenger automobiles leased or held by anyone regularly engaged in the business of leasing passenger automobiles.'"
+    why: "The exception covers vehicles merely 'held' by a leasing business, so nobody but the filer need use the vehicle. The filer truthfully answers no, and the leasing line is forced false."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse uses the vehicle, for example as compensation for services in the filer's business or under a lease from the filer."
+    irs_text: "i4562 (2025) p. 14: 'The use of the property as compensation for services performed by a 5% owner or related person.' / 'Leasing the property to a 5% owner or related person if the value related to such usage is not reported as income to the individual.'"
+    why: "'Anyone but you' does not say whether a joint-return spouse counts as 'you'. A filer could read the spouse as included in 'you' and answer no, dropping related-person uses that reduce qualified business use."
+```

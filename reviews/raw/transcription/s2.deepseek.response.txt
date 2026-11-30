@@ -1,0 +1,107 @@
+lines:
+  - id: s2.line1a
+    printed: "1a"
+    label: "Excess advance premium tax credit repayment. Attach Form 8962"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line29}
+    refuses: [f8962.alloc, f8962.other, f8962.premium_adjust]
+  - id: s2.line1z
+    printed: "1z"
+    label: "Add lines 1a through 1y"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.line1a}
+    refuses: [s2.other]
+  - id: s2.line2
+    printed: "2"
+    label: "Alternative minimum tax. Attach Form 6251"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s2.amt]
+    note: "The AMT itself is not computed; zero is used only when no Form 6251/AMT screening applies."
+  - id: s2.line3
+    printed: "3"
+    label: "Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line1z, s2.line2]}
+  - id: s2.line4
+    printed: "4"
+    label: "Self-employment tax. Attach Schedule SE. Check if any exemption from (see instructions): 1 4361 2 4029 3"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.se_line12}
+  - id: s2.line8
+    printed: "8"
+    label: "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.h_5329_early_tax, s2.h_5329_hsa_tax]}
+    note: "The amount is read as the sum of per-person Form 5329 early-distribution tax and the 6% HSA excess-contribution tax; other Form 5329 parts are outside this slice."
+  - id: s2.line8_box
+    printed: "8 (box)"
+    label: "If not required, check here"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [s2.line8_file, {const: true}]}}
+  - id: s2.line11
+    printed: "11"
+    label: "Additional Medicare Tax. Attach Form 8959"
+    type: NonNegDollars
+    expr: {op: copy, from: f8959.line24}
+    refuses: [f8959.unsupported]
+  - id: s2.line12
+    printed: "12"
+    label: "Net investment income tax. Attach Form 8960"
+    type: NonNegDollars
+    expr: {op: copy, from: f8960.line17}
+    refuses: [f8960.unsupported, f8960.refund]
+  - id: s2.line17c
+    printed: "17c"
+    label: "Additional tax on HSA distributions. Attach Form 8889"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.hsa_addtax}
+  - id: s2.line18
+    printed: "18"
+    label: "Total additional taxes. Add lines 17a through 17z"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.line17c}
+    refuses: [s2.other]
+    note: "Only line 17c is computed; other 17x amounts are screened by s2.other."
+  - id: s2.line21
+    printed: "21"
+    label: "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line4, s2.line8, s2.line11, s2.line12, s2.line18]}
+    refuses: [s2.other]
+  - id: s2.line8_file
+    printed: "(helper)"
+    label: "Form 5329 required (helper)"
+    type: Bool
+    expr: {op: test, any: [{op: test, eq: [s2.h_required_early, {const: true}]}, {op: test, eq: [s2.h_required_tax, {const: true}]}]}
+    note: "True when a Form 5329 filing requirement is indicated by the aggregate must-count or by a positive line 8 tax."
+  - id: s2.h_5329_early_tax
+    printed: "(helper)"
+    label: "Form 5329 early-distribution tax, all persons"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.x_tax}
+  - id: s2.h_5329_hsa_excess
+    printed: "(helper)"
+    label: "Form 5329 HSA excess contributions, all persons"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.x_hsa_excess}
+  - id: s2.h_5329_hsa_tax
+    printed: "(helper)"
+    label: "6% tax on HSA excess contributions"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_5329_hsa_excess, rate: {param: f5329.excess_rate}}
+  - id: s2.h_5329_must_count
+    printed: "(helper)"
+    label: "Count of Form 5329 filing indicators"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.x_must}
+  - id: s2.h_required_early
+    printed: "(helper)"
+    label: "Any Form 5329 filing indicator"
+    type: Bool
+    expr: {op: test, gt: [s2.h_5329_must_count, {const: 0, type: Count}]}
+  - id: s2.h_required_tax
+    printed: "(helper)"
+    label: "Positive line 8 tax"
+    type: Bool
+    expr: {op: test, gt: [s2.line8, {const: 0}]}

@@ -1,0 +1,14 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer is in the trade or business of gambling and reports the gambling income on Schedule C rather than Schedule 1 line 8b."
+    irs_text: "If you’re in the trade or business of gambling, use Schedule C (Form 1040)." (p525 p. 33)
+    why: "The gate is answered yes because the filer received gambling winnings, but the IRS text sends the amount to Schedule C, so line 8b and the other gated lines are zero."
+  - kind: "WIDE"
+    situation: "A filer receives a prize or award related to their trade or business and reports it as business income."
+    irs_text: "Prizes and awards related to your trade or business." (i1040sc p. 6, Line 6)
+    why: "The gate is yes because a prize or award was received, but line 8i is not used for a trade-or-business prize; the amount belongs on Schedule C."
+  - kind: "WIDE"
+    situation: "A filer receives a cash employee award or bonus from an employer."
+    irs_text: "Cash awards or bonuses given to you by your employer for good work or suggestions must generally be included in your income as wages." (p525 p. 35)
+    why: "The gate is yes because an award was received, but the IRS text treats the amount as wages, not as Schedule 1 line 8i prizes and awards."

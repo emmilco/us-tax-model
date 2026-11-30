@@ -58,7 +58,7 @@ Fix check: BUG-0399 is correct for married filing separately living together. Fi
 
 ## Landing round (2026-11-14)
 
-Interview redraft (landing worktree), Claude line-scoped pass 8aebc36a3d4a. Triage `.transcription/triage/2025/ssb.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
+Interview redraft (landing worktree), Claude line-scoped pass 8aebc36a3d4a. Triage `reviews/raw/transcription/triage/2025/ssb.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Counts: representation 1 (1). Findings: none. Project lines unchanged.
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review, ruled against `.transcription/triage/2025/ssb.json` (fresh for this reply), the archived sources and `forms/2025/ssb.yaml`. Rulings `/tmp/xadj/e/ssb.transcription.json` (as amended), applied with `rule.py --kind transcription`.
+Lane xadj-e (claude-opus-5-5, judgment; tax year 2025, us), coverage-expansion merge worktree xint. Open lines of the Claude transcription log after the line-scoped round-2 review, ruled against `reviews/raw/transcription/triage/2025/ssb.json` (fresh for this reply), the archived sources and `forms/2025/ssb.yaml`. Rulings `/tmp/xadj/e/ssb.transcription.json` (as amended), applied with `rule.py --kind transcription`.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

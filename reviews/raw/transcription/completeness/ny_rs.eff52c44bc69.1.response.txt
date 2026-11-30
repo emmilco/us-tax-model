@@ -1,0 +1,11 @@
+```yaml
+claims:
+  - item: "status"
+    sentences:
+      - quote: "The only exceptions are for certain married couples filing a joint federal return in the following situations: • One spouse is a New York State resident and the other is a nonresident or part-year resident."
+        page: "ny_it201i p. 4"
+      - quote: "In this case, you must either: – file separate New York returns using filing status ; or – file jointly, as if you both were New York State residents, using filing status ."
+        page: "ny_it201i p. 4"
+    why_uncovered: "The status item is bound directly to the federal filing status. It cites only the general rule (\"In most cases, you must use the same filing status you used on your federal return\"). Nothing asks whether one spouse on a joint federal return was a New York resident and the other a nonresident or part-year resident. Nothing refuses that case either. In that case New York requires either married filing separately (status ③, the single schedule) or a joint return as if both were residents (status ②). The encoding would just carry the federal joint status through to the married filing jointly schedule. No refusal on the HANDLED ELSEWHERE list covers this New York mixed-residency exception. The f1040 filing-status refusals only test federal marriage facts."
+    effect: "amount"
+```

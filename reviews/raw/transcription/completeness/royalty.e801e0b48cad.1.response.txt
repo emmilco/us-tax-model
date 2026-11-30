@@ -1,0 +1,21 @@
+```yaml
+claims:
+  - item: "royalty.amt10"
+    sentences:
+      - quote: "Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees and add them to the property's basis."
+        page: "i1040se p. 6"
+    why_uncovered: "The question asks for all legal and other professional fees paid in 2025. It does not exclude fees for defending or recovering title, or for developing or improving the property. No refusal applies to such fees, so they flow straight into line 10 instead of being capitalized."
+    effect: "amount"
+  - item: "royalty.amt19"
+    sentences:
+      - quote: "Do not deduct the value of your own labor or amounts paid for capital investments or capital improvements."
+        page: "i1040se p. 6"
+      - quote: "However, the base rate (including taxes and other charges) for local telephone service for the first telephone line into your residence is a personal expense and is not deductible."
+        page: "i1040se p. 7"
+      - quote: "Do not deduct prepaid interest when you paid it. You can deduct it only in the year to which it is properly allocable."
+        page: "i1040se p. 7"
+      - quote: "Points, including loan origination fees, charged only for the use of money must be deducted over the life of the loan."
+        page: "i1040se p. 7"
+    why_uncovered: "The 'Other costs of it ... paid in 2025' question is a catch-all with no exclusions. It does not tell the filer to leave out the value of their own labor, capital investments or improvements, or the base rate of the first residential phone line. It also does not apply the timing rules for prepaid interest or points. The encoding has no interest or telephone line of its own, so these costs land in this bucket. The depreciation refusal covers only filers who say they depreciate something, not capital costs entered here as expenses."
+    effect: "amount"
+```

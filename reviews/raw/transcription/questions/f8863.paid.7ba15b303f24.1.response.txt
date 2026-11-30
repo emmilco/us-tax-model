@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A student's tuition is fully covered by a scholarship, but the student paid in 2025 for required textbooks bought from an online bookseller rather than from the school, so a filer reading 'paid ... at a college' as 'paid to the school' answers no."
+    source_text: "i8863 (2025) p. 2, Table 1, American opportunity credit qualified expenses: \"course materials that the student needs for a course of study whether or not the materials are bought at the educational institution\""
+    why: "The question ties the payment to the school ('at a college, university, vocational school or other postsecondary school'), which suggests that course materials bought elsewhere don't count. Under the American opportunity credit they do count, so the gate can wrongly stop a filer who has a credit."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer paid tuition in December 2025 for a semester that begins in August 2026, and answers yes because qualified expenses were paid in 2025."
+    source_text: "i8863 (2025) p. 2, Who Can Claim an Education Credit: \"the credits are based on the amount of adjusted qualified education expenses paid for the student in 2025 for academic periods beginning in 2025 or beginning in the first 3 months of 2026.\""
+    why: "The question asks only whether expenses were paid in 2025. It does not limit them to academic periods beginning in 2025 or in January through March 2026, so expenses prepaid for later periods pass the gate even though they don't count for 2025."
+    bound: ""
+```

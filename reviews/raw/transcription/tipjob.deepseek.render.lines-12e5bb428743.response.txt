@@ -1,0 +1,10 @@
+lines:
+  - key: "1(b)"
+    status: MISMATCH
+    reason: 'The worksheet column (b) says "reported by this employer on Form W-2, or reported by you to this employer on Form(s) 4070"; the restatement asks for W-2 box 7 or a box 14/separate-statement amount but omits the Form(s) 4070 amount.'
+  - key: "1(c)"
+    status: MATCH
+    reason: 'With no Form 4137 amount, column (c) is zero; when Form 4137 has tips, the refusal states the program cannot determine the qualified portion.'
+  - key: "1(d)"
+    status: MATCH
+    reason: 'The worksheet column (d) says "Enter the greater of column (b) or column (c)," and the restatement takes the larger of line 1(b) or line 1(c).'

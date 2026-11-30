@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Column A on the filer's Form 1095-A is zero, and the filer later paid the insurer an amount that includes premiums for benefits other than essential health benefits, such as adult dental or other non-EHB riders."
+    source_text: "i1095a p. 2, Column A: \"Include only the premiums allocable to essential health benefits.\" Question: \"if column A is blank or zero but you paid that month's enrollment premiums ... the premiums you paid\""
+    why: "Column A counts only premiums allocable to essential health benefits. Asking for \"the premiums you paid\" brings in the whole amount the filer paid, including non-EHB portions that column A and Form 8962 column (a) must leave out."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Column A is zero for June because premiums were unpaid, and the filer then pays only their own share by the return due date, the rest being covered by APTC."
+    source_text: "i8962 p. 16: \"enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\" Question: \"the premiums you paid\""
+    why: "The lines need the full monthly enrollment premium, including the portion paid by APTC. A filer reading \"the premiums you paid\" would enter only their out-of-pocket payment, which is a different and smaller figure."
+    bound: ""

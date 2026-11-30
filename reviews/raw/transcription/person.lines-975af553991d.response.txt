@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - id: person.sehi_unused
+    printed: "(helper)"
+    label: "Health insurance payments for this person's businesses not deductible on Schedule 1 (Form 1040), line 17, which can be included as medical expenses on Schedule A (Form 1040) if you itemize deductions"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: sc
+      field: sc.f7206_unused_if_uses
+    note: "The i7206 text says medical insurance payments not deductible on Schedule 1, line 17, can be included as medical expenses on Schedule A, and that the line 14 deduction is not included in any medical expense deduction. It does not give a formula for the per-person total. This line adds the existing per-business Form 7206 field sc.f7206_unused_if_uses over this person's Schedule C entries, the only child collection this entry may read. That field is taken to be zero for a business without self-employed health insurance. Its own computation, the premiums entered less the line 14 deduction, is defined on the sc form and is not re-derived here."
+```

@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "s3.mcc_if_interest"
+    sentences:
+      - quote: "Line 6g. Enter any mortgage interest credit if a state or local government gave you a mortgage credit certificate. See Form 8396."
+        page: "i1040gi p. 116"
+    why_uncovered: "The mortgage credit certificate question, and the Form 8396 refusal that depends on it, is asked only when home mortgage interest is entered on Schedule A line 8a (s3.has_mortgage_interest). The instruction applies to anyone who holds an MCC, not only to people who itemize. Someone who takes the standard deduction may still have paid mortgage interest on an MCC loan. If that interest is not entered on Schedule A line 8a, they are never asked about the certificate. Line 7 then omits the line 6g credit without refusing. Nothing else in the encoding asks about MCC holders who do not itemize. This gap is real only if the tool records mortgage interest on Schedule A line 8a for filers who do not itemize; if it always does, the gate already covers this."
+    effect: "amount"
+```

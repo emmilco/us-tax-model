@@ -1,0 +1,90 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Zero when there is no refund. Otherwise it takes the State and Local Income Tax Refund Worksheet line 9, which is zero when the filer did not itemize for 2024 or deducted sales taxes, as the TIP says. The Pub. 525 exceptions and Form 1099-G box 8 trade or business refunds are refused."
+  - key: "7"
+    status: MATCH
+    reason: "Form 1099-G box 1 unemployment compensation (or the amount actually paid) less a repaid 2025 overpayment, as the line 7 instructions direct. Contributions to a governmental unemployment program and repayments of earlier-year amounts are refused."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The box is checked when a 2025 overpayment was repaid: 'Also, check the box on line 7 and enter the amount you repaid.'"
+  - key: "7 (amount repaid)"
+    status: MATCH
+    reason: "Enters the amount repaid in the line 7 entry space, as the instructions direct."
+  - key: "3"
+    status: MATCH
+    reason: "Totals Schedule C line 31 results, the amount the Schedule C instructions say to include on Schedule 1, line 3. Losses with amounts not at risk, passive activities and losses above the excess business loss threshold (Form 461) are refused."
+  - key: "8b"
+    status: MATCH
+    reason: "Gambling winnings not attributable to a trade or business, including W-2G box 1, lotteries and noncash prizes at fair market value, per the line 8b instructions and Pub. 525. Professional gambling is refused."
+  - key: "8g"
+    status: MATCH
+    reason: "Alaska Permanent Fund dividends, not reduced by the energy relief payment, per Pub. 525."
+  - key: "8h"
+    status: MATCH
+    reason: "All jury duty pay, including pay given to the employer, per the line 8h instructions and Pub. 525."
+  - key: "8i"
+    status: MATCH
+    reason: "Prizes and awards at fair market value. It leaves out refused prizes and section 74(b) transfers, and excludes Olympic and Paralympic medals and USOC prize money (line 8m), consistent with the 8i instructions and Pub. 525."
+  - key: "8j"
+    status: MATCH
+    reason: "Income from an activity not engaged in for profit, such as a hobby, per Pub. 525."
+  - key: "8r"
+    status: MATCH
+    reason: "Scholarship and fellowship grants not on Form W-2. For degree candidates it takes only amounts used for expenses other than tuition and course-related expenses, per the 8r instructions."
+  - key: "8z"
+    status: MATCH
+    reason: "Totals the line 8z items as other taxable income. Only RTAA payments and kickbacks are computed; recoveries, charitable recapture, education distributions and other kinds are refused."
+  - key: "2a"
+    status: MATCH
+    reason: "Alimony received under a pre-2019 agreement not changed to expressly apply the post-2018 rules, per the line 2a instructions and Pub. 504. Multiple agreements, recapture and child-support mixes are refused."
+  - key: "8c"
+    status: MATCH
+    reason: "Canceled nonbusiness debt (Form 1099-C box 2 and debt with no 1099-C), per the line 8c instructions and Pub. 4681. Exceptions, exclusions, business debt, foreclosures and other special cases are refused."
+  - key: "8f"
+    status: MATCH
+    reason: "IRS text says 'Enter the total of the amounts from Form 8889, lines 16 and 20.' The program uses line 16 only. Line 20 can arise only from testing-period failures, qualified HSA funding distributions or deemed distributions, which are refused, so line 20 is zero in the supported cases."
+  - key: "9"
+    status: MATCH
+    reason: "'Add lines 8a through 8z.' The program adds the supported lines. All other line 8 items (8a, 8d, 8e, 8k–8q, 8s–8v) are refused through s1.line8_other."
+  - key: "10"
+    status: MISMATCH
+    reason: "IRS text: 'Combine lines 1 through 7 and 9.' The program adds only lines 1, 2a, 3, 7 and 9. It omits lines 4 (Form 4797/4684), 5 (Schedule E) and 6 (Schedule F), and no refusal given here names them."
+  - key: "11"
+    status: MATCH
+    reason: "Each eligible educator's qualified expenses, net of the required reductions and capped at $300 per spouse, per the line 11 instructions."
+  - key: "13"
+    status: MATCH
+    reason: "Combines line 13 of each spouse's Form 8889, as the Form 8889 instructions direct for Schedule 1, line 13."
+  - key: "15"
+    status: MATCH
+    reason: "The deductible part of self-employment tax is Schedule SE line 13, per the line 15 instructions."
+  - key: "16"
+    status: MATCH
+    reason: "The self-employed person's own SEP or SIMPLE deduction, figured per Pub. 560 (SEP Deduction Worksheet for Self-Employed; SIMPLE salary reduction plus employer contributions). Excess contributions and other plans are refused."
+  - key: "17"
+    status: MATCH
+    reason: "Totals Form 7206 line 14 for each business with an insurance plan, as the Form 7206 instructions require (a separate Form 7206 per plan and business). Cases outside the tool are refused."
+  - key: "18"
+    status: MATCH
+    reason: "The early withdrawal penalty shown on Form 1099-INT box 2 or Form 1099-OID, per the line 18 instructions."
+  - key: "19a"
+    status: MATCH
+    reason: "Alimony paid under a pre-2019 agreement not changed to apply the post-2018 rules, per the line 19a instructions. Multiple recipients, recapture and child-support mixes are refused."
+  - key: "20"
+    status: MATCH
+    reason: "'Add the amounts on lines 12a and 12b and enter the total on Schedule 1, line 20.' The election to deduct a smaller amount is refused."
+  - key: "21"
+    status: MATCH
+    reason: "Takes Student Loan Interest Deduction Worksheet line 9. It is zero for married filing separately or a claimed dependent, per the line 21 eligibility rules. Form 2555/4563/Puerto Rico cases are refused."
+  - key: "24a"
+    status: MATCH
+    reason: "Jury duty pay given to the employer because the employer paid salary during jury service, per the line 24a instructions. An amount above line 8h is refused."
+  - key: "25"
+    status: MISMATCH
+    reason: "IRS text: 'Total other adjustments. Add lines 24a through 24z.' The program uses line 24a only. Lines 24d–24i, 24k and 24z are omitted with no refusal naming them; 24b, 24c and 24j depend on line 8 items that are refused."
+  - key: "26"
+    status: MISMATCH
+    reason: "IRS text: 'Add lines 11 through 23 and 25.' The program omits line 12 (Form 2106 expenses) and line 14 (moving expenses, Form 3903) with no refusal naming them. Line 23 is covered by the Archer MSA refusal."
+```

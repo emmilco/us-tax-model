@@ -1,0 +1,79 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "IRS line 1 is the taxable refund, credit, or offset of state and local income taxes; the restatement uses the refund taxable-part helper, with zero when no refund and Pub. 525/worksheet refusals."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 reports unemployment compensation reduced by a 2025 overpayment repaid; the helper subtracts the repayment and floors at zero, refusing unsupported contributions and earlier-year repayments."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "IRS line 7 says to check the box if a 2025 overpayment was repaid; the restatement checks it when the amount repaid is more than zero."
+  - key: "7 (amount repaid)"
+    status: MATCH
+    reason: "IRS line 7 says to enter the amount repaid; the restatement enters that helper amount."
+  - key: "3"
+    status: MATCH
+    reason: "IRS line 3 is Schedule C business income or loss; the restatement sums the Schedule C net results and refuses excess-business-loss cases under Form 461."
+  - key: "8k"
+    status: MATCH
+    reason: "IRS line 8k is stock option income not otherwise reported; the restatement returns that amount when the stock-option screen is true, otherwise zero."
+  - key: "8e"
+    status: MISMATCH
+    reason: "IRS instructions say 'Enter the total of the amounts from Form 8853, lines 8, 12, and 26'; the restatement only adds Form 8853 line 26, omitting taxable MSA distributions from lines 8 and 12."
+  - key: "8v"
+    status: MATCH
+    reason: "IRS line 8v is digital assets received as ordinary income not reported elsewhere; the restatement uses the digital-asset screen and amount, otherwise zero."
+  - key: "8b"
+    status: MATCH
+    reason: "IRS line 8b is gambling winnings not attributable to a trade or business; the restatement uses that amount, with a refusal for professional gambling reported on Schedule C."
+  - key: "8g"
+    status: MATCH
+    reason: "IRS line 8g is Alaska Permanent Fund dividends; the restatement returns the Alaska dividend amount when received, otherwise zero."
+  - key: "8h"
+    status: MATCH
+    reason: "IRS line 8h is jury duty pay; the restatement returns jury duty pay when received, otherwise zero."
+  - key: "8i"
+    status: MATCH
+    reason: "IRS line 8i is prizes and awards other than Olympic/Paralympic amounts on line 8m; the restatement uses the prizes helper under the winnings/prizes gate."
+  - key: "8j"
+    status: MATCH
+    reason: "IRS line 8j is activity-not-for-profit income; the restatement returns the hobby income when the screen is true, otherwise zero."
+  - key: "8r"
+    status: MATCH
+    reason: "IRS line 8r is scholarship and fellowship grants not reported on Form W-2, limited to taxable amounts; the restatement uses that helper when a grant was received, otherwise zero."
+  - key: "8z"
+    status: MATCH
+    reason: "IRS line 8z is other taxable income and recoveries; the restatement adds supported line 8z items and taxable non-state-refund recoveries, with refusals for unsupported recovery, damage, and other items."
+  - key: "2a"
+    status: MATCH
+    reason: "IRS line 2a is alimony received under a pre-2019 agreement, not after 2018; the restatement uses that helper and refuses multiple agreements, recapture, and child-support splits."
+  - key: "8c"
+    status: MATCH
+    reason: "IRS line 8c is canceled nonbusiness debt; the restatement uses the taxable canceled nonbusiness debt helper and refuses excluded/excepted, business, foreclosure, and other unsupported debt."
+  - key: "8a"
+    status: MATCH
+    reason: "IRS line 8a is an NOL deduction entered as a negative number; the restatement subtracts the carried-in NOL from zero, with refusals for pre-2018, excess-business-loss, and marital-status cases."
+  - key: "8s"
+    status: MISMATCH
+    reason: "IRS instructions say to enter the total nontaxable Medicaid waiver payments 'in the entry space in the preprinted parentheses (as a negative number)'; the restatement computes a NonNegDollars positive amount, applying the negative only in the line 9 helper."
+  - key: "9"
+    status: MISMATCH
+    reason: "IRS line 9 says 'Add lines 8a through 8z'; the restatement adds only a subset, and its line8_other gate does not cover omitted items such as lines 8d, 8l, 8n, 8o, 8p, and 8q."
+  - key: "5"
+    status: MISMATCH
+    reason: "IRS line 5 is 'Rental real estate, royalties, partnerships, S corporations, trusts, etc.'; the restatement returns Schedule E line 41 only when the rental/royalty screen is true and otherwise zero, omitting partnership, S corporation, and trust amounts."
+  - key: "10"
+    status: MISMATCH
+    reason: "IRS line 10 says 'Combine lines 1 through 7 and 9'; the restatement omits line 4 (other gains) and line 6 (farm income) from the helper and adds only the remaining listed lines plus line 5."
+  - key: "19a"
+    status: MATCH
+    reason: "IRS line 19a is alimony paid under a pre-2019 agreement; the restatement uses that helper and refuses multiple agreements, recapture, and child-support splits."
+  - key: "20 (box)"
+    status: MISMATCH
+    reason: "IRS line 20 says to check the box if married filing separately and lived apart from your spouse for the entire year; the restatement only checks it when someone made traditional IRA contributions, an extra condition not in the IRS text."
+  - key: "24a"
+    status: MATCH
+    reason: "IRS line 24a deducts jury duty pay given to the employer because the employer paid salary; the restatement uses that helper when line 8h has jury pay and refuses amounts over line 8h."
+  - key: "26"
+    status: MISMATCH
+    reason: "IRS line 26 says 'Add lines 11 through 23 and 25'; the restatement omits lines 12, 14, and 23."

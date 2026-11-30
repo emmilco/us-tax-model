@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's only 2025 gifts were to a foreign charity, were refunded, or are cash gifts with no bank record or written record from the charity, so the filer answers yes but line 11 is zero."
+    irs_text: "i1040sca p. 10: \"Gifts to foreign organizations\"; \"But don't deduct any amounts that were repaid to you\" (p. 9); \"you must maintain as a record of the contribution a bank record (such as a canceled check or credit card statement) or a written record from the charity\""
+    why: "The gate counts any giving to a charity, so it holds even when every gift is nondeductible and both gated lines end up zero or no. This only costs extra questions."
+  - kind: "WIDE"
+    situation: "The filer gave only property or only small cash gifts well under 20% of income, so the filer answers yes but the limit line is no and line 11 is zero."
+    irs_text: "i1040sca p. 10: \"Limit on the amount you can deduct. See Pub. 526 to figure the amount of your deduction if any of the following applies.\""
+    why: "Any gift opens both gated questions, even when neither line can take an amount. Gates are meant to lean toward yes."
+```

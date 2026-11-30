@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who, in an earlier year, had a return of excess traditional IRA contributions or a divorce transfer that was already reflected in the line 14 basis of their last Form 8606 would truthfully answer yes, because the question sets no time frame, so the gate refuses a return that needs no adjustment to the chart amount."
+    source_text: "i8606 p. 9, Line 2: \"increase or decrease the amount from the chart if your basis changed because of any of the following. • You had a return of excess traditional IRA contributions ... • Incident to divorce, you transferred or received part or all of a traditional IRA\"; Total Basis Chart: \"the amount from line 14 of that Form 8606\""
+    why: "The question asks only \"did you have a return of excess traditional IRA contributions; did you transfer or receive a traditional IRA incident to divorce\". It does not limit these to events after the last Form 8606, or not yet carried into its line 14. The rollover item has that limit (\"that wasn't previously reported on Form 8606, line 2\"), but the other two do not."
+    bound: ""
+```

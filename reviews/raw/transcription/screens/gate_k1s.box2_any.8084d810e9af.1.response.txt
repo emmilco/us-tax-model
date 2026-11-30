@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A shareholder has a rental real estate credit from the activity but box 2 is blank or zero, so the filer truthfully answers no to whether box 2 shows an amount."
+    irs_text: "i1120ssk p. 5, Special allowance for a rental real estate activity: \"If you actively participated in a rental real estate activity, you may be able to deduct up to $25,000 of the loss (or credit equivalent to a $25,000 deduction) from the activity from nonpassive income.\""
+    why: "The active-participation line can matter for a credit from the rental real estate activity even when box 2 has no amount. The gate would be false and the active question skipped, forcing the gated line false."

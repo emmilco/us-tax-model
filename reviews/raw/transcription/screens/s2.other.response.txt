@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose W-2 box 8 shows allocated tips must file Form 4137 and owes Schedule 2 line 5 tax, but may answer NO because the employer already reported those tips on the W-2, so they do not seem to be 'unreported tips'."
+    irs_text: "i1040gi p. 101: \"You must also file Form 4137 if your Form(s) W-2, box 8, shows allocated tips that you must report as income.\"; f1040s2 p. 1, line 5: \"Social security and Medicare tax on unreported tip income. Attach Form 4137\""
+    why: "The only tip example in the question is 'tax on unreported tips (Form 4137)', which does not cover allocated tips the filer sees printed on the W-2. The tool would then set Schedule 2 lines 5 and 21, Schedule 8812 line 22, and the Form 4137 qualified tips on Schedule 1-A line 4b and worksheet column 1(c) to zero."
+  - kind: "UNCLEAR"
+    situation: "A filer with an HSA excess contribution from a prior year that was not withdrawn, and so still owes the 6% tax in 2025, cannot tell whether that is 'the 2025 HSA excess' the tool figures or an 'other amount'."
+    irs_text: "f1040s2 p. 1, line 8: \"Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.\""
+    why: "'The 2025 HSA excess' can mean only contributions made for 2025, or the whole excess subject to tax for the 2025 year, which includes carryover. The filer could answer YES or NO, and if the tool figures only current-year contributions, a NO answer leaves line 8 and line 21 understated."
+```

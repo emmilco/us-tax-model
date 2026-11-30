@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Renters' average stay was 8 to 30 days, and the filer provided significant personal services (such as daily maid service) in making the property available, so the activity is not a rental activity; the filer truthfully answers NO and the tool computes line 21 as an ordinary rental."
+    irs_text: "i8582 (2025) p. 3, Exceptions: \"An activity is not a rental activity if any of the following apply. 1. The average period of customer use is: a. 7 days or less, or b. 30 days or less and significant personal services were provided in making the rental property available for customer use.\" Also i1040se (2025) p. 5, Line 3: \"if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E.\""
+    why: "The gate already confirms an average stay of 30 days or less, but the question tests only exception 1a (7 days or less). Exception 1b, an average stay of 8 to 30 days with significant personal services, also takes the activity out of the rental rules, and the question never asks about it."
+  - kind: "UNCLEAR"
+    situation: "The rental activity involves more than one class of property, such as rooms plus equipment, and the filer may compute a simple overall average stay instead of the gross-income-weighted class average the IRS requires, which can put the result on either side of 7 days."
+    irs_text: "i8582 (2025) p. 3, Exceptions: \"If the activity involves renting more than one class of property, multiply the average period of customer use of each class by the ratio of the gross rental income from that class to the activity's total gross rental income. The activity's average period of customer use equals the sum of these class-by-class average periods weighted by gross income.\""
+    why: "The question 'Was the average stay 7 days or less?' and the gate's help give only the simple days-divided-by-stays method. A filer with several property classes could reasonably compute the average either way and get a different answer."

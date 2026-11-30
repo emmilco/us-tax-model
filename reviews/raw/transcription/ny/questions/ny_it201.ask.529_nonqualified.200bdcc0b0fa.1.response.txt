@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer used a NY 529 withdrawal to pay K-12 private school tuition, or moved the account to another state's 529 program, and answers no because federal 529 rules treat these as qualified, but the line needs a yes."
+    source_text: "ny_it201i p. 8, Line 22: \"Nonqualified withdrawals from a New York 529 college savings program include, but are not limited to: • the transfer to another state's program ... • any withdrawal used to pay tuition and related expenses in connection with enrollment or attendance at elementary or secondary public, private, or religious schools\""
+    why: "The question and help use the term \"nonqualified\" but do not give New York's definition. A filer who knows the federal meaning would leave out K-12 tuition, transfers to another state's plan, and pre-September 5, 2024 loan payments or Roth rollovers, which New York counts as nonqualified."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose withdrawal was made because the beneficiary died or became disabled, or who transferred funds between family members' accounts within New York's program, may answer yes, but these do not trigger the Line 22 worksheet."
+    source_text: "ny_it201i p. 8: \"considered nonqualified unless it is used: ... for any purpose, provided the withdrawal is the result of the death or disability of the designated beneficiary\"; \"Transfers between accounts of family members that are not disbursed in cash or in-kind within New York's program are not considered distributions\""
+    why: "The question does not say that these withdrawals and transfers are excluded. A filer could treat a non-education withdrawal or an account transfer as a nonqualified withdrawal and wrongly open the gate."
+    bound: ""
+```

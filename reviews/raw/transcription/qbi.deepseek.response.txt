@@ -1,0 +1,162 @@
+lines:
+  - id: qbi.zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+
+  - id: qbi.h_line2
+    printed: "(helper)"
+    label: "Total qualified business income or (loss) from the Schedule C businesses in this tool (line 2)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.qbi
+    refuses: [qbi.unsupported]
+    note: "The per-person QBI helper for the Schedule C businesses is summed across the persons on the return."
+
+  - id: qbi.h_line4
+    printed: "(helper)"
+    label: "Total qualified business income. Combine line 2 and line 3. If zero or less, enter -0- (line 4)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: qbi.h_line2
+      take: qbi.carryforward
+
+  - id: qbi.h_line5
+    printed: "(helper)"
+    label: "Qualified business income component. Multiply line 4 by 20% (0.20) (line 5)"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: qbi.h_line4
+      rate: {param: qbi.rate}
+
+  - id: qbi.h_line7
+    printed: "(helper)"
+    label: "Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year (line 7; zero in this scope)"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: qbi.zero
+    note: "No prior-year REIT or PTP loss carryforward input is provided; qbi.unsupported screens such carryforwards, so line 7 is zero when this form computes."
+
+  - id: qbi.h_line8
+    printed: "(helper)"
+    label: "Total qualified REIT dividends and PTP income. Combine line 6 and line 7. If zero or less, enter -0- (line 8)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: qbi.dividends
+      take: qbi.h_line7
+    refuses: [qbi.unsupported]
+
+  - id: qbi.h_line9
+    printed: "(helper)"
+    label: "REIT and PTP component. Multiply line 8 by 20% (0.20) (line 9)"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: qbi.h_line8
+      rate: {param: qbi.rate}
+
+  - id: qbi.h_line11_pre
+    printed: "(helper)"
+    label: "Taxable income before QBI deduction, before the zero floor (line 11 intermediate)"
+    type: Dollars
+    expr:
+      op: subtract
+      from: f1040.line11a
+      take: f1040.line12e
+
+  - id: qbi.taxable_before
+    printed: "(helper)"
+    label: "Taxable income before qualified business income deduction (see instructions) (line 11)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: qbi.h_line11_pre
+      take: f1040.line13b
+    note: "The Form 8995 line 11 instructions do not state 'if zero or less, enter -0-'; the result is floored at zero to meet the required NonNegDollars interface."
+
+  - id: qbi.h_above_threshold
+    printed: "(helper)"
+    label: "Taxable income before QBI deduction exceeds the Form 8995 threshold for the filing status"
+    type: Bool
+    expr:
+      op: test
+      gt: [qbi.taxable_before, {param: qbi.threshold}]
+
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified business income deduction before the income limitation. Add lines 5 and 9 (line 10)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [qbi.h_line5, qbi.h_line9]
+    refuses: [qbi.unsupported, qbi.h_above_threshold]
+
+  - id: qbi.h_line7a_pos
+    printed: "(helper)"
+    label: "Net capital gain from Form 1040 line 7a, not below zero (line 12 component)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: f1040.line7a
+      take: qbi.zero
+
+  - id: qbi.h_cap_gain_component
+    printed: "(helper)"
+    label: "Net capital gain component for line 12: Schedule D amount if filed, otherwise Form 1040 line 7a floored at zero"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [sd.filed, {const: true}]
+          then: sd.net_gain
+        - guard:
+            op: test
+            eq: [sd.filed, {const: false}]
+          then: qbi.h_line7a_pos
+    note: "The Schedule D branch uses the catalog's sd.net_gain helper; the non-Schedule D branch uses Form 1040 line 7a floored at zero."
+
+  - id: qbi.net_capital_gain
+    printed: "(helper)"
+    label: "Enter your net capital gain, if any, increased by any qualified dividends (see instructions) (line 12)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f1040.line3a, qbi.h_cap_gain_component]
+
+  - id: qbi.h_line13
+    printed: "(helper)"
+    label: "Subtract line 12 from line 11. If zero or less, enter -0- (line 13)"
+    type: NonNegDollars
+    expr:
+      op: subtract_floor0
+      from: qbi.taxable_before
+      take: qbi.net_capital_gain
+
+  - id: qbi.h_line14
+    printed: "(helper)"
+    label: "Income limitation. Multiply line 13 by 20% (0.20) (line 14)"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: qbi.h_line13
+      rate: {param: qbi.rate}
+
+  - id: qbi.deduction
+    printed: "(helper)"
+    label: "Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on the applicable line of your return (see instructions) (line 15)"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [qbi.eligible, qbi.h_line14]
+    refuses: [qbi.unsupported, qbi.h_above_threshold]

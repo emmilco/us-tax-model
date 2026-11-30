@@ -1,0 +1,53 @@
+```yaml
+claims:
+  - item: "f7203.a47"
+    sentences:
+      - quote: "Column (b). Enter any loss or deduction items disallowed due to basis limitations in prior years that were carried forward."
+        page: "i7203 p. 4"
+      - quote: "Any losses and deductions not allowed this year because of the basis limit can be carried forward indefinitely and deducted in a later year subject to the basis limit for that year."
+        page: "i7203 p. 1"
+      - quote: "Loss and deductions in excess of basis are suspended and carried forward indefinitely and the character of the loss and deduction items is retained."
+        page: "i7203 p. 4"
+    why_uncovered: "Part III encodes only columns (a), (c) and (e). The column (c) pro rata helpers divide line 10 by line 47 column (a) alone. The column (e) carryovers are column (a) minus column (c). No question asks for prior-year suspended losses (column (b)), and nothing refuses them. So a filer with a 2024 carryover gets no deduction for it, and the carryover to 2026 omits it."
+    effect: "amount"
+  - item: "f7203.required"
+    sentences:
+      - quote: "Are claiming a deduction for their share of an aggregate loss from an S corporation (including an aggregate loss not allowed last year because of basis limitations),"
+        page: "i7203 p. 1"
+    why_uncovered: "The gate fires only on a current-year loss or deduction item or a non-dividend distribution. A shareholder whose only loss is a suspended loss from a prior year is never routed to Form 7203. Nothing asks about or refuses that case."
+    effect: "amount"
+  - item: "f7203.a47"
+    sentences:
+      - quote: "Column (a). Enter the loss and deduction amounts for each item as reported on your Schedule K-1 (Form 1120-S)."
+        page: "i7203 p. 4"
+      - quote: "When stock and debt basis is insufficient, and there is more than one type of loss or deduction item that reduces basis, the amounts allowed as a loss or deduction are allocated on a pro rata basis."
+        page: "i7203 p. 4"
+    why_uncovered: "Line 47 column (a) is described as adding lines 35 through 46, but only lines 35–38 are encoded (boxes 1, 2, 3, 7/8a losses). No line, question or refusal is listed for the other K-1 loss and deduction items that belong on lines 39–46, such as section 179, charitable contributions, investment interest and foreign taxes. If those K-1 items reach the return, they escape the basis limitation and are left out of the pro rata allocation."
+    effect: "amount"
+  - item: "f7203.line2"
+    sentences:
+      - quote: "If you contributed property to the S corporation in exchange for stock in a section 351 transaction, your stock basis is generally figured by taking the carryover basis of assets transferred to the corporation, less the liabilities assumed by the corporation."
+        page: "i7203 p. 2"
+      - quote: "If the assumed liabilities exceed the adjusted tax basis of the contributed assets, see section 357(c)."
+        page: "i7203 p. 2"
+      - quote: "The basis of inherited property is generally the fair market value (FMV) at the date of death or the alternate valuation date."
+        page: "i7203 p. 2"
+      - quote: "The basis of stock acquired by gift is generally the basis of the stock in the hands of the donor. There are special rules if the FMV of the stock is less than the donor’s adjusted basis."
+        page: "i7203 p. 2"
+      - quote: "The basis for stock received as compensation is the FMV on the date the compensation is included in income."
+        page: "i7203 p. 2"
+    why_uncovered: "The line 2 question asks how much the filer 'put into' the corporation 'as money or property' or paid for shares. It does not ask for carryover basis less assumed liabilities on property contributions. It does not screen for liabilities exceeding basis (section 357(c)). It does not cover stock acquired by inheritance, gift (including the FMV-below-donor-basis rule) or compensation, and no refusal covers these cases."
+    effect: "amount"
+  - item: "f7203.l3k"
+    sentences:
+      - quote: "Basis isn’t increased by excluded discharge of indebtedness income of the S corporation under sections 108(a) and 108(d)(7)(A)."
+        page: "i7203 p. 3"
+    why_uncovered: "Line 3k takes box 16, codes A and B, as reported. Nothing asks about or excludes discharge of indebtedness income excluded under section 108, and no refusal covers it. Such income would wrongly increase stock basis and the allowable loss."
+    effect: "amount"
+  - item: "f7203.line1"
+    sentences:
+      - quote: "Check applicable box(es) to indicate how stock was acquired. If you didn't acquire the stock through purchase, inheritance, gift, or as an original shareholder, check “Other” and enter the method by which you acquired your stock."
+        page: "i7203 p. 2"
+    why_uncovered: "No encoded item or question captures the Item D acquisition-method checkboxes or the 'Other' description that must be entered on the form."
+    effect: "presentation"
+```

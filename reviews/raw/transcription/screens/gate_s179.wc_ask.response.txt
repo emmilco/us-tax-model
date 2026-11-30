@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has a section 179 deduction limited by business income and has taxable interest, but all of it is personal or investment interest unrelated to any business's operating funds."
+    irs_text: "p946 p. 19: \"Net income or loss from a trade or business includes the following items. ... • Interest from working capital of your trade or business.\""
+    why: "The computed condition holds because there is taxable interest, but none of it is working-capital interest, so the gated line is zero. The question just collects a zero answer."
+```

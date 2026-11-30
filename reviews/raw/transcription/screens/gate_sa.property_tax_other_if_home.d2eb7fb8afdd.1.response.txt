@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A homeowner's tax bill includes a charge that is not assessed uniformly at a like rate on all property, or whose proceeds do not go to general community purposes, and that charge is not a service, improvement or foreign charge."
+    irs_text: "i1040sca p. 6, Line 5b: \"but only if the taxes are assessed uniformly at a like rate on all real property throughout the community, and the proceeds are used for general community or governmental purposes\""
+    why: "The computed question gives a closed list of nondeductible items, and this requirement is not on it. A filer whose only nondeductible part fails this test can truthfully answer no, so the leave-out question is never asked."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, only the spouse owns the real estate or holds the mortgage."
+    irs_text: "i1040sca p. 6, Line 5b: \"Enter on line 5b the state and local taxes you paid on real estate you own\""
+    why: "The ownership helper asks only whether \"You owned a home or other real estate,\" without naming the spouse. The gated question names the spouse, so a filer could read the helper as covering only themselves and answer no."
+```

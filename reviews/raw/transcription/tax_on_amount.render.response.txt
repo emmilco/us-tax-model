@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "(a) (amount)"
+    status: MATCH
+    reason: "The worksheet note says to enter the amount from another form or worksheet 'in column (a) of the row that applies to the amount you are looking up', and the restatement binds column (a) to the calling line's amount."
+  - key: "(a) (table_tax)"
+    status: MATCH
+    reason: "The Tax Table is read at the 'taxable income line' and the 'filing status column', which is what the restatement does. The table also says the joint column 'must also be used by a qualifying surviving spouse', which the filing-status lookup can accommodate."
+  - key: "(a) (worksheet_tax)"
+    status: MATCH
+    reason: "The worksheet rows, rates and subtraction amounts in the glossary match Sections A–D exactly, including MFS $375,800 / $37,968.75 and HOH $250,500 / $32,191 / $44,718. 'At least…but not over' maps to ≥/≤, 'Over' maps to >, and qualifying surviving spouse maps to Section B."
+  - key: "(b)"
+    status: MATCH
+    reason: "The instructions say 'If your taxable income is less than $100,000, you must use the Tax Table… If your taxable income is $100,000 or more, use the Tax Computation Worksheet', which matches the < $100,000 branch choice."
+```

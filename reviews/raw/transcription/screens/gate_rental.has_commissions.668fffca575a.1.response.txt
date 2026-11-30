@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The gate reads only 'Commissions' with no verb, payer or year, so a filer who paid an agent a leasing commission could read it as asking about commissions received, or about some other year, and answer no."
+    irs_text: "i1040se p. 6, General Instructions for Lines 5 Through 21: 'You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees, agents’ commissions, and depreciation.'"
+    why: "The deductible amount is commissions paid or incurred as a rental expense. The bare label does not say 'paid', 'expense' or 'to an agent', so a truthful no is possible even when line 8 has an amount."
+  - kind: "UNCLEAR"
+    situation: "A filer whose property manager took a leasing commission out of the rent collected, rather than being paid it separately, might not think of it as a commission they paid and answer no."
+    irs_text: "i1040se p. 6, General Instructions for Lines 5 Through 21: 'Enter your rental and royalty expenses for each property in the appropriate column. You can deduct ... agents’ commissions'"
+    why: "Agent commissions netted against rent are still deductible commissions. The terse gate gives the filer no cue to count them, so the line could be dropped."
+```

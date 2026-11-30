@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has U.S. tax allocable to the U.S. Virgin Islands to report on Schedule 3 line 13z but is not paying section 965 tax in installments."
+    irs_text: "i1040gi p. 117, Line 13z: \"Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands\""
+    why: "The question asks only about section 965 installment tax, so the filer can truthfully answer NO. The tool then enters $0 on line 14 and ignores the line 13z amount that the IRS text requires."
+  - kind: "WIDE"
+    situation: "A filer is paying the final section 965 installment, so no net 965 tax liability remains to be paid in future years, but answers YES because they are paying section 965 tax in yearly installments."
+    irs_text: "i1040gi p. 117, Line 13d: \"Enter the amount of net 965 tax liability remaining to be paid in future years.\""
+    why: "The question triggers refusal even though line 13d would be zero because nothing remains for future years. The tool would compute the line correctly as zero, so the YES answer is overbroad."

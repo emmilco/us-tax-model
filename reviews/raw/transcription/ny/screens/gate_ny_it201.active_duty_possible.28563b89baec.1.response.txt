@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer who files separately, where neither spouse has any military service, still reaches the active-duty question."
+    irs_text: "ny_it201i p. 30: \"whether or not you were domiciled in New York State (unless you were in active service in the military)\""
+    why: "The married-not-filing-jointly branch exists only because the federal armed forces question does not ask about a spouse on a separate return. Many such filers have no service, so the question is asked needlessly, which is acceptable for a gate that leans to yes."
+  - kind: "WIDE"
+    situation: "A filer who served in 2022–2024 but was not on active duty at any time in 2025 is asked the question, although the exception gives the line no effect."
+    irs_text: "ny_it201i p. 30: \"(unless you were in active service in the military)\""
+    why: "The gate looks back to 2022 while the gated line concerns active service during the 2025 tax year. The condition is broader than needed but drops nothing."
+```

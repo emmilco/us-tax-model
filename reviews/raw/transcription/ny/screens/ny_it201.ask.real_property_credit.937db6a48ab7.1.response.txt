@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid rent averaging $450 a month or less for fewer than six months in the same New York home, so the filer truthfully answers YES to the rent/own question although Form IT-214's six-month occupancy requirement is not met."
+    irs_text: "ny_it201i p. 19, Line 67: \"Review the instructions for Form IT-214 ... to see if you qualify for this credit. If you qualify, complete Form IT-214...\""
+    why: "The question asks only about low rent or low-value ownership; the help itself notes the additional six-month same-New-York-home requirement, which the tool does not compute, so a filer can answer YES even though line 67 should be zero."

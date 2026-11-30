@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has a prior-year qualified business net loss carryforward (a negative Form 8995 line 16 from 2024) that came from section 199A itself, not from a loss suspended by another Code provision."
+    irs_text: "f8995 (2025) line 3: 'Qualified business net (loss) carryforward from the prior year'; i8995 p.4 Line 4: 'If you have a qualified business net loss for the year ... The loss will be carried forward to next year.'"
+    why: "The question asks only about a 'prior-year REIT or PTP loss carryforward' and about losses 'suspended ... by another provision', so this filer answers NO. The tool then ignores the line 3 carryforward that should reduce QBI."
+  - kind: "NARROW"
+    situation: "A filer has QBI or a QBI loss from a Schedule C business entered in the tool, but the computed line uses only Form 1099-DIV box 5 dividends."
+    irs_text: "f8995 (2025) lines 1–2: '(c) Qualified business income or (loss) ... Total qualified business income or (loss)'; i8995 p.3: 'Determining if items on Schedule C (Form 1040) are included in QBI.'"
+    why: "The question expressly excludes 'the Schedule C businesses entered in this tool', so this filer answers NO. Yet qbi.eligible takes only section 199A dividends, and the refusal says 'Only section 199A dividend income ... is supported', so Schedule C QBI (lines 1–5) is treated as zero."
+  - kind: "NARROW"
+    situation: "A filer's Form 1099-DIV box 5 includes REIT dividends on shares held 45 days or fewer, or dividends whose payment is obligated to someone else."
+    irs_text: "i8995 p.3: 'Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn't obligated to someone else'"
+    why: "The question treats section 199A dividends as fully supported, so this filer answers NO. The tool then enters the full box 5 amount, including dividends that are not qualified."
+  - kind: "WIDE"
+    situation: "A filer has losses allowed this year that were suspended earlier but did not come from a qualified trade or business, such as a pre-2018 loss or a non-trade-or-business rental loss, and the tool correctly treats them as zero for QBI."
+    irs_text: "i8995 p.3: 'Losses or deductions from a qualified trade or business that are suspended by other provisions ... In general, losses and deductions incurred prior to 2018 are not qualified losses or deductions and are not included in QBI'"
+    why: "The question asks about 'losses or deductions suspended in an earlier year by another provision and allowed this year' without limiting it to qualified, post-2017 trade or business losses. These filers answer YES and are refused even though zero is the correct QBI amount."
+```

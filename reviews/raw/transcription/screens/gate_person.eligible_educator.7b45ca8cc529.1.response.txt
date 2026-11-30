@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "An eligible educator paid no qualified educator expenses in 2025."
+    irs_text: "i1040gi p. 93: 'you can deduct on line 11 up to $300 of qualified expenses you paid in 2025'"
+    why: "The gate condition is true, but with zero qualified expenses the gated amount is zero; this is an over-inclusive yes, not a missed amount."

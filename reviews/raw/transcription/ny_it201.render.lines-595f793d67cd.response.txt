@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say line 1 'should be the same as the amount reported on federal Form 1040, line 1z' and to enter only whole dollars. Rounding line 1z does that, and the refusals name the excluded cases: part-year residents (IT-203, IT-360.1), a nonresident spouse, special accruals, Yonkers, decedents and special codes."
+  - key: "20"
+    status: MATCH
+    reason: "Line 20 is other states' bond interest and exempt-interest fund dividends 'not included in your federal adjusted gross income'. The gate asks about exactly this whenever federal tax-exempt interest or exempt-interest dividends are present, and refuses on a Yes. Otherwise $0 is correct."
+  - key: "21"
+    status: MATCH
+    reason: "Line 21 is 414(h) contributions 'if shown on any federal Form W-2' of a New York public employee in the listed systems. The gate is asked only when there is a W-2 from a New York public employer, uses the same list of systems, and refuses on a Yes. Otherwise $0 is correct."
+  - key: "22"
+    status: MATCH
+    reason: "Line 22 applies only to a 'nonqualified withdrawal during 2025 from an account established under New York's 529 college savings program'. The gate's question and its definition of nonqualified follow the instructions, and it refuses on a Yes. Otherwise $0 is correct."
+  - key: "25"
+    status: MATCH
+    reason: "The form says line 25 comes 'from line 4'; the instructions limit it to an inflation refund check included in line 19. The gate refuses when line 4 is more than zero or such a check was included, which covers both readings. Otherwise $0 is correct under either."
+  - key: "26"
+    status: MATCH
+    reason: "The gate asks the instructions' question (a New York State, local or federal government pension included in FAGI, including MTA, MABSTOA, LIRR, the Optional Retirement Program and DRO recipients) and refuses on a Yes. Otherwise $0 is correct."
+  - key: "29"
+    status: MATCH
+    reason: "The instructions apply line 29 to pension or annuity income 'generally reported on line 9 or 10' that is not a government pension, for a person 59½ or older or a beneficiary. The gate refuses whenever such income exists and a recipient is old enough or answers the eligibility question Yes. Otherwise $0 is correct."
+  - key: "30"
+    status: MISMATCH
+    reason: "The instructions also give the subtraction to a beneficiary: 'During 2025, did you, as a beneficiary, receive a withdrawal ... If Yes, and you included part of the withdrawal in your federal adjusted gross income ... enter that amount on line 30.' The gate's question covers this, but it is asked only when the filer 'owned an account in New York's 529 college savings program'. A beneficiary who owns no account answers No, so the program enters $0 instead of refusing."
+  - key: "59"
+    status: MATCH
+    reason: "Zero is entered when no sales or use tax is owed ('you must enter 0 on line 59'), and the chart amount otherwise. Business purchases registered for sales tax and DMV-taxed vehicles or vessels are left out, as the instructions require. Purchases of $1,000 or more, unregistered business, rental or royalty purchases, an exact-calculation preference, and a part-year abode proration are all refused."
+  - key: "61"
+    status: MATCH
+    reason: "The form says 'add lines 46, 58, 59, and 60'; the restatement adds the same four lines."
+  - key: "75"
+    status: MATCH
+    reason: "The input covers what the line 75 instructions list: 2025 State, City, Yonkers and MCTMT estimated payments (including the last installment paid in 2026), a 2024 overpayment applied (as adjusted), any amount paid with IT-370, and estimated tax allocated by an estate or trust. It leaves out NYC unincorporated business tax payments. Zero when none were made is correct."
+  - key: "81"
+    status: MATCH
+    reason: "The program refuses whenever a penalty may be owed: a balance due with prepayments below the 100%/110% safe harbor (the $150,000/$75,000 threshold), no full-year 2024 return, or a late or short installment. Per the instructions, no penalty applies if prepayments meet the safe harbor, so $0 is correct in the remaining cases, and IT-2105.9 is named."
+```

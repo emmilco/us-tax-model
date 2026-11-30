@@ -1,0 +1,8 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer took the standard deduction for 2024 (or deducted general sales taxes), received a 2024 state income tax refund in 2025, and made the last 2024 estimated payment in January 2025; the wording makes this filer answer YES, so the tool refuses, but the tool's non-itemizer branch already computes the correct zero."
+    irs_text: "i1040gi p. 88, Line 1: \"None of your refund is taxable if, in the year you paid the tax, you either (a) didn't itemize deductions, or (b) elected to deduct state and local general sales taxes instead of state and local income taxes\"; p525 p. 24, Deductions not itemized: \"If you didn't itemize deductions for the year for which you received the recovery ... don't include any of the recovery amount in your income.\""
+    why: "The question asks \"did you pay any of your 2024 state or local income tax in 2025\" without first checking whether the filer itemized income taxes for 2024. The Pub. 525 exception and the pro rata allocation only change line 1 when the 2024 tax was deducted. The part of the refund paid in 2024 is non-taxable here, and the part paid in 2025 is not a recovery, so line 1 is correctly zero."
+```

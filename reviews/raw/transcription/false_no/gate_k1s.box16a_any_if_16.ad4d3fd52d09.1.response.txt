@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "4"
+    who: "A shareholder's Schedule K-1 (Form 1120-S) shows only \"16 *\" or \"16 STMT\" in box 16. The code A tax-exempt interest amount appears only on the corporation's attached statement, which is common when box 16 has several codes or several activities."
+    why_no: "The parent condition asks whether box 16 \"shows an amount\". The box face holds no figure, only an asterisk or \"STMT\", so the filer reads it literally and answers no. The tool then never asks about code A."
+    line: "k1s.box16a_if_any"
+    irs_text: "i1120ssk (2025) p. 15, Box 16 Code A: \"Report on your return, as an item of information, your share of the tax-exempt interest received or accrued by the corporation during the year. Individual shareholders include this amount on Form 1040 or 1040-SR, line 2a.\""
+    severity: "medium"
+    fix: "Ask: \"Does box 16 of this K-1, or any statement the corporation attached for box 16, list any code or amount (for example A, B, C, D, E, or F)?\" Help text: \"Count entries shown only as * or STMT with the amount on an attached statement.\" Better still, ask the code A question directly whenever an S corporation K-1 is entered."
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A shareholder whose K-1 shows code A tax-exempt interest in box 16. The shareholder thinks box 16 holds only basis items (distributions, nondeductible expenses), not income to report, because the box is titled \"Items Affecting Shareholder Basis\"."
+    why_no: "The box title and the phrase \"don't include it in income\" (code B) suggest that nothing in box 16 belongs on the Form 1040. The filer treats box 16 as basis bookkeeping and answers no, or skips it."
+    line: "k1s.box16a_if_any"
+    irs_text: "i1120ssk (2025) p. 15, Code A: \"Individual shareholders include this amount on Form 1040 or 1040-SR, line 2a.\""
+    severity: "low"
+    fix: "Help text: \"Box 16 code A (tax-exempt interest) is reported on Form 1040 line 2a, even though it is not taxed. Line 2a can affect how much of your Social Security benefits is taxable and other income-based limits.\""
+```

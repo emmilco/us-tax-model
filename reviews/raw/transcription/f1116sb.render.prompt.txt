@@ -1,0 +1,477 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f1116sb
+Title: Schedule B (Form 1116) — Foreign Tax Carryover Reconciliation Schedule (passive category)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1 (i)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p10', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (ii)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p9', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (iii)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p8', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (iv)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p7', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (v)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p6', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (vi)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p5', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (ix)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p4', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (x)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p3', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (xi)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p2', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "1 (xii)" (NonNegDollars): Add f1116sbyr.amount over every confirmed f1116sbyr entry for which helper "The earlier tax year the unused foreign tax comes from (the 10th to the 1st preceding tax year)" = 'p1', within the current person when parent-bound. An unanswered roster is unknown.
+- printed "3 (i)" (NonNegDollars): Enter the amount from line 1 (i).
+- printed "3 (ii)" (NonNegDollars): Enter the amount from line 1 (ii).
+- printed "3 (iii)" (NonNegDollars): Enter the amount from line 1 (iii).
+- printed "3 (iv)" (NonNegDollars): Enter the amount from line 1 (iv).
+- printed "3 (v)" (NonNegDollars): Enter the amount from line 1 (v).
+- printed "3 (vi)" (NonNegDollars): Enter the amount from line 1 (vi).
+- printed "3 (ix)" (NonNegDollars): Enter the amount from line 1 (ix).
+- printed "3 (x)" (NonNegDollars): Enter the amount from line 1 (x).
+- printed "3 (xi)" (NonNegDollars): Enter the amount from line 1 (xi).
+- printed "3 (xii)" (NonNegDollars): Enter the amount from line 1 (xii).
+- printed "4 (i)" (Dollars): Subtract helper "Carryover of the 10th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (ii)" (Dollars): Subtract helper "Carryover of the 9th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (iii)" (Dollars): Subtract helper "Carryover of the 8th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (iv)" (Dollars): Subtract helper "Carryover of the 7th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (v)" (Dollars): Subtract helper "Carryover of the 6th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (vi)" (Dollars): Subtract helper "Carryover of the 5th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (ix)" (Dollars): Subtract helper "Carryover of the 4th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (x)" (Dollars): Subtract helper "Carryover of the 3rd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (xi)" (Dollars): Subtract helper "Carryover of the 2nd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "4 (xii)" (Dollars): Subtract helper "Carryover of the 1st preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Year parameter sales.zero".
+- printed "5 (i), (vii), (viii) and (xiv)" (Dollars): Subtract line 3 (i) from helper "Carryover of the 10th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left".
+- printed "6 (xiii) and (xiv)" (NonNegDollars): Subtract f1116 line 23 from helper "Current year foreign taxes available for credit: Form 1116 lines 9, 12 and 13 combined (line 14 less line 10)". If zero or less, enter -0-.
+- printed "7 (xiii) and (xiv)" (Dollars): Enter the amount from helper "Year parameter sales.zero".
+- printed "8 (ii)" (NonNegDollars): Subtract helper "Carryover of the 9th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (ii). If zero or less, enter -0-.
+- printed "8 (iii)" (NonNegDollars): Subtract helper "Carryover of the 8th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (iii). If zero or less, enter -0-.
+- printed "8 (iv)" (NonNegDollars): Subtract helper "Carryover of the 7th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (iv). If zero or less, enter -0-.
+- printed "8 (v)" (NonNegDollars): Subtract helper "Carryover of the 6th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (v). If zero or less, enter -0-.
+- printed "8 (vi)" (NonNegDollars): Subtract helper "Carryover of the 5th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (vi). If zero or less, enter -0-.
+- printed "8 (ix)" (NonNegDollars): Subtract helper "Carryover of the 4th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (ix). If zero or less, enter -0-.
+- printed "8 (x)" (NonNegDollars): Subtract helper "Carryover of the 3rd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (x). If zero or less, enter -0-.
+- printed "8 (xi)" (NonNegDollars): Subtract helper "Carryover of the 2nd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (xi). If zero or less, enter -0-.
+- printed "8 (xii)" (NonNegDollars): Subtract helper "Carryover of the 1st preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from line 3 (xii). If zero or less, enter -0-.
+- printed "8 (xiii)" (Dollars): Add line 6 (xiii) and (xiv) and line 7 (xiii) and (xiv).
+- printed "1 (vii) and (viii)" (NonNegDollars): Add line 1 (i), line 1 (ii), line 1 (iii), line 1 (iv), line 1 (v), and line 1 (vi).
+- printed "1 (xiv)" (NonNegDollars): Add line 1 (vii) and (viii), line 1 (ix), line 1 (x), line 1 (xi), and line 1 (xii).
+- printed "3 (vii) and (viii)" (NonNegDollars): Add line 3 (i), line 3 (ii), line 3 (iii), line 3 (iv), line 3 (v), and line 3 (vi).
+- printed "3 (xiv)" (NonNegDollars): Add line 3 (vii) and (viii), line 3 (ix), line 3 (x), line 3 (xi), and line 3 (xii).
+- printed "4 (vii) and (viii)" (Dollars): Add line 4 (i), line 4 (ii), line 4 (iii), line 4 (iv), line 4 (v), and line 4 (vi).
+- printed "4 (xiv)" (Dollars): Add line 4 (vii) and (viii), line 4 (ix), line 4 (x), line 4 (xi), and line 4 (xii).
+- printed "8 (vii) and (viii)" (NonNegDollars): Add line 8 (ii), line 8 (iii), line 8 (iv), line 8 (v), and line 8 (vi).
+- printed "8 (xiv)" (Dollars): Add line 8 (vii) and (viii), line 8 (ix), line 8 (x), line 8 (xi), line 8 (xii), and line 8 (xiii).
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f1116sbyr.amount "Foreign tax from that year carried into 2025 (line 8 of the 2024 Schedule B (Form 1116), passive category, in that year's column)" (on f1116sbyr) (NonNegDollars): Input — The foreign tax from that year carried into 2025: line 8 of the 2024 Schedule B (Form 1116) for passive category income, in that year's column (on a joint return, both spouses' amounts together)
+- f1116sb.used_i "Carryover of the 10th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (i) or helper "Excess limitation: Form 1116 line 23 above the current year foreign taxes available for credit (zero if not above)".
+- f1116sb.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- f1116sb.used_ii "Carryover of the 9th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (ii) or helper "Excess limitation left for the 9th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_iii "Carryover of the 8th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (iii) or helper "Excess limitation left for the 8th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_iv "Carryover of the 7th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (iv) or helper "Excess limitation left for the 7th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_v "Carryover of the 6th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (v) or helper "Excess limitation left for the 6th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_vi "Carryover of the 5th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (vi) or helper "Excess limitation left for the 5th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_ix "Carryover of the 4th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (ix) or helper "Excess limitation left for the 4th preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_x "Carryover of the 3rd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (x) or helper "Excess limitation left for the 3rd preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_xi "Carryover of the 2nd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (xi) or helper "Excess limitation left for the 2nd preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.used_xii "Carryover of the 1st preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" (NonNegDollars): Enter the smaller of line 3 (xii) or helper "Excess limitation left for the 1st preceding tax year: what the earlier columns of line 4 did not use".
+- f1116sb.current "Current year foreign taxes available for credit: Form 1116 lines 9, 12 and 13 combined (line 14 less line 10)" (Dollars): Subtract f1116 line 10 from f1116 line 14.
+- f1116sb.excess_limit "Excess limitation: Form 1116 line 23 above the current year foreign taxes available for credit (zero if not above)" (NonNegDollars): Subtract helper "Current year foreign taxes available for credit: Form 1116 lines 9, 12 and 13 combined (line 14 less line 10)" from f1116 line 23. If zero or less, enter -0-.
+- f1116sb.room_ii "Excess limitation left for the 9th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 10th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation: Form 1116 line 23 above the current year foreign taxes available for credit (zero if not above)". If zero or less, enter -0-.
+- f1116sb.room_iii "Excess limitation left for the 8th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 9th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 9th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_iv "Excess limitation left for the 7th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 8th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 8th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_v "Excess limitation left for the 6th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 7th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 7th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_vi "Excess limitation left for the 5th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 6th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 6th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_ix "Excess limitation left for the 4th preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 5th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 5th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_x "Excess limitation left for the 3rd preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 4th preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 4th preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_xi "Excess limitation left for the 2nd preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 3rd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 3rd preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+- f1116sb.room_xii "Excess limitation left for the 1st preceding tax year: what the earlier columns of line 4 did not use" (NonNegDollars): Subtract helper "Carryover of the 2nd preceding tax year used in the current year: line 3 of the column, but not more than the excess limitation left" from helper "Excess limitation left for the 2nd preceding tax year: what the earlier columns of line 4 did not use". If zero or less, enter -0-.
+
+Lines of other forms named above, with the IRS wording of each:
+- f1116 line 10: "Carryover of foreign taxes (Schedule B (Form 1116), line 3, column (xiv)) when a carryover is claimed; zero otherwise (no carryback into 2025 is figured)"
+- f1116 line 14: "Combine lines 11, 12, and 13. This is the total amount of foreign taxes available for credit"
+- f1116 line 23: "Add lines 21 and 22"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1116sb (Rev. December 2022 (printed 'Instructions for Schedule B (Form 1116) (Rev. 12-2022)', Dec 29, 2022); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 1 of 4, in reading order =====
+Instructions for Schedule B (Form 1116)
+(Rev. December 2022)
+Department of the Treasury Internal Revenue Service
+Foreign Tax Carryover Reconciliation Schedule
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1116) and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form1116.
+What’s New
+Line 1 of Schedule B has been revised to instruct filers to enter the amounts from the appropriate columns of line 8 of the prior year Schedule B.
+The “Caution” at the top of the Line 1 Reconciliation Worksheet at the end of these instructions has been updated to clarify that the worksheet should now only be used in cases where you’re amending your 2021 foreign tax credit within the special 10-year limitation period described in section 6511(d)(3) (or section 6511(c) if the period is extended by agreement).
+General Instructions
+Purpose of Schedule
+Schedule B (Form 1116) is used to reconcile your prior year foreign tax carryover with your current year foreign tax carryover. Taxpayers are therefore reporting running balances of their foreign tax carryovers showing all activity since the filing of their prior year income tax return.
+Lines 1 through 3. On these lines, you figure your adjusted foreign tax carryover from the prior tax year which is available for credit in the current tax year. The total amount on line 3, column (xiv), is included on Form 1116, Part III, line 10.
+Line 4. If you have a current year excess limitation (defined later), some or all of the line 3 adjusted foreign tax carryover amount will be utilized in the current tax year. This activity is shown on line 4 of Schedule B.
+Lines 5 through 8. If you have current year excess foreign taxes (defined later), none of the line 3 adjusted foreign tax carryover amount will be utilized in the current tax year. If you have any remaining carryover from the 10th preceding tax year, this carryover amount will expire unused. This activity is shown on line 5 of Schedule B. Furthermore, you will generate a foreign tax carryover in the current tax year which can be carried back to the prior tax year and/or carried forward to future tax years (see the line 10 instructions in the Instructions for Form 1116 for details). This activity is shown on lines 6 through 8 of Schedule B.
+Who Must File
+With respect to each separate category of income, if you’re filing Form 1116 that has a foreign tax carryover in the prior tax year, the current tax year, or both, you must file Schedule B for that separate category of income.
+Definitions
+Excess limitation. If your foreign tax credit limitation (Form 1116, Part III, line 23) exceeds your current year foreign taxes available for credit (the sum of Form 1116, Part III, lines 9, 12, and 13), you have an excess limitation.
+Excess foreign taxes. If your current year foreign taxes available for credit (the sum of Form 1116, Part III, lines 9, 12, and 13) exceed your foreign tax credit limitation (Form 1116, Part III, line 23), you have excess foreign taxes.
+Specific Instructions
+Important: All information reported on Schedule B must be in English. All amounts must be stated in U.S. dollars.
+Checkboxes at top of page 1. Use a separate Schedule B for each applicable category of income and check the corresponding box. Check only one box for each completed Schedule B. See Categories of Income in the Instructions for Form 1116 for additional information regarding separate categories. For country codes on lines (h) and (i), see IRS.gov/CountryCodes for the code to use.
+Note. Don’t complete Schedule B for section 951A category income because the carryover provisions of section 904(c) don’t apply to foreign taxes assigned to section 951A category income.
+Line 1. Foreign tax carryover from the prior tax year. Enter on line 1 the amounts from the appropriate columns of line 8 of the prior year Schedule B. For example, enter on line 1, column (i) of the current year Schedule B the amount from line 8, column (ii) of the prior year Schedule B. Enter on line 1, column (ii) of the current year Schedule B the amount from line 8, column (iii) of the prior year Schedule B. Enter on line 1, column (iii) of the current year Schedule B the amount from line 8, column (iv) of the prior year Schedule B.
+Line 2. Adjustments to line 1. Report on lines 2a, 2b, 2c, 2d, etc., any adjustments resulting from events that occurred between the filing of your prior year tax return and the filing of your current year tax return. Line 2a. Carryback adjustment. Enter on line 2a, column (xii), the difference between any estimated carryback amount you may have used on your prior year carryover schedule (that is, any estimated carryback
+Dec 29, 2022
+Cat. No. 37626c
+
+
+===== i1116sb (Rev. December 2022 (printed 'Instructions for Schedule B (Form 1116) (Rev. 12-2022)', Dec 29, 2022); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 2 of 4, in reading order =====
+amount that you entered on line 7, column (xiii), of the prior year Schedule B) and the actual carryback amount. Example. For 2022, Sam has excess foreign taxes of $100 entered on Schedule B, line 6, column (xiii). Sam enters $20 on line 7 as the estimated amount of line 6 to be carried back to 2021. He enters $80 on line 8 as the carryover amount for following years. The actual carryback amount to 2021 is later determined to be $15. In 2023, Sam enters $80 on line 1, column (xii), as the carryover from 2022, corresponding to the amount entered on line 8, column (xiii), of Schedule B filed for the 2022 tax year. Because the estimated carryback amount of $20 from 2022 to 2021 (entered on line 7 of Schedule B filed for 2022) exceeds the actual carryback of $15, Sam will enter the $5 excess ($20 − $15) on line 2a of his 2023 Schedule B as a positive number. Assuming no other adjustments are needed, the total carryover amount from 2022 entered on line 3, column (xii), of Sam’s 2023 Schedule B will be $85 ($80 + $5). Line 2b. Adjustments for section 905(c) redeterminations. Enter on line 2b any adjustments needed for section 905(c) redeterminations. See Foreign Tax Redeterminations in the Instructions for Form 1116 for additional information. Lines 2c, 2d, 2e, etc. Include on these additional lines the following types of adjustments needed to reflect: • Domestic audit adjustments, and • Any other adjustments needed to properly reflect the total carryover amount from the prior tax year that is available for credit in the current tax year.
+Note. Be sure to enter a brief description of each applicable adjustment item immediately after the lower case letter in the first column of the schedule.
+Line 3. Adjusted foreign tax carryover from prior tax year. Combine lines 1 and 2. The total amount on line 3, column (xiv), is the adjusted carryover amount from the prior tax year. It is included on Form 1116, Part III, line 10 (and, if filing an amended return, combined with carrybacks into the current tax year) to determine the total amount of foreign taxes that are available for credit in the current tax year.
+Line 4. Foreign tax carryover used in current tax year. With respect to a given separate limitation, line 4 is completed only if you have a current year excess limitation (defined earlier). Enter in each column the foreign tax carryover utilized in the current tax year. Starting with column (i), the amount to be entered on line 4 of a given column will be the amount on line 3 of that column, but only to the extent that it doesn’t exceed: • The amount of the current year excess limitation (defined earlier), less • The sum of all amounts entered in all previous columns of line 4.
+Example. For the current tax year, Bob has an excess limitation of $250. The amount on line 3, column (i), is $80. The amount on line 3, column (ii), is $60. The amount on line 3, column (iii), is $130. The amount on line 3 of all subsequent columns is irrelevant for purposes of this example. Bob enters $80 on line 4, column (i); $60 on line 4, column (ii); $110 on line 4, column (iii); the $250
+subtotal on line 4, column (vii); the $250 subtotal on line 4, column (viii); and the $250 total on line 4, column (xiv).
+The line 4, column (xiv), total can’t exceed the amount of the current year excess limitation.
+!
+CAUTION
+Line 5. Foreign tax carryover expired unused in current tax year. Line 5 is completed only with respect to the 10th preceding tax year (and the “Subtotal” and “Totals” columns). For the 10th preceding tax year (column (i)), combine lines 3 and 4 and enter the result on line 5, column (i).
+Line 6. Foreign tax carryover generated in current tax year. With respect to a given separate limitation, line 6 is completed only if you have current year excess foreign taxes (defined under Definitions, earlier). Enter in column (xiii) (the current tax year column) the amount of your unused foreign tax for the current tax year (that is, the amount by which the sum of Form 1116, Part III, lines 9, 12, and 13, exceeds the amount on Form 1116, Part III, line 23). Also enter the same amount in the “Totals” column (column (xiv)).
+Line 7. Actual or estimated amount of line 6 to be carried back to the prior tax year. Enter the amount of line 6 carried back to the first preceding tax year. If, at the time you file your current year income tax return, the actual amount isn’t available, an estimated or tentative amount may be entered on line 7. If an estimated amount is entered on line 7 and this amount differs from the actual carryback amount, the difference will be entered on line 2a of your subsequent year Schedule B.
+Note. In order to carry back amounts to the first preceding tax year, that first preceding tax year must be an excess limitation year (as defined earlier under Definitions).
+Note. When this line 7 carryback amount is subtracted from line 6, the difference is the amount of the foreign tax carryover generated in the current tax year which will be carried forward to your subsequent tax year.
+Line 1 Reconciliation Worksheet
+If you're amending your 2021 foreign tax credit within the special 10-year limitation period described in section 6511(d)(3) (or section 6511(c) if the period is extended by agreement), use the worksheet at the end of the instructions to figure the amounts to be entered on line 1 of your Schedule B for 2021.
+Lines 2 through 5. Use the instructions for lines 4 through 7 of Schedule B earlier to complete lines 2 through 5, respectively, of the Line 1 Reconciliation Worksheet.
+Additional Information
+For more information, see section 904(c) and Regulations section 1.904-2.
+Paperwork Reduction Act Notice.
+We ask for the information on Schedule B to carry out the Internal Revenue laws of the United States. You're required to give us the information. We need it to ensure
+-2-
+Instructions for Schedule B (Form 1116) (Rev. 12-2022)
+
+
+===== i1116sb (Rev. December 2022 (printed 'Instructions for Schedule B (Form 1116) (Rev. 12-2022)', Dec 29, 2022); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 3 of 4, in reading order =====
+that you're complying with these laws and to allow us to figure and collect the right amount of tax.
+You're not required to provide the information requested on a form that is subject to the Paperwork Reduction Act unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax returns and return information are confidential, as required by section 6103.
+The time needed to complete and file Schedule B will vary depending on individual circumstances. The
+estimated burden for individual taxpayers filing this form is approved under OMB control number 1545-0074 and is included in the estimates shown in the instructions for their individual income tax return. The estimated burden for all other taxpayers who file this form is Recordkeeping, 13 min.; Learning about the law or the form, 21 min.; Preparing the form, 56 min.
+If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler, we would be happy to hear from you. You can write to the IRS at the address listed in the instructions of the tax return with which this form is filed.
+-3-
+Instructions for Schedule B (Form 1116) (Rev. 12-2022)
+
+
+===== i1116sb (Rev. December 2022 (printed 'Instructions for Schedule B (Form 1116) (Rev. 12-2022)', Dec 29, 2022); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 4 of 4, as laid out =====
+                                                                                                                                Line 1 Reconciliation Worksheet
+
+                                                                                              Caution: This worksheet is to be completed only for purposes of computing the amounts to be entered on line 1 of your Schedule B (Form
+                                                                                              1116) for your tax year beginning in 2021 (that is, if you're amending your 2021 foreign tax credit within the special 10-year limitation
+                                                                                              period described in section 6511(d)(3) (or section 6511(c) if the period is extended by agreement)).
+                                                                                                                                                                                                                           (xii)
+                                                                                                                                                                                                                          Totals
+                                                                                                  (i)       (ii)     (iii)          (iv)          (v)        (vi)         (vii)    (viii)     (ix)      (x)       (xi)
+                                                                                                                                                                                                                           (add
+                                                                                              Tax year Tax year Tax year         Tax year     Tax year    Tax year     Tax year Tax year Tax year Tax year Tax year
+                                                                                                                                                                                                                         columns
+                                                                                              beginning beginning beginning      beginning    beginning   beginning    beginning beginning beginning beginning beginning
+                                                                                                                                                                                                                             (i)
+                                                                                               in 2010   in 2011   in 2012        in 2013      in 2014     in 2015      in 2016   in 2017   in 2018   in 2019   in 2020
+                                                                                                                                                                                                                         through
+                                                                                                                                                                                                                            (xi))
+                                                         1   For each column, enter the
+                                                             applicable portion of the
+                                                             amount from Part III, line 10,
+                                                             of your Form 1116 for your
+                                                             tax year beginning in 2020.
+                                                         2   Foreign tax carryover used in
+                                                             your tax year beginning in
+                                                             2020 (enter as a negative
+                                                             number).
+                                                         3   Foreign tax carryover expired
+-4-                                                          unused in your tax year
+                                                             beginning in 2020 (enter as a
+                                                             negative number).
+                                                         4   Foreign tax carryover
+                                                             generated in your tax year
+                                                             beginning in 2020.
+                                                         5   Amount of line 4 carried back
+                                                             to your tax year beginning in
+                                                             2019 (enter as a negative
+                                                             number).
+                                                         6   Combine lines 1 through 5
+                                                             and enter the results here
+                                                             and on line 1 of your
+                                                             Schedule B.
+                                                         Note: The line 6 amounts above                      (i)       (ii)         (iii)        (iv)         (v)         (vi)      (ix)      (x)       (xi)      (xii)
+                                                         are to be entered on the following                 10th      9th           8th          7th         6th          5th       4th       3rd       2nd        1st
+                                                         corresponding columns of line 1                 preceding preceding     preceding    preceding   preceding    preceding preceding preceding preceding preceding
+                                                         of your Schedule B for your tax                  tax year  tax year      tax year     tax year    tax year     tax year  tax year tax year   tax year  tax year
+Instructions for Schedule B (Form 1116) (Rev. 12-2022)   year beginning in 2021.
+
+
+===== f1116sb (Rev. December 2022 (printed 'Schedule B (Form 1116) (Rev. 12-2022)'); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 1 of 2, as laid out =====
+SCHEDULE B                                                   Foreign Tax Carryover Reconciliation Schedule
+(Form 1116)
+                                    For calendar year 20      , or other tax year beginning                     , 20  , and ending                        , 20      .            OMB No. 1545-0121
+(Rev. December 2022)
+                                                                                         See separate instructions.
+Department of the Treasury                                                                  Attach to Form 1116.
+Internal Revenue Service                                        Go to www.irs.gov/Form1116 for instructions and the latest information.
+Name                                                                                                                                                                       Identifying number as shown
+                                                                                                                                                                           on page 1 of your tax return
+
+Use a separate Schedule B (Form 1116) for each applicable category of income listed below. See instructions. Check only one box on each schedule.
+Check the box for the same separate category code as that shown on the Form 1116 to which this Schedule B is attached.
+ a      Reserved for future use              c       Passive category income         e    Section 901(j) income                  g     Lump-sum distributions
+ b      Foreign branch category income       d       General category income         f    Certain income re-sourced by treaty
+ h If box e is checked, enter the country code for the sanctioned country. See instructions . . . . . . . . . . . . . . . . . . . .
+ i If box f is checked, enter the country code for the treaty country. See instructions . . . . . . . . . . . . . . . . . . . . . .
+                                                                                                                                                                                            (vii)
+           Foreign Tax Carryover                          (i)                  (ii)                (iii)                 (iv)                   (v)                   (vi)
+                                                                                                                                                                                          Subtotal
+                                                    10th Preceding       9th Preceding        8th Preceding         7th Preceding         6th Preceding          5th Preceding        (add columns (i)
+               Reconciliation                          Tax Year            Tax Year             Tax Year              Tax Year              Tax Year               Tax Year             through (vi))
+1      Foreign tax carryover from the prior tax
+       year (enter amounts from the appropriate
+       columns of line 8 of the prior year
+       Schedule B (see instructions))
+2      Adjustments to line 1 (enter
+       description—see instructions):
+  a    Carryback adjustment (see instructions)
+  b    Adjustments for section 905(c)
+       redeterminations (see instructions)
+  c
+  d
+  e
+  f
+  g
+3      Adjusted foreign tax carryover from
+       prior tax year (combine lines 1 and 2)
+4      Foreign tax carryover used in current
+       tax year (enter as a negative number)
+5      Foreign tax carryover expired unused
+       in current tax year (enter as a negative
+       number)
+6      Foreign tax carryover generated in
+       current tax year
+7      Actual or estimated amount of line 6
+       to be carried back to prior tax year
+       (enter as a negative number)
+8      Foreign tax carryover to the following
+       tax year. Combine lines 3 through 7.       -0-
+For Paperwork Reduction Act Notice, see the separate instructions.                                            Cat. No. 75186F                                       Schedule B (Form 1116) (Rev. 12-2022)
+
+
+===== f1116sb (Rev. December 2022 (printed 'Schedule B (Form 1116) (Rev. 12-2022)'); current irs-pdf edition, not year-specific; the IRS had posted no 2025 edition) page 2 of 2, as laid out =====
+Schedule B (Form 1116) (Rev. 12-2022)                                                                                                                                         Page 2
+                                                              (viii)                                                                                                   (xiv)
+          Foreign Tax Carryover                                                    (ix)             (x)            (xi)            (xii)        (xiii)
+                                                     Subtotal from page 1                                                                                             Totals
+                                                   (enter the amounts from    4th Preceding   3rd Preceding   2nd Preceding   1st Preceding    Current          (add columns (viii)
+         Reconciliation (continued)                                             Tax Year        Tax Year        Tax Year        Tax Year      Tax Year
+                                                    column (vii) on page 1)                                                                                        through (xiii))
+1     Foreign tax carryover from the prior tax
+      year (enter amounts from the appropriate
+      columns of line 8 of the prior year
+      Schedule B (see instructions))
+2     Adjustments to line 1 (enter
+      description—see instructions):
+  a   Carryback adjustment (see instructions)
+  b   Adjustments for section 905(c)
+      redeterminations (see instructions)
+  c
+  d
+  e
+  f
+  g
+3     Adjusted foreign tax carryover from
+      prior tax year (combine lines 1 and 2).
+      Include the column (xiv) total on the
+      current year Form 1116, Part III, line 10.
+4     Foreign tax carryover used in current
+      tax year (enter as a negative number)
+5     Foreign tax carryover expired unused
+      in current tax year (enter as a negative
+      number)
+6     Foreign tax carryover generated in
+      current tax year
+7     Actual or estimated amount of line 6
+      to be carried back to prior tax year
+      (enter as a negative number)
+8     Foreign tax carryover to the following
+      tax year. Combine lines 3 through 7.
+                                                                                                                                               Schedule B (Form 1116) (Rev. 12-2022)
+
+
+===== p514 (2025 (Publication 514 (2025), Catalog Number 15018A, Jan 30, 2026)) page 37 of 49, in reading order =====
+source income. The treaties that provide for this type of restriction include those with Australia, Austria, Bangladesh, Belgium, Bulgaria, Canada, the Czech Republic, Denmark, Finland, France, Germany, Iceland, Ireland, Israel, Italy, Japan, Luxembourg, Malta, Mexico, the Netherlands, New Zealand, Portugal, the Slovak Republic, Slovenia, South Africa, Spain, Sweden, Switzerland, and the United Kingdom. There is a worksheet near the end of this publication to help you figure the additional credit that is allowed by reason of these limited re-sourcing rules. But do not use this worksheet to figure the additional credit under the treaties with Australia and New Zealand. In addition, the worksheet only applies for tax years beginning on or before August 10, 2010, and tax years after the 2017 tax year.
+You can get more information by writing to:
+Internal Revenue Service International Section Philadelphia, PA 19255-0725
+Report required. You may have to report certain information with your return if you claim a foreign tax credit under a treaty provision. For example, if a treaty provision allows you to take a foreign tax credit for a specific tax that is not allowed by the Internal Revenue Code, you must report this information with your return. To report the necessary information, use Form 8833, Treaty-Based Return Position Disclosure Under Section 6114 or 7701(b). See the instructions for Form 8833, and Regulations section 301.6114-1 for more information. If you do not report this information, you may have to pay a penalty of $1,000.
+Tip: You do not have to file Form 8833 if you are claiming the additional foreign tax credit that is allowed by reason of the limited re-sourcing rules discussed previously. See Regulations section 301.6114-1(c) for more information.
+Carryback and Carryover
+If, because of the limit on the credit, you cannot use the full amount of qualified foreign taxes paid or accrued in the tax year, you are allowed a 1-year carryback and then a 10-year carryover of the unused foreign taxes.
+This means that you can treat the unused foreign tax of a tax year as though the tax were paid or accrued in your first preceding and 10 succeeding tax years up to the amount of any excess limit in those years. A period of less than 12 months for which you make a return is considered a tax year.
+The unused foreign tax in each category is the amount by which the qualified taxes paid or accrued are more than the limit for that category. The excess limit in each category is the amount by which the limit is more than the qualified taxes paid or accrued for that category.
+Figure your carrybacks or carryovers separately for each separate limit income category.
+The 1-year carryback and 10-year carryover do not apply to unused taxes in the section 951A category.
+Use Schedule B (Form 1116) to reconcile your prior-year foreign tax carryover with your current-year foreign tax carryover. See Schedule B (Form 1116) and its instructions for more information.
+The mechanics of the carryback and carryover are illustrated by the following examples.
+Example 1. All of your foreign income is general category income for 2024 and 2025. The limit on your credit and the qualified foreign taxes paid on the income are as follows.
+Your limit
+Tax paid
+Unused foreign tax (+) or excess limit (−)
+$100
+−100
+2024
+$200
+2025
+$300
+$500
++200
+In 2025, you had unused foreign tax of $200 to carry to other years. You are considered to have paid this unused foreign tax first in 2024 (the first preceding tax year) up to the excess limit in that year of $100. You can then carry forward the remaining $100 of unused tax.
+Example 2. All your foreign income is general category income for 2021 through 2026. In 2021, you had an unused foreign tax of $200. Because you had no foreign income in 2020, you cannot carry back the unused foreign tax to that year. However, you may be able to carry forward the unused tax to the next 10 years. The limit on your credit and the qualified foreign taxes paid on general category income for 2021 through 2026 are as follows.
+Your limit
+Tax paid
+Unused foreign tax (+) or excess limit (−)
+2021
+$600
+$800
++200
+2022
+$600
+$700
++100
+2023
+$500
+$700
++200
+2024
+$550
+$400
+−150
+2025
+$800
+$700
+−100
+2026
+$500
+$550
++ 50
+You cannot carry the $200 of unused foreign tax from 2021 to 2022 or 2023 because you have no excess limit in any of those years. Therefore, you carry the tax forward to 2024, up to the excess limit of $150. The carryover reduces your excess limit in that year to zero. The remaining unused foreign tax of $50 from 2021 can be carried to 2025. At this point, you have fully absorbed the unused foreign tax from 2021 and can carry it no further. You can also carry forward the unused foreign tax from 2022 and 2023.
+Special rules for carryforwards of pre-2018 unused foreign taxes. Unused foreign taxes in the pre-2018 separate category for general income carried forward are generally allocated to your post-2017 separate category
+Publication 514 (2025)
+37
+
+
+===== p514 (2025 (Publication 514 (2025), Catalog Number 15018A, Jan 30, 2026)) page 38 of 49, in reading order =====
+for general income. Alternatively, you can allocate those foreign taxes to the post-2017 separate category for foreign branch category income to the extent the unused foreign taxes would have been allocated to your post-2017 separate category for foreign branch category income, and would have been unused foreign taxes with respect to that separate category, if that separate category had applied in the year or years the unused foreign taxes arose. A simplified safe harbor is also available for determining the portion of the unused foreign taxes that may be allocated to the post-2017 separate category for foreign branch category income. See Regulations section 1.904-2(j)(1) (iii) for further details.
+Effect of bankruptcy or insolvency. If your debts are canceled because of bankruptcy or insolvency, you may have to reduce your unused foreign tax carryovers to or from the tax year of the debt cancellation by 33 1 / 3 cents for each $1 of canceled debt that you exclude from your gross income. Your bankruptcy estate may have to make this reduction if it has acquired your unused foreign tax carryovers. Also, you may not be allowed to carry back any unused foreign tax to a year before the year in which the bankruptcy case began. For more information, see Reduction of Tax Attributes in Pub. 908.
+Note: No foreign tax carryovers are allowed for foreign taxes paid or accrued on section 951A category income. Leave line 10 of Form 1116 blank if you complete a Form 1116 for section 951A category income, as carrybacks and carryovers are not allowed for this category of income.
+Time Limit on Tax Assessment
+When you carry back an unused foreign tax, the IRS is given additional time to assess any tax resulting from the carryback. An assessment can be made up to the end of 1 year after the expiration of the statutory period for an assessment relating to the year in which the carryback originated.
+Claim for Refund
+If you have an unused foreign tax that you are carrying back to the first preceding tax year, you should file Form 1040-X for that tax year and attach a revised Form 1116.
+Taxes All Credited or All Deducted
+In a given year, you must either claim a credit for all foreign taxes that qualify for the credit or claim a deduction for all of them. This rule is applied with the carryback and carryover procedure, as follows.
+• You cannot claim a credit carryback or carryover from
+a year in which you deducted qualified foreign taxes.
+• You cannot deduct unused foreign taxes in any year to
+which you carry them, even if you deduct qualified foreign taxes actually paid in that year.
+• You cannot claim a credit for unused foreign taxes in a
+year to which you carry them unless you also claim a credit for foreign taxes actually paid or accrued in that year.
+• You cannot carry back or carry over any unused for-
+eign taxes to or from a year for which you elect not to be subject to the foreign tax credit limit. See Exemption from foreign tax credit limit under How To Figure the Credit, earlier.
+Unused taxes carried to deduction year. If you carry unused foreign taxes to a year in which you chose to deduct qualified foreign taxes, you must compute a foreign tax credit limit for the deduction year as if you had chosen to credit foreign taxes for that year. If the credit computation results in an excess limit (as defined earlier) for the deduction year, you must treat the unused foreign taxes carried to the deduction year as absorbed in that year. You cannot actually deduct or claim a credit for the unused foreign taxes carried to the deduction year. But this treatment reduces the amount of unused foreign taxes that you can carry to another year. Because you cannot deduct or claim a credit for unused foreign taxes treated as absorbed in a deduction year, you will get no tax benefit for them unless you file an amended return to change your choice from deducting the taxes to claiming the credit. You have 10 years from the regular due date of the return for the deduction year to make this change. See Making or Changing Your Choice under Choosing To Take Credit or Deduction, earlier.
+Example. In 2025, you paid foreign taxes of $600 on general category income. You have a foreign tax credit carryover of $200 from the same category from 2024. For 2025, your foreign tax credit limit is $700. If you choose to claim a credit for your foreign taxes in 2025, you would be allowed a credit of $700, consisting of $600 paid in 2025 and $100 of the $200 carried over from 2024. You will have a credit carryover to 2026 of $100, which is your unused 2024 foreign tax credit carryover. If you choose to deduct your foreign taxes in 2025, your deduction will be limited to $600, which is the amount of taxes paid in 2025. You are not allowed a deduction for any part of the carryover from 2024. However, you must treat $100 of the credit carryover as used in 2025, because you have an unused credit limit of $100 ($700 limit minus $600 of foreign taxes paid in 2025). This reduces your carryover to later years. If you claimed the deduction for 2025 and later decided you wanted to receive a benefit for that $100 part of the 2024 carryover, you could change the choice of a deduction for 2025. You would have to claim a credit for those taxes by filing an amended return for 2025 within the time allowed.
+Married Couples
+For a tax year in which you and your spouse file a joint return, you must figure the unused foreign tax or excess limit in each separate limit category on the basis of your combined income, deductions, taxes, and credits.
+38
+Publication 514 (2025)
+
+
+===== p514 (2025 (Publication 514 (2025), Catalog Number 15018A, Jan 30, 2026)) page 39 of 49, in reading order =====
+For a tax year in which you and your spouse file separate returns, you figure the unused foreign tax or excess limit by using only your own separate income, deductions, taxes, and credits. However, if you file a joint return for any other year involved in figuring a carryback or carryover of unused foreign tax to the current tax year, you will need to make an allocation, as explained under Allocations Between Spouses, later.
+Continuous use of joint return. If you and your spouse file a joint return for the current tax year, and file joint returns for each of the other tax years involved in figuring the carryback or carryover of unused foreign tax to the current tax year, you figure the joint carryback or carryover to the current tax year using the joint unused foreign tax and the joint excess limits.
+Joint and separate returns in different years. If you and your spouse file a joint return for the current tax year, but file separate returns for all the other tax years involved in figuring the carryback or carryover of the unused foreign tax to the current tax year, your separate carrybacks or carryovers will be a joint carryback or carryover to the current tax year. In other cases in which you and your spouse file joint returns for some years and separate returns for other years, you must make the allocation described under Allocations Between Spouses next.
+Allocations Between Spouses
+You may have to allocate an unused foreign tax or excess limit for a tax year in which you and your spouse filed a joint return. This allocation is needed in the following three situations.
+1. You and your spouse file separate returns for the current tax year, to which you carry an unused foreign tax from a tax year for which you and your spouse filed a joint return.
+2. You and your spouse file separate returns for the current tax year, to which you carry an unused foreign tax from a tax year for which you and your spouse filed separate returns, but through a tax year for which you and your spouse filed a joint return.
+3. You and your spouse file a joint return for the current tax year, to which you carry an unused foreign tax from a tax year for which you and your spouse filed a joint return, but through a tax year for which you and your spouse filed separate returns.
+These three situations are illustrated in Figure A. In each of the situations, 2025 is the current year.
+Method of allocation. For a tax year in which you must allocate the unused foreign tax or the excess limit for your separate income categories between you and your spouse, you must take the following steps.
+1. Figure a percentage for each separate income category by dividing the taxable income of each spouse from sources outside the United States in that cate-
+gory by the joint taxable income from sources outside the United States in that category. Then, apply each percentage to its category’s joint foreign tax credit limit to find the part of the limit allocated to each spouse.
+2. Figure the part of the unused foreign tax, or of the excess limit, for each separate income category allocable to each spouse. You do this by comparing the allocated limit (figured in (1)) with the foreign taxes paid or accrued by each spouse on income in that category. If the foreign taxes you paid or accrued for that category are more than your part of its limit, you have an unused foreign tax. If, however, your part of that limit is more than the foreign taxes you paid or ac- crued, you have an excess limit for that category.
+Allocation of the carryback and carryover. The mechanics of the carryback and carryover, when allocations between spouses are needed, are illustrated by the following example.
+Example. H and W filed joint returns for 2021, 2023, and 2024, and separate returns for 2022 and 2025. Neither H nor W had any unused foreign tax or excess limit for any year before 2021. For the tax years involved, the income, unused foreign tax, excess limits, and carrybacks and carryovers are general category income and are shown in Table 5. W’s allocated part of the unused foreign tax from 2021 ($30) is partly absorbed by her separate excess limit of $20 for 2022 and then fully absorbed by her allocated part of the joint excess limit for 2023 ($20). H’s allocated part of the unused foreign tax from 2021 ($50) is fully absorbed by his allocated part of the joint excess limit ($65) for 2023. H’s separate unused foreign tax from 2022 ($25) is partly absorbed (up to $15) by his remaining excess limit in 2023, and then fully absorbed by W’s remaining part of the joint excess limit for 2023 ($10). Each spouse’s excess limit on the 2023 joint return is reduced by the following.
+1. Each spouse’s carryover from earlier years. (W’s carryover of $10 from 2021 and H’s carryovers of $50 from 2021 and $15 from 2022.)
+2. The other spouse’s carryover. (H’s carryover of $10 from 2022 is absorbed by W’s remaining excess limit.)
+W’s allocated part of the unused foreign tax of $69 from 2024 is partly absorbed by her excess limit in 2025 ($10), and the remaining $59 will be a carryover to general category income for 2026 and the following 8 years unless absorbed sooner. H’s allocated part of the unused foreign tax of $104 from 2024 is partly absorbed by his excess limit in 2025 ($50), and the remaining $54 will be a carryover to 2026 and the following 8 years unless absorbed sooner.
+Joint Return Filed in a Deduction Year
+When you file a joint return in a deduction year, and carry unused foreign tax through that year from the prior year in which you and your spouse filed separate returns, the
+Publication 514 (2025)
+39
+
+
+===== i1116 (2025; printed date 2025-12-23) page 19 of 26, in reading order =====
+that you previously included in gross income under sections 951(a) and 951A(a) (see Foreign Taxes Eligible for a Credit, earlier), enter such taxes (reduced pursuant to sections 965(g) and 960(d)(4), if applicable) in columns (p) and (t) on the Form 1116 for the appropriate separate category. Section 960(d)(4) applies to foreign income taxes paid or accrued with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a) after June 28, 2025. Enter only foreign taxes (reduced as applicable) that you paid or accrued; don’t enter any taxes that you were deemed to pay under section 960(b)(1).
+Tip: If foreign tax paid on passive income is reported to you in U.S. dollars on a Form 1099-DIV, 1099-INT, or similar statement, you don’t have to convert the amount shown into foreign currency. This rule applies whether or not you can make the election to claim the foreign tax credit without filing Form 1116 (as explained earlier). Enter “1099 taxes” in column (l) of Part II, and complete columns (q) through (u) for each foreign country indicated in Part I.
+Note: If you are taking a credit for additional taxes paid or accrued as the result of an audit by a foreign taxing authority or you are filing an amended return reflecting a foreign tax refund, attach a statement to Form 1116 identifying these taxes.
+Part III—Figuring the Credit
+Line 10
+Enter the unused foreign taxes in the separate category from another tax year that are eligible to be carried forward to or back to 2025. The amount of foreign taxes carried forward to the current tax year is the amount in column (xiv) of Schedule B (Form 1116), line 3. Attach Schedule B (Form 1116) to your Form 1116 for each applicable separate category of income if you enter a carryover of foreign taxes from a prior tax year on Form 1116, line 10, or if you generated a foreign tax carryover in the current year. You don’t need to file Schedule B (Form 1116) for 2025 if you carry back a foreign tax to 2025, and don’t otherwise need to file Schedule B (Form 1116). See the Instructions for Schedule B (Form 1116) for more information.
+Tip: If you enter an amount on line 10 and you don’t need to attach Schedule B, check the box on line 10.
+You can carry back 1 year and then forward 10 years any foreign tax you paid or accrued to any foreign country or U.S. territory (reduced as described under Line 12, later) on income in a separate category that is more than the limitation. First, apply the excess to the earliest year to which it may be carried. Then, apply it to the next earliest year, and so on. The carryback-carryforward period can’t be extended even if you are unable to take a credit in 1 of the intervening years.
+Special rules apply to the carryback and carryforward of foreign taxes paid or accrued on foreign oil and gas income. See section 907(f).
+No foreign tax carryovers are allowed for foreign taxes paid or accrued on section 951A category income. Leave line 10 of Form 1116 blank if you complete a Form 1116 for section 951A category income, as carrybacks and carryovers aren’t allowed for this category of income.
+File Form 1040-X or other amended return and a revised Form 1116 for the earlier tax year to which you are carrying back excess foreign taxes.
+Special rules for carryforwards of pre-2018 unused foreign taxes. Unused foreign taxes in the pre-2018 separate category for general income carried forward are generally allocated to your post-2017 separate category for general income. Alternatively, you can allocate those foreign taxes to the post-2017 separate category for foreign branch category income to the extent the unused foreign taxes would have been allocated to your post-2017 separate category for foreign branch category income, and would have been unused foreign taxes with respect to that separate category, if that separate category had applied in the year or years the unused foreign taxes arose. A simplified safe harbor is also available for determining the portion of the unused foreign taxes that may be allocated to the post-2017 separate category for foreign branch category income. See Regulations section 1.904-2(j)(1)(iii) for further details.
+Restrictions. You can’t carry a credit back to a tax year for which you claimed a deduction, rather than a credit, for foreign taxes paid or accrued. However, you must reduce the amount of any carryback or carryforward by the amount that you would have used had you chosen to claim a credit rather than a deduction in that year. If, for any year, you elected to claim the foreign tax credit without filing Form 1116 (as explained earlier), the following rules apply. • You can’t carry over unused foreign taxes paid or accrued in a year to which the election doesn’t apply to or from any year for which you made the election. • The carryback-carryforward period isn’t extended if you are unable to use a carryback or carryforward because you made the election. • Don’t reduce the carryback or carryforward by the amount you would have used in the election year if you hadn’t made the election.
+More information. See Pub. 514 for more information on carryback and carryforward provisions, including examples.
+Line 12
+You may have to reduce the foreign taxes you paid or accrued by the following items. • Taxes on income excluded on Form 2555. Reduce taxes paid or accrued by the taxes allocable to any foreign earned income excluded on Form 2555. If only part of your foreign earned income is excluded, you must determine the amount of tax allocable to excluded income. To do so, multiply the foreign taxes paid or accrued on foreign earned income received or accrued during the tax year by the following fraction. Numerator: Foreign earned income and housing amounts you excluded for the tax year minus otherwise deductible expenses (not including the foreign housing deduction) allocable to that income. Denominator: Your total foreign earned income received or accrued during the tax year minus deductible expenses (including the foreign housing deduction) allocable to that income. However, if the foreign jurisdiction charges tax on foreign earned income and some other income (for example, earned income from U.S. sources or a type of income not subject to U.S. tax) and the taxes on the other income can’t be segregated, the denominator is the total amount of
+19
+Instructions for Form 1116 (2025)
+

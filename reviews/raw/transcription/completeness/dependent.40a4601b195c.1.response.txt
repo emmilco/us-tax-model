@@ -1,0 +1,9 @@
+```yaml
+claims:
+  - item: "dependent.claimed"
+    sentences:
+      - quote: "If you have more than four dependents, check the box under Dependents on page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section."
+        page: "i1040gi p. 17"
+    why_uncovered: "No encoded line, question or refusal checks the box or produces the attached statement when more than four dependents are listed. The per-person items (dependent.claimed, dependent.one) only count each person and determine their eligibility. Nothing addresses this filing-presentation requirement."
+    effect: "presentation"
+```

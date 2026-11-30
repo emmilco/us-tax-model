@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 15 shows a code other than O, such as E, F, G or ZZ, with \"STMT\" (and an asterisk) in the dollar space instead of a number, so a filer reading 'show an amount' answers NO and the credit is ignored."
+    irs_text: "i1065sk1 p. 14: \"For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter 'STMT' in the dollar amount entry space\"; p. 22, Code F: \"The partnership will identify the type of credit and any other information you need to figure these credits\""
+    why: "The screen heading mentions \"an amount, STMT or a check\", but the question and label ask only whether box 15 shows 'an amount' with a code other than O. A filer whose box 15 credit is entered as STMT can truthfully answer NO, so the tool would treat a credit that needs Form 3800, the credit form or Form 8582-CR as zero."
+```

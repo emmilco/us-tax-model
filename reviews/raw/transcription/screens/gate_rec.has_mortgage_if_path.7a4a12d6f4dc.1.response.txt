@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer's lender refunded or credited 2024 mortgage interest in 2025, but no Form 1098 shows the refund in box 4. This can happen when the lender didn't issue a 1098, reported the credit some other way, or the filer has no copy."
+    irs_text: "p525 p. 24: \"If you received a refund or credit in 2025 of mortgage interest paid in an earlier year, the amount should be shown in box 4 of Form 1098.\""
+    why: "The IRS says the refund 'should be' shown in box 4, not that it always is. A filer could read the gate's parenthetical '(Form 1098 box 4)' as requiring a box 4 amount and answer no, which drops a Worksheet 2, line 2 amount."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, the spouse alone holds the mortgage and received the 2025 refund of 2024 interest that the couple deducted on their joint 2024 Schedule A."
+    irs_text: "p525 p. 27, Worksheet 2, line 2: \"Enter the total of all other Schedule A (Form 1040) refunds or reimbursements\""
+    why: "Neither gate question mentions the spouse ('you itemized', 'Was any of it'). A filer could read the question as asking only about their own refunds and answer no for a spouse's Form 1098 refund."

@@ -1,0 +1,20 @@
+```yaml
+lines:
+  - id: s1.line3
+    printed: "3"
+    label: "Business income or (loss). Attach Schedule C"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sc_total
+    note: "The Schedule C instructions for line 31 say to include each Schedule C's net profit or loss on Schedule 1, line 3, including that of a statutory employee or notary public. Schedule C entries are nested in each person entry, so a return-level sum has to go through a per-person total. The catalog lists person.sc_total (Dollars) as the only per-person total of Schedule C results, but it gives no formula for it. I used it on the reading that it totals line 31 of each of that person's Schedules C after the at-risk and passive-loss rules. The supplied pages do not confirm this."
+  - id: s1.line5
+    printed: "5"
+    label: "Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E"
+    type: Dollars
+    expr:
+      op: copy
+      from: sche.line41
+    note: "The supplied text names Schedule E as the source of line 5 but does not quote the Schedule E line that is carried here. I chose the Schedule E total income or (loss) line, sche.line41, from the catalog. That line combines the rental, royalty, partnership and S corporation results."
+```

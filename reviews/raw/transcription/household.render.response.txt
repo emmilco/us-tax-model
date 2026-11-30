@@ -1,0 +1,147 @@
+```yaml
+lines:
+  - key: "persons"
+    status: MATCH
+    reason: "Counts the people entries on the return: you, and your spouse on a joint return. This is a roster count that the IRS text does not contradict."
+  - key: "taxpayers"
+    status: MATCH
+    reason: "Counts the entries marked as yours. This is a consistent roster helper."
+  - key: "spouses"
+    status: MATCH
+    reason: "Counts the entries marked as your spouse's. This is a consistent roster helper."
+  - key: "roster_ok"
+    status: MATCH
+    reason: "It requires one entry for you, plus one for your spouse exactly when filing jointly. That matches a joint return covering both spouses ('A married couple filing jointly report their combined income'). The under-16 refusal is the owner's own scope rule and names what it excludes. The IRS text only bars first-time filers under 16 from the Self-Select PIN."
+  - key: "roster_bad"
+    status: MATCH
+    reason: "It is the negation of roster_ok, as the label says."
+  - key: "hsa_people"
+    status: MATCH
+    reason: "Counts the people with a Form 8889. This fits 'complete a separate Form 8889 for each spouse.'"
+  - key: "hsa_both"
+    status: MATCH
+    reason: "True when both people have a Form 8889, which is the case for 'If both you and your spouse have HSAs.'"
+  - key: "hsa_split_count"
+    status: MATCH
+    reason: "Counts the Forms 8889 that use the line 6 rule for 'Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025.'"
+  - key: "hsa_agreed_count"
+    status: MATCH
+    reason: "Counts the line 6 forms that use an allocation 'you both agree on' rather than an equal split."
+  - key: "hsa_step1_sum"
+    status: MATCH
+    reason: "Adds each spouse's refigured Step 1 limit under the line 6 rule. The helper is used for the cross-spouse allocation check."
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "Adds each spouse's allocated part of the Step 1 limit (line 6 Steps 2-3). This lets the two allocations be checked together."
+  - key: "work_ssn_count"
+    status: MATCH
+    reason: "Counts the people with an SSN valid for employment issued before the due date. This follows 'it must be valid for employment and issued before the due date of your return.'"
+  - key: "any_work_ssn"
+    status: MATCH
+    reason: "True if at least one person has a valid SSN. This matches 'If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC.'"
+  - key: "eic_ssn_count"
+    status: MATCH
+    reason: "Counts the people with an SSN valid for the EIC issued on or before the due date (Step 1, question 2)."
+  - key: "all_eic_ssn"
+    status: MATCH
+    reason: "Requires every person on the return to have a valid EIC SSN. This matches 'Do you, and your spouse if filing a joint return, have a social security number ... valid for EIC purposes?'"
+  - key: "under16_count"
+    status: MATCH
+    reason: "Counts the people under 16 at the end of 2025. It only feeds the program's own entry refusal."
+  - key: "filer_under16"
+    status: MATCH
+    reason: "True when any filer was under 16. It is the gate for the owner-recorded refusal and computes what the label says."
+  - key: "tin_count"
+    status: MATCH
+    reason: "Counts the people with an SSN or ITIN issued on or before the due date, or who are applying for an ITIN. This follows the ODC rule: 'Answer \"Yes\" if you are applying for an ITIN on or before the return due date.'"
+  - key: "all_tin"
+    status: MATCH
+    reason: "Requires everyone on the return to meet the TIN rule. This matches 'you, and your spouse if filing jointly, must have either an SSN or ITIN.'"
+  - key: "id_count"
+    status: MATCH
+    reason: "Counts the people with either an employment-valid SSN or an SSN/ITIN. This supports the CTC rule for the other spouse."
+  - key: "ctc_ssn"
+    status: MATCH
+    reason: "Requires at least one valid SSN, and every person to hold a valid SSN or an SSN/ITIN. This matches 'only one spouse is required to have a valid SSN ... The other spouse must have either an SSN or ITIN.'"
+  - key: "taxpayer_work_ssn_count"
+    status: MATCH
+    reason: "Counts your own entry when your SSN is valid for employment."
+  - key: "taxpayer_work_ssn"
+    status: MATCH
+    reason: "True when your own entry has an employment-valid SSN, as the label asks."
+  - key: "home_cost"
+    status: MATCH
+    reason: "The included and excluded costs follow Pub. 501 'Costs you include' and 'Costs you don't include.' The treatment of funds in a household member's name and of TANF follows the Worksheet 1 note."
+  - key: "unmarried"
+    status: MATCH
+    reason: "This restates the head-of-household 'considered unmarried' tests (legal separation, married persons who live apart, nonresident alien spouse). It also follows Pub. 501 that a spouse who died during the year leaves you 'considered married for the whole year.'"
+  - key: "married"
+    status: MATCH
+    reason: "This follows Pub. 501 Marital Status: the definition of marriage, common law marriage, interlocutory decree, final divorce, annulment, registered domestic partnerships, and divorce and remarriage."
+  - key: "community_property"
+    status: MATCH
+    reason: "It lists the nine community property states exactly as the instructions do."
+  - key: "hoh_community_property"
+    status: MATCH
+    reason: "Flags a married head-of-household filer in a community property state, matching Pub. 501's caution that special rules 'may apply' (Pub. 555). The case is refused and named."
+  - key: "credit_disallowed"
+    status: MATCH
+    reason: "This combines the Form 8862 triggers: EIC 'for a year after 1996', CTC/ACTC/ODC 'for a year after 2015', reduced or disallowed other than for a math or clerical error. It also includes the 2-year and 10-year bans."
+  - key: "ctc_disallowed_claim"
+    status: MATCH
+    reason: "Uses Schedule 8812 line 12, 'Is the amount on line 8 more than the amount on line 11?', to mean that a CTC or ODC is figured, combined with a prior disallowance."
+  - key: "eic_disallowed_claim"
+    status: MATCH
+    reason: "Prior disallowance plus an EIC that passes Steps 1-5 with a positive credit on line 6. This is consistent with 'If your EIC for a year after 1996 was reduced or disallowed, see Form 8862.'"
+  - key: "test1_persons"
+    status: MATCH
+    reason: "Counts the parents who qualify you under Test 1. This follows 'Your parent didn't have to live with you.'"
+  - key: "test2_persons"
+    status: MATCH
+    reason: "Counts the Test 2 persons who lived with you more than half the year, counting only absences allowed for head of household. The home-cost condition is tested separately."
+  - key: "test2_absence_persons"
+    status: MATCH
+    reason: "Counts the people who would qualify only by counting an absence that Pub. 501 does not allow ('It must be reasonable to assume the absent person will return ... You must continue to keep up the home')."
+  - key: "hoh_absence"
+    status: MATCH
+    reason: "Flags the case where head of household depends only on such an absence. That case is then refused, and the refusal names it."
+  - key: "test1_met"
+    status: MATCH
+    reason: "Test 1 is met when a qualifying parent exists. The parent's home-cost condition is carried in the per-parent helper."
+  - key: "test2_met"
+    status: MATCH
+    reason: "Matches 'You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year.'"
+  - key: "hoh_eligible"
+    status: MATCH
+    reason: "Matches 'Check the \"Head of household\" box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.' The absence and community property refusals name what they exclude."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "Flags head of household checked when the eligibility test is false."
+  - key: "qss_eligible"
+    status: MISMATCH
+    reason: "The input tells a filer whose child was kidnapped to answer No, which makes qss_fails flag a valid QSS return. Pub. 501 says 'You may be eligible to file as a qualifying surviving spouse even if the child who qualifies you for this filing status has been kidnapped.' No refusal is raised for this case; it is only answered No. The other four tests match."
+  - key: "qss_fails"
+    status: MATCH
+    reason: "Flags QSS checked when the five-test input is false."
+  - key: "rdp"
+    status: MATCH
+    reason: "Matches 'A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income.'"
+  - key: "spouse_died_2025"
+    status: MATCH
+    reason: "Asks whether your spouse died in 2025, which bears on filing status ('Your spouse died in 2025 and you didn't remarry in 2025')."
+  - key: "widowed_2025"
+    status: MATCH
+    reason: "Flags single or head of household when the spouse died in 2025. Pub. 501 says 'If your spouse died during the year, you are considered married for the whole year.'"
+  - key: "cp_married"
+    status: MATCH
+    reason: "Matches Pub. 501: 'If you were considered married for part of the year and lived in a community property state ... special rules may apply.'"
+  - key: "cp_marriage_ended"
+    status: MATCH
+    reason: "Flags a non-joint filer who was married for part of the year in a community property state, following the same Pub. 501 caution."
+  - key: "rdp_community_property"
+    status: MATCH
+    reason: "Flags a registered domestic partner in a community property state who is not filing jointly, following the instructions' domestic partner rule."
+  - key: "filing_status_conflict"
+    status: MISMATCH
+    reason: "It flags only single-while-married and joint-while-unmarried. It does not flag married filing separately when you were not married at year end, but the instructions say 'Check the \"Married filing separately\" box ... if you are married at the end of 2025 and file a separate return.'"
+```

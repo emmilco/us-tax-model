@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 8c says STMT or points to an attached statement instead of a dollar figure, and boxes 8a and 8b are blank or zero, for example because the long-term gains and losses net to zero. A filer could truthfully answer that no box shows an amount, so the statement question that ends the interview is never asked."
+    irs_text: "i1120ssk p. 7, Box 8c: \"If it reports the other two types of unrecaptured gain, it will provide an attached statement that shows the amount for each type of unrecaptured section 1250 gain.\""
+    why: "The gate asks whether a box 'show[s] an amount', but the IRS text lets box 8c carry an attached statement rather than a dollar figure. A STMT entry may not count as 'an amount', so the gated box 8c statement line and its refusal are silently dropped."
+  - kind: "UNCLEAR"
+    situation: "A filer sees 'STMT', an asterisk or a reference to an attachment in box 8c and must decide whether that box 'show[s] an amount'."
+    irs_text: "i1120ssk p. 7, Box 8c: \"it will enter a dollar amount in box 8c. If it reports the other two types of unrecaptured gain, it will provide an attached statement\""
+    why: "The question does not say whether a statement reference counts as an amount. The gate should ask whether boxes 8a–8c show an amount or a statement reference (for example, 'show an amount, STMT, or a reference to an attached statement')."
+```

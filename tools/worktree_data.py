@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""The git-ignored data of a checkout: check that the review data the logs reference is here, clone it
-into a linked worktree (an agent's) from the main worktree, and carry back what the worktree added.
+"""The git-ignored data of a checkout: clone what a linked worktree (an agent's) needs from the main worktree,
+and carry back what the worktree added.
 
-    worktree_data.py check [--list]
-        exit 1, naming what is missing and how to clone it in, when a raw review file the review logs
-        reference is missing from this checkout (--list: print every referenced path and exit 0).
-        tools/check_all.sh and tools/check_all_bg.sh run it before anything else
-    worktree_data.py clone <worktree> [--main DIR]
-        replace the worktree's copies of the review data (DATA) and the installs (INSTALLS) with complete
-        copy-on-write clones of the main worktree's (cp -cR; never links), and write the clone's base:
-        the hash of every untracked review-data file as cloned, and each ledger's length and hash.
-        Refused when a tracked file under DATA has uncommitted changes in the worktree
+    worktree_data.py clone <worktree> [--main DIR] [--scratch]
+        replace the worktree's copies of the scratch folders (DATA) and the installs (INSTALLS) with copy-on-write
+        clones of the main worktree's (cp -cR; never links), and write the clone's base: the hash of every untracked
+        file cloned into DATA, and each ledger's length and hash. By default DATA receives only the cost ledgers
+        (LEDGER) and the small working files the review tools read (WORKING); --scratch clones the scratch folders
+        whole. .engines/work (the engine differential's intermediates) is never cloned. Refused when a tracked file
+        under DATA has uncommitted changes in the worktree
     worktree_data.py carry-back <worktree> [--main DIR] [--dry-run] [--prefer-worktree PATH...] [--keep-main PATH...]
         bring back into the main worktree what the worktree changed since its clone:
           ledgers (costs.jsonl): the rows the worktree appended after the clone point are appended to the
@@ -19,11 +17,14 @@ into a linked worktree (an agent's) from the main worktree, and carry back what 
             cloned or last carried, and every row of main's ledger as cloned or last carried is still in
             main's, in its order (rows other worktrees appended may now sit between them). Nothing in the
             main ledger is rewritten or dropped
-          other review files: a file the worktree changed or added since the base is copied into the main
+          other scratch files: a file the worktree changed or added since the base is copied into the main
             worktree when the main copy is still the base's (or absent in both base and main) or already
             equal to the worktree's; a file both changed differently is a conflict, and any conflict refuses
-            the whole carry-back before anything is written. A file the worktree deleted is reported, not
-            deleted. Files git tracks travel with the worktree's commits and are left out
+            the whole carry-back before anything is written. After a default (partial) clone, a file the clone
+            did not bring that main holds differently is not a conflict: main's copy is kept and the file is
+            reported (scratch is disposable; no check reads it). A file the worktree deleted is reported, not
+            deleted. Files git tracks travel with the worktree's commits and are left out, as is the raw
+            review evidence under reviews/raw/, which is tracked (tools/transcription/raw_evidence.py)
         --prefer-worktree PATH...: repo-relative paths (globs the shell expands are fine). Each named
           non-ledger file that is a both-changed conflict is copied from the worktree over main's instead
           of refusing, and reported as such; a named file not in conflict is reported and handled as
@@ -34,7 +35,7 @@ into a linked worktree (an agent's) from the main worktree, and carry back what 
           ledger path is an error
         The base then moves to what was carried, so a second carry-back brings only what came after.
     worktree_data.py fill <worktree> [--main DIR] [--dry-run]
-        copy into the worktree each untracked review file the main worktree has and the worktree lacks.
+        copy into the worktree each untracked scratch file the main worktree has and the worktree lacks.
         Add-only: an existing worktree file is never overwritten or deleted, ledgers (costs.jsonl) are
         never touched, and uncommitted tracked files do not matter. Each filled file is recorded in the
         base at the hash of main's copy, so a later carry-back treats it as unchanged unless the worktree
@@ -42,14 +43,10 @@ into a linked worktree (an agent's) from the main worktree, and carry back what 
         for such a worktree anyway)
     worktree_data.py --self-test
 
-Why the check: the review logs (tracked, under reviews/) name the raw model requests and replies they
-rest on, which are git-ignored (.transcription/, .classm/): a transcription or render log's own request,
-reply and metadata (.transcription/<stem>.{prompt.txt,response.txt,meta.json}, with <stem>.render for a
-render log), and every receipt or class M request a log or rulings file names by path. The review checks
-(compare_families.py, check_logs.py) treat a missing one as a review not yet verified rather than as an
-error, so a checkout holding only part of the data (a linked worktree gets the tracked files and none of
-the ignored ones) would write different reports and still pass. Adjudication notes and findings files are
-prose and are not held to this.
+No check reads the scratch folders: the raw review files the review records name are tracked under reviews/raw/
+(tools/transcription/raw_evidence.py, the check-all step raw_evidence), so a worktree needs from the main one only
+the installs, the cost ledger the paid tools append to and price their estimates from, and the working files of
+WORKING.
 
 The base lives in the worktree's git directory (`git rev-parse --git-path data-clone-base.json`), outside
 every data folder. The main worktree is the clone's first (`git worktree list`). clone writes only the
@@ -60,7 +57,6 @@ import contextlib
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -70,69 +66,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = (".transcription", ".classm", ".extraction-review", ".direct-file")
 INSTALLS = ("node_modules", ".engines", "lean/.lake")
+# Never cloned: the engine differential's intermediates (tools/engines/run.sh clears them after each run).
+NOT_CLONED = (".engines/work",)
 LEDGER = "costs.jsonl"
-REF = re.compile(r"(\.(?:transcription|classm)/[A-Za-z0-9_./-]+)")
-SUFFIXES = (".prompt.txt", ".response.txt", ".meta.json")
-
-
-# --- check -------------------------------------------------------------------------------------------
-
-def review_files(root):
-    """The review logs and rulings files that hold machine-checked references (relative paths)."""
-    out = []
-    for dirpath, dirnames, filenames in os.walk(root / "reviews"):
-        dirnames[:] = [d for d in dirnames if d != "adjudication"]
-        if os.path.basename(dirpath) not in ("transcription", "render", "classm"):
-            continue
-        for f in filenames:
-            if (f.endswith(".md") or f.endswith(".json")) and not f.endswith(".findings.md"):
-                out.append(os.path.relpath(os.path.join(dirpath, f), root))
-    return sorted(out)
-
-
-def referenced(root=ROOT):
-    """path (relative: a file, or a receipt base taking SUFFIXES) -> the first review file naming it."""
-    refs = {}
-    for f in review_files(root):
-        text = (root / f).read_text(encoding="utf-8", errors="replace")
-        for m in REF.findall(text):
-            refs.setdefault(m.rstrip("."), f)
-        parts = f.split("/")
-        # A form's review (its index, or a log file before the review store) names its whole-form receipt by its stem.
-        stem = (parts[-1][:-len(".index.json")] if f.endswith(".index.json")
-                else parts[-1][:-3] if f.endswith(".md") and "store" not in parts else None)
-        if stem and parts[-2] in ("transcription", "render"):
-            refs.setdefault(f".transcription/{stem}" + (".render" if parts[-2] == "render" else ""), f)
-    return refs
-
-
-def present(root, ref):
-    p = root / ref
-    return p.exists() or all(Path(str(p) + s).is_file() for s in SUFFIXES)
-
-
-def missing(root=ROOT):
-    return {r: f for r, f in referenced(root).items() if not present(root, r)}
-
-
-def check(root=ROOT, main=None, out=sys.stderr):
-    gone = missing(root)
-    if not gone:
-        return 0
-    print(f"check-all: {len(gone)} git-ignored review file(s) the review logs reference are missing here, so the "
-          "review checks would pass on partial data; not running. For example:", file=out)
-    for r, f in sorted(gone.items())[:5]:
-        print(f"  {r} (named by {f})", file=out)
-    if main is not None and main.resolve() != root.resolve():
-        print("Clone the data in from the main worktree (copy-on-write clones replacing the partial copies; the "
-              "clone's base is recorded so that `tools/worktree_data.py carry-back` can bring new reviews and cost "
-              "rows back):", file=out)
-        print(f"  python3 '{root / 'tools/worktree_data.py'}' clone '{root}'", file=out)
-    else:
-        print("Restore .transcription/ and .classm/ (the raw reviews are kept only locally; they are not in git). "
-              "In a linked worktree, `tools/worktree_data.py clone <worktree>` clones them in from the main one.",
-              file=out)
-    return 1
+# The scratch files a default clone brings beside the ledgers: the class M jobs (classm.py, rule.py) and the
+# adjudication rubrics and batches.
+WORKING = (".classm/jobs.json", ".transcription/adjudication")
 
 
 # --- clone and carry-back ------------------------------------------------------------------------------
@@ -253,7 +192,12 @@ def dirty_tracked(worktree):
     return [e[3:] for e in r.stdout.decode("utf-8", "surrogateescape").split("\0") if e[:2].strip() and e[:2] != "??"]
 
 
-def clone(main, worktree, manifest, run=subprocess.run):
+def ledgers(root):
+    """Relative paths of the cost ledgers under root's scratch folders."""
+    return sorted(rel for rel in files(root) if is_ledger(rel))
+
+
+def clone(main, worktree, manifest, run=subprocess.run, scratch=False):
     if main.resolve() == worktree.resolve():
         raise SystemExit("worktree_data: the worktree is the main worktree")
     dirty = dirty_tracked(worktree)
@@ -261,27 +205,49 @@ def clone(main, worktree, manifest, run=subprocess.run):
         raise SystemExit("worktree_data: tracked files under the data folders have uncommitted changes in the "
                          "worktree, which a clone would replace; commit or restore them first:\n  " + "\n  ".join(dirty))
     for d in DATA + INSTALLS:
-        src, dst = main / d, worktree / d
+        dst = worktree / d
         if dst.is_symlink() or dst.is_file():
             dst.unlink()
         elif dst.exists():
             shutil.rmtree(dst)
-        if src.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            run(["cp", "-cR", str(src), str(dst)], check=True)
+    copies = []
+    if scratch:
+        copies += [d for d in DATA if (main / d).exists()]
+    else:
+        copies += ledgers(main) + [w for w in WORKING if (main / w).exists()]
+    for d in INSTALLS:
+        src = main / d
+        if not src.is_dir():
+            continue
+        skipped = [n for n in NOT_CLONED if n.startswith(d + "/")]
+        if not skipped:
+            copies.append(d)
+            continue
+        (worktree / d).mkdir(parents=True, exist_ok=True)
+        copies += [f"{d}/{n}" for n in sorted(os.listdir(src)) if f"{d}/{n}" not in skipped]
+    for rel in copies:
+        src, dst = main / rel, worktree / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        run(["cp", "-cR", str(src), str(dst)], check=True)
     skip = tracked(worktree) | tracked(main)
-    manifest.write_text(json.dumps(base_of(worktree, main, skip), indent=0, sort_keys=True))
-    print(f"worktree_data: cloned {', '.join(d for d in DATA + INSTALLS if (main / d).exists())} into {worktree}; "
-          f"base in {manifest}")
+    base = base_of(worktree, main, skip)
+    base["scope"] = "scratch" if scratch else "partial"
+    manifest.write_text(json.dumps(base, indent=0, sort_keys=True))
+    what = "the scratch folders" if scratch else "the ledgers and " + ", ".join(w for w in WORKING if (main / w).exists())
+    print(f"worktree_data: cloned {what} and the installs ({', '.join(d for d in INSTALLS if (main / d).exists())}; "
+          f"not {', '.join(NOT_CLONED)}) into {worktree}; base in {manifest}")
     changed = dirty_tracked(worktree)
     if changed:
         print("worktree_data: tracked files under the data folders now differ from the worktree's HEAD (the main "
               "worktree's copies differ from them):\n  " + "\n  ".join(changed))
 
 
-def plan(main, worktree, base, skip):
-    """(ledger appends {rel: bytes}, copies [rel], conflicts [str], deleted [rel])."""
+def plan(main, worktree, base, skip, kept=None):
+    """(ledger appends {rel: bytes}, copies [rel], conflicts [str], deleted [rel]). After a partial clone, a file
+    the base does not hold that main holds differently is appended to `kept` (main's copy stays), not a conflict."""
     appends, copies, conflicts = {}, [], []
+    partial = base.get("scope") == "partial"
+    kept = [] if kept is None else kept
     wt, mn = files(worktree, skip), files(main, skip)
     for rel, b in base["ledgers"].items():
         if rel not in wt:
@@ -331,6 +297,8 @@ def plan(main, worktree, base, skip):
             continue
         if m == b:
             copies.append(rel)
+        elif partial and b is None:
+            kept.append(rel)
         else:
             conflicts.append(f"{rel}: changed in both the worktree and the main worktree since the clone")
     deleted = sorted(rel for rel in base["files"] if rel not in wt)
@@ -353,7 +321,10 @@ def carry_back(main, worktree, manifest, dry_run=False, skip=None, prefer=(), ke
     if skip is None:
         skip = tracked(worktree) | tracked(main)
     base = json.loads(manifest.read_text())
-    appends, copies, conflicts, deleted = plan(main, worktree, base, skip)
+    kept = []
+    appends, copies, conflicts, deleted = plan(main, worktree, base, skip, kept)
+    for rel in kept:
+        print(f"worktree_data: {rel}: not cloned, and main holds another copy; main's kept")
     for rel in dict.fromkeys(prefer):
         both = f"{rel}: changed in both the worktree and the main worktree since the clone"
         if both in conflicts:
@@ -388,7 +359,9 @@ def carry_back(main, worktree, manifest, dry_run=False, skip=None, prefer=(), ke
             (main / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(worktree / rel, main / rel)
     if not dry_run:
-        manifest.write_text(json.dumps(base_of(worktree, main, skip), indent=0, sort_keys=True))
+        after = base_of(worktree, main, skip)
+        after["scope"] = base.get("scope", "scratch")
+        manifest.write_text(json.dumps(after, indent=0, sort_keys=True))
     print(f"worktree_data: {len(appends)} ledger(s), {len(copies)} file(s), {len(deleted)} deleted in the worktree"
           f"{' (dry run; nothing written)' if dry_run else ''}")
     return 0
@@ -448,35 +421,24 @@ def locate(worktree, main):
 def self_test():
     with open(os.devnull, "w") as quiet, contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
         _self_test()
-    print("worktree_data self-test: check (present, a receipt missing a file, prose left out), clone, carry-back "
-          "(ledger rows with rows on both sides, changed files, tracked files left out, both-changed refusal, "
+    print("worktree_data self-test: clone (whole scratch; partial: ledgers, working files, installs but .engines/work), "
+          "carry-back (a file not cloned keeps main's copy, "
+          "ledger rows with rows on both sides, changed files, tracked files left out, both-changed refusal, "
           "rewritten ledgers, repeated carry, no base, --prefer-worktree, --keep-main, interleaved main ledger accepted, missing or "
           "reordered base row refused, rows already in main not duplicated), fill (adds missing, never overwrites, skips ledgers, "
           "dry run, carry-back after) ok")
     return 0
 
 
+def copy_run(argv, check):
+    """`cp -cR SRC DST` for the self-test, without copy-on-write."""
+    (shutil.copytree if Path(argv[2]).is_dir() else shutil.copy2)(argv[2], argv[3])
+
+
 def _self_test():
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
-        # check: a log names its own receipt and a class M request; both present, then one missing.
-        root = t / "repo"
-        (root / "reviews" / "2025" / "transcription").mkdir(parents=True)
-        (root / "reviews" / "2025" / "transcription" / "adjudication").mkdir()
-        (root / "reviews" / "2025" / "transcription" / "f1.md").write_text("See .classm/classm.f1.1.prompt.txt.\n")
-        (root / "reviews" / "2025" / "transcription" / "adjudication" / "f1.md").write_text(".transcription/prose.txt\n")
-        (root / ".transcription").mkdir()
-        (root / ".classm").mkdir()
-        for s in SUFFIXES:
-            (root / ".transcription" / ("f1" + s)).write_text("x")
-        (root / ".classm" / "classm.f1.1.prompt.txt").write_text("x")
         sink = open(os.devnull, "w")
-        assert set(referenced(root)) == {".transcription/f1", ".classm/classm.f1.1.prompt.txt"}, referenced(root)
-        assert check(root, out=sink) == 0
-        (root / ".transcription" / "f1.response.txt").unlink()
-        assert set(missing(root)) == {".transcription/f1"}, "a receipt base missing one of its three files is missing"
-        assert check(root, out=sink) == 1
-
         main, wt, manifest = t / "main", t / "wt", t / "base.json"
         (main / ".transcription").mkdir(parents=True)
         (main / ".classm").mkdir()
@@ -489,9 +451,9 @@ def _self_test():
         wt.mkdir()
         (wt / ".transcription").mkdir()
         (wt / ".transcription" / "partial.txt").write_text("partial")
-        clone(main, wt, manifest, run=lambda argv, check: shutil.copytree(argv[2], argv[3]))
+        clone(main, wt, manifest, run=copy_run, scratch=True)
         assert not (wt / ".transcription" / "partial.txt").exists(), "clone replaces the partial copy"
-        assert (wt / "node_modules").is_dir()
+        assert (wt / "node_modules").is_dir() and (wt / ".transcription" / "b.prompt.txt").is_file()
         skip = {".transcription/t.prompt.txt"}
         manifest.write_text(json.dumps(base_of(wt, main, skip)))
         # Work in both: the worktree reviews a, adds d and two ledger rows and changes a tracked file;
@@ -630,6 +592,36 @@ def _self_test():
         led_w.write_text("b1\nb3\nb2\nw1\n")
         assert carry_back(lm, lw, lb, skip=frozenset()) == 1
         assert led_m.read_text() == "b1\nx1\nb2\nb3\n"
+        # A default (partial) clone: the ledger, the working files and the installs but .engines/work; carry-back
+        # appends the ledger rows, copies a file main lacks and keeps main's differing copy of a file not cloned.
+        pm, pw, pb = t / "pmain", t / "pwt", t / "pbase.json"
+        for rel, text in ((".transcription/" + LEDGER, '{"n": 1}\n'), (".transcription/big.prompt.txt", "big"),
+                          (".transcription/triage/f.json", "main"), (".transcription/adjudication/RUBRIC.md", "r"),
+                          (".classm/jobs.json", "{}"), (".classm/classm.f.1.prompt.txt", "c"),
+                          (".engines/venv/bin/python", "py"), (".engines/work/project.json", "huge"),
+                          ("node_modules/x/index.js", "js")):
+            (pm / rel).parent.mkdir(parents=True, exist_ok=True)
+            (pm / rel).write_text(text)
+        pw.mkdir()
+        clone(pm, pw, pb, run=copy_run)
+        for rel in (".transcription/" + LEDGER, ".transcription/adjudication/RUBRIC.md", ".classm/jobs.json",
+                    ".engines/venv/bin/python", "node_modules/x/index.js"):
+            assert (pw / rel).is_file(), rel
+        for rel in (".transcription/big.prompt.txt", ".transcription/triage/f.json", ".classm/classm.f.1.prompt.txt",
+                    ".engines/work"):
+            assert not (pw / rel).exists(), rel
+        assert json.loads(pb.read_text())["scope"] == "partial"
+        with open(pw / ".transcription" / LEDGER, "a") as f:
+            f.write('{"n": "w1"}\n')
+        (pw / ".transcription/triage").mkdir()
+        (pw / ".transcription/triage/f.json").write_text("worktree")
+        (pw / ".transcription/new.txt").write_text("new")
+        assert carry_back(pm, pw, pb, skip=frozenset()) == 0, "a file not cloned is not a conflict"
+        assert (pm / ".transcription/triage/f.json").read_text() == "main", "main's copy of a file not cloned is kept"
+        assert (pm / ".transcription/new.txt").read_text() == "new"
+        assert (pm / ".transcription" / LEDGER).read_text() == '{"n": 1}\n{"n": "w1"}\n'
+        assert json.loads(pb.read_text())["scope"] == "partial", "the scope survives a carry-back"
+        assert carry_back(pm, pw, pb, skip=frozenset()) == 0 and (pm / ".transcription" / LEDGER).read_text().count("w1") == 1
         # fill: adds a missing file, never overwrites a differing one, skips ledgers, and leaves
         # carry-back with nothing to bring back for an untouched filled file.
         fm, fw, fb = t / "fmain", t / "fwt", t / "fbase.json"
@@ -660,30 +652,28 @@ def main(argv):
     if argv[:1] == ["--self-test"]:
         return self_test()
     if argv[:1] == ["check"]:
-        if argv[1:] == ["--list"]:
-            for r in sorted(referenced()):
-                print(r)
-            return 0
-        if argv[1:]:
-            raise SystemExit("usage: worktree_data.py check [--list]")
-        return check(ROOT, main_worktree(ROOT))
+        raise SystemExit("worktree_data: `check` is gone; the raw review files the records name are tracked under "
+                         "reviews/raw/ and checked by tools/transcription/raw_evidence.py (the check-all step raw_evidence)")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=("clone", "carry-back", "fill"))
     ap.add_argument("worktree")
     ap.add_argument("--main", help="the main worktree (default: the clone's first worktree)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--scratch", action="store_true", help="clone: the scratch folders whole, not only the ledgers and WORKING")
     ap.add_argument("--prefer-worktree", nargs="+", metavar="PATH", default=[],
                     help="carry-back: take the worktree's copy of these both-changed files")
     ap.add_argument("--keep-main", nargs="+", metavar="PATH", default=[],
                     help="carry-back: keep main's copy of these both-changed files and record them as carried")
     a = ap.parse_args(argv)
+    if a.scratch and a.command != "clone":
+        ap.error("--scratch applies to clone")
     if (a.prefer_worktree or a.keep_main) and a.command != "carry-back":
         ap.error("--prefer-worktree and --keep-main apply to carry-back")
     wt, main_wt, manifest = locate(Path(a.worktree), a.main)
     if a.command == "clone":
         if a.dry_run:
             ap.error("--dry-run applies to carry-back and fill")
-        clone(main_wt, wt, manifest)
+        clone(main_wt, wt, manifest, scratch=a.scratch)
         return 0
     if a.command == "fill":
         return fill(main_wt, wt, manifest, a.dry_run)

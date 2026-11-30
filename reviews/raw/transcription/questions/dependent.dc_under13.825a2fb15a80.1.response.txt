@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A child turned 13 in July 2025 and was cared for in June, but the parent paid that June care bill in August, after the birthday."
+    source_text: "p503 p. 3: \"Your qualifying child who is your dependent and who was under age 13 when the care was provided\"; i2441 p. 5, Line 16: \"It doesn't matter when the expenses were paid\""
+    why: "The question keys on the child's age 'when you paid for their care', so a truthful filer answers no, but the lines need yes because the care was given before the 13th birthday."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A child turned 13 in March 2025, and the parent prepaid in February for care given only after the birthday."
+    source_text: "Question: \"Was this child under age 13 for part of 2025, when you paid for their care?\"; i2441 p. 1: \"the child is a qualifying person for the part of the year they were under age 13\""
+    why: "A truthful filer answers yes because the child was under 13 at payment, but none of the care fell in the under-13 period, so the child must not be treated as a qualifying person for that care."
+    bound: ""
+```

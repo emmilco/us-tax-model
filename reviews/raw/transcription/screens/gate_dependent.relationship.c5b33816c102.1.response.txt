@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer lists a stepchild, foster child or grandchild as 'child', so the tool asks whether the filer is the parent even though the answer can only be No."
+    irs_text: "p501 p. 15, Tiebreaker rules: \"the term “parent” means a biological or adoptive parent of an individual. It does not include a stepparent or foster parent unless that person has adopted the individual.\""
+    why: "A biological or adoptive parent always lists the person as their child (i1040gi p. 20: \"An adopted child is always treated as your own child\"), so the gate never misses a true parent. It only asks a few extra people who will answer No."
+```

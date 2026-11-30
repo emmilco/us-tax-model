@@ -1,0 +1,95 @@
+lines:
+  - id: f5695.line5b
+    printed: "5b"
+    label: "If you checked the “Yes” box, enter the qualified battery technology costs"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [f5695.line5a, {const: true}]
+          then: f5695.battery_cost
+        - guard:
+            op: test
+            eq: [f5695.line5a, {const: false}]
+          then: f5695.h_zero_money
+    refuses: [f5695.business_use, f5695.construction_later]
+    shown_when: f5695.line5a
+
+  - id: f5695.line6a
+    printed: "6a"
+    label: "Add lines 1 through 5b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f5695.line1, f5695.line2, f5695.line3, f5695.line4, f5695.line5b]
+    refuses: [f5695.business_use, f5695.construction_later]
+    shown_when: f5695.h_show_line6a
+
+  - id: f5695.line24c
+    printed: "24c"
+    label: "Add lines 24a and 24b"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            eq: [f5695.h_show_section_b, {const: true}]
+          then: f5695.h_24c_sum
+        - guard:
+            op: test
+            eq: [f5695.h_show_section_b, {const: false}]
+          then: f5695.h_zero_money
+    refuses: [f5695.business_use]
+    shown_when: f5695.h_show_section_b
+
+  - id: f5695.h_zero_money
+    printed: "(helper)"
+    label: "Zero dollars"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f5695.h_only_carryforward
+    printed: "(helper)"
+    label: "Only have a residential clean energy credit carryforward from 2024"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f5695.line12, {const: 0}]}
+        - {op: test, eq: [f5695.line1, {const: 0}]}
+        - {op: test, eq: [f5695.line2, {const: 0}]}
+        - {op: test, eq: [f5695.line3, {const: 0}]}
+        - {op: test, eq: [f5695.line4, {const: 0}]}
+        - {op: test, eq: [f5695.line5b, {const: 0}]}
+        - {op: test, eq: [f5695.line7a, {const: false}]}
+
+  - id: f5695.h_show_line6a
+    printed: "(helper)"
+    label: "Show line 6a (Part I not only a carryforward)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.part1_any, {const: true}]}
+        - {op: test, eq: [f5695.h_only_carryforward, {const: false}]}
+
+  - id: f5695.h_show_section_b
+    printed: "(helper)"
+    label: "Section B applies (lines 21a and 21b are Yes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.line21a, {const: true}]}
+        - {op: test, eq: [f5695.line21b, {const: true}]}
+
+  - id: f5695.h_24c_sum
+    printed: "(helper)"
+    label: "Sum of lines 24a and 24b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f5695.line24a, f5695.line24b]

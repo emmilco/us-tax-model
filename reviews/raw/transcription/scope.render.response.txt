@@ -1,0 +1,222 @@
+```yaml
+lines:
+  - key: "no"
+    status: MATCH
+    reason: "A constant false that the gated questions use as their default. No IRS line is involved."
+  - key: "w2_count"
+    status: MATCH
+    reason: "Counts the Forms W-2 across the people on the return, which is used only to decide whether W-2-dependent questions are asked."
+  - key: "has_w2"
+    status: MATCH
+    reason: "True when at least one W-2 is listed."
+  - key: "noncitizen"
+    status: MATCH
+    reason: "A gate question for nonresident status. The instructions say that 'Most nonresident aliens and dual-status aliens have different filing requirements and may have to file Form 1040-NR.'"
+  - key: "nonresident"
+    status: MATCH
+    reason: "Asks about nonresident alien status for any part of 2025, which the IRS text treats as needing separate rules (Pub. 519 / Form 1040-NR)."
+  - key: "nonresident_if_noncitizen"
+    status: MATCH
+    reason: "Asks the nonresident question only of non-citizens, which is correct because a citizen cannot be a nonresident alien."
+  - key: "chapter11"
+    status: MATCH
+    reason: "The instructions require income and withholding to be allocated between the debtor and the bankruptcy estate in a chapter 11 case, which this tool does not do, so screening it out fits the text."
+  - key: "armed_forces"
+    status: MATCH
+    reason: "A gate for the reservist travel, military moving and reservist repayment questions."
+  - key: "reservist_expenses"
+    status: MATCH
+    reason: "Matches Schedule 1 line 12: expenses of reserve members 'who traveled more than 100 miles from home'."
+  - key: "reservist_expenses_if_armed_forces"
+    status: MATCH
+    reason: "Asked only of people who served."
+  - key: "military_move"
+    status: MATCH
+    reason: "Matches Schedule 1 line 14: a move 'due to a military order ... because of a permanent change of station'."
+  - key: "military_move_if_armed_forces"
+    status: MATCH
+    reason: "Asked only of people who served."
+  - key: "reservist_repaid"
+    status: MATCH
+    reason: "Matches IRA deduction item 9: repayments of qualified reservist distributions are reported separately (Pub. 590-A)."
+  - key: "reservist_repaid_if_armed_forces"
+    status: MATCH
+    reason: "Asked only of people who served."
+  - key: "under24_count"
+    status: MATCH
+    reason: "Uses 'born after January 1, 2002', which is consistent with 'A child born on January 1, 2002, is considered to be age 24 at the end of 2025'."
+  - key: "under24"
+    status: MATCH
+    reason: "True when the filer's own entry is under 24."
+  - key: "under24_if_not_joint"
+    status: MATCH
+    reason: "Form 8615 condition 5 is 'You don't file a joint return', so excluding married filing jointly is correct."
+  - key: "unearned_2700"
+    status: MATCH
+    reason: "Matches Form 8615 condition 1: 'more than $2,700 of unearned income'."
+  - key: "unearned_2700_if_under24"
+    status: MATCH
+    reason: "Asked only when the under-24, non-joint gate is passed."
+  - key: "f8615"
+    status: MATCH
+    reason: "Restates Form 8615 conditions 3 and 4: under 18, or 18 or a full-time student aged 19–23 whose earned income was not more than half their support, with a parent alive at the end of 2025."
+  - key: "f8615_if_unearned_2700"
+    status: MATCH
+    reason: "Asked only when the unearned income threshold is met."
+  - key: "f8814"
+    status: MATCH
+    reason: "Line 16 instructions list 'Tax from Form(s) 8814 (relating to the election to report child's interest or dividends)'."
+  - key: "adoption_benefits"
+    status: MATCH
+    reason: "Matches line 1f: 'Employer-provided adoption benefits should be shown in box 12 of your Form(s) W-2 with code T'."
+  - key: "adoption_benefits_if_adoption"
+    status: MATCH
+    reason: "Asked only after an adoption or adoption expenses (including employer-paid expenses) in 2024 or 2025."
+  - key: "rental"
+    status: MATCH
+    reason: "Covers rental and royalty income on Schedule E (Schedule 1 line 5) and personal-property rental on Schedule 1 line 8l."
+  - key: "k1"
+    status: MATCH
+    reason: "Schedule 1 line 5 covers 'partnerships, S corporations, trusts, etc.'"
+  - key: "farm"
+    status: MATCH
+    reason: "Schedule 1 line 6 is 'Farm income or (loss)'."
+  - key: "pay_no_w2"
+    status: MATCH
+    reason: "Covers Form 1040 lines 1b and 1c and the 'Strike or lockout benefits' that line 1h includes."
+  - key: "medicaid_waiver"
+    status: MATCH
+    reason: "Matches line 1d and Schedule 1 line 8s: payments 'for caring for someone living in your home with you'."
+  - key: "religious_work"
+    status: MATCH
+    reason: "A gate for the clergy and church-wage questions."
+  - key: "clergy"
+    status: MATCH
+    reason: "Matches the Schedule SE wording: 'minister, member of a religious order who hasn't taken a vow of poverty, or Christian Science practitioner'."
+  - key: "clergy_if_religious_work"
+    status: MATCH
+    reason: "Asked only after religious work is reported."
+  - key: "church_exempt_wages"
+    status: MATCH
+    reason: "Matches 'church employee income' from an organization that elected exemption from employer social security and Medicare taxes."
+  - key: "church_exempt_wages_if_religious_work"
+    status: MATCH
+    reason: "Asked only after religious work is reported."
+  - key: "w2_marks"
+    status: MATCH
+    reason: "The statutory employee box in box 13 routes income to Schedule C. Code H is a 501(c)(18)(D) contribution reported on Schedule 1 line 24f."
+  - key: "w2_marks_if_w2"
+    status: MATCH
+    reason: "Asked only when a W-2 is listed."
+  - key: "artist_official"
+    status: MATCH
+    reason: "Matches the Schedule 1 line 12 categories: qualified performing artist and fee-basis government official."
+  - key: "artist_official_if_w2"
+    status: MATCH
+    reason: "Asked only when a W-2 is listed."
+  - key: "performer_expenses"
+    status: MATCH
+    reason: "Matches Schedule 1 line 12: 'Performing-arts-related expenses' and 'Business expenses of fee-basis ... officials'."
+  - key: "performer_expenses_if_artist_official"
+    status: MATCH
+    reason: "Asked only after the artist/official question is answered Yes."
+  - key: "care_benefits_other"
+    status: MATCH
+    reason: "Matches Form 2441 line 12 (amounts 'from your sole proprietorship or partnership') and line 13 (grace-period carryover from 2024)."
+  - key: "care_benefits_other_if_benefits"
+    status: MATCH
+    reason: "Asked only when dependent care benefits were received."
+  - key: "recovery"
+    status: MATCH
+    reason: "Matches the Pub. 525 tax benefit rule for recoveries reported on line 8z, with the state or local income tax refund (Schedule 1 line 1) excluded."
+  - key: "disaster_distribution"
+    status: MISMATCH
+    reason: "The question covers only 2023 and 2024 distributions. The Form 8915-F instructions also require the form for 'A qualified disaster distribution ... that was made to you this year' (2025), so a 2025 disaster distribution would not be caught."
+  - key: "excess_deferral"
+    status: MATCH
+    reason: "Line 1h: 'If the total amount you ... deferred for 2025 under all plans was more than $23,500 ... include the excess'. 'For most people' acknowledges the other limits."
+  - key: "excess_deferral_if_w2"
+    status: MATCH
+    reason: "Asked only when a W-2 is listed, because elective deferrals are shown on the W-2."
+  - key: "archer_msa"
+    status: MATCH
+    reason: "Covers Schedule 1 line 8e (Form 8853 income) and line 23 (Archer MSA deduction)."
+  - key: "education_recapture"
+    status: MATCH
+    reason: "Line 16: you may owe recapture 'if you claimed an education credit in an earlier year, and either tax-free educational assistance or a refund of qualified expenses was received in 2025'."
+  - key: "se_plan_other"
+    status: MATCH
+    reason: "Schedule 1 line 16 covers 'SEP, SIMPLE, and qualified plans'. The tool supports SEP and SIMPLE and screens out the other qualified plans."
+  - key: "se_plan_other_if_business"
+    status: MATCH
+    reason: "Asked only when a Schedule C is listed."
+  - key: "income_averaging"
+    status: MATCH
+    reason: "Schedule J applies to 'income from farming or fishing'. Farming is already screened out by the farm question, so asking only about fishing is enough."
+  - key: "income_averaging_if_business"
+    status: MATCH
+    reason: "Asked only when a Schedule C is listed."
+  - key: "foreign_shares"
+    status: MATCH
+    reason: "A gate for the PFIC and CFC questions."
+  - key: "pfic"
+    status: MATCH
+    reason: "Line 16 includes 'Any tax from Form 8621, line 16e, relating to a section 1291 fund'."
+  - key: "pfic_if_foreign_shares"
+    status: MATCH
+    reason: "Asked only after foreign shares are reported."
+  - key: "cfc"
+    status: MATCH
+    reason: "Line 16 and Schedule 1 lines 8n and 8o address controlled foreign corporation inclusions and section 962 elections, which this tool does not handle."
+  - key: "cfc_if_foreign_shares"
+    status: MATCH
+    reason: "Asked only after foreign shares are reported."
+  - key: "reforestation"
+    status: UNCLEAR
+    reason: "Schedule 1 line 24d says only 'Enter reforestation amortization and expenses (see the Instructions for Form 4562)'. The 'seven years before' window is not in the text provided."
+  - key: "attorney_fees"
+    status: MATCH
+    reason: "Matches Schedule 1 lines 24h (unlawful discrimination claims) and 24i (IRS whistleblower award)."
+  - key: "business_before"
+    status: MATCH
+    reason: "A gate for the passive activity and Form 8978 questions."
+  - key: "nol"
+    status: MATCH
+    reason: "Schedule 1 line 8a: 'Enter any deduction for an NOL from an earlier year'."
+  - key: "passive"
+    status: MATCH
+    reason: "The Form 8582 purpose covers trade or business activities without material participation and rental activities."
+  - key: "passive_if_business_before"
+    status: MATCH
+    reason: "Asked only after prior business ownership is reported. Current-year rentals and K-1s are screened by separate questions."
+  - key: "f8978"
+    status: MATCH
+    reason: "Line 16 includes 'Tax from Form 8978, line 14 (relating to partner's audit liability under section 6226)'."
+  - key: "f8978_if_business_before"
+    status: MATCH
+    reason: "Asked only after a prior partnership interest is reported."
+  - key: "schedule1"
+    status: MATCH
+    reason: "An OR of the Schedule 1 screening answers, each of which maps to a Schedule 1 line this tool does not support."
+  - key: "other_income"
+    status: MATCH
+    reason: "An OR of the other-income and return-treatment screening answers."
+  - key: "other_line16"
+    status: MATCH
+    reason: "An OR of the screening answers for the additional line 16 taxes and the alternative tax computations."
+  - key: "ready_schedule1"
+    status: MATCH
+    reason: "The refusal lists the supported Schedule 1 items and excludes the rest."
+  - key: "ready_other_income"
+    status: MATCH
+    reason: "The refusal names the unsupported income and return treatments."
+  - key: "ready_other_line16"
+    status: MATCH
+    reason: "The refusal covers the line 16 additional taxes and alternative worksheets."
+  - key: "ready_credits"
+    status: MATCH
+    reason: "Each refusal matches its IRS source: MFS limits, Form 8839 timing (including 2024 U.S.-child expenses credited in 2025), Forms 8912, Schedule R, 8936 dealer transfer, 8911, 1062, Form 1116 carryover, 960(c), 965, 8689, 4136, 8801 deferral items, carryforwards, the §1341 repayment over $3,000, and the Form 8396 MCC."
+  - key: "ready"
+    status: MATCH
+    reason: "An AND of the four screening results."
+```

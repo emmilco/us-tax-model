@@ -1,0 +1,64 @@
+[
+  {
+    "stem": "dependent",
+    "assumption": "The household arrangement does not violate local law. This assumption is source-case context, not an additional coded input.",
+    "result": {
+      "state": "fail",
+      "errors": [],
+      "cases": [
+        {
+          "id": "lawful-distant-relative-care",
+          "pass": false,
+          "outputs": [
+            {
+              "target": "dependent[sample].dc_qp",
+              "expected": {
+                "kind": "bool",
+                "value": true
+              },
+              "actual": {
+                "kind": "bool",
+                "value": false
+              },
+              "pass": false
+            }
+          ]
+        }
+      ]
+    },
+    "snapshot": "draft cases before coherence correction; not the current model reply",
+    "prompt_sha256": "62b29cb781f1991dc800972668c0ae887a30e5b12dc285704a7538bf321e8376",
+    "response_sha256": "6968b736ed1477fff158797d2227aac5e0352121e40b3fcc520b48a0d5772bde"
+  },
+  {
+    "stem": "dependent.deepseek",
+    "assumption": "The household arrangement does not violate local law. This assumption is source-case context, not an additional coded input.",
+    "result": {
+      "state": "fail",
+      "errors": [],
+      "cases": [
+        {
+          "id": "all-year-only-relative-hoh",
+          "pass": false,
+          "outputs": [
+            {
+              "target": "dependent[sample].hoh_test2",
+              "expected": {
+                "kind": "bool",
+                "value": false
+              },
+              "actual": {
+                "kind": "bool",
+                "value": true
+              },
+              "pass": false
+            }
+          ]
+        }
+      ]
+    },
+    "snapshot": "draft cases before coherence correction; not the current model reply",
+    "prompt_sha256": "62b29cb781f1991dc800972668c0ae887a30e5b12dc285704a7538bf321e8376",
+    "response_sha256": "83bdd8f0d2b588a38c37a5b4adf234a9bad1a929cede0576c156d20878f2f851"
+  }
+]

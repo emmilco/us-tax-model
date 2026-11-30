@@ -1,0 +1,105 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Box 1 is 'Ordinary business income (loss)'. Entering a loss as a negative amount fits the box."
+  - key: "2"
+    status: MATCH
+    reason: "Box 2 is 'Net rental real estate income (loss)'. A loss entered as a negative amount is consistent."
+  - key: "3"
+    status: MATCH
+    reason: "Box 3 is 'Other net rental income (loss)'. A loss entered as a negative amount is consistent."
+  - key: "4a"
+    status: MATCH
+    reason: "Box 4a is 'Guaranteed payments for services', entered as a nonnegative amount."
+  - key: "5"
+    status: MATCH
+    reason: "Box 5 is 'Interest income'."
+  - key: "6a"
+    status: MATCH
+    reason: "Box 6a is 'Ordinary dividends'."
+  - key: "8"
+    status: MATCH
+    reason: "Box 8 is 'Net short-term capital gain (loss)'. A loss entered as negative is consistent."
+  - key: "9a"
+    status: MATCH
+    reason: "Box 9a is 'Net long-term capital gain (loss)'. A loss entered as negative is consistent."
+  - key: "14 A"
+    status: MATCH
+    reason: "Box 14 code A is 'Net earnings (loss) from self-employment'. A loss entered as negative is consistent."
+  - key: "15 O"
+    status: MATCH
+    reason: "Box 15 code O is 'Backup withholding', your share of the credit."
+  - key: "18 A"
+    status: MATCH
+    reason: "Box 18 code A is 'Tax-exempt interest income'."
+  - key: "20 Z"
+    status: MATCH
+    reason: "Box 20 code Z is 'Section 199A information'. The partnership provides the QBI information on a statement, as the restatement says."
+  - key: "6b"
+    status: MATCH
+    reason: "Box 6b is 'Qualified dividends'. Using 0 when the box is blank is consistent."
+  - key: "9b"
+    status: MATCH
+    reason: "Box 9b is 'Collectibles (28%) gain (loss)'. A loss entered as negative, or 0 if blank, is consistent."
+  - key: "9c"
+    status: MATCH
+    reason: "Box 9c is 'Unrecaptured section 1250 gain'. Using 0 if blank is consistent."
+  - key: "V (a) (k1p.b1_net_income)"
+    status: MISMATCH
+    reason: "Passivity is decided only by tests 1, 2, 3 and 5. The text also allows tests 4, 6 and 7 (limited partners: 'item 1, 5, or 6'), and says passive activities don't include 'Activities of trading personal property for the account of owners'; the trader answer is never used."
+  - key: "V (b) (k1p.b1_net_loss)"
+    status: MISMATCH
+    reason: "This line uses the same incomplete passivity gate as V (a): tests 4, 6 and 7 are omitted, and the exclusion of 'Activities of trading personal property for the account of owners' is not applied. No refusal names these cases."
+  - key: "IV/V (a)"
+    status: MATCH
+    reason: "Column (a) is 'the current year net income' for the activity. The positive part of box 2 is that amount."
+  - key: "IV/V (b)"
+    status: MATCH
+    reason: "Column (b) is 'the current year net loss' for the activity. The negative part of box 2, entered as a positive amount, is that amount."
+  - key: "V (a) (k1p.b3_net_income)"
+    status: MATCH
+    reason: "Box 3 'is a passive activity amount for all partners'. Its positive part is the Part V column (a) net income."
+  - key: "V (b) (k1p.b3_net_loss)"
+    status: MATCH
+    reason: "Box 3's negative part is the Part V column (b) current year net loss."
+  - key: "(e) (k1p.b1_overall_loss)"
+    status: MATCH
+    reason: "'Combine income and losses in columns (a) through (c)… enter the overall loss … in column (e)'. That is (b)+(c)−(a), floored at zero."
+  - key: "(e) (k1p.b2_overall_loss)"
+    status: MATCH
+    reason: "Column (e) is the overall loss after combining columns (a) through (c) for the box 2 activity, floored at zero."
+  - key: "(e) (k1p.b3_overall_loss)"
+    status: MATCH
+    reason: "Column (e) is the overall loss after combining columns (a) through (c) for the box 3 activity, floored at zero."
+  - key: "IV (a)"
+    status: MISMATCH
+    reason: "The active-participation gate ignores 'Married individuals who file separate returns and lived with their spouses at any time during the tax year don't qualify under the active participation rule and must use Part V instead of Part IV.' No refusal names this case."
+  - key: "IV (b)"
+    status: MISMATCH
+    reason: "This line has the same gate, which omits the rule that married individuals filing separately who lived with their spouse 'must use Part V instead of Part IV'."
+  - key: "IV (c)"
+    status: MISMATCH
+    reason: "The prior loss is placed in Part IV whenever the partner is active this year. The text says 'Don't enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year.' The MFS-living-together rule is also omitted."
+  - key: "VI (a)"
+    status: MISMATCH
+    reason: "Part VI column (a) is 'the overall loss from column (e) of Part IV'. Part IV membership here uses the gate that omits the MFS-living-together rule, which requires Part V instead. The text also says 'Complete Part VI only if you entered an amount (other than zero) on Part II, line 9'."
+  - key: "V (a) (k1p.p5_income)"
+    status: MATCH
+    reason: "Part V covers 'Passive trade or business activities, Passive rental real estate activities that don't qualify for the special allowance, and Rental activities other than rental real estate'. Summing those column (a) incomes matches; errors in the feeding lines are judged on those lines."
+  - key: "V (b) (k1p.p5_loss)"
+    status: MATCH
+    reason: "This line sums Part V column (b) current year net losses for the same three activities."
+  - key: "V (c)"
+    status: MISMATCH
+    reason: "The box 2 prior loss goes to Part V only when the partner is not active this year. The text says 'If you didn't actively participate in both years, enter the prior-year unallowed loss in column (c) of Part V.'"
+  - key: "28 (h)"
+    status: MISMATCH
+    reason: "Box 2 income always goes to column (h). The text says 'If you were a real estate professional and you materially participated in the activity, report box 2 income (loss) in column (i) or (k)'. The box 1 portion also inherits the incomplete material-participation and trading tests."
+  - key: "28 (k)"
+    status: MISMATCH
+    reason: "Box 4b is omitted. The text says of guaranteed payments for capital: 'Amounts on this line should be reported in column (k) of Schedule E (Form 1040), line 28'."
+  - key: "28 (i)"
+    status: MISMATCH
+    reason: "The box 1 loss is entered in full. The text says to report it 'after applying the basis and at-risk limitations on losses', and no refusal covers this. The nonpassive gate also inherits the incomplete material-participation and trading tests."
+```

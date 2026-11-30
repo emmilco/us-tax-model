@@ -1,0 +1,13 @@
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "The restatement selects the correct full-year chart amounts, age-55 additions, and changed-coverage worksheet or last-month-rule computation under the IRS line 3 instructions."
+  - key: "6"
+    status: MATCH
+    reason: "The restatement follows line 6: line 5 unless the spouse separate-HSA family-coverage rule applies, and otherwise Step 3 plus Step 4 with the allocation limits."
+  - key: "7"
+    status: MISMATCH
+    reason: "The IRS worksheet applies to months when 'You or your spouse had family coverage under an HDHP and were ... an eligible individual on the first day of the month' and 'You were not enrolled in Medicare for the month'; the restatement counts every eligible month, so line 7 is too high when eligible months are not family-coverage months."
+  - key: "13"
+    status: MATCH
+    reason: "The restatement uses the smaller of line 2 and line 12 when there are contributions, otherwise zero, and its refusals properly scope unsupported HSA situations."

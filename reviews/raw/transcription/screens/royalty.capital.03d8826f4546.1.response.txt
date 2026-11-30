@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A royalty property shows a loss on line 21 (expenses on line 20 exceed royalties on line 4), and the filer is not at risk for some of the investment, so the deductible loss must be limited on Form 6198. The question asks only about patents and coal or iron ore, so this filer truthfully answers NO and the tool enters the full unlimited loss."
+    irs_text: "i1040se (2025) p. 7, Line 21: \"If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss.\"; f1040se (2025) line 21: \"If result is a (loss), see instructions to find out if you must file Form 6198\"; p925 (2025) p. 19: \"File Form 6198 with your tax return if: a. You have a loss from any part of an activity that is covered by the at-risk rules, and b. You aren't at risk for some of your investment in the activity.\""
+    why: "The line 21 instructions the refusal cites require the at-risk limit, but the screen never asks about losses or at-risk amounts. A loss that should be limited is passed through unreduced."
+  - kind: "UNCLEAR"
+    situation: "A filer receives ordinary license royalties from a patent, which belong on line 4 and which the tool computes. The filer could read 'a payment for a patent you transferred' as covering licensing the patent and answer YES, so the tool refuses a case it handles."
+    irs_text: "i1040se (2025) p. 6, Line 4: \"Report on line 4 royalties from ... copyrights; ... and patents.\" versus p. 6: \"You may be able to treat amounts received as 'royalties' for the transfer of a patent ... as the sale of a capital asset.\""
+    why: "The question does not separate a transfer of the patent itself, which may get sale treatment, from a license that leaves the filer owning the patent. Patent licensors may read 'transferred' either way."
+  - kind: "UNCLEAR"
+    situation: "A filer receives patent or coal/iron ore royalties that technically could qualify for capital treatment but chooses to report them as ordinary royalties. Under 'Is it a payment for...' the filer must answer YES, yet the help text says only that such payments 'may count as a sale.'"
+    irs_text: "i1040se (2025) p. 6: \"You may be able to treat amounts received as 'royalties' for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset. For details, see Pub. 544.\""
+    why: "The question asks about the kind of payment, not whether sale treatment actually applies or was chosen. Filers whose amounts do not qualify, or who report them as royalties, may answer either way."
+```

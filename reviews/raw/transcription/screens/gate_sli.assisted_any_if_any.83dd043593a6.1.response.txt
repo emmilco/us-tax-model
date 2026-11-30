@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who paid interest on a student loan that is not a qualified student loan, part of it paid by an employer program, is still asked how much was paid that way, though the IRS text allows no deduction on that loan."
+    irs_text: "i1040gi p. 98: 'You can take this deduction only if all of the following apply. • You paid interest in 2025 on a qualified student loan (defined later).'"
+    why: "The gate asks about any student loan, not only a qualified one, so it can hold where the gated amount does not matter. Gates lean to yes, so this does not change the verdict."

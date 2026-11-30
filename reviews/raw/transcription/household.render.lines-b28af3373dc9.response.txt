@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "considered_unmarried"
+    status: MATCH
+    reason: "Restates the 1040 instructions' 'Married persons who live apart' tests (6 months apart, separate return, over half the home cost, a child's main home, can claim the child) and the nonresident-alien-spouse route with no election made. The temporary-absence rule for the spouse matches Pub. 501. Answering No when the spouse died in 2025 follows Pub. 501: 'considered married for the whole year for filing status purposes.'"
+  - key: "considered_unmarried_if_married"
+    status: MATCH
+    reason: "Asks the considered-unmarried question only of someone married at the end of 2025 and is false otherwise. This matches the head of household rule that the 'considered unmarried' routes apply to a person who is married."
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "Flags head of household checked when the eligibility helper is false. This matches 'Check the \"Head of household\" box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.'"
+  - key: "dependents_listed"
+    status: MATCH
+    reason: "Counts the confirmed dependent entries. This is consistent with the TIP 'The dependents you claim are those you list by name and SSN in the Dependents section.'"
+  - key: "dependents_any"
+    status: MATCH
+    reason: "True when the dependent count is above zero, which is what the label says."
+  - key: "hoh_missed_cost"
+    status: MATCH
+    reason: "Requires both that you paid over half the cost of keeping up your home and that a Test 2 person lived with you. This matches Test 2: 'You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year.'"
+  - key: "test2_lived_persons"
+    status: MATCH
+    reason: "Counts roster entries meeting the Test 2 time-lived test, including the part-of-year-alive rule. Pub. 501 supports that rule: 'qualifying child or qualifying relative who lived with you for more than half the part of the year they were alive.' The per-entry Test 2 predicate is defined and judged separately."
+  - key: "hoh_missed_person"
+    status: MATCH
+    reason: "Persons qualifying only by counting an absence head of household does not count are a subset of all Test 2 persons. A larger total therefore means at least one person qualifies under Pub. 501's rule that it must be 'reasonable to assume the absent person will return' and 'You must continue to keep up the home.'"
+  - key: "hoh_missed_test2"
+    status: MATCH
+    reason: "The label discloses that this is evaluated only when a dependent is listed and is false otherwise. That narrows a helper that only drives a prompt to switch from single; within that scope it applies Test 2 as written."
+  - key: "hoh_missed"
+    status: MATCH
+    reason: "Flags Single checked when you were unmarried or considered unmarried and Test 2 is met, and the label discloses that Test 1 is not checked. Within that scope it follows 'Check the \"Head of household\" box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies,' and the TIP to choose the status giving the lowest tax."
+```

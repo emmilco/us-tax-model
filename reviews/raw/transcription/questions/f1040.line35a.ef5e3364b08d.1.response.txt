@@ -1,0 +1,9 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A filer with an overpayment of $500 on line 34 can enter $800 for the refund, or enter a refund when line 33 does not exceed line 24 and there is no overpayment, and the answer is still accepted."
+    source_text: "f1040 (2025) p.2, line 35a: \"Amount of line 34 you want refunded to you\"; line 34: \"If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid\"; line 36: \"Amount of line 34 you want applied to your 2026 estimated tax\""
+    why: "Line 35a is a portion of line 34, so it cannot exceed line 34. Together with line 36 it cannot exceed line 34, and it must be zero when there is no overpayment. The accepted answer NonNegDollars sets no upper bound."
+    bound: "0 <= line35a <= line34 - line36 (and line35a = 0 when line 33 <= line 24)"
+```

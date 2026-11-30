@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The account beneficiary died in 2025 with no designated beneficiary or with the estate named. The HSA's value goes on the decedent's own final return, which may be a joint return with the surviving spouse. Asked about the decedent, the gate question gets a truthful no: the decedent was the owner and did not get the HSA because someone else died."
+    irs_text: "i8889 p. 3: \"If the account beneficiary's estate is the beneficiary, the value of the HSA as of the date of death is included on the account beneficiary's final income tax return. Complete Form 8889 as described above, except you should complete Part I, if applicable.\""
+    why: "On the decedent's final return the HSA's date-of-death value is an amount, and the inherited-case line must not fall back to the spouse-treated-as-own default. The gate question only asks whether the filer received an HSA from someone else who died, so it never reaches the owner's own final return when the estate is the beneficiary."
+  - kind: "WIDE"
+    situation: "A non-spouse beneficiary whose benefactor died before 2025 and who received nothing from the account in 2025 answers yes, because the help says to answer yes whatever year the owner died."
+    irs_text: "i8889 p. 3: \"the account ceases to be an HSA as of the date of death\""
+    why: "That account stopped being an HSA in an earlier year, so the inherited-case line gives it no 2025 amount. The yes only costs an extra question."
+```

@@ -1,0 +1,75 @@
+```yaml
+lines:
+  - id: s3.line11
+    printed: "11"
+    label: "Excess social security and tier 1 RRTA tax withheld"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.credit
+    note: "The IRS text says to figure the credit separately for you and your spouse, so this line adds each person's figured credit (person.credit). The rule that applies when one employer withheld more than $10,918.20 is per person and is left to person.credit. Tier 1 RRTA is screened per person (person.rrta) in that entry's computation. A return-level refusal is not used because the collection field cannot serve as a return-level gate without a bound aggregate."
+  - id: s3.other_credit
+    printed: "(helper)"
+    label: "Filer has a Schedule 3 credit or payment this tool does not compute (lines 6a-6m, 12, 13b-13z)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [s3.adoption_any, {const: true}]}
+            - op: test
+              any:
+                - op: test
+                  all:
+                    - {op: test, eq: [s3.adoption, {const: true}]}
+                    - {op: test, eq: [s3.adoption_final, {const: true}]}
+                    - {op: test, eq: [s3.adoption_stepchild, {const: false}]}
+                - op: test
+                  all:
+                    - {op: test, eq: [s3.adoption_earlier, {const: true}]}
+                    - {op: test, eq: [s3.adoption_us, {const: true}]}
+        - {op: test, eq: [s3.credit_bond, {const: true}]}
+        - {op: test, eq: [s3.elderly_credit, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [s3.ev, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [s3.ev_dealer, {const: true}]}
+                - op: test
+                  all:
+                    - {op: test, eq: [s3.ev_bought, {const: true}]}
+                    - {op: test, eq: [s3.ev_credit, {const: true}]}
+                - {op: test, eq: [s3.ev_equipment, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [s3.farmland, {const: true}]}
+            - {op: test, eq: [s3.farmland_deferral, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [s3.foreign_any, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [s3.section965, {const: true}]}
+                - {op: test, eq: [s3.section960c, {const: true}]}
+                - {op: test, eq: [s3.virgin_islands, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [s3.kerosene, {const: true}]}
+            - {op: test, eq: [s3.kerosene_credit, {const: true}]}
+        - {op: test, eq: [s3.mcc, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [s3.prior_other_forms, {const: true}]}
+            - op: test
+              any:
+                - op: test
+                  all:
+                    - {op: test, eq: [s3.prior_amt, {const: true}]}
+                    - {op: test, eq: [s3.prior_amt_deferral, {const: true}]}
+                - {op: test, eq: [s3.prior_forms, {const: true}]}
+        - {op: test, eq: [s3.repaid_income, {const: true}]}
+    note: "The IRS pages do not define this interface. The reading chosen is that it is true when the supplied screening answers show a Schedule 3 credit or payment outside this slice. Those are the adoption credit (6c), the prior-year minimum tax credit and other carryforward credits (6b, 6g, 6h, 6k via the 2024 forms), the credit for the elderly or the disabled (6d), the clean vehicle and refueling property credits (6f, 6j, 6m), the mortgage interest credit (6g), the tax credit bond credit (6k), the fuel tax credit (12), the claim-of-right credit (13b), and the 13d/13z items (section 965, section 960(c), Form 8689, Form 1062). The follow-up questions are tested only under the gating question they follow. Whether 'other_credit' is meant to cover a narrower set is open."
+```

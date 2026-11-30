@@ -1,0 +1,145 @@
+```yaml
+lines:
+  - id: carloan.h_ok
+    printed: "(helper)"
+    label: "The loan is a specified passenger vehicle loan on an applicable passenger vehicle (requirements 1 through 5 met, and the vehicle is an APV)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [carloan.requirements, {const: true}]}
+        - {op: test, eq: [carloan.vehicle, {const: true}]}
+  - id: carloan.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: carloan.h_ii_over
+    printed: "(helper)"
+    label: "Consistency check: the interest deducted elsewhere is more than the total interest paid or accrued on the loan"
+    type: Bool
+    expr: {op: test, gt: [carloan.col_ii_input, carloan.interest]}
+  - id: carloan.h_refi_partial
+    printed: "(helper)"
+    label: "Refinanced loan whose refinanced loan was not wholly a qualifying vehicle loan"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [carloan.kind, {const: "refinanced"}]}
+        - {op: test, eq: [carloan.refi_whole, {const: false}]}
+  - id: carloan.h_nq_net
+    printed: "(helper)"
+    label: "Nonqualifying amounts after the down payment is applied first against them (Prop. Reg. 1.163-16(d)(2)(iii)(B))"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.nonqualifying, take: carloan.down}
+  - id: carloan.h_q_orig
+    printed: "(helper)"
+    label: "Indebtedness incurred for the purchase of the APV and customarily financed, directly related items (amount financed less nonqualifying indebtedness)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.financed, take: carloan.h_nq_net}
+  - id: carloan.h_q_nonrefi
+    printed: "(helper)"
+    label: "Qualifying indebtedness of an original or inherited loan"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.mixed, {const: true}]}
+          then: carloan.h_q_orig
+        - guard: {op: test, eq: [carloan.mixed, {const: false}]}
+          then: carloan.financed
+  - id: carloan.h_q_refi
+    printed: "(helper)"
+    label: "Qualifying amount of a refinanced loan: limited to the outstanding balance of the refinanced loan as of the date of the refinancing"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [carloan.refi_balance, carloan.financed]}
+  - id: carloan.h_qual
+    printed: "(helper)"
+    label: "Portion of this loan's indebtedness that is a specified passenger vehicle loan"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.kind, {const: "refinanced"}]}
+          then: carloan.h_q_refi
+        - guard: {op: test, ne: [carloan.kind, {const: "refinanced"}]}
+          then: carloan.h_q_nonrefi
+  - id: carloan.h_full
+    printed: "(helper)"
+    label: "All of the loan is qualifying indebtedness (not a refinancing, and financed only the vehicle and related items)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ne: [carloan.kind, {const: "refinanced"}]}
+        - {op: test, eq: [carloan.mixed, {const: false}]}
+  - id: carloan.h_qpvli_pro
+    printed: "(helper)"
+    label: "Interest allocated pro rata to the qualifying portion of the indebtedness"
+    type: NonNegDollars
+    expr: {op: prorate, amount: carloan.interest, part: carloan.h_qual, whole: carloan.financed, places: 9}
+    note: "The proposed regulations allocate interest pro rata without stating any rounding of the ratio; the ratio is kept to 9 decimal places (the most the atom allows) and the product rounded to the cent."
+  - id: carloan.h_ii_pro
+    printed: "(helper)"
+    label: "Interest deducted on Schedule C allocated pro rata to the qualifying portion of the indebtedness"
+    type: NonNegDollars
+    expr: {op: prorate, amount: carloan.col_ii_input, part: carloan.h_qual, whole: carloan.financed, places: 9}
+    note: "Open: how much of the Schedule C interest on a partly qualifying loan is QPVLI. Chosen reading: interest payments are allocated pro rata between the SPVL and non-SPVL portions, so the Schedule C interest is QPVLI in the same proportion."
+  - id: carloan.h_qpvli_loan
+    printed: "(helper)"
+    label: "QPVLI paid or accrued on this qualifying loan in 2025"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_full, {const: true}]}
+          then: carloan.interest
+        - guard: {op: test, eq: [carloan.h_full, {const: false}]}
+          then: carloan.h_qpvli_pro
+  - id: carloan.h_ii_loan
+    printed: "(helper)"
+    label: "QPVLI on this qualifying loan deducted elsewhere (Schedule C)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_full, {const: true}]}
+          then: carloan.col_ii_input
+        - guard: {op: test, eq: [carloan.h_full, {const: false}]}
+          then: carloan.h_ii_pro
+  - id: carloan.h_qpvli
+    printed: "(helper)"
+    label: "Total QPVLI paid or accrued on the loan during the taxable year"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_ok, {const: true}]}
+          then: carloan.h_qpvli_loan
+        - guard: {op: test, eq: [carloan.h_ok, {const: false}]}
+          then: carloan.h_zero
+    refuses:
+      - carloan.h_refi_partial
+      - {when: carloan.h_ii_over, when_known: true}
+  - id: carloan.col_ii
+    printed: "22(ii)"
+    label: "Enter the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [carloan.h_ok, {const: true}]}
+          then: carloan.h_ii_loan
+        - guard: {op: test, eq: [carloan.h_ok, {const: false}]}
+          then: carloan.h_zero
+    refuses:
+      - carloan.h_refi_partial
+      - {when: carloan.h_ii_over, when_known: true}
+    note: "A refinancing of a loan that was itself only partly a qualifying loan cannot be apportioned from the supplied inputs; the tool refuses that case (carloan.h_refi_partial)."
+  - id: carloan.col_iii
+    printed: "22(iii)"
+    label: "Enter the total amount of the QPVLI paid or accrued on the loan during the taxable year minus the amount on line 22, column (ii)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: carloan.h_qpvli, take: carloan.col_ii}
+```

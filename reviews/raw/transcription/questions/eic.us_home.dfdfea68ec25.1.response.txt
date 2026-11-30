@@ -1,0 +1,14 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A joint filer lived in the United States while their spouse spent most of 2025 abroad on military orders, and the filer reads the military sentence ('If you were on extended active military duty') as covering only the filer, not the spouse."
+    source_text: "i1040gi p. 42, Step 4 q3: 'Was your main home, and your spouse's if filing a joint return, in the United States...'; p. 44: 'If you were on extended active duty outside the United States, your main home is considered to be in the United States during that duty period.'"
+    why: "The question requires the spouse's home to be in the United States too, but its military sentence says only 'you'. A filer could treat the deployed spouse's time abroad as not counting and answer No, while the lines need Yes."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A service member abroad on orders that were for more than 90 days or for an indefinite period, but who actually served a shorter time, has to decide whether that duty was 'extended'."
+    source_text: "i1040gi p. 44: 'Extended active duty is military duty ordered for an indefinite period or for a period of more than 90 days. Once you begin serving extended active duty, you are considered to be on extended active duty even if you don't serve more than 90 days.'"
+    why: "The question uses 'extended active military duty' without this definition. An ordinary filer could judge it by the time actually served rather than by the length of the orders, and so leave out time the text counts as a home in the United States."
+    bound: ""
+```

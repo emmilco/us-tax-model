@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A U.S. filer or spouse set up or funded a foreign trust for U.S. beneficiaries such as their children, cannot take the property back, and is treated as owner under section 679, so the trust's interest and dividends belong on their Schedule B; reading the help, they could believe they are not an 'owner'."
+    irs_text: "i3520 p. 1: 'You are a U.S. person who, during the current tax year, is treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679'; i3520 p. 5: 'if a foreign trust directly or indirectly loans cash or marketable securities to a U.S. person ... the trust will be treated as having a U.S. beneficiary and therefore is treated as a grantor trust ... See section 679.'"
+    why: "The help describes an owner as 'often someone who can take the trust's property for themselves', and the question stresses 'even if you did not set it up, give to it'. A transferor-owner under section 679, the most common foreign grantor trust case, could therefore read their own situation as outside the question and answer No, and the tool would leave the trust's interest and dividends out of lines 2 and 6. The 'If you are not sure, answer Yes' instruction does not help a filer who wrongly feels sure."
+```

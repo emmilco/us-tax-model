@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer born in 2001 or 2002 who claims the EIC with a qualifying child and claims no education credit is asked the January 1 question, though no age test on this return depends on it."
+    irs_text: "i1040gi p. 41, Step 4: 'Were you, or your spouse if filing a joint return, at least age 25 but under age 65 at the end of 2025? (Check “Yes” if ... born after December 31, 1960, and before January 2, 2001.)'"
+    why: "The year cut applies whether or not the age test that uses it is reached, so some filers in a cut year get an extra question. Every January 1 boundary in the text (65 and 25 in i1040gi, 24/19 in the EIC child and i8863 tests, 18 in f8880 and i8863) falls in one of the listed years."
+```

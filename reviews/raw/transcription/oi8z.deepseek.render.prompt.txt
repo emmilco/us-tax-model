@@ -1,0 +1,161 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: oi8z
+Title: Schedule 1, line 8z — other income, one entry per item listed
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "8z (type)" (Enum(other_income_kind)): Input — What kind of income is this line 8z item? rtaa (reemployment trade adjustment assistance (RTAA) payments from a state agency, shown in box 5 of Form 1099-G); kickbacks (kickbacks, side commissions, push money or similar payments you received; those from your self-employment activity go on Schedule C instead); insurance_dividends (dividends on insurance policies that are more than the total of all net premiums you paid for the contract); recovery (a reimbursement or other amount received for an item deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes or home mortgage interest; a state or local income tax refund belongs on line 1 instead); corrective_distribution (a loss on certain corrective distributions of excess deferrals); charitable_recapture (recapture of a charitable contribution deduction, for a fractional interest in tangible personal property or property the charity disposed of within 3 years); disaster_relief (the taxable part of disaster relief payments); education_distribution (taxable distributions from a Coverdell education savings account or a qualified tuition program); or other (any other taxable income for line 8z)
+- printed "8z (amount)" (NonNegDollars): Input — The amount of this item to include in income for 2025
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 92 of 126, in reading order =====
+Line 8p
+461(l) excess business loss adjustment. Enter the amount of your excess business loss from Form 461, line 16.
+Line 8q
+Taxable distributions from an ABLE account. Distributions from this type of account may be taxable if (a) they are more than the designated beneficiary’s qualified disability expenses, and (b) they were not included in a qualified rollover. See Pub. 907 for more information.
+You may have to pay an additional tax if you received a taxable distribution from an ABLE account. See the Instructions for Form 5329.
+!
+CAUTION
+Line 8r
+Scholarship and fellowship grants not reported on Form W-2. Enter the amount of scholarship and fellowship grants not reported on Form W-2. However, if you were a degree candidate, include on line 8r only the amounts you used for expenses other than tuition and course-related expenses. For example, amounts used for room, board, and travel must be reported on line 8r.
+Line 8s
+Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d. Certain Medicaid waiver payments you received for caring for someone living in your home with you may be nontaxable. Your nontaxable Medicaid waiver payments should be reported to you on Form(s) W-2 in box 12, Code II. If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a. If you did not receive a Form W-2 for nontaxable payments, or you received nontaxable payments that you didn’t report on line 1a, and choose to include nontaxable amounts in earned income for purposes of claiming a credit or other tax benefit, report the amount on Form 1040 or 1040-SR, line 1d. Then, on line 8s, enter the total amount of the nontaxable payments reported on Form 1040 or 1040-SR, line 1a or 1d, in
+the entry space in the preprinted parentheses (as a negative number). For more information about these payments, see Pub. 525. If you do not have a separate trade or business of providing these services, enter any nontaxable Medicaid waiver payments on Schedule 1, line 8s. Also, enter your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC on Form 1040, line 1d.
+Line 8t
+Pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan. Enter the amount that you received as a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental 457 plan. This may be shown in box 11 of Form W-2. If you received such an amount but box 11 is blank, contact your employer or the payer for the amount received.
+Line 8u
+Wages earned while incarcerated. Enter the amount that you received for services performed while an inmate in a penal institution. You may receive Form(s) W-2 or Form(s) 1099.
+Line 8v
+Digital assets not reported elsewhere. If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return (for example, digital assets, such as income from forks, staking, or mining, which aren’t wages reported on line 1a or capital gain or loss reported on Form 8949 and Schedule D), report this income on line 8v. Don’t report a gift or inheritance of digital assets on line 8v. For more information, go to IRS.gov/ Digital-Assets If you used a broker to effect the sale of a digital asset, your broker should send you Form 1099-DA. You must answer the digital asset question on Form 1040 whether or not you received a Form 1099-DA.
+Line 8z
+Other income. Use line 8z to report any taxable income not reported else-
+where on your return or other schedules. List the type and amount of income. If necessary, include a statement showing the required information. For more details, see Miscellaneous Income in Pub. 525. Examples of income to report on line 8z include the following. • Reimbursements or other amounts received for items deducted in an earlier year, such as medical expenses, real estate taxes, general sales taxes, or home mortgage interest. See Recoveries in Pub. 525 for details on how to figure the amount to report. • Reemployment trade adjustment assistance (RTAA) payments. These payments should be shown in box 5 of Form 1099-G. • Loss on certain corrective distributions of excess deferrals. See Retirement Plan Contributions in Pub. 525. • Dividends on insurance policies if they exceed the total of all net premiums you paid for the contract. • Recapture of a charitable contribution deduction relating to the contribution of a fractional interest in tangible personal property. See Fractional Interest in Tangible Personal Property in Pub. 526. Interest and an additional 10% tax apply to the amount of the recapture. See the instructions for Schedule 2, line 17g. • Recapture of a charitable contribution deduction if the charitable organization disposes of the donated property within 3 years of the contribution. See Recapture if no exempt use in Pub. 526. • Taxable part of disaster relief payments. See Pub. 525 to figure the taxable part, if any. If any of your disaster relief payment is taxable, attach a statement showing the total payment received and how you figured the taxable part. • Taxable distributions from a Coverdell education savings account (ESA) or a qualified tuition program (QTP). Distributions from these accounts may be taxable if (a) in the case of distributions from a QTP, they are more than the qualified higher education expenses of the designated beneficiary in 2025 or, in the case of distributions from an ESA, they are more than the qualified education expenses of the designated beneficiary in 2025; and (b) they were not included in a qualified rollover. Nontaxa-
+92
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 93 of 126, in reading order =====
+ble distributions from these accounts don’t have to be reported on Form 1040 or 1040-SR. This includes rollovers and qualified higher education expenses refunded to a student from a QTP that were recontributed to a QTP with the same designated beneficiary generally within 60 days after the date of refund. See Pub. 970.
+You may have to pay an additional tax if you received a taxable distribution from a Coverdell ESA or a QTP. See the Instructions for Form 5329.
+!
+CAUTION
+Nontaxable income. Don’t report any nontaxable income on line 8z. Examples of nontaxable income include the following. • Child support. • Life insurance proceeds received because of someone’s death (with some exceptions; any taxable amounts will generally be reported to you on Form 1099-R). • Gifts and bequests. You may have to report information on your gifts or bequests on Form 3520, Part IV, if you received: 1. A gift or bequest from a foreign individual or foreign estate (including foreign persons related to that foreign individual or foreign estate) totaling more than $100,000; or 2. Amounts totaling more than $20,116 from a foreign corporation or foreign partnership (including foreign persons related to such foreign corporations or foreign partnerships) that you treated as gifts.
+See the Instructions for Form 3520.
+Adjustments to Income
+Line 11
+Educator Expenses
+If you were an eligible educator in 2025, you can deduct on line 11 up to $300 of qualified expenses you paid in 2025. If you and your spouse are filing jointly and both of you were eligible educators, the maximum deduction is $600. However, neither spouse can de-
+duct more than $300 of their qualified expenses on line 11. An eligible educator is a kindergarten through grade 12 teacher, instructor, counselor, principal, or aide who worked in a school for at least 900 hours during a school year.
+Qualified expenses include ordinary and necessary expenses paid: • For professional development courses you have taken related to the curriculum you teach or to the students you teach; or • In connection with books, supplies, equipment (including computer equipment, software, and services), and other materials used in the classroom.
+An ordinary expense is one that is common and accepted in your educational field. A necessary expense is one that is helpful and appropriate for your profession as an educator. An expense doesn’t have to be required to be considered necessary.
+Qualified
+expenses
+include
+amounts paid or incurred in
+TIP
+2025 for personal protective equipment, disinfectant, and other supplies used for the prevention of the spread of coronavirus.
+Qualified expenses don’t include expenses for home schooling or for nonathletic supplies for courses in health or physical education.
+You must reduce your qualified expenses by the following amounts. • Excludable U.S. series EE and I savings bond interest from Form 8815. • Nontaxable qualified tuition program earnings or distributions. • Any nontaxable distribution of Coverdell education savings account earnings. • Any reimbursements you received for these expenses that weren’t reported to you in box 1 of your Form W-2.
+For more details, use Tax Topic 458 or see Pub. 529.
+Line 12
+Certain Business Expenses of Reservists, Performing Artists, and Fee-Basis Government Officials
+Include the following deductions on
+line 12. • Certain business expenses of National Guard and reserve members who traveled more than 100 miles from home to perform services as a National Guard or reserve member. • Performing-arts-related expenses as a qualified performing artist. • Business expenses of fee-basis state or local government officials.
+For more details, see Form 2106.
+Line 13
+Health Savings Account (HSA) Deduction
+You may be able to take this deduction if contributions (other than employer contributions, rollovers, and qualified HSA funding distributions from an IRA) were made to your HSA for 2025. See Form 8889.
+Line 14
+Moving Expenses
+You can deduct moving expenses if you are a member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station. Use Tax Topic 455 or see Form 3903.
+If you are claiming only storage fees during your absence from the United States, check the box on line 14. For more information, see the Instructions for Form 3903.
+Line 15
+Deductible Part of Self-Employment Tax
+If you were self-employed and owe self-employment tax, fill in Schedule SE to figure the amount of your deduction. The deductible part of your self-employment tax is on line 13 of Schedule SE.
+Line 16
+Self-Employed SEP, SIMPLE, and Qualified Plans
+If you were self-employed or a partner, you may be able to take this deduc-
+93
+
+
+===== p525 (2025) page 34 of 42, in reading order =====
+gross income on Schedule 1 (Form 1040), line 8z.
+Bequest for services. If you receive cash or other property as a bequest for services you performed while the decedent was alive, the value is taxable compensation.
+Gulf oil spill. If you received payments for lost wages or income, property damage, or physical injury due to the Gulf oil spill, the payment may be taxable.
+Lost wages or income. Payments you received for lost wages, lost business income, or lost profits are taxable.
+Property damage. Payments you received for property damage aren’t taxable if the payments aren’t more than your adjusted basis in the property. If the payments are more than your adjusted basis, you’ll realize a gain. If the damage was due to an involuntary conversion, you may defer the tax on the gain if you purchase qualified replacement property. See Pub. 544. If the payments (including insurance proceeds) you received, or expect to receive, are less than your adjusted basis, you may be able to claim a casualty deduction. See Pub. 547.
+Physical injury. Payments you received for personal physical injuries or physical sickness aren’t taxable. This includes payments for emotional distress that is attributable to personal physical injuries or physical sickness. Payments for emotional distress that aren’t attributable to personal physical injuries or physical sickness are taxable.
+Historic preservation grants. Don’t include in your income any payment you receive under the National Historic Preservation Act to preserve a historically significant property.
+Hobby losses. Losses from a hobby aren’t deductible from other income. A hobby is an activity from which you don’t expect to make a profit. See Activity not for profit, earlier, under Other Income.
+Caution: If you collect stamps, coins, or other items as a hobby for recreation and pleasure, and you sell any of the items, your gain is taxable as a capital gain. However, if you sell items from your collection at a loss, you can’t deduct the loss.
+Holocaust victims restitution. Restitution payments you receive as a Holocaust victim (or the heir of a Holocaust victim) and interest earned on the payments aren’t taxable. Excludable interest is earned by escrow accounts or settlement funds established for holding funds prior to the settlement. You also don’t include the restitution payments and interest the funds earned prior to disbursement in any calculation in which you would ordinarily add excludable income to your AGI, such as the calculation to determine the taxable part of social security benefits. If the payments are made in property, your basis in the property is its FMV when you receive it. Excludable restitution payments are payments or distributions made by any country or any other entity because of persecution of an individual on the basis of race, religion, physical
+or mental disability, or sexual orientation by Nazi Germany, any other Axis regime, or any other Nazi-controlled or Nazi-allied country, whether the payments are made under a law or as a result of a legal action. They include compensation or reparation for property losses resulting from Nazi persecution, including proceeds under insurance policies issued before and during World War II by European insurance companies.
+Illegal activities. Income from illegal activities, such as money from dealing illegal drugs, must be included in your income on Schedule 1 (Form 1040), line 8z, or on Schedule C (Form 1040) if from your self-employment activity.
+Indian fishing rights. If you’re a member of a qualified Indian tribe that has fishing rights secured by treaty, Executive order, or an Act of Congress as of March 17, 1988, don’t include in your income amounts you receive from activities related to those fishing rights. The income isn’t subject to income tax, self-employment tax, or employment taxes.
+Indian money account litigation settlement. Amounts received by an individual Indian as a lump sum or periodic payment pursuant to the Class Action Settlement Agreement dated December 7, 2009, aren’t included in gross income. This amount won’t be used to figure AGI or MAGI in applying any Internal Revenue Code provision that takes into account excludable income.
+Interest on frozen deposits. In general, you exclude from your income the amount of interest earned on a frozen deposit. A deposit is frozen if, at the end of the calendar year, you can’t withdraw any part of the deposit because: • The financial institution is bankrupt or insolvent, or • The state where the institution is located has placed limits on withdrawals because other financial institutions in the state are bankrupt or insolvent.
+Excludable amount. The amount of interest you exclude from income for the year is the interest that was credited on the frozen deposit for that tax year minus the sum of:
+1. The net amount withdrawn from the deposit during that year, and
+2. The amount that could have been withdrawn at the end of that tax year (not reduced by any penalty for premature withdrawals of a time deposit).
+The excluded part of the interest is included in your income in the tax year it becomes withdrawable.
+Interest on qualified savings bonds. You may be able to exclude from income the interest from qualified U.S. savings bonds you redeem if you pay qualified higher education expenses in the same year. Qualified higher education expenses are those you pay for tuition and required fees at an eligible educational institution for you, your spouse, or your dependent. A qualified U.S. savings bond is a series EE bond issued after 1989 or a series I bond. The bond must have been issued to you when you were
+24 years of age or older. For more information on this exclusion, see Education Savings Bond Program in chapter 1 of Pub. 550 and in chapter 9 of Pub. 970.
+Interest on state and local government obligations. This interest is usually exempt from federal tax. However, you must show the amount of any tax-exempt interest on your federal income tax return. For more information, see State or Local Government Obligations in chapter 1 of Pub. 550.
+Job interview expenses. If a prospective employer asks you to appear for an interview and either pays you an allowance or reimburses you for your transportation and other travel expenses, the amount you receive isn’t taxable in most cases. You include in income only the amount you receive that is more than your actual expenses.
+Jury duty. Jury duty pay you receive must be included in your income on Schedule 1 (Form 1040), line 8h. If you must give the pay to your employer because your employer continues to pay your salary while you serve on the jury, you can deduct the amount turned over to your employer as an adjustment to income. Enter the amount you repay your employer on Schedule 1 (Form 1040), line 24a.
+Kickbacks. You must include kickbacks, side commissions, push money, or similar payments you receive in your income on Schedule 1 (Form 1040), line 8z; or on Schedule C (Form 1040) if from your self-employment activity.
+Example 37. You sell cars and help ar- range car insurance for buyers. Insurance brokers pay back part of their commissions to you for referring customers to them. You must include the kickbacks in your income.
+Manufacturer incentive payments. You must include as other income on Schedule 1 (Form 1040), line 8z (or Schedule C (Form 1040) if you’re self-employed), incentive payments from a manufacturer that you receive as a salesperson. This is true whether you receive the payment directly from the manufacturer or through your employer.
+Example 38. You sell cars for an automobile dealership and receive incentive payments from the automobile manufacturer every time you sell a particular model of car. You report the incentive payments on Schedule 1 (Form 1040), line 8z.
+Medical savings accounts (Archer MSAs and Medicare Advantage MSAs). In most cases, you don’t include in income amounts you withdraw from your Archer MSA or Medicare Advantage MSA if you use the money to pay for qualified medical expenses. Generally, qualified medical expenses are those you can deduct on Schedule A (Form 1040). For more information about Archer MSAs or Medicare Advantage MSAs, see Pub. 969.
+Overtime. If you earned qualified overtime, you may be eligible to deduct up to $12,500 ($25,000 if married filing jointly) of your qualified
+34
+Publication 525 (2025)
+

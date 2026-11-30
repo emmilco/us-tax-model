@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "9"
+    status: MATCH
+    reason: "When Part II applies, the line enters $150,000, or $300,000 if married filing jointly, as the form says: \"Enter $150,000 ($300,000 if married filing jointly)\". Entering $0 when Part II does not apply only limits the line to filers who can claim the deduction, which matches the caution \"Fill out Part II only if you received qualified tips\"."
+  - key: "15"
+    status: MATCH
+    reason: "When Part III applies, the line enters the smaller of line 14c or $12,500 ($25,000 if married filing jointly), matching the form's \"Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)\". Entering $0 when Part III does not apply only limits the line to eligible filers."
+  - key: "17"
+    status: MATCH
+    reason: "When Part III applies, the line enters $150,000, or $300,000 if married filing jointly, matching the form's line 17 and the instructions' MAGI thresholds for Part III. Entering $0 when Part III does not apply only limits the line to eligible filers."
+  - key: "32"
+    status: MATCH
+    reason: "When Part V applies, the line enters $75,000, or $150,000 if married filing jointly, matching the form's \"Enter $75,000 ($150,000 if married filing jointly)\". The Part V gate (born before January 2, 1961, valid SSN, not married filing separately) follows the Part V caution, so entering $0 otherwise only limits the line to eligible filers."
+```

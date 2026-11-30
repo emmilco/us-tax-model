@@ -1,0 +1,35 @@
+```yaml
+claims:
+  - item: "line2"
+    sentences:
+      - quote: "You must pay SE tax on income you earned as a U.S. citizen employed by a foreign government (or, in certain cases, by a wholly owned instrumentality of a foreign government or an international organization under the International Organizations Immunities Act) for services performed in the United States, Puerto Rico, Guam, American Samoa, the Commonwealth of the Northern Mariana Islands, or the U.S. Virgin Islands."
+        page: "i1040sse p. 2"
+      - quote: "Report income from this employment on Schedule SE, line 2."
+        page: "i1040sse p. 2"
+      - quote: "If you performed services elsewhere as an employee of a foreign government or an international organization, those earnings are exempt from SE tax."
+        page: "i1040sse p. 2"
+      - quote: "However, if you are a U.S. citizen and also a citizen of a country with which the United States has a bilateral social security agreement, your work for the government of that foreign country may be exempt from U.S. social security taxes."
+        page: "i1040sse p. 2"
+    why_uncovered: "Line 2 is bound only to this person's Schedule C, line 31. No question asks about pay from a foreign government or international organization. No refusal excludes it. So this income is never added to line 2. The exemptions for services performed abroad and for dual citizens are also never applied."
+    effect: "amount"
+  - item: "line3"
+    sentences:
+      - quote: "However, you (not the bankruptcy estate) are responsible for paying SE tax on your net earnings from self-employment."
+        page: "i1040sse p. 2"
+      - quote: "Enter on the dotted line to the left of Schedule SE, line 3, “Chap. 11 bankruptcy income” and the amount of your net profit or (loss). Combine that amount with the total of lines 1a, 1b, and 2 (if any) and enter the result on line 3."
+        page: "i1040sse p. 2"
+    why_uncovered: "Line 3 only combines lines 1a, 1b and 2. Nothing asks whether the filer is a debtor in a chapter 11 case, and nothing refuses that case. During a chapter 11 case, net self-employment profit or loss goes on the estate's Form 1041 rather than on the filer's Schedule C. That amount would therefore be left out of line 3."
+    effect: "amount"
+  - item: "line12"
+    sentences:
+      - quote: "Instead, check box number 2 for Form 4029 on Schedule 2 (Form 1040), line 4."
+        page: "i1040sse p. 2"
+      - quote: "Under these agreements, you must generally pay social security and Medicare taxes to only the country in which you live."
+        page: "i1040sse p. 2"
+      - quote: "If your self-employment income is exempt from SE tax, you should get a statement from the appropriate agency of the foreign country verifying that your self-employment income is subject to social security coverage in that country."
+        page: "i1040sse p. 2"
+      - quote: "Don’t complete Schedule SE. Instead, attach a copy of the statement to Form 1040, 1040-SR, or 1040-NR, and on Schedule 2 (Form 1040), line 4, check box number 3 and enter “Exempt, see attached statement.”"
+        page: "i1040sse p. 2"
+    why_uncovered: "Line 12 always computes SE tax whenever line 4c is $400 or more. Nothing asks about, or refuses, an approved Form 4029 exemption for a religious group member. Nothing asks about, or refuses, an exemption under an international social security (totalization) agreement for a filer living abroad. Either exemption would make the SE tax zero and would require a Schedule 2 entry instead of a Schedule SE."
+    effect: "amount"
+```

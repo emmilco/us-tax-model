@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A pre-August 1, 1996 LTC contract was exchanged or modified after July 31, 1996 to increase per diem payments or reimbursements, so the reimbursement must be included on line 24."
+    irs_text: "i8853 p. 9, Line 24: 'However, you must include reimbursements if the contract was exchanged or modified after July 31, 1996, to increase per diem payments or reimbursements.'"
+    why: "The question and help say to count a policy first issued before August 1, 1996 even if it was later exchanged or changed, so the filer answers YES and the tool refuses; but the IRS text requires including this reimbursement on line 24, which the tool’s no-branch subtraction would compute correctly."

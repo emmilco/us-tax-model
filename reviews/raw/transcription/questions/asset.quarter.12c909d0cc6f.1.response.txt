@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer with a fiscal tax year (for example, July 2025 to June 2026) or a short tax year puts property in service in a month that falls in a different quarter of their tax year than of the calendar year, so their truthful answer picks the wrong quarter."
+    source_text: "p946 p. 41, Mid-quarter convention: \"The first quarter in a year begins on the first day of the tax year. ... The fourth quarter begins on the first day of the tenth month of the tax year.\"; p946 p. 34: \"placed in service during the last 3 months of the tax year\""
+    why: "The lines need the quarter of the filer's tax year. The question asks only about fixed calendar months of 2025 (January to March, and so on), which matches the tax year only for calendar-year filers. A fiscal-year filer's choice therefore drives the wrong mid-quarter percentage and the wrong mid-quarter test basis."
+    bound: ""

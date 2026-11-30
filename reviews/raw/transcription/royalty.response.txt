@@ -1,0 +1,85 @@
+```yaml
+lines:
+  - id: royalty.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount entered)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    note: "Zero-valued money constant for lines the filer leaves blank. The catalog has no royalty-specific zero parameter, so the zero-valued NonNegDollars parameter ss.zero is used as the constant."
+  - id: royalty.one
+    printed: "(helper)"
+    label: "One royalty property (one column of Schedule E, Part I)"
+    type: Count
+    expr: {op: param, ref: ss.one}
+    note: "Read as a count of 1 for this royalty property (one column A, B or C of Part I, 'Use a separate column (A, B, or C) for each royalty property'), for other forms to count royalty properties. The catalog has no royalty-specific Count parameter equal to 1, so ss.one (Count 1) is used."
+  - id: royalty.line10
+    printed: "10"
+    label: "Legal and other professional fees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt10
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "Includes fees for tax advice and preparation of tax forms related to the royalty property (i1040se line 10). When the filer paid no costs for the property, the line is zero."
+  - id: royalty.line16
+    printed: "16"
+    label: "Taxes"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt16
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "i1040se line 4: 'Include taxes withheld by the producer on line 16.' Severance and production taxes are entered here. Zero when the filer paid no costs for the property."
+  - id: royalty.line19
+    printed: "19"
+    label: "Other (list)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt19
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+  - id: royalty.line20
+    printed: "20"
+    label: "Total expenses. Add lines 5 through 19"
+    type: NonNegDollars
+    expr: {op: sum, of: [royalty.line10, royalty.line16, royalty.line19]}
+    refuses: [royalty.depletion]
+    note: "Several points were open in the IRS text; the readings chosen are these. (1) The closed input interface for a royalty property supplies only lines 10, 16 and 19. Lines 5-9, 11-15 and 17 have no inputs in this slice and are taken as zero for a royalty column, because the interface folds other royalty costs into line 19. (2) Line 18, depletion, is outside the tool's scope: a filer who claims depletion is refused through royalty.depletion instead of having depletion entered as zero."
+  - id: royalty.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr: {op: subtract, from: royalty.line4, take: royalty.line20}
+    refuses: [royalty.business, royalty.depletion]
+    note: "The line reports royalties (line 4) only; line 3 rents do not apply to a royalty column. A self-employed writer, artist or inventor, or the holder of an oil or gas working interest (an operating interest), reports on Schedule C and is refused through royalty.business. The supplied interface has no at-risk (Form 6198) question for royalties, so this line does not apply an at-risk limitation to a loss; that limitation is recorded here as outside the slice rather than computed."
+  - id: royalty.income
+    printed: "(helper)"
+    label: "Positive amount on line 21 for this royalty property (included in line 24)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: royalty.line4, take: royalty.line20}
+    refuses: [royalty.business, royalty.depletion]
+    note: "Line 24: 'Add positive amounts shown on line 21. Do not include any losses.' This line is the amount on line 21 when it is positive, and zero otherwise."
+  - id: royalty.loss_abs
+    printed: "(helper)"
+    label: "Size of the royalty loss on line 21 for this property"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: royalty.line20, take: royalty.line4}
+    refuses: [royalty.business, royalty.depletion]
+    note: "The size of the loss on line 21, as a positive number, or zero when line 21 is not a loss."
+  - id: royalty.loss
+    printed: "(helper)"
+    label: "Royalty loss from line 21 for this property (included in line 25)"
+    type: Dollars
+    expr: {op: subtract, from: royalty.h_zero, take: royalty.loss_abs}
+    refuses: [royalty.business, royalty.depletion]
+    note: "Line 25: 'Add royalty losses from line 21.' The sign was open, since the form prints the line 25 total in parentheses. The reading chosen is a negative amount: line 21 when it is a loss, and zero otherwise. Royalty losses are not subject to the Form 8582 limit shown on line 22, which applies to rental real estate only."
+```

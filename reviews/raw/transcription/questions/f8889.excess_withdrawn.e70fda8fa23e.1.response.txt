@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer took back, in 2025, an excess contribution made for an earlier year after that year's return due date had passed (for example a 2023 or 2024 excess withdrawn in November 2025), and truthfully answers Yes."
+    source_text: "i8889 (2025) p. 8, Excess Contributions You Make: \"you can withdraw some or all of your excess contributions for 2025 and they will be treated as if they had not been contributed if: • You make the withdrawal by the due date, including extensions, of your 2025 tax return\"; p. 8, Line 15: \"Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return\""
+    why: "The question (\"In 2025, or in 2026 before filing this return, did you take money back out of your HSA because too much had been put in?\") does not limit the excess to contributions for 2025 or to a withdrawal by the due date. A late removal of a prior-year excess is an ordinary distribution that needs no line 2, 13 or 14b treatment, yet the Yes triggers the refusal."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer over-contributed for 2026 in early 2026 and took that money back out before filing the 2025 return, and truthfully answers Yes."
+    source_text: "i8889 (2025) p. 8, Excess Contributions You Make: \"you can withdraw some or all of your excess contributions for 2025\"; p. 8, Line 14a: \"Enter the total distributions your HSAs made in 2025.\""
+    why: "The wording \"in 2026 before filing this return ... because too much had been put in\" also covers a withdrawal of 2026 contributions. That withdrawal is not a 2025 distribution and does not change 2025 lines 2, 13 or 14b, so the refusal fires with nothing on the 2025 return to justify it."
+    bound: ""

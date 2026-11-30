@@ -1,0 +1,73 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "IRS line 1 is Form W-2 box 5 Medicare wages and tips, totaled across W-2s; the roster sum matches within the supported W-2 path, and additional source forms are refused by f8959.unsupported."
+  - key: "2"
+    status: MATCH
+    reason: "IRS line 2 is Form 4137 line 6 unreported tips; the zero helper applies only when f8959.unsupported is false, and that gate expressly refuses Form 4137 tips."
+  - key: "3"
+    status: MATCH
+    reason: "IRS line 3 is Form 8919 line 6 wages; zero is used only when f8959.unsupported is false, and that gate expressly refuses Form 8919 wages."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 is Schedule SE Part I line 6 self-employment income, with losses treated as zero; summing person.se_line6 matches within the supported Schedule SE path, with outside self-employment income refused."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 is RRTA compensation and tips from Form W-2 box 14; the zero helper applies only when f8959.unsupported is false, and RRTA compensation is expressly refused by f8959.unsupported."
+  - key: "23"
+    status: MATCH
+    reason: "IRS line 23 is Additional Medicare Tax withholding on RRTA compensation from Form W-2 box 14; zero applies only when f8959.unsupported is false, and RRTA is expressly refused by f8959.unsupported."
+  - key: "4"
+    status: MATCH
+    reason: "IRS line 4 says to add lines 1 through 3; the restatement adds lines 1, 2, and 3."
+  - key: "5"
+    status: MATCH
+    reason: "IRS line 5 lists $250,000 for married filing jointly, $125,000 for married filing separately, and $200,000 for single, head of household, or qualifying surviving spouse; the restatement gives the same thresholds."
+  - key: "6"
+    status: MATCH
+    reason: "IRS line 6 subtracts line 5 from line 4 and enters -0- if zero or less; the restatement does the same."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 multiplies line 6 by 0.9% (0.009); 9/1000 is exactly 0.009."
+  - key: "9"
+    status: MATCH
+    reason: "IRS line 9 asks for the same filing-status threshold amount as line 5; using line 5 gives that amount."
+  - key: "10"
+    status: MATCH
+    reason: "IRS line 10 says to enter the amount from line 4; the restatement does the same."
+  - key: "11"
+    status: MATCH
+    reason: "IRS line 11 subtracts line 10 from line 9 and enters -0- if zero or less; the restatement does the same."
+  - key: "12"
+    status: MATCH
+    reason: "IRS line 12 subtracts line 11 from line 8 and enters -0- if zero or less; the restatement does the same."
+  - key: "13"
+    status: MATCH
+    reason: "IRS line 13 multiplies line 12 by 0.9% (0.009); 9/1000 is exactly 0.009."
+  - key: "15"
+    status: MATCH
+    reason: "IRS line 15 asks for the same filing-status threshold amount as line 5; using line 5 gives that amount."
+  - key: "16"
+    status: MATCH
+    reason: "IRS line 16 subtracts line 15 from line 14 and enters -0- if zero or less; the restatement does the same."
+  - key: "17"
+    status: MATCH
+    reason: "IRS line 17 multiplies line 16 by 0.9% (0.009); 9/1000 is exactly 0.009."
+  - key: "18"
+    status: MATCH
+    reason: "IRS line 18 says to add lines 7, 13, and 17; the restatement does the same."
+  - key: "19"
+    status: MATCH
+    reason: "IRS line 19 is total Medicare tax withheld from Form W-2 box 6; summing box 6 across persons matches, and uncollected Medicare tax in box 12 codes B or N is expressly refused by f8959.unsupported."
+  - key: "20"
+    status: MATCH
+    reason: "IRS line 20 says to enter the amount from line 1; the restatement does the same."
+  - key: "21"
+    status: MATCH
+    reason: "IRS line 21 multiplies line 20 by 1.45% (0.0145); 145/10000 is exactly 0.0145."
+  - key: "22"
+    status: MATCH
+    reason: "IRS line 22 subtracts line 21 from line 19 and enters -0- if zero or less; the restatement does the same."
+  - key: "24"
+    status: MATCH
+    reason: "IRS line 24 says to add lines 22 and 23; the restatement does the same."

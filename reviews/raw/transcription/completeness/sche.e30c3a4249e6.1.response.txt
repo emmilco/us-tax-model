@@ -1,0 +1,31 @@
+```yaml
+claims:
+  - item: "sche.qbi_business"
+    sentences:
+      - quote: "The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A."
+        page: "i8995 p. 2"
+      - quote: "Enter code “7” for self-rental if you rent property to a trade or business in which you materially participated."
+        page: "i1040se p. 5"
+    why_uncovered: "The qbi_business question asks only whether the filer runs a rental as a business for profit with regularity and continuity. It does not ask whether the property is rented to a commonly controlled trade or business, or whether it is a self-rental. A self-rental is a trade or business for section 199A even if the filer would answer no to that test. Its net income is also treated as nonpassive. No question captures self-rental and no refusal covers it. The HANDLED ELSEWHERE recharacterization refusal covers only nondepreciable or land rentals."
+    effect: "amount"
+  - item: "sche.no"
+    sentences:
+      - quote: "If you made any payments in 2025 that would require you to file any Forms 1099, check the “Yes” box. Otherwise, check the “No” box."
+        page: "i1040se p. 4"
+      - quote: "In general, if you paid at least $600 for services performed by someone who is not your employee (nonemployee compensation), you must file Form 1099-NEC."
+        page: "i1040se p. 4"
+      - quote: "But answer lines A and B and fill in lines 23a through 26 on only one Schedule E."
+        page: "i1040se p. 4"
+    why_uncovered: "The encoding has only a constant 'No (false)' helper. No question asks whether the filer made payments that required filing Forms 1099, so lines A and B would always be answered No. That is wrong for a filer who paid $600 or more to a contractor or in rents."
+    effect: "presentation"
+  - item: "sche.rental_count"
+    sentences:
+      - quote: "Although you and your spouse will not each file your own Schedule E as part of the QJV, each of you must report your interest as separate properties on line 1 of Schedule E."
+        page: "i1040se p. 2"
+      - quote: "To make this election for your rental real estate business, check the “QJV” box on line 2 for each property that is part of the QJV."
+        page: "i1040se p. 2"
+      - quote: "Only businesses that are owned and operated by spouses as co-owners (and not in the name of a state law entity) qualify for the election."
+        page: "i1040se p. 2"
+    why_uncovered: "No question asks about a qualified joint venture election and no refusal covers it. Under a QJV, each spouse's interest is listed as a separate property, which changes the property count. The QJV box also has to be checked. The encoding counts properties without any QJV handling."
+    effect: "presentation"
+```

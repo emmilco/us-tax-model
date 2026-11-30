@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only 2025 work is equipment that cannot qualify answers yes and is asked the item questions for nothing; examples are a battery under 3 kWh, a non-certified solar water heater, or an improvement to a property they did not live in."
+    irs_text: "i5695 p. 2: \"has a capacity of at least 3 kilowatt hours\"; p. 1: \"A home is where you lived in 2025\""
+    why: "The gate asks about any energy-related installation, not qualifying property. This only costs extra questions, since gates lean to yes by design."

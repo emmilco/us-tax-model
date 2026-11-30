@@ -1,0 +1,144 @@
+```yaml
+lines:
+  - id: f2441.h_mfj
+    printed: "(helper)"
+    label: "Filing status is married filing jointly"
+    type: Bool
+    expr:
+      op: test
+      eq: [f1040.status, {const: "mfj"}]
+
+  - id: f2441.h_your_earned
+    printed: "(helper)"
+    label: "Your earned income for figuring the credit (instructions for lines 4 and 5)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned
+      where:
+        op: test
+        eq: [person.role, {const: "taxpayer"}]
+
+  - id: f2441.h_spouse_earned
+    printed: "(helper)"
+    label: "Your spouse's earned income for figuring the credit (instructions for lines 4 and 5)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned
+      where:
+        op: test
+        eq: [person.role, {const: "spouse"}]
+
+  - id: f2441.line4
+    printed: "4"
+    label: "Enter your earned income. See instructions"
+    type: Dollars
+    expr:
+      op: copy
+      from: f2441.h_your_earned
+    refuses: [f2441.student, f2441.unable]
+    note: "The instructions deem at least $250 or $500 a month of earned income for each month you (or your spouse) were a student or disabled. The interface supplies no month counts or deemed-income parameters, so this transcription computes only the case where neither applies. When f2441.student or f2441.unable is true, the line refuses."
+
+  - id: f2441.h_spouse_counted
+    printed: "(helper)"
+    label: "Joint return on which the spouse's earned income is taken into account (spouse did not die in 2025)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [f2441.spouse_died, {const: false}]}
+
+  - id: f2441.line5
+    printed: "5"
+    label: "If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions); all others, enter the amount from line 4"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f2441.h_spouse_counted, {const: true}]}
+          then: f2441.h_spouse_earned
+        - guard: {op: test, eq: [f2441.h_spouse_counted, {const: false}]}
+          then: f2441.line4
+    refuses: [f2441.student, f2441.unable]
+    note: "Two points were open here. (1) Pub. 503 says a surviving spouse filing jointly 'may, but aren't required to' take into account the earned income of the spouse who died. Taking it into account can only lower line 6, so when f2441.spouse_died is true this enters line 4, as if the spouse's income were not taken into account. (2) Deemed student or disabled income is not computed and refuses, as on line 4."
+
+  - id: f2441.h_your_earned_b
+    printed: "(helper)"
+    label: "Your earned income for the exclusion or deduction (excluding dependent care benefits shown on line 12)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned_b
+      where:
+        op: test
+        eq: [person.role, {const: "taxpayer"}]
+
+  - id: f2441.h_spouse_earned_b
+    printed: "(helper)"
+    label: "Your spouse's earned income for the exclusion or deduction (excluding dependent care benefits shown on line 12)"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.dc_earned_b
+      where:
+        op: test
+        eq: [person.role, {const: "spouse"}]
+
+  - id: f2441.line18
+    printed: "18"
+    label: "Enter your earned income. See instructions"
+    type: Dollars
+    expr:
+      op: copy
+      from: f2441.h_your_earned_b
+    refuses: [f2441.student, f2441.unable]
+    shown_when: f2441.benefits
+    note: "For lines 18 and 19, earned income is figured as for lines 4 and 5 but excludes dependent care benefits shown on line 12. That is taken as person.dc_earned_b. Deemed student or disabled income is not computed and refuses."
+
+  - id: f2441.h_mfs_spouse_deemed
+    printed: "(helper)"
+    label: "Married filing separately, not considered unmarried, and spouse was a student or disabled (deemed income not computed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [f2441.line_a, {const: false}]}
+        - {op: test, eq: [f2441.mfs_spouse_deemed, {const: true}]}
+
+  - id: f2441.line19
+    printed: "19"
+    label: "Enter the amount shown below that applies to you. If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions for line 5). If married filing separately, see instructions. All others, enter the amount from line 18."
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfj"}]}
+          then: f2441.h_spouse_earned_b
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.status, {const: "mfs"}]}
+              - {op: test, eq: [f2441.line_a, {const: false}]}
+          then: f2441.mfs_spouse_earned
+        - guard:
+            op: test
+            all:
+              - {op: test, ne: [f1040.status, {const: "mfj"}]}
+              - op: test
+                not:
+                  op: test
+                  all:
+                    - {op: test, eq: [f1040.status, {const: "mfs"}]}
+                    - {op: test, eq: [f2441.line_a, {const: false}]}
+          then: f2441.line18
+    refuses: [f2441.student, f2441.unable, f2441.h_mfs_spouse_deemed]
+    shown_when: f2441.benefits
+    note: "For married filing separately, the line 19 instructions ask whether you are considered unmarried under the Married Persons Filing Separately rule. If yes, enter line 18; if no, enter your spouse's earned income. The checked line A box (f2441.line_a) is read as 'considered unmarried'. If not considered unmarried and the spouse was a student or disabled, the deemed income is not computed and the line refuses."
+```

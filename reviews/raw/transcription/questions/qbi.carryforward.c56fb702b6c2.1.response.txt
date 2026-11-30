@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has a qualified trade or business loss from an earlier year that was held back by another Code provision (for example the passive activity, at-risk or basis rules) and is allowed in figuring 2025 taxable income. That loss was never part of the 2024 Form 8995 line 16 carryforward, so a filer answering the question truthfully leaves it out of line 3."
+    source_text: "i8995 p. 4, Line 3: \"Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year ... See ... Tracking Losses or Deductions Suspended by Other Provisions\"; i8995 p. 4, Line 1: \"Do not include here ... any portion of qualified losses or deductions previously suspended by other Code provisions that are allowed in calculating taxable income in the current year. For qualified business net (loss) carryforward from the prior year, see instructions for line 3.\""
+    why: "The instructions send the qualified portion of losses that were held back and are now allowed to line 3, not line 1(c). The question asks only for the 2024 line 16 figure, so it misses those losses and line 3 comes out too small."
+    bound: ""
+```

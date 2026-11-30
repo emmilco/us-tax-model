@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has foreign tax on several 1099-DIV dividends; one dividend fails the holding-period rule and the rest are creditable, so the positive gate amount already holds only the creditable taxes left after reductions."
+    source_text: "i1116 p. 2: 'Taxes on income or gain that aren't creditable because you don't meet the holding period requirement, as described in item 5 or 7 under Foreign Taxes Not Eligible for a Credit'; gate helper: 'Total creditable foreign taxes after required reductions'"
+    why: "The help says 'Yes if the foreign taxes are creditable and the holding-period, related-payment and required foreign-tax reduction rules have all been met'. A filer whose taxes did not all meet the rules truthfully answers no, even though the remaining creditable taxes still qualify and the line needs yes. The text treats the failing taxes as non-creditable (deductible) items, not as a bar to the whole credit."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer who has not already taken the line 12 reductions out of the amount entered is asked whether the 'required foreign-tax reduction rules' have been 'satisfied'."
+    source_text: "i1116 p. 2: 'You are still required to reduce the taxes available for credit by any amount you would have entered on line 12 of Form 1116.'"
+    why: "The line 12 reduction lowers the amount; it is not a pass/fail test. One filer may answer yes because the rule can be applied to the amount, while another answers no because the amount was not reduced, or because a reduction applies at all. The question and help name the holding-period and related-payment rules without saying what they require, so the answer depends on how the filer reads the wording."
+    bound: ""
+```

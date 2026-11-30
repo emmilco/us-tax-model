@@ -1,0 +1,14 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer installs qualifying exterior windows as part of a home reconstruction in 2024 but first uses the reconstructed home in 2025."
+    irs_text: 'i5695 p. 1, Costs: "costs are treated as being paid when the original installation of the item is completed, or, in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins"'
+    why: "The IRS treats the cost as paid in 2025, so line 20a can have an amount, but the gate requires installation in 2025 and can be truthfully false for pre-2025 window installation during reconstruction."
+  - kind: "SOURCE"
+    situation: "A filer installs exterior windows or skylights that do not meet Energy Star Most Efficient certification requirements."
+    irs_text: 'fs-2025-01 p. 3: "Exterior windows and skylights: must meet Energy Star most efficient certification requirements."'
+    why: "The gate asks only whether windows or skylights were installed and omits the cited certification requirement, so its condition differs from and is broader than the cited condition."
+  - kind: "WIDE"
+    situation: "A filer installs exterior windows or skylights at a home that is not the taxpayer's main home or at a home outside the United States."
+    irs_text: 'i5695 p. 3: "Qualified energy efficiency improvements are the following building envelope components installed on or in your main home that you owned during 2025 located in the United States..."'
+    why: "The gate uses any home, so it holds even though the IRS gives no energy efficient home improvement credit for a non-main or non-U.S. home."

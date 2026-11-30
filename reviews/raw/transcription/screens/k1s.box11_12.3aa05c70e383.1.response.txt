@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 12 of the K-1 shows a code with an asterisk and \"STMT\" in the amount space instead of a dollar figure, so the deduction details are only on the attached statement."
+    irs_text: "i1120ssk (2025) p. 6, Attached statements: \"For those informational items that can't be reported as a single dollar amount, the corporation will enter an asterisk in the left column and enter \"STMT\" in the dollar amount entry space\"; p. 9, Box 12: \"Deductions reported in box 12 may be limited.\""
+    why: "The screen heading says \"show an amount or STMT\", but the question asks only whether the box \"show[s] an amount\". A filer whose box 12 holds only \"STMT\" can truthfully answer NO, and the tool then treats the box 12 deductions as zero."
+```

@@ -1,0 +1,16 @@
+lines:
+  - key: "over_5000"
+    status: MATCH
+    reason: "IRS uses the deduction before income limits and after required reductions, and aggregates all similar items across donees, for the more-than-$5,000 threshold."
+  - key: "not_public"
+    status: MATCH
+    reason: "Negating the public-securities input matches the IRS definition of publicly traded securities by exchange, over-the-counter market, or mutual-fund quotations."
+  - key: "no"
+    status: UNCLEAR
+    reason: "The provided IRS text does not mention a 'Year parameter sa.no' or define this helper, so the false value cannot be verified from the text."
+  - key: "section_b"
+    status: MATCH
+    reason: "The helper is true only for a non-publicly-traded item or group over $5,000, which aligns with the Section B appraisal threshold in the IRS text."
+  - key: "allowed"
+    status: MATCH
+    reason: "IRS says to use the contribution deduction before income limits after required reductions; the refusals narrow the line to unsupported special-property and Section B cases."

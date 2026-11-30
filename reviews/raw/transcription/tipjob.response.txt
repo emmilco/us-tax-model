@@ -1,0 +1,39 @@
+```yaml
+lines:
+  - id: tipjob.h_not_qualified
+    printed: "(helper)"
+    label: "Not all of the tips counted from this employer are qualified tips (occupation on the IRS list of occupations that customarily and regularly received tips on or before December 31, 2024; cash tips; paid voluntarily; not subject to negotiation; determined by the customer; not for a service that is a felony or misdemeanor under applicable law)"
+    type: Bool
+    expr:
+      op: test
+      eq: [tipjob.qualified, {const: false}]
+    note: "The instructions say to include only qualified tips: 'Do not include tips received in occupations that are not included on this list in line 4a, 4b, or 4c.' The interface has no input for the qualified part of a mixed amount. When the filer says not all of the tips counted from this employer are qualified, this transcription refuses column (d) rather than guessing that amount or treating it as zero."
+
+  - id: tipjob.col_c
+    printed: "1(c)"
+    label: "Qualified tips reported on Form 4137, column 1(c), for this employer"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: ss.zero
+    refuses: [scope.other_income]
+    note: "Column (c) is the qualified tips the filer reported on Form 4137 for this employer. Form 4137 covers tips not reported to the employer, which are tips not on a Form W-2. This tool does not support them: they are screened out by scope.other_income ('wages or tips not on a Form W-2'), and Schedule SE screens out Form 4137 separately. The closed interface also provides no input for this column. So only the supported case is encoded: no Form 4137 amount for this employer, which is zero (a zero-valued money parameter). The line refuses when the screening input is answered yes."
+
+  - id: tipjob.col_d
+    printed: "1(d)"
+    label: "Enter the greater of column (b) or column (c)"
+    type: NonNegDollars
+    expr:
+      op: larger_of
+      of: [tipjob.amount, tipjob.col_c]
+    refuses: [tipjob.h_not_qualified]
+
+  - id: tipjob.one
+    printed: "(helper)"
+    label: "One employer (this row of the Qualified Tips From More Than One Employer Worksheet)"
+    type: Count
+    expr:
+      op: param
+      ref: person.one
+    note: "The IRS pages do not define this interface. It is read as the count contributed by one worksheet row (one employer, rows A through E), so other forms can count employers. It uses a Count-valued parameter equal to 1 (person.one), because a line expression cannot be a bare constant."
+```

@@ -1,0 +1,198 @@
+```yaml
+lines:
+  - key: "18, 19"
+    status: MATCH
+    reason: "Boxes 18 and 19 are 'More than one activity for at-risk purposes' and 'More than one activity for passive activity purposes'. A checked box means the corporation has more than one activity, and the refusal names that case."
+  - key: "(screen) (k1s.disposed)"
+    status: MATCH
+    reason: "Form 7203 is required for anyone who 'Disposed of stock in an S corporation'. A partial sale needs 'two separate forms' and reporting on Form 8949. The refusal names this case."
+  - key: "1 (k1s.box1_any)"
+    status: MATCH
+    reason: "Box 1 is 'Ordinary business income (loss)'."
+  - key: "2 (k1s.box2_any)"
+    status: MATCH
+    reason: "Box 2 is 'Net rental real estate income (loss)'."
+  - key: "3 (k1s.box3_any)"
+    status: MATCH
+    reason: "Box 3 is 'Other net rental income (loss)'."
+  - key: "4 (k1s.box4_any)"
+    status: MATCH
+    reason: "Box 4 is 'Interest income'."
+  - key: "5a (k1s.box5_any)"
+    status: MATCH
+    reason: "Box 5a is 'Ordinary dividends'."
+  - key: "1 (k1s.box1)"
+    status: MATCH
+    reason: "This asks for the box 1 amount, with a loss entered as a negative number, matching 'Ordinary business income (loss)'."
+  - key: "2 (k1s.box2)"
+    status: MATCH
+    reason: "This asks for the box 2 amount, with a loss entered as a negative number, matching 'Net rental real estate income (loss)'."
+  - key: "3 (k1s.box3)"
+    status: MATCH
+    reason: "This asks for the box 3 amount, with a loss entered as a negative number, matching 'Other net rental income (loss)'."
+  - key: "4 (k1s.box4)"
+    status: MATCH
+    reason: "This asks for the box 4 interest income amount."
+  - key: "5a (k1s.box5a)"
+    status: MATCH
+    reason: "This asks for the box 5a ordinary dividends amount."
+  - key: "5b"
+    status: MATCH
+    reason: "Box 5b is 'Qualified dividends'."
+  - key: "6"
+    status: MATCH
+    reason: "Box 6 is 'Royalties', which are reported 'on Schedule E (Form 1040), line 4'. The refusal names that form and line."
+  - key: "7 (k1s.box7_any)"
+    status: MATCH
+    reason: "Box 7 is 'Net short-term capital gain (loss)'."
+  - key: "8a (k1s.box8_any)"
+    status: MATCH
+    reason: "This asks whether any of boxes 8a, 8b or 8c shows an amount. These boxes are the long-term, collectibles and unrecaptured section 1250 gain items."
+  - key: "9"
+    status: MATCH
+    reason: "Box 9 is 'Net section 1231 gain (loss)', which is reported on Form 4797. The refusal names Form 4797."
+  - key: "10"
+    status: MATCH
+    reason: "Box 10 is 'Other income (loss)'. The refusal covers its items."
+  - key: "11, 12"
+    status: MATCH
+    reason: "Box 11 is 'Section 179 deduction' and box 12 is 'Other deductions'. The refusal names both."
+  - key: "7 (k1s.box7)"
+    status: MATCH
+    reason: "This asks for the box 7 net short-term capital gain or loss, with a loss entered as a negative number."
+  - key: "8a (k1s.box8a)"
+    status: MATCH
+    reason: "This asks for the box 8a net long-term capital gain or loss, with a loss entered as a negative number."
+  - key: "8b"
+    status: MATCH
+    reason: "Box 8b is 'Collectibles (28%) gain (loss)'."
+  - key: "8c"
+    status: MATCH
+    reason: "Box 8c is 'Unrecaptured section 1250 gain'."
+  - key: "(screen) (k1s.box8_stmt)"
+    status: MATCH
+    reason: "The instructions say: 'If it reports the other two types of unrecaptured gain, it will provide an attached statement'. The screen detects that statement and the refusal names the case."
+  - key: "13 O (k1s.box13o_any)"
+    status: MATCH
+    reason: "Box 13 code O is 'Backup withholding'."
+  - key: "13"
+    status: MATCH
+    reason: "This screens for box 13 credits other than code O. The refusal names Form 3800 and Form 8582-CR, the forms those credits require."
+  - key: "14"
+    status: MATCH
+    reason: "Box 14 reads 'Schedule K-3 is attached if checked'. The refusal names the international items."
+  - key: "15"
+    status: MATCH
+    reason: "Box 15 holds alternative minimum tax items, which are used 'to prepare your Form 6251'. The refusal names Form 6251."
+  - key: "16"
+    status: MATCH
+    reason: "Box 16 is 'Items affecting shareholder basis'."
+  - key: "17 (k1s.box17_any)"
+    status: MATCH
+    reason: "Box 17 is 'Other information'."
+  - key: "13 O (k1s.box13o)"
+    status: MATCH
+    reason: "This asks for the code O amount, 'your share of the credit for backup withholding'."
+  - key: "16 A (k1s.box16a_any)"
+    status: MATCH
+    reason: "Box 16 code A is 'Tax-exempt interest income'."
+  - key: "16 B (k1s.box16b_any)"
+    status: MATCH
+    reason: "Box 16 code B is 'Other tax-exempt income'."
+  - key: "16 C (k1s.box16c_any)"
+    status: MATCH
+    reason: "Box 16 code C is 'Nondeductible expenses'."
+  - key: "16 D (k1s.box16d_any)"
+    status: MATCH
+    reason: "Box 16 code D is 'Distributions'."
+  - key: "16 E, F"
+    status: MATCH
+    reason: "Code E is 'Repayment of loans from shareholders' and code F is 'Foreign taxes paid or accrued'. The refusal names both cases."
+  - key: "16 A (k1s.box16a)"
+    status: MATCH
+    reason: "This asks for the box 16 code A tax-exempt interest amount."
+  - key: "16 B (k1s.box16b)"
+    status: MATCH
+    reason: "This asks for the box 16 code B other tax-exempt income amount."
+  - key: "16 C (k1s.box16c)"
+    status: MATCH
+    reason: "This asks for the box 16 code C nondeductible expenses amount."
+  - key: "16 D (k1s.box16d)"
+    status: MATCH
+    reason: "This asks for the box 16 code D distributions amount."
+  - key: "17 V (k1s.box17v_any)"
+    status: MATCH
+    reason: "Box 17 code V is 'Section 199A information'."
+  - key: "17 (k1s.box17_other)"
+    status: MATCH
+    reason: "This screens for box 17 codes other than A, B, V and AC. The refusal names that case."
+  - key: "17 V (k1s.qbi_stmt)"
+    status: MATCH
+    reason: "The code V statement provides 'the information you need to figure your deduction', which includes QBI."
+  - key: "17 V (k1s.v_other)"
+    status: MATCH
+    reason: "Code V can include 'section 199A dividends, and qualified publicly traded partnership (PTP) income'. The refusal names those items."
+  - key: "(screen) (k1s.work)"
+    status: MATCH
+    reason: "The instructions say 'any work that you or your spouse does in connection with an activity held through an S corporation ... is counted toward material participation'."
+  - key: "(screen) (k1s.hours500)"
+    status: MATCH
+    reason: "Test 1 reads: 'You participated in the activity for more than 500 hours during the tax year.' Spouse work is counted."
+  - key: "(screen) (k1s.most_hours)"
+    status: MATCH
+    reason: "Test 3 requires 'more than 100 hours' and participation that 'wasn't less than the participation ... of any other individual (including individuals who weren't owners...)'."
+  - key: "(screen) (k1s.past_years)"
+    status: MATCH
+    reason: "Test 5 is 'any 5 tax years ... during the 10 tax years that immediately precede'. Test 6 is a personal service activity with 'any 3 tax years ... preceding'. The restatement condenses these acceptably."
+  - key: "(screen) (k1s.mp_other)"
+    status: MATCH
+    reason: "This screens for test 2 ('substantially all the participation'), test 4 (significant participation, more than 500 hours) and test 7. The refusal names tests 2, 4 and 7."
+  - key: "(screen) (k1s.active)"
+    status: MATCH
+    reason: "The instructions say active participation includes 'approving new tenants, deciding rental terms, approving capital or repair expenditures'."
+  - key: "(screen) (k1s.tenth)"
+    status: MATCH
+    reason: "The instructions say: 'You aren't considered to actively participate ... if, at any time during the tax year, your interest (including your spouse's interest) ... was less than 10% (by value)'."
+  - key: "(screen) (k1s.prior_any)"
+    status: MATCH
+    reason: "This screens for a prior-year unallowed passive loss shown on the 2024 Form 8582."
+  - key: "(screen) (k1s.basis_carry)"
+    status: MATCH
+    reason: "This screens for 'loss or deduction items disallowed due to basis limitations in prior years' (Form 7203 column (b)). The refusal names the case."
+  - key: "(screen) (k1s.risk_carry)"
+    status: MATCH
+    reason: "The instructions say 'Any loss from a section 465 activity not allowed for this tax year will be treated as a deduction ... in the next tax year'. The refusal names Form 6198."
+  - key: "(c) (k1s.b1_prior)"
+    status: MATCH
+    reason: "Form 8582 instructions: 'You find these amounts in Part VII, column (c), of your 2024 Form 8582.'"
+  - key: "(c) (k1s.b2_prior)"
+    status: MATCH
+    reason: "This asks for the same Part VII, column (c) amount from the 2024 Form 8582, for the box 2 activity."
+  - key: "(c) (k1s.b3_prior)"
+    status: MATCH
+    reason: "This asks for the same Part VII, column (c) amount from the 2024 Form 8582, for the box 3 activity."
+  - key: "(screen) (k1s.not_at_risk)"
+    status: MATCH
+    reason: "The screen tracks the not-at-risk sources: 'nonrecourse indebtedness', 'protected against loss by a guarantee', or indebtedness 'from a person who has an interest in the activity or ... related'. It omits the qualified nonrecourse exception, but that only makes the refusal broader."
+  - key: "(screen) (k1s.trader)"
+    status: MATCH
+    reason: "The text names 'Trading personal property for the account of owners of interests in the activity' as a nonpassive case. The refusal names it."
+  - key: "(screen) (k1s.re_pro)"
+    status: MATCH
+    reason: "The text requires 'More than half of the personal services' and 'more than 750 hours' in real property trades or businesses. The screen only triggers a refusal, so being broader is harmless."
+  - key: "(screen) (k1s.dwelling)"
+    status: MATCH
+    reason: "The text says 'more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value', which the restatement matches."
+  - key: "(screen) (k1s.interest_buy)"
+    status: MATCH
+    reason: "The text covers 'loan proceeds to buy an interest in, or make a contribution to the capital of, an S corporation (debt-financed acquisition)'. The refusal names it."
+  - key: "28 (k)"
+    status: MATCH
+    reason: "'Report box 1 income (loss) from corporate trade or business activities in which you materially participated in column (i) or (k)'. The line takes box 1 income when tests 1, 3, 5 or 6 are met, and the other nonpassive cases are refused."
+  - key: "28 (i)"
+    status: MATCH
+    reason: "This is the materially participated box 1 loss after the basis limit, taken from Form 7203 column (c) ('enter the pro rata amount' when basis is short), for column (i). Debt basis, carryovers and at-risk cases are refused. Rounding the ratio to six places is not addressed in the text."
+  - key: "28 (h)"
+    status: MATCH
+    reason: "The text says 'If income is reported in box 1 [not materially participated] ... report the income in column (h)', and the same for box 2 and box 3 passive income. The line sums those positive amounts."
+```

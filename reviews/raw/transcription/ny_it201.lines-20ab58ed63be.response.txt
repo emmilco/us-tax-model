@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - id: ny_it201.line23
+    printed: "23"
+    label: "Other (Form IT-225, line 9)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses:
+      - ny_it201.ask.it225
+      - ny_it201.ask.nyc_flex
+      - ny_it201.ask.alimony_later
+      - ny_it201.ask.suv_carryover
+      - ny_it201.ask.prior_168k
+      - ny_it201.ask.special_accrual
+    cite: "Form IT-201 (2025) p. 2, line 23; IT-201-I (2025) p. 8, Line 23: Other additions ('Enter on line 23 the amount from Form IT-225, line 9'); IT-225-I (2025) pp. 7, 10-12 (A-101, A-115, A-119, A-208, A-209)"
+    note: >-
+      Line 23 is the total of the additions on Form IT-225, line 9. That form is not in this
+      slice, and the closed interface supplies no input for its amounts. I therefore encode only
+      the case the tool computes, where no IT-225 addition applies, so the line is 0. The tool
+      refuses the line when any screening question shows an IT-225 addition, as follows:
+      ask.it225 covers the general case; nyc_flex is A-101; alimony_later is A-119 (alimony
+      received); suv_carryover is A-208; prior_168k is A-209; special_accrual is A-115. It is
+      open whether alimony_later and prior_168k always give an addition rather than only a
+      subtraction. I chose to refuse on them for both line 23 and line 31.
+  - id: ny_it201.line31
+    printed: "31"
+    label: "Other (Form IT-225, line 18)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses:
+      - ny_it201.ask.it225
+      - ny_it201.ask.alimony_later
+      - ny_it201.ask.prior_168k
+      - ny_it201.ask.special_accrual
+      - ny_it201.ask.railroad_uc
+    cite: "Form IT-201 (2025) p. 2, line 31; IT-201-I (2025) p. 10, Line 31: Other subtractions ('Enter on line 31 the amount from Form IT-225, line 18'); IT-225-I (2025) pp. 17-21 (S-122, S-129, S-136, S-213, S-214)"
+    note: >-
+      Line 31 is the total of the subtractions on Form IT-225, line 18. That form is not in this
+      slice, and the closed interface supplies no input for its amounts. I therefore encode only
+      the case where no IT-225 subtraction applies, so the line is 0. The tool refuses the line
+      when any screening question shows an IT-225 subtraction, as follows: ask.it225 covers the
+      general case; alimony_later is S-136 (alimony paid); prior_168k is S-213 and S-214;
+      special_accrual is S-129; railroad_uc is S-122 (Railroad Unemployment Insurance Act
+      benefits).
+```

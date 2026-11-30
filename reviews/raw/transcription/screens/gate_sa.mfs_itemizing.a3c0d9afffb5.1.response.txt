@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married filer who is 'considered unmarried' files as head of household and itemizes, while the spouse files a separate return, and the two paid itemized expenses (such as medical bills from a joint checking account) jointly; the computed condition is false because the filing status is not married filing separately."
+    irs_text: "i1040sca p. 1: \"If you and your spouse paid expenses jointly and are filing separate returns for 2025, see Pub. 504 to figure the portion of joint expenses that you can claim as itemized deductions.\" p504 p. 5: \"You can claim the standard deduction even if your spouse files a separate return and itemizes deductions.\""
+    why: "The Schedule A instruction applies to any spouses who paid expenses jointly and file separate returns, not only to married filing separately status. A married head-of-household filer still has a spouse filing a separate return, so the joint-expense allocation can apply to them, but the gate never asks."
+  - kind: "UNCLEAR"
+    situation: "An MFS itemizer lives in a community property state, where Pub. 504 Table 1 does not apply, yet the gated question asks only about a joint account or a joint state return."
+    irs_text: "p504 p. 5, Table 1: \"Caution: If you live in a community property state, these rules don't apply. See Community Property.\""
+    why: "Community-property spouses split income and paid expenses under different rules. A filer whose deductions were paid from community funds held in an individual account could truthfully answer no, even though the amounts must be allocated."
+  - kind: "WIDE"
+    situation: "A married filing separately filer who itemizes and paid everything from their own funds, with separate state returns, is still asked the question."
+    irs_text: "p504 p. 5, Table 1: \"file a separate state income tax return | the state income tax you alone paid during the year.\""
+    why: "That filer deducts only what they alone paid, so the gated line has no effect. The only cost is one extra question, which is acceptable by design."
+```

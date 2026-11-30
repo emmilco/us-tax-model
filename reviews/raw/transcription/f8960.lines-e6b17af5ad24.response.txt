@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - id: f8960.line5b
+    printed: "5b"
+    label: "Net gain or loss from disposition of property that is not subject to net investment income tax (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [f8960.unsupported, f8960.prior_2i]
+    cite: "Form 8960 (2025) line 5b; i8960 (2025) p. 9, Line 5b; p. 10, Lines 5a-5d Net Gains and Losses Worksheet, lines 2(a)-2(j)"
+    note: >-
+      Line 5b is the total of worksheet line 2(j), the sum of lines 2(a) through 2(i).
+      This slice computes line 5b only where every one of those entries is zero.
+
+      Lines 2(a)-2(g) are excluded or other gains and losses: non-section 1411 trade or
+      business property, a former passive activity, installment gains, NUA, QEF, and other
+      excluded gains or losses. These are the disposition adjustments, NUA and CFC/PFIC items
+      that f8960.unsupported screens out, so the line refuses on it.
+
+      Line 2(h) enters last year's line 2(i) as a positive number. It is screened by
+      f8960.prior_2i.
+
+      Line 2(i) enters a negative amount only if the sum of lines 2(a)-2(h) and worksheet
+      line 3(d), column (A), is greater than zero. The page holding line 3(d) is not in the
+      supplied text. It reads as the line 5c partnership/S corporation adjustment, which
+      f8960.unsupported also screens. With lines 2(a)-2(h) zero, I read line 2(i) as -0- in
+      this slice, so line 5b is zero.
+
+      There is no general zero-money parameter, so the zero-valued NonNegDollars parameter
+      sales.zero supplies the 0.
+```

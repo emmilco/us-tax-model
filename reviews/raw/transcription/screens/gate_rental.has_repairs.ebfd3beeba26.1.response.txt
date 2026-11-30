@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only rental costs this year were routine maintenance, such as painting a room or cleaning gutters, could truthfully answer no to a question that says only 'Repairs', so the maintenance deduction is dropped."
+    irs_text: "i1040se p. 7, Line 14: \"You can deduct the amounts paid for repairs and maintenance. ... Repairs and maintenance costs are those costs that keep the property in an ordinarily efficient operating condition. Examples are fixing a broken lock or painting a room.\""
+    why: "Line 14 covers both repairs and maintenance, but the gate names only repairs. A filer who thinks of painting or upkeep as maintenance rather than repair would answer no and line 14 would be set to zero. The gated amount question ('Repairs (not improvements)') also leaves out maintenance."
+  - kind: "WIDE"
+    situation: "A filer who paid only for improvements, such as replacing an entire HVAC system, might answer yes to the bare 'Repairs' gate even though line 14 gets no amount."
+    irs_text: "i1040se p. 7, Line 14: \"However, you cannot deduct the cost of improvements. ... Examples of improvements are adding substantial insulation or replacing an entire HVAC system.\""
+    why: "The gate does not exclude improvements, so it can be answered yes when line 14 is zero. The help text on the gated question limits the cost of this to extra questions."
+```

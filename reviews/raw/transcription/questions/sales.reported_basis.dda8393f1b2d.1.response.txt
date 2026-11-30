@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer sells employee stock-option or RSU shares, and the broker's year-end package shows two figures: the box 1e cost basis that was reported to the IRS, and a separate supplemental 'adjusted cost basis' that includes the compensation income."
+    source_text: "i8949 p. 7: \"For covered securities, enter the basis shown on Form 1099-B or Form 1099-DA (or substitute statement) in column (e)\"; p. 8: \"the basis shown in box 1e on Form 1099-B or box 1g on Form 1099-DA is incorrect ... enter the basis shown on Form 1099-B or Form 1099-DA (or substitute statement) in column (e), even though that basis is incorrect\"; p. 11 worksheet line 1: \"Enter the cost or other basis shown on Form 1099-B or Form 1099-DA\""
+    why: "The question asks only for the 'Basis shown on broker report' and does not name box 1e of Form 1099-B or box 1g of Form 1099-DA. A filer could reasonably enter the broker's supplemental adjusted basis instead of the box 1e figure. That would put a non-reported basis in column (e) and shrink or erase the code B difference the lines need."
+    bound: ""
+```

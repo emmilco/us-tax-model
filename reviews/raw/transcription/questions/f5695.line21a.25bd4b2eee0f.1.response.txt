@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer installed a heat pump in 2025 in a home they lived in during 2025, then sold it or moved out before filing in 2026, and truthfully answers No because they no longer use it as a residence."
+    source_text: "i5695 p. 3, Section B: \"costs of new qualified energy property that is installed on or in connection with a home that you used during 2025 located in the United States\""
+    why: "The question asks about a home \"that you use as a residence\" in the present tense and never names 2025. A filer who no longer lives in the home can read it as excluding that home, which drops costs that qualify under the instructions' \"used during 2025\" test."
+    bound: ""
+```

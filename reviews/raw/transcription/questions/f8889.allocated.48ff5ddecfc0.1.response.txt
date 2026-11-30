@@ -1,0 +1,12 @@
+verdict: "WRONG_FIGURE"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "A spouse with family HDHP coverage also had Archer MSA contributions on line 4 (say $1,000), so the Step 1 limit to be divided is line 3 less line 4 ($7,550), not the $8,550 family amount the help describes."
+    source_text: "i8889 (2025) p. 7, Line 6: \"divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation\"; Step 1: \"Refigure the contribution limit that would have been entered on line 5 ... When refiguring line 5, use the same amount you previously entered on line 4.\""
+    why: "The help defines the shared limit as \"the family amount for the months both of you are treated as having family coverage ($8,550 for a full year)\", which is the line 3 figure before the line 4 reduction. A filer splitting that amount reports a share of a larger figure than the line 5 / Step 1 amount the line needs, and so overstates line 6."
+    bound: ""
+  - kind: "TYPE"
+    situation: "A filer enters an agreed share larger than the Step 1 limit (for example $9,000, or more than the prorated amount for a part-year of family coverage) and the unbounded dollar field accepts it."
+    source_text: "i8889 (2025) p. 7, Line 6, Step 3: \"Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1.\""
+    why: "The filer's part is Step 1 less the spouse's part (which can be as low as nothing), so it cannot exceed the Step 1 amount. The accepted answer has no upper bound, although the help itself says the two parts together may not be more than the shared limit."
+    bound: "0 up to the Step 1 refigured limit (line 5 for the family-coverage months; at most $8,550 for 2025, less any line 4 amount)"

@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 13 shows a code other than AE (for example code J, section 59(e)(2) expenditures, or code A charitable contributions) with an asterisk and \"STMT\" in the dollar column instead of a number, and the amounts are on the attached statement."
+    irs_text: "i1065sk1 (2025) p. 14: \"For those informational items that can't be reported as a single dollar amount, the partnership will enter an asterisk (*) in the left column and enter \"STMT\" in the dollar amount entry space\"; p. 18: \"Codes A through G. The partnership will give you a statement that shows charitable contributions\""
+    why: "The question asks only whether box 13 \"show[s] an amount\", unlike the screen heading's \"an amount or STMT\". A filer whose box 13 shows only a code and STMT could truthfully answer NO, and the tool would then treat the box 13 deductions as zero."
+```

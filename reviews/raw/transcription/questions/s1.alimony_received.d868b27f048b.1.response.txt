@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Under the filer's pre-2019 decree, the payer must keep paying the filer or the filer's estate $20,000 a year even after the filer dies. The filer reads 'alimony or separate maintenance you received', finds nothing on the exclusion list that applies, and includes the $20,000."
+    source_text: "p504 p. 15: \"If any part of payments you make must continue to be made for any period after your spouse's death, that part of your payments isn't alimony whether made before or after the death.\" Also p. 15, Substitute payments: \"the otherwise qualifying payments aren't alimony\""
+    why: "The question's 'Do not include' list leaves out the rule that payments continuing after the recipient's death aren't alimony, and also leaves out substitute payments. So the filer includes amounts that line 2a must not have. The later screen named on the helper covers only multiple agreements, recapture and child support, not this rule."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "The instrument requires the payer to pay all the mortgage on a home the payer and the filer own together. The filer can't tell whether to include all of it, none of it (as 'payments to keep up ... the payer's property'), or half."
+    source_text: "p504 p. 14, Table 4: mortgage payments on a jointly owned home → \"half of the total payments\" are alimony; real estate taxes held as tenants by the entirety or in joint tenancy → \"none of the payments\""
+    why: "The question lists third-party payments for 'rent, utilities' and excludes upkeep of 'the payer's property', but doesn't cover jointly owned homes. Reasonable readers would enter different amounts when the text calls for exactly half, or none."
+    bound: ""

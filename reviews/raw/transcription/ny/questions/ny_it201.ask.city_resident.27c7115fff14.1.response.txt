@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who lived outside New York City for all of 2025 (for example in Albany or Buffalo) truthfully answers no, and the gate treats them as a part-year New York City resident."
+    source_text: "ny_it201i p. 14, Line 50: \"If you were a New York City resident for only part of 2025, complete Form IT-360.1\"; ny_it201i p. 31: \"You are a New York State nonresident if you were not a resident of New York State for any part of the year\" (with New York City substituted)"
+    why: "The gate sets part_year_city = (answer = false), and the question \"Were you ... a New York City resident ... for all of 2025\" gets the same no from full-year nonresidents of the City. Those filers owe no City resident tax and do not file Form IT-360.1, but the gate counts them as part-year City residents."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "On a joint return where only one spouse was a full-year New York City resident, the filer cannot tell whether to answer yes or no to \"you (and your spouse, on a joint return)\"."
+    source_text: "ny_it201i p. 14, Joint returns: \"If you are married and filing a joint New York State return and only one of you was a resident of New York City for all of 2025, calculate on a separate sheet the New York City resident tax ... The spouse that was a part-year New York City resident in 2025 should: 1. Calculate their part-year New York City resident tax on Form IT-360.1\""
+    why: "Some filers will read the parenthetical as asking about either spouse and others as asking about both, which gives different answers. The text also treats this mixed case on its own terms (a separate-sheet calculation, with Form IT-360.1 only when the other spouse was a part-year resident), and neither yes nor no matches that treatment."
+    bound: ""
+```

@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "3"
+    who: "A filer whose spouse is an active-duty service member who deserted or was imprisoned in 2025, or who is filing separately. The filer never served, files single, head of household, or married filing separately, and paid the unreimbursed costs of a 2025 move made under the member's permanent-change-of-station orders, for example a move to the member's place of enlistment or home of record."
+    why_no: "The gate counts the spouse only 'on a joint return', and its help extends that only to 'a spouse who has died'. A filer on a non-joint return who did not serve answers no truthfully."
+    line: "scope.military_move_if_armed_forces"
+    irs_text: "i1040gi p. 93, Line 14: 'You can deduct moving expenses if you are a member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station. Use Tax Topic 455 or see Form 3903.' The Form 3903 rules referenced there extend the deduction to the spouse and dependents of a member who deserts, is imprisoned, or dies."
+    severity: "medium"
+    fix: "Ask a separate, ungated question about moves: 'In 2025, did you move under U.S. military orders, your own or a spouse's or parent's (including a spouse who died, deserted, or is imprisoned), or pay storage fees while you or a family member were posted outside the U.S.?' Alternatively, broaden the gate to 'you, your spouse (on any filing status), or a family member whose military orders moved you'."
+  - kind: "UNCLEAR"
+    pattern: "6"
+    who: "A commissioned officer of the U.S. Public Health Service or NOAA Corps who made a 2025 permanent-change-of-station move under orders, or paid storage while posted abroad."
+    why_no: "The gate lists 'armed forces, Coast Guard, reserves or National Guard'. A uniformed-services officer outside that list may read it as complete and answer no."
+    line: "scope.military_move_if_armed_forces"
+    irs_text: "i1040gi p. 93, Line 14: 'You can deduct moving expenses if you are a member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station.'"
+    severity: "low"
+    fix: "Add help naming who counts as a member of the Armed Forces for the moving deduction, and saying whether PHS or NOAA Corps officers should answer yes, so the tool can classify them after a broad yes."
+```

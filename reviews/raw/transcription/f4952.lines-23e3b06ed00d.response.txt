@@ -1,0 +1,79 @@
+```yaml
+lines:
+  - id: f4952.h_zero
+    printed: "(helper)"
+    label: "Zero (used when no amount applies)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f4952.line1_if_interest
+    printed: "1"
+    label: "Investment interest expense paid or accrued in 2025 (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f4952.has_interest, {const: true}]}
+          then: f4952.line1
+        - guard: {op: test, eq: [f4952.has_interest, {const: false}]}
+          then: f4952.h_zero
+    refuses: [f4952.unsupported]
+    note: "Line 1 excludes interest allocable to a passive activity or to tax-exempt income, and the line 8 instructions route interest attributable to royalties, a trade or business, or an at-risk activity elsewhere. This tool does not compute those cases, so the line refuses when f4952.unsupported is true. When the filer says there is no investment interest, line 1 is 0."
+
+  - id: f4952.line2
+    printed: "2"
+    label: "Disallowed investment interest expense from 2024 Form 4952, line 7"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f4952.carryover, {const: true}]}
+          then: f4952.prior_7
+        - guard: {op: test, eq: [f4952.carryover, {const: false}]}
+          then: f4952.h_zero
+    refuses: [f4952.unsupported]
+
+  - id: f4952.line3
+    printed: "3"
+    label: "Total investment interest expense. Add lines 1 and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [f4952.line1_if_interest, f4952.line2]}
+
+  - id: f4952.line8
+    printed: "8"
+    label: "Investment interest expense deduction. Enter the smaller of line 3 or line 6. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f4952.line3, f4952.line6]}
+    refuses: [f4952.unsupported]
+    note: "The line 8 instructions send any part attributable to royalties (Schedule E), to a non-passive trade or business, or to an at-risk activity (Form 6198) somewhere other than Schedule A, line 9. Those cases are screened out by f4952.unsupported, so the whole of line 8 is the Schedule A, line 9 amount."
+
+  - id: f4952.h_income_exceeds_interest
+    printed: "(helper)"
+    label: "Investment income from interest and ordinary dividends minus any qualified dividends is more than your investment interest expense"
+    type: Bool
+    expr: {op: test, gt: [f4952.line4c, f4952.line1_if_interest]}
+    note: "The exception compares interest and ordinary dividends minus qualified dividends with investment interest expense. With other investment income screened out (f4952.unsupported), line 4c (line 4a minus line 4b) is that amount. 'Investment interest expense' is read as the 2025 amount on line 1; the carryover is tested separately by the third condition."
+
+  - id: f4952.h_exception
+    printed: "(helper)"
+    label: "Exception: you don't have to file Form 4952 if all of the following apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.h_income_exceeds_interest, {const: true}]}
+        - {op: test, eq: [f4952.line5, {const: 0}]}
+        - {op: test, eq: [f4952.carryover, {const: false}]}
+    note: "'You don't have any other deductible investment expenses' is read as line 5 being zero. 'No carryover of disallowed investment interest expense from 2024' is read from f4952.carryover."
+
+  - id: f4952.required
+    printed: "(helper)"
+    label: "You must file Form 4952 to claim a deduction for your investment interest expense (unless the exception applies)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.has_interest, {const: true}]}
+        - {op: test, not: {op: test, eq: [f4952.h_exception, {const: true}]}}
+    note: "Who Must File requires the form to claim the deduction and lists three exception conditions. The text does not say whether making a line 4g election (f4952.line4g more than 0) by itself requires the form. Only the stated exception is encoded, so a filer meeting the exception is not required to file even if line 4g is entered."
+```

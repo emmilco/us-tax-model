@@ -1,0 +1,14 @@
+```yaml
+lines:
+  - id: f4952.line4a
+    printed: "4a"
+    label: "Gross income from property held for investment (excluding any net gain from the disposition of property held for investment)"
+    type: Dollars
+    expr:
+      op: sum
+      of:
+        - f1040.line2b
+        - f1040.line3b
+    refuses: [f4952.unsupported]
+    note: "Open point: the line 4a instructions count interest, ordinary dividends (except Alaska Permanent Fund dividends), annuities, royalties, Schedule K-1 investment income, estate or trust net investment income, net passive income from a publicly traded partnership, and a child's income reported on Form 8814. Reading chosen: in this tool's scope, line 4a is the taxable interest on Form 1040 line 2b plus the ordinary dividends on Form 1040 line 3b. Alaska Permanent Fund dividends are not on line 3b, so they are already left out. Annuities, royalties, Schedule K-1 investment income and other investment income are refused through f4952.unsupported. A child's income reported on Form 8814 is refused elsewhere (scope.f8814). The supplied interface has no input for interest on line 2b that is not from property held for investment, so all of line 2b is counted. Net gain from dispositions is left out here because the instructions put it on line 4d."
+```

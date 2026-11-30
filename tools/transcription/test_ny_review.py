@@ -77,7 +77,7 @@ class NewYorkMode(unittest.TestCase):
         want = [ROOT / "sources/ny" / y, ROOT / "forms/ny" / y, ROOT / "reviews/ny" / y / "transcription",
                 ROOT / "rendered/ny" / y, ROOT / "reviews/ny" / y / "render", ROOT / "reviews/ny" / y / "classm",
                 ROOT / "fixtures/ny" / y / "classm.json", ROOT / "reviews/ny" / y / "completeness",
-                ROOT / "reviews/ny" / y / "screens", ROOT / ".transcription/ny/screens", ROOT / "reviews/ny" / y]
+                ROOT / "reviews/ny" / y / "screens", ROOT / "reviews/raw/transcription/ny/screens", ROOT / "reviews/ny" / y]
         self.assertEqual(got, [str(p) for p in want])
 
     def test_documents_read_across_both_trees(self):

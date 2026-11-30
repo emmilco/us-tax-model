@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer bought or prepared a property in 2025 and paid repairs, cleaning, advertising, insurance, interest or taxes on it in 2025, but did not offer it for rent until 2026, so a truthful answer to 'Was it first offered for rent in 2025' is no."
+    source_text: "p527 p. 5: \"You can deduct your ordinary and necessary expenses for managing, conserving, or maintaining rental property from the time you make it available for rent.\""
+    why: "The 2025 costs were all paid before the property was made available for rent, which is the situation the refusal covers ('Costs paid before a property is first offered for rent are not rental expenses'). Because the question requires the first offer to fall in 2025, the No lets these costs flow into line 21 as current rental expenses."
+    bound: ""
+```

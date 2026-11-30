@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid in 2025 a value-based yearly personal property tax that was assessed in 2026."
+    irs_text: "Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025." (i1040sca p. 7)
+    why: "The gate asks only whether the filer paid the tax in 2025, so it can be true even though the IRS text gives line 5c no amount because the tax was not assessed before 2026."
+  - kind: "WIDE"
+    situation: "A filer paid a U.S. territory personal property tax based on value that is allocable to excluded income."
+    irs_text: "don't include any U.S. territory taxes you paid that are allocable to excluded income" (i1040sca p. 3)
+    why: "The gate help says a U.S. territory's tax counts, so a filer could answer yes even though the cited text excludes the portion allocable to excluded income."

@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only service was in 2022–2024, with no 2025 military move, no 2025 reserve travel and no 2025 reservist repayment, answers yes and is asked all three gated questions."
+    irs_text: "i1040gi p. 93, Line 14: \"You can deduct moving expenses if you are a member of the Armed Forces on active duty and due to a military order you move because of a permanent change of station\"; Line 12: \"National Guard and reserve members who traveled more than 100 miles from home\""
+    why: "Moving and reservist travel deductions need 2025 service, so earlier-only service makes the gate wider than needed. The 2022 start does reach every reservist repayment still possible in 2025, so this costs only extra questions."
+```

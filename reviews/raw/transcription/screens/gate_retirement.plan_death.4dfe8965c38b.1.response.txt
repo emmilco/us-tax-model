@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A nonspouse or spouse beneficiary receives a code 4 plan distribution and rolls none of it into another retirement account, yet is still asked whether the money was inherited from someone other than a spouse."
+    irs_text: "p575 p. 24: \"Rollovers by nonspouse beneficiary... The distribution must be a direct trustee-to-trustee transfer to your traditional or Roth IRA that was set up to receive the distribution.\""
+    why: "The line's description says it applies only when part of the payment went into another retirement account, but the gate checks only for a code 4 non-IRA plan payment. The question is asked even when no rollover happened, which costs only an extra question."
+  - kind: "WIDE"
+    situation: "A beneficiary whose code 4 plan payment is fully taxable (the decedent had no cost in the plan) is still asked the before-retirement, guaranteed-payment, shared-pension and death-exclusion questions."
+    irs_text: "i1040gi p. 28: \"Your payments are fully taxable if (a) you didn't contribute to the cost (see Cost, later) of your pension or annuity, or (b) you got your entire cost back tax free before 2025.\""
+    why: "These questions matter only for figuring a partially taxable amount under the Simplified Method or General Rule. The gate does not require cost in the plan, so it holds in some cases where these lines have no effect."
+```

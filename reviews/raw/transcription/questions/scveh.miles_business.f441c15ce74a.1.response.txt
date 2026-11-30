@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer drives this vehicle in more than one trade or business, for example two Schedule C businesses, or this business plus other work, and answers with only the miles for this business."
+    source_text: "i4562 p. 14, Column (c): \"dividing the number of miles the vehicle is driven for trade or business purposes or for the production of income during the year (not to include any commuting mileage) by the total number of miles the vehicle is driven for all purposes\""
+    why: "Line scveh.bm_c feeds the column (c) business/investment-use percentage, which counts all trade-or-business miles. The question limits the answer to \"this business\", so the percentage comes out too low and can wrongly fail the more-than-50% test that routes the vehicle to line 26 rather than line 27. This also understates the business-use limits in worksheet lines 9 and 13."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The filer also drives this vehicle for the production of income, such as trips to manage investments, and leaves those miles out because they are not driven \"for this business\"."
+    source_text: "i4562 p. 14, Column (c): \"driven for trade or business purposes or for the production of income during the year\"; p946 Depreciation Worksheet line 13: \"This is your business/investment cost\""
+    why: "Column (c) and the Pub. 946 worksheet's business/investment cost include investment-use miles, but the question asks only for miles for this business. The business/investment-use percentage that feeds lines 9 and 13 is therefore understated."
+    bound: ""
+```

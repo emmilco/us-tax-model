@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer earned a low-income housing or rehabilitation credit for this rental in an earlier year and carries the unused part forward to the 2025 return on Form 3800, with no new credit arising in 2025."
+    source_text: "i1040gi 2025 p. 116, Line 6a: \"The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property. See Form 3800 or Pub. 334.\""
+    why: "\"Claim a business tax credit for 2025\" can mean a credit earned in 2025, so this filer could truthfully answer No. It can also mean a credit claimed on the 2025 return, which includes carryforwards; these go on Form 3800 and Schedule 3 line 6a, so the gate needs a Yes."
+    bound: ""
+```

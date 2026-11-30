@@ -1,0 +1,63 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "Line 1a is 'enter the amount from Part IV, column (a)'. The Part IV column (a) total is current-year net income of the actively participated activities, which is what the restatement uses."
+  - key: "1b"
+    status: MATCH
+    reason: "Line 1b enters the Part IV column (b) total in parentheses, as a loss. The restatement enters that total as a negative amount (zero minus the total)."
+  - key: "1c"
+    status: MATCH
+    reason: "Line 1c enters the Part IV column (c) total (prior-year unallowed losses) in parentheses. The restatement enters it as a negative amount, consistent with the form."
+  - key: "1d"
+    status: MATCH
+    reason: "'Combine lines 1a, 1b, and 1c': the restatement adds the three signed amounts."
+  - key: "2a"
+    status: MATCH
+    reason: "Line 2a is 'enter the amount from Part V, column (a)'. The restatement uses the Part V column (a) total."
+  - key: "2b"
+    status: MATCH
+    reason: "Line 2b enters the Part V column (b) total in parentheses. The restatement enters it as a negative amount."
+  - key: "2c"
+    status: MATCH
+    reason: "Line 2c enters the Part V column (c) total in parentheses. The restatement enters it as a negative amount."
+  - key: "2d"
+    status: MATCH
+    reason: "'Combine lines 2a, 2b, and 2c': the restatement adds the three signed amounts."
+  - key: "3"
+    status: MATCH
+    reason: "'Combine lines 1d and 2d': the restatement adds them. Prior-year unallowed CRD is not modeled; no input in the program can carry it, so this is outside the supported cases rather than a different computation."
+  - key: "4"
+    status: MISMATCH
+    reason: "The form says 'If your filing status is married filing separately and you lived with your spouse at any time during the year, do not complete Part II. Instead, go to line 10.' The restatement's gate (line 3 and line 1d both losses) has no such exclusion and no refusal names this case, so a married-filing-separately filer who lived with the spouse would get a nonzero line 4."
+  - key: "5"
+    status: MATCH
+    reason: "The form says 'Enter $150,000.' The instructions say married filing separately filers who lived apart all year enter $75,000; the restatement uses $75,000 for married filing separately and $150,000 for every other status. The lived-with-spouse case is flagged under line 4."
+  - key: "6"
+    status: MISMATCH
+    reason: "The instructions say not to take into account 'Deductible contributions to traditional individual retirement accounts (IRAs) and section 501(c)(18) pension plans'. The restatement subtracts all of Schedule 1 line 25, which includes line 24f ('Contributions to section 501(c)(18)(D) pension plans'), so those contributions still reduce modified adjusted gross income."
+  - key: "7"
+    status: MATCH
+    reason: "'Subtract line 6 from line 5.' The restatement floors the result at zero, consistent with the note to enter -0- on line 9 when line 6 is greater than or equal to line 5."
+  - key: "8"
+    status: MATCH
+    reason: "'Multiply line 7 by 50% (0.50). Do not enter more than $25,000', with $12,500 for married filing separately filers. The restatement applies exactly these caps."
+  - key: "9"
+    status: MATCH
+    reason: "'Enter the smaller of line 4 or line 8.' The CRD worksheet case is not modeled."
+  - key: "10"
+    status: MATCH
+    reason: "'Add the income, if any, on lines 1a and 2a': the restatement adds the two lines."
+  - key: "11"
+    status: MATCH
+    reason: "'Add lines 9 and 10': the restatement adds the two lines."
+  - key: "VI (a) total"
+    status: MATCH
+    reason: "Part VI column (a) is 'the overall loss from column (e) of Part IV for each activity'. The restatement sums column (e) for each actively participated rental and uses zero for the others."
+  - key: "VII (a) total"
+    status: MATCH
+    reason: "Part VII column (a) takes the Part VI column (d) amounts (column (a) minus column (c)) plus the Part V column (e) losses. The restatement's per-rental amount, column (e) less the Part VI special allowance (zero for Part V activities), reproduces this."
+  - key: "VII worksheet C"
+    status: MATCH
+    reason: "The Part VII column (c) computation is: A, Part I line 3 entered as a positive amount; B, Part II line 9; C, subtract B from A. The restatement computes the line 3 loss as a positive amount minus line 9, floored at zero."
+```

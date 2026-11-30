@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has $40,000 of net self-employment earnings allocated to Zone 1 (NYC) and $40,000 allocated to Zone 2 (e.g., Nassau). The combined $80,000 leads them to answer YES, but neither zone exceeds $50,000, so MCTMT does not apply and the tool's $0 on lines 54a/54b is correct."
+    irs_text: "If an individual's net earnings from self-employment allocated to either zone exceed $50,000 for the tax year, then you are subject to the MCTMT. (ny_it201i p. 15); Only enter an amount on line 54a if your net earnings from self-employment allocated to Zone 1 exceed $50,000 (ny_it201i p. 15)"
+    why: "The question asks about earnings from 'New York City or the nearby counties' taken together, and the help says the $50,000 is counted for each person but not for each zone. A filer under the threshold in both zones is pushed to YES and refused."
+  - kind: "UNCLEAR"
+    situation: "A sole proprietor has more than $50,000 of gross receipts from NYC customers but net earnings from self-employment of $50,000 or less. They could read 'self-employment earnings' as gross business income and answer YES."
+    irs_text: "To calculate your MCTMT net earnings base you must multiply your net earnings from self-employment from each source by the specific zone's allocation percentage for each source (ny_it201i p. 15)"
+    why: "The question says 'self-employment earnings' rather than 'net earnings from self-employment'. A filer could reasonably read this as either gross receipts or net profit, and only net earnings determine the threshold."
+  - kind: "UNCLEAR"
+    situation: "A self-employed individual or partner runs a business operating both inside and outside the MCTD. They cannot tell whether the amount that 'came from business done in' NYC or the counties means total earnings or earnings after applying the zone allocation percentage."
+    irs_text: "Zone 1- Enter the amount of net earnings from self-employment allocated to Zone 1 for the tax year on line 54a. (ny_it201i p. 15); You must calculate your MCTMT net earnings base separately for each source of self-employment income that has business activity in one or both zones. (ny_it201i p. 15)"
+    why: "The threshold applies to earnings allocated to each zone by the allocation percentage. The question's informal 'came from business done in' wording lets a filer answer either way when the business is only partly within the district."
+```

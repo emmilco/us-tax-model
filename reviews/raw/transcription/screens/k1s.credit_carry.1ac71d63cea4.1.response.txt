@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A credit from this corporation went unused on an earlier return because of a limit other than the passive activity rules, such as the general business credit tax-liability limit on Form 3800, and carries forward to this year. The filer truthfully answers NO because the passive rules did not hold it back, so the tool ignores the carryforward."
+    irs_text: "i1120ssk (2025) p. 6: \"If you have losses, deductions, or credits from a prior year that weren't deductible or usable because of certain limitations, such as the basis limitations or the at-risk limitations, take them into account in determining your income, loss, or credits for this year\""
+    why: "The cited text covers prior-year credits that were unusable under any limitation. The question asks only about the passive activity rules and Form 8582-CR."
+  - kind: "NARROW"
+    situation: "On a joint return, the spouse's passive credit from this corporation was held back on the spouse's own earlier separate return, or on a return filed before the marriage. The filer answers NO thinking of their own earlier returns, and the tool ignores the carryforward."
+    irs_text: "i1120ssk (2025) p. 6: \"If you have losses, deductions, or credits from a prior year that weren't deductible or usable ... take them into account in determining your income, loss, or credits for this year\""
+    why: "The question asks only whether a credit was held back \"on an earlier return\" and never mentions the spouse. Its help points to \"Your 2024 Form 8582-CR\", which would not show a carryforward from the spouse's separate return."
+  - kind: "WIDE"
+    situation: "A passive credit from this corporation was held back in an earlier year but was fully allowed in a later year before 2025, so nothing carries into this year. Because the wording is past tense, the filer must still answer YES and the tool refuses a return it could compute correctly."
+    irs_text: "Question: \"Was a credit from this corporation held back on an earlier return by the passive activity rules (Form 8582-CR)?\"; i1120ssk (2025) p. 6: \"credits from a prior year that weren't deductible or usable ... take them into account ... for this year\""
+    why: "Only a credit still unallowed at the start of this year matters. The question asks whether a credit was ever held back, which includes credits already used up."
+  - kind: "UNCLEAR"
+    situation: "A filer whose passive credit was held back before 2024, and who does not have, or did not file, a 2024 Form 8582-CR, could read the help as saying the box applies only when a 2024 form shows a carryover."
+    irs_text: "Help: \"Your 2024 Form 8582-CR shows it.\"; i1120ssk (2025) p. 6: \"credits from a prior year that weren't deductible or usable\""
+    why: "The question says \"an earlier return\", but the help ties the answer to the 2024 form. A filer could therefore read the scope as any earlier year or as 2024 only."
+```

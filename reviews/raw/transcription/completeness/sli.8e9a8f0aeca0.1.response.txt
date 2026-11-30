@@ -1,0 +1,25 @@
+```yaml
+claims:
+  - item: "sli.unqualified_any"
+    sentences:
+      - quote: "3. Any person you could have claimed as a dependent for the year the loan was taken out except that: a. The person filed a joint return; b. The person had gross income that was equal to or more than the exemption amount for that year or $5,200 for 2025; or c. You, or your spouse if filing jointly, could be claimed as a dependent on someone else’s return."
+        page: "i1040gi p. 99"
+    why_uncovered: "The question tells the filer to exclude a loan taken out for 'someone who was not you, your spouse or your dependent at the time'. It does not say that a loan also qualifies for someone the filer could have claimed except for a joint return, the gross income test, or the filer being a dependent. A filer with such a loan would answer that it was for a non-dependent and wrongly exclude qualifying interest."
+    effect: "amount"
+  - item: "sli.not_counted"
+    sentences:
+      - quote: "You can’t deduct as interest on a student loan any amount that is an allowable deduction under any other provision of the tax law (for example, home mortgage interest)."
+        page: "p970 p. 33"
+      - quote: "Don’t include this amount in figuring any other deduction on your return (such as on Schedule A, C, E, etc.)"
+        page: "i1040gi p. 99"
+    why_uncovered: "The interest that is not counted is limited to interest on non-qualified loans, interest the filer was not obligated to pay, and interest paid through assistance programs or QTP earnings. No question asks whether any of the interest is deductible elsewhere, such as home mortgage interest on Schedule A or business interest on Schedule C or E. Such interest is therefore not removed and could be deducted twice."
+    effect: "amount"
+  - item: "sli.interest"
+    sentences:
+      - quote: "Loan origination fees that are payments for property or services provided by the lender, such as commitment fees or processing costs."
+        page: "p970 p. 33"
+      - quote: "If you are the person legally obligated to make interest payments and someone else makes a payment of interest on your behalf, you are treated as receiving the payments from the other person and, in turn, paying the interest."
+        page: "p970 p. 33"
+    why_uncovered: "The interest question asks only for the Form 1098-E totals the filer paid. It does not tell the filer to leave out loan origination fees that pay for lender services. It also does not say that interest someone else paid on the filer's behalf counts as paid by the filer. The gate question 'Did you ... pay interest' could be answered No when, for example, a parent made the payments."
+    effect: "amount"
+```

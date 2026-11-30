@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has business equipment that is used mainly outside the United States and is not property described in section 168(g)(4)."
+    source_text: "i4562 p. 2: \"Section 179 property does not include ... Property used mainly outside the United States (except for property described in section 168(g)(4))\"; p946 p. 17: \"Property used predominantly outside the United States, except property described in section 168(g)(4)\""
+    why: "Neither the question nor its help mentions foreign use, so a truthful filer answers No. The property is then treated as section 179 property and its cost is counted on line 2."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A corporate filer bought property and leases it to others, and neither the manufacture exception nor the short-lease exception applies."
+    source_text: "Question: \"property you bought and lease to others\"; p946 p. 17: \"Certain property you lease to others (if you are a non-corporate lessor)\" and \"This rule does not apply to corporations\"; i4562 p. 3: \"for taxpayers other than a corporation, this election does not apply\""
+    why: "The leased-property exclusion applies only to non-corporate lessors, but the question has no corporation carve-out. A truthful corporate filer would answer Yes and wrongly drop qualifying property from line 2."
+    bound: ""
+```

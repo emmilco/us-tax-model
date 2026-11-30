@@ -1,0 +1,263 @@
+Jurisdiction: New York State. The forms, worksheets and instructions in this request are New York State
+personal income tax documents (Form IT-201 and its instructions, from the New York State Department of
+Taxation and Finance), not IRS documents. Wherever the request below says IRS, read it as the New York
+State tax department and its archived pages. An amount the New York text says to take from the federal
+return (for example "federal Form 1040, line 1z") is a line of another form; where the request lists
+that federal line, it is referenced by the id listed.
+
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ny_city_rs
+Title: New York City tax rate schedule
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "(line 47)" (NonNegDollars): Input — Bound by the calling line (the taxable income whose tax is computed).
+- printed "(band 1) (single.b1.excess)" (NonNegDollars): Subtract $0 (ny.city.single.b1.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 1) (single.b1.product)" (NonNegDollars): Multiply column (band 1) (single.b1.excess) by 3078/100000 (ny.city.b1.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 1) (single.b1.base)" (NonNegDollars): Enter $0 (ny.city.single.b1.base).
+- printed "The tax is (single.b1.tax)" (NonNegDollars): Add column (band 1) (single.b1.base) and column (band 1) (single.b1.product).
+- printed "(band 2) (single.b2.excess)" (NonNegDollars): Subtract $12,000 (ny.city.single.b2.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 2) (single.b2.product)" (NonNegDollars): Multiply column (band 2) (single.b2.excess) by 3762/100000 (ny.city.b2.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 2) (single.b2.base)" (NonNegDollars): Enter $369 (ny.city.single.b2.base).
+- printed "The tax is (single.b2.tax)" (NonNegDollars): Add column (band 2) (single.b2.base) and column (band 2) (single.b2.product).
+- printed "(band 3) (single.b3.excess)" (NonNegDollars): Subtract $25,000 (ny.city.single.b3.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 3) (single.b3.product)" (NonNegDollars): Multiply column (band 3) (single.b3.excess) by 3819/100000 (ny.city.b3.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 3) (single.b3.base)" (NonNegDollars): Enter $858 (ny.city.single.b3.base).
+- printed "The tax is (single.b3.tax)" (NonNegDollars): Add column (band 3) (single.b3.base) and column (band 3) (single.b3.product).
+- printed "(band 4) (single.b4.excess)" (NonNegDollars): Subtract $50,000 (ny.city.single.b4.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 4) (single.b4.product)" (NonNegDollars): Multiply column (band 4) (single.b4.excess) by 3876/100000 (ny.city.b4.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 4) (single.b4.base)" (NonNegDollars): Enter $1,813 (ny.city.single.b4.base).
+- printed "The tax is (single.b4.tax)" (NonNegDollars): Add column (band 4) (single.b4.base) and column (band 4) (single.b4.product).
+- printed "The tax is (single.result)" (NonNegDollars): Choose — [column (line 47) ≥ $0 and column (line 47) ≤ $12,000 (ny.city.single.b1.upper) → line The tax is (single.b1.tax)] [column (line 47) > $12,000 (ny.city.single.b1.upper) and column (line 47) ≤ $25,000 (ny.city.single.b2.upper) → line The tax is (single.b2.tax)] [column (line 47) > $25,000 (ny.city.single.b2.upper) and column (line 47) ≤ $50,000 (ny.city.single.b3.upper) → line The tax is (single.b3.tax)] [column (line 47) > $50,000 (ny.city.single.b3.upper) → line The tax is (single.b4.tax)]
+- printed "(band 1) (mfj.b1.excess)" (NonNegDollars): Subtract $0 (ny.city.mfj.b1.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 1) (mfj.b1.product)" (NonNegDollars): Multiply column (band 1) (mfj.b1.excess) by 3078/100000 (ny.city.b1.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 1) (mfj.b1.base)" (NonNegDollars): Enter $0 (ny.city.mfj.b1.base).
+- printed "The tax is (mfj.b1.tax)" (NonNegDollars): Add column (band 1) (mfj.b1.base) and column (band 1) (mfj.b1.product).
+- printed "(band 2) (mfj.b2.excess)" (NonNegDollars): Subtract $21,600 (ny.city.mfj.b2.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 2) (mfj.b2.product)" (NonNegDollars): Multiply column (band 2) (mfj.b2.excess) by 3762/100000 (ny.city.b2.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 2) (mfj.b2.base)" (NonNegDollars): Enter $665 (ny.city.mfj.b2.base).
+- printed "The tax is (mfj.b2.tax)" (NonNegDollars): Add column (band 2) (mfj.b2.base) and column (band 2) (mfj.b2.product).
+- printed "(band 3) (mfj.b3.excess)" (NonNegDollars): Subtract $45,000 (ny.city.mfj.b3.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 3) (mfj.b3.product)" (NonNegDollars): Multiply column (band 3) (mfj.b3.excess) by 3819/100000 (ny.city.b3.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 3) (mfj.b3.base)" (NonNegDollars): Enter $1,545 (ny.city.mfj.b3.base).
+- printed "The tax is (mfj.b3.tax)" (NonNegDollars): Add column (band 3) (mfj.b3.base) and column (band 3) (mfj.b3.product).
+- printed "(band 4) (mfj.b4.excess)" (NonNegDollars): Subtract $90,000 (ny.city.mfj.b4.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 4) (mfj.b4.product)" (NonNegDollars): Multiply column (band 4) (mfj.b4.excess) by 3876/100000 (ny.city.b4.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 4) (mfj.b4.base)" (NonNegDollars): Enter $3,264 (ny.city.mfj.b4.base).
+- printed "The tax is (mfj.b4.tax)" (NonNegDollars): Add column (band 4) (mfj.b4.base) and column (band 4) (mfj.b4.product).
+- printed "The tax is (mfj.result)" (NonNegDollars): Choose — [column (line 47) ≥ $0 and column (line 47) ≤ $21,600 (ny.city.mfj.b1.upper) → line The tax is (mfj.b1.tax)] [column (line 47) > $21,600 (ny.city.mfj.b1.upper) and column (line 47) ≤ $45,000 (ny.city.mfj.b2.upper) → line The tax is (mfj.b2.tax)] [column (line 47) > $45,000 (ny.city.mfj.b2.upper) and column (line 47) ≤ $90,000 (ny.city.mfj.b3.upper) → line The tax is (mfj.b3.tax)] [column (line 47) > $90,000 (ny.city.mfj.b3.upper) → line The tax is (mfj.b4.tax)]
+- printed "(band 1) (hoh.b1.excess)" (NonNegDollars): Subtract $0 (ny.city.hoh.b1.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 1) (hoh.b1.product)" (NonNegDollars): Multiply column (band 1) (hoh.b1.excess) by 3078/100000 (ny.city.b1.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 1) (hoh.b1.base)" (NonNegDollars): Enter $0 (ny.city.hoh.b1.base).
+- printed "The tax is (hoh.b1.tax)" (NonNegDollars): Add column (band 1) (hoh.b1.base) and column (band 1) (hoh.b1.product).
+- printed "(band 2) (hoh.b2.excess)" (NonNegDollars): Subtract $14,400 (ny.city.hoh.b2.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 2) (hoh.b2.product)" (NonNegDollars): Multiply column (band 2) (hoh.b2.excess) by 3762/100000 (ny.city.b2.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 2) (hoh.b2.base)" (NonNegDollars): Enter $443 (ny.city.hoh.b2.base).
+- printed "The tax is (hoh.b2.tax)" (NonNegDollars): Add column (band 2) (hoh.b2.base) and column (band 2) (hoh.b2.product).
+- printed "(band 3) (hoh.b3.excess)" (NonNegDollars): Subtract $30,000 (ny.city.hoh.b3.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 3) (hoh.b3.product)" (NonNegDollars): Multiply column (band 3) (hoh.b3.excess) by 3819/100000 (ny.city.b3.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 3) (hoh.b3.base)" (NonNegDollars): Enter $1,030 (ny.city.hoh.b3.base).
+- printed "The tax is (hoh.b3.tax)" (NonNegDollars): Add column (band 3) (hoh.b3.base) and column (band 3) (hoh.b3.product).
+- printed "(band 4) (hoh.b4.excess)" (NonNegDollars): Subtract $60,000 (ny.city.hoh.b4.over) from column (line 47). If zero or less, enter -0-.
+- printed "(band 4) (hoh.b4.product)" (NonNegDollars): Multiply column (band 4) (hoh.b4.excess) by 3876/100000 (ny.city.b4.rate), rounded to the nearest multiple of $1 (half up).
+- printed "(band 4) (hoh.b4.base)" (NonNegDollars): Enter $2,176 (ny.city.hoh.b4.base).
+- printed "The tax is (hoh.b4.tax)" (NonNegDollars): Add column (band 4) (hoh.b4.base) and column (band 4) (hoh.b4.product).
+- printed "The tax is (hoh.result)" (NonNegDollars): Choose — [column (line 47) ≥ $0 and column (line 47) ≤ $14,400 (ny.city.hoh.b1.upper) → line The tax is (hoh.b1.tax)] [column (line 47) > $14,400 (ny.city.hoh.b1.upper) and column (line 47) ≤ $30,000 (ny.city.hoh.b2.upper) → line The tax is (hoh.b2.tax)] [column (line 47) > $30,000 (ny.city.hoh.b2.upper) and column (line 47) ≤ $60,000 (ny.city.hoh.b3.upper) → line The tax is (hoh.b3.tax)] [column (line 47) > $60,000 (ny.city.hoh.b3.upper) → line The tax is (hoh.b4.tax)]
+- printed "The tax is (tax)" (NonNegDollars): Choose — [helper "Use the schedule for your filing status" = 'single' → line The tax is (single.result)] [helper "Use the schedule for your filing status" = 'mfj' → line The tax is (mfj.result)] [helper "Use the schedule for your filing status" = 'qss' → line The tax is (mfj.result)] [helper "Use the schedule for your filing status" = 'mfs' → line The tax is (single.result)] [helper "Use the schedule for your filing status" = 'hoh' → line The tax is (hoh.result)]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- status "Use the schedule for your filing status" (Enum(filing_status)): Input — Bound by the calling line (the federal filing status, IT-201 item A).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== ny_it201i-html (Web edition of Form IT-201-I (2025) ('2025 Form IT-201-I, Instructions for Form IT-201'); page 'Updated: July 27, 2026'. Every number of the PDF edition occurs in it and every word of every PDF page bar the six excepted pages (check_extraction.py --jurisdiction ny)), the sections cited, of a single web page =====
+----- lines 64–66 of 2557 -----
+Instructions for Form IT-201 Full-Year Resident Income Tax Return
+New York State • New York City • Yonkers • MCTMT
+(including instructions for Forms IT-195 and IT-201-ATT)
+----- lines 2371–2470 of 2557 -----
+New York City tax rate schedule
+Married filing jointly and qualifying surviving spouse—filing status ② and ⑤
+If line 47 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$21,600 |
+|
+|
+3.078% |
+of line 47 |
+|
+21,600 |
+45,000 |
+$665 |
+plus |
+3.762% |
+of the excess over |
+$21,600 |
+45,000 |
+90,000 |
+1,545 |
+plus |
+3.819% |
+of the excess over |
+45,000 |
+90,000 |
+---- |
+3,264 |
+plus |
+3.876% |
+of the excess over |
+90,000 |
+Single and married filing separately—filing status ① and ③
+If line 47 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$12,000 |
+|
+|
+3.078% |
+of line 47 |
+|
+12,000 |
+25,000 |
+$369 |
+plus |
+3.762% |
+of the excess over |
+$12,000 |
+25,000 |
+50,000 |
+858 |
+plus |
+3.819% |
+of the excess over |
+25,000 |
+50,000 |
+---- |
+1,813 |
+plus |
+3.876% |
+of the excess over |
+50,000 |
+Head of household—filing status ④
+If line 47 is: |
+The tax is: |
+over |
+but not over |
+$0 |
+$14,400 |
+|
+|
+3.078% |
+of line 47 |
+|
+14,400 |
+30,000 |
+$443 |
+plus |
+3.762% |
+of the excess over |
+$14,400 |
+30,000 |
+60,000 |
+1,030 |
+plus |
+3.819% |
+of the excess over |
+30,000 |
+60,000 |
+---- |
+2,176 |
+plus |
+3.876% |
+of the excess over |
+60,000 |
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 4 of 41, in reading order =====
+Page 4 of 41 IT-201-I (2025)
+for purposes of taxation, any of the following (regardless of the date they married): • the residence or domicile of the servicemember • the residence or domicile of the spouse • the permanent duty station of the servicemember
+Note: To make an election as described above, see Item G, Codes M4 through M9.
+Step 1: Complete the taxpayer information section
+Name and address
+Write the following in the spaces provided: • Name: Your first name, middle initial, and last name. If you are married and filing a joint return, enter both spouses’ names. • Mailing address: Your mailing address (where you want to receive your mail) can be the same as, or different from, your permanent home address (where you actually live). Enter your current mailing address where you want us to send your refund, if requested, and any correspondence related to your return. PO Box or street address, city, state, ZIP code, and country. Note: Do not abbreviate the country name.
+Foreign addresses
+Enter the information in the following order: • city, • abbreviation for the province or state, • postal code (follow the country’s practice), and • country (do not abbreviate the country name).
+Taxpayer’s permanent home address
+• If your mailing address is different from your permanent home address (for instance, you use a PO Box), enter your permanent home address. Your permanent home address is the address of the dwelling place in New York State where you actually lived as of December 31, 2025, whether you or your spouse owned or rented it. • If you use a paid preparer and you use the preparer’s address as your mailing address, enter the address of your permanent home in the space provided. • If you are a permanent resident of a nursing home, enter the nursing home address. • If you are in the armed forces and your permanent home was in New York State when you entered the military, enter your New York permanent home address regardless of where you are stationed. • If you are married and maintain separate New York State residences and are filing separate New York State returns, enter the address of your own residence as your permanent home address. • If you moved after December 31, 2025, enter your permanent home address as of December 31, 2025, not your current home address. Enter your new home address in the mailing address area if you want your refund and other correspondence sent there.
+Dates of birth and Social Security numbers
+Enter your date of birth and entire Social Security number, and those of your spouse (if applicable).
+New York State county of residence
+Enter the county in New York State where you lived as of December 31, 2025. If you lived in New York City, use one of the following county names:
+If you lived in
+enter
+Bronx
+Bronx
+Brooklyn
+Kings
+Manhattan
+New York
+Queens
+Queens
+Staten Island
+Richmond
+School district name and code number
+Enter the name and code number of the school district where you live. A detailed list of the school district names and code numbers by county is available on our website at www.tax.ny.gov (search: school district). This is the public school district where you were a resident on December 31, 2025. It may not be the same as the district where your children attend school.
+You must enter your school district name and code number even if: • you were absent from the school district temporarily, • the school your children attended was not in your school district, or • you had no children attending school.
+Decedent information
+• If the taxpayer whose name is listed first on the return died after December 31, 2024, and before you filed your return, enter the date of death in the box labeled Taxpayer’s date of death, in month, day, and year (four-digits) order. • If the taxpayer whose name is listed second died after December 31, 2024, and before you filed your return, enter the date of death in the box labeled Spouse’s date of death.
+For more information, see Deceased taxpayers.
+In addition, you must make the appropriate entry at Item G if you qualify for a 90-day extension of time to file your return because your spouse died within 30 days before the due date of your return. For more information, see When to file/Important dates.
+Step 2: Select your filing status and complete items B through H
+Item A
+In most cases, you must use the same filing status you used on your federal return. If you did not have to file a federal return, use the filing status you would have used if you had filed.
+Exceptions The only exceptions are for certain married couples filing a joint federal return in the following situations: • One spouse is a New York State resident and the other is a nonresident or part-year resident. In this case, you must either: – file separate New York returns using filing status ; or – file jointly, as if you both were New York State residents, using filing status .
+

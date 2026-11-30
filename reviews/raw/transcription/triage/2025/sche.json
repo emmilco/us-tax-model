@@ -1,0 +1,3463 @@
+{
+ "bank": {
+  "evaluation_failures": 0,
+  "fixtures": 2643,
+  "generated": 500,
+  "partial_bases": 40,
+  "partial_records": 64,
+  "return_states": {
+   "completed": 1390,
+   "incomplete": 591,
+   "refused": 1226
+  },
+  "seed": 20261026
+ },
+ "errors": [],
+ "failures": [],
+ "family": "claude",
+ "form": "sche",
+ "invalid_lines": [],
+ "lines": [
+  {
+   "absent": 0,
+   "agree": 3195,
+   "candidate": "sche.loss_prelimit",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.royalty.expenses_and_loss",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 12,
+   "handle": "sche.loss_prelimit",
+   "in_scope": 3187,
+   "in_scope_agree": 3180,
+   "invalid": 0,
+   "kinds": {
+    "project-refuses": 5,
+    "value": 7
+   },
+   "kinds_by_return": {
+    "completed": {
+     "value": 1
+    },
+    "incomplete": {
+     "value": 5
+    },
+    "refused": {
+     "project-refuses": 5,
+     "value": 1
+    }
+   },
+   "open_at_triage": false,
+   "project": "sche.loss_prelimit",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.royalty.expenses_and_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 6, Line 4, \"If you are in business as a self-employed writer, inventor, artist, etc., report your royalty income and expenses on Schedule C\""
+      },
+      "form": "Schedule C (royalties from your own trade or business)",
+      "gate": "royalty[r].business",
+      "kind": "refusal",
+      "remedy": "Royalties from your own business or services (as a self-employed writer, artist, inventor or other creator, or name, image and likeness income from sponsorships or services), or from a working interest, are reported on Schedule C; this tool does not prepare them on Schedule E."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 6, Line 4, \"If you are in business as a self-employed writer, inventor, artist, etc., report your royalty income and expenses on Schedule C\""
+        },
+        "form": "Schedule C (royalties from your own trade or business)",
+        "gate": "royalty[r].business",
+        "kind": "refusal",
+        "remedy": "Royalties from your own business or services (as a self-employed writer, artist, inventor or other creator, or name, image and likeness income from sponsorships or services), or from a working interest, are reported on Schedule C; this tool does not prepare them on Schedule E."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mrental.royalty.refusals",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 6, \"You may be able to treat amounts received as 'royalties' for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset\""
+      },
+      "form": "Form 4797 or Schedule D (patent transfer, or coal or iron ore)",
+      "gate": "royalty[r].capital",
+      "kind": "refusal",
+      "remedy": "Royalties that may be treated as the sale of a capital asset (from a patent you transferred, or coal or iron ore you disposed of) are outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 6, \"You may be able to treat amounts received as 'royalties' for the transfer of a patent or amounts received on the disposal of coal and iron ore as the sale of a capital asset\""
+        },
+        "form": "Form 4797 or Schedule D (patent transfer, or coal or iron ore)",
+        "gate": "royalty[r].capital",
+        "kind": "refusal",
+        "remedy": "Royalties that may be treated as the sale of a capital asset (from a patent you transferred, or coal or iron ore you disposed of) are outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.capital_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 4, Line 6"
+      },
+      "form": "Schedule E, line 6 (auto and travel)",
+      "gate": "royalty[r].vehicle",
+      "kind": "refusal",
+      "remedy": "Car, truck and travel costs of a royalty are outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 4, Line 6"
+        },
+        "form": "Schedule E, line 6 (auto and travel)",
+        "gate": "royalty[r].vehicle",
+        "kind": "refusal",
+        "remedy": "Car, truck and travel costs of a royalty are outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.vehicle_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "f1040se",
+       "locator": "Schedule E (2025), line 18, \"Depreciation expense or depletion\""
+      },
+      "form": "Schedule E, line 18 (depreciation)",
+      "gate": "royalty[r].depreciation",
+      "kind": "refusal",
+      "remedy": "Depreciation or amortization for a royalty is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cite": {
+         "doc": "f1040se",
+         "locator": "Schedule E (2025), line 18, \"Depreciation expense or depletion\""
+        },
+        "form": "Schedule E, line 18 (depreciation)",
+        "gate": "royalty[r].depreciation",
+        "kind": "refusal",
+        "remedy": "Depreciation or amortization for a royalty is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.depreciation_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 3, At-Risk Rules"
+      },
+      "form": "Form 6198 (at-risk limits)",
+      "gate": "royalty[s].not_at_risk_if_loss",
+      "kind": "refusal",
+      "remedy": "A royalty loss with an amount not at risk is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 3, At-Risk Rules"
+        },
+        "form": "Form 6198 (at-risk limits)",
+        "gate": "royalty[s].not_at_risk_if_loss",
+        "kind": "refusal",
+        "remedy": "A royalty loss with an amount not at risk is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.loss_not_at_risk_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 500000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 500000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mrental.sche.ebl_counts_royalty_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "sche.re_pro"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "sche.grouped"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_loss21",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 30000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_netloss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_lossabs",
+       "value": {
+        "cents": 30000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.royalty.1.deepseek",
+      "kind": "partial",
+      "withheld": "sche.qbi_business"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 2145,
+   "candidate": "sche.any",
+   "candidate_shown_when": null,
+   "compared": 3191,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.4.deepseek",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 1046,
+   "handle": "sche.any",
+   "in_scope": 3191,
+   "in_scope_agree": 2145,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 1037,
+    "project-unknown": 9
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-unknown": 128
+    },
+    "incomplete": {
+     "candidate-unknown": 366
+    },
+    "refused": {
+     "candidate-unknown": 543,
+     "project-unknown": 9
+    }
+   },
+   "open_at_triage": true,
+   "pass": "8a495e9ce048",
+   "project": "sche.any",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 48
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.1.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.3.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.4.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.5.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "$rental",
+      "kind": "unknown",
+      "reason": "collection roster not confirmed"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "input": "$rental",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "input": "$royalty",
+        "kind": "unknown",
+        "reason": "collection roster not confirmed"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.f2441.6.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.other_income.schedule1_unanswered",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage9.eic.refuse.f1040_line16.separated_spouses",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.f1040_line16",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "stage16.cleanup.refuse.scope_credits",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mexist.f8960.line5d.no_gains",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": false
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_rental_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "sche.h_royalty_count",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "kind": "count",
+        "value": 0
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-unknown",
+     "project": {
+      "input": "scope.rental",
+      "kind": "unknown",
+      "reason": "no input supplied for scope.rental"
+     },
+     "project_operands": [
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "sche.any_listed",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "scope.rental",
+       "value": {
+        "input": "scope.rental",
+        "kind": "unknown",
+        "reason": "no input supplied for scope.rental"
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "sche.no",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "ss.single.over",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3207,
+   "candidate": "sche.line23a",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [],
+   "differ": 0,
+   "handle": "23a",
+   "in_scope": 3207,
+   "in_scope_agree": 3207,
+   "invalid": 0,
+   "kinds": {},
+   "kinds_by_return": {},
+   "open_at_triage": false,
+   "project": "sche.line23a",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "agrees on sample",
+   "witnesses": []
+  },
+  {
+   "absent": 0,
+   "agree": 3205,
+   "candidate": "sche.line23c",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [],
+   "differ": 2,
+   "handle": "23c",
+   "in_scope": 3207,
+   "in_scope_agree": 3205,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 2
+   },
+   "kinds_by_return": {
+    "incomplete": {
+     "candidate-unknown": 2
+    }
+   },
+   "open_at_triage": false,
+   "project": "sche.line23c",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "rental[a].has_mortgage",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].has_mortgage"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].line12",
+       "value": {
+        "input": "rental[a].has_mortgage",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].has_mortgage"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].reported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].has_mortgage",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].has_mortgage"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].line12",
+       "value": {
+        "input": "rental[a].has_mortgage",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].has_mortgage"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].reported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3206,
+   "candidate": "sche.line23d",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 17314,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].line18",
+       "value": {
+        "cents": 17314,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].reported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 1,
+   "handle": "23d",
+   "in_scope": 3204,
+   "in_scope_agree": 3203,
+   "invalid": 0,
+   "kinds": {
+    "value": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "value": 1
+    }
+   },
+   "open_at_triage": false,
+   "project": "sche.line23d",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "cents": 17314,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "rental[a].line18",
+       "value": {
+        "cents": 17314,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "rental[a].reported",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3204,
+   "candidate": "sche.line23e",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cents": 64933,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_line20_rental",
+       "value": {
+        "cents": 64933,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_line20_royalty",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 3,
+   "handle": "23e",
+   "in_scope": 3204,
+   "in_scope_agree": 3201,
+   "invalid": 0,
+   "kinds": {
+    "candidate-unknown": 2,
+    "value": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "value": 1
+    },
+    "incomplete": {
+     "candidate-unknown": 2
+    }
+   },
+   "open_at_triage": false,
+   "project": "sche.line23e",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "rental[a].has_advertising",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].has_advertising"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_line20_rental",
+       "value": {
+        "input": "rental[a].has_advertising",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].has_advertising"
+       }
+      },
+      {
+       "ref": "sche.h_line20_royalty",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].has_advertising",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].has_advertising"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_line20_rental",
+       "value": {
+        "input": "rental[a].has_advertising",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].has_advertising"
+       }
+      },
+      {
+       "ref": "sche.h_line20_royalty",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 64933,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_line20_rental",
+       "value": {
+        "cents": 64933,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_line20_royalty",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_exp",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_with_costs",
+      "kind": "fixture"
+     }
+    }
+   ]
+  },
+  {
+   "absent": 0,
+   "agree": 3207,
+   "candidate": "sche.line24",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [],
+   "differ": 0,
+   "handle": "24",
+   "in_scope": 3188,
+   "in_scope_agree": 3188,
+   "invalid": 0,
+   "kinds": {},
+   "kinds_by_return": {},
+   "open_at_triage": false,
+   "project": "sche.line24",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "agrees on sample",
+   "witnesses": []
+  },
+  {
+   "absent": 0,
+   "agree": 3197,
+   "candidate": "sche.line25",
+   "candidate_shown_when": null,
+   "compared": 3207,
+   "completed_witnesses": [
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i8582",
+       "locator": "p. 4, Part IV"
+      },
+      "form": "Form 8582, Part IV and Part V (prior-year loss from a year without active participation)",
+      "gate": "rental[a].prior_not_active_if_both",
+      "kind": "refusal",
+      "remedy": "A held-back loss from a year in which you did not actively participate is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "cite": {
+         "doc": "i8582",
+         "locator": "p. 4, Part IV"
+        },
+        "form": "Form 8582, Part IV and Part V (prior-year loss from a year without active participation)",
+        "gate": "rental[a].prior_not_active_if_both",
+        "kind": "refusal",
+        "remedy": "A held-back loss from a year in which you did not actively participate is outside this tool."
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_beside_a_loss",
+      "kind": "fixture"
+     }
+    }
+   ],
+   "differ": 10,
+   "handle": "25",
+   "in_scope": 3181,
+   "in_scope_agree": 3173,
+   "invalid": 0,
+   "kinds": {
+    "candidate-refuses": 1,
+    "candidate-unknown": 8,
+    "project-refuses": 1
+   },
+   "kinds_by_return": {
+    "completed": {
+     "candidate-refuses": 1
+    },
+    "incomplete": {
+     "candidate-unknown": 8
+    },
+    "refused": {
+     "project-refuses": 1
+    }
+   },
+   "open_at_triage": false,
+   "project": "sche.line25",
+   "shown_when": null,
+   "sources": {
+    "fixture": 2643,
+    "generated": 500,
+    "partial": 64
+   },
+   "status": "DISAGREE",
+   "triage": "differs",
+   "witnesses": [
+    {
+     "candidate": {
+      "input": "rental[a].prior_any",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].prior_any"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "rental[a].prior_any",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].prior_any"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "rental[a].prior_any",
+      "kind": "unknown",
+      "reason": "no input supplied for rental[a].prior_any"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "rental[a].prior_any",
+        "kind": "unknown",
+        "reason": "no input supplied for rental[a].prior_any"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.sche.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i8582",
+       "locator": "p. 4, Part IV"
+      },
+      "form": "Form 8582, Part IV and Part V (prior-year loss from a year without active participation)",
+      "gate": "rental[a].prior_not_active_if_both",
+      "kind": "refusal",
+      "remedy": "A held-back loss from a year in which you did not actively participate is outside this tool."
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "cite": {
+         "doc": "i8582",
+         "locator": "p. 4, Part IV"
+        },
+        "form": "Form 8582, Part IV and Part V (prior-year loss from a year without active participation)",
+        "gate": "rental[a].prior_not_active_if_both",
+        "kind": "refusal",
+        "remedy": "A held-back loss from a year in which you did not actively participate is outside this tool."
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": -300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "mrental.rental.excluded_home_beside_a_loss",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": -30000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": -30000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "i1040se",
+       "locator": "p. 3, At-Risk Rules"
+      },
+      "form": "Form 6198 (at-risk limits)",
+      "gate": "royalty[s].not_at_risk_if_loss",
+      "kind": "refusal",
+      "remedy": "A royalty loss with an amount not at risk is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cite": {
+         "doc": "i1040se",
+         "locator": "p. 3, At-Risk Rules"
+        },
+        "form": "Form 6198 (at-risk limits)",
+        "gate": "royalty[s].not_at_risk_if_loss",
+        "kind": "refusal",
+        "remedy": "A royalty loss with an amount not at risk is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.royalty.loss_not_at_risk_refused",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sche.re_pro",
+      "kind": "unknown",
+      "reason": "no input supplied for sche.re_pro"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "sche.re_pro",
+        "kind": "unknown",
+        "reason": "no input supplied for sche.re_pro"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -800000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -800000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f8582.1.deepseek",
+      "kind": "partial",
+      "withheld": "sche.re_pro"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sche.grouped",
+      "kind": "unknown",
+      "reason": "no input supplied for sche.grouped"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "sche.grouped",
+        "kind": "unknown",
+        "reason": "no input supplied for sche.grouped"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -800000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -800000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.f8582.1.deepseek",
+      "kind": "partial",
+      "withheld": "sche.grouped"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sche.re_pro",
+      "kind": "unknown",
+      "reason": "no input supplied for sche.re_pro"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "sche.re_pro",
+        "kind": "unknown",
+        "reason": "no input supplied for sche.re_pro"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.rental.3.deepseek",
+      "kind": "partial",
+      "withheld": "sche.re_pro"
+     }
+    },
+    {
+     "candidate": {
+      "input": "sche.grouped",
+      "kind": "unknown",
+      "reason": "no input supplied for sche.grouped"
+     },
+     "candidate_operands": [
+      {
+       "ref": "sche.h_roy_losses",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.h_rent_losses",
+       "value": {
+        "input": "sche.grouped",
+        "kind": "unknown",
+        "reason": "no input supplied for sche.grouped"
+       }
+      }
+     ],
+     "instance": "sche",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": -300000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "sche.rent_loss",
+       "value": {
+        "cents": -300000,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "sche.roy_loss",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "classm.rental.3.deepseek",
+      "kind": "partial",
+      "withheld": "sche.grouped"
+     }
+    }
+   ]
+  }
+ ],
+ "log_sha256_at_triage": "88fa9da0377a22d4cd782c4345b7a4995ad43cae8419193d41e4472dff77f6f3",
+ "passes": {
+  "8a495e9ce048": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2643,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 48,
+    "return_states": {
+     "completed": 1390,
+     "incomplete": 575,
+     "refused": 1226
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/sche.lines-ccbb36dac2ff",
+   "response_sha256": "425b691c23d55e7db7dd819386b364147c520f07034203765b956d006d5d28c4",
+   "review_scope": [
+    "sche.any",
+    "26"
+   ],
+   "state": "evaluated"
+  }
+ },
+ "policy": "executable-triage-v2",
+ "response_sha256": "4e6b4797e050929244fcfe4bc9c0b8b0809954d5aeff6e462cbe6a369b14edbc",
+ "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
+ "state": "evaluated",
+ "subject_sha256": "94c45af76e98c411a79344ca9ba429512cd1b487143b5a66dbf7b80588f9c0d3"
+}

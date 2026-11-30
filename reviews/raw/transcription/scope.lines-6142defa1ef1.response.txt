@@ -1,0 +1,115 @@
+```yaml
+lines:
+  - id: scope.reservist_repaid_if_armed_forces
+    printed: "(helper)"
+    label: "Repayment to an IRA of a qualified reservist distribution (asked only of a filer who served in the armed forces, reserves or National Guard)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.reservist_repaid, {const: true}]}
+    note: "The pages do not define this interface. Read as the reservist-repayment answer counted only where the armed-forces question is yes (IRA Deduction Worksheet item 9: repayments of qualified reservist distributions, see Pub. 590-A)."
+  - id: scope.household_pay_if_pay
+    printed: "(helper)"
+    label: "Household employee wages not reported on Form(s) W-2 (Form 1040, line 1b), asked only of a filer with pay not on a W-2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.household_pay, {const: true}]}
+  - id: scope.contractor_pay_if_pay
+    printed: "(helper)"
+    label: "Wages from a firm that treated you as an independent contractor (Form 8919; Form 1040, line 1g), asked only of a filer with pay not on a W-2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.contractor_pay, {const: true}]}
+  - id: scope.tips_unreported_if_pay
+    printed: "(helper)"
+    label: "Tip income not reported on line 1a, including noncash tips (Form 1040, line 1c), asked only of a filer with pay not on a W-2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.tips_unreported, {const: true}]}
+  - id: scope.strike_pay_if_pay
+    printed: "(helper)"
+    label: "Strike or lockout benefits (other than bona fide gifts) (Form 1040, line 1h), asked only of a filer with pay not on a W-2"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+        - {op: test, eq: [scope.strike_pay, {const: true}]}
+  - id: scope.schedule1
+    printed: "(helper)"
+    label: "Schedule 1 items the tool does not figure (adjustments on lines 12, 14, 16, 24d, 24h/24i, the NOL deduction on line 8a, rental of personal property on line 8l)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [scope.armed_forces, {const: true}]}
+            - {op: test, eq: [scope.reservist_expenses, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.armed_forces, {const: true}]}
+            - {op: test, eq: [scope.military_move, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.artist_official, {const: true}]}
+            - {op: test, eq: [scope.performer_expenses, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.rental, {const: true}]}
+            - {op: test, eq: [scope.rent_personal, {const: true}]}
+        - {op: test, eq: [scope.attorney_fees, {const: true}]}
+        - {op: test, eq: [scope.reforestation, {const: true}]}
+        - {op: test, eq: [scope.se_plan_other, {const: true}]}
+        - {op: test, eq: [scope.nol, {const: true}]}
+    note: "The pages do not define this interface. Read as a refusal gate: true when any Schedule 1 item outside the tool applies, namely line 12 (reservist travel, performing artists, fee-basis officials), line 14 (military moving expenses), line 16 (qualified plans other than SEP or SIMPLE), line 24d (reforestation), lines 24h/24i (attorney fees), line 8a (NOL deduction) and line 8l (rental of personal property). Each follow-up question counts only where its lead question is yes."
+  - id: scope.other_income
+    printed: "(helper)"
+    label: "Other income items the tool does not figure (excess elective deferrals and other line 1h income, wages with no W-2, employer adoption benefits, Archer MSA amounts, qualified disaster distributions, section 951/951A inclusions)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.excess_deferral, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.pay_no_w2, {const: true}]}
+            - {op: test, eq: [scope.wages_no_form, {const: true}]}
+        - {op: test, eq: [scope.adoption_benefits, {const: true}]}
+        - {op: test, eq: [scope.archer_msa, {const: true}]}
+        - {op: test, eq: [scope.disaster_distribution, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.foreign_shares, {const: true}]}
+            - {op: test, eq: [scope.cfc, {const: true}]}
+    note: "The pages do not define this interface. Read as a refusal gate for income lines outside the tool: line 1h excess deferrals, unreported wages, line 1f adoption benefits, Schedule 1 line 8e and line 23 (Archer MSA), Form 8915-F distributions, and lines 8n/8o (CFC inclusions). The CFC answer counts only where the foreign-shares question is yes."
+  - id: scope.other_line16
+    printed: "(helper)"
+    label: "Taxes on Form 1040, line 16 other than tax on taxable income (Form 8615, Form 8814, Schedule J, education credit recapture, section 1291 fund tax, Form 8978)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.unearned_2700, {const: true}]}
+        - {op: test, eq: [scope.f8615, {const: true}]}
+        - {op: test, eq: [scope.f8814, {const: true}]}
+        - {op: test, eq: [scope.income_averaging, {const: true}]}
+        - {op: test, eq: [scope.education_recapture, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [scope.foreign_shares, {const: true}]}
+            - {op: test, eq: [scope.pfic, {const: true}]}
+        - {op: test, eq: [scope.f8978, {const: true}]}
+    note: "The pages do not define this interface. Line 16 instructions list Form 8814, Form 4972, section 962 tax, education credit recapture (ECR), Form 8621 line 16e (1291TAX) and Form 8978 line 14, and send Form 8615 filers and Schedule J users away from the Tax Table. Form 8615 condition 1 (more than $2,700 of unearned income) and condition 3 (age and support) are separate inputs. Because the Bool atoms cannot express that both must hold together, this gate is true if either one is. That refuses more returns than Form 8615 strictly requires. Form 4972 and section 962 are left to other gates."
+```

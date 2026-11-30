@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer prepares the 2025 return before April 15, 2026 and plans to contribute to a traditional IRA for 2025 by that date, but has not yet done so and may not yet have opened the IRA."
+    irs_text: "i1040gi p. 98, IRA Deduction Worksheet line 11: \"Enter traditional IRA contributions made, or that will be made by the due date of your 2025 return not counting extensions (April 15, 2026, for most people), for 2025\""
+    why: "Both helper questions are in the past or present tense: \"Had an IRA ... or has one now\" and \"Did you make contributions.\" A filer who has not yet opened the account or contributed can truthfully answer no, so the gate drops an amount the worksheet tells them to enter on line 11."
+  - kind: "WIDE"
+    situation: "A filer whose only traditional IRA money for 2025 was SEP or SIMPLE contributions, or contributions withdrawn with earnings by the deadline, answers yes to the helper question."
+    irs_text: "i1040gi p. 95, Line 20: \"You can't deduct elective deferrals to a 401(k) plan, 403(b) plan, section 457 plan, SIMPLE IRA plan...\""
+    why: "The gate holds in these cases, but the gated amount is zero after the exclusions in the help text. This costs only an extra question."
+```

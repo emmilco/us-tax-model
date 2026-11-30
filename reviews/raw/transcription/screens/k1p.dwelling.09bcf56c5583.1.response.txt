@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partnership rents a dwelling unit that is not a 'home,' such as a boat, and a partner used it personally for more than the greater of 14 days or 10% of the fair-rental days."
+    irs_text: "The rental of a dwelling unit any partner used for personal purposes during the year for more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value (i1065sk1 p. 11)."
+    why: "The question and label ask only about 'rental homes,' so a filer could answer NO for a boat or other non-home dwelling unit, while the IRS text covers any dwelling unit and the tool would treat the special nonpassive item as zero."
+  - kind: "UNCLEAR"
+    situation: "A partner used a rental home personally for 15 days while it was rented at fair rental value for 200 days (10% = 20 days)."
+    irs_text: "more than the greater of 14 days or 10% of the number of days that the residence was rented at fair rental value (i1065sk1 p. 11)."
+    why: "The checkbox label says only 'over 14 days of personal use' and would lead to YES, but the 'What this asks' text adds 'and over a tenth' and would lead to NO; the IRS text requires more than the greater of 14 or 20 days, so the screen is ambiguous."

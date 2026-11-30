@@ -1,0 +1,118 @@
+lines:
+  - id: s179.line2
+    printed: "2"
+    label: "Total cost of section 179 property placed in service (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.cost179}
+  - id: s179.line1
+    printed: "1"
+    label: "Maximum amount (see instructions)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.line2, s179.h_max]}
+  - id: s179.line3
+    printed: "3"
+    label: "Threshold cost of section 179 property before reduction in limitation (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: s179.threshold}
+  - id: s179.line4
+    printed: "4"
+    label: "Reduction in limitation. Subtract line 3 from line 2. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.line2, take: s179.line3}
+  - id: s179.line5
+    printed: "5"
+    label: "Dollar limitation for tax year. Subtract line 4 from line 1. If zero or less, enter -0-. If married filing separately, see instructions"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_mfs
+        - guard: {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: s179.h_line5_base
+    note: "The interface supplies no spouse allocation election. This line applies the 50% allocation in the instructions for married filing separately and the unreduced amount otherwise."
+  - id: s179.line6
+    printed: "6(c)"
+    label: "Elected cost"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.s179_nonlisted}
+  - id: s179.line7
+    printed: "7"
+    label: "Listed property. Enter the amount from line 29"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.s179_listed}
+  - id: s179.line8
+    printed: "8"
+    label: "Total elected cost of section 179 property. Add amounts in column (c), lines 6 and 7"
+    type: NonNegDollars
+    expr: {op: sum, of: [s179.line6, s179.line7]}
+  - id: s179.line9
+    printed: "9"
+    label: "Tentative deduction. Enter the smaller of line 5 or line 8"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.line5, s179.line8]}
+  - id: s179.line11
+    printed: "11"
+    label: "Business income limitation. Enter the smaller of business income (not less than zero) or line 5. See instructions"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_income179_pos, s179.line5]}
+    note: "Business income is not supplied as a separate input; it is taken from the per-person person.income179 aggregate and floored at zero per this line's instruction."
+  - id: s179.line12
+    printed: "12"
+    label: "Section 179 expense deduction. Add lines 9 and 10, but don't enter more than line 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s179.h_line9_10, s179.line11]}
+  - id: s179.line13
+    printed: "13"
+    label: "Carryover of disallowed deduction to 2026. Add lines 9 and 10, less line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_line9_10, take: s179.line12}
+
+  - id: s179.h_max
+    printed: "(helper)"
+    label: "2025 section 179 maximum limitation"
+    type: NonNegDollars
+    expr: {op: param, ref: s179.max}
+  - id: s179.h_line5_base
+    printed: "(helper)"
+    label: "Dollar limitation before married-filing-separately allocation"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.line1, take: s179.line4}
+  - id: s179.h_line5_mfs
+    printed: "(helper)"
+    label: "Dollar limitation allocated to a married filing separately filer"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s179.h_line5_base, rate: {param: s179.mfs_share}}
+  - id: s179.h_income179_sum
+    printed: "(helper)"
+    label: "Total business income for section 179 limitation"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.income179}
+  - id: s179.h_income179_pos
+    printed: "(helper)"
+    label: "Business income for section 179 limitation, not below zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s179.h_income179_sum, take: {const: 0}}
+  - id: s179.h_line9_10
+    printed: "(helper)"
+    label: "Lines 9 plus 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [s179.line9, s179.line10]}
+  - id: s179.h_sc_count
+    printed: "(helper)"
+    label: "Number of Schedule C businesses"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.sc_count}
+
+  - id: s179.differs
+    printed: "(helper)"
+    label: "Section 179 deduction differs from lines 9 plus 10"
+    type: Bool
+    expr: {op: test, ne: [s179.line12, s179.h_line9_10]}
+    note: "The IRS pages do not name this helper. It is read as whether line 12 differs from lines 9 plus 10, that is, whether a carryover to 2026 remains."
+  - id: s179.multi
+    printed: "(helper)"
+    label: "More than one business or activity"
+    type: Bool
+    expr: {op: test, gt: [s179.h_sc_count, {const: 1, type: Count}]}
+    note: "The IRS pages speak of more than one business or activity. Within this slice that is read from the number of Schedule C businesses."

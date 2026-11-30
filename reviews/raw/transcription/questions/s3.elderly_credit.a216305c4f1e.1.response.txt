@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer filing separately who lived with their spouse at some time in 2025, is 65 or older, and has income under $17,500 reads the help's 'a person not filing with a spouse' limits as covering them and answers Yes, though the credit is not available to them."
+    source_text: "i1040sr p. 1: \"If your filing status is married filing separately and you lived apart from your spouse at all times during 2025, you can claim the credit. However, if you lived with your spouse at any time during 2025, you can’t take the credit\"; p. 3 line 10 table: \"box 8 or 9 $3,750\""
+    why: "The help ('for a person not filing with a spouse, income (Form 1040 line 11a) under $17,500 and nontaxable social security and pensions under $5,000') leaves out the lived-apart-all-year condition for separate filers, so a Yes comes in for a credit that cannot be claimed. The $3,750 initial amount for boxes 8 and 9 also suggests the separate filer's limits are lower than the help states, but the page with Table 1 was not in the text supplied, so that part is unconfirmed."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A person under 65 who retired on permanent and total disability but received no taxable disability income for 2025 (or had reached the employer's mandatory retirement age by January 1, 2025), or a filer who was a nonresident alien during the year with no election, sees only the age, disability and income conditions in the help and answers Yes."
+    source_text: "i1040sr p. 1: \"You are a qualified individual for this credit if you are a U.S. citizen or resident alien ... all three of the following statements are true. a. You retired on permanent and total disability. ... b. You receive taxable disability income for 2025. c. On January 1, 2025, you had not reached mandatory retirement age\""
+    why: "The help ('Asked because someone on this return is 65 or older, or retired on disability. The credit is only for people with low income') presents retirement on disability plus low income as enough. It omits the taxable disability income, mandatory retirement age and citizen or resident conditions, so a Yes is given where no credit is allowed."
+    bound: ""

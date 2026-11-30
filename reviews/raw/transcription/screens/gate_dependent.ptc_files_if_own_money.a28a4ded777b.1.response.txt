@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A parent files Form 8814 for a dependent child whose line 4 interest/dividends are more than $1,350 and reports the child's income on the parent's return, so the child does not file a 2025 return."
+    irs_text: "i8962 p. 8: \"If you are filing Form 8814 ... and the amount on Form 8814, line 4, is more than $1,350, you must include on line 1 of Worksheet 1-2 ...\""
+    why: "The Form 8814 rule puts an amount on the gated line even though the child is not required to file because the parent made the election; the gate's required-to-file condition can be answered no."

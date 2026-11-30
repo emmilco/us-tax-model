@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say the line 1 amount 'should be the same as the amount reported on federal Form 1040, line 1z', entered in whole dollars. Each refusal names an excluded case (part-year, Yonkers, decedent, special codes and so on) and gives the form to use instead."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 11 and 13 through 16'. The restatement adds exactly those lines and leaves out line 12."
+  - key: "23"
+    status: MATCH
+    reason: "Line 23 is 'Other (Form IT-225, line 9)'. The program enters $0 only where every IT-225 addition is refused: A-101, A-119, A-208 and A-209 by specific gates, and all others by the general IT-225 question."
+  - key: "25"
+    status: MATCH
+    reason: "The form's line 25 is the line 4 amount, while the 2025 instructions limit it to an inflation refund check included in federal AGI. The program enters $0 only when line 4 is zero and no inflation check was included, and refuses both other cases."
+  - key: "31"
+    status: MATCH
+    reason: "Line 31 is 'Other (Form IT-225, line 18)'. Entering $0 is right because S-136, S-213, S-122 and every other IT-225 subtraction is refused through a gate."
+  - key: "32"
+    status: MATCH
+    reason: "The form says 'Add lines 25 through 31', which is what the restatement does."
+  - key: "(40)"
+    status: MATCH
+    reason: "The instructions say 'Filing status ① only (Single): Use New York State household credit table 1' and 'Filing status ②, ④, and ⑤: Use ... table 2'. The program's Zero for married filing separately is used only where the table 3 case is refused, or where item C makes the credit zero anyway."
+  - key: "(48)"
+    status: MATCH
+    reason: "The instructions say 'Filing status ① only (Single): Use New York City household credit table 4' and 'Filing status ②, ④, and ⑤: Use ... table 5'. The table 6 case for married filing separately is refused by a gate."
+  - key: "40"
+    status: MATCH
+    reason: "The instructions say 'If you marked the Yes box at item C ... you do not qualify for this credit', and otherwise use the table. The program refuses table 3 (married filing separately) and more than 7 people within the credit rows. It also refuses code A6, which is the only case where Note 1 changes federal AGI."
+  - key: "43"
+    status: MATCH
+    reason: "The form says 'Add lines 40, 41, and 42', which is what the restatement does."
+  - key: "48"
+    status: MATCH
+    reason: "The instructions give no credit when item C is Yes and otherwise point to tables 4 to 6. The rule for a joint return with only one New York City resident ('do not enter an amount here') is refused through the gate for a spouse who was not a full-year resident."
+  - key: "49"
+    status: MATCH
+    reason: "The form says 'Subtract line 48 from line 47a (if line 48 is more than line 47a, enter 0)', which is what the restatement does."
+  - key: "72"
+    status: MATCH
+    reason: "The instructions say to enter total New York State tax withheld from Form IT-2, Form IT-1099-R and Form 1099-G. The program sums the IT-2 box 17a amounts, rounded to whole dollars as the IT-2 instructions require, and refuses withholding reported on any other form."
+  - key: "73"
+    status: MATCH
+    reason: "The program sums the IT-2 box 19 amounts withheld for New York City. The IT-2 instructions say 'NYC tax withheld – Include on Form IT-201, line 73', and New York City withholding on forms other than Form W-2 is refused."
+```

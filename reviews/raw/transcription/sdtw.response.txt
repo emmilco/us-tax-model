@@ -1,0 +1,361 @@
+```yaml
+lines:
+  - id: sdtw.line1
+    printed: "1"
+    label: "Enter your taxable income from Form 1040, 1040-SR, or 1040-NR, line 15. (However, if you are filing Form 2555 (relating to foreign earned income), enter instead the amount from line 3 of the Foreign Earned Income Tax Worksheet in the instructions for Form 1040, line 16.)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line15}
+    note: "The Form 2555 alternative is not encoded. The supplied interface has no Form 2555 input or screening question, and Form 2555 is outside this slice. Taxable income is taken from Form 1040, line 15."
+  - id: sdtw.line2
+    printed: "2"
+    label: "Enter your qualified dividends from Form 1040, 1040-SR, or 1040-NR, line 3a"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line3a}
+  - id: sdtw.line3
+    printed: "3"
+    label: "Enter the amount from Form 4952 (used to figure investment interest expense deduction), line 4g"
+    type: NonNegDollars
+    expr: {op: copy, from: f4952.line4g}
+  - id: sdtw.line4
+    printed: "4"
+    label: "Enter the amount from Form 4952, line 4e* (* If applicable, enter instead the smaller amount you entered on the dotted line next to line 4e of Form 4952.)"
+    type: NonNegDollars
+    expr: {op: copy, from: f4952.line4e}
+    note: "The footnote's dotted-line amount next to Form 4952 line 4e has no separate line in the catalog. The value of f4952.line4e is used. Read: that line already holds the applicable amount."
+  - id: sdtw.line5
+    printed: "5"
+    label: "Subtract line 4 from line 3. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line3, take: sdtw.line4}
+  - id: sdtw.line6
+    printed: "6"
+    label: "Subtract line 5 from line 2. If zero or less, enter -0-**"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line2, take: sdtw.line5}
+    note: "The ** footnote (Form 2555) is outside this slice and is not encoded."
+  - id: sdtw.line7
+    printed: "7"
+    label: "Enter the smaller of line 15 or line 16 of Schedule D"
+    type: Dollars
+    expr: {op: smaller_of, of: [sd.line15, sd.line16]}
+  - id: sdtw.line8
+    printed: "8"
+    label: "Enter the smaller of line 3 or line 4"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line3, sdtw.line4]}
+  - id: sdtw.line9
+    printed: "9"
+    label: "Subtract line 8 from line 7. If zero or less, enter -0-**"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line7, take: sdtw.line8}
+    note: "The ** footnote (Form 2555) is outside this slice and is not encoded."
+  - id: sdtw.line10
+    printed: "10"
+    label: "Add lines 6 and 9"
+    type: NonNegDollars
+    expr: {op: sum, of: [sdtw.line6, sdtw.line9]}
+  - id: sdtw.line11
+    printed: "11"
+    label: "Add lines 18 and 19 of Schedule D**"
+    type: NonNegDollars
+    expr: {op: sum, of: [sd.line18, sd.line19]}
+    note: "The ** footnote (Form 2555) is outside this slice and is not encoded."
+  - id: sdtw.line12
+    printed: "12"
+    label: "Enter the smaller of line 9 or line 11"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line9, sdtw.line11]}
+  - id: sdtw.line13
+    printed: "13"
+    label: "Subtract line 12 from line 10"
+    type: Dollars
+    expr: {op: subtract, from: sdtw.line10, take: sdtw.line12}
+  - id: sdtw.line14
+    printed: "14"
+    label: "Subtract line 13 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line1, take: sdtw.line13}
+  - id: sdtw.line15
+    printed: "15"
+    label: "Enter: $48,350 if single or married filing separately; $96,700 if married filing jointly or qualifying surviving spouse; or $64,750 if head of household."
+    type: NonNegDollars
+    expr: {op: param, ref: qdcg.zero_rate_ceiling}
+  - id: sdtw.line16
+    printed: "16"
+    label: "Enter the smaller of line 1 or line 15"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line1, sdtw.line15]}
+  - id: sdtw.line17
+    printed: "17"
+    label: "Enter the smaller of line 14 or line 16"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line14, sdtw.line16]}
+  - id: sdtw.line18
+    printed: "18"
+    label: "Subtract line 10 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line1, take: sdtw.line10}
+  - id: sdtw.h_ordinary_ceiling
+    printed: "(helper)"
+    label: "$197,300 if single or married filing separately; $394,600 if married filing jointly or qualifying surviving spouse; or $197,300 if head of household"
+    type: NonNegDollars
+    expr: {op: param, ref: sdtw.ordinary_ceiling}
+  - id: sdtw.line19
+    printed: "19"
+    label: "Enter the smaller of line 1 or: $197,300 if single or married filing separately; $394,600 if married filing jointly or qualifying surviving spouse; or $197,300 if head of household."
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line1, sdtw.h_ordinary_ceiling]}
+  - id: sdtw.line20
+    printed: "20"
+    label: "Enter the smaller of line 14 or line 19"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line14, sdtw.line19]}
+  - id: sdtw.line21
+    printed: "21"
+    label: "Enter the larger of line 18 or line 20"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [sdtw.line18, sdtw.line20]}
+  - id: sdtw.line22
+    printed: "22"
+    label: "Subtract line 17 from line 16. This amount is taxed at 0%"
+    type: Dollars
+    expr: {op: subtract, from: sdtw.line16, take: sdtw.line17}
+  - id: sdtw.h_zero
+    printed: "(helper)"
+    label: "Zero, for a skipped line"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sdtw.h_reach23
+    printed: "(helper)"
+    label: "If lines 1 and 16 are the same, skip lines 23 through 43 and go to line 44. Otherwise, go to line 23."
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [sdtw.line1, sdtw.line16]}}
+  - id: sdtw.line23
+    printed: "23"
+    label: "Enter the smaller of line 1 or line 13"
+    type: Dollars
+    expr: {op: smaller_of, of: [sdtw.line1, sdtw.line13]}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.line24
+    printed: "24"
+    label: "Enter the amount from line 22. (If line 22 is blank, enter -0-.)"
+    type: Dollars
+    expr: {op: copy, from: sdtw.line22}
+    shown_when: sdtw.h_reach23
+    note: "Line 22 is always computed here, so it is never blank. The blank case is not encoded separately."
+  - id: sdtw.line25
+    printed: "25"
+    label: "Subtract line 24 from line 23. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line23, take: sdtw.line24}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.h_fifteen_ceiling
+    printed: "(helper)"
+    label: "$533,400 if single; $300,000 if married filing separately; $600,050 if married filing jointly or qualifying surviving spouse; or $566,700 if head of household"
+    type: NonNegDollars
+    expr: {op: param, ref: qdcg.fifteen_rate_ceiling}
+  - id: sdtw.line26
+    printed: "26"
+    label: "Enter: $533,400 if single; $300,000 if married filing separately; $600,050 if married filing jointly or qualifying surviving spouse; or $566,700 if head of household."
+    type: NonNegDollars
+    expr: {op: copy, from: sdtw.h_fifteen_ceiling}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.line27
+    printed: "27"
+    label: "Enter the smaller of line 1 or line 26"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line1, sdtw.line26]}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.line28
+    printed: "28"
+    label: "Add lines 21 and 22"
+    type: Dollars
+    expr: {op: sum, of: [sdtw.line21, sdtw.line22]}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.line29
+    printed: "29"
+    label: "Subtract line 28 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line27, take: sdtw.line28}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.line30
+    printed: "30"
+    label: "Enter the smaller of line 25 or line 29"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line25, sdtw.line29]}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.h_line31_figured
+    printed: "(helper)"
+    label: "Line 30 multiplied by 15% (0.15)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sdtw.line30, rate: {param: sdtw.rate15}}
+  - id: sdtw.line31
+    printed: "31"
+    label: "Multiply line 30 by 15% (0.15)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sdtw.h_reach23, {const: true}]}
+          then: sdtw.h_line31_figured
+        - guard: {op: test, eq: [sdtw.h_reach23, {const: false}]}
+          then: sdtw.h_zero
+    shown_when: sdtw.h_reach23
+    note: "A skipped line is blank and adds nothing to line 45. It is held as zero when lines 23 through 43 are skipped."
+  - id: sdtw.line32
+    printed: "32"
+    label: "Add lines 24 and 30"
+    type: Dollars
+    expr: {op: sum, of: [sdtw.line24, sdtw.line30]}
+    shown_when: sdtw.h_reach23
+  - id: sdtw.h_reach33
+    printed: "(helper)"
+    label: "If lines 1 and 32 are the same, skip lines 33 through 43 and go to line 44. Otherwise, go to line 33."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sdtw.h_reach23, {const: true}]}
+        - {op: test, not: {op: test, eq: [sdtw.line1, sdtw.line32]}}
+  - id: sdtw.line33
+    printed: "33"
+    label: "Subtract line 32 from line 23"
+    type: Dollars
+    expr: {op: subtract, from: sdtw.line23, take: sdtw.line32}
+    shown_when: sdtw.h_reach33
+  - id: sdtw.h_line34_figured
+    printed: "(helper)"
+    label: "Line 33 multiplied by 20% (0.20)"
+    type: Dollars
+    expr: {op: multiply_rate, amount: sdtw.line33, rate: {param: sdtw.rate20}}
+  - id: sdtw.line34
+    printed: "34"
+    label: "Multiply line 33 by 20% (0.20)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sdtw.h_reach33, {const: true}]}
+          then: sdtw.h_line34_figured
+        - guard: {op: test, eq: [sdtw.h_reach33, {const: false}]}
+          then: sdtw.h_zero
+    shown_when: sdtw.h_reach33
+    note: "A skipped line is blank and adds nothing to line 45. It is held as zero when lines 33 through 43 are skipped."
+  - id: sdtw.h_reach35
+    printed: "(helper)"
+    label: "If Schedule D, line 19, is zero or blank, skip lines 35 through 40 and go to line 41. Otherwise, go to line 35."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sdtw.h_reach33, {const: true}]}
+        - {op: test, gt: [sd.line19, {const: 0}]}
+  - id: sdtw.line35
+    printed: "35"
+    label: "Enter the smaller of line 9 above or Schedule D, line 19"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sdtw.line9, sd.line19]}
+    shown_when: sdtw.h_reach35
+  - id: sdtw.line36
+    printed: "36"
+    label: "Add lines 10 and 21"
+    type: NonNegDollars
+    expr: {op: sum, of: [sdtw.line10, sdtw.line21]}
+    shown_when: sdtw.h_reach35
+  - id: sdtw.line37
+    printed: "37"
+    label: "Enter the amount from line 1 above"
+    type: NonNegDollars
+    expr: {op: copy, from: sdtw.line1}
+    shown_when: sdtw.h_reach35
+  - id: sdtw.line38
+    printed: "38"
+    label: "Subtract line 37 from line 36. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line36, take: sdtw.line37}
+    shown_when: sdtw.h_reach35
+  - id: sdtw.line39
+    printed: "39"
+    label: "Subtract line 38 from line 35. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sdtw.line35, take: sdtw.line38}
+    shown_when: sdtw.h_reach35
+    note: "If Schedule D line 19 is zero, line 35 is zero, so this line is zero. Line 41 then adds nothing for line 39, as it would for a blank line."
+  - id: sdtw.h_line40_figured
+    printed: "(helper)"
+    label: "Line 39 multiplied by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sdtw.line39, rate: {param: sdtw.rate25}}
+  - id: sdtw.line40
+    printed: "40"
+    label: "Multiply line 39 by 25% (0.25)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sdtw.h_reach35, {const: true}]}
+          then: sdtw.h_line40_figured
+        - guard: {op: test, eq: [sdtw.h_reach35, {const: false}]}
+          then: sdtw.h_zero
+    shown_when: sdtw.h_reach35
+  - id: sdtw.h_reach41
+    printed: "(helper)"
+    label: "If Schedule D, line 18, is zero or blank, skip lines 41 through 43 and go to line 44. Otherwise, go to line 41."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sdtw.h_reach33, {const: true}]}
+        - {op: test, gt: [sd.line18, {const: 0}]}
+    note: "Open point: when Schedule D line 19 is zero, the text sends the filer straight to line 41, past the line 18 test. Reading chosen: the line 18 test governs lines 41 to 43 on either path. When lines 18 and 19 of Schedule D are both zero, line 42 works out to zero under either reading, so the tax is the same."
+  - id: sdtw.line41
+    printed: "41"
+    label: "Add lines 21, 22, 30, 33, and 39"
+    type: Dollars
+    expr: {op: sum, of: [sdtw.line21, sdtw.line22, sdtw.line30, sdtw.line33, sdtw.line39]}
+    shown_when: sdtw.h_reach41
+  - id: sdtw.line42
+    printed: "42"
+    label: "Subtract line 41 from line 1"
+    type: Dollars
+    expr: {op: subtract, from: sdtw.line1, take: sdtw.line41}
+    shown_when: sdtw.h_reach41
+  - id: sdtw.h_line43_figured
+    printed: "(helper)"
+    label: "Line 42 multiplied by 28% (0.28)"
+    type: Dollars
+    expr: {op: multiply_rate, amount: sdtw.line42, rate: {param: sdtw.rate28}}
+  - id: sdtw.line43
+    printed: "43"
+    label: "Multiply line 42 by 28% (0.28)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sdtw.h_reach41, {const: true}]}
+          then: sdtw.h_line43_figured
+        - guard: {op: test, eq: [sdtw.h_reach41, {const: false}]}
+          then: sdtw.h_zero
+    shown_when: sdtw.h_reach41
+  - id: sdtw.line44
+    printed: "44"
+    label: "Figure the tax on the amount on line 21. If the amount on line 21 is less than $100,000, use the Tax Table to figure the tax. If the amount on line 21 is $100,000 or more, use the Tax Computation Worksheet"
+    type: Dollars
+    expr: {op: copy, from: {def: tax_on_amount, bind: {amount: sdtw.line21, status: f1040.status}, line: tax}}
+  - id: sdtw.line45
+    printed: "45"
+    label: "Add lines 31, 34, 40, 43, and 44"
+    type: Dollars
+    expr: {op: sum, of: [sdtw.line31, sdtw.line34, sdtw.line40, sdtw.line43, sdtw.line44]}
+  - id: sdtw.line46
+    printed: "46"
+    label: "Figure the tax on the amount on line 1. If the amount on line 1 is less than $100,000, use the Tax Table to figure the tax. If the amount on line 1 is $100,000 or more, use the Tax Computation Worksheet"
+    type: Dollars
+    expr: {op: copy, from: {def: tax_on_amount, bind: {amount: sdtw.line1, status: f1040.status}, line: tax}}
+  - id: sdtw.line47
+    printed: "47"
+    label: "Tax on all taxable income (including capital gains and qualified dividends). Enter the smaller of line 45 or line 46. Also, include this amount on Form 1040, 1040-SR, or 1040-NR, line 16."
+    type: Dollars
+    expr: {op: smaller_of, of: [sdtw.line45, sdtw.line46]}
+    note: "The Form 2555 instruction (enter on line 4 of the Foreign Earned Income Tax Worksheet instead) is outside this slice and is not encoded."
+```

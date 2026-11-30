@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer claims Section B property for an existing home and also has Section A improvements related to construction of a new main home that were made after moving in, so the filer can truthfully answer no because the improvements were not installed as part of building the home."
+    irs_text: "i5695 (2025) p. 5, Line 17e: \"Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\""
+    why: "The question keys on installation \"as part of building,\" while the IRS excludes construction-related improvements even after occupancy; answering no leaves the tool computing Section A amounts the IRS says to skip."
+  - kind: "UNCLEAR"
+    situation: "When Section B property is in an existing home but Section A improvements relate to a new home's construction, the filer can reasonably read \"any of it\" as referring only to the Section B property or to all Part II property."
+    irs_text: "f5695 (2025) p. 4, line 30: \"Add lines 28 and 29h\"."
+    why: "The screen is gated only on Section B, but line 30 also includes Section A through line 28, so the antecedent of \"it\" is unclear and can change whether the filer must answer yes."

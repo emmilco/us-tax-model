@@ -1,0 +1,7 @@
+lines:
+  - id: oi8z.taxable
+    printed: "(helper)"
+    label: "Other income. Use line 8z to report any taxable income not reported elsewhere on your return or other schedules. List the type and amount of income."
+    type: NonNegDollars
+    expr: {op: copy, from: oi8z.amount}
+    note: "Open point: the IRS text says to list the type and amount of each line 8z item. It gives no arithmetic for any kind. Pub. 525 figures recoveries and the taxable part of disaster relief, and Pub. 970 figures taxable Coverdell or QTP distributions. The supplied input oi8z.amount is already the amount to include in income for 2025, so this line copies it for every kind. Unresolved limitation: the instructions list a 'loss on certain corrective distributions of excess deferrals' as a line 8z item, and a loss would reduce income. The declared types (oi8z.amount and oi8z.taxable are both NonNegDollars) cannot represent a negative entry. No screening input is supplied for this case, so it is not refused. Such a loss cannot be encoded here, and it must not be entered as a positive amount."

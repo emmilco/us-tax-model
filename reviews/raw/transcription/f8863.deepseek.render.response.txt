@@ -1,0 +1,76 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The line computes the total of all Parts III, line 30 amounts, as Form 8863 line 1 directs."
+  - key: "2"
+    status: MISMATCH
+    reason: "IRS line 2 says '$180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse'; the restatement also gives $90,000 for married filing separately, which the instructions say cannot claim an education credit."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 takes Form 1040 line 11b and refuses the Form 2555/4563/Puerto Rico excluded-income computation, which the IRS directs to Pub. 970."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 subtracts line 3 from line 2; the program stops the later Part I lines when line 4 is not more than zero."
+  - key: "5"
+    status: MISMATCH
+    reason: "IRS line 5 says '$20,000 if married filing jointly; or $10,000 if single, head of household, or qualifying surviving spouse'; the restatement adds $10,000 for married filing separately, which cannot claim the credit."
+  - key: "7"
+    status: MATCH
+    reason: "The formula computes line 6's ratio, capped at 1, and multiplies line 1 by it, as line 7 with line 6 directs."
+  - key: "7 (box)"
+    status: MATCH
+    reason: "The box is set for a non-joint return when the under-24 age, student, support, and living-parent conditions apply, matching the line 7 refundable-credit restriction."
+  - key: "8"
+    status: MATCH
+    reason: "Line 8 multiplies line 7 by 40% unless the line 7 box applies; when the box applies, the instructions say to skip line 8, so zero is correct."
+  - key: "9"
+    status: MATCH
+    reason: "Line 9 subtracts line 8 from line 7, and the result cannot be negative because line 8 is at most 40% of line 7."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 totals all Parts III, line 31 amounts for the lifetime learning credit."
+  - key: "11"
+    status: MATCH
+    reason: "Line 11 takes the smaller of line 10 and $10,000."
+  - key: "12"
+    status: MATCH
+    reason: "Line 12 multiplies line 11 by 20%."
+  - key: "13"
+    status: MISMATCH
+    reason: "IRS line 13 says $180,000 if married filing jointly, or $90,000 if single, head of household, or qualifying surviving spouse; the restatement adds $90,000 for married filing separately, although married filing separately cannot claim education credits."
+  - key: "14"
+    status: MATCH
+    reason: "Line 14 takes Form 1040 line 11b and refuses the excluded-income computation the IRS sends to Pub. 970."
+  - key: "15"
+    status: MISMATCH
+    reason: "IRS line 15 says if zero or less, 'skip lines 16 and 17, enter -0- on line 18, and go to line 19'; the restatement instead enters -0- on line 15 and does not skip line 16."
+  - key: "16"
+    status: MISMATCH
+    reason: "IRS line 16 gives $20,000 for married filing jointly or $10,000 for single, head of household, or qualifying surviving spouse; the restatement adds married filing separately and reports line 16 whenever line 10 is positive even though line 15 says to skip line 16 when line 15 is zero or less."
+  - key: "18"
+    status: MISMATCH
+    reason: "IRS line 10 says if line 10 is zero, 'skip lines 11 through 17, enter -0- on line 18'; the restatement always divides line 15 by line 16, using lines that are not reported when line 10 is zero."
+  - key: "(CLW 1)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 1 takes Form 8863 line 18."
+  - key: "(CLW 2)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 2 takes Form 8863 line 9."
+  - key: "(CLW 3)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 3 adds lines 1 and 2."
+  - key: "(CLW 4)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 4 takes Form 1040 line 18."
+  - key: "(CLW 5)"
+    status: MATCH
+    reason: "The restatement adds Schedule 3 lines 1 and 2 and refuses the case where other credits, including Schedule 3 lines 6d and 6l, exist."
+  - key: "(CLW 6)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 6 subtracts line 5 from line 4."
+  - key: "(CLW 7)"
+    status: MATCH
+    reason: "Credit Limit Worksheet line 7 takes the smaller of line 3 or line 6."
+  - key: "19"
+    status: MATCH
+    reason: "Line 19 takes the Credit Limit Worksheet line 7 amount; the Schedule 3 carryover does not change the line 19 value."

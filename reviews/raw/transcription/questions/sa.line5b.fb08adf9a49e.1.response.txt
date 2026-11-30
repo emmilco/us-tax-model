@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer made a cash gift to a section 170(c) charity, received a state or local tax credit for it, and applied that credit against their 2025 real estate tax bill, so less real estate tax was paid out of pocket."
+    source_text: "i1040sca p. 3: \"If you meet these conditions and to the extent you apply the state or local tax credit to this or a prior year's state or local tax liability, you may include this amount on line 5a, 5b, or 5c, whichever is appropriate.\""
+    why: "The question and its help ask only for real estate taxes the filer paid and never mention this safe harbor. A filer answering truthfully would leave out the part of the tax satisfied by the credit, which the text allows on line 5b and line 5d needs."
+    bound: ""
+```

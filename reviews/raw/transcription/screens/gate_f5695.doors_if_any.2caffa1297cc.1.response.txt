@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer replaces a broken or worn exterior door in their main home in 2025 for security or appearance, and the new door happens to meet Energy Star requirements; they could truthfully answer no to a question about installing something 'to save or make energy'."
+    irs_text: "i5695 p. 6: 'Line 19a. Enter the amount you paid for the most expensive exterior door that meets the Energy Star program requirements'; p. 3: 'Qualified energy efficiency improvements are the following building envelope components installed on or in your main home ... • Exterior doors.'"
+    why: "The IRS text turns on whether the door meets Energy Star requirements, not on why it was installed. Because the gate asks about the filer's purpose ('to save or make energy'), it can be answered no, which skips lines 19a, 19d and 19e and zeroes a creditable amount."
+  - kind: "UNCLEAR"
+    situation: "A condominium owner or cooperative tenant-stockholder whose association replaced exterior doors in 2025 may not see this as something installed 'at a home' of theirs, or as doors they installed."
+    irs_text: "i5695 p. 2: 'you are treated as having paid your proportionate share of any costs of such association or corporation.'"
+    why: "The gate and the door question do not mention association or cooperative projects. A filer could reasonably read them as covering only work they arranged themselves, and so skip their proportionate share of door costs."
+  - kind: "WIDE"
+    situation: "Exterior doors that do not meet Energy Star requirements, or that were installed at a second home rather than the main home, make the condition true even though every gated line stays zero."
+    irs_text: "i5695 p. 3: 'building envelope components installed on or in your main home ... the component meets certain energy standards.'"
+    why: "The condition asks only whether doors were installed, not whether they qualify. The gated questions are reached but get zero answers."
+```

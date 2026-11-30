@@ -1,0 +1,13 @@
+```yaml
+claims:
+  - item: "ftc.credit"
+    sentences:
+      - quote: "Instead of claiming a credit for eligible foreign taxes, you can choose to deduct foreign income taxes."
+        page: "i1116 p. 2"
+      - quote: "Form 1040 or 1040-SR filers choosing to do so would deduct foreign income taxes on Schedule A (Form 1040), Itemized Deductions."
+        page: "i1116 p. 2"
+      - quote: "Generally, if you take the credit for any eligible foreign taxes, you can’t take any part of that year’s foreign taxes as a deduction."
+        page: "i1116 p. 2"
+    why_uncovered: "ftc.credit always claims the credit whenever there is foreign tax. No question asks whether the filer instead chooses to deduct foreign income taxes on Schedule A. Nothing checks that foreign taxes credited here are kept out of a Schedule A deduction for the same year, and no refusal (on this form or in HANDLED ELSEWHERE) addresses the credit-versus-deduction choice. A filer who itemizes could have the same taxes both credited and deducted, or could be denied the deduction they chose."
+    effect: "amount"
+```

@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer married at the end of 2025 to a spouse who was a nonresident alien at some time in 2025 (no election to treat the spouse as a resident), living with that spouse and paying over half the cost of a home for a child or dependent relative, is told by the help to take the first true line and so answers `mfs`, although the text lets them file as head of household."
+    source_text: "i1040gi p. 14, Head of Household: \"You are considered unmarried for this purpose if any of the following applies. ... You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made.\""
+    why: "The help's only exception to 'take the first line that is true' is living apart for the last six months with a child, so it omits the nonresident alien spouse route to head of household. Such a filer is steered to `mfs`, which changes the tax rates and shuts off the deductions and credits the lines deny to married filing separately."
+    bound: ""

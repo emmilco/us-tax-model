@@ -1,0 +1,343 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s179
+Title: Form 4562, Part I — Election To Expense Certain Property Under Section 179 (Summary for the return)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "5" (NonNegDollars): Choose — [helper "Married filing separately" = false → helper "Subtract line 4 from line 1. If zero or less, enter -0-"] [helper "Married filing separately" = true → helper "On a separate return, that limitation multiplied by 50%"]
+    refusal: when s179.mfs is true, cannot complete Section 179 deduction on a separate return (the spouses' property and the allocation of the dollar limitation). On a separate return the dollar limitation is shared with your spouse and figured with your spouse's property; that is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s179.separate "Married filing separately" (Bool): f1040 line Filing Status = 'mfs'
+- s179.line5_full "Subtract line 4 from line 1. If zero or less, enter -0-" (NonNegDollars): Subtract line 4 from line 1. If zero or less, enter -0-.
+- s179.line5_mfs "On a separate return, that limitation multiplied by 50%" (NonNegDollars): Multiply helper "Subtract line 4 from line 1. If zero or less, enter -0-" by 50% (0.50) (s179.mfs_share).
+- s179.mfs "A section 179 election or carryover on a separate return" (Bool): f1040 line Filing Status = 'mfs' and (line 8 > $0 or line 10 > $0)
+- line 1 "Maximum amount" (a line of this form judged separately) (NonNegDollars): Enter the amount from helper "The maximum section 179 deduction limitation for 2025".
+- line 4 "Reduction in limitation. Subtract line 3 from line 2. If zero or less, enter -0-" (a line of this form judged separately) (NonNegDollars): Subtract line 3 from line 2. If zero or less, enter -0-.
+- line 8 "Total elected cost of section 179 property. Add amounts in column (c), lines 6 and 7" (a line of this form judged separately) (NonNegDollars): Add line 6(c) and line 7.
+- line 10 "Carryover of disallowed deduction from line 13 of your 2024 Form 4562" (a line of this form judged separately) (NonNegDollars): Enter the amount from helper "The carryover of disallowed deduction, asked only when a deduction of an earlier year is left over (zero otherwise)".
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f4562 (2025; created 2025-10-09) page 1 of 3, as laid out =====
+       4562                                                Depreciation and Amortization                                                               OMB No. 1545-0172
+
+
+                                                                                                                                                        2025
+Form
+                                                         (Including Information on Listed Property)
+Department of the Treasury                                         Attach to your tax return.
+                                                                                                                                                       Attachment
+Internal Revenue Service                     Go to www.irs.gov/Form4562 for instructions and the latest information.                                   Sequence No. 179
+Name(s) shown on return                                                    Business or activity to which this form relates                        Identifying number
+
+
+ Part I       Election To Expense Certain Property Under Section 179
+              Note: If you have any listed property, complete Part V before you complete Part I.
+  1    Maximum amount (see instructions) . . . . . . . . . . . . . . . . . . . . . . .                                                             1
+  2    Total cost of section 179 property placed in service (see instructions)       . . . . . . . . . . .                                         2
+  3    Threshold cost of section 179 property before reduction in limitation (see instructions) . . . . . .                                        3
+  4    Reduction in limitation. Subtract line 3 from line 2. If zero or less, enter -0- . . . . . . . . . .                                        4
+  5    Dollar limitation for tax year. Subtract line 4 from line 1. If zero or less, enter -0-. If married filing
+       separately, see instructions . . . . . . . . . . . . . . . . . . . . . . . . .                                                              5
+  6                       (a) Description of property                                (b) Cost (business use only)            (c) Elected cost
+
+
+
+
+  7 Listed property. Enter the amount from line 29 . . . . . . . . .                  7
+  8 Total elected cost of section 179 property. Add amounts in column (c), lines 6 and 7           . . . . . .                                     8
+  9 Tentative deduction. Enter the smaller of line 5 or line 8 . . . . . . . . . . . . . . . .                                                     9
+ 10 Carryover of disallowed deduction from line 13 of your 2024 Form 4562 . . . . . . . . . . .                                                   10
+ 11 Business income limitation. Enter the smaller of business income (not less than zero) or line 5. See instructions                             11
+ 12 Section 179 expense deduction. Add lines 9 and 10, but don’t enter more than line 11 . . . . . .                                              12
+ 13 Carryover of disallowed deduction to 2026. Add lines 9 and 10, less line 12        .       13
+Note: Don’t use Part II or Part III below for listed property. Instead, use Part V.
+ Part II      Special Depreciation Allowance and Other Depreciation (Don’t include listed property. See instructions.)
+ 14 Special depreciation allowance for qualified property (other than listed property) placed in service
+    during the tax year. See instructions . . . . . . . . . . . . . . . . . . . . . . .                                                           14
+ 15 Property subject to section 168(f)(1) election . . . . . . . . . . . . . . . . . . . .                                                        15
+ 16 Other depreciation (including ACRS) . . . . . . . . . . . . . . . . . . . . . .                                                               16
+Part III      MACRS Depreciation (Don’t include listed property. See instructions.)
+                                                            Section A
+ 17 MACRS deductions for assets placed in service in tax years beginning before 2025 . . . . . . .                                                17
+ 18 If you are electing to group any assets placed in service during the tax year into one or more general
+    asset accounts, check here . . . . . . . . . . . . . . . . . . . . . . .
+                   Section B—Assets Placed in Service During 2025 Tax Year Using the General Depreciation System
+  (a) Classification of property   (b) Month and year   (c) Basis for depreciation
+                                                                                     (d) Recovery
+                                        placed in        (business/investment use                     (e) Convention          (f) Method          (g) Depreciation deduction
+      (see instructions)                                                                 period
+                                         service          only—see instructions)
+ 19a 3-year property
+   b 5-year property
+   c 7-year property
+   d 10-year property
+   e 15-year property
+   f 20-year property
+   g 25-year property                                     25 yrs.                         S/L
+   h 50-year property                                     50 yrs.       MM                S/L
+    i Residential rental                                 27.5 yrs.      MM                S/L
+      property                                           27.5 yrs.      MM                S/L
+    j Nonresidential real                                 39 yrs.       MM                S/L
+      property                                                          MM                S/L
+             Section C—Assets Placed in Service During 2025 Tax Year Using the Alternative Depreciation System
+ 20a Class life                                                                           S/L
+   b 12-year                                              12 yrs.                         S/L
+   c 30-year                                              30 yrs.       MM                S/L
+   d 40-year                                              40 yrs.       MM                S/L
+   e 50-year                                              50 yrs.       MM                S/L
+For Paperwork Reduction Act Notice, see separate instructions.                                         Cat. No. 12906N                     Form 4562 (2025) Created 10/9/25
+
+
+===== f4562 (2025; created 2025-10-09) page 2 of 3, as laid out =====
+Form 4562 (2025)                                                                                                                                                      Page 2
+Part IV      Summary (See instructions.)
+ 21 Listed property. Enter amount from line 28 . . . . . . . . . . . . . . . . . . . .                                                              21
+ 22 Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21. Enter
+    here and on the appropriate lines of your return. Partnerships and S corporations—see instructions .                                            22
+ 23a For assets shown in Part III that are placed in service during the current tax year,
+     and have costs capitalized under section 263A, enter the amount of the basis
+     attributable to interest costs capitalized under section 263A(f) . . . . . .                                23a
+    b For assets shown in Part III that are placed in service during the current tax year, and have
+      costs capitalized under section 263A, enter the amount of the basis attributable to costs
+      capitalized under section 263A other than interest costs capitalized under section 263A(f) .               23b
+ Part V      Listed Property (Include automobiles, certain other vehicles, certain aircraft, and property used for
+             entertainment, recreation, or amusement.)
+           Note: For any vehicle for which you are using the standard mileage rate or deducting lease expense, complete only 24a,
+           24b, columns (a) through (c) of Section A, all of Section B, and Section C if applicable.
+        Section A—Depreciation and Other Information (Caution: See the instructions for limits for passenger automobiles.)
+ 24a Do you have evidence to support the business/investment use claimed? . . . . . . . . . .                   Yes         No
+   b If “Yes,” is the evidence written?   . . . . . . . . . . . . . . . . . . . . . . .                         Yes         No
+   c Do you own, lease, or charter an aircraft? Check all that apply. See instructions . . . .        Own       Lease       Charter
+                                          (c)                                      (e)
+          (a)                (b)                                                                     (f)            (g)                  (h)                      (i)
+                                       Business/           (d)           Basis for depreciation
+ Type of property (list Date placed                                                               Recovery        Method/            Depreciation        Elected section 179
+                                    investment use Cost or other basis   (business/investment
+    vehicles first)      in service                                                                period        Convention           deduction                 cost
+                                      percentage                                use only)
+ 25 Special depreciation allowance for qualified listed property placed in service during
+      the tax year and used more than 50% in a qualified business use. See instructions .            25
+ 26 Property used more than 50% in a qualified business use:
+                                       %
+                                       %
+                                       %
+ 27 Property used 50% or less in a qualified business use:
+                                       %                                                     S/L –
+                                       %                                                     S/L –
+                                       %                                                     S/L –
+ 28 Add amounts in column (h), lines 25 through 27. Enter here and on line 21 . . . .                28
+ 29 Add amounts in column (i), line 26. Enter here and on line 7 . . . . . . . . . . . . . . .                            29
+                                                Section B—Information on Use of Vehicles
+Complete this section for vehicles used by a sole proprietor, partner, or other “more than 5% owner,” or related person. If you provided vehicles
+to your employees, first answer the questions in Section C to see if you meet an exception to completing this section for those vehicles.
+                                                                    (a)                (b)              (c)                 (d)                 (e)                (f)
+                                                                 Vehicle 1          Vehicle 2        Vehicle 3           Vehicle 4           Vehicle 5          Vehicle 6
+ 30 Total business/investment miles driven during
+    the year (don’t include commuting miles) .
+ 31 Total commuting miles driven during the year
+ 32 Total other personal (noncommuting)
+    miles driven      . . . . . . . . .
+ 33 Total miles driven during the year. Add
+    lines 30 through 32 . . . . . . .
+ 34 Was the vehicle available for personal                    Yes        No      Yes       No      Yes       No        Yes      No        Yes        No      Yes       No
+    use during off-duty hours? . . . . .
+ 35 Was the vehicle used primarily by a more
+    than 5% owner or related person? . .
+ 36 Is another vehicle available for personal use?
+                                                                                                                                                          Form 4562 (2025)
+
+
+===== f4562 (2025; created 2025-10-09) page 3 of 3, as laid out =====
+Form 4562 (2025)                                                                                                                             Page 3
+ Part V      Listed Property (Include automobiles, certain other vehicles, certain aircraft, and property used for
+             entertainment, recreation, or amusement.) (continued)
+                        Section C—Questions for Employers Who Provide Vehicles for Use by Their Employees
+Answer these questions to determine if you meet an exception to completing Section B for vehicles used by employees who aren’t
+more than 5% owners or related persons. See instructions.
+ 37 Do you maintain a written policy statement that prohibits all personal use of vehicles, including commuting, by                 Yes       No
+    your employees? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+ 38 Do you maintain a written policy statement that prohibits personal use of vehicles, except commuting, by your
+    employees? See the instructions for vehicles used by corporate officers, directors, or 1% or more owners . .
+ 39 Do you treat all use of vehicles by employees as personal use?     . . . . . . . . . . . . . . . .
+ 40 Do you provide more than five vehicles to your employees, obtain information from your employees about the
+    use of the vehicles, and retain the information received? . . . . . . . . . . . . . . . . . . .
+ 41 Do you meet the requirements concerning qualified automobile demonstration use? See instructions . . . .
+    Note: If your answer to 37, 38, 39, 40, or 41 is “Yes,” don’t complete Section B for the covered vehicles.
+Part VI      Amortization
+                                                                                                              (e)
+                                             (b)
+                    (a)                                           (c)                  (d)                Amortization              (f)
+                                      Date amortization
+           Description of costs                           Amortizable amount       Code section            period or     Amortization for this year
+                                           begins
+                                                                                                          percentage
+ 42 Amortization of costs that begins during your 2025 tax year (see instructions):
+
+
+
+ 43 Amortization of costs that began before your 2025 tax year . . . . . .            .   .   .   .   .   .   .    43
+ 44 Total. Add amounts in column (f). See the instructions for where to report .      .   .   .   .   .   .   .    44
+                                                                                                                                 Form 4562 (2025)
+
+
+===== i4562 (2025) page 4 of 24, as laid out =====
+Worksheet 1. Worksheet for Lines 1, 2, and 3                                                                                                                  Keep for Your Records
+
+ Maximum section 179 limitation calculation.
+
+      1.* Enter total cost of section 179 property (including qualified section 179 real property) placed in service during the tax year
+          beginning in 2025 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       2. The maximum section 179 deduction limitation for 2025                          ..............................................                                            $2,500,000
+
+       3. Enter the smaller of line 1 or line 2 here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       4. Enter the amount from line 3 here and on Form 4562, line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ Maximum threshold cost of section 179 property before reduction in limitation calculation.
+
+       5. Enter the amount from line 1 here and on Form 4562, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+       6. Base maximum threshold cost of section 179 property before reduction in limitation for 2025. Enter this amount on Form                                                   $4,000,000
+          4562, line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ Maximum elected cost for Form 4562, lines 6 and 7, column (c).
+
+       7. Enter the smaller of line 1 or line 4. The total amount you enter on Form 4562, lines 6 and 7, column (c), cannot
+          exceed this amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+ * For line 1 of this worksheet, include the total amount of eligible section 179 property (including qualified section 179 real property), not just the amount for which you are
+ making the election. See the instructions for line 2.
+
+
+
+
+• An amended return filed within the time prescribed by law                                                 benefit of the section 179 expense deduction must be
+for the applicable tax year. The election made on an                                                        reported as “other income” on your return.
+amended return must specify the item of section 179                                                             If any qualified section 179 disaster assistance property
+property to which the election applies and the part of the cost                                             ceases to be used in the applicable federally declared
+of each such item to be taken into account. The amended                                                     disaster area in any year after you claim the increased
+return must also include any resulting adjustments to taxable                                               section 179 expense deduction for that property, the benefit
+income.                                                                                                     of the increased section 179 expense deduction must be
+   Election for certain qualified section 179 real                                                          reported as “other income” on your return. Similar rules apply
+property. You can elect to expense certain qualified real                                                   if qualified Liberty Zone property ceases to be used in the
+property that you first placed in service as section 179                                                    Liberty Zone, if qualified section 179 GO Zone property
+property for tax years beginning in 2025. For more                                                          ceases to be used in the GO Zone, if qualified section 179
+information, see Election, earlier.                                                                         Recovery Assistance property ceases to be used in the
+Revocation. The election (or any specification made in the                                                  Recovery Assistance area, if qualified empowerment zone
+election) can be revoked without obtaining IRS approval by                                                  property ceases to be used in an empowerment zone by an
+filing an amended return. The amended return must be filed                                                  enterprise zone business, or if qualified renewal property
+within the time prescribed by law for the applicable tax year.                                              ceases to be used in a renewal community by a renewal
+The amended return must include any resulting adjustments                                                   community business in any year after you claim the increased
+to taxable income or to the tax liability (for example, allowable                                           section 179 expense deduction.
+depreciation in that tax year for the item of section 179
+property to which the revocation pertains). For more                                                        Line 2
+information and examples, see Regulations sections                                                          Enter the total cost of all section 179 property you placed in
+1.179-5(c)(3) and (c)(4). Once made, the revocation is                                                      service during the tax year (including the total cost of
+irrevocable.                                                                                                qualified real property that you elect to treat as section 179
+                                                                                                            property). Also, include the cost of the following.
+Caution: If you elect to expense section 179 property, you                                                  • Any listed property from Part V.
+must reduce the amount on which you figure your                                                             • Any property placed in service by your spouse, even if you
+depreciation or amortization deduction (including any special                                               are filing a separate return. This includes qualified section
+depreciation allowance) by the section 179 expense                                                          179 real property that your spouse made the election to treat
+deduction.                                                                                                  as section 179 property for 2025.
+
+Line 1                                                                                                      Line 3
+Generally, the maximum section 179 expense deduction is                                                     The amount of section 179 property for which you can make
+$2,500,000 for section 179 property (including qualified                                                    the election is limited to the maximum dollar amount on
+section 179 real property) placed in service during the tax                                                 line 1. This amount is reduced if the cost of all section 179
+year beginning in 2025.                                                                                     property placed in service in 2025 is more than $4,000,000.
+                                                                                                               For a partnership, these limitations apply to the
+Tip: You can use Worksheet 1 to assist you in determining                                                   partnership and each partner. For an S corporation, these
+the amount to enter on line 1.                                                                              limitations apply to the S corporation and each shareholder.
+Recapture rule. If the section 179 property is not used                                                     For a controlled group, all component members are treated
+predominantly (more than 50%) in your trade or business at                                                  as one taxpayer.
+any time before the end of the property’s recovery period, the
+
+4                                                                                                                                                        Instructions for Form 4562 (2025)
+
+
+===== i4562 (2025) page 5 of 24, in reading order =====
+Line 5
+If line 5 is zero, you cannot elect to expense any section 179 property. In this case, skip lines 6 through 11, enter zero on line 12, and enter the carryover of any disallowed deduction from 2024 (which does not include amounts attributable to qualified section 179 real property) on line 13.
+See Special rules for qualified section 179 real property, earlier.
+If you are married filing separately, you and your spouse must allocate the dollar limitation for the tax year. To do so, multiply the total limitation that you would otherwise enter on line 5 by 50% (0.50), unless you both elect a different allocation. If you both elect a different allocation, multiply the total limitation by the percentage elected. The sum of the percentages you and your spouse elect must equal 100%.
+Do not enter on line 5 more than your share of the total dollar limitation.
+Line 6
+Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.
+Column (a)—Description of property. Enter a brief description of the property you elect to expense (for example, truck, office furniture, qualified improvement property, roof, etc.).
+Column (b)—Cost (business use only). Enter the cost of the property. If you acquired the property through a trade-in, do not include any carryover basis of the property traded in. Include only the excess of the cost of the property over the value of the property traded in.
+Column (c)—Elected cost. Enter the amount you elect to expense. You can depreciate the amount you do not expense. See the line 19 and line 20 instructions. To report your share of a section 179 expense deduction from a partnership or an S corporation, enter “from Schedule K-1 (Form 1065)” or “from Schedule K-1 (Form 1120-S)” across columns (a) and (b).
+Line 7
+Enter the amount that you elected to expense for listed property (defined earlier) on line 29 here. For more information, see Part V—Listed Property, later.
+Line 10
+The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation. If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562.
+Line 11
+The total cost you can deduct is limited to your taxable income from the active conduct of a trade or business during the year. You are considered to actively conduct a trade or business only if you meaningfully participate in its management or operations. A mere passive investor is not considered to actively conduct a trade or business.
+Note: If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction.
+Individuals. Enter the smaller of line 5 or the total taxable income from any trade or business you actively conducted, computed without regard to any section 179 expense deduction, the deduction for one-half of self-employment taxes under section 164(f), or any net operating loss deduction. Also, include all wages, salaries, tips, and other compensation you earned as an employee (from Form 1040, line 1a). Do not reduce this amount by unreimbursed employee business expenses. If you are married filing a joint return, combine the total taxable incomes for you and your spouse.
+Partnerships. Enter the smaller of line 5 or the partnership’s total items of income and expense, described in section 702(a), from any trade or business the partnership actively conducted (other than credits, tax-exempt income, the section 179 expense deduction, and guaranteed payments under section 707(c)).
+S corporations. Enter the smaller of line 5 or the corporation’s total items of income and expense described in section 1366(a) from any trade or business the corporation actively conducted (other than credits, tax-exempt income, the section 179 expense deduction, and the deduction for compensation paid to the corporation’s shareholder-employees).
+Corporations other than S corporations. Enter the smaller of line 5 or the corporation’s taxable income before the section 179 expense deduction, net operating loss deduction, and special deductions (excluding items not derived from a trade or business actively conducted by the corporation).
+Line 12
+The limitations on lines 5 and 11 apply to the taxpayer, and not to each separate business or activity. Therefore, if you have more than one business or activity, you may allocate your allowable section 179 expense deduction among them.
+To do so, enter “Summary” at the top of Part I of the separate Form 4562 you are completing for the total amounts from all businesses or activities. Do not complete the rest of that form. On line 12 of the Form 4562 you prepare for each separate business or activity, enter the amount allocated to the business or activity from the “Summary.” No other entry is required in Part I of the separate Form 4562 prepared for each business or activity.
+Part II. Special Depreciation Allowance and Other Depreciation
+Line 14
+For qualified property (defined later) placed in service during the tax year, you may be able to take an additional special depreciation allowance. The special depreciation allowance applies only for the first year the property is placed in service. The allowance is an additional deduction you can take after any section 179 expense deduction and before you figure regular depreciation under MACRS.
+Qualified property. You can take the special depreciation allowance for certain qualified property acquired after January 19, 2025; certain qualified property acquired after September 27, 2017, and before January 20, 2025; certain plants bearing fruits and nuts planted or grafted after January 19, 2025; certain plants bearing fruits and nuts planted or
+5
+Instructions for Form 4562 (2025)
+

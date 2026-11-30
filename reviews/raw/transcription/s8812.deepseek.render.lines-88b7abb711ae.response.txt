@@ -1,0 +1,7 @@
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "The restatement follows the IRS line 27 routing: for line 16b under $5,100 use the smaller of lines 17 and 20; for $5,100 or more use line 17 when line 20 covers it, otherwise the smaller of lines 17 and 26, with zero on stops. The Puerto Rico Part II-B case is excluded by the stated refusal."
+  - key: "(CLW B 11)"
+    status: MATCH
+    reason: "The restatement matches Credit Limit Worksheet B lines 6 and 11: when line 2 is $5,100 or more and line 5 is less than line 1, line 11 is lines 7 through 11 (line 9 minus line 10, not below zero); otherwise it is zero. The Puerto Rico exception is excluded by the refusal."

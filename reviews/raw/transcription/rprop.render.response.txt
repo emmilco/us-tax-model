@@ -1,0 +1,45 @@
+```yaml
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "Residential matches the rule that it is \"a building in which 80% or more of the total rent is from dwelling units\". Nonresidential is the other real property. Personal property and land improvements such as appliances, carpet, furniture and fences are separated out and refused."
+  - key: "(screen) (rprop.short_class)"
+    status: MISMATCH
+    reason: "The restatement asks about a building \"used mainly to sell gasoline,\" but Pub. 946 says a retail motor fuels outlet is real property \"used to a substantial extent in the retail marketing of petroleum\" that meets any one of three tests, such as \"It is not larger than 1,400 square feet.\" A qualifying outlet not used mainly for fuel would wrongly pass this screen and be depreciated over 39 years."
+  - key: "(b) (rprop.month)"
+    status: MATCH
+    reason: "This matches Pub. 527: property is placed in service \"when it is ready and available for a specific use,\" and converted property is placed in service \"on the date of the change.\""
+  - key: "(b) (rprop.year)"
+    status: MATCH
+    reason: "This uses the same ready-and-available placed-in-service rule. Before1987 is the bucket for property that predates MACRS."
+  - key: "(c)"
+    status: MISMATCH
+    reason: "The restatement leaves out the business-use step. The instructions say \"multiply the cost or other basis of the property by the percentage of business/investment use,\" and \"your share\" does not clearly capture that. The rule for a converted home (the smaller of its value and your adjusted basis) is also not stated anywhere in the text given."
+  - key: "(screen) (rprop.qip)"
+    status: MATCH
+    reason: "This tracks the definition: an \"improvement to an interior portion of a building ... placed in service after the date the building was first placed in service,\" excluding an enlargement, an elevator or escalator, and the internal structural framework. The glossary limits it to nonresidential property placed in service after 2017."
+  - key: "(screen) (rprop.disposed)"
+    status: MATCH
+    reason: "This covers disposition and retirement, where you \"permanently withdraw it from use\"; Pub. 527 says you stop depreciating when you retire property from service. Such cases are refused."
+  - key: "(screen) (rprop.fast)"
+    status: MATCH
+    reason: "This screens out section 179 and the special allowance, which reduce basis, and any method other than straight line over 27.5 or 39 years. Those are the only cases where Tables A-6 and A-7a do not apply."
+  - key: "(screen) (rprop.ads)"
+    status: MATCH
+    reason: "This screens out ADS property, which the instructions say goes on lines 20a–20e and uses \"the straight line method over the ADS recovery period.\""
+  - key: "(screen) (rprop.basis_changed)"
+    status: MATCH
+    reason: "Pub. 946 says \"You must stop using the tables if you adjust the basis ... for any reason other than\" depreciation or a separately depreciated improvement. Asking more broadly only refuses more cases, which is conservative."
+  - key: "(screen) (rprop.credit)"
+    status: MATCH
+    reason: "The column (c) instructions list the disabled access credit and the deduction for barrier removal among credits and deductions that reduce basis. Such cases are refused."
+  - key: "(screen) (rprop.coop)"
+    status: MATCH
+    reason: "Pub. 527 sends depreciation of cooperative stock to chapter 4. Such cases are refused."
+  - key: "(screen) (rprop.exchanged)"
+    status: MATCH
+    reason: "Pub. 527 lists these acquisitions as cases where \"You can't use cost as a basis,\" and like-kind exchange and involuntary conversion property has its own rules. Such cases are refused."
+  - key: "(g)"
+    status: MATCH
+    reason: "This follows the instruction to \"Multiply column (c) by the applicable rate from the appropriate table,\" using Table A-6 (27.5 years) or Table A-7a (39 years) by month placed in service and year of recovery. Disposals, 31.5-year property and the other excluded cases are refused."
+```

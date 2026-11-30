@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - id: f1040.line7b_sd_not_required
+    printed: "7b"
+    label: "Check if: Schedule D not required"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          eq: ["sd.filed", {const: false}]
+        - op: test
+          gt: ["f1040.line7a", {const: 0}]
+    note: >-
+      The IRS text says "If Exception 1 applies, check the 'Schedule D not required' box on line 7b"
+      and "enter your total capital gain distributions (from box 2a of Form(s) 1099-DIV) on line 7a".
+      The excerpt begins partway through the conditions for Exception 1, so its full wording is not
+      before me. Chosen reading: Exception 1 applies, and the box is checked, exactly when no Schedule D
+      is filed (sd.filed false) and line 7a reports capital gain distributions (more than zero). With no
+      Schedule D and nothing on line 7a, there are no distributions to report, and the box is left
+      unchecked. This reading is open, since a vacuous Exception 1 could also be read as checking the box.
+      The separate 7b box "includes child's capital gain or (loss)", with its Form 8814 line 10 amount,
+      is not this line. It is not encoded, and the closed interface supplies no Form 8814 input.
+```

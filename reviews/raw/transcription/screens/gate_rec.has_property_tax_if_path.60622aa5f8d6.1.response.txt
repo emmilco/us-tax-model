@@ -1,0 +1,6 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer paid and deducted real estate tax in 2024 for an earlier assessment period (for example, a 2023 property tax bill paid in 2024), and part of that tax was refunded in 2025."
+    irs_text: "p525 (2025) p. 26, Worksheet 2a, line 2: \"Enter the refunds received for state and local real estate taxes and state and local personal property taxes\"; line 4: \"real estate taxes, and personal property taxes paid in 2024 (generally, this is the amount reported on your 2024 Schedule A (Form 1040), line 5d)\""
+    why: "The worksheet counts refunds of taxes paid and deducted in 2024, whatever period the bill covers. A filer could read \"a refund of 2024 real estate or personal property tax\" as tax for the 2024 assessment year, answer no, and drop a refund the line requires."

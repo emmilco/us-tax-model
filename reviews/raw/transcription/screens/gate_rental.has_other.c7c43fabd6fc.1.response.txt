@@ -1,0 +1,10 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The gate question is only \"For this rental property — Other\", so a filer can't tell what they are confirming or that it means every rental expense not covered by the earlier expense questions."
+    irs_text: "\"Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18.\" (i1040se 2025 p. 7, Line 19)"
+    why: "The gate never says \"expenses\" or \"not listed elsewhere\". A filer with an unlisted cost, such as bank fees, pest control, or HOA dues, could read the bare word \"Other\" as asking about something else and answer no, which silently zeroes line 19."
+  - kind: "UNCLEAR"
+    situation: "A filer who placed energy efficient commercial building property or retrofit property in service in 2025 may not see a section 179D deduction as an \"Other\" expense of the rental."
+    irs_text: "\"You may be able to deduct, on line 19, part or all of the cost of energy efficient commercial building property and energy efficient building retrofit property placed in service during the tax year.\" (i1040se 2025 p. 7, Line 19)"
+    why: "The gate wording, and the gated question's \"paid in 2025\" framing and help text that sends improvements to the buildings section, steer a filer away from treating a capitalized 179D amount as line 19 \"Other\". The filer could answer no and drop the deduction."

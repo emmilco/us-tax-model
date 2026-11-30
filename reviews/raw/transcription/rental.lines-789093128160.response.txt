@@ -1,0 +1,214 @@
+```yaml
+lines:
+  - id: rental.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: rental.h_day
+    printed: "(helper)"
+    label: "One day, counted as one cent so that day counts can be compared and divided"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.day_cents}
+  - id: rental.h_tenth
+    printed: "(helper)"
+    label: "Ten cents per personal-use day (for the 10% test: personal days times 10 compared with rental days)"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.tenth_cents}
+  - id: rental.h_fair_c
+    printed: "(helper)"
+    label: "Days rented at a fair rental price, in cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_fair}
+  - id: rental.h_overlap_c
+    printed: "(helper)"
+    label: "Days both rented at a fair rental price and used personally, in cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_overlap}
+  - id: rental.h_pers_c
+    printed: "(helper)"
+    label: "Days of personal use, in cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_personal}
+  - id: rental.h_pers10
+    printed: "(helper)"
+    label: "Days of personal use times 10, in cents"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_tenth, count: rental.days_personal}
+  - id: rental.h_rent_home_c
+    printed: "(helper)"
+    label: "Days rented at a fair rental price, not counting days also used personally (for the home-use test), in cents"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_fair_c, take: rental.h_overlap_c}
+  - id: rental.h_home
+    printed: "(helper)"
+    label: "You used the unit as a home: personal use more than the greater of 14 days or 10% of the total days it was rented to others at a fair rental price"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.personal_any, {const: true}]}
+        - {op: test, gt: [rental.h_pers_c, {param: rental.home_days}]}
+        - {op: test, gt: [rental.h_pers10, rental.h_rent_home_c]}
+    note: "Per Pub. 527, a day rented at a fair price but used personally counts as personal use and not as rental use for this test; the 10% test is written as 10 x personal days > rental days, which is exact."
+  - id: rental.h_tiny
+    printed: "(helper)"
+    label: "Used as a home and rented out for fewer than 15 days: do not report the rental income and do not deduct any rental expenses"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.h_home, {const: true}]}
+        - {op: test, lt: [rental.days_fair, {param: rental.min_rental_days}]}
+  - id: rental.h_use_sum
+    printed: "(helper)"
+    label: "Days rented at a fair rental price plus days of personal use, in cents"
+    type: NonNegDollars
+    expr: {op: sum, of: [rental.h_fair_c, rental.h_pers_c]}
+  - id: rental.h_use_c
+    printed: "(helper)"
+    label: "Total days of use (a day rented at a fair price and also used personally counted once, as rental use), in cents"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_use_sum, take: rental.h_overlap_c}
+  - id: rental.h_mort_amt
+    printed: "(helper)"
+    label: "Mortgage interest paid to banks, etc. (before allocating for personal use)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.has_mortgage, {const: true}]}
+          then: rental.amt12
+        - guard: {op: test, eq: [rental.has_mortgage, {const: false}]}
+          then: rental.h_zero
+  - id: rental.h_mort_alloc
+    printed: "(helper)"
+    label: "Mortgage interest allocated to rental use (days rented at a fair rental price / total days of use)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_mort_amt, part: rental.h_fair_c, whole: rental.h_use_c, places: 9}
+    note: "The IRS text says to allocate expenses by days of personal use to total use (example 7 / 70; Pub. 527 85/99) without stating a rounding of the fraction; read as unrounded and approximated by 9 decimal places. If there are no days of use at all the ratio is undefined and the line is unknown."
+  - id: rental.h_mort_excess
+    printed: "(helper)"
+    label: "Paid more mortgage interest than shown on Form 1098 (see Pub. 334 for deduction limits)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.has_mortgage, {const: true}]}
+        - {op: test, eq: [rental.mortgage_excess, {const: true}]}
+  - id: rental.line12
+    printed: "12"
+    label: "Mortgage interest paid to banks, etc. (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.h_tiny, {const: true}]}
+          then: rental.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rental.h_tiny, {const: false}]}
+              - {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_mort_alloc
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rental.h_tiny, {const: false}]}
+              - {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_mort_amt
+    refuses: [rental.h_mort_excess, rental.part_home]
+    note: "Interest above the Form 1098 amount requires the Pub. 334 limit analysis and an attached statement; the tool refuses that case rather than computing it. Expenses of a part of a home rented out need allocation to the rented part, which the tool refuses."
+  - id: rental.h_other_amt
+    printed: "(helper)"
+    label: "Other expenses (before allocating for personal use)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.has_other, {const: true}]}
+          then: rental.amt19
+        - guard: {op: test, eq: [rental.has_other, {const: false}]}
+          then: rental.h_zero
+  - id: rental.h_other_alloc
+    printed: "(helper)"
+    label: "Other expenses allocated to rental use (days rented at a fair rental price / total days of use)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_other_amt, part: rental.h_fair_c, whole: rental.h_use_c, places: 9}
+    note: "Same reading of the unrounded allocation fraction as for line 12."
+  - id: rental.line19
+    printed: "19"
+    label: "Other (list)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.h_tiny, {const: true}]}
+          then: rental.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rental.h_tiny, {const: false}]}
+              - {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_other_alloc
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [rental.h_tiny, {const: false}]}
+              - {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_other_amt
+    refuses: [rental.bought_lease, rental.vehicle, rental.part_home]
+    note: "Leasehold cost (deducted in equal parts over the lease term) and auto rental or lease payments, which the instructions place on line 19, are not computed; the tool refuses them. The section 179D deduction that may go on line 19 has no input in this interface and is not included."
+  - id: rental.h_has_loss
+    printed: "(helper)"
+    label: "Line 20 is more than line 3 (the result on line 21 is a loss)"
+    type: Bool
+    expr: {op: test, gt: [rental.line20, rental.line3]}
+  - id: rental.h_risk
+    printed: "(helper)"
+    label: "Loss with amounts for which you are not at risk (use Form 6198)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.not_at_risk, {const: true}]}
+        - {op: test, eq: [rental.h_has_loss, {const: true}]}
+  - id: rental.h_home_loss
+    printed: "(helper)"
+    label: "Used as a home and a net loss: deductible rental expenses limited (Pub. 527, Worksheet 5-1)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.h_home, {const: true}]}
+        - {op: test, eq: [rental.h_has_loss, {const: true}]}
+  - id: rental.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr: {op: subtract, from: rental.line3, take: rental.line20}
+    refuses: [rental.h_risk, rental.h_home_loss]
+    note: "For a rental property only line 3 applies. A loss with amounts not at risk needs Form 6198, and a net loss on a unit used as a home needs Pub. 527 Worksheet 5-1 (line 2 instructions: 'you may not be able to deduct all your rental expenses'); the tool refuses both."
+  - id: rental.h_prior_ws51
+    printed: "(helper)"
+    label: "Held-back loss includes expenses carried over under Pub. 527, Worksheet 5-1"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.prior_any, {const: true}]}
+        - {op: test, eq: [rental.prior_ws51, {const: true}]}
+  - id: rental.prior_loss
+    printed: "IV/V (c)"
+    label: "Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.prior_any, {const: true}]}
+          then: rental.prior_amt
+        - guard: {op: test, eq: [rental.prior_any, {const: false}]}
+          then: rental.h_zero
+    refuses: [rental.h_prior_ws51]
+    note: "Whether the amount goes in Part IV or Part V column (c) (active participation in both years) is decided where the part is chosen; this line carries only the amount. Expenses carried over under Pub. 527 Worksheet 5-1 are not Form 8582 losses and are refused."
+```

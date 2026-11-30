@@ -1,0 +1,10 @@
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "4"
+    who: "A shareholder in an S corporation with more than one rental activity other than real estate. The preparer printed 'STMT' or 'See attached' in box 3, and the per-activity amounts appear only on the attached statement."
+    why_no: "The gate asks whether box 3 'show[s] an amount'. A filer who sees only a statement reference in the box, not a dollar figure, may answer no, even though the attached statement carries the box 3 income or loss."
+    line: "k1s.box3_if_any"
+    irs_text: "i1120ssk (2025) p. 7, Box 3: \"If the corporation had more than one rental activity, it will attach a statement identifying the income or loss from each activity.\""
+    severity: "low"
+    fix: "Ask: 'Does box 3 of this Schedule K-1 (other net rental income or loss) show an amount, or refer to an attached statement for it? Answer yes for income, a loss (in parentheses or with a minus sign), or a statement reference.' If the box refers to a statement, ask for the total of the box 3 amounts on the statement."

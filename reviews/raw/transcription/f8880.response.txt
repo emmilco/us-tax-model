@@ -1,0 +1,333 @@
+```yaml
+lines:
+  - id: f8880.h_joint
+    printed: "(helper)"
+    label: "Filing a joint return (column (b) is completed only if you're filing a joint return)"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
+
+  - id: f8880.h_not_joint
+    printed: "(helper)"
+    label: "Not filing a joint return"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [f1040.status, {const: "mfj"}]}}
+
+  - id: f8880.h_able_count
+    printed: "(helper)"
+    label: "Number of persons on the return with ABLE account contributions or distributions"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.sav_able, {const: true}]}
+
+  - id: f8880.h_able
+    printed: "(helper)"
+    label: "Some person on the return has an ABLE account contribution or distribution"
+    type: Bool
+    expr: {op: test, gt: [f8880.h_able_count, {const: 0, type: Count}]}
+
+  - id: f8880.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f8880.h_cap
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: savers.cap}
+
+  - id: f8880.line1a
+    printed: "1(a)"
+    label: "Traditional and Roth IRA contributions, and ABLE account contributions by the designated beneficiary for 2025. Do not include rollover contributions (You)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_line1
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.sav_ineligible, {const: false}]}
+    refuses: [f8880.h_able]
+    note: "The caution says the credit can't be taken for the contributions of a person who was born after January 1, 2008, is claimed as a dependent, or was a student. I read this per person. So a column counts contributions only when person.sav_ineligible is false. ABLE accounts are outside this tool, so the line refuses when any person answers person.sav_able yes."
+
+  - id: f8880.line1b
+    printed: "1(b)"
+    label: "Traditional and Roth IRA contributions, and ABLE account contributions by the designated beneficiary for 2025. Do not include rollover contributions (Your spouse)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_line1
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.sav_ineligible, {const: false}]}
+    refuses: [f8880.h_able]
+    shown_when: f8880.h_joint
+
+  - id: f8880.line2a
+    printed: "2(a)"
+    label: "Elective deferrals to a 401(k) or other qualified employer plan, voluntary employee contributions, and 501(c)(18)(D) plan contributions for 2025 (You)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_line2
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.sav_ineligible, {const: false}]}
+
+  - id: f8880.line2b
+    printed: "2(b)"
+    label: "Elective deferrals to a 401(k) or other qualified employer plan, voluntary employee contributions, and 501(c)(18)(D) plan contributions for 2025 (Your spouse)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_line2
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "spouse"}]}
+          - {op: test, eq: [person.sav_ineligible, {const: false}]}
+    shown_when: f8880.h_joint
+
+  - id: f8880.line3a
+    printed: "3(a)"
+    label: "Add lines 1 and 2 (You)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.line1a, f8880.line2a]}
+
+  - id: f8880.line3b
+    printed: "3(b)"
+    label: "Add lines 1 and 2 (Your spouse)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.line1b, f8880.line2b]}
+    shown_when: f8880.h_joint
+
+  - id: f8880.h_dist_a
+    printed: "(helper)"
+    label: "Your 2025 distributions counted for line 4"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_dist
+      where: {op: test, eq: [person.role, {const: "taxpayer"}]}
+    note: "I read person.sav_dist as the person's counted 2025 distributions from Forms 1099-R. Earlier years and 2026 come separately from person.sav_prior_joint and person.sav_prior_other. The catalog does not state the composition of sav_dist."
+
+  - id: f8880.h_dist_b
+    printed: "(helper)"
+    label: "Your spouse's 2025 distributions counted for line 4"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_dist
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+
+  - id: f8880.h_prior_joint_a
+    printed: "(helper)"
+    label: "Your distributions in joint-return years (2023, 2024) and in 2026 before the due date"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_prior_joint
+      where: {op: test, eq: [person.role, {const: "taxpayer"}]}
+
+  - id: f8880.h_prior_joint_b
+    printed: "(helper)"
+    label: "Your spouse's distributions in joint-return years (2023, 2024) and in 2026 before the due date"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_prior_joint
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+
+  - id: f8880.h_prior_other_a
+    printed: "(helper)"
+    label: "Your distributions in years without a joint return with this spouse"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_prior_other
+      where: {op: test, eq: [person.role, {const: "taxpayer"}]}
+
+  - id: f8880.h_prior_other_b
+    printed: "(helper)"
+    label: "Your spouse's distributions in years without a joint return with you"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_prior_other
+      where: {op: test, eq: [person.role, {const: "spouse"}]}
+
+  - id: f8880.h_own_a_partial
+    printed: "(helper)"
+    label: "Your 2025 and joint-year distributions"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_dist_a, f8880.h_prior_joint_a]}
+
+  - id: f8880.h_own_b_partial
+    printed: "(helper)"
+    label: "Your spouse's 2025 and joint-year distributions"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_dist_b, f8880.h_prior_joint_b]}
+
+  - id: f8880.h_own_a
+    printed: "(helper)"
+    label: "All your distributions (joint return)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_own_a_partial, f8880.h_prior_other_a]}
+
+  - id: f8880.h_own_b
+    printed: "(helper)"
+    label: "All your spouse's distributions (joint return)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_own_b_partial, f8880.h_prior_other_b]}
+
+  - id: f8880.h_line4a_joint
+    printed: "(helper)"
+    label: "Line 4 column (a) on a joint return: your distributions plus your spouse's distributions from joint-return years"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_own_a, f8880.h_own_b_partial]}
+
+  - id: f8880.h_line4b_joint
+    printed: "(helper)"
+    label: "Line 4 column (b) on a joint return: your spouse's distributions plus your distributions from joint-return years"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_own_b, f8880.h_own_a_partial]}
+
+  - id: f8880.h_line4a_single
+    printed: "(helper)"
+    label: "Line 4 column (a) on a return that is not joint"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.h_dist_a, f8880.h_prior_other_a]}
+
+  - id: f8880.line4a
+    printed: "4(a)"
+    label: "Certain distributions received after 2022 and before the due date (including extensions) of your 2025 tax return. If married filing jointly, include both spouses' amounts in both columns. See instructions for an exception (You)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f8880.h_joint, {const: true}]}, then: f8880.h_line4a_joint}
+        - {guard: {op: test, eq: [f8880.h_joint, {const: false}]}, then: f8880.h_line4a_single}
+    note: "Exception: a spouse's distributions are not included with yours for a year in which you did not file jointly. I apply it by adding only the other spouse's 2025 amounts and joint-year amounts (person.sav_prior_joint)."
+
+  - id: f8880.line4b
+    printed: "4(b)"
+    label: "Certain distributions received after 2022 and before the due date (including extensions) of your 2025 tax return. If married filing jointly, include both spouses' amounts in both columns. See instructions for an exception (Your spouse)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - {guard: {op: test, eq: [f8880.h_joint, {const: true}]}, then: f8880.h_line4b_joint}
+        - {guard: {op: test, eq: [f8880.h_joint, {const: false}]}, then: f8880.h_zero}
+    shown_when: f8880.h_joint
+
+  - id: f8880.line5a
+    printed: "5(a)"
+    label: "Subtract line 4 from line 3. If zero or less, enter -0- (You)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8880.line3a, take: f8880.line4a}
+
+  - id: f8880.line5b
+    printed: "5(b)"
+    label: "Subtract line 4 from line 3. If zero or less, enter -0- (Your spouse)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8880.line3b, take: f8880.line4b}
+    shown_when: f8880.h_joint
+
+  - id: f8880.line6a
+    printed: "6(a)"
+    label: "In each column, enter the smaller of line 5 or $2,000 (You)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8880.line5a, f8880.h_cap]}
+
+  - id: f8880.line6b
+    printed: "6(b)"
+    label: "In each column, enter the smaller of line 5 or $2,000 (Your spouse)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8880.line5b, f8880.h_cap]}
+    shown_when: f8880.h_joint
+
+  - id: f8880.line7
+    printed: "7"
+    label: "Add the amounts on line 6. If zero, stop; you can't take this credit"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8880.line6a, f8880.line6b]}
+    note: "If line 7 is zero, the instruction is to stop. Line 10 (line 7 times line 9) is then zero, so line 12 is zero."
+
+  - id: f8880.line8
+    printed: "8"
+    label: "Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11a"
+    type: Dollars
+    expr: {op: copy, from: f8880.line11a_src}
+    note: "Copies Form 1040 line 11a through the helper f8880.line11a_src. The Pub. 590-A refiguring for foreign earned income, Puerto Rico or American Samoa income is excluded by the scope screens."
+
+  - id: f8880.line11a_src
+    printed: "(helper)"
+    label: "Form 1040, line 11a"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11a}
+
+  - id: f8880.line9
+    printed: "9"
+    label: "Enter the applicable decimal amount from the table below"
+    type: Rate
+    expr: {op: rate_lookup, table: savers_rate, key: f8880.line8, status: f1040.status}
+    note: "If line 9 is zero, the instruction is to stop. Line 10 is then zero, so line 12 is zero. The table also gives 0.0 above the AGI limits named in the caution."
+
+  - id: f8880.line10
+    printed: "10"
+    label: "Multiply line 7 by line 9"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8880.line7, rate: f8880.line9}
+
+  - id: f8880.clw1
+    printed: "(CLW 1)"
+    label: "Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18"
+    type: Dollars
+    expr: {op: copy, from: f1040.line18}
+
+  - id: f8880.clw2
+    printed: "(CLW 2)"
+    label: "Enter the total of your credits from Schedule 3, lines 1 through 3, 6d, and 6l"
+    type: Dollars
+    expr: {op: sum, of: [s3.line1, s3.line2, s3.line3]}
+    refuses: [scope.credits]
+    note: "The catalog has no Schedule 3 lines 6d (elderly or disabled credit) or 6l. Those credits are outside this tool's scope (scope.credits), so the line totals lines 1 through 3 and refuses when other credits are claimed."
+
+  - id: f8880.clw3
+    printed: "(CLW 3)"
+    label: "Subtract line 2 from line 1. Also enter this amount on Form 8880, line 11. But if zero or less, stop; you can't take the credit"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8880.clw1, take: f8880.clw2}
+    note: "If the result is zero or less, the instruction is to stop. That is carried as zero, so line 12 (the smaller of line 10 or line 11) is zero."
+
+  - id: f8880.line11
+    printed: "11"
+    label: "Limitation based on tax liability. Enter the amount from the Credit Limit Worksheet in the instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: f8880.clw3}
+
+  - id: f8880.line12
+    printed: "12"
+    label: "Credit for qualified retirement savings contributions. Enter the smaller of line 10 or line 11 here and on Schedule 3 (Form 1040), line 4"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8880.line10, f8880.line11]}
+```

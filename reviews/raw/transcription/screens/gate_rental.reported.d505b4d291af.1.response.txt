@@ -1,0 +1,16 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A rental whose real property was placed in service before 1987 still passes the gate, although the at-risk rules do not apply to it."
+    irs_text: "i1040se p. 3: \"the at-risk rules do not apply to losses from an activity of holding real property placed in service before 1987\""
+    why: "The computed condition looks only at the fewer-than-15-days exclusion, so the at-risk question is asked even where Form 6198 cannot limit the loss."
+  - kind: "WIDE"
+    situation: "A rental reported with net income and no loss passes the gate, although the at-risk limit applies only to losses."
+    irs_text: "i1040se p. 3: \"you must complete Form 6198 to figure your loss if you have: • A loss from an activity ... and • Amounts in the activity for which you are not at risk\""
+    why: "The condition does not check for a loss, so it holds in years when the not-at-risk line has no effect."
+  - kind: "WIDE"
+    situation: "A real estate rental with significant services, such as maid service, is reported on Schedule C, yet it passes the gate because only the home-use exclusion is tested."
+    irs_text: "i1040se p. 5: \"if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E\""
+    why: "The computed 'reported on Schedule E' condition is true for property that is not actually reported on Schedule E, so the question is asked unnecessarily."
+```

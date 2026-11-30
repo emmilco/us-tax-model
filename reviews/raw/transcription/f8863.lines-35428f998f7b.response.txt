@@ -1,0 +1,274 @@
+```yaml
+lines:
+  - id: f8863.eligible
+    printed: "(helper)"
+    label: "Can an education credit be claimed on this return (someone paid qualified education expenses, and the filing status is not married filing separately)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8863.paid, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfs"}]}
+    note: "The IRS pages do not define this interface. Chosen reading: true when f8863.paid is true and the filing status is not married filing separately ('Who cannot claim a credit', item 2). Items 1 (claimed as a dependent), 3 (nonresident alien) and 5 (student TIN) are not tested here. No return-level input for them is in the supplied interface, and per-student TIN is handled in Part III. When this is false, lines 4 and 15 are zero, so every credit is zero."
+  - id: f8863.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f8863.h_line1_person
+    printed: "(helper)"
+    label: "Total of Part III, line 30, for you and your spouse"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.edu_line30}
+  - id: f8863.h_line1_dependent
+    printed: "(helper)"
+    label: "Total of Part III, line 30, for dependents"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: dependent, field: dependent.edu_line30}
+  - id: f8863.line1
+    printed: "1"
+    label: "After completing Part III for each student, enter the total of all amounts from all Parts III, line 30"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8863.h_line1_person, f8863.h_line1_dependent]}
+    refuses: [f8863.ban]
+    note: "The American opportunity credit ban / Form 8862 requirement (Caution under American Opportunity Credit; Reminders) is outside the computed case. It is refused at line 1."
+  - id: f8863.line2
+    printed: "2"
+    label: "Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse"
+    type: NonNegDollars
+    expr: {op: param, ref: edu.magi_limit}
+  - id: f8863.line3
+    printed: "3"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 11b. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+    refuses: [sa.excluded_income]
+  - id: f8863.h_line4_figured
+    printed: "(helper)"
+    label: "Line 2 minus line 3, if zero or less, -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8863.line2, take: f8863.line3}
+  - id: f8863.line4
+    printed: "4"
+    label: "Subtract line 3 from line 2. If zero or less, stop; you can't take any education credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8863.eligible, {const: true}]}
+          then: f8863.h_line4_figured
+        - guard: {op: test, eq: [f8863.eligible, {const: false}]}
+          then: f8863.h_zero
+  - id: f8863.h_show_p1
+    printed: "(helper)"
+    label: "Line 4 is more than zero (the form continues past line 4)"
+    type: Bool
+    expr: {op: test, gt: [f8863.line4, {const: 0}]}
+  - id: f8863.line5
+    printed: "5"
+    label: "Enter $20,000 if married filing jointly; or $10,000 if single, head of household, or qualifying surviving spouse"
+    type: NonNegDollars
+    expr: {op: param, ref: edu.phaseout_range}
+    shown_when: f8863.h_show_p1
+  - id: f8863.line7
+    printed: "7"
+    label: "Multiply line 1 by line 6 (line 6: if line 4 is equal to or more than line 5, 1.000; if less, line 4 divided by line 5, as a decimal rounded to at least three places)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f8863.line1, part: f8863.line4, whole: f8863.line5, places: 3}
+    shown_when: f8863.h_show_p1
+    note: "Line 6 says 'rounded to at least three places'. The ratio is rounded half-up to exactly three places, kept at no more than 1.000. When line 4 is zero (STOP), the result is zero."
+  - id: f8863.h_kid_count
+    printed: "(helper)"
+    label: "Number of taxpayer entries meeting conditions 1 (a, b, or c) and 2 for the refundable credit"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        all:
+          - {op: test, eq: [person.role, {const: "taxpayer"}]}
+          - {op: test, eq: [person.edu_kid, {const: true}]}
+          - {op: test, eq: [person.edu_parent, {const: true}]}
+    note: "Conditions 1(a)-(c) depend on age, full-time status and support. They are read from the person collection's field person.edu_kid, taken to mean those conditions for the taxpayer. Condition 2 (a parent alive) is also tested directly from person.edu_parent."
+  - id: f8863.no_refund
+    printed: "7 (box)"
+    label: "If you were under age 24 at the end of the year and meet the conditions described in the instructions, you can't take the refundable American opportunity credit; skip line 8, enter the amount from line 7 on line 9, and check this box"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f8863.h_kid_count, {const: 0, type: Count}]}
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+    shown_when: f8863.h_show_p1
+  - id: f8863.h_line8_shown
+    printed: "(helper)"
+    label: "Line 8 is completed (line 4 is more than zero and the line 7 box is not checked)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8863.h_show_p1, {const: true}]}
+        - {op: test, eq: [f8863.no_refund, {const: false}]}
+  - id: f8863.h_line8_figured
+    printed: "(helper)"
+    label: "Line 7 multiplied by 40% (0.40)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8863.line7, rate: {param: aoc.refundable_rate}}
+  - id: f8863.line8
+    printed: "8"
+    label: "Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here and on Form 1040 or 1040-SR, line 29"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8863.no_refund, {const: true}]}
+          then: f8863.h_zero
+        - guard: {op: test, eq: [f8863.no_refund, {const: false}]}
+          then: f8863.h_line8_figured
+    shown_when: f8863.h_line8_shown
+  - id: f8863.line9
+    printed: "9"
+    label: "Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8863.line7, take: f8863.line8}
+    shown_when: f8863.h_show_p1
+    note: "Line 8 never exceeds line 7, so the zero floor does not change the result. It establishes that the result is not negative."
+  - id: f8863.h_line10_person
+    printed: "(helper)"
+    label: "Total of Part III, line 31, for you and your spouse"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.edu_line31}
+  - id: f8863.h_line10_dependent
+    printed: "(helper)"
+    label: "Total of Part III, line 31, for dependents"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: dependent, field: dependent.edu_line31}
+  - id: f8863.line10
+    printed: "10"
+    label: "After completing Part III for each student, enter the total of all amounts from all Parts III, line 31. If zero, skip lines 11 through 17, enter -0- on line 18, and go to line 19"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8863.h_line10_person, f8863.h_line10_dependent]}
+    shown_when: f8863.h_show_p1
+  - id: f8863.h_show_llc
+    printed: "(helper)"
+    label: "Lines 11 through 17 are completed (line 4 and line 10 are more than zero)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8863.h_show_p1, {const: true}]}
+        - {op: test, gt: [f8863.line10, {const: 0}]}
+  - id: f8863.h_llc_cap
+    printed: "(helper)"
+    label: "$10,000"
+    type: NonNegDollars
+    expr: {op: param, ref: llc.expense_cap}
+  - id: f8863.line11
+    printed: "11"
+    label: "Enter the smaller of line 10 or $10,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8863.line10, f8863.h_llc_cap]}
+    shown_when: f8863.h_show_llc
+  - id: f8863.line12
+    printed: "12"
+    label: "Multiply line 11 by 20% (0.20)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8863.line11, rate: {param: llc.rate}}
+    shown_when: f8863.h_show_llc
+  - id: f8863.line13
+    printed: "13"
+    label: "Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse"
+    type: NonNegDollars
+    expr: {op: param, ref: edu.magi_limit}
+    shown_when: f8863.h_show_llc
+  - id: f8863.line14
+    printed: "14"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 11b. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+    refuses: [sa.excluded_income]
+    shown_when: f8863.h_show_llc
+  - id: f8863.h_line15_figured
+    printed: "(helper)"
+    label: "Line 13 minus line 14, if zero or less, -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8863.line13, take: f8863.line14}
+  - id: f8863.line15
+    printed: "15"
+    label: "Subtract line 14 from line 13. If zero or less, skip lines 16 and 17, enter -0- on line 18, and go to line 19"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8863.eligible, {const: true}]}
+          then: f8863.h_line15_figured
+        - guard: {op: test, eq: [f8863.eligible, {const: false}]}
+          then: f8863.h_zero
+    shown_when: f8863.h_show_llc
+  - id: f8863.h_show_16
+    printed: "(helper)"
+    label: "Lines 16 and 17 are completed (lines 11 through 15 are completed and line 15 is more than zero)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8863.h_show_llc, {const: true}]}
+        - {op: test, gt: [f8863.line15, {const: 0}]}
+  - id: f8863.line16
+    printed: "16"
+    label: "Enter $20,000 if married filing jointly; or $10,000 if single, head of household, or qualifying surviving spouse"
+    type: NonNegDollars
+    expr: {op: param, ref: edu.phaseout_range}
+    shown_when: f8863.h_show_16
+  - id: f8863.line18
+    printed: "18"
+    label: "Multiply line 12 by line 17 (line 17: if line 15 is equal to or more than line 16, 1.000; if less, line 15 divided by line 16, as a decimal rounded to at least three places). Enter here and on line 1 of the Credit Limit Worksheet"
+    type: NonNegDollars
+    expr: {op: prorate, amount: f8863.line12, part: f8863.line15, whole: f8863.line16, places: 3}
+    shown_when: f8863.h_show_p1
+    note: "Line 17 says 'rounded to at least three places'. The ratio is rounded half-up to three places, kept at no more than 1.000. The result is zero when line 10 or line 15 is zero, as the form directs ('enter -0- on line 18')."
+  - id: f8863.clw1
+    printed: "(CLW 1)"
+    label: "Enter the amount from Form 8863, line 18"
+    type: NonNegDollars
+    expr: {op: copy, from: f8863.line18}
+  - id: f8863.clw2
+    printed: "(CLW 2)"
+    label: "Enter the amount from Form 8863, line 9"
+    type: NonNegDollars
+    expr: {op: copy, from: f8863.line9}
+  - id: f8863.clw3
+    printed: "(CLW 3)"
+    label: "Add lines 1 and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8863.clw1, f8863.clw2]}
+  - id: f8863.clw4
+    printed: "(CLW 4)"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 18"
+    type: Dollars
+    expr: {op: copy, from: f1040.line18}
+  - id: f8863.clw5
+    printed: "(CLW 5)"
+    label: "Enter the total of your credits from Schedule 3 (Form 1040), lines 1, 2, 6d, and 6l"
+    type: Dollars
+    expr: {op: copy, from: s3.line1}
+    note: "LIMITATION: of Schedule 3 lines 1, 2, 6d and 6l, only line 1 (s3.line1) is in the supplied catalog. Lines 2 (child and dependent care credit), 6d (credit for the elderly or disabled) and 6l are not in the interface and cannot be added under the closed input rule. This line is therefore correct only when those three lines are zero."
+  - id: f8863.clw6
+    printed: "(CLW 6)"
+    label: "Subtract line 5 from line 4"
+    type: Dollars
+    expr: {op: subtract, from: f8863.clw4, take: f8863.clw5}
+  - id: f8863.clw7
+    printed: "(CLW 7)"
+    label: "Enter the smaller of line 3 or line 6 here and on Form 8863, line 19"
+    type: Dollars
+    expr: {op: smaller_of, of: [f8863.clw3, f8863.clw6]}
+  - id: f8863.line19
+    printed: "19"
+    label: "Nonrefundable education credits. Enter the amount from line 7 of the Credit Limit Worksheet here and on Schedule 3 (Form 1040), line 3"
+    type: Dollars
+    expr: {op: copy, from: f8863.clw7}
+    shown_when: f8863.h_show_p1
+```

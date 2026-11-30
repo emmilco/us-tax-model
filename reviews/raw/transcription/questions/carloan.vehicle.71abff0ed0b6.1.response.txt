@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer inherited a vehicle, and with it the loan that the person who died originated, so the vehicle's original use began with the decedent and not with the filer."
+    source_text: "i1040gi p. 109: \"If a loan met requirements 1 through 5 at the time it was originated by a previous obligor, and you became the obligor by reason of a previous obligor's death, interest paid by you on the loan is generally QPVLI if the loan continues to be secured by a first lien on the purchased APV.\""
+    why: "The question requires the vehicle to be new with its original use starting with 'you', so this filer must truthfully answer no. The instructions still treat the interest as QPVLI, because the vehicle was an APV when the original obligor took out the loan."
+    bound: ""
+```

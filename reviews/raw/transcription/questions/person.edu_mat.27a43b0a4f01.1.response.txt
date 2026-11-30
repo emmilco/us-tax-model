@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A student bought a required laptop at a retail store with money from a tax-free section 529 distribution, or deducted part of the cost on Schedule C. The question tells the filer to apply only \"the same exclusions as for the expenses paid to the institution\" and never names those exclusions."
+    source_text: "i8863 p. 4: \"If you or the student takes a deduction for higher education expenses, such as on Schedule C (Form 1040), you cannot use those same expenses in your qualified education expenses\"; \"Any qualified expenses used to figure the education credits cannot be taken into account in determining the amount of a distribution from a Coverdell ESA or a qualified tuition program (section 529 plan) that is excluded from gross income.\" i8863 p. 4 also excludes \"Personal expenses\" and \"Any course or other education involving sports, games, or hobbies, or any noncredit course, unless ... part of the student's degree program\""
+    why: "The exclusions are only referred to, not listed. One filer could read them as just the tuition-and-fee rules and report the full materials cost. Another could also leave out materials paid with 529/Coverdell money, deducted on Schedule C, or bought for a noncredit hobby course. These two readings give different line 27 amounts."
+    bound: ""
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A couple files jointly for 2025, but the spouse filed a separate 2024 return whose Form 4952 shows an amount on line 7, and the filer reads \"Do you have ... your 2024 Form 4952\" as asking only about their own return."
+    source_text: "f4952 p. 1, Part I, line 2: \"Disallowed investment interest expense from 2024 Form 4952, line 7\""
+    why: "The joint 2025 Form 4952 line 2 must include the spouse's 2024 carryforward. The gate explicitly says \"by either of you, on a joint or separate return,\" but this question says only \"you\" and \"your 2024 Form 4952\" and never mentions the spouse, so the filer may truthfully answer no."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer's investment interest was first disallowed in 2022 and carried through 2024 Form 4952 lines 2 and 7 into 2025, and the filer is unsure whether that counts as \"disallowed in 2024.\""
+    source_text: "f4952 p. 1, line 7: \"Disallowed investment interest expense to be carried forward\"; line 2: \"Disallowed investment interest expense from 2024 Form 4952, line 7\""
+    why: "\"Investment interest expense that was disallowed in 2024\" can be read as only interest first disallowed in 2024, which would exclude older carryforwards that 2024 line 7 includes. The parenthetical reference to line 7 points the other way. The two readings give different yes/no answers for line 2."
+    bound: ""
+```

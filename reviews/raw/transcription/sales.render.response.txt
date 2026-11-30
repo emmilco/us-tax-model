@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "(e)"
+    status: MATCH
+    reason: "For box A, D, G or J the instructions say to enter the basis shown on the Form 1099-B/1099-DA in column (e), even if it is incorrect. Otherwise (boxes B, E, H, K and C, F, I, L) the filer enters the correct basis. This is the covered/correct_basis choice."
+  - key: "(g)"
+    status: MISMATCH
+    reason: "The B and W parts are right: reported basis minus correct basis matches worksheet lines 3/4, and the wash-sale loss is a positive number. But the code helper offers 'other' for codes E, D, O, N and L, which still enters $0 with no refusal. The IRS text requires those amounts, e.g. 'enter the net adjustment in column (g)' and, for code E, 'enter as a negative number (in parentheses) selling expenses... and option premiums that you paid'."
+  - key: "(h)"
+    status: MATCH
+    reason: "The form says 'Subtract column (e) from column (d) and combine the result with column (g)'. The restatement adds (d) minus (e) to column (g)."
+```

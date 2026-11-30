@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "44c"
+    status: UNCLEAR
+    reason: "The form asks only for the miles used for 'c Other' out of 'the total number of miles you drove your vehicle during 2025'. The restatement agrees with that, but the text given never says whether miles driven for another of your businesses count as 'Other' for this Schedule C, so the added clause cannot be checked."
+  - key: "9 (scveh.line9)"
+    status: MATCH
+    reason: "Standard mileage follows 'Multiply the number of business miles driven by 0.70 ... Add to this amount your parking fees and tolls'. Actual expenses follows 'Include on line 9 the business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.', with business parking and tolls fairly covered by 'etc.' and the business share taken by miles. The refusals name the excluded cases (standard rate not available, leased vehicle after the standard rate, employee personal use)."
+  - key: "20a"
+    status: MISMATCH
+    reason: "The restatement enters the business portion of the lease payments with no further adjustment and no refusal. The instructions add 'But if you leased a vehicle for a term of 30 days or more, you may have to reduce your deduction by the inclusion amount', and that reduction is neither computed nor excluded."
+  - key: "(b)"
+    status: MISMATCH
+    reason: "The Form 4562 instructions say 'Enter the date the property was placed in service' and 'treat the property as placed in service on the date of conversion'. The restatement collects only a year (2019 to 2025), not the date the column calls for. The low-use refusal does correctly name Form 4562 line 27."
+  - key: "13"
+    status: UNCLEAR
+    reason: "Line 12 times a mileage percentage matches 'Multiply line 12 by line 8' in ordinary cases. However, Form 4562 column (c) says a vehicle converted during the year uses the percentage 'only for the number of months you use the property in your business ... Multiply that percentage by the number of months ... and divide the result by 12'. The restatement has no months factor, and the text given does not show whether the 'screen' refusal excludes vehicles converted in 2025."
+  - key: "9 (scveh.line9w)"
+    status: UNCLEAR
+    reason: "This follows 'Multiply line 7 by line 8' with line 8 taken as business miles over total miles. It has the same gap as line 13: there is no months/12 adjustment for a vehicle converted between personal and business use in 2025, and the text given does not show whether such vehicles are screened out."
+```

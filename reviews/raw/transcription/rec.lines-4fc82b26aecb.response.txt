@@ -1,0 +1,25 @@
+```yaml
+lines:
+  - id: rec.h_line9_plus_10
+    printed: "(helper)"
+    label: "Add lines 9 and 10"
+    type: Dollars
+    expr: {op: sum, of: [rec.line9, rec.line10]}
+  - id: rec.h_line9_plus_10_floor
+    printed: "(helper)"
+    label: "Lines 9 and 10 added, but not less than zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rec.h_line9_plus_10, take: {const: 0}}
+  - id: rec.line11
+    printed: "11"
+    label: "Amount to include in income for 2025: If line 10 is zero or more, enter the amount from line 9. If line 10 is a negative amount, add lines 9 and 10 and enter the result (but not less than zero)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, ge: [rec.line10, {const: 0}]}
+          then: rec.line9
+        - guard: {op: test, lt: [rec.line10, {const: 0}]}
+          then: rec.h_line9_plus_10_floor
+    note: "Line 8 says to stop if the result is zero or less, because the amounts on lines 1a, 1b and 2 are not taxable. Line 8 is declared NonNegDollars, so in that case it is zero. Line 9 is then the smaller of line 3 and zero, which is zero, and line 11 is zero on both branches. The STOP therefore needs no separate guard here."
+```

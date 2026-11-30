@@ -1,0 +1,36 @@
+```yaml
+lines:
+  - key: "2(d)"
+    status: MISMATCH
+    reason: "The helper tells the filer to include expenses paid with dependent care benefits and relies on Form 2441 to subtract the excluded benefits later. The column (d) instructions and Form 2441 line 30 instead keep those benefits out of the column itself: \"If you completed Part III, don't include in column (d) any benefits shown on line 28.\""
+  - key: "2(c)"
+    status: MATCH
+    reason: "Column (c) is checked when the person \"was over age 12 at the time the care was provided and was disabled.\" Age 14 or older at year end means over 12 all year, and age 13 at year end correctly turns on whether the included care was given at 13 or older while disabled."
+  - key: "23"
+    status: MATCH
+    reason: "This restates line 23, \"Has the American opportunity credit been claimed for this student for any 4 prior tax years?\", including \"by you or anyone else\" from the instructions."
+  - key: "24"
+    status: MATCH
+    reason: "This restates line 24 and its instruction on half-time enrollment, including the rule that a period beginning in the first 3 months of 2026 counts if paid in 2025. It is shown only when line 23 is No, as the form's flow requires."
+  - key: "25"
+    status: MATCH
+    reason: "This matches line 25 and its instruction that the first 4 years count as completed when the institution awarded 4 years of academic credit, disregarding credit awarded solely for proficiency examinations."
+  - key: "26"
+    status: MATCH
+    reason: "This matches line 26; the instructions specify \"a federal or state felony for possessing or distributing a controlled substance\" as of the end of 2025."
+  - key: "27"
+    status: MATCH
+    reason: "Adjusted qualified education expenses are tuition, fees and course materials less the worksheet line 3 adjustments, floored at zero and capped at $4,000 (\"Don't enter more than $4,000\"). The refusal covers the per-academic-period case where combining periods would differ."
+  - key: "28"
+    status: MATCH
+    reason: "\"Subtract $2,000 from line 27. If zero or less, enter -0-.\""
+  - key: "29"
+    status: MATCH
+    reason: "\"Multiply line 28 by 25% (0.25).\""
+  - key: "30"
+    status: MATCH
+    reason: "\"If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29.\""
+  - key: "31"
+    status: MATCH
+    reason: "For a lifetime learning student, qualified expenses are tuition, required fees, and books, supplies and equipment required to be paid to the institution, less the worksheet adjustments, floored at zero. It is reported only for students routed to line 31, and refusals cover the TIN-only-applied-for case and the per-period case."
+```

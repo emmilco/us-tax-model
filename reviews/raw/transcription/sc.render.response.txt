@@ -1,0 +1,228 @@
+```yaml
+lines:
+  - key: "(screen) (sc.statutory)"
+    status: MATCH
+    reason: "This screen identifies statutory-employee income (W-2 box 13 checked) and notary fees, which the instructions treat specially. A Yes is refused through sc.screened."
+  - key: "G"
+    status: MATCH
+    reason: "It follows the line G instructions: Yes if the activity is not a rental and a material participation test is met, or the oil and gas working-interest exception applies. A No (passive) is refused through sc.screened."
+  - key: "(screen) (sc.spouse_owned)"
+    status: MATCH
+    reason: "This screens out spouse-owned businesses (qualified joint venture, community property, partnership), which the instructions handle specially. They are refused."
+  - key: "F"
+    status: MATCH
+    reason: "This is a screen on line F, not the method entry itself. It excludes other methods, method changes and section 481(a) adjustments, uniform capitalization above the $31 million small-business threshold, tax shelters (section 448(d)(3)) and section 460 contracts. All of these are refused within the supported cases."
+  - key: "(screen) (sc.special)"
+    status: MATCH
+    reason: "This lists special items the instructions treat separately: depletion, Form 7205, employment credits, Form 8990, recapture and inclusion amounts, Form 8873, installment sales, passive carryovers and others. All are refused through sc.screened."
+  - key: "1 (sc.line1)"
+    status: MATCH
+    reason: "Gross receipts include Form 1099-NEC amounts and the sales tax collected as seller ('you must also include the amount collected in gross receipts'). Non-self-employment NIL income goes to Schedule E. The credit cases are refused."
+  - key: "2 (sc.line2)"
+    status: MATCH
+    reason: "This matches 'Report your sales returns and allowances as a positive number on line 2.'"
+  - key: "3 (sc.line3)"
+    status: MATCH
+    reason: "This matches 'Subtract line 2 from line 1.'"
+  - key: "4 (sc.line4)"
+    status: MATCH
+    reason: "This matches 'Cost of goods sold (from line 42).'"
+  - key: "5 (sc.line5)"
+    status: MATCH
+    reason: "This matches 'Gross profit. Subtract line 4 from line 3.'"
+  - key: "6"
+    status: MATCH
+    reason: "The illustrative list follows the line 6 instructions, plus retained sales tax from the line 23 instructions. Recapture and section 481(a) items are refused through the screens."
+  - key: "7 (sc.line7)"
+    status: MATCH
+    reason: "This matches 'Gross income. Add lines 5 and 6.'"
+  - key: "8 (sc.line8)"
+    status: MATCH
+    reason: "This is advertising expenses, as the line 8 label says."
+  - key: "9 (sc.line9)"
+    status: MATCH
+    reason: "For the standard rate it uses business miles × $0.70 plus parking and tolls. For actual expenses it uses the business portion of operating expenses. The vehicles not eligible for the standard rate are refused."
+  - key: "10 (sc.line10)"
+    status: MATCH
+    reason: "This is total commissions and fees, excluding those 'capitalized or deducted elsewhere,' as the instructions say."
+  - key: "11"
+    status: MATCH
+    reason: "This is contract labor for non-employees, excluding amounts 'includible on line 17, 21, 26, or 37,' as the instructions say."
+  - key: "12 (sc.line12)"
+    status: MATCH
+    reason: "Depletion is screened out by sc.special, so zero is correct within the supported cases."
+  - key: "13 (sc.line13)"
+    status: MATCH
+    reason: "It uses depreciation from Form 4562 lines 14, 17, 19(g) and 21/28 plus the section 179 deduction (line 12), which mirrors line 22. Lines 15, 16, 20 and amortization are refused by the asset screens."
+  - key: "14 (sc.line14)"
+    status: MATCH
+    reason: "This is employee benefit programs, not for yourself and not pension plans included on line 19. The Form 8941 reduction is covered by the screen."
+  - key: "15"
+    status: MISMATCH
+    reason: "The restatement excludes only 'health insurance for yourself.' It does not exclude employee accident and health insurance, so those premiums could be entered here. The IRS text says 'Deduct on line 14 amounts paid for employee accident and health insurance,' and the form label is 'Insurance (other than health).'"
+  - key: "16a"
+    status: MATCH
+    reason: "This is mortgage interest on business real property paid to financial institutions with a Form 1098, excluding capitalized interest, as the 'How to report' instructions say. Form 8990 is screened."
+  - key: "16b"
+    status: MATCH
+    reason: "This is other interest, including mortgage interest without a Form 1098. It takes only the 2025 portion of prepaid interest and your share where another person received the Form 1098, and excludes vehicle interest claimed on Schedule 1-A, as the instructions say."
+  - key: "17"
+    status: MATCH
+    reason: "This is accountant and attorney fees directly related to operating the business, including tax advice and preparation of business tax forms."
+  - key: "18"
+    status: MATCH
+    reason: "This matches 'Include on this line your expenses for office supplies and postage.'"
+  - key: "19"
+    status: MATCH
+    reason: "This is contributions for employees to pension, profit-sharing or annuity plans (including SEP, SIMPLE and SARSEP). Your own contributions go to Schedule 1, line 16."
+  - key: "20a"
+    status: MATCH
+    reason: "This is the business portion of the rental cost of vehicles, machinery and equipment. The inclusion amount for leased property is refused by the special screen."
+  - key: "20b"
+    status: MATCH
+    reason: "This matches 'amounts paid to rent or lease other property, such as office space.'"
+  - key: "21"
+    status: MATCH
+    reason: "This is incidental repairs that do not add value or prolong life. It excludes your own labor and restorations or replacements, as the line 21 instructions say."
+  - key: "22"
+    status: MATCH
+    reason: "This is materials and supplies consumed (or purchased if no records are kept) and items normally used within a year. Long-lived items and Part III supplies are excluded, as the line 22 instructions say."
+  - key: "23"
+    status: MATCH
+    reason: "This follows the line 23 list of deductible and non-deductible taxes. The Form 8846 reduction is covered by the employment-credit screen."
+  - key: "24a"
+    status: MATCH
+    reason: "This is lodging and transportation for overnight travel, the $5-a-day incidental method on days with no meal expenses, the 1-year rule, the spouse/dependent rule and the conventions outside the North American area rule. Luxury water travel is screened."
+  - key: "24b"
+    status: MATCH
+    reason: "It applies 50% to most business meals and 80% to meals under the DOT hours-of-service limits. It deducts in full the meals treated as wages or reported on Form 1099-NEC and the daycare food (less USDA reimbursement). The other full-deduction items fall under the 'other exceptions' the instructions refer to."
+  - key: "25"
+    status: MATCH
+    reason: "This is utilities for the business only, excluding the base rate of the first home phone line."
+  - key: "26"
+    status: MATCH
+    reason: "This is salaries and wages, excluding pay to yourself, amounts deducted elsewhere and fringe-benefit amounts claimed elsewhere. The employment-credit reductions are refused by the special screen."
+  - key: "27a"
+    status: MATCH
+    reason: "The Form 7205 deduction is screened out, so zero is correct within the supported cases."
+  - key: "48"
+    status: MATCH
+    reason: "This matches 'Total other expenses' for business expenses 'not included on lines 8-27a, or line 30.'"
+  - key: "27b"
+    status: MATCH
+    reason: "This matches 'Other expenses (from line 48).'"
+  - key: "28"
+    status: MATCH
+    reason: "This adds lines 8 through 27b. The gated helpers are zero only when the underlying expense cannot exist."
+  - key: "29"
+    status: MATCH
+    reason: "This matches 'Subtract line 28 from line 7.'"
+  - key: "(screen) (sc.ho_uses)"
+    status: MATCH
+    reason: "This asks whether a business-use-of-home deduction is claimed, using the qualifying uses in the line 30 instructions."
+  - key: "(screen) (sc.ho_other)"
+    status: MATCH
+    reason: "This screens out the cases that need Form 8829 or special simplified-method rules: multiple homes, daycare, shared use, part-year use, income from other locations, Form 8949/4797 items, and returns that are not timely originals. All are refused."
+  - key: "30(b)"
+    status: MATCH
+    reason: "This is the square footage used regularly and exclusively, or for storage when the home is the sole fixed location. The multi-business case is refused."
+  - key: "30(a)"
+    status: MATCH
+    reason: "This is the total square footage of the home, as the line 30 entry asks."
+  - key: "3a"
+    status: MATCH
+    reason: "This matches the worksheet's 'Maximum allowable amount . . . $5.' Line 3b is 1.0 because daycare is screened."
+  - key: "4 (sc.ho_line4)"
+    status: MATCH
+    reason: "It multiplies the smaller of the square feet used or 300 by line 3c, which equals line 3a when 3b is 1.0. This matches 'Multiply line 2 by line 3c' with line 2 capped at 300."
+  - key: "1 (sc.ho_line1)"
+    status: MATCH
+    reason: "This is Schedule C line 29. The gains and losses on lines B and D are screened."
+  - key: "5 (sc.ho_line5)"
+    status: MATCH
+    reason: "This is the smaller of line 1 or line 4, floored at zero. Where it depends on the section 179 deduction, the case where both limits could bind is refused, citing the Pub. 946 two-limit procedure."
+  - key: "30"
+    status: MATCH
+    reason: "This is the simplified-method worksheet line 5 when the deduction is claimed, otherwise zero."
+  - key: "31"
+    status: MATCH
+    reason: "This matches 'Net profit or (loss). Subtract line 30 from line 29.'"
+  - key: "32"
+    status: MATCH
+    reason: "This lists the box 32b situations from the line 32 instructions. A loss with amounts not at risk is refused (Form 6198)."
+  - key: "33"
+    status: MATCH
+    reason: "This screens closing-inventory methods other than cost or lower of cost or market, and line 34 changes. Those cases are refused."
+  - key: "35"
+    status: MATCH
+    reason: "This is inventory at the beginning of the year, equal to last year's closing inventory. The method changes are screened through line F."
+  - key: "36"
+    status: MATCH
+    reason: "This matches 'Purchases less cost of items withdrawn for personal use.'"
+  - key: "37"
+    status: MATCH
+    reason: "This matches 'Cost of labor. Do not include any amounts paid to yourself.'"
+  - key: "38"
+    status: MATCH
+    reason: "This matches 'Materials and supplies.'"
+  - key: "39"
+    status: MATCH
+    reason: "This matches 'Other costs.'"
+  - key: "40"
+    status: MATCH
+    reason: "This matches 'Add lines 35 through 39.'"
+  - key: "41"
+    status: MATCH
+    reason: "This matches 'Inventory at end of year.'"
+  - key: "42"
+    status: MATCH
+    reason: "This matches 'Subtract line 41 from line 40.'"
+  - key: "12 (sc.s179_allowed)"
+    status: MATCH
+    reason: "It uses the business's own elections when Form 4562 line 12 equals the elected total, otherwise line 12 for a single Schedule C. Allocation among businesses is refused, as the line 12 instructions permit allocation."
+  - key: "(screen) (sc.hi_uses)"
+    status: MATCH
+    reason: "This asks about health insurance established under the business (a policy in your name or the business name) where your personal services were a material income-producing factor, as the line 17 instructions say."
+  - key: "(screen) (sc.hi_screen)"
+    status: MATCH
+    reason: "This screens out the Marketplace/premium tax credit case (Pub. 974), Form 2555, S corporation shareholders, optional methods and the retired public safety officer exclusion. All are refused."
+  - key: "1 (sc.f7206_line1)"
+    status: MATCH
+    reason: "This is Form 7206 line 1. It excludes months eligible for a subsidized employer plan (with a QSEHRA counted as such a plan) and long-term care premiums, and includes a child under 27 and voluntary Medicare premiums."
+  - key: "2 (sc.f7206_line2)"
+    status: MATCH
+    reason: "For each covered person it takes the smaller of payments or the age-based amount, then totals them, as Form 7206 line 2 says."
+  - key: "3 (sc.f7206_line3)"
+    status: MATCH
+    reason: "This matches 'Add lines 1 and 2.'"
+  - key: "4 (sc.f7206_line4)"
+    status: MATCH
+    reason: "This is the net profit of the business under which the plan is established. The deduction requires a net profit, so a loss gives zero."
+  - key: "5 (sc.f7206_line5)"
+    status: MATCH
+    reason: "This totals the net profits from Schedule C, excluding net losses. Farm and partnership income are refused through the self-employment screen."
+  - key: "7 (sc.f7206_line7)"
+    status: MATCH
+    reason: "This is Schedule 1 line 15 (Schedule SE line 13) times the line 6 percentage (line 4 ÷ line 5), as Form 7206 lines 6 and 7 say."
+  - key: "8 (sc.f7206_line8)"
+    status: MATCH
+    reason: "This matches 'Subtract line 7 from line 4.'"
+  - key: "9 (sc.f7206_line9)"
+    status: MATCH
+    reason: "This is the Schedule 1 line 16 amount attributable to this business. A plan with more than one Schedule C is refused, so the profit-share ratio is 1."
+  - key: "10 (sc.f7206_line10)"
+    status: MATCH
+    reason: "This matches 'Subtract line 9 from line 8.'"
+  - key: "13 (sc.f7206_line13)"
+    status: MATCH
+    reason: "This is line 10 less line 12. Form 2555 is screened, so line 12 is zero."
+  - key: "14 (sc.f7206_line14)"
+    status: MATCH
+    reason: "This matches 'Enter the smaller of line 3 or line 13.'"
+  - key: "1(c)"
+    status: MATCH
+    reason: "This is Form 8995 line 1(c): net profit less the deductible part of self-employment tax, retirement contributions and self-employed health insurance attributable to the business, as the 'Determining Your Qualified Business Income' section says."
+  - key: "(screen) (sc.tips_ot)"
+    status: MATCH
+    reason: "This screens business income that includes qualified tips or overtime deductible on Schedule 1-A. Those deductions are figured outside Schedule C."
+```

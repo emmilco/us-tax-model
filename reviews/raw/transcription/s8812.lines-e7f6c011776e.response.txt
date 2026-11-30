@@ -1,0 +1,23 @@
+lines:
+  - id: s8812.line6
+    printed: "6"
+    label: "Number of other dependents, including any qualifying children who are not under age 17 or who do not have the required social security number. Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident alien. Also, do not include anyone you included on line 4."
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        eq: ["dependent.odc_person", {const: true}]
+    note: >-
+      The form text gives only the count and its caution; who counts is set by the Form 1040
+      instructions, Steps 3 and 5 (a claimed dependent with an SSN, ITIN or ATIN issued or applied
+      for by the due date, who is a U.S. citizen, national or resident alien, and who is not a
+      child counted on line 4). I read the catalog's per-dependent field dependent.odc_person as
+      that determination and count the entries where it is true; its computation was not supplied,
+      so this reading is an assumption. The pages also require the filer (and spouse on a joint
+      return) to have an SSN or ITIN issued by the due date to claim the credit for other
+      dependents. Whether dependent.odc_person already includes that filer-level condition is not
+      determinable from the supplied interface; no separate filer-level test is applied here,
+      because a Count line cannot be selected by choose.

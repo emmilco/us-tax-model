@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A child who was kidnapped and missing in an earlier year, returned before 2025, and lived with the filer all of 2025 may get a No answer, because the help says 'For a child who was missing because of a kidnapping, answer No' without limiting it to 2025."
+    irs_text: "p501 p. 13, Kidnapped child: '3. In the year of the child's return, the child lived with you for more than half the part of the year following the date of the child's return.'"
+    why: "If the child returned before 2025, the kidnapped-child rule plays no part in 2025, so the gated question is asked needlessly. The gated question itself asks only about being missing in 2025, so it is answered No and nothing is dropped."

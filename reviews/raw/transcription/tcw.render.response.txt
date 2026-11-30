@@ -1,0 +1,141 @@
+```yaml
+lines:
+  - key: "(a)"
+    status: MATCH
+    reason: "Column (a) is \"Enter the amount from line 15\", or per the Note the amount from another form or worksheet; the input bound by the calling line covers both."
+  - key: "(c) (single.row1.product)"
+    status: MATCH
+    reason: "Section A row 1: \"Multiply (a) by (b)\" with (b) \"× 22% (0.22)\"."
+  - key: "Tax (single.row1.tax)"
+    status: MATCH
+    reason: "\"Subtract (d) from (c)\" with (d) $5,086.00."
+  - key: "(c) (single.row2.product)"
+    status: MATCH
+    reason: "Section A row 2 multiplies (a) by 24% (0.24)."
+  - key: "Tax (single.row2.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $7,153.00 from (c)."
+  - key: "(c) (single.row3.product)"
+    status: MATCH
+    reason: "Section A row 3 multiplies (a) by 32% (0.32)."
+  - key: "Tax (single.row3.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $22,937.00 from (c)."
+  - key: "(c) (single.row4.product)"
+    status: MATCH
+    reason: "Section A row 4 multiplies (a) by 35% (0.35)."
+  - key: "Tax (single.row4.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $30,452.75 from (c)."
+  - key: "(c) (single.row5.product)"
+    status: MATCH
+    reason: "Section A row 5 multiplies (a) by 37% (0.37)."
+  - key: "Tax (single.row5.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $42,979.75 from (c)."
+  - key: "Tax (single.result)"
+    status: MATCH
+    reason: "The row ranges match Section A: at least $100,000 but not over $103,350; then over $103,350 to $197,300, over $197,300 to $250,525, over $250,525 to $626,350, and over $626,350."
+  - key: "(c) (mfj.row1.product)"
+    status: MATCH
+    reason: "Section B row 1 multiplies (a) by 22% (0.22)."
+  - key: "Tax (mfj.row1.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $10,172.00 from (c)."
+  - key: "(c) (mfj.row2.product)"
+    status: MATCH
+    reason: "Section B row 2 multiplies (a) by 24% (0.24)."
+  - key: "Tax (mfj.row2.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $14,306.00 from (c)."
+  - key: "(c) (mfj.row3.product)"
+    status: MATCH
+    reason: "Section B row 3 multiplies (a) by 32% (0.32)."
+  - key: "Tax (mfj.row3.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $45,874.00 from (c)."
+  - key: "(c) (mfj.row4.product)"
+    status: MATCH
+    reason: "Section B row 4 multiplies (a) by 35% (0.35)."
+  - key: "Tax (mfj.row4.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $60,905.50 from (c)."
+  - key: "(c) (mfj.row5.product)"
+    status: MATCH
+    reason: "Section B row 5 multiplies (a) by 37% (0.37)."
+  - key: "Tax (mfj.row5.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $75,937.50 from (c)."
+  - key: "Tax (mfj.result)"
+    status: MATCH
+    reason: "The row ranges match Section B: $100,000 to $206,700; then over $206,700 to $394,600, over $394,600 to $501,050, over $501,050 to $751,600, and over $751,600."
+  - key: "(c) (mfs.row1.product)"
+    status: MATCH
+    reason: "Section C row 1 multiplies (a) by 22% (0.22)."
+  - key: "Tax (mfs.row1.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $5,086.00 from (c)."
+  - key: "(c) (mfs.row2.product)"
+    status: MATCH
+    reason: "Section C row 2 multiplies (a) by 24% (0.24)."
+  - key: "Tax (mfs.row2.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $7,153.00 from (c)."
+  - key: "(c) (mfs.row3.product)"
+    status: MATCH
+    reason: "Section C row 3 multiplies (a) by 32% (0.32)."
+  - key: "Tax (mfs.row3.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $22,937.00 from (c)."
+  - key: "(c) (mfs.row4.product)"
+    status: MATCH
+    reason: "Section C row 4 multiplies (a) by 35% (0.35)."
+  - key: "Tax (mfs.row4.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $30,452.75 from (c)."
+  - key: "(c) (mfs.row5.product)"
+    status: MATCH
+    reason: "Section C row 5 multiplies (a) by 37% (0.37)."
+  - key: "Tax (mfs.row5.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $37,968.75 from (c)."
+  - key: "Tax (mfs.result)"
+    status: MATCH
+    reason: "The row ranges match Section C: $100,000 to $103,350; then over $103,350 to $197,300, over $197,300 to $250,525, over $250,525 to $375,800, and over $375,800."
+  - key: "(c) (hoh.row1.product)"
+    status: MATCH
+    reason: "Section D row 1 multiplies (a) by 22% (0.22)."
+  - key: "Tax (hoh.row1.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $6,825.00 from (c)."
+  - key: "(c) (hoh.row2.product)"
+    status: MATCH
+    reason: "Section D row 2 multiplies (a) by 24% (0.24)."
+  - key: "Tax (hoh.row2.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $8,892.00 from (c)."
+  - key: "(c) (hoh.row3.product)"
+    status: MATCH
+    reason: "Section D row 3 multiplies (a) by 32% (0.32)."
+  - key: "Tax (hoh.row3.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $24,676.00 from (c)."
+  - key: "(c) (hoh.row4.product)"
+    status: MATCH
+    reason: "Section D row 4 multiplies (a) by 35% (0.35)."
+  - key: "Tax (hoh.row4.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $32,191.00 from (c)."
+  - key: "(c) (hoh.row5.product)"
+    status: MATCH
+    reason: "Section D row 5 multiplies (a) by 37% (0.37)."
+  - key: "Tax (hoh.row5.tax)"
+    status: MATCH
+    reason: "Subtracts (d) $44,718.00 from (c)."
+  - key: "Tax (hoh.result)"
+    status: MATCH
+    reason: "The row ranges match Section D: $100,000 to $103,350; then over $103,350 to $197,300, over $197,300 to $250,500, over $250,500 to $626,350, and over $626,350."
+  - key: "Tax (tax)"
+    status: MATCH
+    reason: "Section A is for Single; Section B is for \"Married filing jointly or Qualifying surviving spouse\"; Section C is for Married filing separately; Section D is for Head of household. The status mapping follows these headings."
+```

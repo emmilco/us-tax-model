@@ -1,0 +1,28 @@
+lines:
+  - key: "23a"
+    status: MATCH
+    reason: "IRS line 23a totals line 3 for all rental properties; the helper sums rental line 3 for the rental properties reported on Schedule E, excluding properties not reported there."
+  - key: "23b"
+    status: MATCH
+    reason: "IRS line 23b totals line 4 for all royalty properties; the helper sums royalty line 4 over confirmed royalty entries."
+  - key: "23c"
+    status: MATCH
+    reason: "IRS line 23c totals line 12; the helper sums rental line 12 for the rental properties reported on Schedule E, which is the line-12 case supported by the form text."
+  - key: "23d"
+    status: MATCH
+    reason: "IRS line 23d totals line 18; the helper sums rental line 18 for reported rental properties, with depletion excluded by the program's depletion refusal."
+  - key: "23e"
+    status: MATCH
+    reason: "IRS line 23e totals line 20 for all properties; the restatement adds the rental line 20 helper and the royalty line 20 helper."
+  - key: "24"
+    status: MATCH
+    reason: "IRS line 24 adds positive amounts shown on line 21 and excludes losses; the helpers select positive line 21 amounts for rentals and royalties."
+  - key: "25"
+    status: MATCH
+    reason: "IRS line 25 adds royalty losses from line 21 and rental real estate losses from line 22; the restatement adds the rental line 22 helper and the royalty line 21 loss helper."
+  - key: "26"
+    status: MATCH
+    reason: "IRS line 26 combines lines 24 and 25; the restatement adds line 24 and line 25, with the stated refusals narrowing unsupported cases."
+  - key: "41"
+    status: MISMATCH
+    reason: "IRS line 41 says 'Combine lines 26, 32, 37, 39, and 40,' but the restatement takes only line 26, omitting lines 32, 37, 39, and 40."

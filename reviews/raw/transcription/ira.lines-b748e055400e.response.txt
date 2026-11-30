@@ -1,0 +1,50 @@
+```yaml
+lines:
+  - id: ira.h_joint
+    printed: "(helper)"
+    label: "Filing a joint return"
+    type: Bool
+    expr:
+      op: test
+      eq: [f1040.status, {const: "mfj"}]
+  - id: ira.h_trad_total
+    printed: "(helper)"
+    label: "Contributions to traditional IRAs for 2025, you and your spouse"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.ira_contrib
+  - id: ira.h_roth_total
+    printed: "(helper)"
+    label: "Contributions to Roth IRAs for 2025, you and your spouse"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sav_roth_if_ira_owner
+  - id: ira.h_both
+    printed: "(helper)"
+    label: "If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ira.h_joint, {const: true}]}
+        - {op: test, gt: [ira.h_trad_total, {const: 0}]}
+        - {op: test, gt: [ira.h_roth_total, {const: 0}]}
+    note: "Open: whether 'you or your spouse made contributions to both a traditional IRA and a Roth IRA' means one spouse contributing to both kinds, or the couple together contributing to both. Chose the couple together, which is the broader reading and refuses more returns. The totals use person.ira_contrib for traditional contributions and person.sav_roth_if_ira_owner for Roth contributions; both are catalog fields I took to be the gated per-person amounts."
+  - id: ira.special
+    printed: "(screen)"
+    label: "Situations for which the IRA Deduction Worksheet in these instructions isn't used or that need Pub. 590-A: joint return with contributions to both a traditional and a Roth IRA (see Pub. 590-A); income from a nonqualified deferred compensation plan or nongovernmental section 457 plan included in box 1 of Form W-2 or Form 1099-NEC (don't include that income on line 8); taxable non-tuition fellowship or stipend payments not reported on Form W-2 treated as compensation; difficulty of care payments used to increase the nondeductible contribution limit; self-employment income where personal services were not a material income-producing factor"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ira.deferred_comp, {const: true}]}
+        - {op: test, eq: [ira.fellowship, {const: true}]}
+        - {op: test, eq: [ira.care_payments, {const: true}]}
+        - {op: test, eq: [ira.se_capital, {const: true}]}
+        - {op: test, eq: [ira.h_both, {const: true}]}
+    note: "The closed interface provides no amounts for these items, so each is a refusal, not a computed adjustment. 1. Deferred compensation: the worksheet would need the excluded amount, which is not available. 2. Fellowship and stipend payments: these are compensation under Pub. 590-A p. 6, but no amount is provided. 3. Difficulty of care payments: Pub. 590-A p. 16. 4. Self-employment income where personal services were not a material income-producing factor: i1040gi line 20 treats this as not earned income. 5. Joint return with both traditional and Roth contributions: list item 2 says not to use the worksheet. Left out: ira.deduct_less. When the filer deducts less and designates the rest as nondeductible, the deduction plus nondeductible contributions equals total contributions, so list item 10's special rules are not triggered."
+```

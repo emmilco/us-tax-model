@@ -1,0 +1,97 @@
+```yaml
+lines:
+  - id: s2.line1a
+    printed: "1a"
+    label: "Excess advance premium tax credit repayment. Attach Form 8962"
+    type: NonNegDollars
+    expr: {op: copy, from: f8962.line29}
+    note: "The instructions say the repayment is shown on Form 8962, line 29, and that amount, if any, goes on line 1a. Copied directly."
+  - id: s2.line1z
+    printed: "1z"
+    label: "Add lines 1a through 1y"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.line1a}
+    refuses: [s2.other]
+    note: "Lines 1b through 1y (clean vehicle credit repayments, EPE recapture and excessive payments, other additions) are outside the tool and are screened by s2.other. Only line 1a is computed, so line 1z equals line 1a."
+  - id: s2.line2
+    printed: "2"
+    label: "Alternative minimum tax. Attach Form 6251"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s2.amt, s2.other]
+    note: "Form 6251 is not computed. A filer who must file Form 6251 is refused (s2.amt). The only case the tool computes is no AMT, which is encoded with a zero-valued money parameter."
+  - id: s2.line3
+    printed: "3"
+    label: "Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line1z, s2.line2]}
+  - id: s2.line4
+    printed: "4"
+    label: "Self-employment tax. Attach Schedule SE. Check if any exemption from (see instructions): 1 4361, 2 4029, 3"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.se_line12}
+    note: "The instructions say to enter the tax from Schedule SE, line 12, and on a joint return to enter the combined self-employment tax of both spouses. This is summed over each person's Schedule SE line 12. The exemption boxes (Forms 4361 and 4029, and box 3 cases such as notary or exempt community income) are screened per person by person.se_screen, so no box is checked within this slice."
+  - id: s2.h_must_count
+    printed: "(helper)"
+    label: "Number of Forms 5329 that must be filed (all persons)"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.x_must}
+    note: "Assumes person.x_must counts the person's Forms 5329 that are required to be filed, that is, not covered by the line 8 exception for code 1 only. This reading comes from the catalog field name and type; the catalog gives no computation."
+  - id: s2.line8
+    printed: "8"
+    label: "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.x_tax}
+    note: "Assumes person.x_tax is the person's total Form 5329 additional tax (early distributions, Part I, and the 2025 HSA excess). Under the instructions' exception, the 10% of the taxable amount entered directly equals the Form 5329 line 4 figure, so the amount is the same whether or not the form is filed. Other Form 5329 situations are screened per person by person.x_other."
+  - id: s2.line8_file
+    printed: "(helper)"
+    label: "Form 5329 is required and attached for line 8"
+    type: Bool
+    expr: {op: test, gt: [s2.h_must_count, {const: 0, type: Count}]}
+  - id: s2.h_line8_positive
+    printed: "(helper)"
+    label: "Line 8 shows an amount"
+    type: Bool
+    expr: {op: test, gt: [s2.line8, {const: 0}]}
+  - id: s2.line8_box
+    printed: "8 (box)"
+    label: "If not required, check here"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s2.h_line8_positive, {const: true}]}
+        - {op: test, eq: [s2.line8_file, {const: false}]}
+    note: "Per the line 8 exception, the box is checked to show that Form 5329 is not required when the 10% tax is entered directly. The box is checked only when line 8 has an amount and no Form 5329 must be filed."
+  - id: s2.line11
+    printed: "11"
+    label: "Additional Medicare Tax. Attach Form 8959"
+    type: NonNegDollars
+    expr: {op: copy, from: f8959.line18}
+    note: "Form 8959, line 18, the total Additional Medicare Tax."
+  - id: s2.line12
+    printed: "12"
+    label: "Net investment income tax. Attach Form 8960"
+    type: NonNegDollars
+    expr: {op: copy, from: f8960.line17}
+  - id: s2.line17c
+    printed: "17c"
+    label: "Additional tax on HSA distributions. Attach Form 8889"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.hsa_addtax}
+    note: "Each person's Form 8889, line 17b, additional 20% tax, through the per-person aggregate person.hsa_addtax, summed over the persons on the return."
+  - id: s2.line18
+    printed: "18"
+    label: "Total additional taxes. Add lines 17a through 17z"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.line17c}
+    refuses: [s2.other]
+    note: "Lines 17a, 17b and 17d through 17z are outside the tool and are screened by s2.other. Only line 17c is computed."
+  - id: s2.line21
+    printed: "21"
+    label: "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line4, s2.line8, s2.line11, s2.line12, s2.line18]}
+    refuses: [s2.other]
+    note: "Lines 5, 6, 7, 9, 13 through 16, and 19 (Forms 4137 and 8919, household employment taxes, uncollected tax on tips or group-term life insurance, installment interest, low-income housing recapture, EPE recapture) are screened by s2.other. Line 10 is reserved. The computed lines are 4, 8, 11, 12 and 18."
+```

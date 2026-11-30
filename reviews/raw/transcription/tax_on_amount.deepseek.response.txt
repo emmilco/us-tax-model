@@ -1,0 +1,568 @@
+lines:
+  - id: table_tax
+    printed: "(a) (table_tax)"
+    label: "Tax from the Tax Table"
+    type: NonNegDollars
+    expr:
+      op: table_lookup
+      table: tax_table
+      key: amount
+      status: status
+    shown_when: tax_on_amount.h_use_table
+
+  - id: worksheet_tax
+    printed: "(a) (worksheet_tax)"
+    label: "Tax from the Tax Computation Worksheet"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [status, {const: "single"}]}
+          then: tax_on_amount.h_single_tax
+        - guard: {op: test, eq: [status, {const: "mfj"}]}
+          then: tax_on_amount.h_mfj_tax
+        - guard: {op: test, eq: [status, {const: "mfs"}]}
+          then: tax_on_amount.h_mfs_tax
+        - guard: {op: test, eq: [status, {const: "hoh"}]}
+          then: tax_on_amount.h_hoh_tax
+        - guard: {op: test, eq: [status, {const: "qss"}]}
+          then: tax_on_amount.h_mfj_tax
+    shown_when: tax_on_amount.h_use_worksheet
+
+  - id: tax
+    printed: "(b)"
+    label: "Tax"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [tax_on_amount.h_use_table, {const: true}]}
+          then: table_tax
+        - guard: {op: test, eq: [tax_on_amount.h_use_table, {const: false}]}
+          then: worksheet_tax
+
+  - id: tax_on_amount.h_use_table
+    printed: "(helper)"
+    label: "Use the Tax Table because taxable income is less than $100,000"
+    type: Bool
+    expr:
+      op: test
+      lt: [amount, {param: ordinary.table_boundary}]
+
+  - id: tax_on_amount.h_use_worksheet
+    printed: "(helper)"
+    label: "Use the Tax Computation Worksheet because taxable income is $100,000 or more"
+    type: Bool
+    expr:
+      op: test
+      ge: [amount, {param: ordinary.table_boundary}]
+
+  - id: tax_on_amount.h_zero
+    printed: "(helper)"
+    label: "Zero for worksheet rows outside the worksheet threshold"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: tax_on_amount.h_single_tax
+    printed: "(helper)"
+    label: "Tax Computation Worksheet tax, Single"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [amount, {const: 10000000}]}
+          then: tax_on_amount.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, ge: [amount, {const: 10000000}]}
+              - {op: test, le: [amount, {const: 10335000}]}
+          then: tax_on_amount.h_single_b1_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 10335000}]}
+              - {op: test, le: [amount, {const: 19730000}]}
+          then: tax_on_amount.h_single_b2_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 19730000}]}
+              - {op: test, le: [amount, {const: 25052500}]}
+          then: tax_on_amount.h_single_b3_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 25052500}]}
+              - {op: test, le: [amount, {const: 62635000}]}
+          then: tax_on_amount.h_single_b4_tax
+        - guard: {op: test, gt: [amount, {const: 62635000}]}
+          then: tax_on_amount.h_single_b5_tax
+
+  - id: tax_on_amount.h_mfj_tax
+    printed: "(helper)"
+    label: "Tax Computation Worksheet tax, Married filing jointly or Qualifying surviving spouse"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [amount, {const: 10000000}]}
+          then: tax_on_amount.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, ge: [amount, {const: 10000000}]}
+              - {op: test, le: [amount, {const: 20670000}]}
+          then: tax_on_amount.h_mfj_b1_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 20670000}]}
+              - {op: test, le: [amount, {const: 39460000}]}
+          then: tax_on_amount.h_mfj_b2_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 39460000}]}
+              - {op: test, le: [amount, {const: 50105000}]}
+          then: tax_on_amount.h_mfj_b3_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 50105000}]}
+              - {op: test, le: [amount, {const: 75160000}]}
+          then: tax_on_amount.h_mfj_b4_tax
+        - guard: {op: test, gt: [amount, {const: 75160000}]}
+          then: tax_on_amount.h_mfj_b5_tax
+
+  - id: tax_on_amount.h_mfs_tax
+    printed: "(helper)"
+    label: "Tax Computation Worksheet tax, Married filing separately"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [amount, {const: 10000000}]}
+          then: tax_on_amount.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, ge: [amount, {const: 10000000}]}
+              - {op: test, le: [amount, {const: 10335000}]}
+          then: tax_on_amount.h_mfs_b1_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 10335000}]}
+              - {op: test, le: [amount, {const: 19730000}]}
+          then: tax_on_amount.h_mfs_b2_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 19730000}]}
+              - {op: test, le: [amount, {const: 25052500}]}
+          then: tax_on_amount.h_mfs_b3_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 25052500}]}
+              - {op: test, le: [amount, {const: 37580000}]}
+          then: tax_on_amount.h_mfs_b4_tax
+        - guard: {op: test, gt: [amount, {const: 37580000}]}
+          then: tax_on_amount.h_mfs_b5_tax
+
+  - id: tax_on_amount.h_hoh_tax
+    printed: "(helper)"
+    label: "Tax Computation Worksheet tax, Head of household"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [amount, {const: 10000000}]}
+          then: tax_on_amount.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, ge: [amount, {const: 10000000}]}
+              - {op: test, le: [amount, {const: 10335000}]}
+          then: tax_on_amount.h_hoh_b1_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 10335000}]}
+              - {op: test, le: [amount, {const: 19730000}]}
+          then: tax_on_amount.h_hoh_b2_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 19730000}]}
+              - {op: test, le: [amount, {const: 25050000}]}
+          then: tax_on_amount.h_hoh_b3_tax
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [amount, {const: 25050000}]}
+              - {op: test, le: [amount, {const: 62635000}]}
+          then: tax_on_amount.h_hoh_b4_tax
+        - guard: {op: test, gt: [amount, {const: 62635000}]}
+          then: tax_on_amount.h_hoh_b5_tax
+
+  - id: tax_on_amount.h_single_b1_product
+    printed: "(helper)"
+    label: "Single row 1: amount times 22%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.single.b1.rate}
+
+  - id: tax_on_amount.h_single_b1_tax
+    printed: "(helper)"
+    label: "Single row 1 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_single_b1_product
+      take: {param: tcw.single.b1.subtract}
+
+  - id: tax_on_amount.h_single_b2_product
+    printed: "(helper)"
+    label: "Single row 2: amount times 24%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.single.b2.rate}
+
+  - id: tax_on_amount.h_single_b2_tax
+    printed: "(helper)"
+    label: "Single row 2 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_single_b2_product
+      take: {param: tcw.single.b2.subtract}
+
+  - id: tax_on_amount.h_single_b3_product
+    printed: "(helper)"
+    label: "Single row 3: amount times 32%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.single.b3.rate}
+
+  - id: tax_on_amount.h_single_b3_tax
+    printed: "(helper)"
+    label: "Single row 3 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_single_b3_product
+      take: {param: tcw.single.b3.subtract}
+
+  - id: tax_on_amount.h_single_b4_product
+    printed: "(helper)"
+    label: "Single row 4: amount times 35%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.single.b4.rate}
+
+  - id: tax_on_amount.h_single_b4_tax
+    printed: "(helper)"
+    label: "Single row 4 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_single_b4_product
+      take: {param: tcw.single.b4.subtract}
+
+  - id: tax_on_amount.h_single_b5_product
+    printed: "(helper)"
+    label: "Single row 5: amount times 37%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.single.b5.rate}
+
+  - id: tax_on_amount.h_single_b5_tax
+    printed: "(helper)"
+    label: "Single row 5 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_single_b5_product
+      take: {param: tcw.single.b5.subtract}
+
+  - id: tax_on_amount.h_mfj_b1_product
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 1: amount times 22%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfj.b1.rate}
+
+  - id: tax_on_amount.h_mfj_b1_tax
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 1 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfj_b1_product
+      take: {param: tcw.mfj.b1.subtract}
+
+  - id: tax_on_amount.h_mfj_b2_product
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 2: amount times 24%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfj.b2.rate}
+
+  - id: tax_on_amount.h_mfj_b2_tax
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 2 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfj_b2_product
+      take: {param: tcw.mfj.b2.subtract}
+
+  - id: tax_on_amount.h_mfj_b3_product
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 3: amount times 32%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfj.b3.rate}
+
+  - id: tax_on_amount.h_mfj_b3_tax
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 3 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfj_b3_product
+      take: {param: tcw.mfj.b3.subtract}
+
+  - id: tax_on_amount.h_mfj_b4_product
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 4: amount times 35%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfj.b4.rate}
+
+  - id: tax_on_amount.h_mfj_b4_tax
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 4 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfj_b4_product
+      take: {param: tcw.mfj.b4.subtract}
+
+  - id: tax_on_amount.h_mfj_b5_product
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 5: amount times 37%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfj.b5.rate}
+
+  - id: tax_on_amount.h_mfj_b5_tax
+    printed: "(helper)"
+    label: "Married filing jointly or qualifying surviving spouse row 5 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfj_b5_product
+      take: {param: tcw.mfj.b5.subtract}
+
+  - id: tax_on_amount.h_mfs_b1_product
+    printed: "(helper)"
+    label: "Married filing separately row 1: amount times 22%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfs.b1.rate}
+
+  - id: tax_on_amount.h_mfs_b1_tax
+    printed: "(helper)"
+    label: "Married filing separately row 1 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfs_b1_product
+      take: {param: tcw.mfs.b1.subtract}
+
+  - id: tax_on_amount.h_mfs_b2_product
+    printed: "(helper)"
+    label: "Married filing separately row 2: amount times 24%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfs.b2.rate}
+
+  - id: tax_on_amount.h_mfs_b2_tax
+    printed: "(helper)"
+    label: "Married filing separately row 2 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfs_b2_product
+      take: {param: tcw.mfs.b2.subtract}
+
+  - id: tax_on_amount.h_mfs_b3_product
+    printed: "(helper)"
+    label: "Married filing separately row 3: amount times 32%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfs.b3.rate}
+
+  - id: tax_on_amount.h_mfs_b3_tax
+    printed: "(helper)"
+    label: "Married filing separately row 3 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfs_b3_product
+      take: {param: tcw.mfs.b3.subtract}
+
+  - id: tax_on_amount.h_mfs_b4_product
+    printed: "(helper)"
+    label: "Married filing separately row 4: amount times 35%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfs.b4.rate}
+
+  - id: tax_on_amount.h_mfs_b4_tax
+    printed: "(helper)"
+    label: "Married filing separately row 4 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfs_b4_product
+      take: {param: tcw.mfs.b4.subtract}
+
+  - id: tax_on_amount.h_mfs_b5_product
+    printed: "(helper)"
+    label: "Married filing separately row 5: amount times 37%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.mfs.b5.rate}
+
+  - id: tax_on_amount.h_mfs_b5_tax
+    printed: "(helper)"
+    label: "Married filing separately row 5 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_mfs_b5_product
+      take: {param: tcw.mfs.b5.subtract}
+
+  - id: tax_on_amount.h_hoh_b1_product
+    printed: "(helper)"
+    label: "Head of household row 1: amount times 22%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.hoh.b1.rate}
+
+  - id: tax_on_amount.h_hoh_b1_tax
+    printed: "(helper)"
+    label: "Head of household row 1 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_hoh_b1_product
+      take: {param: tcw.hoh.b1.subtract}
+
+  - id: tax_on_amount.h_hoh_b2_product
+    printed: "(helper)"
+    label: "Head of household row 2: amount times 24%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.hoh.b2.rate}
+
+  - id: tax_on_amount.h_hoh_b2_tax
+    printed: "(helper)"
+    label: "Head of household row 2 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_hoh_b2_product
+      take: {param: tcw.hoh.b2.subtract}
+
+  - id: tax_on_amount.h_hoh_b3_product
+    printed: "(helper)"
+    label: "Head of household row 3: amount times 32%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.hoh.b3.rate}
+
+  - id: tax_on_amount.h_hoh_b3_tax
+    printed: "(helper)"
+    label: "Head of household row 3 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_hoh_b3_product
+      take: {param: tcw.hoh.b3.subtract}
+
+  - id: tax_on_amount.h_hoh_b4_product
+    printed: "(helper)"
+    label: "Head of household row 4: amount times 35%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.hoh.b4.rate}
+
+  - id: tax_on_amount.h_hoh_b4_tax
+    printed: "(helper)"
+    label: "Head of household row 4 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_hoh_b4_product
+      take: {param: tcw.hoh.b4.subtract}
+
+  - id: tax_on_amount.h_hoh_b5_product
+    printed: "(helper)"
+    label: "Head of household row 5: amount times 37%"
+    type: NonNegDollars
+    expr:
+      op: multiply_rate
+      amount: amount
+      rate: {param: tcw.hoh.b5.rate}
+
+  - id: tax_on_amount.h_hoh_b5_tax
+    printed: "(helper)"
+    label: "Head of household row 5 tax"
+    type: Dollars
+    expr:
+      op: subtract
+      from: tax_on_amount.h_hoh_b5_product
+      take: {param: tcw.hoh.b5.subtract}

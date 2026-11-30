@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose only business credit is tied to employees (for example a work opportunity credit) is told by the label to leave out 'the employment credits asked about with the special items of this Schedule C', but told by the help to 'Count any of them: a credit tied to employees'."
+    source_text: "i1040gi p. 116, Line 6a: \"The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property. See Form 3800 or Pub. 334.\""
+    why: "The text treats the general business credit as one group of credits on Form 3800 and carves out no employment credits, so the label and the help point to opposite answers for this filer. Reading the label gives no and reading the help gives yes, and only the yes triggers the Form 3800 refusal on sc.line1."
+    bound: ""

@@ -1,0 +1,26 @@
+```yaml
+lines:
+  - id: ssb.h_zero
+    printed: "(helper)"
+    label: "Zero, used when no social security or railroad retirement benefits were received or repaid"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: ssb.line1
+    printed: "1"
+    label: "Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099. Also enter this amount on Form 1040 or 1040-SR, line 6a"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ssb.any, {const: true}]}
+          then: ssb.benefits
+        - guard: {op: test, eq: [ssb.any, {const: false}]}
+          then: ssb.h_zero
+    refuses: [ssb.ira_covered, ssb.repaid_more, ssb.terror_disability, sa.excluded_income, scope.adoption_benefits]
+    note: "Several cases are open in the text, and this is how each is handled. (1) The Exception in the line 6a and 6b instructions says not to use this worksheet in some cases. The line refuses when: traditional IRA contributions were made while either spouse was covered by a plan (ssb.ira_covered); or total repayments in box 4 exceed the total benefits in box 3 (ssb.repaid_more). (2) It also refuses when Form 2555 or 4563 is filed, or Puerto Rico income is excluded (sa.excluded_income). (3) It also refuses when employer-provided adoption benefits are excluded (scope.adoption_benefits). (4) The Form 8815 savings bond exclusion is in the same exception, but no specific screening input exists for it. That case is not separately refused here. (5) Terrorist-attack disability payments are refused (ssb.terror_disability). The text excludes them from income, and splitting them from box 5 is not computed. (6) When no benefits were received or repaid (ssb.any false), line 1 is zero."
+  - id: ssb.line2
+    printed: "2"
+    label: "Multiply line 1 by 50% (0.50)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: ssb.line1, rate: {param: ssb.half}}
+```

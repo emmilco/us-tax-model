@@ -1,0 +1,8 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Box 20 shows only code Z, but the partnership's Z statement reports items from a specified agricultural or horticultural cooperative, such as qualified payments, W-2 wages allocable to them, or a section 199A(g) deduction, so the filer truthfully answers NO."
+    irs_text: "i1065sk1 (2025) p. 30, Code Z: \"If the partnership was a patron of an agricultural or horticultural cooperative (specified cooperative), you must use Form 8995-A to figure your QBI deduction. You must also complete Schedule D (Form 8995-A)... Section 199A(g) deduction from specified cooperatives. The amount reported reflects your distributive share of the partnership's net section 199A(g) deduction.\""
+    why: "The question exempts every code Z item, yet the refusal itself cites Code Z as outside the tool. A filer whose Z statement carries cooperative-patron items or a 199A(g) deduction answers NO, and those amounts are ignored rather than refused."
+```

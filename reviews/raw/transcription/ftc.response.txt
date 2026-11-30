@@ -1,0 +1,157 @@
+```yaml
+lines:
+  - id: ftc.h_zero
+    printed: "(helper)"
+    label: "Zero (no foreign tax credit)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: ftc.taxes_if_asked
+    printed: "(helper)"
+    label: "Total creditable foreign taxes (asked only when you paid foreign income tax)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s3.foreign_any, {const: true}]}
+          then: ftc.taxes
+        - guard: {op: test, eq: [s3.foreign_any, {const: false}]}
+          then: ftc.h_zero
+    note: "The IRS text does not say when to ask for the foreign tax amount. I used Schedule 3's screening question s3.foreign_any ('ever paid income tax to a foreign country or a U.S. territory ...') to decide whether to ask. When the answer is no, the amount is zero."
+
+  - id: ftc.carryover_if_asked
+    printed: "(helper)"
+    label: "Unused foreign taxes carried to 2025 from another tax year (asked only when you paid foreign income tax)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.foreign_any, {const: true}]}
+        - {op: test, eq: [ftc.carryover, {const: true}]}
+    note: "The carryover question is asked only when s3.foreign_any is true. Otherwise it is false. I used a test instead of a choose because choose cannot return a Bool."
+
+  - id: ftc.has_tax
+    printed: "(helper)"
+    label: "You paid or accrued creditable foreign taxes in 2025"
+    type: Bool
+    expr: {op: test, gt: [ftc.taxes_if_asked, {const: 0}]}
+
+  - id: ftc.all_passive_if_tax
+    printed: "(helper)"
+    label: "All of your foreign source gross income was passive category income (including income subject to the special rule for high-taxed income and certain export financing interest)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.all_passive, {const: true}]}
+
+  - id: ftc.statements_if_tax
+    printed: "(helper)"
+    label: "All the income and any foreign taxes paid on it were reported to you on a qualified payee statement"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.statements, {const: true}]}
+
+  - id: ftc.eligible_if_tax
+    printed: "(helper)"
+    label: "All of the foreign tax entered is creditable under the general rules for determining whether a tax is creditable"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.eligible, {const: true}]}
+
+  - id: ftc.h_not_eligible
+    printed: "(helper)"
+    label: "Foreign tax was entered that is not creditable"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.eligible, {const: false}]}
+
+  - id: ftc.regular_tax
+    printed: "(helper)"
+    label: "Regular tax: the total of Form 1040 or 1040-SR, line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line16, s2.line1z]}
+    note: "Line 20 says to subtract any tax from Form 4972 and to adjust for Form 8978, line 14. Neither form is computed in this scope, so neither amount is applied. Without the Form 8978 adjustment, the '-0-' floor does not come into play."
+
+  - id: ftc.h_under_limit
+    printed: "(helper)"
+    label: "Your total creditable foreign taxes aren't more than $300 ($600 if married filing a joint return)"
+    type: Bool
+    expr: {op: test, le: [ftc.taxes_if_asked, {param: ftc.limit}]}
+
+  - id: ftc.h_elect
+    printed: "(helper)"
+    label: "Election to claim the foreign tax credit without filing Form 1116 is available and made"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.all_passive_if_tax, {const: true}]}
+        - {op: test, eq: [ftc.statements_if_tax, {const: true}]}
+        - {op: test, eq: [ftc.h_under_limit, {const: true}]}
+        - {op: test, eq: [ftc.carryover_if_asked, {const: false}]}
+    note: "The election is optional ('You may be able to'). I chose to make it whenever all three conditions are met. The exception is when foreign tax is carried into 2025 from another year: the text says unused taxes can't be carried to or from an election year. In that case Form 1116 is used, so the carryover can be applied."
+
+  - id: ftc.h_any
+    printed: "(helper)"
+    label: "There is current-year foreign tax or a foreign tax carryover"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [ftc.carryover_if_asked, {const: true}]}
+
+  - id: ftc.h_deduct
+    printed: "(helper)"
+    label: "You choose to deduct foreign income taxes on Schedule A instead of claiming a credit"
+    type: Bool
+    expr: {op: test, eq: [sa.foreign_tax_deduct_if_tax, {const: true}]}
+
+  - id: ftc.h_election_credit
+    printed: "(helper)"
+    label: "Credit under the election: the smaller of your total foreign tax or your regular tax"
+    type: Dollars
+    expr: {op: smaller_of, of: [ftc.taxes_if_asked, ftc.regular_tax]}
+
+  - id: ftc.credit
+    printed: "(helper)"
+    label: "Foreign tax credit (Schedule 3 (Form 1040), Part I, line 1)"
+    type: Dollars
+    refuses: [ftc.h_not_eligible]
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            any:
+              - {op: test, eq: [ftc.h_any, {const: false}]}
+              - {op: test, eq: [ftc.h_deduct, {const: true}]}
+          then: ftc.h_zero
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [ftc.h_any, {const: true}]}
+              - {op: test, eq: [ftc.h_deduct, {const: false}]}
+              - {op: test, eq: [ftc.h_elect, {const: true}]}
+          then: ftc.h_election_credit
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [ftc.h_any, {const: true}]}
+              - {op: test, eq: [ftc.h_deduct, {const: false}]}
+              - {op: test, eq: [ftc.h_elect, {const: false}]}
+          then: f1116.line35
+    note: "These pages do not give the Form 1116 line that goes to Schedule 3. I took f1116.line35, the last line of Part IV, as the Form 1116 credit. If you choose to deduct foreign taxes instead, the credit is zero. Form 1116's own gates handle refusals in the Form 1116 path."
+```

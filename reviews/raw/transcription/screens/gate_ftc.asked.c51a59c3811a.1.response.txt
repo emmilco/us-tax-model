@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer (or spouse) owns no shares, gets no Form 1099-DIV and has no taxable interest, but a partnership, S corporation, estate or trust paid foreign income tax and passed it through to the filer on a Schedule K-3 or Schedule K-1."
+    irs_text: "i1116 p. 1: \"Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements.\""
+    why: "The entity paid the foreign tax, so the filer can truthfully answer no to \"Have you ... ever paid income tax to a foreign country\". The filer also owns no shares and has no interest, so the computed condition is false and a creditable foreign tax is dropped."
+  - kind: "NARROW"
+    situation: "Even when the gate opens, the gated question tells the filer to add only box 7 of Form 1099-DIV, box 6 of Form 1099-INT and tax they paid themselves, so foreign tax reported on a Schedule K-1 (Form 1041) or Schedule K-3 is left out of ftc.taxes."
+    irs_text: "i1116 p. 1: \"All the income and any foreign taxes paid on it were reported to you on a qualified payee statement ... Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S)\""
+    why: "The list in the question omits a source of foreign tax that the IRS text names, so a filer following the question literally enters too little."
+  - kind: "UNCLEAR"
+    situation: "Foreign tax was withheld at source on foreign royalties, rents or gains, and the filer never wrote a payment to the foreign government."
+    irs_text: "i1116 p. 2: \"You can take a credit for income, war profits, and excess profits taxes paid or accrued during your tax year to any foreign country or U.S. territory\"; p. 3: \"the day you paid the foreign taxes (or on the day the tax was withheld)\""
+    why: "A filer could read \"paid income tax to a foreign country\" as excluding tax withheld by a payer, and answer no."
+  - kind: "WIDE"
+    situation: "The filer has U.S.-only taxable interest or shares of U.S. companies, or paid foreign income tax in some earlier year but not in 2025."
+    irs_text: "i1116 p. 2: \"taxes paid or accrued during your tax year to any foreign country or U.S. territory\""
+    why: "No creditable foreign tax exists for 2025, so the gate opens with nothing to enter; this is acceptable leaning to yes."
+```

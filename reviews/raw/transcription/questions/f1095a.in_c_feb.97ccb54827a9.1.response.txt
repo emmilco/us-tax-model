@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer shares a Form 1095-A policy with another tax family (for example, a divorced or separated spouse, or a policy shared with another taxpayer) and allocates the APTC in Form 8962 Part IV. A truthful answer gives the full February column C amount, and line 13(f) adds all of it, but only the filer's allocated share belongs there."
+    source_text: "i8962 p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for 'February 2025, column C (monthly advance payment of premium tax credit)' as printed. Line 13(f), and through the annual total line 11(f), add that raw figure across forms with no allocation percentage applied, so the unallocated share is overstated. The listed refusals cover married filing separately and 'unsupported items' but do not say that shared-policy allocation is refused."
+    bound: ""

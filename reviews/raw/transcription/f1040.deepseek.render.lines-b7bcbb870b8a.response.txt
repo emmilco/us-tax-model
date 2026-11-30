@@ -1,0 +1,13 @@
+lines:
+  - key: "2a"
+    status: MATCH
+    reason: "IRS line 2a includes tax-exempt interest/OID net of amortized premium and exempt-interest dividends from Form 1099-DIV box 12; the restatement's two components match that split, with box 12 zero when no distribution."
+  - key: "7a"
+    status: MATCH
+    reason: "IRS Schedule D instructions put Schedule D line 16 on Form 1040 line 7a when it is a gain and line 21's deductible limited loss when line 16 is a loss; the restatement does exactly that."
+  - key: "16"
+    status: MISMATCH
+    reason: "The IRS text says, 'If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet,' but the restatement has no Form 2555 branch or refusal and would use the Schedule D Tax Worksheet/QDCG/Tax Table instead."
+  - key: "37"
+    status: MATCH
+    reason: "IRS line 37 says subtract line 33 from line 24 to get the amount you owe; treating an overpayment as zero is consistent with an amount owed that cannot be negative."

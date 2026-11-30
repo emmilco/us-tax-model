@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "Column A for August shows -0- and, by the return due date, the filer has paid only part of August's enrollment premium; the question has them enter that partial amount rather than zero."
+    source_text: "i8962 p. 16: \"If so, and the premiums for the month are not paid by the due date of your return (not including extensions), enter -0- ... If the enrollment premiums for the month are paid by the due date of your return ... enter the enrollment premiums for the month\""
+    why: "The text allows a nonzero entry only when the month's enrollment premiums are paid. The question asks for \"the premiums you paid\" and says \"zero only if no premiums were paid,\" so a partial payment becomes a nonzero amount where the text requires -0-."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "August shows -0- in column A, the filer later paid their own share of August's premium by the due date, and APTC covered the rest; a truthful answer gives the out-of-pocket amount, not the full monthly enrollment premium."
+    source_text: "i8962 p. 16: \"enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "The question asks for \"the premiums you paid,\" which is the filer's net payment. Line 19(a) and line 11(a) need the gross monthly enrollment premium, including the APTC-funded portion."
+    bound: ""
+```

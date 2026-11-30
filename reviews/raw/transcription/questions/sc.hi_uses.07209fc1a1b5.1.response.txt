@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A sole proprietor who paid only dental, vision or qualified long-term care premiums answers No, because the question asks only about \"health insurance\" and never says these count."
+    source_text: "i1040gi p. 94, Line 17: \"the amount you paid for health insurance (which includes medical, dental, and vision insurance and qualified long-term care insurance)\""
+    why: "An ordinary filer would read \"health insurance\" as medical coverage only. A No gives zero on line 14, even though Form 7206 lines 1–2 would count those premiums."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A self-employed filer who voluntarily pays Medicare premiums for coverage in their own name answers No, because they don't see Medicare as insurance \"established under this business.\""
+    source_text: "i1040gi p. 95: \"Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction.\""
+    why: "The question doesn't say that Medicare premiums can count as a policy in your own name under the business. A filer would likely answer No, and line 14 would be zero when a deduction is allowed."
+    bound: ""

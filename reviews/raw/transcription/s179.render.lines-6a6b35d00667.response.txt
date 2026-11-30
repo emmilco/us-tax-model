@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "5"
+    status: MATCH
+    reason: "Line 5 says 'Subtract line 4 from line 1. If zero or less, enter -0-', which the non-MFS branch follows. For married filing separately, the instructions say to multiply the total limitation by 50% 'unless you both elect a different allocation'. The program refuses any MFS return with an election or carryover, so the remaining MFS cases use the 50% default."
+  - key: "10"
+    status: MATCH
+    reason: "Line 10 is the 'Carryover of disallowed deduction from line 13 of your 2024 Form 4562', and the input asks for that amount (or the last Form 4562's line 13). Leaving the line out when line 5 is zero follows the line 5 instruction to 'skip lines 6 through 11 ... and enter the carryover ... on line 13'."
+  - key: "11"
+    status: MATCH
+    reason: "The instructions call for 'the smaller of line 5 or the total taxable income from any trade or business you actively conducted, computed without regard to any section 179 expense deduction', plus Form 1040 line 1a wages, combined for both spouses on a joint return. Pub. 946 adds interest from working capital, and the program includes it. Passive activities and the case where two income limits interact are excluded by refusals, and income below zero is entered as zero."
+  - key: "12"
+    status: MATCH
+    reason: "Line 12 says 'Add lines 9 and 10, but don't enter more than line 11', which is the smaller of (line 9 + line 10) or line 11."
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 says 'Add lines 9 and 10, less line 12'. Because line 12 can never exceed lines 9 plus 10, the restatement's zero floor never changes the result. The refusal excludes a carryover on a return with no Schedule C."
+```

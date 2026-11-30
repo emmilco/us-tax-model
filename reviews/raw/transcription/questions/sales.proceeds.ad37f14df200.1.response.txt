@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer sold real estate, such as a main home, and got a Form 1099-S from the closing agent showing gross proceeds; the closing costs are not reflected on the form."
+    source_text: "i8949 p. 6: \"If you received a Form 1099-B, Form 1099-DA, or Form 1099-S (or substitute statement) for a transaction, enter in column (d) the proceeds shown on the form or statement you received.\" p. 8 example: \"Enter $320,000 in column (d)\" with the $20,000 of selling expenses entered in column (g) under code E."
+    why: "The question only says \"per broker report\" and \"if no report\". A filer whose Form 1099-S came from a closing agent can reasonably decide there was no broker report and enter net proceeds (gross minus selling expenses), for example $300,000 instead of the $320,000 the lines need. If that filer also uses code E for the same expenses, they are counted twice."
+    bound: ""

@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who acquired property in 2025 in a like-kind exchange or involuntary conversion, without making the election out, truthfully answers 2025. The carryover basis must instead keep the recovery schedule of the property given up."
+    source_text: "i4562 p. 9, Section B: \"you must depreciate the carryover basis of property you acquire in a like-kind exchange or involuntary conversion during the current tax year over the remaining recovery period of the property exchanged or involuntarily converted... Treat any excess basis as newly placed in service property.\""
+    why: "The question has no rule for exchanged or involuntarily converted property. A 2025 answer makes asset.is2025 true and asset.year return recovery year 1 for the carryover basis. The text needs the remaining schedule of the old property and a separate figure for any excess basis."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A fiscal-year filer has property whose calendar year in service differs from the tax year it falls in. One example is property placed in service in January 2026 during a tax year that began in 2025. Another is property placed in service in March 2025 during a tax year that began in 2024."
+    source_text: "i4562 p. 9: \"Use lines 19a through 19j only for assets placed in service during the tax year beginning in 2025\"; Line 17: \"placed in service in tax years beginning before 2025\""
+    why: "The question asks for the calendar year placed in service. The lines need the tax year in which the property was placed in service. For fiscal-year filers the two differ, so the asset is routed to the wrong line (19 versus 17) and gets the wrong recovery year."
+    bound: ""
+  - kind: "TYPE"
+    situation: "A filer has residential rental or nonresidential real property placed in service before 2005 that is still being depreciated under MACRS in 2025, for example a rental building placed in service in 2000. No year on the list fits."
+    source_text: "i4562 p. 9: \"Generally, MACRS is used to depreciate any tangible property placed in service after 1986\"; p946 p. 33: recovery periods \"27.5 years\", \"39 years\", \"50 years\" (railroad gradings and tunnel bores)"
+    why: "Property with 27.5-, 39- or 50-year recovery periods placed in service as early as 1987 can still produce a 2025 deduction on line 17 or line 26. The answer list stops at 2005."
+    bound: "Any year from 1987 to 2025, and the tax year beginning in 2025 for current-year property"
+```

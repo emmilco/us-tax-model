@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say line 1 'should be the same as the amount reported on federal Form 1040, line 1z' and 'Enter only whole dollar amounts', so rounding is consistent. The refusals exclude part-year, nonresident-spouse, Yonkers, decedent, special-accrual and special-code cases, which this tool does not prepare."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Add lines 1 through 11 and 13 through 16'. The restatement adds exactly those lines and leaves out line 12."
+  - key: "48"
+    status: MISMATCH
+    reason: "The item C Yes case gives zero ('you do not qualify for this credit'), and tables 4 and 5 are used otherwise, which is right. But for married filing separately, table 6 is keyed to 'federal adjusted gross income ... total from both returns'. The refusal gate tests only this return's line 19 against $22,500. If the spouse has a loss, the total from both returns can fall within the credit rows while this return's AGI does not. The program then enters $0 where a table 6 credit is allowed."
+  - key: "59"
+    status: MATCH
+    reason: "The instructions say 'If you do not owe any sales or use tax, you must enter 0', and otherwise to use the chart. The refusals cover what the chart cannot handle: items of $1,000 or more, business, rental or royalty purchases, and a preference for the exact amount, all of which go to Form ST-141. They also cover a part-year abode, which needs the months/12 proration."
+  - key: "61"
+    status: MATCH
+    reason: "The form says '(add lines 46, 58, 59, and 60)', and the restatement adds the same lines."
+  - key: "64"
+    status: MATCH
+    reason: "Line 64 comes from Form IT-216 only if 'you qualify to claim the federal child and dependent care credit'. The program enters $0 and refuses whenever the filer would qualify, so $0 is entered only where no credit applies."
+  - key: "(81) (ny_it201.safe_harbor_100)"
+    status: MATCH
+    reason: "The instructions call for prepayments of 'at least 100% of your 2024 New York income tax based on a 12-month return', which matches the restatement."
+  - key: "(81) (ny_it201.safe_harbor_110)"
+    status: MATCH
+    reason: "The instructions call for prepayments of 'at least 110% of your 2024 New York income tax based on a 12-month return' for the higher-income case, which matches the restatement. The test for which threshold applies is judged separately."
+  - key: "81"
+    status: MATCH
+    reason: "The program enters $0 and refuses, referring to Form IT-2105.9, whenever a penalty may be owed. That covers a balance due with prepayments below the 100%/110% safe harbor and a late or short installment. This is consistent with 'You may owe a penalty' and with 'not subject to a penalty if your 2025 prepayments equal at least 100%'."
+  - key: "78a"
+    status: MATCH
+    reason: "Line 78a is the 'amount from Form IT-195, line 4' for a 529 deposit. The program enters $0 and refuses whenever there is a refund and the filer wants a 529 deposit."
+```

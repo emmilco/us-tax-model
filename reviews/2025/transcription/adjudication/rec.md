@@ -4,7 +4,7 @@ Adjudication record of the reviews of rec (new form, coverage expansion lane x2-
 
 ## Goal-1 round (2026-11-15)
 
-Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x2-s1o (uncommitted). First whole-form Claude transcription review of the new form; open lines ruled on `.transcription/triage/2025/rec.json`, `--explain` witnesses, the reply, the archived sources and `forms/2025/rec.yaml`. Rulings `/tmp/xrev-new/rec.tr.json`, applied with rule.py; full text in the log and sidecar.
+Lane xrev-new (claude-opus-5-5, judgment, tax year 2025, jurisdiction us), worktree x2-s1o (uncommitted). First whole-form Claude transcription review of the new form; open lines ruled on `reviews/raw/transcription/triage/2025/rec.json`, `--explain` witnesses, the reply, the archived sources and `forms/2025/rec.yaml`. Rulings `/tmp/xrev-new/rec.tr.json`, applied with rule.py; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

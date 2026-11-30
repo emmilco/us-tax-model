@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "1(b)"
+    status: MATCH
+    reason: "Column (b) is 'Amount of qualified tips reported by this employer on Form W-2, or reported by you to this employer on Form(s) 4070'. Methods 1–3 allow W-2 box 7, the Forms 4070 total (possibly more accurate if box 1 or box 5 exceeds $176,100), or box 14 or a separate statement. The refusal for tips that are not all qualified narrows the line, consistent with 'Do not include tips received in occupations that are not included on this list in line 4a, 4b, or 4c.'"
+  - key: "1(c)"
+    status: MATCH
+    reason: "Column (c) is 'Qualified tips reported on Form 4137, column 1(c), for this employer'. The program refuses whenever Schedule 2 has other amounts, which the gate says include 'tax on unreported tips (Form 4137)'. So within the supported cases no Form 4137 tips exist and $0 is correct."
+  - key: "1(d)"
+    status: MATCH
+    reason: "Column (d) says 'Enter the greater of column (b) or column (c)', which matches the restatement."
+```

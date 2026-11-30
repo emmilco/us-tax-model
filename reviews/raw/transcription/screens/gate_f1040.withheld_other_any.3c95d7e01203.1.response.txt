@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has only Additional Medicare Tax withheld from wages on Form 8959, line 24, and no withholding from any nonwage payment."
+    irs_text: "i1040gi p. 39, Line 25c—Other Forms: \"Additional Medicare Tax you had withheld. Include the amount shown on Form 8959, line 24, in the total on line 25c.\""
+    why: "The gate asks only whether federal income tax was taken out of money other than wages, so this filer truthfully answers no and line 25c is treated as zero, but the IRS text requires including this wage-related withholding on line 25c."

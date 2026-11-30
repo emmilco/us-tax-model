@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A married taxpayer files separately (and is not considered unmarried) while the spouse has nontaxable combat pay that the spouse elects to include in earned income."
+    irs_text: "i2441 p. 5, Line 19: 'If your filing status is married filing separately, see Married Persons Filing Separately, earlier. Are you considered unmarried under that rule? ... No. Enter your spouse's earned income on line 19.'"
+    why: "Line 19 requires the spouse's earned income on a married-filing-separately return when the taxpayer is not considered unmarried, and elected nontaxable combat pay is part of that earned income. The question asks about the spouse only 'on a joint return,' so this filer could truthfully answer NO and the tool would not trigger its combat-pay refusal for the spouse's line 19 amount."

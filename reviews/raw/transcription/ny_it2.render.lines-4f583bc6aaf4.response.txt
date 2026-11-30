@@ -1,0 +1,16 @@
+lines:
+  - key: "17a"
+    status: MATCH
+    reason: "The instructions say 'Enter in box 17a the NYS withholding, labeled as State income tax on federal Form W-2' and, for a W-2c, 'Enter the corrected information from the W-2c'. Using 0 where the form says 'leave boxes 16a and 17a blank' does not change the value."
+  - key: "19 (Yonkers)"
+    status: MATCH
+    reason: "Boxes 18 through 20 are for 'NYC or Yonkers (or both) wages and withholding', and the filer enters 'the local wages, income tax, and locality name (write ... Yonkers for Yonkers) from Form W-2'. So the Yonkers row of box 19 is the Yonkers local tax withheld, using the corrected W-2c amount if there is one."
+  - key: "17a (whole dollars)"
+    status: MATCH
+    reason: "The rounding rule says 'drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar', which is rounding half up to the nearest $1."
+  - key: "19"
+    status: MATCH
+    reason: "Box 19 holds local income tax withheld, with the locality written as 'NYC for New York City', so the NYC row is NYC tax withheld from the W-2. The refusal only removes W-2s that show Yonkers withholding and names what it leaves out (Yonkers tax withheld, Form IT-201 line 74), so within the supported cases the restatement is right."
+  - key: "19 (whole dollars)"
+    status: MATCH
+    reason: "It uses the same whole-dollar rule: 'drop amounts below 50 cents and increase amounts from 50 to 99 cents to the next dollar'."

@@ -1,0 +1,51 @@
+```yaml
+lines:
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero (you do not owe any sales or use tax: enter 0 on line 59)"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+  - id: ny_it201.h_sut_owes
+    printed: "(helper)"
+    label: "You owe sales or use tax that may be reported on line 59 (untaxed purchases, not all of them motor vehicles, trailers, all-terrain vehicles, vessels or snowmobiles whose tax is paid to the DMV)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.ask.bought_untaxed, {const: true}]}
+        - {op: test, eq: [ny_it201.ask.use_tax_dmv_only, {const: false}]}
+  - id: ny_it201.h_sut_needs_st141
+    printed: "(helper)"
+    label: "You must use Form ST-141 to calculate the sales and use tax to be reported on this return (you prefer the exact amount, an item or service costs $1,000 or more, or purchases relate to an unregistered business, rental real estate or royalty activities)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [ny_it201.ask.use_tax_st141, {const: true}]}
+            - {op: test, eq: [ny_it201.ask.use_tax_exact, {const: true}]}
+  - id: ny_it201.h_sut_part_year
+    printed: "(helper)"
+    label: "You maintained a permanent place of abode in New York State for sales and use tax purposes for only part of the year (chart amount must be multiplied by months and divided by 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+        - {op: test, eq: [ny_it201.ask.abode_part_year, {const: true}]}
+  - id: ny_it201.line59
+    printed: "59"
+    label: "Sales or use tax"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [ny_it201.h_sut_owes, {const: true}]}
+          then: ny_it201.sut.chart
+        - guard: {op: test, eq: [ny_it201.h_sut_owes, {const: false}]}
+          then: ny_it201.h_zero
+    refuses: [ny_it201.h_sut_needs_st141, ny_it201.h_sut_part_year]
+    note: "The instructions say to take the amount from Form ST-141, line 7 when ST-141 must (or is chosen to) be used. They also say to prorate the chart amount by the months a permanent place of abode was kept when it was kept for only part of the year. The closed input interface supplies neither an ST-141 amount nor a month count, so the line refuses in those cases instead of computing them. Purchases whose tax is paid to the DMV may not be reported on this line. Purchases of a business registered for sales tax may not be reported here either; the screening question already excludes them. Where nothing is owed the line is 0, as the text says ('you must enter 0 on line 59'). The Form IT-135 filing requirement for amounts of $1,700 or more is not a computation and is not encoded."
+```

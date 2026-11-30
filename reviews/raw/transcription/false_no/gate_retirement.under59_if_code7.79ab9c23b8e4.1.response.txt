@@ -1,0 +1,20 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "1"
+    who: "A filer who reached age 59½ partway through 2025 and received code 7 payments both before and after that date, such as monthly payments starting in January when they reach 59½ in August. Some of the money may not be from a section 457 plan, or may be rollover money inside the 457 plan."
+    why_no: "They are 59½ or older now and at year end, so they answer by their age when filing or on December 31 rather than on each payment date. They may also not know which date makes them 59½, or they may read 'any of this money' as 'this distribution' and think of the most recent payments."
+    line: "retirement.sec457_if_under59 (forced false; the refusal for a code 7 distribution before age 59½ that is not from a section 457 plan is skipped, so the 10% additional tax on the early portion goes unreported)"
+    irs_text: "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.' Exception 12: 'Include on line 2 the amount you received when you were age 59 1/2 or older.' Line 2 depends on age at each receipt."
+    severity: "medium"
+    fix: "Ask for the date of birth and the payment dates, or the total paid before the 59½ date, and compute the gate. Or reword: 'Was any payment in this 2025 total made before the date you turned 59½ (6 months after your 59th birthday)? Count each payment separately, even if you are older than 59½ now.'"
+  - kind: "UNCLEAR"
+    pattern: "3"
+    who: "Joint filers where one spouse is 62 and the other is 52. The younger spouse received a code 7 Form 1099-R, for example from a government 457(b) plan that includes rollover money, or a code 7 issued in error."
+    why_no: "The gate asks 'Were you under age 59½…', but the gated question names 'this person (you, or your spouse on a joint return)'. The older spouse filling in the return reads 'you' as themselves and answers no."
+    line: "retirement.sec457_if_under59 (forced false; the refusal or the exception 12 handling for the spouse's early distribution is skipped)"
+    irs_text: "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.' The exception and the additional tax depend on the age of the person who received the money."
+    severity: "medium"
+    fix: "Name the recipient in the gate: 'Was [name on this Form 1099-R] under age 59½ on the date any of this money was paid?' Better, compute the gate from that person's date of birth."
+```

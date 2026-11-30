@@ -1,0 +1,25 @@
+```yaml
+claims:
+  - item: "f1116sb.l3_xiv"
+    sentences:
+      - quote: "If your debts are canceled because of bankruptcy or insolvency, you may have to reduce your unused foreign tax carryovers to or from the tax year of the debt cancellation by 33 1 / 3 cents for each $1 of canceled debt that you exclude from your gross income."
+        page: "p514 p. 38"
+      - quote: "Your bankruptcy estate may have to make this reduction if it has acquired your unused foreign tax carryovers."
+        page: "p514 p. 38"
+    why_uncovered: "Lines 3 and 8 are computed only from line 1, the line 4 usage, line 5 expiry and line 6/7 amounts. No question asks whether debt was canceled in bankruptcy or insolvency and excluded from income, and nothing refuses that case. The 'changed' question lists only carryback differences, foreign tax redeterminations and IRS audits. It does not reach a 2025 debt cancellation, and it would never apply to the carryover generated from 2025."
+    effect: "amount"
+  - item: "f1116sb.split"
+    sentences:
+      - quote: "2. You and your spouse file separate returns for the current tax year, to which you carry an unused foreign tax from a tax year for which you and your spouse filed separate returns, but through a tax year for which you and your spouse filed a joint return."
+        page: "p514 p. 39"
+      - quote: "3. You and your spouse file a joint return for the current tax year, to which you carry an unused foreign tax from a tax year for which you and your spouse filed a joint return, but through a tax year for which you and your spouse filed separate returns."
+        page: "p514 p. 39"
+      - quote: "If you and your spouse file a joint return for the current tax year, but file separate returns for all the other tax years involved in figuring the carryback or carryover of the unused foreign tax to the current tax year, your separate carrybacks or carryovers will be a joint carryback or carryover to the current tax year."
+        page: "p514 p. 39"
+      - quote: "In other cases in which you and your spouse file joint returns for some years and separate returns for other years, you must make the allocation described under Allocations Between Spouses next."
+        page: "p514 p. 39"
+      - quote: "However, if you file a joint return for any other year involved in figuring a carryback or carryover of unused foreign tax to the current tax year, you will need to make an allocation, as explained under Allocations Between Spouses, later."
+        page: "p514 p. 39"
+    why_uncovered: "The split question and its refusal cover only situation 1: tax carried from an earlier joint return into a 2025 return that is not joint with the same spouse. Two other cases are neither asked about nor refused. One is tax that originated in a separate-return year and passed through an intervening joint year into a 2025 separate return. The other is tax from a joint year that passed through an intervening separate-return year into a 2025 joint return. Also, when 2025 is joint and the earlier years were separate, nothing requires line 1 to combine both spouses' prior-year Schedule B line 8 carryovers."
+    effect: "amount"
+```

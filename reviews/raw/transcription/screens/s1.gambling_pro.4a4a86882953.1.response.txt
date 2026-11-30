@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A professional fantasy-sports league participant has winnings and is in the trade or business of gambling, but does not describe the activity as 'gambling' and answers NO."
+    irs_text: "Winnings from fantasy sports leagues are gambling winnings; if you’re in the trade or business of gambling, use Schedule C (Form 1040). (Pub. 525 (2025), p. 33)"
+    why: "The question asks only whether the filer 'gamble[s] as a business' and does not mention fantasy sports, which the IRS treats as gambling winnings. The tool would therefore put those winnings on line 8b instead of refusing for Schedule C."

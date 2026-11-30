@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - id: mq.h_q4_bases
+    printed: "(helper)"
+    label: "Total depreciable bases of MACRS property placed in service during the last 3 months of the tax year (excluding nonresidential real property, residential rental property, any railroad grading or tunnel bore, property placed in service and disposed of in the same year, and property being depreciated under a method other than MACRS)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.mq_q4}
+    note: "Open: the text says 'property you placed in service' and does not say whether a joint return combines both spouses' property. Chosen: total over every person on the return, using the published per-person aggregate person.mq_q4. The property this total excludes (real property, property disposed of in 2025, non-MACRS methods) is screened out upstream by asset.screen and scveh.screen. The basis reduction for section 179 and personal use, with no reduction for any special allowance, is assumed to be built into person.mq_q4."
+  - id: mq.h_total_bases
+    printed: "(helper)"
+    label: "Total depreciable bases of all MACRS property placed in service during the entire year"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.mq_total}
+    note: "Same reading as mq.h_q4_bases: the total over every person on the return, from the published per-person aggregate person.mq_total."
+  - id: mq.h_five
+    printed: "(helper)"
+    label: "Constant 5 (100 / 20, for an exact comparison with 40% = 2/5)"
+    type: Count
+    expr: {op: param, ref: sc.count5}
+    note: "The parameter catalog has no parameter for the mid-quarter 40% test. The text's 'more than 40%' is computed exactly as 5 x Q4 bases > 2 x total bases, with no rounding. That needs the Count constants 5 and 2, read here from sc.count5 and sc.count2."
+  - id: mq.h_two
+    printed: "(helper)"
+    label: "Constant 2"
+    type: Count
+    expr: {op: param, ref: sc.count2}
+  - id: mq.h_q4_times5
+    printed: "(helper)"
+    label: "Last-quarter bases multiplied by 5"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: mq.h_q4_bases, count: mq.h_five}
+  - id: mq.h_total_times2
+    printed: "(helper)"
+    label: "Total-year bases multiplied by 2 (that is, 40% of the total multiplied by 5)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: mq.h_total_bases, count: mq.h_two}
+  - id: mq.applies
+    printed: "(helper)"
+    label: "The mid-quarter convention applies: the total depreciable bases of MACRS property placed in service during the last 3 months of the tax year are more than 40% of the total depreciable bases of all MACRS property placed in service during the entire year"
+    type: Bool
+    expr: {op: test, gt: [mq.h_q4_times5, mq.h_total_times2]}
+    note: "'More than 40%' is a strict comparison. When the total bases are zero, the test is false and the half-year convention applies. The mid-month convention is outside scope because real property is screened out, so this test alone chooses between the mid-quarter and half-year conventions."
+```

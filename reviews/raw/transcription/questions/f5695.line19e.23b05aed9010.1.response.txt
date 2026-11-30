@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who bought four Energy Star doors reads 'all other qualifying exterior doors' without being told which doors to leave out, and enters the cost of all four, including the doors already reported on lines 19a and 19d."
+    source_text: "Question: 'The cost of all other qualifying exterior doors'; f5695 (2025) p.2: '19a Enter the cost of the most expensive door you bought ... 19d ... two next most expensive door(s) ... 19e Enter the cost of all other qualifying exterior doors'"
+    why: "Line 19e needs only the doors beyond the three on 19a and 19d (and line 19a's door is subject to its own $250 cap). Neither the question nor its help says 'other than' which doors, so the costs on 19a and 19d can be counted again on line 19f."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose qualifying doors were installed as part of building their main home includes those door costs, because the help gives a timing rule for reconstruction but never excludes construction-related costs."
+    source_text: "f5695 (2025) p.2, line 17e: 'Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.'"
+    why: "The help does not tell the filer to exclude costs related to constructing the main home. Its wording 'costs connected with the reconstruction of your home' may even suggest such costs belong, so a truthful answer can bring amounts line 19f must not have."
+    bound: ""
+```

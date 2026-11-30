@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "hsa_family_sum"
+    status: MATCH
+    reason: "The helper adds each spouse's person.hsa_family, which is each Form 8889's family amount for the months that spouse was treated as having family coverage. That is what the label says. It supports the line 6 Step 1 refiguring 'only for the months you were treated as having family coverage.'"
+  - key: "hsa_self_sum"
+    status: MATCH
+    reason: "The helper adds each spouse's person.hsa_self, which is the Step 4 self-only amount for eligible months without family coverage. This matches the label and the line 6 Step 4 'other contribution limits that apply for the tax year.'"
+  - key: "hsa_step1_sum"
+    status: MATCH
+    reason: "The helper adds each spouse's person.hsa_step1, which is the Step 1 refigured line 5 for spouses with separate HSAs and family coverage at some time. This matches the label 'Both spouses Step 1 limits added together.'"
+  - key: "hsa_share_sum"
+    status: MATCH
+    reason: "The helper adds each spouse's person.hsa_share, which is each spouse's part of the Step 1 limit under the equal or agreed allocation in line 6 Steps 2-3. This matches the label."
+```

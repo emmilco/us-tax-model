@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose SSN valid for employment was issued on the due date of the 2025 return (including extensions) truthfully answers no, because the question says 'issued before', but the EIC count in household.work_ssn_count (which cites p. 40, Step 1, question 2) needs a yes."
+    source_text: "i1040gi p. 40, Step 1, q.2: \"have a social security number issued on or before the due date of your 2025 return (including extensions) that allows you to work and is valid for EIC purposes\""
+    why: "For the EIC, the text accepts an SSN issued on the due date. The question only counts one issued before that date, so it leaves out a same-day issuance that the EIC line needs to count."
+    bound: ""

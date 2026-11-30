@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "(screen) (asset.kind_excluded)"
+    status: MATCH
+    reason: "The text supports treating buildings, land, vehicles, boats, aircraft, films and recordings, and non-software intangibles as outside an ordinary-equipment path. Examples: 'MACRS does not apply to films, videotapes, and sound recordings'; intangibles go on line 16; vehicles and aircraft are listed property. Asking about 'a building or part of one' also screens out qualified improvement property, which the label carves out, but over-screening only narrows supported cases and is acceptable as a refusal."
+  - key: "(screen) (asset.industry_use)"
+    status: MATCH
+    reason: "Each item tracks the text. Reuse and recycling property is equipment 'used exclusively to collect, distribute, or recycle'. A motorsports complex hosts events 'open to the public for the price of admission'. Natural gas gathering lines, electric transmission property and smart meter/grid property are separately classified. Wording such as 'electric transmission line' is broader than '69 or more kilovolts', but as a screen it only narrows supported cases."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "Each disjunct names a case the IRS text treats under special rules. Examples: software under section 167(f) over 36 months; special classes and the 168(k)(9) exclusions; long production period and QPP; like-kind exchanges and related persons ('Certain property acquired from related persons'). Other disjuncts cover used property with the allowance, dispositions, basis adjustments that bar the tables ('You must stop using the tables if you adjust the basis... for any reason other than'), short tax years ('You cannot use the percentage tables for a short tax year'), ADS/SL/150DB elections and GAAs, the mandatory ADS list copied from the line 20 instructions, and listed property at 50% or less. Taken together they correctly narrow the form to supported cases."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A child born and died in 2025 who never got an SSN may still count for the child tax credit, but a truthful filer answers no, so the line routes the child to false."
+    source_text: "i1040gi p. 22: \"For the child tax credit, your child must have a valid SSN... If your dependent child was born and died in 2025 and you do not have an SSN for the child, enter “Died” on row (3) of the Dependents section and include a copy of the child’s birth certificate, death certificate, or hospital records. The document must show the child was born alive.\""
+    why: "The cited SSN paragraph gives an exception for a child who was born and died in 2025: the return enters \"Died\" and attaches a birth or death document instead of an SSN. The question asks only whether the person had an SSN valid for employment, so this child gets a no and loses the credit the exception allows."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A child's card says \"Valid for Work Only With DHS Authorization\" and the DHS authorization was valid during 2025 but expired before the filer answers, or the reverse."
+    source_text: "i1040gi p. 22: \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\""
+    why: "The question says \"answer yes only if the DHS authorization is valid\" but gives no date for that test, such as during 2025, at the return due date, or now. Filers with an authorization that lapsed or began at different times could reasonably answer differently."
+    bound: ""
+```

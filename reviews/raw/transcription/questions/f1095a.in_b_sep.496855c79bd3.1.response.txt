@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "Column B shows -0- for September, but the filer paid that month's premium on time and was enrolled with no APTC (or the Marketplace simply left the SLCSP out), and the filer reads the clause as telling them to enter zero."
+    source_text: "i8962 (2025) p. 14: \"If no APTC was paid for your or your family member's coverage, the SLCSP premium reported in Part III, lines 21 through 32, column B, of Form 1095-A may be wrong, left blank, or reported as -0-. To determine your applicable SLCSP premium for each month, see Pub. 974 or ... go to HealthCare.gov/Tax-Tool/\""
+    why: "The question says \"the amount in column B, or the correct applicable SLCSP premium if column B is blank, wrong (...), or zero for a month whose premiums were paid by the due date of your return\". An ordinary filer can read \"or zero for a month whose premiums were paid\" as an instruction to enter zero, not as a third case where they must look up the correct premium. That reading would put $0 on line 20(b) or 11(b), where the lines need the applicable SLCSP premium."
+    bound: ""
+```

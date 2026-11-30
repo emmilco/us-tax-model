@@ -1,0 +1,25 @@
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The restatement mirrors line 2 and its instructions: 2025 contributions by the filer or on their behalf through the unextended due date (or later for combat-zone service), excluding employer/cafeteria-plan contributions, rollovers, trustee-to-trustee transfers, and qualified HSA funding distributions."
+  - key: "7"
+    status: MISMATCH
+    reason: "The restatement keys the family-coverage condition to being treated as having family coverage and, when the last-month rule applies, checks only December 1 coverage; the IRS line requires 'you or your spouse had family coverage under an HDHP at any time during 2025,' so earlier family coverage followed by December self-only coverage is wrongly excluded."
+  - key: "13"
+    status: MATCH
+    reason: "The restatement implements the line 13 instruction 'Generally, enter the smaller of line 2 or line 12,' with zero when no HSA contributions exist; the stated refusals narrow unsupported cases."
+  - key: "14a"
+    status: MATCH
+    reason: "It matches line 14a and the instructions: total 2025 HSA distributions, including rollovers but excluding a direct trustee-to-trustee transfer."
+  - key: "14b"
+    status: MISMATCH
+    reason: "The restatement includes only rollovers, but the IRS line says 'Also include any excess contributions (and the earnings on those excess contributions) included on line 14a that were withdrawn by the due date of your return'; the f8889.rollover_bad refusal does not exclude that case."
+  - key: "14c"
+    status: MATCH
+    reason: "It subtracts line 14b from line 14a; the added zero floor does not change a supported value because line 14b is refused if greater than line 14a."
+  - key: "15"
+    status: MISMATCH
+    reason: "The helper describes distributions used for qualified medical expenses but omits the IRS line 15 caution 'Do not include the distribution of an excess contribution taken out after the due date, including extensions, of your return even if used for qualified medical expenses'; no line-15 refusal excludes that case."
+  - key: "16"
+    status: MATCH
+    reason: "It computes 'Subtract line 15 from line 14c. If zero or less, enter -0-' and zeros with no distributions; the refusal narrows unsupported HSA situations."

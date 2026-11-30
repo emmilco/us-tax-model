@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A state or local government official paid on a fee basis gets Forms 1099 instead of a Form W-2, and the return has no other W-2, so the tool never asks scope.artist_official and drops the Schedule 1, line 12 deduction."
+    irs_text: "i1040gi p. 93, Line 12: \"Include the following deductions on line 12. ... • Business expenses of fee-basis state or local government officials.\""
+    why: "The IRS text allows the fee-basis official deduction without any Form W-2. The computed condition 'the return has a Form W-2' is false here, so a qualifying filer never reaches the question."
+  - kind: "WIDE"
+    situation: "An ordinary wage earner whose W-2s have nothing in box 8, no box 12 codes A, B, H, K, M, N or Z, no statutory-employee check, no box 11 amount and deferrals under the limit is still asked every gated question."
+    irs_text: "i1040gi p. 23, Line 1a: \"Enter the total amount from Form(s) W-2, box 1.\""
+    why: "Having any Form W-2 does not by itself give any gated line an amount. This only costs extra questions, which the gate design accepts."
+```

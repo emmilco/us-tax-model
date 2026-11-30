@@ -1,0 +1,539 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: household
+Title: Household facts for dependents and head of household
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- qss_claimed helper "Qualifying surviving spouse checked and its tests answered Yes (false for any other filing status)" (Bool): Choose — [helper "Filing status qualifying surviving spouse" = true → helper "Do all five qualifying surviving spouse tests apply to you?"] [helper "Filing status qualifying surviving spouse" = false → helper "Year parameter household.no (false)"]
+- qss_no_child helper "No son, daughter or stepchild is listed" (Bool): helper "Number of people listed as your son, daughter or stepchild (not a foster child, grandchild or other descendant)" = 0 (a count)
+- qss_no_child_notice helper "Notice: qualifying surviving spouse needs a son, daughter or stepchild of yours (not a foster child) who lived in your home for all of 2025, and none is listed among the people who lived with you. List that child (even one you cannot claim as a dependent), or choose another filing status." (Bool): Choose — [helper "Qualifying surviving spouse checked and its tests answered Yes (false for any other filing status)" = true → helper "No son, daughter or stepchild is listed"] [helper "Qualifying surviving spouse checked and its tests answered Yes (false for any other filing status)" = false → helper "Year parameter household.no (false)"]
+- qss_children_listed helper "Number of people listed as your son, daughter or stepchild (not a foster child, grandchild or other descendant)" (Count): Add dependent.one over every confirmed dependent entry for which helper "Listed as your child and your son, daughter or stepchild, asked only when qualifying surviving spouse is checked and its tests answered Yes (false otherwise)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- qss_children_all_year helper "Number of people listed as your son, daughter or stepchild who lived with you for all of 2025" (Count): Add dependent.one over every confirmed dependent entry for which helper "Listed as your child and your son, daughter or stepchild, asked only when qualifying surviving spouse is checked and its tests answered Yes (false otherwise)" = true and helper "Listed as your child, and lived with you for all of 2025 (the lived-all-year answer is read only for a child)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- qss_child_conflict helper "A child is listed, but no child listed lived with you for all of 2025" (Bool): helper "Number of people listed as your son, daughter or stepchild (not a foster child, grandchild or other descendant)" > 0 (a count) and helper "Number of people listed as your son, daughter or stepchild who lived with you for all of 2025" = 0 (a count)
+- qss_child_conflict_if_claimed helper "Qualifying surviving spouse tests answered Yes, and a child is listed but none lived with you all of 2025 (false when the tests were answered No)" (Bool): Choose — [helper "Do all five qualifying surviving spouse tests apply to you?" = true → helper "A child is listed, but no child listed lived with you for all of 2025"] [helper "Do all five qualifying surviving spouse tests apply to you?" = false → helper "Year parameter household.no (false)"]
+- spouse_died_this_year helper "Did your spouse die in 2025?" (Bool): Input — Did your spouse die in 2025? (Asked when your filing status is single or head of household, when filing jointly although not married at the end of 2025, and on a joint return with child or dependent care expenses, Form 2441.)
+- spouse_died_this_year_if_ever_married helper "Your spouse died in 2025, asked only where a marriage is possible (false for a person never married)" (Bool): Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Did your spouse die in 2025?"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+- rdp_community_property helper "Not filing jointly, and a registered domestic partner in Nevada, Washington or California at any time in 2025 (wherever you lived)" (Bool): f1040 line Filing Status ≠ 'mfj' and helper "Were you a registered domestic partner in Nevada, Washington or California at any time in 2025?" = true
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- household.qss "Filing status qualifying surviving spouse" (Bool): f1040 line Filing Status = 'qss'
+- household.qss_eligible "Do all five qualifying surviving spouse tests apply to you?" (Bool): Input — Do all five of these tests apply to you?
+
+    - Your spouse died in 2023 or 2024 and you didn't remarry before the end of 2025 (if your spouse died in 2025, answer No).
+    - You have a child or stepchild (not a foster child) whom you can claim as a dependent, or could claim as a dependent except that, for 2025, the child had gross income of $5,200 or more, the child filed a joint return, or you could be claimed as a dependent on someone else's return; an adopted child, including a child lawfully placed with you for legal adoption, is always your own child.
+    - This child lived in your home for all of 2025, counting temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service or detention in a juvenile facility, as time lived in the home, but only an absence from which it was reasonable to assume the absent person would return and during which you kept up the home; a child born or who died in 2025, or adopted or lawfully placed with you for legal adoption in 2025, lived with you all year if your home was the child's home for the entire time the child was alive, or since the adoption or placement; if the child did not live with you all of 2025 because the child was presumed by law enforcement authorities to have been kidnapped by someone who isn't a member of your family or the child's family, answer No (the kidnapped-child rule of Pub. 501 is outside this tool).
+    - You paid over half the cost of keeping up your home (rent, mortgage interest, real estate taxes, insurance on the home, repairs, utilities and food eaten in the home; not clothing, education, medical treatment, vacations, life insurance, transportation, or the value of your own or a household member’s services; amounts paid from a household member’s own funds, such as Social Security, count as paid by them; TANF or similar payments you received and used for the home count as paid by you).
+    - You could have filed a joint return with your spouse the year your spouse died, even if you didn't actually do so.
+- household.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- dependent.one "One person listed" (on dependent) (Count): Enter 1 (dependent.one).
+- household.marriage_possible "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" (Bool): Choose — [f1040 line Filing Status = 'single' → helper "Have you ever been married?"] [f1040 line Filing Status = 'mfj' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"] [f1040 line Filing Status = 'mfs' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"] [f1040 line Filing Status = 'hoh' → helper "Have you ever been married?"] [f1040 line Filing Status = 'qss' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"]
+- household.rdp "Were you a registered domestic partner in Nevada, Washington or California at any time in 2025?" (Bool): Input — Were you a registered domestic partner in Nevada, Washington or California at any time in 2025?
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 13 of 126, in reading order =====
+ment authorization. An ITIN won’t be issued to you once you have been issued an SSN. If you received your SSN after previously using an ITIN, stop using your ITIN. Use your SSN instead.
+IRS Individual Taxpayer Identification Numbers (ITINs) for Aliens
+If you are a nonresident or resident alien and you don’t have and aren’t eligible to get an SSN, you must apply for an ITIN. It takes about 7 weeks to get an ITIN.
+If you already have an ITIN, enter it wherever your SSN is requested on your tax return.
+Some ITINs must be renewed. If you haven’t used your ITIN on a federal tax return at least once for tax year 2022, 2023, or 2024, it has expired and must be renewed if you need to file a federal tax return. You don’t need to renew your ITIN if you don’t need to file a federal tax return. You can find more information at IRS.gov/ITIN.
+An ITIN is for tax use only. It doesn’t entitle you to social security benefits or change your employment or immigration status under U.S. law.
+For more information on ITINs, including application, expiration, and renewal, see Form W-7 and its instructions.
+If you receive an SSN after previously using an ITIN, stop using your ITIN. Use your SSN instead. Visit a local IRS office or write a letter to the IRS explaining that you now have an SSN and want all your tax records combined under your SSN. Details about what to include with the letter and where to mail it are at IRS.gov/ITIN.
+Nonresident Alien Spouse
+If your spouse is a nonresident alien, your spouse must have either an SSN or an ITIN if: • You file a joint return, or • Your spouse is filing a separate return.
+2025 Residency
+If your main home, and your spouse’s if filing a joint return, was in the United States for more than half of 2025, check the box. Answering this question will help the IRS determine your eligibility
+for certain tax benefits, including the earned income credit.
+Presidential Election Campaign Fund
+This fund helps pay for Presidential election campaigns. The fund reduces candidates’ dependence on large contributions from individuals and groups and places candidates on an equal financial footing in the general election. The fund also helps pay for pediatric medical research. If you want $3 to go to this fund, check the box. If you are filing a joint return, your spouse can also have $3 go to the fund. If you check a box, your tax or refund won’t change.
+Filing Status
+Check only the filing status that applies to you. The ones that will usually give you the lowest tax are listed last. • Married filing separately. • Single. • Head of household. • Married filing jointly. • Qualifying surviving spouse. For information about marital status, see Pub. 501.
+More than one filing status can
+apply to you. You can choose
+TIP
+the one for which you qualify that will give you the lowest tax.
+Single
+You can check the “Single” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if any of the following was true on December 31, 2025. • You were never married. • You were legally separated according to your state law under a decree of divorce or separate maintenance. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married and can’t check the box. • You were widowed before January 1, 2025, and didn’t remarry before the end of 2025. But if you have a child, you may be able to use the qualifying surviving spouse filing status. See the instructions for Qualifying Surviving Spouse, later.
+Married Filing Jointly
+You can check the “Married filing jointly” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if any of the following apply. • You were married at the end of 2025, even if you didn’t live with your spouse at the end of 2025. • Your spouse died in 2025 and you didn’t remarry in 2025. • You were married at the end of 2025 and your spouse died in 2026 before filing a 2025 return.
+A married couple filing jointly report their combined income and deduct their combined allowable expenses on one return. They can file a joint return even if only one had income or if they didn’t live together all year. However, both persons must sign the return. Once you file a joint return, you can’t choose to file separate returns for that year after the due date of the return. Joint and several tax liability. If you file a joint return, both you and your spouse are generally responsible for the tax and interest or penalties due on the return. This means that if one spouse doesn’t pay the tax due, the other may have to. Or, if one spouse doesn’t report the correct tax, both spouses may be responsible for any additional taxes assessed by the IRS. You may want to file separately if: • You believe your spouse isn’t reporting all of their income, or • You don’t want to be responsible for any taxes due if your spouse doesn’t have enough tax withheld or doesn’t pay enough estimated tax. See the instructions for Married Filing Separately. Also see Innocent Spouse Relief under General Information, later.
+Nonresident aliens and dual-status aliens. Generally, a married couple can’t file a joint return if either spouse is a nonresident alien at any time during the year. However, you and your spouse can choose to be treated as U.S. residents for the entire year and file a joint return if one spouse was a nonresident alien at the end of the tax year (the nonresident spouse) and the other was a U.S. citizen or resident at the end of the tax year. This choice remains in effect in subsequent years until terminated. You and your spouse can also choose to file as
+13
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 15 of 126, in reading order =====
+juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household. If the person is your qualifying child, the child must have lived with you for more than half the part of the year the child was alive. If the person is anyone else, see Pub. 501. Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person’s main home for more than half the time since the person was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Married persons who live apart. Even if you weren’t divorced or legally separated at the end of 2025, you are considered unmarried if all of the following apply. • You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home. • You file a separate return from your spouse. • You paid over half the cost of keeping up your home for 2025. • Your home was the main home of your child, stepchild, or foster child for more than half of 2025 (if half or less, see Exception to time lived with you, earlier). • You can claim this child as your dependent or could claim the child except that the child’s other parent can claim the child under the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later.
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.
+Qualifying Surviving Spouse
+You can check the “Qualifying surviving spouse” box in the Filing Status section on page 1 of Form 1040 or 1040-SR and use joint return tax rates for 2025 if all of the following apply. 1. Your spouse died in 2023 or 2024 and you didn’t remarry before the end of 2025. 2. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent except that, for 2025: a. The child had gross income of $5,200 or more, b. The child filed a joint return, or c. You could be claimed as a dependent on someone else’s return.
+If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return. 3. This child lived in your home for all of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. 4. You paid over half the cost of keeping up your home. 5. You could have filed a joint return with your spouse the year your spouse died, even if you didn’t actually do so.
+If your spouse died in 2025, you can't file as qualifying surviving spouse. Instead, see the instructions for Married Filing Jointly, earlier. Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. A child is considered to have lived with you for all of 2025 if the child was born or died in 2025 and your home was the child’s home for the entire time the child was alive. Similarly, if you adopted the child in 2025, or the child was lawfully placed with you for legal adoption by you in 2025, the child is considered to have lived with you for all of 2025 if your main home was this child’s main home for the entire time since the child was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Digital Assets
+Digital assets are any digital representations of value that are recorded on a cryptographically secured distributed ledger or any similar technology. For example, digital assets include non-fungible tokens (NFTs) and virtual currencies, such as cryptocurrencies and stablecoins. If a particular asset has the characteristics of a digital asset, it will be treated as a digital asset for federal income tax purposes.
+Check the “Yes” box next to the question on digital assets on page 1 of Form 1040 or 1040-SR if at any time during 2025, you (a) received (as a reward, award, or payment for property or services); or (b) sold, exchanged, or otherwise disposed of a digital asset (or any financial interest in any digital asset).
+For example, check “Yes” if at any time during 2025, you: • Received digital assets as payment for property or services provided; • Received digital assets as a result of a reward or award;
+15
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 39 of 126, in reading order =====
+Line 19
+Child Tax Credit and Credit for Other Dependents
+To claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return. To claim the credit for other dependents, you, and your spouse if married filing a joint return, must have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions).
+!
+CAUTION
+See Schedule 8812 and its instructions for information on figuring and claiming any child tax credit and credit for other dependents that you may qualify to claim. Form 8862, who must file. You must file Form 8862 to claim the child tax credit or credit for other dependents if your child tax credit (refundable or nonrefundable depending on the tax year), additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced for any reason other than a math or clerical error. Attach a completed Form 8862 to your 2025 return to claim the credit for 2025. Don’t file Form 8862 if you filed Form 8862 for 2024, and the child tax credit, additional child tax credit, or credit for other dependents was allowed for that year. See Form 8862 and its instructions for details.
+If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is determined that your error is due to reckless or intentional disregard of the rules for these credits, you won’t be allowed to take either credit or the additional child tax credit for 2 years even if you’re otherwise eligible to do so. If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is later determined that you fraudulently claimed ei-
+!
+CAUTION
+ther credit, you won’t be allowed to take either credit or the additional child tax credit for 10 years. You may also have to pay penalties.
+If your qualifying child didn’t have an SSN valid for employment issued before the due date of your 2025 return (including extensions), you can’t claim the child tax credit for that child on your original or amended return. However, you may be able to claim the credit for other dependents for that child.
+!
+CAUTION
+Payments
+Line 25 Federal Income Tax Withheld
+Line 25a—Form(s) W-2
+Add the amounts shown as federal income tax withheld on your Form(s) W-2. Enter the total on line 25a. The amount withheld should be shown in box 2 of Form W-2. Attach your Form(s) W-2 to your return.
+Line 25b—Form(s) 1099
+Include on line 25b any federal income tax withheld on your Form(s) 1099-R. The amount withheld should be shown in box 4. Attach your Form(s) 1099-R to the front of your return if federal income tax was withheld.
+If you received a 2025 Form 1099 showing federal income tax withheld on dividends, taxable or tax-exempt interest income, unemployment compensation, social security benefits, railroad retirement benefits, or other income you received, include the amount withheld in the total on line 25b. This should be shown in box 4 of Form 1099, box 6, of Form SSA-1099, or box 10 of Form RRB-1099.
+Line 25c—Other Forms
+Include on line 25c any • Federal income tax withheld on your Form(s) W-2G. The amount withheld should be shown in box 4. Attach Form(s) W-2G to the front of your return if federal income tax was withheld.
+• Additional Medicare Tax you had withheld. Include the amount shown on Form 8959, line 24, in the total on line 25c. Attach Form 8959. • Federal income tax withheld that is shown on a Schedule K-1. • Tax withheld that is shown on Form 1042-S, Form 8805, or Form 8288-A. To assist in processing, attach the form to your return to claim a credit for the withholding.
+Line 26
+2025 Estimated Tax Payments
+Enter any estimated federal income tax payments you made for 2025. Include any overpayment that you applied to your 2025 estimated tax from your 2024 return or an amended return.
+If you and your spouse paid joint estimated tax but are now filing separate income tax returns, you can divide the amount paid in any way you choose as long as you both agree. If you can’t agree, you must divide the payments in proportion to each spouse’s individual tax as shown on your separate returns for 2025. For more information, see Pub. 505. Be sure to show both SSNs in the space provided on the separate returns. If you or your spouse paid separate estimated tax but you are now filing a joint return, add the amounts you each paid. Follow these instructions even if your spouse died in 2025 or in 2026 before filing a 2025 return. Divorced taxpayers. If you got divorced in 2025 and you made joint estimated tax payments with your former spouse, enter your former spouse’s SSN in the space provided on line 26. If you were divorced and remarried in 2025, enter your present spouse’s SSN in the space provided on the front of Form 1040 or 1040-SR. Name change. If you changed your name and you made estimated tax payments using your former name, attach a statement to the front of Form 1040 or 1040-SR that explains all the payments you and your spouse made in 2025 and the name(s) and SSN(s) under which you made them.
+39
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 43 of 126, in reading order =====
+How To Figure the Credit
+Step 6
+1. Do you want the IRS to figure the credit for you? Yes. See Credit figured No. Go to Worksheet A. by the IRS, later.
+Line 27b
+Check the box on line 27b if you are (1) a minister, member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner; and (2) filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z. See the instructions under Clergy, later, for how to determine the amount of your earned income.
+Line 27c
+Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.
+Definitions and Special Rules
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Church employees. Determine how much of the amount on Form 1040 or 1040-SR, line 1a, was also reported on Schedule SE, Part I, line 5a. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1a, and enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1a). Be sure to answer “Yes” to question 2 in Step 5. Clergy. The following instructions apply to ministers, members of religious orders who have not taken a vow of poverty, and Christian Science practitioners. If you are filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z, do the following. 1. Check the box on line 27b. 2. Determine how much of the amount on Form 1040 or 1040-SR, line 1z, was also reported on Schedule SE, Part I, line 2. 3. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1z. Enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1z). 4. Be sure to answer “Yes” to question 2 in Step 5.
+Combat pay, nontaxable. If you were a member of the U.S. Armed Forces who served in a combat zone, certain pay is excluded from your income. See Combat Zone Exclusion in Pub. 3. You can elect to include this pay in your earned income when figuring the EIC. The amount of your nontaxable combat pay should be shown in box 12 of Form(s) W-2 with code Q. If you are filing a joint return and both you and your spouse received
+nontaxable combat pay, you can each make your own election. In other words, if one of you makes the election, the other one can also make it but doesn’t have to.
+If you elect to use your nontaxable combat pay in figuring your EIC, enter that amount on line 1i.
+!
+CAUTION
+Credit figured by the IRS. To have the IRS figure your EIC, do the following. 1. Enter “EIC” on the dotted line next to line 27a. 2. Be sure you enter the nontaxable combat pay you elect to include in earned income by entering that amount on line 1i. See Combat pay, nontaxable, earlier. 3. If you have a qualifying child, complete and attach Schedule EIC. If your EIC for a year after 1996 was reduced or disallowed, see Form 8862, who must file, later.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time the child lived with you. Also see Kidnapped child under Who Qualifies as Your Dependent, earlier, and Members of the military, later. A child is considered to have lived with you for more than half of 2025 if the child was born or died in 2025 and your home was this child’s home for more than half the time the child was alive in 2025 or, if you adopted the child in 2025, the child was lawfully placed with you for legal adoption by you in 2025, or if the child was an eligible foster child placed with you during 2025 and your main home was the child’s main home for more than half the time since the child was adopted or placed with you in 2025.
+Form 4797 filers. If the amount on Form 1040 or 1040-SR, line 7a, includes an amount from Form 4797, you must use Worksheet 1 in Pub. 596 to see if you can take the EIC. Otherwise, stop; you can’t take the EIC. Form 8862, who must file. You must file Form 8862 if your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error. But don’t file Form 8862 if either of the following applies. • You filed Form 8862 for another year, the EIC was allowed for that year, and your EIC hasn’t been reduced or disallowed again for any reason other than a math or clerical error. • You are taking the EIC without a qualifying child and the only reason your EIC was reduced or disallowed in the other year was because it was determined that a child listed on Schedule EIC wasn’t your qualifying child. Also, don’t file Form 8862 or take the credit for the: • 2 years after the most recent tax year for which there was a final determination that your EIC claim was due to reckless or intentional disregard of the EIC rules, or • 10 years after the most recent tax year for which there was a final determination that your EIC claim was due to fraud. Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction. For more details on authorized placement agencies, see Pub. 596.
+43
+Need more information or forms? Visit IRS.gov.
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 6 of 31, in reading order =====
+• • • •
+Married filing jointly. Married filing separately. Head of household. Qualifying surviving spouse.
+If more than one filing status applies to you, choose the one that will give you the lowest tax.
+Marital Status
+In general, your filing status depends on whether you are considered unmarried or married.
+Unmarried persons. You are considered unmarried for the whole year if, on the last day of your tax year, you are either: • Unmarried, or • Legally separated from your spouse under a divorce or separate maintenance decree.
+State law governs whether you are married or legally separated under a divorce or separate maintenance decree.
+Definition of marriage. A marriage of two individuals is recognized for federal tax purposes if the marriage is recognized by the state or territory of the United States in which the marriage is entered into, regardless of legal residence. Two individuals who enter into a relationship that is denominated as marriage under the laws of a foreign jurisdiction or an American Indian tribe are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state or territory of the United States, regardless of legal residence. Individuals who have entered into a registered domestic partnership, civil union, or other similar relationship that isn’t denominated as a marriage under the law of the state or territory of the United States where such relationship was entered into aren’t lawfully married for federal tax purposes, regardless of legal residence. See Considered married, later.
+Divorced persons. If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.
+Divorce and remarriage. If you obtain a divorce for the sole purpose of filing tax returns as unmarried individuals, and at the time of divorce you intend to and do, in fact, remarry each other in the next tax year, you and your spouse must file as married individuals in both years.
+Annulled marriages. If you obtain a court decree of annulment, which holds that no valid marriage ever existed, you are considered unmarried even if you filed joint returns for earlier years. File amended returns (Form(s) 1040-X) claiming single or head of household status for all tax years that are affected by the annulment and not closed by the statute of limitations for filing a tax return. Generally, for a credit or refund, you must file Form(s) 1040-X within 3 years (including extensions) after the date you filed your original return or within 2 years after the date you paid the tax, whichever is later. If you filed your original tax return early (for example, March 1), your return is considered filed on the due date (generally April 15). However, if
+you had an extension to file (for example, until October 15) but you filed earlier and we received it on July 1, your return is considered filed on July 1.
+Head of household or qualifying surviving spouse. If you are considered unmarried, you may be able to file as head of household or as a qualifying surviving spouse. See Head of Household and Qualifying Surviving Spouse, later, to see if you qualify.
+Married persons. If you are considered married, you and your spouse can file a joint return or separate returns.
+Considered married. You are considered married for the whole year if, on the last day of your tax year, you and your spouse meet any one of the following tests.
+1. You are married and living together.
+2. You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.
+3. You are married and living apart but not legally separated under a decree of divorce or separate maintenance.
+4. You are separated under an interlocutory (not final) decree of divorce.
+Spouse died during the year. If your spouse died during the year, you are considered married for the whole year for filing status purposes. If you didn’t remarry before the end of the tax year, you can file a joint return for yourself and your deceased spouse. For the next 2 years, you may be entitled to the special benefits described later under Qualifying Surviving Spouse. If you remarried before the end of the tax year, you can file a joint return with your new spouse. Your deceased spouse’s filing status is married filing separately for that year.
+Married persons living apart. If you live apart from your spouse and meet certain tests, you may be able to file as head of household even if you aren’t divorced or legally separated. If you qualify to file as head of household instead of as married filing separately, your standard deduction will be higher and your tax may be lower. See Head of Household, later.
+Single
+Your filing status is single if you are considered unmarried and you don’t qualify for another filing status. To determine your marital status, see Marital Status, earlier.
+Spouse died before January 1, 2025. Your filing status may be single if your spouse died before January 1, 2025, and you didn’t remarry before the end of 2025. You may, however, be able to use another filing status that will give you a lower tax. See Head of Household and Qualifying Surviving Spouse, later, to see if you qualify. On Form 1040 or 1040-SR, show your filing status as single by checking the “Single” box on the Filing Status line near the top of the form.
+Use the Single column of the Tax Table, or Section A of the Tax Computation Worksheet, to figure your tax.
+Married Filing Jointly
+You can choose married filing jointly as your filing status if you are considered married and both you and your spouse agree to file a joint return. On a joint return, you and your spouse report your combined income and deduct your combined allowable expenses. You can file a joint return even if one of you had no income or deductions.
+If you and your spouse decide to file a joint return, your tax may be lower than your combined tax for the other filing statuses. Also, your standard deduction (if you don’t itemize deductions) may be higher, and you may qualify for tax benefits that don’t apply to other filing statuses.
+On Form 1040 or 1040-SR, show your filing status as married filing jointly by checking the “Married filing jointly” box on the Filing Status line near the top of the form. Use the Married filing jointly column of the Tax Table, or Section B of the Tax Computation Worksheet, to figure your tax.
+If you and your spouse each have in-
+come, you may want to figure your tax
+TIP
+both on a joint return and on separate returns (using the filing status of married filing separately). You can choose the method that gives the two of you the lower combined tax unless you are required to file separately.
+Spouse died. If your spouse died during the year, you are considered married for the whole year and can choose married filing jointly as your filing status. See Spouse died during the year under Married persons, earlier. If your spouse died in 2026 before filing a 2025 return, you can choose married filing jointly as your filing status on your 2025 return.
+Divorced persons. If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year and you can’t choose married filing jointly as your filing status.
+Filing a Joint Return
+Both you and your spouse must include all of your income and deductions on your joint return.
+Accounting period. Both of you must use the same accounting period, but you can use different accounting methods.
+Joint responsibility. Both of you may be held responsible, jointly and individually, for the tax and any interest or penalty due on your joint return. This means that if one spouse doesn’t pay the tax due, the other may have to. Or, if one spouse doesn’t report the correct tax, both spouses may be responsible for any additional taxes assessed by the IRS. One spouse may be held responsible for all the tax due even if all the income was earned by the other spouse.
+6
+Publication 501 (2025)
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 9 of 31, as laid out =====
+the other tests to be eligible to file as head of
+household.                                                                                                                                   Keep for Your Records
+                                                       Worksheet 1. Cost of Keeping Up a Home
+    Choice to treat spouse as resident. You
+are considered married if you choose to treat
+your spouse as a resident alien. See chapter 1                                                                                               Amount You           Total
+of Pub. 519.                                                                                                                                   Paid               Cost
+                                                        Property taxes        ..............................                             $                    $
+Keeping Up a Home
+                                                        Mortgage interest expense . . . . . . . . . . . . . . . . . . . . . .
+To qualify for head of household status, you            Rent     .....................................
+must pay more than half of the cost of keeping          Utility charges       ..............................
+up a home for the year. You can determine               Repairs/maintenance            .........................
+whether you paid more than half of the cost of
+keeping up a home by using Worksheet 1.                 Property insurance          ...........................
+                                                        Food eaten in the home . . . . . . . . . . . . . . . . . . . . . . . .
+                                                        Other household expenses               .....................
+Costs you include. Include in the cost of
+keeping up a home expenses such as rent,                Totals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   $                    $
+mortgage interest, real estate taxes, insurance
+on the home, repairs, utilities, and food eaten in      Minus total amount you paid                ...................                                    (                        )
+the home.
+                                                        Amount others paid . . . . . . . . . . . . . . . . . . . . . . . . . .                                $
+Costs you don’t include. Don’t include the
+cost of clothing, education, medical treatment,
+                                                        Note. TANF and other governmental payments. Under proposed Treasury regulations, if you received Temporary
+vacations, life insurance, or transportation. Also
+                                                        Assistance to Needy Families (TANF) payments or other similar payments and used the payment to support
+don’t include the value of your services or those
+                                                        another person, those payments are considered support you provided for that person, rather than support provided
+of a member of your household.
+                                                        by the government or other third party. Amounts paid out of funds received in the child’s or qualifying person’s
+                                                        name, such as Social Security, are considered paid by the child, not you. If the total amount you paid is more than
+Qualifying Person                                       the amount others paid, you meet the requirement of paying more than half the cost of keeping up the home.
+
+See Table 4 to see who is a qualifying person.         relative (see Not a Qualifying Child Test, later).                     toward your parent’s support. Your parent had
+Any person not described in Table 4 isn’t a qual-      As a result, your friend’s child isn’t your qualify-                   no income. Because you paid more than half of
+ifying person.                                         ing person for head of household purposes.                             the cost of keeping up your parent’s apartment
+                                                                                                                              from January 1 until your parent’s death, and
+    Example 1—child. Your unmarried child              Home of qualifying person. Generally, the                              you can claim your parent as a dependent, you
+lived with you all year and was 18 years old at        qualifying person must live with you for more                          can file as head of household.
+the end of the year. Your child didn’t provide         than half of the year.
+more than half of their own support and doesn’t                                                                                   Temporary absences. You and your quali-
+                                                            Special rule for parent. If your qualifying                       fying person are considered to live together
+meet the tests to be a qualifying child of anyone
+                                                       person is your parent, you may be eligible to file                     even if one or both of you are temporarily ab-
+else. As a result, this child is your qualifying
+                                                       as head of household even if your parent                               sent from your home due to special circumstan-
+child (see Qualifying Child, later) and, because
+                                                       doesn’t live with you. However, you must be                            ces such as illness, education, business, vaca-
+this child is single, this is your qualifying person
+                                                       able to claim your parent as a dependent. Also,                        tion, military service, or detention in a juvenile
+for head of household purposes.
+                                                       you must pay more than half the cost of keeping                        facility. It must be reasonable to assume the ab-
+    Example 2—child who isn’t qualifying               up a home that was the main home for the en-                           sent person will return to the home after the
+person. The facts are the same as in Exam-             tire year for your parent.                                             temporary absence. You must continue to keep
+ple 1, except your child was 25 years old at the            If you pay more than half the cost of keeping                     up the home during the absence.
+end of the year and your child’s gross income          your parent in a rest home or home for the eld-
+                                                       erly, that counts as paying more than half the                             Adopted child or foster child. You may
+was $6,000. Because your child doesn’t meet                                                                                   be eligible to file as head of household if the
+the age test (explained later under Qualifying         cost of keeping up your parent’s main home.
+                                                                                                                              person who qualifies you for this filing status
+Child), your child isn’t your qualifying child. Be-        Death or birth. You may be eligible to file                        was an adopted child or foster child and you
+cause the child doesn’t meet the gross income          as head of household even if the qualifying per-                       kept up a home for this person in 2025, the per-
+test (explained later under Qualifying Relative),      son who qualifies you for this filing status is born                   son was lawfully placed with you for legal adop-
+the child isn’t your qualifying relative. As a re-     or dies during the year. To qualify you for head                       tion by you in 2025, or the person was an eligi-
+sult, this child isn’t your qualifying person for      of household filing status, the qualifying person                      ble foster child placed with you during 2025.
+head of household purposes.                            (as defined in Table 4) must be one of the fol-                        The person is considered to have lived with you
+                                                       lowing.                                                                for more than half of 2025 if your main home
+    Example 3—your friend. Your friend lived             • Your qualifying child or qualifying relative                       was this person’s main home for more than half
+with you all year. Even though your friend may              who lived with you for more than half the                         the time since the child was adopted or placed
+be your qualifying relative if the gross income             part of the year they were alive.                                 with you in 2025.
+and support tests (explained later) are met, your        • Your parent for whom you paid, for the en-
+friend isn’t your qualifying person for head of             tire part of the year your parent was alive,                           Kidnapped child. You may be eligible to
+household purposes because your friend isn’t                more than half the cost of keeping up the                         file as head of household even if the child who
+related to you in one of the ways listed under              home your parent lived in.                                        is your qualifying person has been kidnapped.
+Relatives who don’t have to live with you, later.                                                                             You can claim head of household filing status if
+See Table 4.                                              Example. You are unmarried. Your parent,                            all the following statements are true.
+                                                       who you claim as a dependent, lived in an                                 1. The child is presumed by law enforcement
+    Example 4—friend’s child. The facts are            apartment alone. Your parent died on Septem-                                 authorities to have been kidnapped by
+the same as in Example 3, except your friend’s         ber 2. The cost of the upkeep of the apartment                               someone who isn’t a member of your fam-
+10-year-old child also lived with you all year.        for the year until your parent’s death was                                   ily or the child’s family.
+Your friend’s child isn’t your qualifying child and,   $6,000. You paid $4,000 and your sibling paid
+because the child is your friend’s qualifying          $2,000. Your sibling made no other payments
+child, your friend’s child isn’t your qualifying
+
+Publication 501 (2025)                                                                                                                                                        9
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 11 of 31, in reading order =====
+2. Your spouse died in 2023 or 2024 and you didn’t remarry before the end of 2025.
+3. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent except that, for 2025:
+a. The child had gross income of $5,200 or more,
+b. The child filed a joint return, or
+c. You could be claimed as a dependent on someone else’s return.
+If the child isn’t claimed as your dependent in the Dependents section on Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes. If you don’t enter the name, it will take us longer to process your return.
+4. This child lived in your home all year, except for temporary absences. See Temporary absences, earlier, under Head of Household. There are also exceptions, described later, for a child who was born or died during the year and for a kidnapped child.
+5. You paid more than half the cost of keeping up a home for the year. See Keeping Up a Home, earlier, under Head of Household.
+Example. Your spouse died in 2023 and you haven’t remarried. During 2024 and 2025, you continued to keep up a home for you and your child who lives with you and whom you can claim as a dependent. For 2023, you were entitled to file a joint return for you and your deceased spouse. For 2024 and 2025, you can file as a qualifying surviving spouse. After 2025, you can file as head of household if you qualify.
+Death or birth. You may be eligible to file as a qualifying surviving spouse if the child who qualifies you for this filing status is born or dies during the year. You must have provided more than half of the cost of keeping up a home that was the child’s main home during the entire part of the year the child was alive.
+Adopted child. You may be eligible to file as a qualifying surviving spouse if the child who qualifies you for this filing status was adopted by you in 2025 or was lawfully placed with you for legal adoption by you in 2025. The child is considered to have lived with you for all of 2025 if your main home was this child’s main home for the entire time since this child was adopted or placed with you in 2025.
+Kidnapped child. You may be eligible to file as a qualifying surviving spouse even if the child who qualifies you for this filing status has been kidnapped. You can claim qualifying surviving spouse filing status if all the following statements are true.
+1. The child is presumed by law enforcement authorities to have been kidnapped by someone who isn’t a member of your family or the child’s family.
+2. In the year of the kidnapping, the child lived with you for more than half the part of the year before the kidnapping.
+3. In the year of the child’s return, the child lived with you for more than half the part of the year following the date of the child’s return.
+4. You would have qualified for qualifying surviving spouse filing status if the child had not been kidnapped.
+As mentioned earlier, the filing status qualifying surviving spouse is available for only 2 years following the year your spouse died.
+!
+CAUTION
+Dependents
+The term “dependent” means: • A qualifying child, or • A qualifying relative.
+The terms “qualifying child” and “qualifying relative” are defined later.
+All the requirements for claiming a dependent are summarized in Table 5.
+Housekeepers, maids, or servants. If these people work for you, you can’t claim them as dependents.
+Child tax credit. You may be entitled to a child tax credit for each qualifying child who was under age 17 at the end of the year if you claimed that child as a dependent. For more information, see the Instructions for Form 1040.
+Credit for other dependents. You may be entitled to a credit for other dependents for each qualifying child who does not qualify you for the child tax credit and for each qualifying relative. For more information, see the Instructions for Form 1040.
+Exceptions
+Even if you have a qualifying child or qualifying relative, you can claim that person as a dependent only if these three tests are met.
+1. Dependent taxpayer test.
+2. Joint return test.
+3. Citizen or resident test.
+These three tests are explained in detail here.
+Dependent Taxpayer Test
+If you can be claimed as a dependent by another taxpayer, you can’t claim anyone else as a dependent. Even if you have a qualifying child or qualifying relative, you can’t claim that person as a dependent.
+If you are filing a joint return and your spouse can be claimed as a dependent by another taxpayer, you and your spouse can’t claim any dependents on your joint return.
+Exception. If you can be claimed as a dependent by another taxpayer, you can claim some-
+one else as a dependent if the person who can claim you (or your spouse if filing a joint return) as a dependent files a return only to claim a refund of income tax withheld or estimated tax paid.
+Joint Return Test
+You generally can’t claim a married person as a dependent if that person files a joint return.
+Exception. You can claim a person as a dependent who files a joint return if that person and that person’s spouse file the joint return only to claim a refund of income tax withheld or estimated tax paid.
+Example 1—child files joint return. You supported your 18-year-old child who lived with you all year while your child’s spouse was in the Armed Forces. Your child’s spouse earned $35,000 for the year. The couple files a joint return. You can’t claim your child as a dependent.
+Example 2—child files joint return only as claim for refund of withheld tax. Your 18-year-old child and your child’s 17-year-old spouse had $800 of wages from part-time jobs and no other income. They lived with you all year. Neither is required to file a tax return. They don’t have a child. Taxes were taken out of their pay, so they file a joint return only to get a refund of the withheld taxes. The exception to the joint return test applies, so you aren’t disqualified from claiming each of them as a dependent just because they file a joint return. You can claim each of them as dependents if all the other tests to do so are met.
+Example 3—child files joint return to claim American opportunity credit. The facts are the same as in Example 2, except no taxes were taken out of your child’s pay or your child’s spouse’s pay. However, they file a joint return to claim an American opportunity credit of $124 and get a refund of that amount. Because they filed a joint return claiming the American opportunity credit, they aren’t filing it only to get a refund of income tax withheld or estimated tax paid. The exception to the joint return test doesn’t apply, so you can’t claim either of them as a dependent.
+Citizen or Resident Test
+You generally can’t claim a person as a dependent unless that person is a U.S. citizen, a U.S. resident alien, a U.S. national, or a resident of Canada or Mexico. However, there is an exception for certain adopted children, as explained next.
+Exception for adopted child. If you are a U.S. citizen or U.S. national who has legally adopted a child who isn’t a U.S. citizen, U.S. resident alien, or U.S. national, this test is met if the child lived with you as a member of your household all year. This exception also applies if the child was lawfully placed with you for legal adoption and the child lived with you for the rest of the year after placement.
+Publication 501 (2025)
+11
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 1 of 2, as laid out =====
+SCHEDULE 8812                                       Credits for Qualifying Children                                                    OMB No. 1545-0074
+(Form 1040)                                            and Other Dependents
+                                                       Attach to Form 1040, 1040-SR, or 1040-NR.
+                                                                                                                                        2025
+Department of the Treasury                                                                                                             Attachment
+Internal Revenue Service            Go to www.irs.gov/Schedule8812 for instructions and the latest information.                        Sequence No. 47
+Name(s) shown on return                                                                                                     Your social security number
+
+
+  Part I       Child Tax Credit and Credit for Other Dependents
+   1     Enter the amount from line 11a of your Form 1040, 1040-SR, or 1040-NR . . . . . . . . . . . .                             1
+   2a    Enter income from Puerto Rico that you excluded . . . . . . . . . . .                          2a
+     b   Enter the amounts from lines 45 and 50 of your Form 2555 . . . . . . . .                       2b
+     c   Enter the amount from line 15 of your Form 4563 . . . . . . . . . . .                          2c
+     d   Add lines 2a through 2c . . . . . . . . . . . . . . . . . . . . . . . . . . .                                            2d
+   3     Add lines 1 and 2d . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                3
+   4     Number of qualifying children under age 17 with the required social security number              4
+   5     Multiply line 4 by $2,200 . . . . . . . . . . . . . . . . . . . . . . . . . .                                             5
+   6     Number of other dependents, including any qualifying children who are not under age
+         17 or who do not have the required social security number . . . . . . . .                        6
+         Caution: Do not include yourself, your spouse, or anyone who is not a U.S. citizen, U.S. national, or U.S. resident
+         alien. Also, do not include anyone you included on line 4.
+   7     Multiply line 6 by $500 . . . . . . . . . . . . . . . . . . . . . . . . . . .                                             7
+   8     Add lines 5 and 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                               8
+   9     Enter the amount shown below for your filing status.
+         • Married filing jointly—$400,000
+         • All other filing statuses—$200,000   }    . . . . . . . . . . . . . . . . . . . . . .                                   9
+ 10      Subtract line 9 from line 3.
+
+
+                                                                                                    }
+         • If zero or less, enter -0-.
+         • If more than zero and not a multiple of $1,000, enter the next multiple of $1,000. For
+         example, if the result is $425, enter $1,000; if the result is $1,025, enter $2,000, etc.       . . . . . . .            10
+ 11      Multiply line 10 by 5% (0.05) . . . . . . . . . . . . . . . . . . . . . . . . .                                          11
+ 12      Is the amount on line 8 more than the amount on line 11? . . . . . . . . . . . . . . . . .                               12
+              No. Stop here. You cannot take the child tax credit, credit for other dependents, or additional child tax credit.
+              Yes. Subtract line 11 from line 8. Enter the result.
+ 13      Enter the amount from Credit Limit Worksheet A . . . . . . . . . . . . . . . . . .                                       13
+ 14      Enter the smaller of line 12 or line 13. This is your child tax credit and credit for other dependents . . .             14
+         Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 19.
+ If the amount on line 12 is more than the amount on line 14, you may be able to take the additional child tax credit on Form 1040,
+  1040-SR, or 1040-NR, line 28. Complete your Form 1040 or Form 1040-SR through line 27a (or Form 1040-NR through line 26)
+                             (also complete Schedule 3 (Form 1040), line 11) before completing Part II-A.
+For Paperwork Reduction Act Notice, see your tax return instructions.                Cat. No. 59761M          Schedule 8812 (Form 1040) 2025 Created 7/30/25
+
+
+===== f1040s8812 (2025; created 2025-07-30) page 2 of 2, as laid out =====
+Schedule 8812 (Form 1040) 2025                                                                                                                   Page 2
+Part II-A Additional Child Tax Credit for All Filers
+Caution: If you file Form 2555, you cannot claim the additional child tax credit.
+ 15    Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . . .                                           15
+ 16a Subtract line 14 from line 12. If zero, stop here; you cannot take the additional child tax credit   . . . . .           16a
+    b Number of qualifying children under age 17 with the required social security number:                       x $1,700.
+       Enter the result. If zero, stop here; you cannot claim the additional child tax credit . . . . . . . . .               16b
+       TIP: The number of children you use for this line is the same as the number of children you used for line 4.
+ 17    Enter the smaller of line 16a or line 16b . . . . . . . . . . . . . . . . . . . . . .                                   17
+ 18a Earned income (see instructions) . . . . . . . . . . . . . . . .                              18a
+    b Nontaxable combat pay (see instructions) . . . . . .                 18b
+ 19    Is the amount on line 18a more than $2,500?
+            No. Leave line 19 blank and enter -0- on line 20.
+            Yes. Subtract $2,500 from the amount on line 18a. Enter the result       . . . .        19
+ 20    Multiply the amount on line 19 by 15% (0.15) and enter the result . . . . . . . . . . . . . .                           20
+       Next. On line 16b, is the amount $5,100 or more?
+            No. If you are a bona fide resident of Puerto Rico, go to line 21. Otherwise, skip Part II-B and enter the
+                  smaller of line 17 or line 20 on line 27.
+            Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27.
+                  Otherwise, go to line 21.
+Part II-B Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+ 21     Withheld social security, Medicare, and Additional Medicare taxes from Form(s) W-2,
+        boxes 4 and 6. If married filing jointly, include your spouse’s amounts with yours. If
+        your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA taxes, or
+        if you are a bona fide resident of Puerto Rico, see instructions . . . . . . .        21
+ 22     Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form
+        1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13 .  22
+ 23     Add lines 21 and 22 . . . . . . . . . . . . . . . . . . . .                           23
+ 24     1040 and
+
+
+                                                                                              }
+        1040-SR filers: Enter the total of the amounts from Form 1040 or 1040-SR, line 27a,
+                            and Schedule 3 (Form 1040), line 11.
+        1040-NR filers: Enter the amount from Schedule 3 (Form 1040), line 11.                24
+ 25     Subtract line 24 from line 23. If zero or less, enter -0- . . . . . . . . . . . . .               .   .   .   .   .    25
+ 26     Enter the larger of line 20 or line 25 . . . . . . . . . . . . . . . . . .                        .   .   .   .   .    26
+        Next, enter the smaller of line 17 or line 26 on line 27.
+Part II-C Additional Child Tax Credit
+ 27     This is your additional child tax credit. Enter this amount on Form 1040, 1040-SR, or 1040-NR, line 28 .          .    27
+                                                                                                                          Schedule 8812 (Form 1040) 2025
+
+
+===== p555 (Rev. December 2024 (Publication 555 (Rev. 12-2024), Catalog Number 15103C, Feb 18, 2025); current irs-pdf edition, not year-specific) page 2 of 15, in reading order =====
+pages that would otherwise be blank. You can help bring these children home by looking at the photographs and calling 1-800-THE-LOST (1-800-843-5678) if you recognize a child.
+Introduction
+Community property laws generally. Community property laws affect how you figure your income on your federal income tax return if you are married, live in a community property state or country, and file separate returns. If you are married, your tax will usually be less if you file married filing jointly than if you file married filing separately. However, sometimes it can be to your advantage to file separate returns. If you and your spouse file separate returns, you have to determine your community income and your separate income. Community property laws also affect your basis in property you inherit from a married person who lived in a community property state. See Death of spouse, later.
+Note. This publication doesn't address the federal tax treatment of income or property subject to the “community property” election under Alaska, Tennessee, and South Dakota state laws.
+Married individuals. This publication is for married taxpayers who are domiciled in one of the following community property states.
+• Arizona. • California. • Idaho. • Louisiana. • Nevada. • New Mexico. • Texas. • Washington. • Wisconsin.
+Registered domestic partners (RDPs). This publication is also for RDPs who are domiciled in Nevada, Washington, or California. RDPs in Nevada, Washington, or California must generally follow state community property laws and report half the combined community income of the individual and his or her RDP. RDPs aren't married for federal tax purposes. They can use the single filing status or, if they qualify, the head of household filing status.
+You can find answers to frequently asked ques-
+tions by going to IRS.gov/Pub555 and clicking on
+TIP
+Answers to Frequently Asked Questions for Registered Domestic Partners and Individuals in Civil Unions under Other Items You May Find Useful.
+Comments and suggestions. We welcome your comments about this publication and suggestions for future editions. You can send us comments through IRS.gov/ FormComments. Or, you can write to the Internal Revenue Service, Tax Forms and Publications, 1111 Constitution Ave. NW, IR-6526, Washington, DC 20224. Although we can’t respond individually to each comment received, we do appreciate your feedback and will consider your comments and suggestions as we revise our tax forms, instructions, and publications. Don’t send tax questions, tax returns, or payments to the above address.
+Getting answers to your tax questions. If you have a tax question not answered by this publication or the How To Get Tax Help section at the end of this publication, go to the IRS Interactive Tax Assistant page at IRS.gov/ Help/ITA where you can find topics by using the search feature or viewing the categories listed.
+Getting tax forms, instructions, and publications. Go to IRS.gov/Forms to download current and prior-year forms, instructions, and publications.
+Ordering tax forms, instructions, and publications. Go to IRS.gov/OrderForms to order current forms, instructions, and publications; call 800-829-3676 to order prior-year forms and instructions. The IRS will process your order for forms and publications as soon as possible. Don’t resubmit requests you’ve already sent us. You can get forms and publications faster online.
+Useful Items
+You may want to see:
+Publications
+504 Divorced or Separated Individuals
+504
+505 Tax Withholding and Estimated Tax
+505
+971 Innocent Spouse Relief
+971
+Forms (and Instructions)
+8857 Request for Innocent Spouse Relief
+8857
+8958 Allocation of Tax Amounts Between Certain Individuals in Community Property States
+8958
+See How To Get Tax Help at the end of this publication for information about getting these publications and forms.
+Domicile
+The law of the state, or the law of the foreign country, where you are domiciled will determine if you have community property, community income, or both. If you and your spouse (or your RDP) have different domiciles, check the laws of each to see if you have community property, community income, or both.
+You have only one domicile even if you have more than one home. Your domicile is a permanent legal home that
+2
+Publication 555 (12-2024)
+

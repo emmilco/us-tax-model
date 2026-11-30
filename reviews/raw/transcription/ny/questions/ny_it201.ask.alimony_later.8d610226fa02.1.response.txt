@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's divorce instrument was signed in 2018 or earlier, then modified after 2018 with a provision saying the Tax Law § 612(w) modifications apply. The filer answers the federal gate No because the modification adopts post-2018 treatment. But the help says 'an agreement made after 2018', so the filer answers No here even though the payments are applicable alimony."
+    source_text: "ny_it225i p. 10, A-119: \"This also applies to any divorce or separation instrument executed on or before December 31, 2018, and modified after December 31, 2018, if the modification to the instrument expressly provides that the addition and subtraction modifications contained in Tax Law § 612(w) apply.\""
+    why: "The question and help only cover instruments executed after 2018. They leave out a modified pre-2019 instrument that expressly elects § 612(w), which the text also treats as applicable alimony, so the line gets a No where it needs a Yes."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "The gate leads here when the filer had no alimony at all in 2023 through 2025, or when none of it was under a pre-2019 agreement. The question then asks about 'any of that alimony', and nothing in the question itself says what 'that alimony' refers to."
+    source_text: "Question: \"Did you (or, on a joint return, your spouse) pay or receive any of that alimony in 2025?\"; ny_it225i p. 10, A-119: \"An applicable alimony or separate maintenance payment is a payment made under an alimony or separation instrument ... that was executed after December 31, 2018.\""
+    why: "Read alone, 'that alimony' could mean any alimony the filer reported earlier, including amounts from other years. It could also mean only applicable alimony paid or received in 2025. Only the help points to the post-2018 instrument definition, so a filer could give a different answer depending on which reading they take."
+    bound: ""

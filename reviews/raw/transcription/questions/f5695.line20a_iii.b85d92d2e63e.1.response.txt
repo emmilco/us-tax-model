@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installs a window that has the regular Energy Star certification but not the Energy Star Most Efficient certification, and enters its cost because the question asks only for one that 'meets the Energy Star certification requirements'."
+    source_text: "i5695 (2025) p. 6, Line 20b: 'all other exterior windows and skylights that meet Energy Star most efficient certification requirements'; question: 'exterior window or skylight that meets the Energy Star certification requirements'"
+    why: "Only windows and skylights meeting the Energy Star Most Efficient requirements qualify for line 20c (IRC 25C(c)(2)(B)). The question's broader wording brings in windows with ordinary Energy Star certification, which do not qualify."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer whose qualifying windows were installed as part of building the main home enters their cost, because neither the question nor its help excludes construction-related costs."
+    source_text: "f5695 (2025) p. 2, line 17e: 'Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.'"
+    why: "Line 17e does not stop the filer from continuing when the answer is Yes. It only tells the filer to leave out construction-related costs. The question never says this, so those window costs would flow into line 20c."
+    bound: ""
+```

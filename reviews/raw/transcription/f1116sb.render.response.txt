@@ -1,0 +1,156 @@
+```yaml
+lines:
+  - key: "1 (i)"
+    status: MATCH
+    reason: "Sums the filer's line 8 amounts from the 2024 Schedule B column for the 10th preceding year. This follows the instruction to 'Enter on line 1 the amounts from the appropriate columns of line 8 of the prior year Schedule B.'"
+  - key: "1 (ii)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 9th preceding year. This follows the line 1 column mapping, under which current column (ii) takes prior-year line 8 column (iii)."
+  - key: "1 (iii)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 8th preceding year, as the line 1 instructions direct."
+  - key: "1 (iv)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 7th preceding year, as the line 1 instructions direct."
+  - key: "1 (v)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 6th preceding year, as the line 1 instructions direct."
+  - key: "1 (vi)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 5th preceding year, as the line 1 instructions direct."
+  - key: "1 (ix)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 4th preceding year, as the line 1 instructions direct."
+  - key: "1 (x)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 3rd preceding year, as the line 1 instructions direct."
+  - key: "1 (xi)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 2nd preceding year, as the line 1 instructions direct."
+  - key: "1 (xii)"
+    status: MATCH
+    reason: "Sums the prior-year line 8 amounts tagged to the 1st preceding year, which is the prior year's column (xiii) carryover. This matches the Sam example: 'enters $80 on line 1, column (xii)'."
+  - key: "3 (i)"
+    status: MISMATCH
+    reason: "The form says 'Adjusted foreign tax carryover from prior tax year (combine lines 1 and 2)', but the restatement copies line 1 only. It drops the line 2b/2c adjustments ('Adjustments for section 905(c) redeterminations', 'Domestic audit adjustments') and names no refusal for that case."
+  - key: "3 (ii)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (iii)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (iv)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (v)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (vi)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (ix)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (x)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (xi)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', but the restatement copies line 1 only. It omits line 2 adjustments without a refusal."
+  - key: "3 (xii)"
+    status: MISMATCH
+    reason: "The form says '(combine lines 1 and 2)', and line 2a is entered 'on line 2a, column (xii)' for the carryback adjustment (the Sam example gives $80 + $5 = $85). The restatement copies line 1 only, with no refusal."
+  - key: "4 (i)"
+    status: MATCH
+    reason: "Enters, as a negative, the smaller of line 3 (i) and the excess limitation (line 23 less the sum of lines 9, 12 and 13). This follows 'Starting with column (i)... the amount on line 3 of that column, but only to the extent that it doesn't exceed' the excess limitation, '(enter as a negative number)'."
+  - key: "4 (ii)"
+    status: MATCH
+    reason: "Caps line 3 (ii) at the excess limitation less what earlier columns of line 4 used, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (iii)"
+    status: MATCH
+    reason: "Caps line 3 (iii) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (iv)"
+    status: MATCH
+    reason: "Caps line 3 (iv) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (v)"
+    status: MATCH
+    reason: "Caps line 3 (v) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (vi)"
+    status: MATCH
+    reason: "Caps line 3 (vi) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (ix)"
+    status: MATCH
+    reason: "Caps line 3 (ix) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (x)"
+    status: MATCH
+    reason: "Caps line 3 (x) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (xi)"
+    status: MATCH
+    reason: "Caps line 3 (xi) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "4 (xii)"
+    status: MATCH
+    reason: "Caps line 3 (xii) at the excess limitation less the sum of earlier line 4 columns, entered as a negative. This matches the line 4 instruction."
+  - key: "5 (i), (vii), (viii) and (xiv)"
+    status: MATCH
+    reason: "Enters the unused remainder of column (i) (line 3 combined with line 4) as a negative number. This agrees with 'combine lines 3 and 4' and '(enter as a negative number)', and leaves line 8 (i) at -0-; line 5 has only column (i), so the subtotals and total equal it."
+  - key: "6 (xiii) and (xiv)"
+    status: MATCH
+    reason: "Computes the sum of Form 1116 lines 9, 12 and 13 less line 23, floored at zero. This matches 'the amount by which the sum of Form 1116, Part III, lines 9, 12, and 13, exceeds the amount on Form 1116, Part III, line 23', entered in both (xiii) and (xiv)."
+  - key: "7 (xiii) and (xiv)"
+    status: MISMATCH
+    reason: "Always enters zero with no refusal. The IRS text says 'Enter the amount of line 6 carried back to the first preceding tax year', which is nonzero when the first preceding year is an excess limitation year."
+  - key: "8 (ii)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, which equals 'Combine lines 3 through 7' for a column where only lines 3 and 4 apply. The zero floor is never reached because the amount used cannot exceed line 3."
+  - key: "8 (iii)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (iv)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (v)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (vi)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (ix)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (x)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (xi)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (xii)"
+    status: MATCH
+    reason: "Gives line 3 less the amount used, equal to combining lines 3 through 7 for this column."
+  - key: "8 (xiii)"
+    status: MATCH
+    reason: "For the current-year column only lines 6 and 7 apply, so adding them is 'Combine lines 3 through 7'."
+  - key: "1 (vii) and (viii)"
+    status: MATCH
+    reason: "Matches the column (vii) heading 'Subtotal (add columns (i) through (vi))'. Column (viii) carries the same amount: 'enter the amounts from column (vii) on page 1'."
+  - key: "1 (xiv)"
+    status: MATCH
+    reason: "Matches '(add columns (viii) through (xiii))'. Column (xiii) is blank on line 1 because it is the current tax year."
+  - key: "3 (vii) and (viii)"
+    status: MATCH
+    reason: "Gives the column (vii) subtotal of columns (i) through (vi), carried to column (viii)."
+  - key: "3 (xiv)"
+    status: MATCH
+    reason: "Gives the total of columns (viii) through (xii); column (xiii) is blank on line 3. This total goes to Form 1116 line 10."
+  - key: "4 (vii) and (viii)"
+    status: MATCH
+    reason: "Gives the subtotal of columns (i) through (vi), carried to column (viii)."
+  - key: "4 (xiv)"
+    status: MATCH
+    reason: "Gives the total of columns (viii) through (xii), as in the Bob example; column (xiii) has no line 4 entry."
+  - key: "8 (vii) and (viii)"
+    status: MATCH
+    reason: "Gives the subtotal of columns (ii) through (vi). Omitting column (i) is harmless because the form prints '-0-' on line 8 column (i)."
+  - key: "8 (xiv)"
+    status: MATCH
+    reason: "Gives '(add columns (viii) through (xiii))' for line 8."
+```

@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "basis_reconciled"
+    status: MATCH
+    reason: "Box 3 instructions say 'To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain.' The question asks whether every box 3 amount stayed within remaining basis, which matches that text, and the program does not report the excess gain."
+  - key: "unsupported"
+    status: MATCH
+    reason: "The flag is a scope screen that narrows the cases the program handles, and its label names what is excluded. It flags box 2e amounts (described as 'the portion of the amount in box 1a'), box 2f amounts (the 'portion of the amount in box 2a'), box 9 and box 10 liquidation distributions, and box 3 amounts that exceed basis ('taxable to you as capital gain'). Each condition is consistent with the IRS text, and treating every 2e or 2f amount as unsupported is a permissible narrowing of the 'apply only to foreign persons' note."
+  - key: "basis_reconciled_if_return_of_capital"
+    status: MATCH
+    reason: "When box 3 is above zero, the value is the filer's answer on whether box 3 stayed within basis, which reflects the box 3 rule that a return of capital 'reduces your basis and is not taxable' only 'to the extent of your cost (or other basis).' When box 3 is zero, the value is false. That is harmless because the 'unsupported' test also requires box 3 to be above zero."
+```

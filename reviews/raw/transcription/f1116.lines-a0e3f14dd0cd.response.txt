@@ -1,0 +1,29 @@
+```yaml
+lines:
+  - id: f1116.h_gains_positive
+    printed: "(helper)"
+    label: "Total capital gains (before subtracting any losses): the gain on each sale that shows a gain"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: sales
+      field: sales.h
+      where: {op: test, gt: [sales.h, {const: 0}]}
+    note: "Line 3e instructions count 'total capital and ordinary gains (before subtracting any losses)'. Read as the sum of column (h) over the sales that show a gain; losses are left out, not netted."
+  - id: f1116.line3e
+    printed: "3e"
+    label: "Gross income from all sources (see instructions)"
+    type: Dollars
+    expr:
+      op: sum
+      of: [sb.line4, sb.line6, f1116.h_gains_positive]
+    note: "The instructions define line 3e as gross income from all sources and all categories, U.S. and foreign: gross receipts less cost of goods sold, total capital and ordinary gains before losses, and all other income before deductions. The same amount goes in every column. The supplied catalog gives no wages, business, retirement or other income lines, and the input interface is closed. So this line adds only the income the catalog provides: taxable interest (Schedule B line 4), ordinary dividends (Schedule B line 6, which already includes capital gain distributions) and gains from sales before losses. Wages and other income are left out, so this line is incomplete for any return that has them. That limitation is recorded here instead of adding inputs."
+  - id: f1116.line35
+    printed: "35"
+    label: "Subtract line 34 from line 33. This is your foreign tax credit. Enter here and on Schedule 3 (Form 1040), line 1; Form 1041, Schedule G, line 2a; or Form 990-T, Part III, line 1a"
+    type: Dollars
+    expr:
+      op: subtract
+      from: f1116.line33
+      take: f1116.line34
+```

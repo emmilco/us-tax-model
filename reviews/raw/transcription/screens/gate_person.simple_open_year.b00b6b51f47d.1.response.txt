@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A participant born in 1963, 1964 or 1965 turns 62, 61 or 60 during 2025, but the gate is false for them, so the line takes the age-50 parameter and drops the higher $5,250 SIMPLE catch-up limit."
+    irs_text: "p560 (2025) p. 16: \"allow participants to make a higher amount of catch-up contributions in a tax year in which they attain age 60, 61, 62, or 63. For 2025 and 2026, the higher limit on catch-up contributions to SIMPLE plans for such participants is $5,250.\""
+    why: "Attaining age 60–63 in 2025 means being born in 1962 through 1965. The gate tests only 1962 and 1966, and the fallback assumes everyone else is 50–59 or 64 and over, so three birth years in the 60–63 band get no higher limit."
+  - kind: "SOURCE"
+    situation: "The gate assumes the exact birth date decides the band in the boundary years, but the cited text sets the band by the age attained during the tax year, which the birth year alone decides."
+    irs_text: "p560 (2025) p. 16: \"in a tax year in which they attain age 60, 61, 62, or 63\" and \"age 50 or over at the end of the calendar year\"; the gate is \"Born in 1962 or 1966 (a year in which the birth date decides whether the SIMPLE catch-up age band is 60 to 63)\""
+    why: "Under 'attain age in the tax year', everyone born in 1962 reaches 63 in 2025 and everyone born in 1966 reaches 59, whatever their birth date. The gate's 'open years' do not match the time frame the cited text states."
+  - kind: "WIDE"
+    situation: "A filer born in 1966 is asked their age even though they reach only 59 in 2025, and a filer born in 1962 is asked even though they always reach 63."
+    irs_text: "p560 (2025) p. 16: \"in a tax year in which they attain age 60, 61, 62, or 63\""
+    why: "For both birth years the answer is already fixed by the birth year, so the question is redundant. It drops no amount."
+```

@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "5"
+    who: "A filer (or the filer's spouse on a joint return) who is only the beneficiary of a New York 529 account owned by someone else, and who in 2025 received a withdrawal from that account that was partly included in federal adjusted gross income."
+    why_no: "The gate counts persons who had a 529, Coverdell, or ABLE account, and the gated question asks whether the filer owns a New York 529 account. The help says an account someone else owns for you counts as No. A beneficiary who does not own the account answers No, so the tool treats the line 30 amount as zero."
+    line: "ny_it201.ny_529_if_account"
+    irs_text: "ny_it201i p. 10: Beneficiary During 2025, did you, as a beneficiary, receive a withdrawal from one or more tuition savings accounts established under New York’s 529 college savings program? ... enter that amount on line 30."
+    severity: "high"
+    fix: "Broaden the gate and the question to cover both account owners and beneficiaries: ask whether the filer or spouse owned a New York 529 account or received a beneficiary withdrawal in 2025, and compute line 30 from contributions plus any qualified distribution included in federal AGI."

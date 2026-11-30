@@ -1,0 +1,16 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who sold a main home with no Form 1099-S fails the 2-of-5-year or 2-year test but moved because of a change in place of employment, health, or unforeseen circumstances, and the reduced exclusion covers the whole gain. The help leads the filer to answer YES."
+    irs_text: "i1040sd p. 2: \"Even if you don't meet one or both of the above two tests, you can still claim an exclusion if you sold or exchanged the home because of a change in place of employment, health, or certain unforeseen circumstances.\""
+    why: "The help names only the two full tests, so a filer who fails one concludes the gain cannot be excluded in full. In fact the whole gain is excludable and no Form 8949 is needed, so the tool's zero is correct."
+  - kind: "WIDE"
+    situation: "A surviving spouse filing a non-joint return sold the main home within 2 years of the spouse's death with no Form 1099-S and a gain between $250,000 and $500,000. The help tells them the $500,000 limit applies only on a joint return, so they answer YES."
+    irs_text: "i1040sd p. 2: \"Sale of home by surviving spouse. If your spouse died before the sale or exchange, you can still exclude up to $500,000 of gain if: • The sale or exchange is no later than 2 years after your spouse's death; ...\""
+    why: "The help says \"$500,000 on a joint return only,\" which misstates the surviving-spouse rule. The filer believes part of the gain is taxable when all of it is excludable and the sale need not be reported."
+  - kind: "WIDE"
+    situation: "A filer serving as a Peace Corps volunteer, or on qualified official extended duty in the uniformed services, Foreign Service, or intelligence community, elects to suspend the 5-year test period and so meets Test 1, with no Form 1099-S. The help tells them they fail the test, so they answer YES."
+    irs_text: "i1040sd p. 2: \"You can choose to have the 5-year test period for ownership and use in Test 1 suspended during any period you or your spouse serves outside the United States as a Peace Corps volunteer or serves on qualified official extended duty...\""
+    why: "The help states the 5-year window without the suspension election. Such a filer would think the exclusion is unavailable even though the full gain is excludable and no Form 8949 is required."
+```

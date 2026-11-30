@@ -1,0 +1,568 @@
+```yaml
+lines:
+  - id: s2.h_ev_dealer
+    printed: "(helper)"
+    label: "Clean vehicle credit transferred to a registered dealer (possible repayment on Schedule 2, line 1b or 1c, Schedule A (Form 8936))"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_dealer, {const: true}]}
+
+  - id: s2.line1z
+    printed: "1z"
+    label: "Add lines 1a through 1y"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.line1a}
+    refuses: [s2.credit_recapture, s2.other_tax, s2.h_ev_dealer]
+    note: "This tool computes only line 1a. Lines 1b and 1c (repayment of clean vehicle credits transferred to a dealer) are refused through s2.h_ev_dealer. Lines 1d-1f (Form 4255 EPE recapture and excessive payments) are refused through s2.credit_recapture. Line 1y (other additions to tax) is refused through s2.other_tax and s2.credit_recapture. With those refused, line 1z equals line 1a."
+
+  # ---------------- Form 6251 (AMT) helpers for line 2 ----------------
+  - id: s2.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: s2.h_amt_1a
+    printed: "(helper)"
+    label: "Form 6251 line 1a: Subtract Schedule 1-A (Form 1040), line 37, from Form 1040, line 14"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line14, take: s1a.senior_deduction}
+
+  - id: s2.h_amt_1b
+    printed: "(helper)"
+    label: "Form 6251 line 1b: Subtract line 1a from Form 1040, line 11b (if less than zero, enter as a negative amount)"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11b, take: s2.h_amt_1a}
+
+  - id: s2.h_amt_2a
+    printed: "(helper)"
+    label: "Form 6251 line 2a: If filing Schedule A, enter the taxes from Schedule A, line 7; otherwise, enter the amount from Form 1040, line 12e"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.itemizes, {const: true}]}
+          then: sa.line7
+        - guard: {op: test, eq: [sa.itemizes, {const: false}]}
+          then: f1040.line12e
+
+  - id: s2.h_amt_2l
+    printed: "(helper)"
+    label: "Form 6251 line 2l: Depreciation on assets placed in service after 1986 (difference between regular tax and AMT)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.amt_dep}
+    note: "This line totals the per-person AMT depreciation adjustment published as person.amt_dep for Schedule C assets. It assumes that field already holds the regular tax deduction minus the AMT deduction."
+
+  - id: s2.h_amt_pos
+    printed: "(helper)"
+    label: "Form 6251 lines 2a, 2g (interest from specified private activity bonds) and 2l added"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.h_amt_2a, s2.amt_pab, s2.h_amt_2l]}
+    note: "Line 2g is taken from s2.amt_pab, which covers Form 1099-INT box 9 and tax-exempt OID on private activity bonds. Specified private activity bond interest dividends (Form 1099-DIV box 13) are not included because this slice has no ungated return-level amount for them. Box 13 is a Form 1099-DIV item screened by div.other_boxes. Lines 2d (depletion), 2h (section 1202 stock), 2j (estates and trusts), 2k, 2m, 2n, 2p, 2r and 2s are not computed. This relies on the tool's other screens for depletion, Schedule D special items, Schedule K-1 (Form 1041), passive activities, at-risk and basis limits, installment sales and research costs. Through those screens, these lines' AMT and regular tax amounts are treated as equal."
+
+  - id: s2.h_amt_sum
+    printed: "(helper)"
+    label: "Form 6251 line 1b plus the positive adjustments"
+    type: Dollars
+    expr: {op: sum, of: [s2.h_amt_1b, s2.h_amt_pos]}
+
+  - id: s2.h_amt_4base
+    printed: "(helper)"
+    label: "Form 6251 line 4 before the married-filing-separately addition: Combine lines 1b through 3 (line 2b, tax refund from Schedule 1, line 1, entered as a negative amount)"
+    type: Dollars
+    expr: {op: subtract, from: s2.h_amt_sum, take: s1.line1}
+    note: "Line 2b uses only the Schedule 1, line 1 refund of state or local income taxes. Line 8z refunds of property taxes are screened through rec.has_property_tax_if_path on line 2. Line 2e/2f (NOL and ATNOLD) is refused on line 2 through scope.nol. Line 3 mortgage interest is refused through s2.amt_boat. The circulation, mining and drilling costs of lines 2o, 2q and 2t are refused through s2.amt_business."
+
+  - id: s2.h_amt_mfs_over
+    printed: "(helper)"
+    label: "Form 6251 line 4 instructions: excess of line 4 over $900,350 (married filing separately)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_4base, take: {param: amt.mfs_addback_start}}
+
+  - id: s2.h_amt_mfs_quarter
+    printed: "(helper)"
+    label: "25% of the excess of the amount on line 4 over $900,350"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_mfs_over, rate: {param: amt.rate_25}}
+
+  - id: s2.h_amt_mfs_max
+    printed: "(helper)"
+    label: "If line 4 is $1,174,350 or more, include an additional $68,500"
+    type: NonNegDollars
+    expr: {op: param, ref: amt.mfs_addback_max}
+
+  - id: s2.h_amt_mfs_capped
+    printed: "(helper)"
+    label: "Additional amount included on line 4 (married filing separately)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_mfs_quarter, s2.h_amt_mfs_max]}
+
+  - id: s2.h_amt_mfs_add
+    printed: "(helper)"
+    label: "Additional amount on line 4, only if filing status is married filing separately"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.status, {const: "mfs"}]}
+          then: s2.h_amt_mfs_capped
+        - guard: {op: test, ne: [f1040.status, {const: "mfs"}]}
+          then: s2.h_zero
+
+  - id: s2.h_amt_line4
+    printed: "(helper)"
+    label: "Form 6251 line 4: Alternative minimum taxable income"
+    type: Dollars
+    expr: {op: sum, of: [s2.h_amt_4base, s2.h_amt_mfs_add]}
+
+  - id: s2.h_amt_exemption
+    printed: "(helper)"
+    label: "Exemption Worksheet line 1: Enter $88,100 if single or head of household; $137,000 if married filing jointly or qualifying surviving spouse; or $68,500 if married filing separately"
+    type: NonNegDollars
+    expr: {op: param, ref: amt.exemption}
+
+  - id: s2.h_amt_ws4
+    printed: "(helper)"
+    label: "Exemption Worksheet line 4: Subtract line 3 from line 2. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line4, take: {param: amt.phaseout_start}}
+
+  - id: s2.h_amt_ws5
+    printed: "(helper)"
+    label: "Exemption Worksheet line 5: Multiply line 4 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_ws4, rate: {param: amt.rate_25}}
+
+  - id: s2.h_amt_line5
+    printed: "(helper)"
+    label: "Form 6251 line 5 (Exemption Worksheet line 6): Subtract line 5 from line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_exemption, take: s2.h_amt_ws5}
+
+  - id: s2.h_amt_line6
+    printed: "(helper)"
+    label: "Form 6251 line 6: Subtract line 5 from line 4. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line4, take: s2.h_amt_line5}
+
+  - id: s2.h_amt_l6_26
+    printed: "(helper)"
+    label: "Multiply line 6 by 26% (0.26)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_line6, rate: {param: amt.rate_26}}
+
+  - id: s2.h_amt_l6_28
+    printed: "(helper)"
+    label: "Multiply line 6 by 28% (0.28)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_line6, rate: {param: amt.rate_28}}
+
+  - id: s2.h_amt_l6_28net
+    printed: "(helper)"
+    label: "Subtract $4,782 ($2,391 if married filing separately) from the result"
+    type: Dollars
+    expr: {op: subtract, from: s2.h_amt_l6_28, take: {param: amt.bracket_subtract}}
+
+  - id: s2.h_amt_l6_tax
+    printed: "(helper)"
+    label: "Form 6251 line 7 (all others) and line 39: If line 6 is $239,100 or less ($119,550 or less if married filing separately), multiply by 26%; otherwise multiply by 28% and subtract $4,782 ($2,391 if married filing separately)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [s2.h_amt_line6, {param: amt.bracket}]}
+          then: s2.h_amt_l6_26
+        - guard: {op: test, gt: [s2.h_amt_line6, {param: amt.bracket}]}
+          then: s2.h_amt_l6_28net
+
+  - id: s2.h_amt_part3
+    printed: "(helper)"
+    label: "Form 6251 line 7: you reported capital gain distributions directly on Form 1040 line 7, qualified dividends on line 3a, or a gain on both lines 15 and 16 of Schedule D"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [f1040.line3a, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.line7b_sd_not_required, {const: true}]}
+            - {op: test, gt: [f1040.line7a, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [sd.filed, {const: true}]}
+            - {op: test, gt: [sd.line15, {const: 0}]}
+            - {op: test, gt: [sd.line16, {const: 0}]}
+
+  - id: s2.h_amt_l13
+    printed: "(helper)"
+    label: "Form 6251 line 13: Enter the amount from line 4 of the Qualified Dividends and Capital Gain Tax Worksheet or line 13 of the Schedule D Tax Worksheet, whichever applies"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+          then: sdtw.line13
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+          then: qdcg.line4
+    note: "The text does not say which catalog gate marks use of the Schedule D Tax Worksheet; f1040.gate.sdtw was chosen. The AMT refigured amounts are taken to equal the regular tax ones. The items that would make them differ are refused or screened: ISO adjustments, a different AMT basis, Schedule K-1 (Form 1041) box 12 and an AMT investment interest refigure."
+
+  - id: s2.h_amt_l14
+    printed: "(helper)"
+    label: "Form 6251 line 14: Enter the amount from Schedule D (Form 1040), line 19"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.filed, {const: true}]}
+          then: sd.line19
+        - guard: {op: test, eq: [sd.filed, {const: false}]}
+          then: s2.h_zero
+
+  - id: s2.h_amt_l13p14
+    printed: "(helper)"
+    label: "Form 6251 line 15: add lines 13 and 14"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.h_amt_l13, s2.h_amt_l14]}
+
+  - id: s2.h_amt_l15_sdtw
+    printed: "(helper)"
+    label: "Form 6251 line 15: the smaller of lines 13 and 14 added or line 10 of the Schedule D Tax Worksheet"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_l13p14, sdtw.line10]}
+
+  - id: s2.h_amt_l15
+    printed: "(helper)"
+    label: "Form 6251 line 15: If you did not complete a Schedule D Tax Worksheet, enter the amount from line 13. Otherwise, add lines 13 and 14, and enter the smaller of that result or line 10 of the Schedule D Tax Worksheet"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+          then: s2.h_amt_l15_sdtw
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+          then: s2.h_amt_l13
+
+  - id: s2.h_amt_l16
+    printed: "(helper)"
+    label: "Form 6251 line 16: Enter the smaller of line 12 or line 15"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_line6, s2.h_amt_l15]}
+    note: "Line 12 is the amount from Form 6251, line 6 (no Form 2555), so s2.h_amt_line6 is used for line 12."
+
+  - id: s2.h_amt_l17
+    printed: "(helper)"
+    label: "Form 6251 line 17: Subtract line 16 from line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line6, take: s2.h_amt_l16}
+
+  - id: s2.h_amt_l17_26
+    printed: "(helper)"
+    label: "Multiply line 17 by 26% (0.26)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_l17, rate: {param: amt.rate_26}}
+
+  - id: s2.h_amt_l17_28
+    printed: "(helper)"
+    label: "Multiply line 17 by 28% (0.28)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_l17, rate: {param: amt.rate_28}}
+
+  - id: s2.h_amt_l17_28net
+    printed: "(helper)"
+    label: "Subtract $4,782 ($2,391 if married filing separately) from the result"
+    type: Dollars
+    expr: {op: subtract, from: s2.h_amt_l17_28, take: {param: amt.bracket_subtract}}
+
+  - id: s2.h_amt_l18
+    printed: "(helper)"
+    label: "Form 6251 line 18: If line 17 is $239,100 or less ($119,550 or less if married filing separately), multiply line 17 by 26%. Otherwise, multiply line 17 by 28% and subtract $4,782 ($2,391 if married filing separately)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, le: [s2.h_amt_l17, {param: amt.bracket}]}
+          then: s2.h_amt_l17_26
+        - guard: {op: test, gt: [s2.h_amt_l17, {param: amt.bracket}]}
+          then: s2.h_amt_l17_28net
+
+  - id: s2.h_amt_l19
+    printed: "(helper)"
+    label: "Form 6251 line 19: Enter $96,700 if married filing jointly or qualifying surviving spouse, $48,350 if single or married filing separately, or $64,750 if head of household"
+    type: Dollars
+    expr: {op: param, ref: qdcg.zero_rate_ceiling}
+
+  - id: s2.h_amt_l20
+    printed: "(helper)"
+    label: "Form 6251 line 20: Enter the amount from line 5 of the Qualified Dividends and Capital Gain Tax Worksheet or line 14 of the Schedule D Tax Worksheet, whichever applies. If you did not complete either worksheet, enter the amount from Form 1040, line 15; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+          then: sdtw.line14
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+              - {op: test, eq: [f1040.gate.qdcg_applies, {const: true}]}
+          then: qdcg.line5
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+              - {op: test, eq: [f1040.gate.qdcg_applies, {const: false}]}
+          then: f1040.line15
+    note: "Whether a worksheet was completed for the regular tax is read from f1040.gate.sdtw and f1040.gate.qdcg_applies."
+
+  - id: s2.h_amt_l21
+    printed: "(helper)"
+    label: "Form 6251 line 21: Subtract line 20 from line 19. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_l19, take: s2.h_amt_l20}
+
+  - id: s2.h_amt_l22
+    printed: "(helper)"
+    label: "Form 6251 line 22: Enter the smaller of line 12 or line 13"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_line6, s2.h_amt_l13]}
+
+  - id: s2.h_amt_l23
+    printed: "(helper)"
+    label: "Form 6251 line 23: Enter the smaller of line 21 or line 22. This amount is taxed at 0%"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_l21, s2.h_amt_l22]}
+
+  - id: s2.h_amt_l24
+    printed: "(helper)"
+    label: "Form 6251 line 24: Subtract line 23 from line 22"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_l22, take: s2.h_amt_l23}
+
+  - id: s2.h_amt_l25
+    printed: "(helper)"
+    label: "Form 6251 line 25: Enter $533,400 if single, $300,000 if married filing separately, $600,050 if married filing jointly or qualifying surviving spouse, or $566,700 if head of household"
+    type: Dollars
+    expr: {op: param, ref: qdcg.fifteen_rate_ceiling}
+
+  - id: s2.h_amt_l26
+    printed: "(helper)"
+    label: "Form 6251 line 26: Enter the amount from line 21"
+    type: NonNegDollars
+    expr: {op: copy, from: s2.h_amt_l21}
+
+  - id: s2.h_amt_l27
+    printed: "(helper)"
+    label: "Form 6251 line 27: Enter the amount from line 5 of the Qualified Dividends and Capital Gain Tax Worksheet or line 21 of the Schedule D Tax Worksheet, whichever applies. If you did not complete either worksheet, enter the amount from Form 1040, line 15; if zero or less, enter -0-"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+          then: sdtw.line21
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+              - {op: test, eq: [f1040.gate.qdcg_applies, {const: true}]}
+          then: qdcg.line5
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.gate.sdtw, {const: false}]}
+              - {op: test, eq: [f1040.gate.qdcg_applies, {const: false}]}
+          then: f1040.line15
+
+  - id: s2.h_amt_l28
+    printed: "(helper)"
+    label: "Form 6251 line 28: Add line 26 and line 27"
+    type: Dollars
+    expr: {op: sum, of: [s2.h_amt_l26, s2.h_amt_l27]}
+
+  - id: s2.h_amt_l29
+    printed: "(helper)"
+    label: "Form 6251 line 29: Subtract line 28 from line 25. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_l25, take: s2.h_amt_l28}
+
+  - id: s2.h_amt_l30
+    printed: "(helper)"
+    label: "Form 6251 line 30: Enter the smaller of line 24 or line 29"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [s2.h_amt_l24, s2.h_amt_l29]}
+
+  - id: s2.h_amt_l31
+    printed: "(helper)"
+    label: "Form 6251 line 31: Multiply line 30 by 15% (0.15)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_l30, rate: {param: qdcg.rate_15}}
+
+  - id: s2.h_amt_l32
+    printed: "(helper)"
+    label: "Form 6251 line 32: Add lines 23 and 30"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.h_amt_l23, s2.h_amt_l30]}
+
+  - id: s2.h_amt_l33
+    printed: "(helper)"
+    label: "Form 6251 line 33: Subtract line 32 from line 22"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_l22, take: s2.h_amt_l32}
+    note: "Lines 33-37 are skipped when line 32 equals line 12; they are not computed separately. In that case line 22 equals line 12, so line 33 is zero, and line 36 (floored at zero) is zero. That gives the same result as skipping."
+
+  - id: s2.h_amt_l34
+    printed: "(helper)"
+    label: "Form 6251 line 34: Multiply line 33 by 20% (0.20)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_l33, rate: {param: qdcg.rate_20}}
+
+  - id: s2.h_amt_l35
+    printed: "(helper)"
+    label: "Form 6251 line 35: Add lines 17, 32, and 33"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.h_amt_l17, s2.h_amt_l32, s2.h_amt_l33]}
+
+  - id: s2.h_amt_l36
+    printed: "(helper)"
+    label: "Form 6251 line 36: Subtract line 35 from line 12"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line6, take: s2.h_amt_l35}
+    note: "Lines 35-37 are skipped when line 14 is zero or blank. In that case line 15 is at most line 13, so line 35 is at least line 12. The zero floor then yields 0, the same as skipping."
+
+  - id: s2.h_amt_l37
+    printed: "(helper)"
+    label: "Form 6251 line 37: Multiply line 36 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: s2.h_amt_l36, rate: {param: amt.rate_25}}
+
+  - id: s2.h_amt_l38
+    printed: "(helper)"
+    label: "Form 6251 line 38: Add lines 18, 31, 34, and 37"
+    type: Dollars
+    expr: {op: sum, of: [s2.h_amt_l18, s2.h_amt_l31, s2.h_amt_l34, s2.h_amt_l37]}
+
+  - id: s2.h_amt_l40
+    printed: "(helper)"
+    label: "Form 6251 line 40: Enter the smaller of line 38 or line 39 (line 39: tax on line 12 at 26%/28%)"
+    type: Dollars
+    expr: {op: smaller_of, of: [s2.h_amt_l38, s2.h_amt_l6_tax]}
+
+  - id: s2.h_amt_line7
+    printed: "(helper)"
+    label: "Form 6251 line 7: Part III line 40 if required; all others, tax on line 6 at 26%/28%"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s2.h_amt_part3, {const: true}]}
+          then: s2.h_amt_l40
+        - guard: {op: test, eq: [s2.h_amt_part3, {const: false}]}
+          then: s2.h_amt_l6_tax
+
+  - id: s2.h_amt_line9
+    printed: "(helper)"
+    label: "Form 6251 line 9: Tentative minimum tax. Subtract line 8 from line 7"
+    type: Dollars
+    expr: {op: copy, from: s2.h_amt_line7}
+    note: "Line 8 (AMT foreign tax credit) is not in the supplied text. Returns with a foreign tax credit (Schedule 3 line 1 above zero) are refused on line 2 through s2.h_amt_ftc. Otherwise line 8 is zero."
+
+  - id: s2.h_amt_line10_sum
+    printed: "(helper)"
+    label: "Form 6251 line 10: Add Form 1040, line 16 and Schedule 2, line 1z"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line16, s2.line1z]}
+    note: "Tax from Form 4972, Schedule J refiguring and negative Form 8978 adjustments are outside the tool, through its scope screens, so none is subtracted."
+
+  - id: s2.h_amt_line10
+    printed: "(helper)"
+    label: "Form 6251 line 10: Subtract from the result Schedule 3 (Form 1040), line 1. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line10_sum, take: s3.line1}
+
+  - id: s2.h_amt_iso
+    printed: "(helper)"
+    label: "Incentive stock option adjustment (Form 6251 line 2i) may apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s2.options_any, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s2.iso, {const: true}]}
+            - {op: test, eq: [s2.iso_vested, {const: true}]}
+
+  - id: s2.h_amt_4952
+    printed: "(helper)"
+    label: "AMT Form 4952 required (Form 6251 line 2c): investment interest and private activity bond interest"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.has_interest, {const: true}]}
+        - {op: test, gt: [s2.amt_pab, {const: 0}]}
+
+  - id: s2.h_amt_ho
+    printed: "(helper)"
+    label: "Number of home office deductions (expenses for business use of your home, an income-limited item)"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.ho_count}
+
+  - id: s2.h_amt_related
+    printed: "(helper)"
+    label: "Related adjustments (Form 6251 line 3) may be required: line 2l is not zero and an income-limited item is claimed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [s2.h_amt_2l, {const: 0}]}
+        - op: test
+          any:
+            - {op: test, gt: [s1.line16, {const: 0}]}
+            - {op: test, gt: [s1.line17, {const: 0}]}
+            - {op: test, gt: [s1.line20, {const: 0}]}
+            - {op: test, gt: [s179.line12, {const: 0}]}
+            - {op: test, gt: [s2.h_amt_ho, {const: 0, type: Count}]}
+
+  - id: s2.h_amt_ftc
+    printed: "(helper)"
+    label: "Alternative minimum tax foreign tax credit (Form 6251 line 8) required"
+    type: Bool
+    expr: {op: test, gt: [s3.line1, {const: 0}]}
+
+  - id: s2.line2
+    printed: "2"
+    label: "Alternative minimum tax. Attach Form 6251 (Form 6251, line 11: Subtract line 10 from line 9. If zero or less, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: s2.h_amt_line9, take: s2.h_amt_line10}
+    refuses: [s2.h_amt_iso, s2.amt_boat, s2.amt_business, scope.nol, s2.h_amt_4952, s2.h_amt_related, s2.h_amt_ftc, rec.has_property_tax_if_path]
+    note: "Form 6251 is computed in s2.h_amt_* helpers. The following are refused rather than computed: incentive stock options (line 2i); mortgage interest on a non-qualified dwelling (line 3); circulation, mining and drilling costs (lines 2o, 2q, 2t); NOL/ATNOLD (lines 2e, 2f); an AMT Form 4952 refigure (line 2c); income-based related adjustments (line 3); the AMT foreign tax credit (line 8); and Schedule 1 line 8z property tax refunds (line 2b). Line 6 at zero carries through to line 11 being zero."
+
+  # ---------------- Line 21 ----------------
+  - id: s2.h_household
+    printed: "(helper)"
+    label: "Household employment taxes (Schedule H) may be owed (line 9)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s2.household_help, {const: true}]}
+        - {op: test, eq: [s2.household_employee, {const: true}]}
+
+  - id: s2.line21
+    printed: "21"
+    label: "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23"
+    type: NonNegDollars
+    expr: {op: sum, of: [s2.line4, s2.ss_medicare_total, s2.tax_favored_accounts, s2.line11, s2.niit, s2.other_additional_total]}
+    refuses: [s2.h_household, s2.w2_marks, s2.credit_recapture, s2.other_tax]
+    note: "Lines 9, 13, 16 and 19 are refused rather than computed. Line 9 is refused through s2.h_household (Schedule H). Line 13 is refused through s2.w2_marks (Form W-2 box 12 codes A, B, M, N). Line 16 (low-income housing credit recapture) and line 19 (net EPE recapture) are refused through s2.credit_recapture. Line 10 is reserved. Lines 14 and 15 (interest on installment sale tax) have no dedicated screening input. They are assumed screened by the tool's installment sale refusals (sd.installment) and by s2.other_tax, and are otherwise treated as absent."
+
+  - id: s2.other
+    printed: "(helper)"
+    label: "Schedule 2 Part II shows other taxes (line 21 is more than zero)"
+    type: Bool
+    expr: {op: test, gt: [s2.line21, {const: 0}]}
+    note: "The IRS pages do not determine the meaning of this interface. It is read here as whether there are total other taxes (Part II, line 21) to carry to Form 1040, line 23. If consumers expect a different meaning, such as whether Schedule 2 must be attached, this reading needs revisiting."
+```

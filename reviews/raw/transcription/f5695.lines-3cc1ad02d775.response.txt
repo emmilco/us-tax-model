@@ -1,0 +1,449 @@
+```yaml
+lines:
+  - id: f5695.h_zero
+    printed: "(helper)"
+    label: "Zero (used where the form says a credit cannot be claimed or a line is skipped)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f5695.line5b
+    printed: "5b"
+    label: "If you checked the \"Yes\" box, enter the qualified battery technology costs"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.line5a, {const: true}]}
+          then: f5695.battery_cost
+        - guard: {op: test, eq: [f5695.line5a, {const: false}]}
+          then: f5695.h_zero
+    shown_when: f5695.line5a
+
+  - id: f5695.line6a
+    printed: "6a"
+    label: "Add lines 1 through 5b"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line1, f5695.line2, f5695.line3, f5695.line4, f5695.line5b]}
+    refuses: [f5695.business_use, f5695.construction_later]
+    note: "The instructions limit the costs to the nonbusiness part when less than 80% of an item's use is nonbusiness, and treat construction costs as paid when your original use of the home begins. The tool does not compute either case, so this line refuses when either screening question is answered yes."
+
+  - id: f5695.line11
+    printed: "11"
+    label: "Enter the smaller of line 9 or line 10"
+    type: NonNegDollars
+    expr: {op: copy, from: f5695.h_zero}
+    refuses: [f5695.line7a]
+    shown_when: f5695.line7a
+    note: "Fuel cell property (lines 8 to 10) is outside the tool's scope, so line 7a is a screening question. If 7a is No, lines 7b through 11 are skipped and nothing is claimed, so this line is zero. If 7a is Yes, the line refuses."
+
+  - id: f5695.claiming_part1
+    printed: "(helper)"
+    label: "Claiming the residential clean energy credit, Form 5695, Part I"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.part1_any, {const: true}]}
+        - {op: test, gt: [f5695.line13, {const: 0}]}
+    note: "The IRS pages do not define this flag. Schedule 8812 Credit Limit Worksheet A uses it in its condition \"You are claiming ... Residential clean energy credit, Form 5695, Part I.\" Read here as: Part I applies and line 13 (lines 6b + 11 + 12) is more than zero. Line 13 is used instead of line 15 because line 15 depends on the tax limit, which depends on Schedule 8812; using it would create a cycle."
+
+  - id: f5695.h_secA_ok
+    printed: "(helper)"
+    label: "Section A may be completed (17a, 17b and 17c Yes; 17e No)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.line17a, {const: true}]}
+        - {op: test, eq: [f5695.line17b, {const: true}]}
+        - {op: test, eq: [f5695.line17c, {const: true}]}
+        - {op: test, eq: [f5695.line17e, {const: false}]}
+    note: "The form says that if 17e is Yes, only improvements not related to construction count. The instructions say \"If you check the 'Yes' box, skip lines 18a through 20d.\" The 17e input asks whether any improvement is construction-related, so the instruction reading (skip) is chosen."
+
+  - id: f5695.h_doors_ok
+    printed: "(helper)"
+    label: "Door credit allowed (Section A completed and a valid QMID for each door)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secA_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_doors, {const: true}]}
+
+  - id: f5695.h_door_max
+    printed: "(helper)"
+    label: "$250 limit for one exterior door"
+    type: NonNegDollars
+    expr: {op: param, ref: f5695.door_max}
+
+  - id: f5695.h_doors_max
+    printed: "(helper)"
+    label: "$500 limit for all exterior doors"
+    type: NonNegDollars
+    expr: {op: param, ref: f5695.doors_max}
+
+  - id: f5695.h_item_max
+    printed: "(helper)"
+    label: "$600 limit per item of qualified energy property"
+    type: NonNegDollars
+    expr: {op: param, ref: f5695.item_max}
+
+  - id: f5695.h_audit_max
+    printed: "(helper)"
+    label: "$150 limit for home energy audits"
+    type: NonNegDollars
+    expr: {op: param, ref: f5695.audit_max}
+
+  - id: f5695.h_heat_pump_max
+    printed: "(helper)"
+    label: "$2,000 limit for heat pumps, heat pump water heaters, biomass stoves and boilers"
+    type: NonNegDollars
+    expr: {op: param, ref: f5695.heat_pump_max}
+
+  - id: f5695.h_19c_raw
+    printed: "(helper)"
+    label: "Line 19a multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line19a, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_19c_capped
+    printed: "(helper)"
+    label: "Line 19a times 30%, not more than $250"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_19c_raw, f5695.h_door_max]}
+
+  - id: f5695.line19c
+    printed: "19c"
+    label: "Multiply line 19a by 30% (0.30). Do not enter more than $250"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_doors_ok, {const: true}]}
+          then: f5695.h_19c_capped
+        - guard: {op: test, eq: [f5695.h_doors_ok, {const: false}]}
+          then: f5695.h_zero
+    shown_when: f5695.h_secA_ok
+    note: "This line is zero if Section A may not be completed (17a, 17b or 17c No, or 17e Yes). It is also zero if a valid QMID is not available for each door, since the instructions require a valid QMID for each item."
+
+  - id: f5695.h_19h_sum
+    printed: "(helper)"
+    label: "Add lines 19c and 19g"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line19c, f5695.line19g]}
+
+  - id: f5695.h_19h_capped
+    printed: "(helper)"
+    label: "Lines 19c and 19g added, not more than $500"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_19h_sum, f5695.h_doors_max]}
+
+  - id: f5695.line19h
+    printed: "19h"
+    label: "Add lines 19c and 19g. Do not enter more than $500"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_doors_ok, {const: true}]}
+          then: f5695.h_19h_capped
+        - guard: {op: test, eq: [f5695.h_doors_ok, {const: false}]}
+          then: f5695.h_zero
+    shown_when: f5695.h_secA_ok
+    note: "As printed on the form, line 19g (30% of the next doors) has no per-door $250 cap; only the $500 total cap applies here."
+
+  - id: f5695.h_windows_ok
+    printed: "(helper)"
+    label: "Window credit allowed (Section A completed and a valid QMID for each window and skylight)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secA_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_windows, {const: true}]}
+
+  - id: f5695.h_20c_sum
+    printed: "(helper)"
+    label: "Add lines 20a and 20b"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line20a_i, f5695.line20a_ii, f5695.line20a_iii, f5695.line20a_iv, f5695.line20b]}
+
+  - id: f5695.line20c
+    printed: "20c"
+    label: "Add lines 20a and 20b"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_windows_ok, {const: true}]}
+          then: f5695.h_20c_sum
+        - guard: {op: test, eq: [f5695.h_windows_ok, {const: false}]}
+          then: f5695.h_zero
+    shown_when: f5695.h_secA_ok
+    note: "Line 20d is reviewed separately and multiplies this line. The Section A and QMID conditions are therefore applied here, so a disallowed window cost gives a zero line 20d."
+
+  - id: f5695.h_secB_ok
+    printed: "(helper)"
+    label: "Lines 22 through 25 and 29 may be completed (21a and 21b Yes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.line21a, {const: true}]}
+        - {op: test, eq: [f5695.line21b, {const: true}]}
+
+  - id: f5695.h_ac_ok
+    printed: "(helper)"
+    label: "Central air conditioner credit allowed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secB_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_ac, {const: true}]}
+
+  - id: f5695.h_22d_raw
+    printed: "(helper)"
+    label: "Line 22c multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line22c, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_22d_capped
+    printed: "(helper)"
+    label: "Line 22c times 30%, not more than $600"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_22d_raw, f5695.h_item_max]}
+
+  - id: f5695.line22d
+    printed: "22d"
+    label: "Multiply line 22c by 30% (0.30). Enter the results. Do not enter more than $600"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_ac_ok, {const: true}]}
+          then: f5695.h_22d_capped
+        - guard: {op: test, eq: [f5695.h_ac_ok, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.b_new_home]
+    shown_when: f5695.h_secB_ok
+    note: "Part II is available only for existing homes. If any residential energy property is tied to new-home construction, the eligible part cannot be separated from the inputs, so the line refuses."
+
+  - id: f5695.h_wh_ok
+    printed: "(helper)"
+    label: "Water heater credit allowed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secB_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_wh, {const: true}]}
+
+  - id: f5695.h_23d_raw
+    printed: "(helper)"
+    label: "Line 23c multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line23c, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_23d_capped
+    printed: "(helper)"
+    label: "Line 23c times 30%, not more than $600"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_23d_raw, f5695.h_item_max]}
+
+  - id: f5695.line23d
+    printed: "23d"
+    label: "Multiply line 23c by 30% (0.30). Enter the results. Do not enter more than $600"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_wh_ok, {const: true}]}
+          then: f5695.h_23d_capped
+        - guard: {op: test, eq: [f5695.h_wh_ok, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.b_new_home]
+    shown_when: f5695.h_secB_ok
+
+  - id: f5695.h_furnace_ok
+    printed: "(helper)"
+    label: "Furnace or hot water boiler credit allowed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secB_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_furnace, {const: true}]}
+
+  - id: f5695.h_24d_raw
+    printed: "(helper)"
+    label: "Line 24c multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line24c, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_24d_capped
+    printed: "(helper)"
+    label: "Line 24c times 30%, not more than $600"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_24d_raw, f5695.h_item_max]}
+
+  - id: f5695.line24d
+    printed: "24d"
+    label: "Multiply line 24c by 30% (0.30). Enter the results. Do not enter more than $600"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_furnace_ok, {const: true}]}
+          then: f5695.h_24d_capped
+        - guard: {op: test, eq: [f5695.h_furnace_ok, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.b_new_home]
+    shown_when: f5695.h_secB_ok
+
+  - id: f5695.h_25_shown
+    printed: "(helper)"
+    label: "Lines 25b through 25e are completed (21a, 21b and 25a Yes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secB_ok, {const: true}]}
+        - {op: test, eq: [f5695.line25a, {const: true}]}
+
+  - id: f5695.h_enabling_ok
+    printed: "(helper)"
+    label: "Enabling property credit allowed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_25_shown, {const: true}]}
+        - {op: test, eq: [f5695.qmid_enabling, {const: true}]}
+
+  - id: f5695.h_25e_raw
+    printed: "(helper)"
+    label: "Line 25c multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line25c, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_25e_capped
+    printed: "(helper)"
+    label: "Line 25c times 30%, not more than $600"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_25e_raw, f5695.h_item_max]}
+
+  - id: f5695.line25e
+    printed: "25e"
+    label: "Multiply line 25c by 30% (0.30). Enter the results. Do not enter more than $600"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_enabling_ok, {const: true}]}
+          then: f5695.h_25e_capped
+        - guard: {op: test, eq: [f5695.h_enabling_ok, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.b_new_home]
+    shown_when: f5695.h_25_shown
+    note: "Line 25 sits within the 21a/21b skip (\"Skip lines 22 through 25 and line 29\") and also requires 25a Yes."
+
+  - id: f5695.h_26c_raw
+    printed: "(helper)"
+    label: "Line 26b multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line26b, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_26c_capped
+    printed: "(helper)"
+    label: "Line 26b times 30%, not more than $150"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_26c_raw, f5695.h_audit_max]}
+
+  - id: f5695.line26c
+    printed: "26c"
+    label: "Multiply line 26b by 30% (0.30). Enter the results. Do not enter more than $150"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.line26a, {const: true}]}
+          then: f5695.h_26c_capped
+        - guard: {op: test, eq: [f5695.line26a, {const: false}]}
+          then: f5695.h_zero
+    shown_when: f5695.line26a
+    note: "If 26a is No, the form says \"Stop. Go to line 27\", so the audit credit is zero."
+
+  - id: f5695.h_hp_ok
+    printed: "(helper)"
+    label: "Heat pump / biomass credit allowed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.h_secB_ok, {const: true}]}
+        - {op: test, eq: [f5695.qmid_hp, {const: true}]}
+
+  - id: f5695.h_29h_raw
+    printed: "(helper)"
+    label: "Line 29g multiplied by 30% (0.30)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5695.line29g, rate: {param: f5695.eehi_rate}}
+
+  - id: f5695.h_29h_capped
+    printed: "(helper)"
+    label: "Line 29g times 30%, not more than $2,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.h_29h_raw, f5695.h_heat_pump_max]}
+
+  - id: f5695.line29h
+    printed: "29h"
+    label: "Multiply line 29g by 30% (0.30). Enter the results. Do not enter more than $2,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f5695.h_hp_ok, {const: true}]}
+          then: f5695.h_29h_capped
+        - guard: {op: test, eq: [f5695.h_hp_ok, {const: false}]}
+          then: f5695.h_zero
+    refuses: [f5695.b_new_home]
+    shown_when: f5695.h_secB_ok
+
+  - id: f5695.h_separate_joint
+    printed: "(helper)"
+    label: "Joint return of spouses who owned and lived apart in separate main homes"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.separate_homes, {const: true}]}
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+
+  - id: f5695.line30
+    printed: "30"
+    label: "Add lines 28 and 29h"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line28, f5695.line29h]}
+    refuses: [f5695.business_use, f5695.joint_occupancy, f5695.h_separate_joint]
+    note: "Three Part II cases are not computed: a nonbusiness-use allocation (less than 80% nonbusiness use); joint-occupancy allocation of the credit limits; and a joint return with separate main homes, where line 30 combines two Forms 5695 with separate limits. Each causes a refusal here."
+
+  - id: f5695.line32
+    printed: "32"
+    label: "Energy efficient home improvement credit. Enter the smaller of line 30 or line 31. Also include this amount on Schedule 3 (Form 1040), line 5b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5695.line30, f5695.line31]}
+
+  - id: f5695.line32a
+    printed: "32a"
+    label: "If the special rule for joint occupants applies, check here and attach a statement"
+    type: Bool
+    expr: {op: copy, from: f5695.joint_occupancy}
+    note: "Joint occupancy causes a refusal at line 30, so on any return the tool completes this box is unchecked."
+
+  - id: f5695.line32b
+    printed: "32b"
+    label: "If you live in a condominium or cooperative and have a fractional share of the qualified energy efficiency improvements or residential energy property expenditures, check here"
+    type: Bool
+    expr: {op: copy, from: f5695.condo}
+```

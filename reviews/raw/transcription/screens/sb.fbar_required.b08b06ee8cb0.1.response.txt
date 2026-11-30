@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only foreign holdings are a cash-value whole-life insurance policy, a cash-value annuity, or directly held shares in a foreign mutual fund worth over $10,000 may truthfully answer NO, because the question speaks only of 'accounts outside the United States'."
+    irs_text: "i1040sb p. 2–3: \"A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund\"; p. 3: \"If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries ... on line 7b.\""
+    why: "Ordinary filers don't think of an insurance policy, annuity or fund shareholding as an 'account', so a filer who does have to file the FBAR could answer NO. The tool would then skip the FBAR and line 7b country disclosure that the refusal exists to send out."
+  - kind: "NARROW"
+    situation: "A filer with an account at a foreign branch of a U.S. bank may read 'accounts outside the United States' as foreign banks only and answer NO, even when the balance is over $10,000."
+    irs_text: "i1040sb p. 3: \"an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account.\""
+    why: "The question doesn't say that location, not the bank's nationality, decides whether an account is foreign. A filer could truthfully miss an account that triggers the FBAR."
+  - kind: "UNCLEAR"
+    situation: "On a joint return where each spouse separately holds foreign accounts under $10,000 but the two together exceed $10,000, 'your accounts ... together held more than $10,000' can be read as combining both spouses' accounts."
+    irs_text: "i1040sb p. 3: \"A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds $10,000 at any time during 2025.\""
+    why: "The threshold applies to each person's own accounts, so neither spouse may have to file. A couple reading 'your accounts together' as combining both spouses' accounts would answer YES, and the tool would refuse lines it could compute."
+```

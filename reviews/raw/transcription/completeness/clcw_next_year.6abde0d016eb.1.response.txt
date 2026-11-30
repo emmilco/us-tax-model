@@ -1,0 +1,17 @@
+```yaml
+claims:
+  - item: "clcw_next_year.line8"
+    sentences:
+      - quote: "If you excluded canceled debt from income in 2025, see Pub. 4681."
+        page: "i1040sd p. 10"
+    why_uncovered: "Excluding canceled debt from income (for example under insolvency or bankruptcy) reduces tax attributes, including the 2025 net capital loss and the capital loss carryovers. No encoded line, question or refusal asks whether canceled debt was excluded in 2025, and no HANDLED ELSEWHERE refusal covers excluded canceled debt or Form 982. Lines 8 and 13 are computed as if no attribute reduction applies. The same gap applies to the long-term carryover on line 13."
+    effect: "amount"
+  - item: "clcw_next_year.show"
+    sentences:
+      - quote: "However, if you and your spouse once filed a joint return and are now filing separate returns, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "p550 p. 103"
+      - quote: "If you and your spouse once filed a joint return and are filing separate returns for 2025, any capital loss carryover from the joint return can be deducted only on the return of the spouse who actually had the loss."
+        page: "i1040sd p. 10"
+    why_uncovered: "The encoding figures one combined carryover to 2026. The decedent questions handle only a spouse's death. Nothing asks which spouse actually had the loss, and nothing tells the filer that the carryover from a joint return belongs only to that spouse if separate returns are filed. No refusal covers allocating a joint-return carryover between spouses. The current-year carryover into 2025 on a separate return is likewise not checked for being the filer's own share of a prior joint loss."
+    effect: "eligibility"
+```

@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "For an American opportunity credit student, the program enters worksheet line 4 (expenses paid to the institution plus other course materials, minus lines 2a–2c, and -0- if zero or less), capped at $4,000. That matches 'Adjusted qualified education expenses... Don't enter more than $4,000' and the Table 1 definition of American opportunity credit expenses. Netting across academic periods is unsafe only when one period's adjustments exceed its own expenses, and the refusal names that case."
+  - key: "28"
+    status: MATCH
+    reason: "The program subtracts $2,000 from line 27 and enters -0- if the result is zero or less. This matches 'Subtract $2,000 from line 27. If zero or less, enter -0-.'"
+  - key: "29"
+    status: MATCH
+    reason: "The program multiplies line 28 by 25%. This matches 'Multiply line 28 by 25% (0.25).'"
+  - key: "30"
+    status: MATCH
+    reason: "If line 28 is zero, the program enters line 27; otherwise it enters line 29 plus $2,000. This matches 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29.' It is reported only for students who complete lines 27 to 30."
+  - key: "31"
+    status: MATCH
+    reason: "For an eligible student who is not an American opportunity credit student, the program enters worksheet line 4 using only expenses required to be paid to the institution. This matches the lifetime learning credit rule that books, supplies and equipment count 'only if required to be paid to the institution.' It also follows the form's 'go to line 31' routing and its rule against claiming both credits for the same student. The refusals name the two excluded cases: a student without an issued TIN, and adjustments in one period that exceed that period's expenses."
+```

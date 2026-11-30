@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 asks for \"Early distributions includible in income.\" The program adds the taxable amounts (net of rollovers) of code 1 and code S distributions, and its refusals exclude other cases, such as nonqualified Roth IRA distributions, disaster recovery distributions and modified endowment contracts."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 takes distributions on line 1 \"not subject to the additional tax.\" The program adds the uncapped exceptions to exceptions 05, 09, 19, 22 and 23 within limits consistent with i5329 and Pub. 590-B, and it refuses cases with more than one exception. The text does not say how spouses share the 05 limit on a joint return, so it does not contradict the per-person use of Schedule A line 4."
+  - key: "3"
+    status: MATCH
+    reason: "The form says \"Subtract line 2 from line 1.\" The added zero floor does not change the value, because each distribution's line 2 share is capped at its taxable amount."
+  - key: "4"
+    status: MATCH
+    reason: "The form says \"Enter 10% (0.10) of line 3,\" and the instructions require 25% \"instead of 10%\" on a SIMPLE IRA amount designated code S. The program applies those rates to the two parts of line 3 and refuses the case where a limited exception over its limit makes the code S share uncertain."
+  - key: "47"
+    status: MATCH
+    reason: "The instructions call for the excess of Form 8889 line 2 over line 12, plus \"any excess contributions your employer made.\" Line 2 less line 13 equals that first excess, because line 13 is the smaller of line 2 or line 12, and line 11 less line 8 is the employer excess, with line 10 at zero. Withdrawn excess contributions are refused."
+  - key: "48"
+    status: MATCH
+    reason: "The form says \"Add lines 46 and 47.\" The program enters line 47 alone, which is correct within its supported cases because earlier-year HSA excess, the source of line 46, is refused and named."
+  - key: "49"
+    status: MATCH
+    reason: "The form says \"Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026),\" which the program computes. Its zero branch when line 48 is zero gives the same result."
+```

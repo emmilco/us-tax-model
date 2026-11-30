@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "4a"
+    status: MATCH
+    reason: "The IRS line 4a instructions list interest, ordinary dividends (except Alaska Permanent Fund dividends), annuities, royalties, K-1, estate/trust and PTP income; the restatement counts only Form 1040 lines 2b and 3b. Royalties are refused on this line, and the form-wide unsupported gate refuses 'any other investment income ... beyond interest, dividends and securities sales', so the narrowing is covered within the supported cases."
+  - key: "2"
+    status: MATCH
+    reason: "IRS line 2 reads 'Disallowed investment interest expense from 2024 Form 4952, line 7'. The restatement enters the 2024 line 7 amount (or what a correct 2024 line 7 would show, combining both spouses' amounts on a joint return) when there is a carryforward, and zero otherwise. Allocation cases outside scope are refused."
+  - key: "8"
+    status: MATCH
+    reason: "IRS line 8 reads 'Enter the smaller of line 3 or line 6', which the restatement does when the form is used. When it isn't used, lines 1 and 2 are zero, so the smaller of lines 3 and 6 is zero anyway. The royalty, trade-or-business and Form 6198 placement rules in the line 8 instructions fall under the refusals."
+```

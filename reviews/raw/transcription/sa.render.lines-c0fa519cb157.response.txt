@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 asks for 'the total of your medical and dental expenses after you reduce these expenses by any payments received from insurance or other sources.' Form 7206 says premiums 'not deductible on Schedule 1 (Form 1040), line 17, can be included as medical expenses on Schedule A.' The restatement adds the unreimbursed expenses and Form 7206 line 3 minus line 14, so the business health insurance is reduced by the line 17 deduction as the instructions require. The program enters zero for expenses when costs were not more than 7.5% of income and no after-tax insurance was paid. That changes only the printed line 1, not line 4, which is zero either way ('only the part ... that exceeds 7.5%' of line 11b)."
+  - key: "4"
+    status: MATCH
+    reason: "The form says 'Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-.' The restatement subtracts line 3 from line 1 and floors the result at zero, which is the same computation."
+  - key: "17"
+    status: MATCH
+    reason: "The form says 'Add the amounts in the far right column for lines 4 through 16.' Those far-right lines are 4, 7, 10, 14, 15 and 16, which are the lines the restatement adds. Each refusal names what it excludes: income-limited and carried-over charitable gifts, items not on the supported list, and the SALT worksheet case for Forms 2555 and 4563 or excluded Puerto Rico income."
+```

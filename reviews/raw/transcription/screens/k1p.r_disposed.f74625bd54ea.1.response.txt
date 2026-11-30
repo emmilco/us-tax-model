@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner receives a non-liquidating cash or marketable-securities distribution that exceeds the partner's adjusted basis in the partnership interest but does not sell, trade, or give up any of the interest."
+    irs_text: "i1065sk1 p. 25: 'To the extent the cash and the FMV of the securities ... received exceed the adjusted basis of your partnership interest immediately before the distribution, the excess is treated as gain from the sale or exchange of your partnership interest.'"
+    why: "The question asks only whether the filer sold, traded, or gave up any share, so the filer can truthfully answer NO to a distribution that leaves the interest intact. The IRS text nevertheless treats the excess distribution as sale/exchange gain reportable on Form 8949, which the tool would ignore."

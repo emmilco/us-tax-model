@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The child was not a U.S. citizen but lived in a U.S. territory (for example a non-citizen national in American Samoa, or a non-citizen child living in Puerto Rico or Guam) when the adoption effort began."
+    source_text: "i8839 (2025) p. 3: \"A child is a foreign child if they weren't a citizen or resident of the United States (including U.S. territories) at the time the adoption effort began.\""
+    why: "The question and its help say only \"citizen or resident of the United States\" and \"lived in the United States\", with no mention of territories, so a truthful filer could answer No. The line needs Yes, because the text counts a territory resident as a U.S. child who can take the credit before the adoption is final."
+    bound: ""

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A sole proprietor with no employees in 2025 contributes on their own behalf, as a self-employed person, to a dependent care assistance program and figures the deductible part on Form 2441 for line 14."
+    irs_text: "i1040sc p. 7, Line 14: \"If you made contributions on your behalf as a self-employed person to a dependent care assistance program, complete Form 2441, Parts I and III, to figure your deductible contributions to that program.\""
+    why: "The instructions put a self-employed person's own dependent care contributions on line 14 without requiring any employee. The gate's help says \"You are not an employee of your own business,\" so this filer truthfully answers no, and line 14 is zeroed. The gated question's help (\"Not for yourself\") also excludes this amount."
+  - kind: "UNCLEAR"
+    situation: "A business with no workers during 2025 still pays in 2025 a final paycheck, accident and health or group-term life costs, or deductible plan contributions for people who were employees in an earlier year."
+    irs_text: "i1040sc p. 10, Line 26: \"Enter the total salaries and wages for the tax year\"; p. 8, Line 19: \"contributions you made for the benefit of your employees to a pension, profit-sharing, or annuity plan\""
+    why: "\"Did this business have employees in 2025\" can be read as asking whether anyone worked for the business in 2025, which gives a no. It can also be read as \"people it paid wages to\" in 2025, which gives a yes. A filer with only former employees could reasonably answer no and drop 2025 amounts on lines 14, 19 and 26."
+```

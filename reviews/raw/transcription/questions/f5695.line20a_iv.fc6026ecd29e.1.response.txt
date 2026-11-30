@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installs an exterior window that carries ordinary Energy Star certification but does not meet the Energy Star Most Efficient requirements, and enters its cost here."
+    source_text: "Question: 'exterior window or skylight that meets the Energy Star certification requirements'; i5695 (2025) p. 6, Line 20b: 'all other exterior windows and skylights that meet Energy Star most efficient certification requirements'"
+    why: "The instructions require windows and skylights to meet the Energy Star Most Efficient criteria. The question asks only for basic Energy Star certification, so a filer can report a window that does not qualify, and line 20c then includes its cost."
+    bound: ""

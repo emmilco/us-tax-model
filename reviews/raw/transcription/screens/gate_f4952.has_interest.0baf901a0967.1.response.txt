@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer has investment interest expense only through a Schedule K-1 from a partnership or S corporation, where the entity did the borrowing, so the filer can truthfully say they did not pay interest on money they borrowed."
+    irs_text: "f4952 p. 3, Line 1: \"Include investment interest expense reported to you on Schedule K-1 from a partnership or an S corporation.\""
+    why: "The question asks whether you or your spouse paid interest on money borrowed to buy investments, and the help does not mention K-1 amounts. A partner whose only investment interest passes through on a K-1 would answer no, and line 1 would be dropped."
+  - kind: "NARROW"
+    situation: "Investment interest accrued in 2025 but not yet paid, such as by an accrual-method filer or through an entity, is not paid interest, so a truthful filer could answer no."
+    irs_text: "f4952 p. 3, Line 1: \"Enter the investment interest expense paid or accrued during the tax year, regardless of when you incurred the indebtedness.\""
+    why: "The gate asks only whether interest was paid, while line 1 counts interest that was paid or accrued."
+  - kind: "UNCLEAR"
+    situation: "A filer who borrowed to fund a non-operated working interest in an oil or gas property, or who refinanced or traced loan proceeds into investment property, may not think of that loan as money borrowed to buy investments."
+    irs_text: "f4952 p. 3, Property held for investment: \"A working interest in an oil or gas property that you held directly or through an entity that didn't limit your liability is property held for investment, but only if you didn't materially participate in the activity.\""
+    why: "Most filers read 'investments' as securities like those in the margin-loan example, so they could reasonably answer no for an oil or gas working interest that the IRS treats as property held for investment."
+  - kind: "WIDE"
+    situation: "A filer who borrowed to buy tax-exempt bonds or a rental property may answer yes, though that interest is excluded from investment interest expense."
+    irs_text: "f4952 p. 3, Line 1: \"Interest expense related to tax-exempt interest income under section 265.\" and \"Interest expense that is properly allocable to a passive activity.\""
+    why: "The gate question does not exclude these loans, so the gated questions are asked even though every gated line is zero."
+```

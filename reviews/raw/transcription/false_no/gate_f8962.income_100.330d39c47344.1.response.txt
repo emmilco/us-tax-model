@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "other"
+    who: "A lawfully present noncitizen with household income below 100% of the federal poverty line, covered by a Marketplace plan, who was not eligible for Medicaid because of immigration status."
+    why_no: "They truthfully answer no to 'household income at least 100% of the federal poverty line' because line 5 is below 100; the gate then suppresses the alien-below question and treats the alien exception as zero."
+    line: "f8962.alien_from_income"
+    irs_text: "i8962 p. 9, Line 5: 'If the amount on line 5 is less than 100%, you can take the PTC if you meet the requirements under ... Alien lawfully present in the United States, later.' And p. 9: 'Certain aliens with household income below 100% of the federal poverty line are not eligible for Medicaid because of their immigration status.'"
+    severity: "high"
+    fix: "Gate the alien-below question on line 5 being less than 100 (income_100 = false), not on line 5 being at least 100; or invert the gate so the below-100 branch is reachable."

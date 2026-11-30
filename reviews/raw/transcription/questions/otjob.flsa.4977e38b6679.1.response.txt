@@ -1,0 +1,7 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer was non-exempt (FLSA-eligible) for part of 2025 and was paid section 7 overtime then, but this employer reclassified them as exempt later in the year (for example after a promotion to a salaried manager role)."
+    source_text: "i1040gi p. 106: \"Qualified overtime compensation means overtime compensation that is paid to you as required under section 7 of the Fair Labor Standards Act ... you must (among other requirements) be covered by and not exempt from the FLSA (an FLSA-eligible employee).\""
+    why: "The question \"Were you an FLSA-eligible employee of this employer\" gives no time frame, so the filer could read it as 'at any time in 2025' (yes) or as their current or year-end status (no). A 'no' sends line 1(b) to zero and drops overtime that was required under section 7 while the filer was eligible."
+    bound: ""

@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from transcribe import ROOT, manifest, excerpt_for, call_model  # noqa: E402
+from transcribe import ROOT, manifest, excerpt_for, call_model, scratch_prompt  # noqa: E402
 from taxyear import Y  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: the screens of New York lines; reviews/ny/<year>/screens/)
 import gates  # noqa: E402
@@ -46,7 +46,7 @@ import spend  # noqa: E402
 OUT = str(jurisdiction.ypath("reviews", Y, "screens"))
 # A New York screen review may share its screen (a federal scope question gating New York lines) with a federal
 # one, so its raw prompts and responses are kept apart.
-RAW = os.path.join(ROOT, ".transcription", *(["ny"] if jurisdiction.NY else []), "screens")
+RAW = os.path.join(ROOT, "reviews", "raw", "transcription", *(["ny"] if jurisdiction.NY else []), "screens")
 SYSTEM = jurisdiction.system("You review the questions a tax tool asks a filer against the IRS text the questions stand in "
                              "for. You have no tools and no other sources. Output only the YAML requested.")
 
@@ -305,7 +305,7 @@ def run_one(screen, gated, lines, mani, model, dry, from_response, k=None, subje
     prompt, used = prompt_for(screen, gated, lines, mani)
     os.makedirs(RAW, exist_ok=True)
     base = os.path.join(RAW, gates.safe_name(screen))
-    open(base + ".prompt.txt", "w", encoding="utf-8").write(prompt)
+    open(scratch_prompt(base), "w", encoding="utf-8").write(prompt)
     if dry:
         return {"screen": screen, "chars": len(prompt), "lines": len(gated["gates"] if gate else gated)}
     response = f"{base}.{subject[:12]}.{k}.response.txt" if k and subject else base + ".response.txt"

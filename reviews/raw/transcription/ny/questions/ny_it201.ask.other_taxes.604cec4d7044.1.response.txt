@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only other tax is a New York City tax, such as the City part of a lump-sum distribution tax, would truthfully answer yes, but line 45 covers only New York State other taxes."
+    source_text: "Question: \"Do you owe any other New York State or City tax on Form IT-201-ATT...\"; ny_it201i p. 13: \"Line 45: Net other New York State taxes ... Transfer the total amount from Form IT-201-ATT, line 30 Net other New York State taxes, to line 45.\""
+    why: "The cited line 45 is limited to State taxes. The question adds City taxes, which the text quoted here does not route to line 45, so City-only situations set the gate to true."
+    bound: ""
+```

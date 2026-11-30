@@ -1,0 +1,177 @@
+Jurisdiction: New York State. The forms, worksheets and instructions in this request are New York State
+personal income tax documents (Form IT-201 and its instructions, from the New York State Department of
+Taxation and Finance), not IRS documents. Wherever the request below says IRS, read it as the New York
+State tax department and its archived pages. An amount the New York text says to take from the federal
+return (for example "federal Form 1040, line 1z") is a line of another form; where the request lists
+that federal line, it is referenced by the id listed.
+
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ny_it201
+Title: Form IT-201 (2025), Resident Income Tax Return — New York State and New York City
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "59" (NonNegDollars): Choose — [helper "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" = false → helper "No sales or use tax owed"] [helper "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" = true → column (chart) (ny_it201.sut.chart)]
+    refusal: when ny_it201.gate.use_tax_abode is true, cannot complete Line 59 for a part-year abode. The chart amount prorated by months of a New York abode is not computed by this tool.
+    refusal: when ny_it201.gate.use_tax_st141 is true, cannot complete Form ST-141, Individual Purchaser's Periodic Report of Sales and Use Tax. An exact use tax calculation, an item of $1,000 or more, or business purchases are outside this tool (decision B3).
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ny_it201.ask.owes_use_tax "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" (Bool): Choose — [helper "Bought goods or services taxable in New York without paying New York sales tax on them, or paid tax at a lower rate than the rate where you lived in New York (for example online, by catalog, or out of state and brought into New York), other than purchases of a business registered for sales tax" = true → helper "Not every untaxed purchase was a vehicle or vessel taxed at the DMV"] [helper "Bought goods or services taxable in New York without paying New York sales tax on them, or paid tax at a lower rate than the rate where you lived in New York (for example online, by catalog, or out of state and brought into New York), other than purchases of a business registered for sales tax" = false → helper "No"]
+- ny_it201.zero_sut "No sales or use tax owed" (NonNegDollars): Enter $0 (ny.zero).
+- ny_it201.gate.use_tax_abode "Use tax owed with a New York abode for only part of the year (the chart amount is prorated by months)" (Bool): Choose — [helper "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" = true → helper "Was there a month of 2025 in which you maintained a permanent place of abode in New York State (for sales and use tax purposes) for no more than half the month?"] [helper "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" = false → helper "No"]
+- ny_it201.gate.use_tax_st141 "Use tax that must be calculated on Form ST-141" (Bool): helper "Owes New York sales or use tax on purchases (an untaxed purchase other than a vehicle or vessel taxed at the DMV)" = true and (helper "Do you (or, on a joint return, your spouse) owe use tax on an item or service costing $1,000 or more, or on purchases for a business not registered for sales tax, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?" = true or helper "The exact-amount wish (asked only after a No to the large or business purchase; otherwise no)" = true)
+- line (chart) "Sales and use tax chart, row 1" (a line of this form judged separately) (NonNegDollars): Enter $3 (ny.sut.b1.amount).
+- line (chart) "Sales and use tax chart, row 2" (a line of this form judged separately) (NonNegDollars): Enter $6 (ny.sut.b2.amount).
+- line (chart) "Sales and use tax chart, row 3" (a line of this form judged separately) (NonNegDollars): Enter $10 (ny.sut.b3.amount).
+- line (chart) "Sales and use tax chart, row 4" (a line of this form judged separately) (NonNegDollars): Enter $15 (ny.sut.b4.amount).
+- line (chart) "Sales and use tax chart, row 5" (a line of this form judged separately) (NonNegDollars): Enter $18 (ny.sut.b5.amount).
+- line (chart) "Sales and use tax chart, row 6" (a line of this form judged separately) (NonNegDollars): Enter $26 (ny.sut.b6.amount).
+- line (chart) "Sales and use tax chart, row 7" (a line of this form judged separately) (NonNegDollars): Enter $34 (ny.sut.b7.amount).
+- line (chart) "0.0175% (0.000175) of income" (a line of this form judged separately) (NonNegDollars): Multiply column (Note 1) by 175/1000000 (ny.sut.top_rate), rounded to the nearest multiple of $1 (half up).
+- line (chart) "$125" (a line of this form judged separately) (NonNegDollars): Enter $125 (ny.sut.cap).
+- line (chart) "0.0175% (0.000175) of income, or $125, whichever amount is smaller" (a line of this form judged separately) (NonNegDollars): Enter the smaller of column (chart) (ny_it201.sut.top_product) or column (chart) (ny_it201.sut.cap).
+- line (chart) "The sales and use tax chart amount for federal adjusted gross income (line 19; zero or a negative amount is in the first row)" (a line of this form judged separately) (NonNegDollars): Choose — [column (Note 1) ≥ $0 and column (Note 1) ≤ $15,000 (ny.sut.b1.upper) → column (chart) (ny_it201.sut.b1)] [column (Note 1) > $15,000 (ny.sut.b1.upper) and column (Note 1) ≤ $30,000 (ny.sut.b2.upper) → column (chart) (ny_it201.sut.b2)] [column (Note 1) > $30,000 (ny.sut.b2.upper) and column (Note 1) ≤ $50,000 (ny.sut.b3.upper) → column (chart) (ny_it201.sut.b3)] [column (Note 1) > $50,000 (ny.sut.b3.upper) and column (Note 1) ≤ $75,000 (ny.sut.b4.upper) → column (chart) (ny_it201.sut.b4)] [column (Note 1) > $75,000 (ny.sut.b4.upper) and column (Note 1) ≤ $100,000 (ny.sut.b5.upper) → column (chart) (ny_it201.sut.b5)] [column (Note 1) > $100,000 (ny.sut.b5.upper) and column (Note 1) ≤ $150,000 (ny.sut.b6.upper) → column (chart) (ny_it201.sut.b6)] [column (Note 1) > $150,000 (ny.sut.b6.upper) and column (Note 1) ≤ $200,000 (ny.sut.b7.upper) → column (chart) (ny_it201.sut.b7)] [column (Note 1) > $200,000 (ny.sut.b7.upper) → column (chart) (ny_it201.sut.top)]
+- ny_it201.ask.bought_untaxed "Bought goods or services taxable in New York without paying New York sales tax on them, or paid tax at a lower rate than the rate where you lived in New York (for example online, by catalog, or out of state and brought into New York), other than purchases of a business registered for sales tax" (Bool): Input — Do you (or, on a joint return, your spouse) owe New York sales or use tax on purchases made without paying New York tax, or taxed at a lower rate than the combined state and local rate where you lived in New York (for example online, by catalog, or out of state and brought into New York)? Do not count purchases of a business registered for sales tax, which go on the business's own sales tax return.
+- ny_it201.use_tax_not_dmv "Not every untaxed purchase was a vehicle or vessel taxed at the DMV" (Bool): helper "Every untaxed purchase was a vehicle or vessel taxed at the DMV (asked only after a Yes to an untaxed purchase; otherwise no)" = false
+- ny_it201.no "No" (Bool): Enter false (ny.false).
+- ny_it201.ask.abode_part_year "Was there a month of 2025 in which you maintained a permanent place of abode in New York State (for sales and use tax purposes) for no more than half the month?" (Bool): Input — Was there a month of 2025 in which you maintained a permanent place of abode in New York State (for sales and use tax purposes) for no more than half the month?
+- ny_it201.ask.use_tax_st141 "Do you (or, on a joint return, your spouse) owe use tax on an item or service costing $1,000 or more, or on purchases for a business not registered for sales tax, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?" (Bool): Input — Do you (or, on a joint return, your spouse) owe use tax on an item or service costing $1,000 or more, or on purchases for a business not registered for sales tax, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?
+- ny_it201.use_tax_exact_if_small "The exact-amount wish (asked only after a No to the large or business purchase; otherwise no)" (Bool): Choose — [helper "Do you (or, on a joint return, your spouse) owe use tax on an item or service costing $1,000 or more, or on purchases for a business not registered for sales tax, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?" = true → helper "No"] [helper "Do you (or, on a joint return, your spouse) owe use tax on an item or service costing $1,000 or more, or on purchases for a business not registered for sales tax, rental real estate or royalty activity, or do you want to calculate the exact amount (Form ST-141)?" = false → helper "Wants the use tax figured exactly (Form ST-141) rather than from the chart"]
+- ny_it201.use_tax_dmv_only_if_bought "Every untaxed purchase was a vehicle or vessel taxed at the DMV (asked only after a Yes to an untaxed purchase; otherwise no)" (Bool): Choose — [helper "Bought goods or services taxable in New York without paying New York sales tax on them, or paid tax at a lower rate than the rate where you lived in New York (for example online, by catalog, or out of state and brought into New York), other than purchases of a business registered for sales tax" = true → helper "Every such purchase was a motor vehicle, trailer, all-terrain vehicle, vessel or snowmobile whose tax is paid to the Department of Motor Vehicles"] [helper "Bought goods or services taxable in New York without paying New York sales tax on them, or paid tax at a lower rate than the rate where you lived in New York (for example online, by catalog, or out of state and brought into New York), other than purchases of a business registered for sales tax" = false → helper "No"]
+- ny_it201.ask.use_tax_exact "Wants the use tax figured exactly (Form ST-141) rather than from the chart" (Bool): Input — Do you want your use tax worked out exactly from your purchases instead of taken from New York's chart by income?
+- ny_it201.ask.use_tax_dmv_only "Every such purchase was a motor vehicle, trailer, all-terrain vehicle, vessel or snowmobile whose tax is paid to the Department of Motor Vehicles" (Bool): Input — Was every such purchase a motor vehicle, trailer, all-terrain vehicle, vessel or snowmobile whose sales or use tax is paid to the Department of Motor Vehicles when it is registered or titled?
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 9 of 41, in reading order =====
+Line 26: Pensions of New York State and local governments and the federal government
+Did you receive a pension or other distribution from a New York State or local government pension plan or federal government pension plan that was included in your federal adjusted gross income? • If No, go to line 27. • If Yes, enter the amount of any pension you received—or any distributions made to you from a pension plan that represents a return of contributions in a year prior to retirement—as an officer, employee, or beneficiary of an officer or employee of any of the following: – New York State, including State and City University of New York and New York State Education Department employees who belong to the Optional Retirement Program. Optional Retirement Program members may only subtract that portion attributable to employment with the State or City University of New York or the New York State Education Department. – Certain public authorities, including: • Metropolitan Transit Authority (MTA) Police 20-Year Retirement Program; • Manhattan and Bronx Surface Transit Operating Authority (MABSTOA); and • Long Island Railroad Company. – Local governments within the state. – The United States, its territories, possessions (or political subdivisions thereof), or any agency or instrumentality of the United States (including the military), or the District of Columbia.
+You may not subtract the following: • Pension payments or return of contributions that were attributable to your employment by an employer other than a New York public employer, such as a private university, and any portion attributable to contributions you made to a supplemental annuity plan which was funded through a salary reduction program. • Periodic distributions from government (IRC § 457) deferred compensation plans.
+However, these payments and distributions may qualify for the pension and annuity income exclusion described in the instructions for line 29.
+Nonemployee spouses You may include distributions you received from a New York State or local pension plan or from a federal government pension plan as a nonemployee spouse in accordance with a court-issued qualified domestic relations order (QDRO) that meets the criteria of IRC § 414(p)(1)(A) or in accordance with a domestic relations order (DRO) issued by a New York court.
+Line 28: Interest income on U.S. government bonds
+Did you include interest income from U.S. government bonds or other U.S. government obligations on lines 2, 6, or 11? • If No, go to line 29. • If Yes, enter the amount of interest income you earned from bonds or other obligations of the U.S. government.
+Dividends you received from a regulated investment company (mutual fund) that invests in obligations of the U.S. government and meet the 50% asset requirement each quarter qualify for this subtraction. The portion of the qualifying dividends that may be subtracted is based upon the portion of the taxable
+IT-201-I (2025)
+Page 9 of 41
+income received by the mutual fund that is derived from federal obligations.
+Contact the mutual fund for additional information on meeting the 50% asset requirement and calculating your allowable subtraction (if any).
+If you include an amount on line 28 from more than one line on Form IT-201, submit a schedule on a separate sheet showing the breakdown from each line.
+Do not list the same interest more than once on lines 28 and 31; see the instructions for Form IT-225, subtraction modification numbers S-121 and S-123.
+Line 29: Pension and annuity income exclusion
+Did you enter an amount of pension income or annuity income, or both (generally reported on line 9 or 10) that was not from a New York State or local government pension plan or federal government pension plan? • If No, go to line 30. • If Yes, and you were 59½ before January 1, 2025, enter the qualifying pension and annuity income included in your 2025 federal adjusted gross income, but not more than $20,000.
+If you became 59½ during 2025, enter only the amount you received after you became 59½, but not more than $20,000. If you received pension and annuity income and are married, or received pension and annuity income as a beneficiary, see Married taxpayers or Beneficiaries below.
+$20,000 limit: You may not take a pension and annuity income exclusion that exceeds $20,000, regardless of the source of the income.
+Qualifying pension and annuity income includes the following: • periodic payments for services you performed as an employee before you retired • periodic and lump-sum payments from an IRA, but not payments derived from contributions made after you retired • periodic distributions from government (IRC § 457) deferred compensation plans • periodic distributions from an annuity contract [IRC § 403(b)] purchased by an employer for an employee and the employer is a corporation, community chest, fund, foundation, or public school • periodic payments from an HR-10 (Keogh) plan, but not payments derived from contributions made after you retired • lump-sum payments from an HR-10 (Keogh) plan, but only if federal Form 4972 is not used. Do not include that part of your payment that was derived from contributions made after you retired • periodic distributions of benefits from a cafeteria plan (IRC § 125) or a qualified cash or deferred profit-sharing or stock bonus plan [IRC § 401(k)], but not distributions derived from contributions made after you retired
+Qualifying pension and annuity income does not include: • Distributions you received as a nonemployee spouse in accordance with a court-issued qualified domestic relations order (QDRO) that meets the criteria of IRC § 414(p)(1)(A) or in accordance with a domestic relations order (DRO) issued by a New York court. • Distributions you received as a result of an annuity contract purchased with your own funds from an insurance company or other financial institution. The payments are attributable to
+
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 18 of 41, in reading order =====
+Page 18 of 41 IT-201-I (2025)
+Line 57: Part-year Yonkers resident income tax surcharge
+If you were a resident of Yonkers for only part of 2025, complete Form IT-360.1, Change of City Resident Status. Enter the tax amount on line 57 and submit Form IT-360.1 with your return.
+Line 59: Sales or use tax
+Report your sales or use tax liability on this line.
+You owe sales or compensating use tax if you: • purchased an item or service subject to tax that is delivered to you in New York State without payment of New York State and local tax to the seller; or • purchased an item or service outside New York State that is subject to tax in New York State (and you were a resident of New York State at the time of purchase) with subsequent use in New York State.
+Note: You may be entitled to a credit for sales tax paid to another state. See the exact calculation method in the instructions for Form ST-141, Individual Purchaser’s Periodic Report of Sales and Use Tax.
+For sales and use tax purposes, a resident includes persons who have a permanent place of abode in the state. Accordingly, you may be a resident for sales tax purposes even though you may not be a resident for income tax purposes. For more information, see the instructions for Form ST-141.
+You may not use this line to report: • any sales and use tax on business purchases if the business is registered for sales and use tax purposes. You must report this tax on the business’s sales tax return.
+• any unpaid sales and use tax on motor vehicles, trailers, all-terrain vehicles, vessels, or snowmobiles. This tax is paid directly to the Department of Motor Vehicles (DMV). If you will not be registering or titling it at the DMV, you should remit the tax directly to the Tax Department using Form ST-130, Business Purchaser’s Report of Sales and Use Tax, or Form ST-141. An unpaid sales or use tax liability commonly occurs if you made purchases through the Internet, by catalog, from television shopping channels, or on an Indian reservation (except for purchases subject to Oneida Nation taxes), or if you purchased items or services subject to tax in another state and brought them back to New York for use here.
+Example 1: You purchased a computer over the Internet that was delivered to your house in Monroe County, New York, from an out-of-state company and did not pay sales tax to that company.
+Example 2: You purchased a book on a trip to New Hampshire that you brought back to your residence in Nassau County, New York, for use there.
+You may also owe an additional local tax if you use property or services in another locality in New York State, other than the locality to which you paid tax. You owe use tax to the second locality if you were a resident of that locality at the time of the purchase, and its rate of tax is higher than the rate of tax originally paid.
+Failure to pay sales or use tax may result in the imposition of penalty and interest. The Tax Department conducts routine audits based on information received from third parties, including the U.S. Customs Service and other states.
+Sales and use tax chart
+If your federal adjusted gross income (line 19) is: Enter on line 59: up to $15,000* ............................................. $ 3 $ 15,001 - $ 30,000.................................. 6 	 30,001 -	 50,000.................................. 10 	 50,001 -	 75,000.................................. 15 	  75,001 - 100,000.................................. 18 100,001 - 150,000.................................. 26 150,001 - 200,000.................................. 34 200,001 and greater.................................. 0.0175% (0.000175) 		of income, or 		$125, whichever amount is smaller *This may be any amount up to $15,000, including 0 or a negative amount.
+If you owe sales or use tax, you may report the amount you owe on your personal income tax return rather than filing Form ST-141.
+Using the sales and use tax chart above is an easy way to calculate your liability for all your purchases of items or services costing less than $1,000 each (excluding shipping and handling) that are not related to a business, rental real estate, or royalty activities.
+You must use Form ST-141 to calculate your sales and use tax liability to be reported on this return if any of the following apply: • You prefer to calculate the exact amount of sales and use tax due.
+You may use this chart for purchases of items or services costing less than $1,000 each (excluding shipping and handling).
+You may not use this chart for purchases related to a business, rental real estate, or royalty activities, regardless of the amount.
+If you maintained a permanent place of abode in New York State for sales and use tax purposes for only part of the year, multiply the tax amount from the chart by the number of months you maintained the permanent place of abode in New York State and divide the result by 12. (Count any period you maintained the abode for more than one-half of a month as one month.)
+• You owe sales or use tax on an item or service costing $1,000 or more (excluding shipping and handling). • You owe sales or use tax for purchases related to a business not registered for sales tax purposes, rental real estate, or royalty activities.
+Include the amount from Form ST-141, line 7, on Form IT-201, line 59. Do not submit Form ST-141 with your return.
+If the amount reported on line 59 is $1,700 or more, you must complete Form IT-135, Sales and Use Tax Report for Purchases of Items and Services Costing $25,000 or More, and submit it with your return.
+
+
+===== ny_it201i (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20) page 19 of 41, in reading order =====
+If you do not owe any sales or use tax, you must enter 0 on line 59. Do not leave line 59 blank.
+For additional information on when you may owe sales or use tax to New York, see Tax Bulletin, Use Tax for Individuals (including Estates and Trusts) (TB-ST-913). For more information on taxable and exempt goods and services, see Tax Bulletin, Quick Reference Guide for Taxable and Exempt Property and Services (TB-ST-740).
+Step 7: Add voluntary contributions
+Line 60
+Do you want to make any voluntary contributions to the funds listed on Form IT-227? • If No, go to line 61. • If Yes, complete Form IT-227 and enter the amount from Part 2, line 1. Submit Form IT-227 with your return.
+For a detailed description of the funds, see Voluntary contributions on our website (search: IT-227).
+Your total contributions will reduce your refund or increase your tax payment. You cannot change the amounts you give after you file your return, even if we later adjust your refund or amount owed.
+Step 8: Enter your payments and credits
+Line 63: Empire State child credit
+Do you have at least one qualifying child?
+(A qualifying child must be less than 17 years old on December 31st of the tax year.) • If No, you do not qualify for this credit. Continue with line 64. • If Yes, review the instructions for Form IT-213, Claim for Empire State Child Credit, to see if you qualify for this credit. If you qualify, complete Form IT-213, and transfer the amount from Form IT-213 to Form IT-201, line 63. Submit Form IT-213 with your return.
+For more information, see the instructions for Form IT-213.
+Line 64: New York State and New York City child and dependent care credits
+Would you qualify to claim the federal child and dependent care credit for 2025 (whether or not you actually claimed it)? • If No, you do not qualify for this credit. Continue with line 65. • If Yes, complete Form IT-216, Claim for Child and Dependent Care Credit, to determine your New York State child and dependent care credit.
+If you are a New York City resident and your federal adjusted gross income* is $30,000 or less, and you have a qualifying child under four years of age as of December 31, 2025, review the instructions for Form IT-216 to see if you qualify to claim the New York City child and dependent care credit.
+*For most taxpayers, federal adjusted gross income is the amount from Form IT-201, line 19. However, if on Form IT-201 you entered special condition code A6 (Build America Bond interest), your federal adjusted gross income is the line 19 amount minus any Build America Bond interest that was included in the line 19 amount.
+IT-201-I (2025)
+Page 19 of 41
+Transfer the amount from Form IT-216 to Form IT-201, line 64. Submit Form IT-216 with your return.
+For more information, see the instructions for Form IT-216.
+Line 65: New York State earned income credit (New York State EIC)
+Did you claim the federal earned income credit for 2025 on your federal income tax return, or could you have claimed it based on your federal adjusted gross income? • If No, you do not qualify for this credit. Continue with line 66. • If Yes, review the instructions for Form IT-215, Claim for Earned Income Credit, to see if you qualify for this credit. If you qualify, complete Form IT-215 and transfer the amount from Form IT-215 to Form IT-201, line 65. Submit Form IT-215 with your return.
+If you are a noncustodial parent and have paid child support through a support collection unit, you may be eligible for the noncustodial parent New York State earned income credit (noncustodial EIC). However, you cannot claim both the New York State EIC and the noncustodial EIC. Review the instructions for Form IT-209, Claim for Noncustodial Parent New York State Earned Income Credit, to see if you qualify for this credit. If you qualify, complete Form IT-209 to determine which credit offers the better tax benefit. If you are claiming the New York State EIC, transfer the New York State EIC from Form IT-209 to Form IT-201, line 65, and submit Form IT-209 with your return (do not submit Form IT-215). If you are claiming the noncustodial EIC, see line 66 instructions below.
+If the IRS is calculating your federal earned income tax credit, write EIC in the box to the left of the money column, and leave the money column blank on line 65. You must complete Form IT-201, lines 67 through 75, but do not complete lines 76 through 80.
+Complete Form IT-215, lines 1 through 9, and submit it with your return. The Tax Department will calculate your New York State earned income credit and the resulting refund or amount due.
+If you are due a refund, we will send you the refund along with an explanatory statement. If you owe tax, you will receive a bill that must be paid within 21 days, or by April 15, 2026, whichever is later.
+Line 66: Noncustodial parent New York State earned income credit (EIC)
+Did you make child support payments payable through a New York State Support Collection Unit? • If No, you do not qualify for this credit. Go to line 67. • If Yes, review the instructions for Form IT-209 to see if you qualify for this credit. If you qualify, complete Form IT-209 and transfer the credit amount to the appropriate line of Form IT-201. Submit Form IT-209 with your return.
+Line 67: Real property tax credit
+Review the instructions for Form IT-214, Claim for Real Property Tax Credit for Homeowners and Renters, to see if you qualify for this credit. If you qualify, complete Form IT-214 and transfer the amount from Form IT-214 to Form IT-201, line 67. Submit Form IT-214 with your return.
+Line 68: College tuition credit
+Did you or your spouse or any dependents pay college tuition expenses during 2025? • If No, you do not qualify for this credit. Go to line 69. • If Yes, and you did not claim the college tuition itemized deduction on Form IT-196, complete Form IT-272, Claim for
+

@@ -1,0 +1,37 @@
+```yaml
+claims:
+  - item: "s8812.line4"
+    sentences:
+      - quote: "Could you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”)"
+        page: "i1040gi p. 18"
+      - quote: "You can't claim any dependents."
+        page: "i1040gi p. 18"
+      - quote: "If your qualifying child was born and died in 2025 and you do not have an SSN for the child, attach a copy of the child’s birth certificate, death certificate, or hospital records. The document must show the child was born alive."
+        page: "i1040s8812 p. 1"
+    why_uncovered: "Line 4 cites the Step 1 qualifying-child question and the Step 3 citizenship, age and SSN questions. It cites nothing from Step 2, question 4, which bars every dependent, and so the CTC, when the filer can be claimed as a dependent by another taxpayer. No question or refusal covers this test. The rule requiring documents to be attached for a child who was born and died in 2025 without an SSN is also neither asked about nor refused."
+    effect: "eligibility"
+  - item: "s8812.line6"
+    sentences:
+      - quote: "Could you be claimed as a dependent on someone else’s 2025 tax return? (If the person who could claim you on their 2025 tax return is not required to file, and isn’t filing a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid, check “No.”)"
+        page: "i1040gi p. 19"
+      - quote: "Who wasn’t a qualifying child (see Step 1) of any taxpayer for 2025."
+        page: "i1040gi p. 19"
+      - quote: "Who had gross income of less than $5,200 in 2025."
+        page: "i1040gi p. 19"
+      - quote: "For whom you provided over half of the person’s support in 2025."
+        page: "i1040gi p. 19"
+      - quote: "Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn’t violate local law."
+        page: "i1040gi p. 19"
+      - quote: "If you are a U.S. citizen or U.S. national and your adopted child lived with you all year as a member of your household in 2025, that child meets condition (3), earlier, to be a qualifying person for the ODC."
+        page: "i1040s8812 p. 2"
+    why_uncovered: "Line 6 cites only the Step 3 and Step 5 TIN, citizenship and age questions. Several rules have no matching question or refusal: the Step 4 qualifying-relative tests (not the qualifying child of any taxpayer, gross income under $5,200, more than half support, member of household all year); the Step 4/5 rule that a filer who can be claimed as a dependent can't claim any dependents; and the adopted-child exception that treats an adopted noncitizen child as meeting the ODC citizenship condition."
+    effect: "eligibility"
+  - item: "s8812.line18a"
+    sentences:
+      - quote: "If you have net earnings from self-employment and you use either optional method to figure those net earnings, use the Earned Income Worksheet, later, to figure the amount to enter on line 18a; otherwise, all other taxpayers can use the Earned Income Chart, later, to figure the amount to enter on line 18a."
+        page: "i1040s8812 p. 3"
+      - quote: "Income excluded under a tax treaty is also excluded from the computation of earned income on line 18a."
+        page: "i1040s8812 p. 3"
+    why_uncovered: "Line 18a takes the EIC Step 5 / Worksheet B amount whenever the filer takes the EIC. No question or refusal routes a filer who uses the nonfarm optional method to the Earned Income Worksheet, as the chart's first row requires. Only farm optional-method lines are refused. Nothing asks about treaty-excluded income or refuses it so that it can be removed from earned income."
+    effect: "amount"
+```

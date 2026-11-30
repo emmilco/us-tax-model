@@ -1,0 +1,16 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who answered No to the government pension question gets a pension from an MTA plan other than the MTA Police 20-Year Retirement Program, would answer yes to the gated question, yet has no line 26 amount."
+    irs_text: "ny_it201i p. 9: \"Certain public authorities, including: • Metropolitan Transit Authority (MTA) Police 20-Year Retirement Program; • Manhattan and Bronx Surface Transit Operating Authority (MABSTOA); and • Long Island Railroad Company.\""
+    why: "The gated question names the MTA as a whole. The text lists only the MTA Police 20-Year Retirement Program by name, so the question can draw a yes where line 26 gets no amount. This is over-inclusive, not a dropped amount."
+  - kind: "WIDE"
+    situation: "A SUNY, CUNY or State Education Department Optional Retirement Program member gets a TIAA distribution that comes entirely from service with a private employer or from a salary-reduction supplemental annuity, and would answer yes."
+    irs_text: "ny_it201i p. 9: \"Optional Retirement Program members may only subtract that portion attributable to employment with the State or City University of New York or the New York State Education Department\" and \"You may not subtract ... Pension payments or return of contributions that were attributable to your employment by an employer other than a New York public employer, such as a private university\""
+    why: "The question asks about any ORP or TIAA money without the attribution limit, so it can be answered yes when no part of the distribution qualifies for line 26."
+  - kind: "WIDE"
+    situation: "A filer whose pension or IRA income is all from private sources answers No to the government pension question, so the computed condition holds and the follow-up is asked even though line 26 can have no amount."
+    irs_text: "ny_it201i p. 9: \"Did you receive a pension or other distribution from a New York State or local government pension plan or federal government pension plan ... If No, go to line 27.\""
+    why: "The follow-up is asked of every No answer as a safety net for public plans a filer may not see as government plans. That costs one question and drops no amount."
+```

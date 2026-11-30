@@ -1,0 +1,9 @@
+```yaml
+verdict: "TYPE"
+findings:
+  - kind: "TYPE"
+    situation: "A filer whose line 34 overpayment is $300, or who has no overpayment, could still enter $1,000, because the accepted answer has no upper limit."
+    source_text: "f1040 (2025) p.2: \"34 If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid\"; \"36 Amount of line 34 you want applied to your 2026 estimated tax\""
+    why: "Line 36 can only be a part of the line 34 overpayment, so its value is capped by line 34. NonNegDollars accepts any non-negative amount, so it allows entries above the overpayment."
+    bound: "0 to line 34 (and 0 when line 33 does not exceed line 24)"
+```

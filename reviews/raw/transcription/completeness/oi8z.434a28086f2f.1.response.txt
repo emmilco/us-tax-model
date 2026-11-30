@@ -1,0 +1,23 @@
+```yaml
+claims:
+  - item: "oi8z.injury"
+    sentences:
+      - quote: "If the emotional distress is due to a personal injury that isn’t due to a physical injury or sickness (for example, unlawful discrimination or injury to reputation), you must include the damages in your income, except for any damages you receive for medical care due to that emotional distress."
+        page: "p525 p. 32"
+      - quote: "If you receive damages under a written binding agreement, court decree, or mediation award that was in effect (or issued on or before) September 13, 1995, don’t include in income any of those damages received on account of personal injuries or sickness."
+        page: "p525 p. 32"
+      - quote: "Attorney fees and costs (including contingent fees) where the underlying recovery is included in gross income."
+        page: "p525 p. 32"
+    why_uncovered: "For taxable_damages, the only question is whether any part was paid on account of a physical injury or physical sickness. Three rules are left out. Medical-care damages for non-physical emotional distress are excluded, and nothing asks about them. Damages for personal (not only physical) injury are excluded when paid under a binding agreement, decree or award in effect on or before September 13, 1995, and nothing asks about that date. Attorney fees and costs, including contingent fees, are included in gross income, and nothing tells the filer to add them to the amount."
+    effect: "amount"
+  - item: "oi8z.amount"
+    sentences:
+      - quote: "Report on Schedule 1 (Form 1040), line 8z, the amount of benefits you received during the year that is more than the amount of the premiums you paid during the year."
+        page: "p525 p. 32"
+      - quote: "Report the FMV of the tour on Schedule 1 (Form 1040), line 8z, if you aren’t in the trade or business of organizing tours."
+        page: "p525 p. 33"
+      - quote: "If you sell an interest in an expected inheritance from a living person, include the entire amount you receive in gross income on Schedule 1 (Form 1040), line 8z."
+        page: "p525 pp. 33–34"
+    why_uncovered: "These are line 8z items with their own measurement rules. Credit card insurance benefits are reported net of premiums paid. A free tour is reported at fair market value. Proceeds from selling an expected inheritance are included in full, with no basis offset. None of these has its own kind, so each falls under 'other'. The amount question asks only for 'the amount of this item to include in income', with no netting or valuation rule, and the 'figured' refusal does not name them."
+    effect: "amount"
+```

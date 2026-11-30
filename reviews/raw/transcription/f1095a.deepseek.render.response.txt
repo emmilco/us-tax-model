@@ -1,0 +1,232 @@
+lines:
+  - key: "one"
+    status: MATCH
+    reason: "Restatement agrees with the IRS text: each policy has its own Form 1095-A, so one form entry counts as 1."
+  - key: "void"
+    status: MATCH
+    reason: "Restatement agrees with the IRS VOID/CORRECTED instructions: do not use a void form or a superseded original."
+  - key: "months"
+    status: MATCH
+    reason: "Restatement agrees with the IRS reference to 12 months of coverage."
+  - key: "uniform"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 line 10 full-year no-change conditions, including corrected SLCSP."
+  - key: "mo_a"
+    status: MATCH
+    reason: "Restatement agrees with the monthly enrollment premium amount, including the paid-by-due-date adjustment."
+  - key: "mo_b"
+    status: MATCH
+    reason: "Restatement agrees with the monthly applicable SLCSP premium rules, including correction and unpaid-premium zero."
+  - key: "c_total"
+    status: MATCH
+    reason: "Restatement agrees with Form 1095-A line 33, column C, annual advance payment of premium tax credit."
+  - key: "in_a_jan"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_feb"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_mar"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_apr"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_may"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_jun"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_jul"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_aug"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_sep"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_oct"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_nov"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_a_dec"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (a) enrollment premium rule."
+  - key: "in_b_jan"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_feb"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_mar"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_apr"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_may"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_jun"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_jul"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_aug"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_sep"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_oct"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_nov"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_b_dec"
+    status: MATCH
+    reason: "Restatement agrees with the Form 8962 monthly column (b) applicable SLCSP premium rule."
+  - key: "in_c_jan"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_feb"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_mar"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_apr"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_may"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_jun"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_jul"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_aug"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_sep"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_oct"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_nov"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "in_c_dec"
+    status: MATCH
+    reason: "Restatement agrees with the monthly advance payment of premium tax credit in column C; blank means zero."
+  - key: "a_jan"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the January amount."
+  - key: "a_feb"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the February amount."
+  - key: "a_mar"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the March amount."
+  - key: "a_apr"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the April amount."
+  - key: "a_may"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the May amount."
+  - key: "a_jun"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the June amount."
+  - key: "a_jul"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the July amount."
+  - key: "a_aug"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the August amount."
+  - key: "a_sep"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the September amount."
+  - key: "a_oct"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the October amount."
+  - key: "a_nov"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the November amount."
+  - key: "a_dec"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column A amount or the December amount."
+  - key: "b_jan"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the January amount."
+  - key: "b_feb"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the February amount."
+  - key: "b_mar"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the March amount."
+  - key: "b_apr"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the April amount."
+  - key: "b_may"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the May amount."
+  - key: "b_jun"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the June amount."
+  - key: "b_jul"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the July amount."
+  - key: "b_aug"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the August amount."
+  - key: "b_sep"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the September amount."
+  - key: "b_oct"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the October amount."
+  - key: "b_nov"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the November amount."
+  - key: "b_dec"
+    status: MATCH
+    reason: "Restatement correctly chooses the uniform monthly column B amount or the December amount."
+  - key: "yr_a_monthly"
+    status: MATCH
+    reason: "Restatement correctly adds the 12 monthly column A amounts."
+  - key: "yr_a_uniform"
+    status: MATCH
+    reason: "Restatement correctly multiplies the uniform monthly column A amount by 12."
+  - key: "line33a"
+    status: MATCH
+    reason: "Restatement agrees with Form 1095-A line 33, column A, as the annual total of the monthly column A amounts."
+  - key: "yr_b_monthly"
+    status: MATCH
+    reason: "Restatement correctly adds the 12 monthly column B amounts."
+  - key: "yr_b_uniform"
+    status: MATCH
+    reason: "Restatement correctly multiplies the uniform monthly column B amount by 12."
+  - key: "line33b"
+    status: MATCH
+    reason: "Restatement agrees with the annual applicable SLCSP premium used from line 33, column B, including correction."
+  - key: "yr_c_monthly"
+    status: MATCH
+    reason: "Restatement correctly adds the 12 monthly column C advance payment amounts."
+  - key: "line33c"
+    status: MATCH
+    reason: "Restatement agrees with Form 1095-A line 33, column C, the annual total advance payment amount."
+  - key: "b_counted"
+    status: MISMATCH
+    reason: "The IRS rule is monthly: if more than one Form 1095-A shows coverage in a particular month from the same state, enter column B from only one form. The 'covers every month this one does' test can leave both partially overlapping same-state forms counted, double-counting the overlapping months."
+  - key: "b_used"
+    status: MATCH
+    reason: "Restatement correctly counts this form if it is the only Form 1095-A or if b_counted is true under the one-form rule."

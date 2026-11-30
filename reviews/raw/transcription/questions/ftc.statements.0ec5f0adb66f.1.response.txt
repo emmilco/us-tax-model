@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose foreign income and tax were reported on a Schedule K-3 (Form 8865) from a foreign partnership would truthfully answer yes, because the question accepts any Schedule K-3."
+    source_text: "Question: \"a Schedule K-3, an estate's or trust's Schedule K-1, or a substitute for one of these forms\"; i1116 p. 1: \"Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements.\""
+    why: "The instructions list only the Schedule K-3 for Form 1065 and for Form 1120-S as qualified payee statements. The unqualified \"a Schedule K-3\" also takes in other Schedules K-3, such as Form 8865's, so the filer could make the no-Form-1116 election when it isn't available."
+    bound: ""
+```

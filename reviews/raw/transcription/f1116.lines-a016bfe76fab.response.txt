@@ -1,0 +1,22 @@
+```yaml
+lines:
+  - id: f1116.line10
+    printed: "10"
+    label: "Enter the sum of any carryover of foreign taxes (from Schedule B, line 3, column (xiv)) plus any carrybacks to the current tax year. If you enter an amount on line 10 and you don't need to attach Schedule B, check here (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: f1116sb.l3_xiv}
+    cite: "Form 1116 (2025), Part III, line 10; Instructions for Form 1116 (2025), Line 10; Instructions for Schedule B (Form 1116) (Rev. 12-2022), Line 3"
+    note: "Open: line 10 also takes 'any carrybacks to the current tax year'. Per the line 10 instructions, these come from excess foreign taxes of 2026, which can be carried back to 2025 only on an amended return. The closed input interface supplies no carryback amount. This line encodes only the Schedule B, line 3, column (xiv) carryover, which is the original-return case. Whether to check the line 10 box (an amount entered without Schedule B) is a display matter and is not encoded."
+  - id: f1116.line11
+    printed: "11"
+    label: "Add lines 9 and 10"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1116.line9, f1116.line10]}
+    cite: "Form 1116 (2025), Part III, line 11"
+  - id: f1116.line35
+    printed: "35"
+    label: "Subtract line 34 from line 33. This is your foreign tax credit. Enter here and on Schedule 3 (Form 1040), line 1; Form 1041, Schedule G, line 2a; or Form 990-T, Part III, line 1a"
+    type: Dollars
+    expr: {op: subtract, from: f1116.line33, take: f1116.line34}
+    cite: "Form 1116 (2025), Part IV, line 35"
+```

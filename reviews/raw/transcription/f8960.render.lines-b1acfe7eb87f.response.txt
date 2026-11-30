@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The Line 1 instructions say to enter taxable interest from \"Form 1040 or 1040-SR, line 2b\". The refusals exclude the line 7 adjustments to interest (such as self-charged interest), deduction recoveries, and the section 6013(g)/(h) election checkbox, all of which this slice does not support."
+  - key: "8"
+    status: MATCH
+    reason: "The form says \"Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7\". The restatement adds exactly these lines."
+  - key: "16"
+    status: MATCH
+    reason: "The form says \"Enter the smaller of line 12 or line 15\". When Form 8960 is not filed, MAGI is not over the threshold, so line 15 is 0 and the smaller amount is also 0. MAGI equals AGI only when there is no section 911 exclusion or CFC/PFIC holding (\"your MAGI is your AGI as reported on Form 1040\"), and the unsupported refusal excludes those cases."
+  - key: "17"
+    status: MATCH
+    reason: "The form says \"Multiply line 16 by 3.8% (0.038)\". 38/1000 equals 0.038."
+```

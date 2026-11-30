@@ -1,0 +1,160 @@
+```yaml
+lines:
+  - id: household.widowed_2025
+    printed: "(helper)"
+    label: "Spouse died during the year: you are considered married for the whole year for filing status purposes (Pub. 501, Spouse died during the year; i1040 Married Filing Jointly: Your spouse died in 2025 and you didn't remarry in 2025)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          any:
+            - {op: test, eq: [f1040.status, {const: "single"}]}
+            - {op: test, eq: [f1040.status, {const: "hoh"}]}
+            - op: test
+              all:
+                - {op: test, eq: [f1040.status, {const: "mfj"}]}
+                - {op: test, eq: [household.married, {const: false}]}
+        - {op: test, eq: [household.spouse_died_2025, {const: true}]}
+    note: "The spouse-died question is asked only for single or head of household, or for a joint return when not married at the end of 2025. The asking condition is tested first, so the line is false wherever the question is not asked. For a joint return with a spouse still married at year end, the death does not change the status. The married-filing-separately case is not covered by the supplied interface."
+  - id: household.h_no_tin_count
+    printed: "(helper)"
+    label: "Number of people on the return without an SSN or ITIN issued (or an ITIN applied for) on or before the due date of the 2025 return, including extensions"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        not: {op: test, eq: [person.tin_or_itin_applied, {const: true}]}
+    note: "Assumes the person collection holds you and, on a joint return, your spouse. Step 5 question 1 says to answer Yes if you are applying for an ITIN by the due date, so person.tin_or_itin_applied is used."
+  - id: household.all_tin
+    printed: "(helper)"
+    label: "Did you, and your spouse if filing a joint return, have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions)? (Answer Yes if you are applying for an ITIN on or before the return due date (including extensions).)"
+    type: Bool
+    expr:
+      op: test
+      eq: [household.h_no_tin_count, {const: 0, type: Count}]
+  - id: household.h_work_ssn_count
+    printed: "(helper)"
+    label: "Number of people on the return with a valid SSN (valid for employment and issued before the due date of the return, including extensions)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.work_ssn, {const: true}]}
+  - id: household.h_no_ssn_itin_count
+    printed: "(helper)"
+    label: "Number of people on the return with neither a valid SSN nor an SSN or ITIN issued on or before the due date of the return"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where:
+        op: test
+        not:
+          op: test
+          any:
+            - {op: test, eq: [person.work_ssn, {const: true}]}
+            - {op: test, eq: [person.tin, {const: true}]}
+  - id: household.ctc_ssn
+    printed: "(helper)"
+    label: "To claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ge: [household.h_work_ssn_count, {const: 1, type: Count}]}
+        - {op: test, eq: [household.h_no_ssn_itin_count, {const: 0, type: Count}]}
+    note: "Assumes the person collection holds you and, on a joint return only, your spouse. 'Issued' excludes an ITIN only applied for, so person.tin is used for the other spouse."
+  - id: household.h_hoh_test1_count
+    printed: "(helper)"
+    label: "Number of dependents meeting head of household Test 1 (a parent whose main home for all of 2025 you paid over half the cost of keeping up, claimable as your dependent other than under a multiple support agreement)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test1, {const: true}]}
+  - id: household.h_hoh_test2_count
+    printed: "(helper)"
+    label: "Number of persons meeting head of household Test 2 (a qualifying person who lived with you in your home for more than half of the year)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test2, {const: true}]}
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Check the Head of household box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1: You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent. Test 2: You paid over half the cost of keeping up a home in which you lived and in which a qualifying person also lived for more than half of the year."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - op: test
+          not:
+            op: test
+            any:
+              - op: test
+                all:
+                  - {op: test, eq: [household.unmarried, {const: true}]}
+                  - {op: test, ge: [household.h_hoh_test1_count, {const: 1, type: Count}]}
+              - op: test
+                all:
+                  - {op: test, eq: [household.unmarried, {const: true}]}
+                  - {op: test, eq: [household.home_cost, {const: true}]}
+                  - {op: test, ge: [household.h_hoh_test2_count, {const: 1, type: Count}]}
+    note: "Test 1 concerns the cost of the parent's home, which is not necessarily your own home. Its cost test is taken to be inside dependent.hoh_test1 (dependent.parent_home_paid). The cost-of-your-home question (household.home_cost) is applied to Test 2 only. The line is true when Head of household is claimed but these requirements fail."
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "If you were considered married for part of the year and lived in a community property state (Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin), special rules may apply in determining your income and expenses. See Pub. 555."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.married, {const: false}]}
+        - {op: test, eq: [household.cp_married, {const: true}]}
+    note: "The asking conditions of household.cp_married come first, so the line is false wherever that question is not asked. Read as the Pub. 501 caution: married for part of the year while living in a community property state, with the marriage ended by year end."
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "Filing status checked is not one the marital status rules allow (Single: unmarried or legally separated on December 31, 2025, or widowed before January 1, 2025; Married filing jointly: married at the end of 2025 or spouse died in 2025; Married filing separately: married at the end of 2025; Head of household: unmarried or considered unmarried; Qualifying surviving spouse: all five tests apply)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "single"}]}
+            - op: test
+              any:
+                - {op: test, eq: [household.married, {const: true}]}
+                - {op: test, eq: [household.widowed_2025, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, eq: [household.married, {const: false}]}
+            - {op: test, eq: [household.widowed_2025, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfs"}]}
+            - {op: test, eq: [household.married, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "hoh"}]}
+            - op: test
+              any:
+                - {op: test, eq: [household.unmarried, {const: false}]}
+                - {op: test, eq: [household.widowed_2025, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "qss"}]}
+            - {op: test, eq: [household.qss_eligible, {const: false}]}
+    note: "Married filing separately: Pub. 501 treats a person whose spouse died during the year as married for the whole year. The spouse-died question is not asked for that status, so only the year-end marriage answer is tested. A widowed filer with married = No who files separately would show a conflict; that case is open in the supplied interface. Married-but-living-apart counts as unmarried only for head of household, so household.married = Yes conflicts with Single. A spouse death in 2025 means considered married for the whole year, so it conflicts with Single and Head of household."
+```

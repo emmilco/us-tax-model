@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A sole proprietor makes contributions on their own behalf to a dependent care assistance program and has a deductible amount figured on Form 2441, but answers zero because the question says \"not for yourself.\""
+    source_text: "i1040sc (2025) p. 7, Line 14: \"If you made contributions on your behalf as a self-employed person to a dependent care assistance program, complete Form 2441, Parts I and III, to figure your deductible contributions to that program.\""
+    why: "The instructions put the deductible self-employed dependent care assistance contributions on line 14. Only self-employed contributions for group-term life insurance and accident and health plans are kept off line 14. The blanket \"not for yourself\" wording therefore leaves out an amount the line needs."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "An employer that claims the small employer health insurance premiums credit on Form 8941 reports its full contributions to employee health plans, so line 14 is not reduced by the credit."
+    source_text: "i1040sc (2025) p. 7, Line 14: \"You must reduce your line 14 deduction by the amount of any credit for small employer health insurance premiums determined on Form 8941.\""
+    why: "The question asks for gross \"Contributions to employee benefit programs\". Line 14 needs that amount after it is reduced by the Form 8941 credit, so line 28 and the section 179 business income figure come out too high."
+    bound: ""

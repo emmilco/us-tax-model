@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer receives a return-of-capital distribution with no Form 1099-DIV (for example a foreign company distribution or one paid on an account held in someone else's name) or receives no form at all, and answers zero because the help says to enter the amounts from 'your and your spouse's Forms 1099-DIV'."
+    source_text: "f1099div p. 5: 'Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain.'"
+    why: "The gate counts nondividend distributions 'with or without a Form 1099-DIV' and owned amounts paid in someone else's name. The help limits the amount to the filer's own Forms 1099-DIV, so a return of capital the filer actually received is left out of the line."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer is the nominee recipient on a Form 1099-DIV whose box 3 includes another owner's share, and enters the full box 3 amount as the help directs."
+    source_text: "f1099div p. 5, Nominees: 'If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV ... for each of the other owners to show their share'"
+    why: "The help says to combine the amounts on the filer's forms but does not say to subtract amounts belonging to other people. Another owner's return of capital would then be treated as reducing the filer's basis or as the filer's capital gain."
+    bound: ""
+```

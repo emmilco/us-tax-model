@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only qualified overtime was reported on Form 1099-NEC box 1 or Form 1099-MISC box 3 truthfully answers no, which sets line 21 to zero even though line 14b should carry that overtime."
+    source_text: "i1040gi p. 106: \"You may be able to claim a deduction for qualified overtime compensation paid to you in 2025 and that is reported on Form W-2, Form 1099-NEC, or Form 1099-MISC.\"; f1040s1a line 14b: \"Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3\""
+    why: "The question limits itself to overtime received \"as an employee\" and sends 1099 overtime to Schedule C. But this answer alone gates Part III and line 21, and a false answer forces line 21 to zero."
+    bound: ""
+  - kind: "NARROW"
+    situation: "On a joint return where only the spouse received qualified overtime, the filer truthfully answers no to \"Did you receive overtime pay,\" so Part III is skipped."
+    source_text: "i1040gi p. 106: \"Fill out Schedule 1-A, Part III, only if: • You (and/or your spouse if filing a joint return) received qualified overtime compensation in 2025\""
+    why: "The question asks only about \"you\" and does not mention the spouse. The gate is met when either spouse received qualified overtime."
+    bound: ""
+```

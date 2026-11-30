@@ -1,0 +1,65 @@
+```yaml
+lines:
+  - id: f8959.line1
+    printed: "1"
+    label: "Medicare wages and tips from Form W-2, box 5. If you have more than one Form W-2, enter the total of the amounts from box 5"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.medicare5}
+    refuses: [f8959.territory_w2]
+    note: "Per the instructions, line 1 includes the box 5 amounts of every Form W-2 and, on a joint return, the spouse's. This is read as the per-person total person.medicare5 summed over the person collection. On Form 499R-2/W-2PR, Medicare wages and tips are in box 22, not box 5, and the closed interface has no box 22 input. The line therefore refuses when f8959.territory_w2 is true. That question also covers W-2AS/CM/GU/VI, which do use box 5, so the refusal is broader than strictly necessary."
+  - id: f8959.line2
+    printed: "2"
+    label: "Unreported tips from Form 4137, line 6"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [scope.pay_no_w2]
+    note: "The closed interface supplies no Form 4137 line 6 amount. The tool computes only the case with no unreported tips, where the line is zero, and refuses when tips not reported on a W-2 are indicated (scope.pay_no_w2). The per-person screen person.se_screen item (9) also covers Form 4137. It cannot be used here as a return-level gate without an aggregate, so it is not listed."
+  - id: f8959.line3
+    printed: "3"
+    label: "Wages from Form 8919, line 6"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [scope.pay_no_w2]
+    note: "The closed interface supplies no Form 8919 line 6 amount. The tool computes only the case with no Form 8919 wages, where the line is zero, and refuses when wages not on a W-2 are indicated (scope.pay_no_w2)."
+  - id: f8959.line8
+    printed: "8"
+    label: "Self-employment income from Schedule SE (Form 1040), Part I, line 6. If you had a loss, enter -0-"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.se_line6}
+    note: "The instructions say to combine the amounts if there are multiple Schedules SE, so each person's Schedule SE line 6 is summed. person.se_line6 is declared NonNegDollars, so a loss contributes zero, as the form directs."
+  - id: f8959.h_rrta_count
+    printed: "(helper)"
+    label: "Number of people on the return with RRTA compensation or Form CT-2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.rrta, {const: true}]}
+  - id: f8959.h_rrta_any
+    printed: "(helper)"
+    label: "Anyone on the return has RRTA compensation or files Form CT-2"
+    type: Bool
+    expr: {op: test, gt: [f8959.h_rrta_count, {const: 0, type: Count}]}
+  - id: f8959.line14
+    printed: "14"
+    label: "Railroad retirement (RRTA) compensation and tips from Form(s) W-2, box 14 (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8959.h_rrta_any]
+    note: "The closed interface has no W-2 box 14 or Form CT-2 line 2 inputs, and RRTA compensation is screened per person by person.rrta. The tool computes only the case with no RRTA compensation, where the line is zero. It refuses through the return-level aggregate f8959.h_rrta_any."
+  - id: f8959.line23
+    printed: "23"
+    label: "Additional Medicare Tax withholding on railroad retirement (RRTA) compensation from Form W-2, box 14 (see instructions)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [f8959.h_rrta_any]
+    note: "The closed interface has no W-2 box 14 or Form CT-2 line 3 inputs. RRTA withholding arises only with RRTA compensation or a Form CT-2, which is screened by person.rrta. The tool computes only the zero case and refuses through f8959.h_rrta_any."
+  - id: f8959.line19
+    printed: "19"
+    label: "Medicare tax withheld from Form W-2, box 6. If you have more than one Form W-2, enter the total of the amounts from box 6"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.medicare6}
+    refuses: [f8959.territory_w2, s2.w2_marks]
+    note: "Line 19 is read as the total of box 6 over all Forms W-2 of both spouses, using the per-person total person.medicare6. The instructions also add uncollected Medicare tax from W-2 box 12 codes B and N, which have no input. The line refuses when s2.w2_marks is true, a question that covers codes B and N (and also others). On Form 499R-2/W-2PR, Medicare tax withheld is in box 23, which has no input, so the line also refuses on f8959.territory_w2."
+```

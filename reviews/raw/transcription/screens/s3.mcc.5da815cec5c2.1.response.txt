@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer has an unused mortgage interest credit carryforward from a prior year but no current mortgage credit certificate for this year's home loan, so they truthfully answer NO."
+    irs_text: "Form 8396 (2025) p. 1, line 6: 'Enter any 2024 credit carryforward from line 17 of your 2024 Form 8396.'"
+    why: "The question asks only whether the filer currently has an MCC for the home loan, so it misses a prior-year Form 8396 carryforward that still belongs on Schedule 3 line 6g."
+  - kind: "WIDE"
+    situation: "A filer has an MCC that was reissued after refinancing but does not meet the IRS reissuance conditions, and they answer YES because the help says a certificate issued again after a refinancing counts."
+    irs_text: "Form 8396 (2025) p. 2, Refinanced Mortgage: 'You can refinance your mortgage without losing this credit if your existing MCC is reissued and the reissued certificate meets all of the following conditions.'"
+    why: "The help treats a reissued certificate as counting without the required conditions, so it can make a filer answer YES even though no Form 8396 credit is allowed."

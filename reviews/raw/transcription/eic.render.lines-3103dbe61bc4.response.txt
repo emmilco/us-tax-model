@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "(Step 5, 1)"
+    status: MATCH
+    reason: "Step 5 line 1 says 'Enter the amount from Form 1040 or 1040-SR, line 1z'. The clergy and church-employee adjustments are excluded by the refusal. The refusal's gate (any Schedule 1 screening Yes) is broader than its label, but the value is correct in the cases the program computes."
+  - key: "(Step 5, 2)"
+    status: MATCH
+    reason: "Line 2 is 'the Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, unless you choose to include these amounts in earned income, in which case enter -0-'. The program gives each person zero when that person chose to count the payments, and otherwise that person's line 8s amount (W-2 box 1 plus line 1d). This allows the separate spouse choices the TIP permits."
+  - key: "(Step 5, 3)"
+    status: MATCH
+    reason: "'Subtract line 2 from line 1.'"
+  - key: "(Step 5, 4)"
+    status: MATCH
+    reason: "Line 4 is elected nontaxable combat pay. Any combat pay is refused, so zero is correct in every case the program computes."
+  - key: "(Step 5, 5)"
+    status: MATCH
+    reason: "'Add lines 3 and 4. This is your earned income.'"
+  - key: "4b"
+    status: MATCH
+    reason: "Worksheet B line 4b says 'Combine lines 1e, 2c, 3, and 4a'. The helper supplies line 1e (Schedule SE line 3 less line 13) or line 2c (Schedule C net profit or loss) for each person. Line 3, statutory employee income, is excluded by the refusal. Line 4a is the Step 5 earned income."
+  - key: "6 (eic.wsb_6)"
+    status: MATCH
+    reason: "Worksheet B line 6 says 'Enter your total earned income from Part 4, line 4b'. The line is reported only when the credit is reached, so line 4b is positive and the zero floor never changes the value."
+  - key: "1"
+    status: MATCH
+    reason: "Worksheet A line 1 says 'Enter your earned income from Step 5' for filers not using Worksheet B. For Worksheet B filers the program feeds in line 6, which follows the parallel Worksheet B lines 6–11 path. Question 2 turns on Schedule C, and the other Yes causes for question 2 are refused."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 says to look up line 1 in the EIC Table, which begins at $1, using the column for filing status and the number of qualifying children with valid SSNs. Zero is entered below the table's first row."
+  - key: "3"
+    status: MATCH
+    reason: "'Enter the amount from Form 1040 or 1040-SR, line 11b.' It is reached only when line 2 is not zero, matching the STOP rule."
+  - key: "4"
+    status: MATCH
+    reason: "'Are the amounts on lines 3 and 1 the same?'"
+  - key: "5"
+    status: MATCH
+    reason: "This is the EIC Table credit for line 3 by number of qualifying children with valid SSNs. It is completed only when line 4 is No and line 3 is not below $10,620/$23,350 ($17,730/$30,470 MFJ), as the line 5 question requires."
+  - key: "6 (eic.line6)"
+    status: MATCH
+    reason: "If line 4 is Yes, line 6 is line 2. If line 4 is No and line 3 is below the line 5 threshold, line 6 is line 2. Otherwise line 6 is 'the smaller amount' of lines 5 and 2."
+```

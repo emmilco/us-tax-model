@@ -1,0 +1,22 @@
+lines:
+  - key: "3"
+    status: MATCH
+    reason: "Schedule C line 31 instructions say to 'Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3'. Summing each business's line 31 result (losses only when all investment is at risk) matches this. The excess business loss case is refused and pointed to Form 461."
+  - key: "8k"
+    status: MATCH
+    reason: "The instructions say 'Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.' The restatement enters that income, asked only when options were exercised, and zero otherwise."
+  - key: "8v"
+    status: MATCH
+    reason: "The line 8v instructions cover ordinary income from digital assets 'that isn't reported elsewhere on your return (for example ... forks, staking, or mining ...)' and say 'Don't report a gift or inheritance.' Receiving such assets requires a Yes to the Form 1040 digital asset question, so gating on that answer is sound."
+  - key: "8c"
+    status: MATCH
+    reason: "The instructions say 'Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C ... part or all ... may be nontaxable.' Pub. 525 puts nonbusiness canceled debt on line 8c. The restatement enters canceled nonbusiness debt and refuses the exception, exclusion, business, foreclosure, deductible-interest, nonrecourse and joint-debt cases."
+  - key: "8a"
+    status: MISMATCH
+    reason: "The restatement enters the full unused NOL carried into 2025 as a negative amount and refuses only pre-2018 losses. For losses from 2018 on, Form 172 says the deduction 'cannot exceed the sum of ... (2) the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs, or Qualified Business Income (QBI), or section 250 deductions'. The 80% limit is neither applied nor refused."
+  - key: "5"
+    status: MATCH
+    reason: "Schedule E line 41 says 'Enter the result here and on Schedule 1 (Form 1040), line 5'. The restatement takes Schedule E line 41 when there is rental or royalty activity and zero otherwise."
+  - key: "10"
+    status: MISMATCH
+    reason: "The form says 'Combine lines 1 through 7 and 9.' The helper's label says it covers lines 1 through 4, 6, 7 and 9, but it adds only lines 1, 2a, 3, 7 and 9. It omits line 4 (other gains or losses) and line 6 (farm income), and no refusal names those exclusions."

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer rents land with improvements, such as Charlie's $300,000 land plus $100,000 of improvements (25% depreciable), so line 1b is not 'land', the computed condition rental.is_land is false, and the gated question is never asked."
+    irs_text: "p925 (2025) p. 16: \"The unadjusted basis of the improvements ($100,000) equals 25% of the unadjusted basis of all property ($400,000) used in the rental activity. Charlie's net passive income from the activity ... is treated as nonpassive income.\""
+    why: "As specified, the gated line is asked only when is_land is true, and in that branch the Choose always yields false. When is_land is false (property has buildings), the line is forced to false unasked. So the less-than-30% test is never asked in the one case that needs it, the case the IRS example shows."
+  - kind: "SOURCE"
+    situation: "The cited text's condition is 'less than 30% of the unadjusted basis of the property is subject to depreciation', but the gate's condition is 'land only (line 1b = land)'."
+    irs_text: "p925 (2025) p. 16: \"less than 30% of the unadjusted basis of the property is subject to depreciation\""
+    why: "Land only (0% depreciable) is a subset of the cited condition, not the condition itself. The gate should be 'less than 30% depreciable' or simply always ask when the property is not land only, not 'land only'."
+  - kind: "UNCLEAR"
+    situation: "A filer who got the property by gift or inheritance, or exchanged into it, is asked about 'what it cost (before depreciation)', while the rule turns on unadjusted basis, which for such property is not the price paid."
+    irs_text: "p925 (2025) p. 16: \"less than 30% of the unadjusted basis of the property is subject to depreciation\""
+    why: "'What it cost' can reasonably be read as the purchase price only. A filer with carryover, stepped-up or substituted basis might compute the split differently or think the question doesn't apply."
+```

@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Two cases are left out: a filer filing Form 8606 for the first time rolled the after-tax (nontaxable) portion of a qualified plan into a traditional IRA, or a filer's basis changed because of a return of excess contributions or a divorce-related IRA transfer."
+    source_text: "i8606 p. 9, Line 2: \"However, you may need to enter an amount that is more than -0- (even if this is the first year you are required to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the following... You rolled over any nontaxable portion of your qualified retirement plan to a traditional IRA that wasn't previously reported on Form 8606, line 2. Include the nontaxable portion on line 2.\""
+    why: "The question tells the filer to enter zero in the first year, or the unadjusted chart amount otherwise. A truthful answer therefore leaves out these required increases or decreases to line 2."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer made nondeductible contributions in earlier years and was required to file Form 8606 then, but never did, and is filing it now for the first time."
+    source_text: "i8606 p. 9, Line 2: \"Generally, if this is the first year you are required to file Form 8606, enter -0-.\""
+    why: "The question says \"zero if this is the first year you file Form 8606.\" That wording leads this filer to enter zero, even though they have basis from prior required-but-unfiled years. The instructions give zero only in the first year the form is required."
+    bound: ""
+```

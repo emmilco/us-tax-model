@@ -1,0 +1,162 @@
+```yaml
+lines:
+  - key: "(line 47)"
+    status: MATCH
+    reason: "The schedule is keyed to \"If line 47 is:\". Taking line 47 as an input from the calling line matches."
+  - key: "(band 1) (single.b1.excess)"
+    status: MATCH
+    reason: "For $0 to $12,000 the tax is \"3.078% of line 47\". The excess over $0 is line 47 itself."
+  - key: "(band 1) (single.b1.product)"
+    status: UNCLEAR
+    reason: "The 3.078% rate matches. The text gives no rounding rule (\"3.078% of line 47\"), so rounding to the nearest dollar cannot be confirmed."
+  - key: "(band 1) (single.b1.base)"
+    status: MATCH
+    reason: "The first single bracket prints no base amount before \"3.078% of line 47\". A base of $0 matches."
+  - key: "The tax is (single.b1.tax)"
+    status: MATCH
+    reason: "Base plus product gives the first-bracket tax, which is 3.078% of line 47."
+  - key: "(band 2) (single.b2.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over $12,000\"."
+  - key: "(band 2) (single.b2.product)"
+    status: UNCLEAR
+    reason: "The 3.762% rate matches. The text states no rounding of the product."
+  - key: "(band 2) (single.b2.base)"
+    status: MATCH
+    reason: "The text says \"$369 plus 3.762%\"."
+  - key: "The tax is (single.b2.tax)"
+    status: MATCH
+    reason: "The text says \"$369 plus 3.762% of the excess over $12,000\"."
+  - key: "(band 3) (single.b3.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 25,000\"."
+  - key: "(band 3) (single.b3.product)"
+    status: UNCLEAR
+    reason: "The 3.819% rate matches. The text states no rounding of the product."
+  - key: "(band 3) (single.b3.base)"
+    status: MATCH
+    reason: "The text says \"858 plus 3.819%\"."
+  - key: "The tax is (single.b3.tax)"
+    status: MATCH
+    reason: "The text says \"858 plus 3.819% of the excess over 25,000\"."
+  - key: "(band 4) (single.b4.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 50,000\"."
+  - key: "(band 4) (single.b4.product)"
+    status: UNCLEAR
+    reason: "The 3.876% rate matches. The text states no rounding of the product."
+  - key: "(band 4) (single.b4.base)"
+    status: MATCH
+    reason: "The text says \"1,813 plus 3.876%\"."
+  - key: "The tax is (single.b4.tax)"
+    status: MATCH
+    reason: "The text says \"1,813 plus 3.876% of the excess over 50,000\"."
+  - key: "The tax is (single.result)"
+    status: MATCH
+    reason: "The bracket bounds follow \"over / but not over\": $0–12,000, 12,000–25,000, 25,000–50,000, and over 50,000. The selection matches."
+  - key: "(band 1) (mfj.b1.excess)"
+    status: MATCH
+    reason: "For $0 to $21,600 the tax is \"3.078% of line 47\"."
+  - key: "(band 1) (mfj.b1.product)"
+    status: UNCLEAR
+    reason: "The 3.078% rate matches. The text states no rounding of the product."
+  - key: "(band 1) (mfj.b1.base)"
+    status: MATCH
+    reason: "No base amount is printed for the first married-filing-jointly bracket. A base of $0 matches."
+  - key: "The tax is (mfj.b1.tax)"
+    status: MATCH
+    reason: "Base plus product gives 3.078% of line 47."
+  - key: "(band 2) (mfj.b2.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over $21,600\"."
+  - key: "(band 2) (mfj.b2.product)"
+    status: UNCLEAR
+    reason: "The 3.762% rate matches. The text states no rounding of the product."
+  - key: "(band 2) (mfj.b2.base)"
+    status: MATCH
+    reason: "The text says \"$665 plus 3.762%\"."
+  - key: "The tax is (mfj.b2.tax)"
+    status: MATCH
+    reason: "The text says \"$665 plus 3.762% of the excess over $21,600\"."
+  - key: "(band 3) (mfj.b3.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 45,000\"."
+  - key: "(band 3) (mfj.b3.product)"
+    status: UNCLEAR
+    reason: "The 3.819% rate matches. The text states no rounding of the product."
+  - key: "(band 3) (mfj.b3.base)"
+    status: MATCH
+    reason: "The text says \"1,545 plus 3.819%\"."
+  - key: "The tax is (mfj.b3.tax)"
+    status: MATCH
+    reason: "The text says \"1,545 plus 3.819% of the excess over 45,000\"."
+  - key: "(band 4) (mfj.b4.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 90,000\"."
+  - key: "(band 4) (mfj.b4.product)"
+    status: UNCLEAR
+    reason: "The 3.876% rate matches. The text states no rounding of the product."
+  - key: "(band 4) (mfj.b4.base)"
+    status: MATCH
+    reason: "The text says \"3,264 plus 3.876%\"."
+  - key: "The tax is (mfj.b4.tax)"
+    status: MATCH
+    reason: "The text says \"3,264 plus 3.876% of the excess over 90,000\"."
+  - key: "The tax is (mfj.result)"
+    status: MATCH
+    reason: "The bracket bounds are $0–21,600, 21,600–45,000, 45,000–90,000, and over 90,000, using \"over / but not over\". The selection matches."
+  - key: "(band 1) (hoh.b1.excess)"
+    status: MATCH
+    reason: "For $0 to $14,400 the tax is \"3.078% of line 47\"."
+  - key: "(band 1) (hoh.b1.product)"
+    status: UNCLEAR
+    reason: "The 3.078% rate matches. The text states no rounding of the product."
+  - key: "(band 1) (hoh.b1.base)"
+    status: MATCH
+    reason: "No base amount is printed for the first head-of-household bracket. A base of $0 matches."
+  - key: "The tax is (hoh.b1.tax)"
+    status: MATCH
+    reason: "Base plus product gives 3.078% of line 47."
+  - key: "(band 2) (hoh.b2.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over $14,400\"."
+  - key: "(band 2) (hoh.b2.product)"
+    status: UNCLEAR
+    reason: "The 3.762% rate matches. The text states no rounding of the product."
+  - key: "(band 2) (hoh.b2.base)"
+    status: MATCH
+    reason: "The text says \"$443 plus 3.762%\"."
+  - key: "The tax is (hoh.b2.tax)"
+    status: MATCH
+    reason: "The text says \"$443 plus 3.762% of the excess over $14,400\"."
+  - key: "(band 3) (hoh.b3.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 30,000\"."
+  - key: "(band 3) (hoh.b3.product)"
+    status: UNCLEAR
+    reason: "The 3.819% rate matches. The text states no rounding of the product."
+  - key: "(band 3) (hoh.b3.base)"
+    status: MATCH
+    reason: "The text says \"1,030 plus 3.819%\"."
+  - key: "The tax is (hoh.b3.tax)"
+    status: MATCH
+    reason: "The text says \"1,030 plus 3.819% of the excess over 30,000\"."
+  - key: "(band 4) (hoh.b4.excess)"
+    status: MATCH
+    reason: "The text says \"of the excess over 60,000\"."
+  - key: "(band 4) (hoh.b4.product)"
+    status: UNCLEAR
+    reason: "The 3.876% rate matches. The text states no rounding of the product."
+  - key: "(band 4) (hoh.b4.base)"
+    status: MATCH
+    reason: "The text says \"2,176 plus 3.876%\"."
+  - key: "The tax is (hoh.b4.tax)"
+    status: MATCH
+    reason: "The text says \"2,176 plus 3.876% of the excess over 60,000\"."
+  - key: "The tax is (hoh.result)"
+    status: MATCH
+    reason: "The bracket bounds are $0–14,400, 14,400–30,000, 30,000–60,000, and over 60,000, using \"over / but not over\". The selection matches."
+  - key: "The tax is (tax)"
+    status: MATCH
+    reason: "The schedules are headed \"Married filing jointly and qualifying surviving spouse—filing status ② and ⑤\", \"Single and married filing separately—filing status ① and ③\" and \"Head of household—filing status ④\". The status mapping matches."
+```

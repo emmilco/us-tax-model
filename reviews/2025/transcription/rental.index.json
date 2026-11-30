@@ -19,7 +19,7 @@
    "key": "rental.reported",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040se p. 5, Line 2, \"do not report the rental income and do not deduct any rental expenses\". The reply reads rental.personal_any as a separate operand where the project folds it into the personal-day count; executable triage .transcription/triage/2025/rental.json: 2666 of 2666 comparisons agree. Project stands.",
+   "ruling": "Ruling: representation; i1040se p. 5, Line 2, \"do not report the rental income and do not deduct any rental expenses\". The reply reads rental.personal_any as a separate operand where the project folds it into the personal-day count; executable triage reviews/raw/transcription/triage/2025/rental.json: 2666 of 2666 comparisons agree. Project stands.",
    "subject_key": "85eacb1289e62acc277bc0218733e5413f868bb18cac905e03b932443bd01dd8"
   },
   {
@@ -101,98 +101,98 @@
    "key": "5",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 31, Line 2d, advertising taken whole. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2647 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 31, Line 2d, advertising taken whole. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2647 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "230b7f3aa521a2ba6991506e9ab9c0014991828a5f4b9a4abfa755ffbbd4d51f"
   },
   {
    "key": "7",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "4bbe377659d7572cf388629c6f87d8551f0381c024a9fbfb47d82522e5621d6b"
   },
   {
    "key": "8",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 31, Line 2d, commissions taken whole. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2647 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 31, Line 2d, commissions taken whole. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2647 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "b0cf0d3de0d7f8db1b35d1fe7923d8ca9893bb59144f024e15699badb552e3ff"
   },
   {
    "key": "9",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8.personal_use_not_home $1,428.57 vs $1,428.60); the rest are partial records the reply hides behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2578 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
+   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8.personal_use_not_home $1,428.57 vs $1,428.60); the rest are partial records the reply hides behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2578 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
    "subject_key": "3698fed1f06f0ccbba5832fd9e2f67ac87bd619d56111cbfd687e6a11a13b36f"
   },
   {
    "key": "10",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; amb.2025.rental_direct_expenses (chosen: advertising and commissions taken whole, every other line divided; p527 p. 31, Worksheet 5-1 Line 2d, and p. 25, Dividing Expenses). The reply takes this line whole on a unit with personal use; the project divides it by rental days over days of use (mrental.rental.shared_costs_divided: $760.00 divided vs $800.00 whole). The rest are partial records the reply hides (executable triage .transcription/triage/2025/rental.json: 2626 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
+   "ruling": "Ruling: model error; amb.2025.rental_direct_expenses (chosen: advertising and commissions taken whole, every other line divided; p527 p. 31, Worksheet 5-1 Line 2d, and p. 25, Dividing Expenses). The reply takes this line whole on a unit with personal use; the project divides it by rental days over days of use (mrental.rental.shared_costs_divided: $760.00 divided vs $800.00 whole). The rest are partial records the reply hides (executable triage reviews/raw/transcription/triage/2025/rental.json: 2626 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
    "subject_key": "aa586a22e0a31554e6d68e9156b22b357f4b779abccd096b65318f20738806bf"
   },
   {
    "key": "11",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; amb.2025.rental_direct_expenses (chosen: advertising and commissions taken whole, every other line divided; p527 p. 31, Worksheet 5-1 Line 2d, and p. 25, Dividing Expenses). The reply takes this line whole on a unit with personal use; the project divides it by rental days over days of use (rj.rental.rental_only_costs_whole_with_personal_use: $720.00 divided vs $800.00 whole). The rest are partial records the reply hides (executable triage .transcription/triage/2025/rental.json: 2626 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
+   "ruling": "Ruling: model error; amb.2025.rental_direct_expenses (chosen: advertising and commissions taken whole, every other line divided; p527 p. 31, Worksheet 5-1 Line 2d, and p. 25, Dividing Expenses). The reply takes this line whole on a unit with personal use; the project divides it by rental days over days of use (rj.rental.rental_only_costs_whole_with_personal_use: $720.00 divided vs $800.00 whole). The rest are partial records the reply hides (executable triage reviews/raw/transcription/triage/2025/rental.json: 2626 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
    "subject_key": "bd9d265fe17f1549c2706a7299aec379da860a9d91100564a3e3fd9c356835c8"
   },
   {
    "key": "12",
    "record": "efd48cc92f3e8ac89c7c9bf9fe2e56e85c75f1586da8a8932994bdc92bfe3407",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040se p. 7, Line 12. On completed returns the only differences are a partial record where the reply reads rental.part_home ungated (candidate-unknown) and one where the project waits on the unanswered tick rental.has_mortgage; no completed value differs (executable triage .transcription/triage/2025/rental.json: 2582 of 2666 agree). Project stands.",
+   "ruling": "Ruling: representation; i1040se p. 7, Line 12. On completed returns the only differences are a partial record where the reply reads rental.part_home ungated (candidate-unknown) and one where the project waits on the unanswered tick rental.has_mortgage; no completed value differs (executable triage reviews/raw/transcription/triage/2025/rental.json: 2582 of 2666 agree). Project stands.",
    "subject_key": "4586f5fc628cbf88aaef12aeabd603024e25fc2e9d387fc4ff619b3b9fe39c71"
   },
   {
    "key": "13",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "f601fe4874cfa668630554ee47dccc8f8a7f8dfb0482414701550a187db9f1f7"
   },
   {
    "key": "14",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "6b45d31a3ce6d04813effc58da7cec644af8cf3e3a38c759b70828d349aa95ba"
   },
   {
    "key": "15",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
+   "ruling": "Ruling: representation; p527 p. 25, Dividing Expenses. The reply re-derives the reported (not excluded) test and the personal-use branch inside the line, where the project zeros an excluded property's lines at line 21 (rental.excluded) and gates the amount on its tick; on completed returns the only differences are partial records where the reply hides the line behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2579 of 2666 agree; completed: 3 project-unknown partials). No completed return's value differs. Project stands.",
    "subject_key": "dcc2b30d1489d071bd8f487fbd855760407076abe70020d8cd16619e6319e2c1"
   },
   {
    "key": "16",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8 $2,857.14 vs $2,857.20, x1sche.f16 $3,000.00 vs $2,999.96, x1sche.f17 $2,000.00 vs $2,000.02); the rest are partial records the reply hides behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2528 of 2666 agree; completed: 22 value, all the three rounding fixtures and their partials, 1 candidate-hides-shown, 3 project-unknown). Project stands.",
+   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8 $2,857.14 vs $2,857.20, x1sche.f16 $3,000.00 vs $2,999.96, x1sche.f17 $2,000.00 vs $2,000.02); the rest are partial records the reply hides behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2528 of 2666 agree; completed: 22 value, all the three rounding fixtures and their partials, 1 candidate-hides-shown, 3 project-unknown). Project stands.",
    "subject_key": "0d43523a94856c2ff51cec93a15466021b8d5a1b15853c3f88c08aa6ab37ad92"
   },
   {
    "key": "17",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8.personal_use_not_home $2,000.00 vs $2,000.04); the rest are partial records the reply hides behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2578 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
+   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8.personal_use_not_home $2,000.00 vs $2,000.04); the rest are partial records the reply hides behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2578 of 2666 agree; completed: 1 value, 3 project-unknown). Project stands.",
    "subject_key": "c43bef37d289bae3a42e24030ac8613ee61eb6fc575fe7053e261cac5a86db06"
   },
   {
    "key": "19",
    "record": "efd48cc92f3e8ac89c7c9bf9fe2e56e85c75f1586da8a8932994bdc92bfe3407",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040se p. 7, Line 19. The only completed differences are partial records where the reply reads rental.part_home and rental.vehicle ungated, or the project waits on the unanswered tick rental.has_other; no value differs (executable triage .transcription/triage/2025/rental.json: 2549 of 2666 agree). Project stands.",
+   "ruling": "Ruling: representation; i1040se p. 7, Line 19. The only completed differences are partial records where the reply reads rental.part_home and rental.vehicle ungated, or the project waits on the unanswered tick rental.has_other; no value differs (executable triage reviews/raw/transcription/triage/2025/rental.json: 2549 of 2666 agree). Project stands.",
    "subject_key": "34c6e06133c0081cccde06bf71b6d2f8b2d13dd65121e47f7ca461b1715b9640"
   },
   {
    "key": "18",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8 $7,618.29 vs $7,618.44); the rest are partial records the reply hides behind an input the project does not need (executable triage .transcription/triage/2025/rental.json: 2514 of 2666 agree; completed: 1 value, 1 candidate-hides-shown (mrental.rental.excluded_home_with_costs, an excluded home whose line 18 no Schedule E line reads: line 21 is zero for an excluded property)). Project stands.",
+   "ruling": "Ruling: ambiguity; amb.2025.rental_use_ratio_places (chosen: the fraction of fair-rental days over total days of use carried to six places; p527 p. 25, Dividing Expenses, \"divide your expenses between the rental use and the personal use based on the number of days used for each purpose\"). The reply divides by the same fraction at four places; on completed returns the only value differences are that rounding (x1sche.f8 $7,618.29 vs $7,618.44); the rest are partial records the reply hides behind an input the project does not need (executable triage reviews/raw/transcription/triage/2025/rental.json: 2514 of 2666 agree; completed: 1 value, 1 candidate-hides-shown (mrental.rental.excluded_home_with_costs, an excluded home whose line 18 no Schedule E line reads: line 21 is zero for an excluded property)). Project stands.",
    "subject_key": "1e44174a08437759cf07152b8eebfec4df5232df7b04b44ddeb15fb81967cac3"
   },
   {
@@ -205,14 +205,14 @@
    "key": "3",
    "record": "bc9cdcca3dd702869d2f7a357cdc00adb858ed9bbf524a0fb41e738616b4ccf8",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040se p. 5, Line 2. The reply reads the screens the project refuses on line 21 directly; executable triage .transcription/triage/2025/rental.json: 2563 of 2666 agree, no completed return differs (the differences are candidate-unknown and candidate-refuses on partial or refused records). Project stands.",
+   "ruling": "Ruling: representation; i1040se p. 5, Line 2. The reply reads the screens the project refuses on line 21 directly; executable triage reviews/raw/transcription/triage/2025/rental.json: 2563 of 2666 agree, no completed return differs (the differences are candidate-unknown and candidate-refuses on partial or refused records). Project stands.",
    "subject_key": "91bc8beff2a54a62380006d6ac9e664297ec2ad98c034f4f918ff4b01be5c440"
   },
   {
    "key": "21",
    "record": "e2fa0695e4e91bc769b1ce9dddfd0dd2d8697fe774b6962a59e1e219231fdf67",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040se p. 5, Line 2, as the rulings of 2026-11-22 and 2026-11-23: the project's line 21 is line 3 less line 20 with the personal-use and excluded-home branches the reply leaves to its inputs; the reply's own note confirms the refusals on rental.not_at_risk and the new rental.at_risk_prior (p925 p. 19). Executable triage .transcription/triage/2025/rental.json (pass a37bfaad4db5): 2275 of 2671 agree; completed returns differ only as candidate-unknown (37, the reply reading an input the project does not need); no completed value differs. Project stands.",
+   "ruling": "Ruling: representation; i1040se p. 5, Line 2, as the rulings of 2026-11-22 and 2026-11-23: the project's line 21 is line 3 less line 20 with the personal-use and excluded-home branches the reply leaves to its inputs; the reply's own note confirms the refusals on rental.not_at_risk and the new rental.at_risk_prior (p925 p. 19). Executable triage reviews/raw/transcription/triage/2025/rental.json (pass a37bfaad4db5): 2275 of 2671 agree; completed returns differ only as candidate-unknown (37, the reply reading an input the project does not need); no completed value differs. Project stands.",
    "subject_key": "965a0fda1b3cc4108a7d58c77ceae07fbc00d6bdb6f3b4ba2e0305145570eded"
   },
   {
@@ -233,7 +233,7 @@
    "key": "IV/V (c)",
    "record": "efd48cc92f3e8ac89c7c9bf9fe2e56e85c75f1586da8a8932994bdc92bfe3407",
    "status": "DISAGREE",
-   "ruling": "Ruling: scope; i8582 p. 10, Part IV. The one completed difference, mrental.rental.excluded_home_beside_a_loss, is a return the project refuses through its cited screens; no value differs (executable triage .transcription/triage/2025/rental.json: 2595 of 2666 agree). Project stands.",
+   "ruling": "Ruling: scope; i8582 p. 10, Part IV. The one completed difference, mrental.rental.excluded_home_beside_a_loss, is a return the project refuses through its cited screens; no value differs (executable triage reviews/raw/transcription/triage/2025/rental.json: 2595 of 2666 agree). Project stands.",
    "subject_key": "7731722130e6cc900549018d81c3761f56bf86ec7f38030065dad632e9cc96f9"
   },
   {

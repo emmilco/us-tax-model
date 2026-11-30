@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who also reports beginning inventory, purchases, cost of labor, or materials and supplies includes those amounts again when asked for 'Other costs of goods sold', so line 40 counts them twice."
+    source_text: "f1040sc 2025 p.2: '35 Inventory at beginning of year ... 36 Purchases less cost of items withdrawn for personal use ... 37 Cost of labor ... 38 Materials and supplies ... 39 Other costs ... 40 Add lines 35 through 39'"
+    why: "Line 39 must hold only cost-of-goods-sold costs that are not on lines 35–38. The question says 'Other costs of goods sold' but never says what they are other than, so a truthful answer can include amounts already on lines 35–38."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer puts depreciation or supplies into 'other costs of goods sold' that are already deducted in Part II, so the same cost is subtracted twice."
+    source_text: "f1040sc 2025 p.1: '13 Depreciation and section 179 expense deduction (not included in Part III)'; '22 Supplies (not included in Part III)'"
+    why: "The form lets a cost appear either in Part III or in Part II, not both. The question does not exclude costs claimed as Part II expenses, so a truthful answer can include them in line 40 and line 42 as well."
+    bound: ""
+```

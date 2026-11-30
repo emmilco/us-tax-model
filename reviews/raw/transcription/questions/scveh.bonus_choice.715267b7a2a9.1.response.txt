@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose vehicle is used 50% or less for business (or must use ADS, or was disposed of in 2025) honestly answers 'full' because they believe they claimed the allowance, and the lines then compute a 100% or 40% special allowance."
+    source_text: "i4562 p. 7, Exceptions: 'Qualified property does not include: • Listed property used 50% or less in a qualified business use ... • Any property required to be depreciated under the Alternative Depreciation System (ADS) ... • Property placed in service ... and disposed of in the same tax year'; i4562 p. 13, Section A: 'Listed property used 50% or less in a qualified business use ... does not qualify for the ... special depreciation allowance.'"
+    why: "The question asks only 'did you claim the special depreciation allowance (full)'. It does not say the vehicle must be qualified property, and its help gives no guidance. Line 16 needs zero for a non-qualifying vehicle, but a 'full' answer feeds a positive allowance into bonus_2025 and line 16."
+    bound: ""
+```

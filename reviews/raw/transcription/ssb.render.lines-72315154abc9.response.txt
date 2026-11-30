@@ -1,0 +1,13 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The IRS line says 'Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099.' The helper takes that total when the filer got or repaid benefits and $0 otherwise, which gives the same value."
+  - key: "2"
+    status: MATCH
+    reason: "The IRS line says 'Multiply line 1 by 50% (0.50)', and 1/2 is the same rate. The refusals properly exclude the lump-sum election (Pub. 915) and terrorist-attack disability payments (Pub. 3920), both of which the instructions route elsewhere."
+  - key: "5"
+    status: MATCH
+    reason: "The IRS line says 'Combine lines 2, 3, and 4'. Adding the three lines, with line 3 allowed to be negative, is that combination."
+  - key: "14"
+    status: MATCH
+    reason: "The IRS line says 'Enter the smaller of line 2 or line 13'. Lines 8 through 15 are skipped for married filing separately filers who lived with their spouse, and the worksheet stops at line 7 or 9, so limiting the line to entries where lines 10–15 are completed is consistent with the IRS text."

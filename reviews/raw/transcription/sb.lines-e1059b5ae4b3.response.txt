@@ -1,0 +1,41 @@
+```yaml
+lines:
+  - id: sb.h_bond_adjust
+    printed: "(helper)"
+    label: "Interest from bonds or notes needs an adjustment the tool does not compute (accrued interest, OID adjustment, ABP adjustment, seller-financed mortgage, Form 8815 exclusion or another adjustment)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sb.bonds_any, {const: true}]}
+        - {op: test, eq: [sb.bond_special, {const: true}]}
+    note: "sb.bond_special is asked only when sb.bonds_any is true, so the screen combines the two. When it is true, the tool refuses the lines it affects."
+  - id: sb.line2
+    printed: "2"
+    label: "Add the amounts on line 1"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: interest
+      field: interest.amount
+    refuses: [sb.nominee, sb.h_bond_adjust]
+    note: "Line 1 lists each payer's taxable interest. The Nominee, Accrued Interest, OID Adjustment and ABP Adjustment subtractions are made between the line 1 subtotal and line 2. The tool does not compute them; it refuses through sb.nominee and the bond screen. Interest reported on a Schedule K-1 (k1p.box5, k1s.box4) is not added: the Schedule B text supplied here does not name it, and no return-level aggregate of those nested collections is supplied."
+  - id: sb.line3
+    printed: "3"
+    label: "Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: sales.zero
+    refuses: [sb.h_bond_adjust]
+    note: "The tool does not compute the Form 8815 exclusion. Filers claiming it are refused through the bond screen, which lists Form 8815, so in the supported case this line is zero. It uses the zero-valued money parameter sales.zero, because no Schedule B zero parameter exists."
+  - id: sb.line6
+    printed: "6"
+    label: "Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: sb.ordinary_dividends
+    refuses: [sb.nominee, sb.h_bond_adjust]
+    note: "Line 5 lists ordinary dividends (Form 1099-DIV box 1a). The total is supplied as sb.ordinary_dividends. The Nominee Distribution subtraction is not computed; it is refused through sb.nominee. Any other adjustment to dividends is refused through the bond screen. Dividends reported on a Schedule K-1 (k1p.box6a, k1s.box5a) are not added: the supplied text does not name them, and no return-level aggregate is supplied."
+```

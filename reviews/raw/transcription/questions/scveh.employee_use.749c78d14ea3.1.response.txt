@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "An employee commutes in the vehicle, and the employer either includes the value of that personal use in the employee's W-2 wages or the employee reimburses the employer for it."
+    source_text: "i4562 p. 14, Column (c): \"Treat vehicles used by employees as being used 100% for business/investment purposes if the value of personal use is included in the employees' gross income, or the employees reimburse the employer for the personal use\""
+    why: "The question asks \"Do any of your employees use this vehicle for their own personal purposes (including commuting)?\", so a truthful filer answers yes. Under the cited text, though, this vehicle counts as 100% business use, so it should not set off the 'employee_bad' gate. The question asks about personal use in general, not personal use that is neither included in income nor reimbursed."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer whose employees' personal use is included in their income reads the help sentence and is unsure whether to answer yes (because personal use happens) or no (because the vehicle is treated as 100% business)."
+    source_text: "Question: \"Answer No if your employees drive it only for your business. A vehicle your employees use is treated as used 100% for business if the value of their personal use is included in their gross income or they reimburse you for it.\""
+    why: "The help states the 100% treatment but does not say how it affects the answer. Some filers will answer yes and others no in the same situation, so the gate's value is inconsistent."
+    bound: ""

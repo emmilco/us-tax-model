@@ -12,15 +12,15 @@ It refuses to run, --dry-run included, when rendered/ is not what the current bu
 
 Logs go to reviews/<year>/render/<form>.md (<form>.<family>.md for a model family other than
 Claude: families.py); a MISMATCH or UNCLEAR line carries "Ruling: open" until ruled with
-rule.py --kind render. Raw prompts and responses are kept under the git-ignored .transcription/
-as <stem>.render.*.
+rule.py --kind render. Raw prompts, responses and metadata are kept under the tracked reviews/raw/transcription/
+as <stem>.render.* (raw_evidence.py); a dry run's prompt goes to the scratch .transcription/ instead.
 """
 import argparse, datetime, hashlib, json, os, re, sys
 from functools import cache
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from transcribe import ROOT, RAW, manifest, excerpt_for, call_model, load_form, review_response, project_yaml  # noqa: E402
+from transcribe import ROOT, RAW, preview_path, manifest, excerpt_for, call_model, load_form, review_response, project_yaml  # noqa: E402
 from taxyear import Y  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: rendered/ny/<year>/, reviews/ny/<year>/render/)
 import families  # noqa: E402
@@ -539,9 +539,9 @@ def scoped_main(a, form_doc):
     base = os.path.join(RAW, families.stem(fid, family) + ".render.lines-" + tag)
     print(f"{fid}: line-scoped review of {len(scope_keys)} judged line(s): {', '.join(scope_keys)}")
     print(f"{fid}: excerpt {len(excerpt):,} chars from " + "; ".join(f"{u['doc']} pages {u['pages']} ({u['how']})" for u in used))
-    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(base, ROOT)}{'.preview' if a.dry_run else ''}.prompt.txt")
+    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(preview_path(base) if a.dry_run else base + '.prompt.txt', ROOT)}")
     if a.dry_run:
-        with open(base + ".preview.prompt.txt", "w", encoding="utf-8") as f:
+        with open(preview_path(base), "w", encoding="utf-8") as f:
             f.write(prompt)
         return
     text, meta = review_response(prompt, a.model, base, LINE_PROMPT_POLICY, a.from_response, SYSTEM, a.reasoning_effort,
@@ -598,9 +598,9 @@ def main():
     os.makedirs(RAW, exist_ok=True)
     base = os.path.join(RAW, families.stem(a.form, families.family_of(a.model)) + ".render")
     print(f"{a.form}: excerpt {len(excerpt):,} chars from " + "; ".join(f"{u['doc']} pages {u['pages']} ({u['how']})" for u in used))
-    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(base, ROOT)}{'.preview' if a.dry_run else ''}.prompt.txt")
+    print(f"prompt {len(prompt):,} chars -> {os.path.relpath(preview_path(base) if a.dry_run else base + '.prompt.txt', ROOT)}")
     if a.dry_run:
-        with open(base + ".preview.prompt.txt", "w", encoding="utf-8") as f:
+        with open(preview_path(base), "w", encoding="utf-8") as f:
             f.write(prompt)
         return
     text, meta = review_response(prompt, a.model, base, PROMPT_POLICY, a.from_response, SYSTEM, a.reasoning_effort, a.max_output_tokens,

@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose column holds a bond fund (or other RIC) reports foreign-source income and foreign tax on Form 1099-DIV, but the fund earns interest, so the filer may describe this column's foreign income as 'interest' when asked whether it is dividends, interest or both."
+    irs_text: "i1116 p. 11: \"You don't need to report income passed through from a mutual fund or other RIC on a country-by-country basis. Total all income, in the applicable category, passed through from the mutual fund or other RIC and enter the total in a single column in Part I.\"; i1116 p. 19: \"If foreign tax paid on passive income is reported to you in U.S. dollars on a Form 1099-DIV ... complete columns (q) through (u)\""
+    why: "Fund distributions are dividends to the shareholder and their foreign tax is reported in Form 1099-DIV box 7, but the helper question does not say how to classify them. A filer could truthfully answer 'interest', which zeroes both the foreign dividend income and the column (q) tax withheld on dividends."
+```

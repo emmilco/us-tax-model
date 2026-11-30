@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who filed no 2024 return (for example, income below the filing threshold) but still holds an unused credit from 2023 or earlier, such as a general business credit, minimum tax credit, DC homebuyer credit, adoption credit or mortgage interest credit, is told by the help to answer No."
+    source_text: "i3800 p. 3: \"unused general business credits may be carried back 1 year and carried forward 20 years\"; f8859 p. 1: \"You can carry forward any unused credit shown on line 4 until you have used all of it\"; f8396 p. 2: \"you may have an unused credit to carry forward to the next 3 tax years or until used, whichever comes first\""
+    why: "These carryforwards last several years and do not depend on a 2024 return having been filed with the form attached. The forced No sets `s3.prior_forms_if_forms` to false without asking the carry-credit question, so a credit that can still be carried into 2025 is dropped."
+    bound: ""

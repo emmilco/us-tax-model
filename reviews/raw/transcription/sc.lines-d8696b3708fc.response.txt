@@ -1,0 +1,183 @@
+```yaml
+lines:
+  - id: sc.h_meals50
+    printed: "(helper)"
+    label: "In most cases, you can deduct only 50% of your business meal expenses, including meals incurred while away from home on business"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_50, rate: {param: sc.meals_rate}}
+  - id: sc.h_meals80
+    printed: "(helper)"
+    label: "For individuals subject to the Department of Transportation (DOT) hours of service limits, the percentage is increased to 80% for business meals consumed during or incident to any period of duty for which those limits are in effect"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: sc.meals_80, rate: {param: sc.meals_rate_dot}}
+  - id: sc.line24b
+    printed: "24b"
+    label: "Deductible meals (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_meals50, sc.h_meals80, sc.meals_100]}
+    note: "The instructions give 50% for most meals, 80% for meals under the DOT hours of service limits, and full deduction for meals treated as wages, reported on Form 1099-NEC, and the other fully deductible kinds. Each amount is supplied separately, so line 24b is the sum of the three figures after the percentages."
+  - id: sc.line28
+    printed: "28"
+    label: "Total expenses before expenses for business use of home. Add lines 8 through 27b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [sc.line8, sc.line9, sc.line10, sc.line11, sc.line12, sc.line13, sc.line14, sc.line15, sc.line16a, sc.line16b, sc.line17, sc.line18, sc.line19, sc.line20a, sc.line20b, sc.line21, sc.line22, sc.line23, sc.line24a, sc.line24b, sc.line25, sc.line26, sc.line27a, sc.line27b]
+  - id: sc.h_ho_simplified
+    printed: "(helper)"
+    label: "Simplified method used for the business use of the home (Simplified Method Worksheet completed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sc.ho_uses, {const: true}]}
+        - {op: test, eq: [sc.ho_other, {const: false}]}
+  - id: sc.h_ho_refused
+    printed: "(helper)"
+    label: "Business use of the home claimed in a situation the simplified method in this tool does not cover (Form 8829 or other case)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sc.ho_uses, {const: true}]}
+        - {op: test, eq: [sc.ho_other, {const: true}]}
+  - id: sc.h_ho_smaller
+    printed: "(helper)"
+    label: "The smaller of line 1 or line 4"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.ho_line1, sc.ho_line4]}
+  - id: sc.ho_line5
+    printed: "5 (sc.ho_line5)"
+    label: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho_smaller, take: {const: 0}}
+    refuses: [sc.h_ho_refused]
+    shown_when: sc.h_ho_simplified
+  - id: sc.h_f7206_shown
+    printed: "(helper)"
+    label: "Form 7206 completed for this business (health insurance established under the business)"
+    type: Bool
+    expr: {op: test, eq: [sc.hi_uses, {const: true}]}
+  - id: sc.h_hi_refused
+    printed: "(helper)"
+    label: "Self-employed health insurance situation outside this tool (Marketplace with premium tax credit, Form 2555, S corporation, optional method, retired public safety officer, or long-term care for one person under more than one business)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sc.hi_uses, {const: true}]}
+        - {op: test, eq: [sc.hi_screen, {const: true}]}
+  - id: sc.f7206_line3
+    printed: "3 (sc.f7206_line3)"
+    label: "Add lines 1 and 2"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f7206_line1, sc.f7206_line2]}
+    shown_when: sc.h_f7206_shown
+  - id: sc.f7206_line14
+    printed: "14 (sc.f7206_line14)"
+    label: "Self-employed health insurance deduction. Enter the smaller of line 3 or line 13 here and on Schedule 1 (Form 1040), line 17"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sc.f7206_line3, sc.f7206_line13]}
+    refuses: [sc.h_hi_refused]
+    shown_when: sc.h_f7206_shown
+  - id: sc.h_exp_no13
+    printed: "(helper)"
+    label: "Lines 8 through 27b other than line 13 (depreciation and section 179 expense deduction)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [sc.line8, sc.line9, sc.line10, sc.line11, sc.line12, sc.line14, sc.line15, sc.line16a, sc.line16b, sc.line17, sc.line18, sc.line19, sc.line20a, sc.line20b, sc.line21, sc.line22, sc.line23, sc.line24a, sc.line24b, sc.line25, sc.line26, sc.line27a, sc.line27b]
+  - id: sc.h_dep14
+    printed: "(helper)"
+    label: "Form 4562 line 14, special depreciation allowance (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line14}
+  - id: sc.h_dep17
+    printed: "(helper)"
+    label: "Form 4562 line 17, MACRS deductions for assets placed in service before 2025 (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line17}
+  - id: sc.h_dep19a
+    printed: "(helper)"
+    label: "Form 4562 line 19a, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19a}
+  - id: sc.h_dep19b
+    printed: "(helper)"
+    label: "Form 4562 line 19b, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19b}
+  - id: sc.h_dep19c
+    printed: "(helper)"
+    label: "Form 4562 line 19c, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19c}
+  - id: sc.h_dep19d
+    printed: "(helper)"
+    label: "Form 4562 line 19d, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19d}
+  - id: sc.h_dep19e
+    printed: "(helper)"
+    label: "Form 4562 line 19e, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19e}
+  - id: sc.h_dep19f
+    printed: "(helper)"
+    label: "Form 4562 line 19f, column (g) (this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19f}
+  - id: sc.h_dep21
+    printed: "(helper)"
+    label: "Form 4562 line 21, listed property depreciation (column (h), lines 25 through 27; this business)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line21}
+  - id: sc.h_dep_no179
+    printed: "(helper)"
+    label: "Depreciation on line 13 other than the section 179 expense deduction (Form 4562 lines 14, 17, 19 column (g) and 21)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_dep14, sc.h_dep17, sc.h_dep19a, sc.h_dep19b, sc.h_dep19c, sc.h_dep19d, sc.h_dep19e, sc.h_dep19f, sc.h_dep21]}
+  - id: sc.h_exp_pre179
+    printed: "(helper)"
+    label: "Total expenses (lines 8 through 27b) figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_exp_no13, sc.h_dep_no179]}
+  - id: sc.h_tp_pre179
+    printed: "(helper)"
+    label: "Tentative profit or (loss) figured without the section 179 expense deduction (line 7 minus expenses)"
+    type: Dollars
+    expr: {op: subtract, from: sc.line7, take: sc.h_exp_pre179}
+  - id: sc.h_ho_cap_pre179
+    printed: "(helper)"
+    label: "Gross income limitation for the simplified method, figured without the section 179 expense deduction (not less than zero)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_tp_pre179, take: {const: 0}}
+  - id: sc.h_ho_limited_pre179
+    printed: "(helper)"
+    label: "Simplified method amount limited to the gross income limitation figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sc.ho_line4, sc.h_ho_cap_pre179]}
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sc.h_ho_pre179
+    printed: "(helper)"
+    label: "Expenses for business use of the home (line 30) figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.ho_uses, {const: true}]}
+          then: sc.h_ho_limited_pre179
+        - guard: {op: test, eq: [sc.ho_uses, {const: false}]}
+          then: sc.h_zero
+    refuses: [sc.h_ho_refused]
+  - id: sc.line31_pre179
+    printed: "(helper)"
+    label: "Net profit or (loss) of this business figured without any section 179 expense deduction (taxable income from the active conduct of the business for the Form 4562 line 11 business income limitation)"
+    type: Dollars
+    expr: {op: subtract, from: sc.h_tp_pre179, take: sc.h_ho_pre179}
+    note: "Open point: this interface's meaning comes from the Form 4562 line 11 and Pub. 946 business income limit, which counts business income 'computed without regard to any section 179 expense deduction'. I read it as line 31 figured without the section 179 deduction. Line 31 itself depends on the allowed section 179 amount (through line 13), so the amount is rebuilt from parts that do not depend on it: line 7, minus lines 8 to 27b other than line 13, minus line 13's depreciation other than section 179 (Form 4562 lines 14, 17, 19(g) and 21), minus the home-use deduction. For the home-use deduction, the simplified-method gross income limit is figured on this same pre-179 tentative profit instead of reading sc.ho_line1. The IRS text does not say how to break that mutual dependence between the home-use limit and the section 179 limit."
+```

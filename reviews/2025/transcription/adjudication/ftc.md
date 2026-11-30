@@ -33,7 +33,7 @@ refused anyway (stage18.refuse.alien_below_100, stage18.refuse.two_counted_same_
 
 ## Landing round (2026-11-14)
 
-Interview redraft (landing worktree), Claude line-scoped pass ea98d8b27ac6. Triage `.transcription/triage/2025/ftc.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
+Interview redraft (landing worktree), Claude line-scoped pass ea98d8b27ac6. Triage `reviews/raw/transcription/triage/2025/ftc.json` (executable-triage-v2, regenerated 2026-11-14 on the fresh build; not rerun). Rulings applied with `rule.py`; full text in the log and sidecar.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ Counts: claude transcription model error 1, representation 1; claude render scop
 
 ## Goal-1 coverage-expansion round (2026-11-15)
 
-Lane xadj-d (claude-opus-5-5, judgment; tax year 2025, us), round 2 of the coverage-expansion merge (uncommitted worktree xint). Open lines of the Claude transcription log of this round's review, ruled on the triage record `.transcription/triage/2025/ftc.json` (executable-triage-v2, written by triage.py after the review; not rerun), the archived sources, the form YAML and the interview bank. Rulings `/tmp/xadj/xadj-d/ftc.json`, applied with `rule.py`; full text in the log and sidecar. The deepseek logs are dormant and not ruled.
+Lane xadj-d (claude-opus-5-5, judgment; tax year 2025, us), round 2 of the coverage-expansion merge (uncommitted worktree xint). Open lines of the Claude transcription log of this round's review, ruled on the triage record `reviews/raw/transcription/triage/2025/ftc.json` (executable-triage-v2, written by triage.py after the review; not rerun), the archived sources, the form YAML and the interview bank. Rulings `/tmp/xadj/xadj-d/ftc.json`, applied with `rule.py`; full text in the log and sidecar. The deepseek logs are dormant and not ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |
 | --- | --- | --- | --- | --- | --- | --- |

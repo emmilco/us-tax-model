@@ -1,0 +1,31 @@
+```yaml
+claims:
+  - item: "household.hoh_eligible"
+    sentences:
+      - quote: "If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return."
+        page: "i1040gi p. 14"
+      - quote: "If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes."
+        page: "p501 p. 8"
+    why_uncovered: "The encoding decides head of household eligibility from Tests 1 and 2. That includes Test 2 item 4, a qualifying child who is not your dependent. Nothing in the encoding asks for, or tells the filer to enter, the name of a qualifying child who is not claimed as a dependent. The married filing separately spouse-name rule has a notice (household.mfs_spouse_notice), but this entry has no equivalent."
+    effect: "presentation"
+  - item: "household.qss_eligible"
+    sentences:
+      - quote: "If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return."
+        page: "i1040gi p. 15"
+      - quote: "If the child isn’t claimed as your dependent in the Dependents section on Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes."
+        page: "p501 p. 11"
+    why_uncovered: "The qualifying surviving spouse question accepts a child you could claim but do not claim. The encoding tells the filer to list such a child, but it never tells the filer to enter that child's name in the filing-status entry space. No notice or line covers this requirement."
+    effect: "presentation"
+  - item: "household.filing_status_conflict"
+    sentences:
+      - quote: "Generally, a married couple can’t file a joint return if either spouse is a nonresident alien at any time during the year."
+        page: "i1040gi p. 13"
+      - quote: "If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space."
+        page: "i1040gi p. 14"
+      - quote: "To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return."
+        page: "i1040gi p. 14"
+      - quote: "You can only make this choice for 1 year, and it does not apply to any future years."
+        page: "i1040gi p. 14"
+    why_uncovered: "The filing-status conflict and roster checks compare married filing jointly only with marriage at year end and a 2025 death. No question asks whether either spouse on a joint return was a nonresident or dual-status alien during 2025, or whether the election to be treated as residents was made with the required signed statement and the Filing Status box and name entry. The encoding mentions the election only in the head of household considered-unmarried question. The EIC nonresident refusal applies only to the EIC, not to whether a joint return is allowed at all."
+    effect: "eligibility"
+```

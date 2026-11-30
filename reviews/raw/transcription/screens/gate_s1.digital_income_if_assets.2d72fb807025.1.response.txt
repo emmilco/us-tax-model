@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives digital assets as ordinary income from renting digital assets for profit but not in a business and reports the amount on Schedule 1 line 8l."
+    irs_text: "f1040s1 (2025) p. 1, line 8l: 'Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property'; i1040gi p. 92, line 8v: 'If, in 2025, you received ordinary income in connection with digital assets that isn’t reported elsewhere on your return ... report this income on line 8v.'"
+    why: "Line 8v is zero when the same digital-asset ordinary income is already reported on Schedule 1 line 8l, but the helper excludes only wages, business income, and capital gain, so it can still be answered yes and the gated line asked."

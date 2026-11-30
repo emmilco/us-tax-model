@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer (or spouse) has a royalty loss on line 21 and some of the investment in that royalty activity is not at risk. They answer NO because the royalty is a passive investment royalty, so the tool enters the full line 4 minus line 20 loss with no at-risk limit."
+    irs_text: "i1040se p. 7, Line 21: \"If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss.\""
+    why: "The question asks only whether the royalty comes from the filer's own business or a working interest. Nothing in it reaches not-at-risk amounts, so this filer truthfully answers NO and the Form 6198 limit is ignored."
+  - kind: "WIDE"
+    situation: "A filer who is not in business as a writer or inventor, such as a one-time author or someone who licensed a single patent they invented, receives royalties that belong on Schedule E. Because the royalties came from their own creative work or invention, they answer YES and are refused."
+    irs_text: "i1040se p. 6, Line 4: \"Report on line 4 royalties from ... copyrights; ... and patents\" ... \"If you are in business as a self-employed writer, inventor, artist, etc., report your royalty income and expenses on Schedule C\""
+    why: "The IRS moves royalties to Schedule C only when the filer is in business as a self-employed creator. The question's wording, \"your own creative work or invention\" and the label \"creative work,\" makes any self-created work a YES, including Schedule E royalties the tool computes correctly."
+  - kind: "WIDE"
+    situation: "A student-athlete receives an NIL licensing or merchandising royalty that is not self-employment income. Because the parenthetical lists \"name, image and likeness pay,\" they answer YES."
+    irs_text: "i1040se p. 6, Line 4: \"However, if your NIL income is royalty income that is not self-employment income, report the NIL royalty income and expenses on Schedule E.\""
+    why: "The question's parenthetical \"or name, image and likeness pay\" can be read as covering all NIL income, but only NIL income from sponsorships or services goes to Schedule C. NIL royalties that are not self-employment income belong on Schedule E, where the tool computes them."
+  - kind: "UNCLEAR"
+    situation: "A filer holds a non-operating mineral interest, such as an overriding royalty or a net profits interest, and cannot tell whether it counts as a \"working interest.\""
+    irs_text: "i1040se p. 6, Line 4: \"Report on line 4 royalties from oil, gas, or mineral properties (not including operating interests)\""
+    why: "The IRS draws the line at \"operating interests,\" while the question says \"working interest.\" Filers with hybrid or carved-out interests could read the question either way."
+```

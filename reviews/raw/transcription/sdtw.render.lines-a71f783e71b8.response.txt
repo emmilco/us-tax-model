@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "44"
+    status: MATCH
+    reason: "Line 44 says to figure the tax on line 21, using the Tax Table below $100,000 and the Tax Computation Worksheet at $100,000 or more. The tax_on_amount helper does this, and its worksheet rates, subtraction amounts, brackets and filing-status sections (QSS uses Section B) match page 80."
+  - key: "45"
+    status: MATCH
+    reason: "The restatement adds lines 31, 34, 40, 43 and 44, matching \"Add lines 31, 34, 40, 43, and 44\"."
+  - key: "46"
+    status: MATCH
+    reason: "Line 46 says to figure the tax on line 1, using the Tax Table below $100,000 and the Tax Computation Worksheet at $100,000 or more. The restatement applies the same tax_on_amount helper to line 1."
+  - key: "47"
+    status: MATCH
+    reason: "The restatement takes the smaller of line 45 or line 46, matching \"Enter the smaller of line 45 or line 46\". The instruction to carry the amount to Form 1040 line 16 does not change the value."
+```

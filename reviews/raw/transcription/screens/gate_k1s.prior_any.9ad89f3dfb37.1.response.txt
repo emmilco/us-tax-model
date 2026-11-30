@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a 2025 joint return, this S corporation's K-1 belongs to the spouse, whose 2024 passive loss was disallowed on a separate 2024 return (unmarried or married filing separately), so the filer can truthfully say no loss was held back on 'your 2024 return'."
+    irs_text: "i8582 (2025) p. 10, Part V, Column (c): \"Enter the unallowed losses for the prior years for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "The spouse's carryover from their own 2024 Form 8582 belongs in column (c) of the 2025 joint Form 8582. The question asks only about 'your 2024 return' and doesn't mention a spouse's separate 2024 return, so a truthful no drops the amount."
+  - kind: "UNCLEAR"
+    situation: "A loss from this corporation arose in 2022 or 2023 and was still unallowed when the 2024 return was filed, but no new loss arose in 2024, and the filer reads 'held back on your 2024 return' as covering only a 2024 loss."
+    irs_text: "i8582 (2025) p. 10, Part IV, Column (c): \"Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "Column (c) holds all accumulated prior-year unallowed losses, not just 2024's. The gate wording can be read as asking only whether a 2024 loss was disallowed, although the help pointing to Part VII, column (c) lessens the risk."
+```

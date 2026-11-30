@@ -1,0 +1,19 @@
+lines:
+  - key: "4"
+    status: MATCH
+    reason: "IRS line 4 requires gross royalty income even if taxes were withheld, with withheld taxes included on line 16; the restatement uses the pre-withholding amount."
+  - key: "10"
+    status: MISMATCH
+    reason: "Line 10 is limited to 'fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties' and says not to deduct legal fees to defend title, recover, develop, or improve property; the helper accepts any legal and other professional fees for it."
+  - key: "16"
+    status: MATCH
+    reason: "IRS line 16 is Taxes, and the line 4 instructions say to include taxes withheld by the producer on line 16; the helper includes taxes such as severance or production taxes, including withheld taxes."
+  - key: "19"
+    status: MISMATCH
+    reason: "Line 19 says to enter 'any ordinary and necessary expenses not listed on lines 5 through 18'; the helper says only 'Other costs of it (not depletion),' omitting the ordinary-and-necessary and not-listed-on-lines-5-through-18 limits."
+  - key: "20"
+    status: MISMATCH
+    reason: "Line 20 says 'Total expenses. Add lines 5 through 19'; the restatement adds only line 10, line 16, and line 19, omitting the other expense lines without a refusal for them."
+  - key: "21"
+    status: MISMATCH
+    reason: "The subtraction matches, but line 21 instructions say 'If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss'; the restatement has no refusal or gate for that Form 6198 limitation."

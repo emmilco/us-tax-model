@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who advertised the property only through free listings, or who paid for advertising in a year other than 2025, could answer yes to the bare 'Advertising' prompt even though no 2025 advertising expense goes on line 5."
+    irs_text: "i1040se p. 6: \"You can deduct all ordinary and necessary expenses, such as taxes, interest, repairs, insurance, management fees, agents' commissions, and depreciation.\""
+    why: "The gate prompt gives no year and does not say the advertising must be a paid expense, so it can be answered yes when line 5 would be zero. This only costs one extra question."
+```

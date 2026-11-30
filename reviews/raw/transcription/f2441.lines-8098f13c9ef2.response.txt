@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - id: f2441.h_qp_count
+    printed: "(helper)"
+    label: "Number of qualifying persons to be listed on line 2 (dependents who are qualifying persons)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        eq: [dependent.dc_qp, {const: true}]
+    note: >-
+      Line 2 is completed "for each qualifying person". The supplied interface lists qualifying persons
+      only through the dependent collection (dependent.dc_qp). A qualifying person who is not a listed
+      dependent, such as a disabled spouse or a nondependent covered by f2441.nondependent, has no entry
+      in any collection, so this count cannot include them. Chosen reading: count the dependents for whom
+      dependent.dc_qp is true.
+  - id: f2441.line2_box
+    printed: "2 (box)"
+    label: "If you have more than three qualifying persons, check the box on line 2 and attach a statement to your return with the required information."
+    type: Bool
+    expr:
+      op: test
+      gt: [f2441.h_qp_count, {param: dc.persons_listed}]
+    note: >-
+      The box is checked when the number of qualifying persons is more than three. The threshold is
+      dc.persons_listed (3). The count is limited to the dependent collection; see f2441.h_qp_count.
+```

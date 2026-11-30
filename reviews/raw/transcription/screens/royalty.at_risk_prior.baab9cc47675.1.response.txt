@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "In 2025 the royalty shows a loss for the first time, and part of the filer's or spouse's investment is not at risk (for example, nonrecourse financing). No earlier return carried Form 6198 or held back a loss."
+    irs_text: "i1040se (2025) p. 7, Line 21: \"If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss\"; p925 (2025) p. 19: \"File Form 6198 with your tax return if: a. You have a loss from any part of an activity that is covered by the at-risk rules, and b. You aren't at risk for some of your investment in the activity.\""
+    why: "The question asks only about earlier returns, so this filer truthfully answers NO. The tool then enters the full loss on line 21, although the 2025 loss must be limited on Form 6198."
+  - kind: "NARROW"
+    situation: "Losses from the royalty were deducted in earlier years without Form 6198 because the amounts were fully at risk then. In 2025 the at-risk amount falls below zero, for example because debt becomes nonrecourse or the filer takes withdrawals."
+    irs_text: "p925 (2025) p. 19: \"If your losses from an at-risk activity are allowed, they're subject to recapture in later years if your amount at risk is reduced below zero.\""
+    why: "No Form 6198 was filed and no loss was held back, so the filer answers NO. The tool then ignores the recapture income that the at-risk rules require."
+  - kind: "WIDE"
+    situation: "Form 6198 was filed for the royalty on an earlier return and the whole loss was allowed. In 2025 the royalty has net income, nothing is carried over, and the at-risk amount stays at or above zero."
+    irs_text: "Question help: \"Yes also if one was filed even though the whole loss was allowed.\"; p925 (2025) p. 19: \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year.\""
+    why: "There is no disallowed loss to carry forward and no recapture, so line 21 is simply line 4 minus line 20, which the tool computes correctly. The wording still forces YES."
+```

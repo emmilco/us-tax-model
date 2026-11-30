@@ -1,0 +1,73 @@
+```yaml
+lines:
+  - id: f8853c.line18
+    printed: "18"
+    label: "Enter the part of the amount on line 17 that is from qualified LTC insurance contracts"
+    type: NonNegDollars
+    expr: {op: copy, from: f8853c.line17}
+    refuses: [f8853c.nonqualified]
+    shown_when: f8853c.periodic
+    note: "Open: line 17 may include payments under a contract that is not a qualified LTC insurance contract. The caution says lines 18 through 26 must not be used for those, and the closed interface has no input for the qualified part. Chosen: when any line 17 payment is nonqualified (f8853c.nonqualified), the line is refused; otherwise all of line 17 is from qualified contracts. Display follows the Filing Requirements chart: lines 18-25 are completed only when payments were made on a per diem or other periodic basis (f8853c.periodic)."
+  - id: f8853c.line20
+    printed: "20"
+    label: "Add lines 18 and 19"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8853c.line18, f8853c.line19]}
+    shown_when: f8853c.periodic
+  - id: f8853c.h_per_diem
+    printed: "(helper)"
+    label: "$420 per day (the per diem limitation amount for 2025)"
+    type: NonNegDollars
+    expr: {op: param, ref: f8853c.per_diem_limit}
+  - id: f8853c.h_per_diem_days
+    printed: "(helper)"
+    label: "$420 multiplied by the number of days in the LTC period"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: f8853c.h_per_diem, count: f8853c.days}
+  - id: f8853c.h_zero
+    printed: "(helper)"
+    label: "Zero (no payments on a per diem or other periodic basis)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: f8853c.line21
+    printed: "21"
+    label: "Multiply $420 by the number of days in the LTC period"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8853c.periodic, {const: true}]}
+          then: f8853c.h_per_diem_days
+        - guard: {op: test, eq: [f8853c.periodic, {const: false}]}
+          then: f8853c.h_zero
+    refuses: [f8853c.others_paid, f8853c.rate_changed]
+    shown_when: f8853c.periodic
+    note: "Open: the method for the LTC period, multiple LTC periods, and multiple payees. Chosen: the tool computes a single LTC period at one payment rate (the Equal Payment Rate method), with f8853c.days days. It refuses when the rate changed or another contract started or stopped (f8853c.rate_changed): the instructions then require a separate Section C for each period. It also refuses when line 15 is Yes (f8853c.others_paid): the Multiple Payees statement is not computed. When there were no periodic payments, the chart says not to complete these lines, so the value is zero and the number of days is not asked."
+  - id: f8853c.line23
+    printed: "23"
+    label: "Enter the larger of line 21 or line 22"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [f8853c.line21, f8853c.line22]}
+    shown_when: f8853c.periodic
+  - id: f8853c.h_reimb_over
+    printed: "(helper)"
+    label: "Consistency check: reimbursements (line 24) are more than line 23"
+    type: Bool
+    expr: {op: test, gt: [f8853c.line24, f8853c.line23]}
+  - id: f8853c.line25
+    printed: "25"
+    label: "Per diem limitation. Subtract line 24 from line 23"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8853c.line23, take: f8853c.line24}
+    refuses:
+      - f8853c.pre1996
+      - {when: f8853c.h_reimb_over, when_known: true}
+    shown_when: f8853c.periodic
+    note: "Open: the form prints a plain subtraction, and the declared type is NonNegDollars. Chosen: a reimbursement figure larger than line 23 is treated as inconsistent supplied figures, and the line is refused when that is known. Otherwise the floor at zero never changes the result. The pre-August 1, 1996 contract caution (generally exclude such reimbursements unless the contract was exchanged or modified after July 31, 1996) is not computed, so f8853c.pre1996 refuses the line."
+  - id: f8853c.line26
+    printed: "26"
+    label: "Taxable payments. Subtract line 25 from line 20. If zero or less, enter -0-. Also include this amount in the total on Schedule 1 (Form 1040), line 8e"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8853c.line20, take: f8853c.line25}
+    note: "Line 16 skip rule (only terminally ill accelerated death benefits: enter -0- on line 26): this is covered because line 19 excludes amounts received while the insured was terminally ill. With no other periodic payments, lines 20 and 21 are zero, so line 26 is zero."
+```

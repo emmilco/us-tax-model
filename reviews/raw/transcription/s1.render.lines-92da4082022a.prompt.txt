@@ -1,0 +1,434 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "8a" (Dollars): Subtract helper "The net operating loss carried into 2025, asked only after a Yes to the question on a loss carried into 2025 (zero otherwise)" from helper "Year parameter sales.zero".
+    refusal: when s1.nol_before_limit_date_if_nol is true, cannot complete Form 172, NOL deduction limitation (a loss from a year before 2018). A net operating loss from a tax year that began before 2018 is deducted ahead of the limit on later losses; that is outside this tool.
+    refusal: when s1.nol_ebl_if_nol is true, cannot complete Form 172 and Form 8995 (a loss carried from an excess business loss). A net operating loss from an excess business loss is taken into the qualified business income of the year it is deducted; that is outside this tool.
+    refusal: when s1.nol_marital is true, cannot complete Form 172, Change in Marital Status. A net operating loss from a year when you were not married to your spouse of 2025, or when you filed jointly and now file alone, must be divided between the spouses; that is outside this tool.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.nol_amount_if_nol "The net operating loss carried into 2025, asked only after a Yes to the question on a loss carried into 2025 (zero otherwise)" (NonNegDollars): Choose — [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = true → helper "Net operating loss carried into 2025"] [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = false → helper "Year parameter sales.zero"]
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- s1.nol_before_limit_date_if_nol "A loss from a year before 2018, asked only with a loss carried into 2025 (no otherwise)" (Bool): Choose — [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = true → helper "Did any of the loss arise in a tax year that began before 2018?"] [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = false → helper "Year parameter household.no (false)"]
+- s1.nol_ebl_if_nol "A loss from an excess business loss, asked only with a loss carried into 2025 (no otherwise)" (Bool): Choose — [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = true → helper "Did any of the loss come from a business loss over the yearly limit (an excess business loss, Form 461)?"] [scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = false → helper "Year parameter household.no (false)"]
+- s1.nol_marital "The loss carried into 2025 must be divided between spouses (a change in marriage or in filing jointly since the loss)" (Bool): (helper "Not married to each other in all the years of the loss, asked only on a joint return with a loss carried into 2025 (no otherwise)" = true or helper "A joint return in a year of the loss, asked only on a return that is not joint with a loss carried into 2025 (no otherwise)" = true)
+- scope.nol "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" (on scope) (Bool): Input — Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?
+- s1.nol_amount "Net operating loss carried into 2025" (NonNegDollars): Input — The net operating loss from earlier years that you (or, on a joint return, you and your spouse) carry into 2025 and have not used up, from your records or Form 172; zero if none
+- s1.nol_before_limit_date "Did any of the loss arise in a tax year that began before 2018?" (Bool): Input — Did any of the net operating loss carried into 2025 arise in a tax year that began before January 1, 2018?
+- s1.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- s1.nol_ebl "Did any of the loss come from a business loss over the yearly limit (an excess business loss, Form 461)?" (Bool): Input — Did any of the net operating loss carried into 2025 come from an excess business loss disallowed in an earlier year (Form 461)?
+- s1.nol_not_married_if_joint "Not married to each other in all the years of the loss, asked only on a joint return with a loss carried into 2025 (no otherwise)" (Bool): Choose — [helper "A loss carried into 2025 on a joint return" = true → helper "Were the two of you not married to each other in a year the loss came from or was carried back to, or in a year since?"] [helper "A loss carried into 2025 on a joint return" = false → helper "Year parameter household.no (false)"]
+- s1.nol_was_joint_if_separate "A joint return in a year of the loss, asked only on a return that is not joint with a loss carried into 2025 (no otherwise)" (Bool): Choose — [helper "A loss carried into 2025 on a return that is not joint" = true → helper "Was a joint return filed for a year the loss came from or was carried back to, or for a year since?"] [helper "A loss carried into 2025 on a return that is not joint" = false → helper "Year parameter household.no (false)"]
+- s1.nol_joint "A loss carried into 2025 on a joint return" (Bool): scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = true and f1040 line Filing Status = 'mfj'
+- s1.nol_not_married "Were the two of you not married to each other in a year the loss came from or was carried back to, or in a year since?" (Bool): Input — Were you and your spouse not married to each other in a year any of the loss arose or was carried back to, or in any year from then to 2025?
+- s1.nol_separate "A loss carried into 2025 on a return that is not joint" (Bool): scope helper "Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction?" = true and f1040 line Filing Status ≠ 'mfj'
+- s1.nol_was_joint "Was a joint return filed for a year the loss came from or was carried back to, or for a year since?" (Bool): Input — Did you file a joint return for a year any of the loss arose or was carried back to, or for any year from then to 2024?
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== p525 (2025) page 33 of 42, in reading order =====
+fees are amounts you receive for services you perform as: • A corporate director; • An executor, administrator, or personal representative of an estate; • A manager of a trade or business you operated before declaring chapter 11 bankruptcy; • A notary public; or • An election precinct official.
+Tip: If you aren’t an employee and the fees for your services from a single payer in the course of the payer’s trade or business total $600 or more for the year, the payer should send you Form 1099-MISC.
+Corporate director. Corporate director fees are self-employment income. Report these payments on Schedule C (Form 1040).
+Personal representatives. All personal representatives must include in their gross income fees paid to them from an estate. If you aren’t in the trade or business of being an executor (for instance, you’re the executor of a friend’s or relative’s estate), report these fees on Schedule 1 (Form 1040), line 8z. If you’re in the trade or business of being an executor, report these fees as self-employment income on Schedule C (Form 1040). The fee isn’t includible in income if it’s waived.
+Manager of trade or business for bankruptcy estate. Include in your income all payments received from your bankruptcy estate for managing or operating a trade or business that you operated before you filed for bankruptcy. Report this income on Schedule 1 (Form 1040), line 8z.
+Notary public. Report payments for these services on Schedule C (Form 1040). These payments aren’t subject to self-employment tax. See the separate Instructions for Schedule SE (Form 1040) for details.
+Election precinct official. You should receive a Form W-2 showing payments for services performed as an election official or election worker. Report these payments on line 1a of Form 1040 or 1040-SR.
+Food program payments to daycare providers. If you operate a daycare service and receive payments under the Child and Adult Care Food Program administered by the Department of Agriculture that aren’t for your services, the payments aren’t included in your income in most cases. However, you must include in your income any part of the payments you don’t use to provide food to individuals eligible for help under the program.
+Foreign currency transactions. If you have a gain on a personal foreign currency transaction because of changes in exchange rates, you don’t have to include that gain in your income unless it’s more than $200. If the gain is more than $200, report it as a capital gain.
+Foster care providers. Generally, payment you receive from a state, a political subdivision, or a qualified foster care placement agency for caring for a qualified foster individual in your home is excluded from your income. However,
+you must include in your income payment to the extent it’s received for the care of more than five qualified foster individuals age 19 years or older. A qualified foster individual is a person who:
+1. Is living in a foster family home; and
+2. Was placed there by:
+a. An agency of a state or one of its political subdivisions, or
+b. A qualified foster care placement agency.
+Difficulty-of-care payments. These are payments that are designated by the payer as compensation for providing the additional care that is required for physically, mentally, or emotionally handicapped qualified foster individuals. A state must determine that the additional compensation is needed, and the care for which the payments are made must be provided in the foster care provider’s home in which the qualified foster individual was placed. Certain Medicaid waiver payments are treated as difficulty-of-care payments when received by an individual care provider for caring for an eligible individual (whether related or unrelated) living in the provider’s home. See Notice 2014-7, available at IRS.gov/irb/ 2014-4_IRB#NOT-2014-7; and related questions and answers, available at IRS.gov/ Individuals/Certain-Medicaid-Waiver-Payments-May-Be-Excludable-From-Income, for more information. You must include in your income difficulty-of-care payments to the extent they’re received for more than: • Ten qualified foster individuals under age 19, or • Five qualified foster individuals age 19 or older.
+Maintaining space in home. If you’re paid to maintain space in your home for emergency foster care, you must include the payment in your income.
+Reporting taxable payments. If you receive payments that you must include in your income and you’re in business as a foster care provider, report the payments on Schedule C (Form 1040). See Pub. 587 to help you determine the amount you can deduct for the use of your home.
+Found property. If you find and keep property that doesn’t belong to you that has been lost or abandoned (treasure trove), it’s taxable to you at its FMV in the first year it’s your undisputed possession.
+Free tour. If you received a free tour from a travel agency for organizing a group of tourists, you must include its value in your income. Report the FMV of the tour on Schedule 1 (Form 1040), line 8z, if you aren’t in the trade or business of organizing tours. You can’t deduct your expenses in serving as the voluntary leader of the group at the group’s request. If you organize tours as a trade or business, report the tour’s value on Schedule C (Form 1040).
+Gambling winnings. You must include your gambling winnings in your income on Schedule
+1 (Form 1040), line 8b. Winnings from fantasy sports leagues are gambling winnings. If you itemize your deductions on Schedule A (Form 1040), you can deduct gambling losses you had during the year, but only up to the amount of your winnings. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings.
+Lotteries and raffles. Winnings from lotteries and raffles are gambling winnings. In addition to cash winnings, you must include in your income the FMV of bonds, cars, houses, and other noncash prizes. However, the difference between the FMV and the cost of an oil and gas lease obtained from the government through a lottery isn’t includible in income.
+Installment payments. Generally, if you win a state lottery prize payable in installments, you must include in your gross income the annual payments and any amounts you receive designated as interest on the unpaid installments. If you sell future lottery payments for a lump sum, you must report the amount you receive from the sale as ordinary income (on Schedule 1 (Form 1040), line 8b) in the year you receive it.
+Form W-2G. You may have received a Form W-2G showing the amount of your gambling winnings and any tax taken out of them. Include the amount from box 1 on Schedule 1 (Form 1040), line 8b. Include the amount shown in box 4 on Form 1040 or 1040-SR, line 25c, as federal income tax withheld.
+Note: Engaging in gambling activities as a trade or business is considered self-employment. If you’re in the trade or business of gambling, use Schedule C (Form 1040). For tax years 2018 through 2025, professional gambling losses and expenses are limited to the amount of your winnings. This also means that a professional gambler cannot claim a loss on Schedule C (Form 1040) in a loss year, even if gambling expenses other than losses exceed gross gambling income. For additional assistance in determining if you must report self-employment income, please refer to Pub. 334.
+Gifts and inheritances. In most cases, property you receive as a gift, bequest, or inheritance isn’t included in your income. However, if property you receive this way later produces income such as interest, dividends, or rents, that income is taxable to you. If property is given to a trust and the income from it is paid, credited, or distributed to you, that income is also taxable to you. If the gift, bequest, or inheritance is the income from the property, that income is taxable to you.
+Inherited pension or IRA. If you inherited a pension or an IRA, you may have to include part of the inherited amount in your income. See Survivors and Beneficiaries in Pub. 575 if you inherited a pension. See What if You Inherit an IRA? in Pubs. 590-A and 590-B if you inherited an IRA.
+Expected inheritance. If you sell an interest in an expected inheritance from a living person, include the entire amount you receive in
+Publication 525 (2025)
+33
+
+
+===== i172 (Rev. December 2024 (Instructions for Form 172; the current irs-pdf edition; names 2018 through 2025)) page 1 of 7, in reading order =====
+Instructions for Form 172
+(Rev. December 2024)
+Net Operating Losses (NOLs) for Individuals, Estates, and Trusts For use with Form 172 (Rev. December 2024) or later revision
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 172 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form172.
+What’s New
+This form was created for taxpayers (other than corporations) to figure the amount of net operating loss that is available to carry back or carry forward.
+Reminders
+NOL carryback eliminated. Generally, you can only carry NOLs arising in tax years after 2020 to a later year. An exception applies to certain farming losses, which may be carried back 2 years. See section 172(b) and Pub. 225, Farmer’s Tax Guide.
+NOL deduction limitation. In general, your NOL deduction for tax years beginning after December 31, 2020, cannot exceed the sum of: (1) the NOLs carried to the year from tax years beginning before January 1, 2018; plus, (2) the lesser of: (a) the NOLs carried to the year from tax years beginning after December 31, 2017, or (b) 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs, or Qualified Business Income (QBI), or section 250 deductions, over the NOLs carried to the year from tax years beginning before January 1, 2018.
+General Instructions
+Purpose of Form
+Individuals, estates, and trusts use Form 172 to figure the amount of the NOL that is available for carrying back or forward.
+If your deductions for the year are more than your income for the year, you may have a net operating loss. An NOL year is the year in which an NOL occurs. You can use an NOL by deducting it from your income in another year or years.
+To have an NOL, your loss must generally be caused by deductions from your: • Trade or business, • Work as an employee (although not deductible for most taxpayers for 2018 through 2025), • Casualty and theft losses resulting from a federally declared disaster, • Moving expenses (although not deductible for most taxpayers for 2018 through 2025), or • Rental property.
+A loss from operating a business is the most common reason for an NOL.
+Partnerships and S corporations generally can’t use an NOL. However, partners or shareholders can use their separate shares
+of the partnership’s or S corporation’s business income and business deductions to figure their individual NOLs.
+Carrying back an NOL to an earlier tax year may create an alternative minimum tax (AMT) liability for that earlier year. This may be true even if there was no AMT liability on the tax return filed for that earlier year.
+!
+CAUTION
+Carrying back an NOL to tax year 2021 may create an excess advance child tax credit (CTC) payment, based on the refigured adjusted gross income (AGI) and Modified AGI (MAGI). With the NOL reduction in MAGI, however, repayment protection under section 24(j) may reduce the amount of tax you owe, based on certain income thresholds. See the 2021 Instructions for Schedule 8812 (Form 1040) for more details.
+!
+CAUTION
+Individuals, estates, and trusts that carry NOLs back to years in which they have a section 965(a) inclusion (“965 year”) may not use this form. You must use an amended return to carry back to such years.
+!
+CAUTION
+Keeping records. You should keep records for any tax year that generates an NOL for 3 years after you have used the carryback/ carryforward or 3 years after the carryforward expires.
+Election to waive carryback. A taxpayer may elect to waive carrybacks. See section 172 for details.
+NOL Steps
+Follow Steps 1 through 5 to figure and use your NOL.
+Step 1. Complete your tax return for the year. You may have an NOL if a negative amount appears in these cases. • Individuals—You subtract your standard deduction or itemized deductions from your adjusted gross income (AGI). • Estates and trusts—You combine taxable income, charitable deductions, income distribution deduction, and exemption amounts from your Form 1041.
+Step 2. Determine whether you have an NOL and its amounts. See How To Figure an NOL, later. If you do not have an NOL, stop here.
+Step 3. If applicable, decide whether to carry the NOL back to a past year, or to waive the carryback period and instead carry the NOL forward to a future year. See When To Use an NOL, later.
+Step 4. Deduct the NOL in the carryback or carryforward year. See How to Claim an NOL Deduction, later.
+Step 5. Determine the amount of your unused NOL. See How to Figure an NOL Carryover, later. Carry the unused NOL to the next carryback or carryforward year and begin again at Step 4.
+Note. If your NOL deduction includes more than one NOL amount, apply Step 5 separately to each NOL amount, starting with the amount from the earliest year.
+How To Figure an NOL
+If your deductions for the year are more than your income for the year, you may have an NOL.
+Instructions for Form 172 (Rev. 12-2024) Catalog Number 94487B
+Dec 23, 2024
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i172 (Rev. December 2024 (Instructions for Form 172; the current irs-pdf edition; names 2018 through 2025)) page 2 of 7, in reading order =====
+There are rules that limit what you can deduct when figuring an NOL. In general, the following items are not allowed when figuring an NOL. • Capital losses in excess of capital gains. • The section 1202 exclusion of the gain from the sale or exchange of qualified small business stock. • Nonbusiness deductions in excess of nonbusiness income. • The NOL deduction. • The section 199A deduction for qualified business income.
+When To Use an NOL
+If you have an NOL for a tax year ending after 2020, only the farming loss portion, if any, can be carried back.
+NOL year. This is the year in which the NOL occurred.
+Exception to the No Carryback Rule. Farming losses, defined next, qualify for a 2-year carryback period. Only the farming loss portion of an NOL can be carried back 2 years. The 80% limitation rule does not apply to a carryback period before 2021. Farming business. A farming business is a trade or business involving cultivation of land or the raising or harvesting of any agricultural or horticultural commodity. A farming business can include operating a nursery or sod farm or raising or harvesting most ornamental trees or trees bearing fruit, nuts, or other crops. The raising, shearing, feeding, caring for, training, and management of animals is also considered a farming business. A farming business does not include contract harvesting of an agricultural or horticultural commodity grown or raised by someone else. It also does not include a business in which you merely buy or sell plants or animals grown or raised entirely by someone else.
+Farming loss. A farming loss is the smaller of: • The amount that would be the NOL for the tax year if only income and deductions from farming businesses (as defined in section 263A(e)(4)) were taken into account, or • The NOL for the tax year.
+Annual losses limited. Noncorporate taxpayers may be subject to excess business loss limitations. For more information see Excess Business Loss, later.
+Waiving the Carryback Period
+To make this choice, attach a statement to your original return filed by the due date (including extensions) for the NOL year. This statement must show that you are choosing to waive the carryback period under section 172(b).
+If you filed your original return on time but did not file the statement with it, you can make this choice on an amended return filed within 6 months of the due date of the return (excluding extensions). Attach a statement to your amended return, and write “Filed pursuant to section 301.9100-2” at the top of the statement.
+Once you choose to waive the carryback period, it is generally irrevocable. The election must be made by the due date of the return, including extensions.
+If you do not file this statement on time, you cannot waive the carryback period.
+!
+CAUTION
+How to Carry an NOL Back or Forward
+If you choose to carry back a farming loss, you must first carry the farming loss to the earliest year in the 2-year carryback period. If the farming loss is not used up, you can carry the rest to the next earliest carryback year, and then on to carryover years after the loss year, and so on.
+If you waive the carryback period or do not use up all of the farming loss in the carryback period, you will have an NOL that
+can be carried forward indefinitely until used up. This NOL will be equal to the sum of what remains of the farming loss, plus any nonfarm NOL, plus any excess business loss for the NOL year. See Excess Business Loss, later. Start by carrying the NOL to the first tax year after the NOL year. If you do not use it up, carry the unused part to the next year. Continue to carry any unused part of the NOL forward until the NOL is used up.
+For nonfarming businesses, since you can’t carry the NOL to an earlier year, your NOL deduction for tax years beginning after December 31, 2020, cannot exceed the sum of: 1. The NOLs carried to the year from tax years beginning before January 1, 2018; plus 2. The lesser of:
+a. The NOLs carried to the year from tax years beginning after December 31, 2017, or b. 80% of the excess (if any) of taxable income computed without regard to deductions for NOLs, or Qualified Business Income (QBI), or section 250 deductions, over the NOLs carried to the year from tax years beginning before January 1, 2018.
+Only NOLs arising after 2017 and carried forward to a year after 2020 are subject to the 80%-of-taxable-income limit. The total amount of any NOL deduction for 2021 or thereafter that is attributable to NOLs from tax years after 2017 can’t exceed 80% of taxable income without regard to the NOL deduction or sections 199A or 250.
+How to Claim an NOL Deduction
+If you carried the NOL to an earlier year, your NOL deduction is the carried over NOL minus the NOL amount you used in the earlier year or years. If you carry more than one NOL to the same year, your NOL deduction is the total of these carrybacks and carryovers.
+NOL resulting in no taxable income. If your NOL is more than the taxable income of the year you carry it to (figured before deducting the NOL), you will generally have an NOL carryover to the next year. See How to Figure an NOL Carryover, later, to determine how much NOL you have used and how much you carry to the next year.
+Deducting a Carryback
+If you carry back your NOL, you can use either Form 1045 or Form 1040-X. You can get your refund faster by using Form 1045, but you have a shorter time to file it and because it is not treated as a claim for credit or refund, you may need to file a claim for credit or refund (such as Form 1040-X) if your application on Form 1045 is disallowed. For more information, see the Instructions for Form 1045. You can use Form 1045 to apply an NOL to all carryback years. If you use Form 1040-X, you must use a separate Form 1040-X for each carryback year to which you apply the NOL.
+Estates and trusts that do not file Form 1045 must file an amended Form 1041 (instead of Form 1040-X) for each carryback year to which NOLs are applied. Use a copy of the appropriate year's Form 1041, check the Net operating loss carryback box, and follow the Form 1041 instructions for amended returns. Include the NOL deduction with other deductions not subject to the 2% limit. Also, see the special procedures for filing an amended return due to an NOL carryback, explained under Form 1040-X, later.
+Carrying back an NOL to an earlier tax year may create an alternative minimum tax (AMT) liability for that earlier year. This may be true even if there was no AMT liability on the tax return filed for that earlier year.
+!
+CAUTION
+2
+
+
+===== i172 (Rev. December 2024 (Instructions for Form 172; the current irs-pdf edition; names 2018 through 2025)) page 3 of 7, in reading order =====
+Form 1045. You can apply for a quick refund by filing Form 1045. This form results in a tentative adjustment of tax in the carryback year. If the IRS refunds or credits an amount to you from Form 1045 and later determines that the refund or credit is too much, the IRS may assess and collect the excess immediately. Generally, you must file Form 1045 on or after the date you file your tax return for the NOL year, but not later than 1 year after the end of the NOL year. If the last day of the NOL year falls on a Saturday, Sunday, or holiday, the form will be considered timely filed if postmarked on the next business day.
+If you were affected by a federally declared disaster, you may have additional time to file your Form 1045. For more information, go to IRS.gov/DisasterTaxRelief.
+!
+CAUTION
+Attach Form 172 to your Form 1045 if it applies.
+Form 1040-X If you do not file Form 1045, you can file Form 1040-X to get a refund of tax because of an NOL carryback. Generally, file Form 1040-X for the carryback year within 3 years after the due date, including extensions, for filing the return for the NOL year.
+Filing Form 1040-X does not extend the carryback period. See When To Use an NOL, earlier.
+!
+CAUTION
+Attach a Form 172 for each NOL to your Form 1040-X if it applies to the computation of your NOL.
+Deducting a Carryforward
+If you carry forward your NOL to a tax year after the NOL year, list your NOL deduction as a negative figure on Schedule 1 (Form 1040) for the year to which the NOL is carried. Estates and trusts, include an NOL deduction on Form 1041.
+Attach a Form 172 for each NOL to your Form 1040 or Form 1041 if it applies.
+Change in Marital Status
+If you and your spouse were not married to each other in all years involved in figuring NOL carrybacks and carryovers, only the spouse who had the loss can take the NOL deduction. If you file a joint return, the NOL deduction is limited to the income of that spouse.
+For example, if your marital status changes because of death or divorce, and in a later year you have an NOL, you can carry back that loss only to the part of the income reported on the joint return (filed with your former spouse) that was related to your taxable income. After you deduct the NOL in the carryback year, the joint rates apply to the resulting taxable income.
+Refund limit. If you are not married in the NOL year (or are married to a different spouse), and in the carryback year you were married and filed a joint return, your refund for the overpaid joint tax may be limited. You can claim a refund for the difference between your share of the refigured tax and your contribution toward the tax paid on the joint return. The refund cannot be more than the joint overpayment. Attach a statement showing how you figured your refund. Figuring your share of a joint tax liability. There are five steps for figuring your share of the refigured joint tax liability. 1. Figure your total tax as though you had filed as married filing separately. 2. Figure your spouse's total tax as though your spouse also had filed as married filing separately. 3. Add the amounts in (1) and (2). 4. Divide the amount in (1) by the amount in (3).
+5. Multiply the refigured tax on your joint return by the amount figured in (4). This is your share of the joint tax liability.
+Figuring your contribution toward tax paid. Unless you have an agreement or clear evidence of each spouse's contributions toward the payment of the joint tax liability, figure your contribution by adding the tax withheld on your wages and your share of joint estimated tax payments or tax paid with the return. If the original return for the carryback year resulted in an overpayment, reduce your contribution by your share of the tax refund. Figure your share of a joint payment or refund by the same method used in figuring your share of the joint tax liability. Use your taxable income as originally reported on the joint return in steps 1 and 2 above, and substitute the joint payment or refund for the refigured joint tax in step 5.
+Change in Filing Status
+If you and your spouse were married and filed a joint return for each year involved in figuring NOL carrybacks and carryovers, figure the NOL deduction on a joint return as you would for an individual. However, treat the NOL deduction as a joint NOL.
+If you and your spouse were married and filed separate returns for each year involved in figuring NOL carrybacks and carryovers, the spouse who sustained the loss may take the NOL deduction on a separate return.
+Special rules apply for figuring the NOL carrybacks and carryovers of married people whose filing status changes for any tax year involved in figuring an NOL carryback or carryover.
+Separate to joint return. If you and your spouse file a joint return for the tax year, and were married but filed separate returns for any of the tax years involved in figuring the NOL carryback or carryover, treat the separate carryback or carryover as a joint carryback or carryover.
+Joint to separate returns. If you and your spouse file separate returns for a tax year, but filed a joint return for any or all of the tax years involved in figuring the NOL carryover, figure each of your carryovers separately by separating the NOL portion for each spouse from within the joint return. Because the joint NOL is being carried to a tax year involving separate returns, the separate NOL of each spouse must be figured. Joint return in NOL year. Figure each spouse's share of the joint NOL through the following steps. 1. Figure each spouse's NOL as if he or she filed a separate return. See How To Figure an NOL, earlier. If only one spouse has an NOL, stop here. All of the joint NOL is that spouse's NOL. 2. If both spouses have an NOL, multiply the joint NOL by a fraction, the numerator of which is spouse A's NOL figured in (1) and the denominator of which is the total of the spouses' NOLs figured in (1). The result is spouse A's share of the joint NOL. The rest of the joint NOL is spouse B's share.
+Example 1. Mark and Nancy are married and file a joint return for the current tax year. They have an NOL of $5,000 from a farming business. They carry the NOL back to the second preceding tax year, a year in which Mark and Nancy filed separate returns. Figured separately, Nancy's current tax year deductions were more than her income, and Mark's income was more than his deductions. Mark does not have any NOL to carry back. Nancy can carry back the entire $5,000 NOL to her separate return for the second preceding tax year.
+Example 2. Assume the same facts as in Example 1, except that both Mark and Nancy had deductions in the current tax year that were more than their income. Figured separately, his NOL is $1,800 and her NOL is $3,000. The sum of their separate NOLs ($4,800) is less than their $5,000 joint NOL because his deductions included a $200 net capital loss that is not allowed in figuring his separate NOL. The loss is allowed in figuring their
+3
+
+
+===== i172 (Rev. December 2024 (Instructions for Form 172; the current irs-pdf edition; names 2018 through 2025)) page 4 of 7, in reading order =====
+joint NOL because it was offset by Nancy's capital gains. Mark's share of their $5,000 joint NOL is $1,875 ($5,000 × $1,800/$4,800) and Nancy's is $3,125 ($5,000 − $1,875).
+How to Figure an NOL Carryover
+If your NOL is more than your taxable income for the year to which you carry it (figured before deducting the NOL), you may have an NOL carryover. You must make certain modifications to your taxable income to determine how much NOL you will use up in that year and how much you can carry over to the next tax year. Your carryover is the excess of your NOL deduction over your modified taxable income for the carryback or carryforward year. If your NOL deduction includes more than one NOL, apply the NOLs against your modified taxable income in the same order in which you incurred them, starting with the earliest.
+Modified taxable income. Your modified taxable income is your taxable income figured with the following changes. 1. You cannot claim an NOL deduction for the NOL carryover you are figuring or for any later NOL. 2. You cannot claim a deduction for capital losses in excess of your capital gains. Also, you must increase your taxable income by the amount of any section 1202 exclusion. 3. You cannot claim a deduction for your exemptions for yourself, your spouse, or your dependents. 4. You must figure any item affected by the amount of your AGI after making the changes in (1), (2), and (3) above, and certain other changes to your AGI that result from (1), (2), and (3). This includes income and deduction items used to figure AGI (for example, IRA deductions), as well as certain itemized deductions. To figure a charitable contribution deduction, do not include deductions for NOL carrybacks in the change in (1) but do include deductions for NOL carryforwards from tax years before the NOL year.
+Your taxable income as modified cannot be less than zero. You can use Form 172, Part II, to figure your modified taxable income for carryback years and your carryover from each of those years.
+Excess Business Loss
+Noncorporate taxpayers may be subject to excess business loss limitations. The at-risk limits and the passive activity limits are applied before figuring the amount of any excess business loss. An excess business loss is the amount by which the total deductions attributable to all of your trades or businesses exceed your total gross income and gains attributable to those trades or businesses plus the threshold amount for excess business losses. The threshold amount for your NOL year can be found in the Instructions for Form 461. The excess is treated as an NOL to be carried forward. Further, when carryforwards can be used, they can only offset 80% of taxable income in future years. A trade or business includes, but is not limited to, Schedule C and Schedule F activities, and certain activities reported on Schedule E. (In the case of a partnership or S corporation, although the limitation is applied at the partner or shareholder level, the trade or business determination is made at the entity’s level.) Business gains and losses reported on Schedule D and Form 4797 are included in the excess business loss calculation. Excess business losses that are disallowed are treated as an NOL carryover to the following tax year. See Form 461 and its instructions for details. For application of these rules to farmers, see also Pub. 225 and the Instructions for Schedule F (Form 1040 or 1040-SR). Use NOL Carryover with an Excess Business Loss Worksheet below to figure the total NOL carryover with an excess business loss.
+Example. For the current tax year, an unmarried taxpayer operates a Schedule C business and incurs a loss of $1 million.
+The taxpayer completes Form 461 and determines that they have incurred an excess business loss of $738,000. The taxpayer reports the excess business loss as a positive number on Schedule 1 (Form 1040 or 1040-SR) – effectively offsetting part of the loss claimed on Schedule C. This excess business loss of $738,000 will be treated as an NOL carryover to the next tax year. The taxpayer must then complete the NOL Carryover with an Excess Business Loss Worksheet below to figure the total NOL carryover from the current tax year to the next tax year.
+NOL Carryover with an Excess Business Loss Worksheet
+For Use by Individuals, Estates, and Trusts (Keep for you records.)
+1. Enter the amount from Form 172, line 33, if less than zero. Enter as a negative number. . . . . . . . . . . . . .
+2. Portion of line 1 above that is a loss that was carried back and used. Enter as a positive number . . . . . . .
+3. Enter the total excess business loss from Form 461. Enter as a negative number . . . . . . . . . . . . . . . . .
+4. Combine lines 1 through 3. This is your NOL to carry over to the next tax year . . . . . . . . . . . . . . . . . . . .
+Specific Instructions
+Tax Year
+Above your name, enter the calendar year or other tax year you are using. If you are a fiscal year filer using a tax year other than January 1 through December 31, enter the beginning and ending months of your fiscal year in the entry space provided.
+Address
+P.O. box. Enter your box number only if your post office doesn't deliver mail to your home.
+Foreign address. If you have a foreign address, enter the city name on the appropriate line. Don’t enter any other information on that line, but also complete the spaces below that line. Don’t abbreviate the country name. Follow the country’s practice for entering the postal code and the name of the province, county, or state.
+Part I—NOL
+Complete Part I to figure the amount of the NOL that is available for carryback or carryforward.
+Line 2—Nonbusiness Capital Losses
+Don't include on this line any section 1202 exclusion amounts (even if entered as a loss on Schedule D (Form 1041)).
+Line 6—Nonbusiness Deductions
+Enter as a positive number deductions that aren't connected with a trade or business. They include: • Health savings account deduction, • Archer MSA deduction, • Deductions for payments on behalf of a self-employed individual to a SEP, SIMPLE, or qualified plan, • IRA deductions, • Alimony paid, • Most itemized deductions (except for casualty and theft losses resulting from a federally declared disaster and state income tax on trade or business income), and • Standard deduction.
+4
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i8995 (2025; printed date 2026-01-26) page 3 of 11, in reading order =====
+• Amounts received as guaranteed payments. • Amounts received as payments by a partner for services other
+than in a capacity as a partner. • Items treated as capital gains or losses under any provision of the Internal Revenue Code (Code). • Dividends and dividend equivalents. • Interest income not properly allocable to a trade or business. • Commodities transactions or foreign currency gains or losses. • Income, loss, or deductions from notional principal contracts. • Annuities (unless received in connection with the trade or business). • Qualified REIT dividends. • Qualified PTP income. • Tip income under section 224 that is excluded from the net profit of the trade or business.
+See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income.
+When losses or deductions are suspended, you must determine the qualified portion of the losses or deductions that must be included in QBI in subsequent years when allowed in calculating your taxable income. In general, losses and deductions incurred prior to 2018 are not qualified losses or deductions and are not included in QBI in the year they are included in calculating taxable income.
+If a loss or deduction is partially suspended, only the portion of the allowed loss or deduction attributable to QBI must be considered when determining QBI from the trade or business in the year the loss or deduction is incurred. The portion of the allowed loss or deduction attributable to QBI is determined by first calculating the percentage of the total loss attributable to QBI by dividing the portion of the total loss attributable to QBI by the overall total loss. The allowed loss or deduction is then multiplied by this percentage to determine the portion of the allowed loss or deduction attributable to QBI.
+If your trade or business is an SSTB, whether the trade or business is a qualified trade or business is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction.
+Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each category of loss or deduction until the loss or deduction is no longer suspended. For an example of a reasonable method to track and compute the amount of previously disallowed losses or deductions to be included in your QBI deduction calculation in the year allowed, see Tracking Losses or Deductions Suspended by Other Provisions, later.
+When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward from a separate trade or business when calculating the current year’s QBI deduction. See Line 3.
+Any qualified loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A
+(Form 8995-A) as the applicable percentage was previously determined and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Determining if items included on Schedule K-1 are included in QBI. The amounts reported on your Schedule K-1 as “QBI/Qualified PTP Items Subject to Taxpayer-Specific Determinations” from a partnership, S corporation, estate, or trust aren’t automatically included in your QBI. To figure if the item of income, gain, deduction, or loss is included in QBI, you must look to how it’s reported on your federal income tax return. For example, ordinary business income or loss is generally included in QBI if it was used in computing your taxable income, not excluded, suspended, or disallowed under any other section of the Code. Also, a section 1231 gain or loss is only includible in QBI if it isn’t capital gain or loss. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining if information reported on your Form 1099-PATR is included in QBI. The amounts reported to you as your share of patronage dividends and similar payments on Form 1099-PATR aren’t automatically included in your QBI. Payments may be included in QBI to the extent they are (1) related to your trade or business, (2) reported to you by the cooperative as qualified income items on an attachment to Form 1099-PATR, and (3) not payments reported as from an SSTB, unless your taxable income is at or below the threshold, in which case payments from SSTBs are included in your QBI. If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.
+Determining if items on Schedule C (Form 1040) are included in QBI. The net gain or loss reported on your Schedule C (Form 1040) isn’t automatically included in your QBI. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining Your Qualified REIT Dividends and Qualified PTP Income/ Loss
+Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn’t obligated to someone else and that isn’t a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC). This amount is reported to you on Form 1099-DIV, line 5.
+Qualified PTP income or loss includes your share of qualified items of income, gain, deduction, and loss from a PTP that is not treated as a corporation for federal income tax purposes. It may also include gain or loss recognized on the disposition of your partnership interest that isn’t treated as a capital gain or loss.
+Note: PTP income generated by an SSTB may be limited to the applicable percentage or excluded if your taxable income exceeds the threshold, in which case you may need to complete Part II of Schedule A (Form 8995-A). See the Instructions for Form 8995-A for more information. When losses or deductions from a PTP are suspended in the year incurred, you must determine the qualified portion of the losses or deductions that must be included as qualified PTP losses or deductions in subsequent years when allowed in calculating your taxable income. In general, losses and deductions that were incurred prior to 2018 are not qualified PTP losses or deductions and are not included in calculating taxable income.
+3
+Instructions for Form 8995 (2025)
+

@@ -1,0 +1,19 @@
+lines:
+  - key: "eic_above_zero"
+    status: MISMATCH
+    reason: "Worksheet B does not use line 11 here; the IRS text says 'enter the amount from line 4b on line 6 of this worksheet,' and Worksheet A line 6 is 'your earned income credit.'"
+  - key: "eic_claimed"
+    status: MISMATCH
+    reason: "It repeats the Worksheet B line 11 error and gates on the Worksheet A Step 6 path; the IRS text says a filer answering Yes to Step 5 question 2 should 'Skip question 3 and Step 6; go to Worksheet B.'"
+  - key: "claims_8862_credit"
+    status: MATCH
+    reason: "Schedule 8812 line 12 asks 'Is the amount on line 8 more than the amount on line 11?' and stops all three credits if not, so this gate matches the IRS text."
+  - key: "credit_disallowed_if_claimed"
+    status: MATCH
+    reason: "The IRS Form 8862 who-must-file language uses the same EIC after-1996 and CTC/ACTC/ODC after-2015 reduced-or-disallowed conditions, including the 2- or 10-year disallowance period, and no Form 8862 issue arises unless a credit is claimed."
+  - key: "ctc_disallowed_claim"
+    status: MISMATCH
+    reason: "It uses the combined any-credit disallowance answer. The IRS requires Form 8862 for CTC/ACTC/ODC only if 'your child tax credit ... additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced,' not merely because an EIC was disallowed."
+  - key: "eic_disallowed_claim"
+    status: MISMATCH
+    reason: "It uses the combined any-credit disallowance answer. The IRS says Form 8862 for EIC applies when 'your EIC for a year after 1996 was reduced or disallowed,' not when only a child-tax credit was disallowed; it also repeats the Worksheet B line 11 error."

@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer born in 2011 or later (for example, a 13-year-old filing their own first return to get back withholding) is under age 16 at the end of 2025, but the computed condition 'born in 2010' is false, so the question is never asked and the line is set to no."
+    irs_text: "\"You can’t use the Self-Select PIN method if you are a first-time filer under age 16 at the end of 2025.\" (i1040gi 2025, p. 66)"
+    why: "Anyone born from 2010 through 2025 can be under 16 at the end of 2025. A gate that checks only for birth year 2010 misses every younger filer that this restriction covers."
+  - kind: "SOURCE"
+    situation: "The cited text sets the condition as a first-time filer under 16 at year end, but the gate tests only for birth year 2010."
+    irs_text: "\"You can’t use the Self-Select PIN method if you are a first-time filer under age 16 at the end of 2025.\" (i1040gi 2025, p. 66)"
+    why: "The cited condition is age under 16 at the end of 2025 combined with first-time-filer status. 'Born in 2010' covers a different set of birth years and ignores first-time-filer status."
+  - kind: "WIDE"
+    situation: "A filer born in 2010 who has filed before, or who signs with a Practitioner PIN or on paper, answers yes, but the restriction does not apply to them."
+    irs_text: "\"You can’t use the Self-Select PIN method if you are a first-time filer under age 16 at the end of 2025.\" (i1040gi 2025, p. 66)"
+    why: "The restriction applies only to first-time filers using the Self-Select PIN method, so a yes from these filers is broader than the text requires."
+```

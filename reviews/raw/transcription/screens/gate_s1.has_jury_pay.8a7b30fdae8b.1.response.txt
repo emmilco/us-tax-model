@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "The filer (or spouse) got jury duty pay and kept it, so line 8h is more than zero but nothing was given to an employer."
+    irs_text: "i1040gi p. 99, Line 24a: \"Enter your jury duty pay if you gave the pay to your employer because your employer paid your salary while you served on the jury\""
+    why: "Line 24a has an amount only when the pay was turned over to an employer. The gate still asks the question here, and the filer answers 0 as the help text says. This is harmless."

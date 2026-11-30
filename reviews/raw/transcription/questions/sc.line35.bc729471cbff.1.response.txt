@@ -1,0 +1,12 @@
+verdict: "WRONG_FIGURE"
+findings:
+  - kind: "WRONG_FIGURE"
+    situation: "A filer who changes the business's inventory accounting method starting in 2025 follows the question's parenthetical and enters last year's closing inventory as originally reported, not the amount refigured under the new method."
+    source_text: "i1040sc 2025 p.15, Line 35: \"If you are changing your method of accounting beginning with 2025, refigure last year's closing inventory using your new method of accounting and enter the result on line 35.\" Also f1040sc 2025 p.2, line 35: \"If different from last year's closing inventory, attach explanation\"; question: \"(the same as your closing inventory for 2024)\""
+    why: "The question says the opening inventory equals the 2024 closing figure, so a filer changing methods gives the amount before the refigure. Line 40 needs the refigured opening inventory, and the form expects that it can differ from last year's closing inventory."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A fiscal-year filer whose 2025 tax year starts, for example, July 1, 2025 could give inventory as of January 1, 2025 instead of the start of the tax year."
+    source_text: "i1040sc 2025 p.15, Part III: \"you must take inventories into account at the beginning and end of your tax year\"; question: \"Inventory at the beginning of 2025 (the same as your closing inventory for 2024)\""
+    why: "\"Beginning of 2025\" and \"closing inventory for 2024\" can be read as calendar dates, while line 35 needs inventory at the beginning of the tax year. For a fiscal-year filer the two readings give different amounts."
+    bound: ""

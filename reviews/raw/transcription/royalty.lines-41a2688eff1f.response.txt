@@ -1,0 +1,92 @@
+```yaml
+lines:
+  - id: royalty.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount entered)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "The IRS text gives no zero amount. This is a zero-valued money parameter for expense lines with no costs. sales.zero was chosen from the supplied catalog because no royalty-specific zero parameter exists."
+
+  - id: royalty.line10
+    printed: "10"
+    label: "Legal and other professional fees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt10
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "The instructions for line 10 include fees for tax advice and for preparing tax forms related to royalty properties. Fees to defend or protect title, recover property, or develop or improve property are not deductible here; they are capitalized. The amount is the filer's supplied figure. It is zero when the filer reports no costs for the property."
+
+  - id: royalty.line16
+    printed: "16"
+    label: "Taxes"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt16
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "The line 4 instructions say to include on line 16 the taxes withheld by the producer. The supplied input amt16 already includes withheld taxes. Line 16 is zero when the filer reports no costs."
+
+  - id: royalty.line19
+    printed: "19"
+    label: "Other (list)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt19
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "Line 19 covers ordinary and necessary expenses not listed on lines 5 through 18. Depletion and depreciation belong on line 18 and are excluded from the input. Line 19 is zero when the filer reports no costs."
+
+  - id: royalty.h_line21_full
+    printed: "(helper)"
+    label: "Subtract line 20 from line 4 (royalties)"
+    type: Dollars
+    expr: {op: subtract, from: royalty.line4, take: royalty.line20}
+
+  - id: royalty.h_has_loss
+    printed: "(helper)"
+    label: "Is the result on line 21 a loss?"
+    type: Bool
+    expr: {op: test, lt: [royalty.h_line21_full, {const: 0}]}
+
+  - id: royalty.h_not_at_risk_if_loss
+    printed: "(helper)"
+    label: "Line 21 is a loss and there are amounts for which you are not at risk (Form 6198 required)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [royalty.h_has_loss, {const: true}]}
+        - {op: test, eq: [royalty.not_at_risk, {const: true}]}
+
+  - id: royalty.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr: {op: copy, from: royalty.h_line21_full}
+    refuses: [royalty.business, royalty.capital, royalty.h_not_at_risk_if_loss]
+    note: "Line 4 instructions: royalties from a business as a self-employed writer, inventor or artist, or NIL business income, go on Schedule C, not Schedule E. A patent transfer or a coal or iron ore disposal may be treated as a capital asset sale (Pub. 544). The tool refuses both cases. The line 21 instructions send a loss with amounts not at risk to Form 6198 for the deductible loss. The tool refuses that case instead of computing the Form 6198 limit."
+
+  - id: royalty.loss
+    printed: "(helper)"
+    label: "Royalty loss from line 21 (for Schedule E, line 25)"
+    type: Dollars
+    expr: {op: smaller_of, of: [royalty.line21, royalty.h_zero]}
+    note: "Line 25 says 'Add royalty losses from line 21 ... Enter total losses here', in parentheses. The text does not fix the sign of this interface. I chose the signed amount: line 21 when it is a loss (negative), otherwise zero."
+
+  - id: royalty.loss_abs
+    printed: "(helper)"
+    label: "Royalty loss from line 21, as a positive amount"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: royalty.h_zero, take: royalty.line21}
+    note: "This is the size of the line 21 loss: zero minus line 21, floored at zero. It is zero when line 21 is not a loss."
+```

@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "The filer's spouse has a general-purpose HRA (or health FSA) at work that reimburses only the spouse's own expenses, so the person being asked is not covered by it, yet the question and help direct a Yes for that person."
+    source_text: "p969 p. 5, Other employee health plans: \"An employee covered by an HDHP and a health FSA or an HRA that pays or reimburses qualified medical expenses can't generally make contributions to an HSA.\""
+    why: "The text disqualifies the individual who is covered by the arrangement, but the question asks \"Did you or your spouse have a health FSA or HRA at work\" and the help says \"It counts as other health coverage for you and your spouse alike, even when only one person signed up for it\". This brings in a Yes for a person whose expenses the arrangement cannot pay."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The filer has a limited-purpose health FSA or HRA that pays dental and vision plus preventive care (or accident, disability or telehealth items) and answers Yes because it does not pay only dental and vision."
+    source_text: "p969 p. 5: \"Limited-purpose health FSA or HRA. These arrangements can pay or reimburse the items listed earlier under Other health coverage except long-term care. Also, these arrangements can pay or reimburse preventive care expenses because they can be paid without having to satisfy the deductible.\""
+    why: "The help says \"Answer No if it pays only dental and vision costs\", which is narrower than the permitted limited-purpose arrangement. A filer whose arrangement also pays preventive care, accident, disability or telehealth costs would truthfully answer Yes, though the text still lets that person contribute."
+    bound: ""

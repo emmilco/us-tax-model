@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer has cash or card tips not reported in full to an employer but no noncash tips, so the gate is true while the noncash-tips line has no amount."
+    irs_text: "i1040gi p. 24, Line 1c: 'Also, include the value of any noncash tips you received, such as tickets, passes, or other items of value.'"
+    why: "The gate is broader than the noncash-tips line because it also turns on unreported cash or card tips. With no noncash tips, the gated line is zero, so this is only an extra question, not a missed amount."

@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A New York resident bought an item out of state and paid that state's sales tax at a rate equal to or higher than the New York combined rate. The filer answers yes and is asked the DMV question, but the credit for the other state's tax leaves no New York use tax due."
+    irs_text: "ny_it201i p. 18: \"Note: You may be entitled to a credit for sales tax paid to another state. See the exact calculation method in the instructions for Form ST-141\""
+    why: "The gate counts any purchase made without New York tax, even when the credit for tax paid to another state removes the liability. This only costs an extra question."

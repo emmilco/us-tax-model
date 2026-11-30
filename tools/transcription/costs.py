@@ -81,7 +81,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--by", default="year,jurisdiction,family,kind", help="comma-separated: " + ", ".join(KEYS))
     ap.add_argument("--since", help="only calls on or after this UTC date")
-    ap.add_argument("--ledger", default=os.path.join(transcribe.RAW, transcribe.LEDGER_NAME))
+    ap.add_argument("--ledger", default=transcribe.ledger_path())
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--yield", dest="yield_report", action="store_true", help="print the review-yield report")
     ap.add_argument("--out", help="with --yield: write the report here")

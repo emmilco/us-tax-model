@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only investment income is capital gain distributions (Form 1099-DIV box 2a), with no taxable interest or ordinary dividends, meets the gate and is asked both gated questions."
+    irs_text: "i1040sb p. 1: \"You received interest or ordinary dividends as a nominee.\"; \"You received interest from a seller-financed mortgage...\"; \"You have accrued interest from a bond.\""
+    why: "Every gated item turns on interest or ordinary dividends, so capital gain distributions alone never give either gated line an amount. The extra yes only costs questions."
+  - kind: "WIDE"
+    situation: "A filer with only ordinary dividends and no interest of any kind meets the gate and is asked the bonds, savings-bond and seller-financing question."
+    irs_text: "i1040sb p. 1: \"You have accrued interest from a bond.\"; \"You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989.\""
+    why: "The items behind sb.bonds_any all concern interest, so dividends alone never give that line an amount. Gates lean to yes by design."

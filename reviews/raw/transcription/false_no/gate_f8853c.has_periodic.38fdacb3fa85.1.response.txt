@@ -1,0 +1,10 @@
+verdict: "FALSE_NO"
+findings:
+  - kind: "FALSE_NO"
+    pattern: "5"
+    who: "A filer who received only accelerated death benefits on a per diem basis that were not paid on behalf of a chronically ill individual, so line 20 is zero because line 19 excludes them, and another person received set-rate LTC payments for the same insured. If the insured was not terminally ill, line 15 is Yes and Multiple Payees requires a statement."
+    why_no: "The computed gate tests only line 20 > 0; with no amount in line 18 or 19 the tool treats line 15 as No and never asks it, even though the Section C filing chart requires line 15 in the limited Section C for accelerated death benefits not paid for a chronically ill individual."
+    line: "f8853c.others_paid_if_periodic"
+    irs_text: "i8853 p. 9, Filing Requirements for Section C: 'Complete only lines 14a, 14b, 15, 16, 17 (if applicable), and 26 of Section C'; i8853 p. 9, Multiple Payees: 'In all other cases in which you checked “Yes” on line 15, attach a statement duplicating lines 18 through 26.'"
+    severity: "high"
+    fix: "Ask line 15 whenever any Section C is required, not only when line 20 > 0. Include the limited Section C branch for accelerated death benefits where line 20 may be zero, and then apply the Multiple Payees special rules."

@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "2"
+    status: MATCH
+    reason: "The line 2 instructions say to enter the total cost of all section 179 property placed in service, including listed property from Part V. Worksheet 1 says to include all eligible property, not just the amount elected. The program sums the business-use cost of 2025 assets and of owned actual-expense vehicles used more than 50%. A spouse's property on a separate return matters only when there is an election or carryover, and that case is refused."
+  - key: "1"
+    status: UNCLEAR
+    reason: "The line 1 instructions say 'Generally, the maximum section 179 expense deduction is $2,500,000.' But Worksheet 1 says to enter on Form 4562, line 1 'the smaller of line 1 or line 2' (total cost or $2,500,000). Using the full $2,500,000 when cost is lower can change line 5, line 11 and the carryover on line 13 when there is a 2024 carryover. The text does not say which governs."
+  - key: "3"
+    status: MATCH
+    reason: "The instructions and Worksheet 1, line 6 set the 2025 threshold at $4,000,000 for Form 4562, line 3."
+  - key: "4"
+    status: MATCH
+    reason: "The form says 'Subtract line 3 from line 2. If zero or less, enter -0-'."
+  - key: "5"
+    status: MATCH
+    reason: "The form says 'Subtract line 4 from line 1. If zero or less, enter -0-'. For married filing separately, the instructions multiply the limitation by 50% unless the spouses elect otherwise. The program applies 50% only when there is no election or carryover and refuses the separate-return allocation otherwise."
+  - key: "6(c)"
+    status: MATCH
+    reason: "The program sums the elected cost of non-listed property placed in service in 2025. This matches 'Do not include any listed property on line 6' and 'Column (c)—Elected cost. Enter the amount you elect to expense.'"
+  - key: "7"
+    status: MATCH
+    reason: "The form says 'Listed property. Enter the amount from line 29.' Line 29 is the column (i) elections for listed property, subject to the passenger automobile limits. The program sums listed non-vehicle assets and vehicle elections capped at worksheet line 9 for passenger automobiles."
+  - key: "8"
+    status: MATCH
+    reason: "The form says 'Add amounts in column (c), lines 6 and 7'."
+  - key: "9"
+    status: MATCH
+    reason: "The form says 'Enter the smaller of line 5 or line 8'. The program refuses elections above line 5, which Worksheet 1, line 7 says 'cannot exceed this amount'."
+  - key: "10"
+    status: MATCH
+    reason: "The program takes the carryover from line 13 of the 2024 Form 4562. Leaving the line out when line 5 is zero follows 'If line 5 is zero ... skip lines 6 through 11'."
+  - key: "11"
+    status: MATCH
+    reason: "The program uses the smaller of line 5 or business income, not less than zero. Business income is Schedule C net profit or loss figured without the section 179 deduction plus wages from Form 1040, line 1a, combined for both spouses on a joint return. This matches the individual instructions for line 11."
+  - key: "12"
+    status: MATCH
+    reason: "The form says 'Add lines 9 and 10, but don't enter more than line 11'."
+  - key: "13"
+    status: UNCLEAR
+    reason: "The form says 'Add lines 9 and 10, less line 12.' However, when line 5 is zero the instructions say to 'enter the carryover of any disallowed deduction from 2024 ... on line 13'. The program leaves line 10 out in that case, and it is not stated whether the left-out line counts as the carryover or as zero in 'Add lines 9 and 10'."
+```

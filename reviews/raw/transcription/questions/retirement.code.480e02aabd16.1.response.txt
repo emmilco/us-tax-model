@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose pre-tax money from a qualified plan, 403(b) or governmental 457(b) plan was rolled directly into a Roth IRA gets a 1099-R with code G, truthfully answers direct_rollover_G, and the tool treats it as a nontaxable direct rollover."
+    source_text: "f1099r p. 5, Box 2a: \"For a direct rollover, other than from a qualified plan, section 403(b) plan, or governmental section 457(b) plan to a designated Roth account in the same plan or to a Roth IRA, zero should be shown ... If you roll over a distribution ... to a designated Roth account in the same plan or to a Roth IRA, you must include on the 'Taxable amount' line of your tax return the amount shown in this box plus the amount in box 6\"; p. 9, Box 7: \"G—Direct rollover of a distribution to a qualified plan, a section 403(b) plan, a governmental section 457(b) plan, or an IRA\""
+    why: "The question offers \"direct_rollover_G\" for any code G. But code G also covers taxable direct rollovers into a Roth IRA or a designated Roth account. Box 2a's zero taxable amount applies only to the other cases, so the `retirement.direct` line pulls these taxable rollovers in as zero-taxable (f1040 line 5b), and no gate catches them."
+    bound: ""

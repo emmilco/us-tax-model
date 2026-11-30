@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer has passive activity credits from this S corporation that were unallowed in a prior year and carried forward, but this year's box 13 is blank. The filer truthfully answers NO, and the tool ignores the carryover credits."
+    irs_text: "i1120ssk p. 6: \"If you have losses, deductions, or credits from a prior year that weren't deductible or usable because of certain limitations ... take them into account in determining your income, loss, or credits for this year. However, except for passive activity losses and credits, don't combine the prior-year amounts\"; p. 12, Box 13: \"If you have credits that are passive activity credits to you, you must complete Form 8582-CR\""
+    why: "The question asks only what box 13 of this year's Schedule K-1 shows. Carried-over passive credits from this corporation still need Form 8582-CR and Form 3800, which the tool does not prepare."
+  - kind: "UNCLEAR"
+    situation: "In 2025 box 13 uses codes A and B for the nuclear power credits and codes C and D for the low-income housing credit, so the code letters have moved. The supplied text never says what code O is, so the exempt code O may no longer be backup withholding and may instead be a credit the tool does not figure."
+    irs_text: "i1120ssk p. 12: \"Code A. Zero-emission nuclear power production credit ... Codes C and D. Low-income housing credit\"; the refusal itself says \"The credits of box 13, other than backup withholding\""
+    why: "The question exempts code O by letter alone and does not describe it. If the 2025 code for backup withholding is not O, a filer with a real credit under code O would answer NO, and a filer with backup withholding under another letter would answer YES."
+```

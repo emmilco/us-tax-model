@@ -1,0 +1,165 @@
+```yaml
+lines:
+  - key: "C"
+    status: MATCH
+    reason: "Item C asks 'Can you be claimed as a dependent on another taxpayer's federal return?' and says to answer Yes 'even if the other taxpayer did not claim you'. The restatement is Yes when the federal answer is Yes and otherwise asks the New York question, which yields the same answer."
+  - key: "1"
+    status: MATCH
+    reason: "The instructions say the line 1 amount 'should be the same as the amount reported on federal Form 1040, line 1z', in whole dollars. The refusals cover the excluded cases: part-year residents, special accruals, Yonkers, decedents and special condition codes."
+  - key: "34"
+    status: MATCH
+    reason: "The standard deduction table gives $3,100 for 'Single and you marked item C Yes' and filing-status amounts otherwise. Itemizers, and married filing separately where the spouse itemizes, are refused to Form IT-196."
+  - key: "(39) (ny_it201.tax_table)"
+    status: MATCH
+    reason: "Uses the 2025 New York State Tax Table on line 38 for the filing status, as line 39 instructs."
+  - key: "(39) (ny_it201.tax_schedule)"
+    status: MATCH
+    reason: "Applies the New York State tax rate schedule to line 38. Every bracket bound, base amount and rate for statuses ①/③, ②/⑤ and ④ matches the printed schedule."
+  - key: "(39) (ny_it201.tax_low)"
+    status: MATCH
+    reason: "Follows 'find your New York State tax using the 2025 New York State Tax Table ... or if line 38 is $65,000 or more, use the New York State tax rate schedule'."
+  - key: "(39) (ny_it201.tcw.w1)"
+    status: MATCH
+    reason: "Matches worksheet 1: 5.5% of line 2, the $157,650 Stop, schedule tax, the excess over $107,650 divided by $50,000 and rounded to four decimals, and lines 4 + 8."
+  - key: "(39) (ny_it201.tcw.w7)"
+    status: MATCH
+    reason: "Matches worksheet 7: 6% flat rate, the $157,650 Stop, the excess over $107,650 and the $50,000 phase-in."
+  - key: "(39) (ny_it201.tcw.w12)"
+    status: MATCH
+    reason: "Matches worksheet 12: 6% flat rate, the $157,650 Stop, the excess over $107,650 and the $50,000 phase-in."
+  - key: "(39) (ny_it201.tcw.w2)"
+    status: MATCH
+    reason: "Worksheet 2 prints Recapture Base 333, Incremental Benefit 807 and 'excess of line 1 over $161,550'. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w3)"
+    status: MATCH
+    reason: "Worksheet 3 prints Recapture 1,140, Incremental 2,747 and the excess over $323,200. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w4)"
+    status: MATCH
+    reason: "Worksheet 4 prints Recapture 3,887, Incremental 60,350 and the excess over $2,155,350. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w5)"
+    status: MATCH
+    reason: "Worksheet 5 prints Recapture 64,237, Incremental 32,500 and the excess over $5,000,000. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w8)"
+    status: MATCH
+    reason: "Worksheet 8 prints Recapture 568, Incremental 1,831 and the excess over $215,400. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w9)"
+    status: MATCH
+    reason: "Worksheet 9 prints Recapture 2,399, Incremental 30,172 and the excess over $1,077,550. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w10)"
+    status: MATCH
+    reason: "Worksheet 10 prints Recapture 32,571, Incremental 32,500 and the excess over $5,000,000. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w13)"
+    status: MATCH
+    reason: "Worksheet 13 prints Recapture 787, Incremental 2,289 and the excess over $269,300. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w14)"
+    status: MATCH
+    reason: "Worksheet 14 prints Recapture 3,076, Incremental 45,261 and the excess over $1,616,450. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.w15)"
+    status: MATCH
+    reason: "Worksheet 15 prints Recapture 48,337, Incremental 32,500 and the excess over $5,000,000. The restatement uses the same values."
+  - key: "(39) (ny_it201.tcw.mfj)"
+    status: MATCH
+    reason: "The line 38 ranges ($161,550 or less; up to $323,200; up to $2,155,350; up to $5,000,000; over $5,000,000) select worksheets 1–5 as their conditions state."
+  - key: "(39) (ny_it201.tcw.single)"
+    status: MATCH
+    reason: "The line 38 ranges ($215,400 or less; up to $1,077,550; up to $5,000,000; over $5,000,000) select worksheets 7–10 as printed."
+  - key: "(39) (ny_it201.tcw.hoh)"
+    status: MATCH
+    reason: "The line 38 ranges ($269,300 or less; up to $1,616,450; up to $5,000,000; over $5,000,000) select worksheets 12–15 as printed."
+  - key: "(39) (ny_it201.tcw.by_status)"
+    status: MATCH
+    reason: "Worksheets are grouped as 'Married filing jointly and qualifying surviving spouse', 'Single and married filing separately' and 'Head of household', and the restatement routes each status the same way."
+  - key: "(39) (ny_it201.tax_high)"
+    status: MATCH
+    reason: "When line 33 is 'more than $25,000,000', worksheets 6/11/16 apply (10.9% of line 38); otherwise the status worksheets apply."
+  - key: "39"
+    status: MATCH
+    reason: "Follows 'Is line 33 (your New York adjusted gross income) $107,650 or less? If Yes ... Tax Table ... If No, see Tax computation'."
+  - key: "(column)"
+    status: MATCH
+    reason: "Counts 'the number of dependents listed on Form IT-201, item H, plus one for you (and one for your spouse if Married filing joint return)'."
+  - key: "(table 2, column 1)"
+    status: MATCH
+    reason: "Uses state table 2, column 1, by federal AGI per Note 1 (line 19; Note 2 places negative AGI in the first row). Build America Bond cases are refused through item G."
+  - key: "(table 5, column 1)"
+    status: MATCH
+    reason: "Uses city table 5, column 1, by federal AGI per Note 1."
+  - key: "(table 2, column 2)"
+    status: MATCH
+    reason: "Uses state table 2, column 2, by Note 1 federal AGI."
+  - key: "(table 5, column 2)"
+    status: MATCH
+    reason: "Uses city table 5, column 2, by Note 1 federal AGI."
+  - key: "(table 2, column 3)"
+    status: MATCH
+    reason: "Uses state table 2, column 3, by Note 1 federal AGI."
+  - key: "(table 5, column 3)"
+    status: MATCH
+    reason: "Uses city table 5, column 3, by Note 1 federal AGI."
+  - key: "(table 2, column 4)"
+    status: MATCH
+    reason: "Uses state table 2, column 4, by Note 1 federal AGI."
+  - key: "(table 5, column 4)"
+    status: MATCH
+    reason: "Uses city table 5, column 4, by Note 1 federal AGI."
+  - key: "(table 2, column 5)"
+    status: MATCH
+    reason: "Uses state table 2, column 5, by Note 1 federal AGI."
+  - key: "(table 5, column 5)"
+    status: MATCH
+    reason: "Uses city table 5, column 5, by Note 1 federal AGI."
+  - key: "(table 2, column 6)"
+    status: MATCH
+    reason: "Uses state table 2, column 6, by Note 1 federal AGI."
+  - key: "(table 5, column 6)"
+    status: MATCH
+    reason: "Uses city table 5, column 6, by Note 1 federal AGI."
+  - key: "(table 2, column 7)"
+    status: MATCH
+    reason: "Uses state table 2, column 7, by Note 1 federal AGI."
+  - key: "(table 5, column 7)"
+    status: MATCH
+    reason: "Uses city table 5, column 7, by Note 1 federal AGI."
+  - key: "(table 2)"
+    status: MATCH
+    reason: "Picks columns 1–7 by the people count. Counts over 7 (the Note 3 column) are refused at line 40 when a credit is allowed, so a count of exactly 7 correctly uses column 7."
+  - key: "(table 5)"
+    status: MATCH
+    reason: "Picks columns 1–7 by the people count. Counts over 7 are refused at line 48 when a credit is allowed."
+  - key: "(table 1)"
+    status: MATCH
+    reason: "Uses state table 1 ('Filing status ① only (Single)') by Note 1 federal AGI."
+  - key: "(table 4)"
+    status: MATCH
+    reason: "Uses city table 4 ('Filing status ① only (Single)') by Note 1 federal AGI."
+  - key: "(40)"
+    status: MATCH
+    reason: "Routes Single to table 1 and statuses ②, ④ and ⑤ to table 2. Married filing separately is set to zero here, with table 3 cases refused at line 40."
+  - key: "(48)"
+    status: MATCH
+    reason: "Routes Single to table 4 and statuses ②, ④ and ⑤ to table 5. Married filing separately is set to zero here, with table 6 cases refused at line 48."
+  - key: "40"
+    status: MISMATCH
+    reason: "Item C Yes giving zero is correct. But the married-filing-separately refusal tests only the filer's own line 19 against $32,000, while table 3 uses 'federal adjusted gross income ... total from both returns'. If the spouse has a negative AGI, the total can fall within the credit rows when the filer's own AGI does not, and the program then enters 0 instead of refusing."
+  - key: "(47a) (ny_it201.city_tax_table)"
+    status: MATCH
+    reason: "Uses 'the 2025 New York City Tax Table' on line 47."
+  - key: "(47a) (ny_it201.city_tax_schedule)"
+    status: MATCH
+    reason: "Applies the New York City tax rate schedule to line 47. All bracket bounds, bases and rates (3.078%–3.876%) for each status match."
+  - key: "47a"
+    status: MATCH
+    reason: "Follows 'Is line 47 ... less than $65,000? If Yes ... Tax Table ... If No ... tax rate schedule'."
+  - key: "48"
+    status: MISMATCH
+    reason: "Item C Yes giving zero is correct. But the married-filing-separately refusal tests only the filer's own line 19 against $22,500, while table 6 uses 'federal adjusted gross income (see Note 4) total from both returns'. If the spouse has a loss, the total can fall within the credit rows while the program enters 0 instead of refusing."
+  - key: "67"
+    status: MATCH
+    reason: "The line says to complete Form IT-214 if you qualify. The program enters 0 and refuses when the IT-214 tests could be met (federal AGI of $18,000 or less, not claimable as a dependent, and a possible claim)."
+  - key: "69"
+    status: MATCH
+    reason: "Item C No with income (line 19 minus line 9 IRA distributions) of '$250,000 or less' gets the Table 1 full-year amount ($63 or $125); otherwise it is zero. Part-year residents are refused."
+  - key: "69a"
+    status: MATCH
+    reason: "Item C Yes gives no credit. Otherwise the rate reduction is 0.171% of taxable income up to $12,000, $21,600 or $14,400, or $21, $37 or $25 plus 0.228% of the excess, as tabulated. Amounts over $500,000 are refused."
+```

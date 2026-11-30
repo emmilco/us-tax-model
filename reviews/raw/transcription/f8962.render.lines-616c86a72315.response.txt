@@ -1,0 +1,165 @@
+```yaml
+lines:
+  - key: "11(a)"
+    status: MATCH
+    reason: "The instructions say 'Enter the annual enrollment premiums from Form 1095-A, line 33, column A. If you have more than one Form 1095-A, add the amounts together.' Line 33A is the 12-month total, and the gate follows the rule that a married-filing-separately filer without Exception 2 skips columns (a) through (e)."
+  - key: "11(b)"
+    status: MATCH
+    reason: "This follows 'Enter the amount from column B of only one Form 1095-A' for same-state policies and 'add together the amounts from column B of the Forms 1095-A from each state.' Corrected SLCSP inputs cover 'Need to determine applicable SLCSP premium,' and refusals exclude the December-marriage and partial-overlap cases."
+  - key: "11(d)"
+    status: MATCH
+    reason: "This is 'Subtract the amount in column (c) from the amount in column (b). If the result is zero or less, enter -0-.'"
+  - key: "11(e)"
+    status: MATCH
+    reason: "This is 'Enter the lesser of the amount in column (a) or the amount in column (d).' The QSEHRA variation is excluded by the 'other' refusal."
+  - key: "12(a)"
+    status: MATCH
+    reason: "This follows 'Enter ... the amount of the monthly premiums reported on Form 1095-A, lines 21 through 32, column A ... If you have more than one Form 1095-A affecting a particular month, add the amounts together.' The input also follows the rule for premiums paid by the due date even where column A shows -0-."
+  - key: "12(b)"
+    status: MATCH
+    reason: "This follows the column (b) rules: column B for the month, one form per state, and forms from different states added. Corrected SLCSP and unpaid-month zero are handled by the inputs, and other cases are refused."
+  - key: "12(d)"
+    status: MATCH
+    reason: "This is 'Subtract the amount in column (c) from the amount in column (b). If the result is zero or less, enter -0-.'"
+  - key: "12(e)"
+    status: MATCH
+    reason: "This is 'Enter for each month the lesser of the amount in column (a) or the amount in column (d) for that month.'"
+  - key: "13(a)"
+    status: MATCH
+    reason: "Same as 12(a) for February (Form 1095-A line 22, column A, added across forms)."
+  - key: "13(b)"
+    status: MATCH
+    reason: "Same as 12(b) for February under the column (b) rules."
+  - key: "13(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "13(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "14(a)"
+    status: MATCH
+    reason: "Same as 12(a) for March."
+  - key: "14(b)"
+    status: MATCH
+    reason: "Same as 12(b) for March."
+  - key: "14(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "14(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "15(a)"
+    status: MATCH
+    reason: "Same as 12(a) for April."
+  - key: "15(b)"
+    status: MATCH
+    reason: "Same as 12(b) for April."
+  - key: "15(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "15(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "16(a)"
+    status: MATCH
+    reason: "Same as 12(a) for May."
+  - key: "16(b)"
+    status: MATCH
+    reason: "Same as 12(b) for May."
+  - key: "16(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "16(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "17(a)"
+    status: MATCH
+    reason: "Same as 12(a) for June."
+  - key: "17(b)"
+    status: MATCH
+    reason: "Same as 12(b) for June."
+  - key: "17(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "17(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "18(a)"
+    status: MATCH
+    reason: "Same as 12(a) for July."
+  - key: "18(b)"
+    status: MATCH
+    reason: "Same as 12(b) for July."
+  - key: "18(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "18(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "19(a)"
+    status: MATCH
+    reason: "Same as 12(a) for August."
+  - key: "19(b)"
+    status: MATCH
+    reason: "Same as 12(b) for August."
+  - key: "19(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "19(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "20(a)"
+    status: MATCH
+    reason: "Same as 12(a) for September."
+  - key: "20(b)"
+    status: MATCH
+    reason: "Same as 12(b) for September."
+  - key: "20(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "20(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "21(a)"
+    status: MATCH
+    reason: "Same as 12(a) for October."
+  - key: "21(b)"
+    status: MATCH
+    reason: "Same as 12(b) for October."
+  - key: "21(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "21(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "22(a)"
+    status: MATCH
+    reason: "Same as 12(a) for November."
+  - key: "22(b)"
+    status: MATCH
+    reason: "Same as 12(b) for November."
+  - key: "22(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "22(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "23(a)"
+    status: MATCH
+    reason: "Same as 12(a) for December."
+  - key: "23(b)"
+    status: MATCH
+    reason: "Same as 12(b) for December."
+  - key: "23(d)"
+    status: MATCH
+    reason: "This is column (b) minus column (c), with -0- if zero or less."
+  - key: "23(e)"
+    status: MATCH
+    reason: "This is the lesser of column (a) or column (d)."
+  - key: "24"
+    status: MATCH
+    reason: "This is 'Enter the amount from line 11(e) or add lines 12(e) through 23(e),' with '-0- on line 24' for a filer who is not an applicable taxpayer. The dependent, allocation and marriage cases are refused."
+  - key: "25"
+    status: MATCH
+    reason: "This is 'Enter the amount from line 11(f) or add lines 12(f) through 23(f) and enter the total,' with the choice keyed to the line 10 answer."
+```

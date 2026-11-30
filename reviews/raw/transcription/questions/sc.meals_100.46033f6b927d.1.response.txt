@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A family daycare provider figures the deductible cost of meals and snacks given to eligible children using the standard meal and snack rates, or actual cost net of a USDA food program reimbursement, and the question gives no category that covers those amounts."
+    source_text: "i1040sc (2025) p. 10, Line 24b: \"Daycare providers. If you qualify as a family daycare provider, you can use the standard meal and snack rates, instead of actual costs, to figure the deductible cost of meals and snacks provided to eligible children. If you receive reimbursement under a food program of the Department of Agriculture, only deduct the cost of food that exceeds reimbursement, if any.\""
+    why: "The Line 24b instructions treat this daycare meal cost as deductible on that line and not as a 50% item. None of the six listed categories reaches it, and no other helper feeding line 24b covers it, so a truthful filer would leave it out."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer who threw a holiday party for employees reports the whole party cost, including the venue, band or other entertainment, because the question lists the activity itself rather than just the food and beverages."
+    source_text: "Question: \"recreational, social or similar activities for your employees (such as a holiday party or a summer picnic)\"; i1040sc (2025) p. 9, Line 24b: \"Enter your deductible business meal expenses... Do not include entertainment expenses on this line.\""
+    why: "Line 24b takes only meal expenses, and entertainment costs must stay off this line. The wording asks for the cost of the activities, which brings non-meal recreation costs into line 24b."
+    bound: ""
+```

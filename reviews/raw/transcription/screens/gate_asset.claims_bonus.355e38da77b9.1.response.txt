@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer claims the 60% allowance in 2025 for used long-production-period property or certain aircraft acquired before January 20, 2025, and placed in service in 2025."
+    irs_text: "i4562 p. 6: \"Property with a long production period and certain aircraft acquired after September 27, 2017, and before January 20, 2025, is eligible for a special depreciation allowance of 60% ... and can be either new property or certain used property.\" The 40% election for post-January 19 property also allows \"60% for property with a long production period and certain aircraft.\""
+    why: "The computed helper reads \"the full allowance or the 40% allowance.\" A filer claiming the 60% allowance could truthfully answer no, so the used-property line is never asked even though the allowance applies to used property."
+  - kind: "NARROW"
+    situation: "A filer elects the qualified production property allowance in 2025 for used nonresidential real property placed in service after July 4, 2025."
+    irs_text: "i4562 pp. 7-8: \"You can elect to take a special depreciation allowance for qualified production property (QPP) by designating up to 100% of the depreciable basis... Eligible property can be either new property or certain used property.\""
+    why: "The QPP allowance is a designation of basis, not a class-wide allowance. It is also not \"the full allowance or the 40% allowance\" named in the helper, so a filer could answer no. Used QPP would then be treated as not used."
+  - kind: "UNCLEAR"
+    situation: "A filer who elected the special allowance for a specified fruit or nut plant grafted in 2025 but not yet placed in service."
+    irs_text: "i4562 p. 6: \"the special depreciation allowance only applies for the first tax year in which the plant is planted or grafted. The plant will not be treated as qualified property ... in the subsequent tax year in which it is placed in service.\""
+    why: "The gate requires the property to be placed in service in 2025, but this allowance is claimed in the planting or grafting year, before the plant is placed in service. Grafting onto existing stock could raise an original-use question that the gate never reaches."
+  - kind: "WIDE"
+    situation: "Property placed in service in 2025 with the 50% allowance for qualified reuse and recycling property."
+    irs_text: "i4562 p. 7: \"The original use of the property must begin with you after August 31, 2008.\""
+    why: "Used property cannot qualify for this allowance, so asking whether it was used before adds questions without affecting any amount."
+```

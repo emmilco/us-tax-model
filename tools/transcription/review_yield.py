@@ -318,7 +318,7 @@ def run(ledger_path, runs_path, ref, root=ROOT, out=None):
 
 def default_ledger():
     import transcribe
-    return os.path.join(transcribe.RAW, transcribe.LEDGER_NAME)
+    return transcribe.ledger_path()
 
 
 def main(argv=None):

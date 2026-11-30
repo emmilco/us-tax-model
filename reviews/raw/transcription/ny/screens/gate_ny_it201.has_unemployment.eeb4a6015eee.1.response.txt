@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, received Railroad Unemployment Insurance Act sickness benefits included in federal income but no unemployment compensation. Federally these benefits are reported as wages or sick pay (RRB Form W-2), not unemployment compensation, so line 14 is $0 and the question is never asked."
+    irs_text: "ny_it225i (2025) p. 17, S-122: \"benefits received under the Railroad Unemployment Insurance Act that are exempt from state income taxes under federal laws (but that you included in your federal income)\""
+    why: "S-122 covers all benefits received under the Railroad Unemployment Insurance Act, which pays sickness benefits as well as unemployment benefits. Sickness benefits do not flow to IT-201 line 14, so the computed condition (line 14 > $0) is false and the subtraction is silently dropped."
+  - kind: "NARROW"
+    situation: "A filer with RUIA sickness benefits who also has some other unemployment compensation on line 14 reaches the question, but it asks only about unemployment benefits paid by the Railroad Retirement Board, so they can truthfully answer no."
+    irs_text: "ny_it225i (2025) p. 17, S-122: \"Certain railroad retirement income and railroad unemployment insurance benefits ... benefits received under the Railroad Unemployment Insurance Act\""
+    why: "The gated question's wording (\"unemployment benefits\") is narrower than the cited text (\"benefits received under the Railroad Unemployment Insurance Act\"), which includes sickness benefits. The helper label mentions sickness benefits, but the question shown to the filer does not."
+```

@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer signed a written binding contract for the property before January 20, 2025, but took delivery or title after January 19, 2025, and truthfully answers yes. The helper then applies the 100% allowance instead of 40%."
+    source_text: "i4562 (2025) p. 5, Line 14: \"certain qualified property acquired after January 19, 2025; certain qualified property acquired after September 27, 2017, and before January 20, 2025\""
+    why: "For the special allowance, property is not treated as acquired after January 19, 2025 if it was bought under a written binding contract entered into before January 20, 2025. That rule is the reason the text says \"certain\" qualified property. The question gives no help on this, so an ordinary filer would use the delivery or purchase date. (The binding-contract rule is not in the quoted snapshot, which is cut off before the Qualified property definition finishes.)"
+    bound: ""

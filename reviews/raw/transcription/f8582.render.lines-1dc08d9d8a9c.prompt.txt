@@ -1,0 +1,901 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8582
+Title: Form 8582 — Passive Activity Loss Limitations
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "3" (Dollars): Add line 1d and line 2d.
+    reported on this line only for an entry where: Form 8582 must be filed (otherwise the line is left out for that entry)
+    refusal: when f8582.prior_crd_if_prior is true, cannot complete Form 8582, line 3 and the line 9 Worksheet (prior-year unallowed commercial revitalization deduction). A commercial revitalization deduction held back on an earlier return is applied through the line 9 Worksheet and its own Parts VI to VIII; that is outside this tool.
+- printed "4" (NonNegDollars): Choose — [helper "Part II applies: line 3 is a loss and line 1d is a loss, and you are not married filing separately having lived with your spouse at some time in 2025" = true → helper "The smaller of the loss on line 1d or the loss on line 3"] [helper "Part II applies: line 3 is a loss and line 1d is a loss, and you are not married filing separately having lived with your spouse at some time in 2025" = false → helper "Zero"]
+    reported on this line only for an entry where: Part II is shown (Form 8582 is required, and the married-filing-separately caution does not apply) (otherwise the line is left out for that entry)
+- printed "VII worksheet C" (NonNegDollars): Subtract line 9 from helper "The loss on line 3, as a positive amount". If zero or less, enter -0-.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- f8582.prior_crd_if_prior "A prior-year unallowed commercial revitalization deduction, asked only when a loss held back on an earlier return is carried into 2025 (no otherwise)" (Bool): Choose — [helper "A loss held back on an earlier return is carried into 2025 for a rental listed" = true → helper "Was any of the loss held back on your (or, on a joint return, your spouse's) 2024 Form 8582 a commercial revitalization deduction (marked "CRD")?"] [helper "A loss held back on an earlier return is carried into 2025 for a rental listed" = false → helper "Year parameter sa.no (no)"]
+- line 1d "Combine lines 1a, 1b, and 1c" (a line of this form judged separately) (Dollars): Add line 1a, line 1b, and line 1c.
+- line 2d "Combine lines 2a, 2b, and 2c" (a line of this form judged separately) (Dollars): Add line 2a, line 2b, and line 2c.
+- f8582.part2 "Part II applies: line 3 is a loss and line 1d is a loss, and you are not married filing separately having lived with your spouse at some time in 2025" (Bool): line 1d < $0 and line 3 < $0 and helper "Married filing separately, and you lived with your spouse at some time in 2025" = false
+- f8582.line4_both "The smaller of the loss on line 1d or the loss on line 3" (NonNegDollars): Enter the smaller of helper "The loss on line 1d, as a positive amount" or helper "The loss on line 3, as a positive amount".
+- f8582.zero "Zero" (NonNegDollars): Enter $0 (sales.zero).
+- f8582.loss3 "The loss on line 3, as a positive amount" (NonNegDollars): Subtract line 3 from helper "Zero". If zero or less, enter -0-.
+- line 9 "Enter the smaller of line 4 or line 8" (a line of this form judged separately) (NonNegDollars): Enter the smaller of line 4 or line 8.
+- f8582.has_prior "A loss held back on an earlier return is carried into 2025 for a rental listed" (Bool): (helper "Part IV, column (c) total: prior years unallowed losses" > $0 or helper "Part V, column (c) total: prior years unallowed losses" > $0)
+- f8582.no "Year parameter sa.no (no)" (Bool): Enter false (sa.no).
+- f8582.mfs_together "Married filing separately, and you lived with your spouse at some time in 2025" (Bool): household helper "Filing status married filing separately" = true and household helper "Married filing separately, and you lived apart from your spouse for all of 2025" = false
+- f8582.loss1d "The loss on line 1d, as a positive amount" (NonNegDollars): Subtract line 1d from helper "Zero". If zero or less, enter -0-.
+- f8582.p4c "Part IV, column (c) total: prior years unallowed losses" (NonNegDollars): Enter the amount from helper "Part IV, column (c): prior years unallowed losses of the Schedule E rentals".
+- f8582.p5c "Part V, column (c) total: prior years unallowed losses" (NonNegDollars): Enter the amount from helper "Part V, column (c): prior years unallowed losses of the Schedule E rentals".
+- household.mfs "Filing status married filing separately" (on household) (Bool): f1040 line Filing Status = 'mfs'
+- household.mfs_apart_all_year "Married filing separately, and you lived apart from your spouse for all of 2025" (on household) (Bool): helper "When you lived with your spouse in 2025, asked only on a married filing separately return (together_late otherwise, so that neither lived-apart test is met)" = 'apart_all_year'
+- f8582.line1c_rental "Part IV, column (c): prior years unallowed losses of the Schedule E rentals" (NonNegDollars): Add rental.prior_loss over every confirmed rental entry for which helper "The property is reported on Schedule E (not excluded)" = true and helper "Actively participated, and not a separate filer who lived with the spouse: Part IV (otherwise Part V)" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- f8582.line2c_rental "Part V, column (c): prior years unallowed losses of the Schedule E rentals" (NonNegDollars): Add rental.prior_loss over every confirmed rental entry for which helper "The property is reported on Schedule E (not excluded)" = true and helper "Actively participated, and not a separate filer who lived with the spouse: Part IV (otherwise Part V)" = false, within the current person when parent-bound. An unanswered roster is unknown.
+- household.mfs_living_if_mfs "When you lived with your spouse in 2025, asked only on a married filing separately return (together_late otherwise, so that neither lived-apart test is met)" (on household) (Enum(mfs_living)): Choose — [helper "Filing status married filing separately" = true → helper "Married filing separately: when you lived with your spouse in 2025 (together_late: at some time from July through December; apart_last6: only before July; apart_all_year: not at any time)"] [helper "Filing status married filing separately" = false → helper "Year parameter household.mfs_living_else (together_late)"]
+- rental line IV/V (c) "Prior years unallowed loss" (on rental) (NonNegDollars): Choose — [helper "The property is reported on Schedule E (not excluded)" = true → helper "Prior years unallowed loss, asked only when a loss was held back (zero otherwise)"] [helper "The property is reported on Schedule E (not excluded)" = false → helper "Zero"]
+    refusal: when rental.prior_not_active_if_both is true, cannot complete Form 8582, Part IV and Part V (prior-year loss from a year without active participation). A held-back loss from a year in which you did not actively participate is outside this tool.
+    refusal: when rental.prior_ws51_if_any is true, cannot complete Pub. 527, Worksheet 5-1 (expenses carried over from a year of home use). Rental costs carried over from an earlier year's Worksheet 5-1, when you also used the place as a home, are outside this tool.
+- household.mfs_living "Married filing separately: when you lived with your spouse in 2025 (together_late: at some time from July through December; apart_last6: only before July; apart_all_year: not at any time)" (on household) (Enum(mfs_living)): Input — Married filing separately: did you live with your spouse at any time in 2025? together_late if you lived together at some time from July 1 through December 31, 2025; apart_last6 if you lived together only before July 1, 2025; apart_all_year if you did not live together at any time in 2025. A temporary absence for special circumstances, such as business, medical care, school or military service, counts as time lived together, and so does time you shared a home while separated.
+- household.mfs_living_else "Year parameter household.mfs_living_else (together_late)" (on household) (Enum(mfs_living)): Enter together_late (household.mfs_living_else).
+- rental.reported "The property is reported on Schedule E (not excluded)" (on rental) (Bool): helper "Used as a home and rented fewer than 15 days: not reported" = false
+- rental.prior_amt_if_any "Prior years unallowed loss, asked only when a loss was held back (zero otherwise)" (on rental) (NonNegDollars): Choose — [helper "A loss from this rental held back on the 2024 return" = true → helper "Prior years unallowed loss"] [helper "A loss from this rental held back on the 2024 return" = false → helper "Zero"]
+- rental.zero "Zero" (on rental) (NonNegDollars): Enter $0 (sales.zero).
+- rental.prior_not_active_if_both "Asked only of an actively managed rental with a held-back loss (false otherwise)" (on rental) (Bool): Choose — [helper "A held-back loss on a rental with active participation" = true → helper "Part of the held-back loss arose in a year without active participation"] [helper "A held-back loss on a rental with active participation" = false → helper "No (false)"]
+- rental.prior_ws51_if_any "Asked only when a loss or cost was carried over (false otherwise)" (on rental) (Bool): Choose — [helper "A loss from this rental held back on the 2024 return" = true → helper "Part of the carryover is expenses carried over from a year the filer also used it as a home (Worksheet 5-1)"] [helper "A loss from this rental held back on the 2024 return" = false → helper "No (false)"]
+- rental.excluded "Used as a home and rented fewer than 15 days: not reported" (on rental) (Bool): helper "Used as a home: personal use more than the greater of 14 days or 10% of the fair rental days" = true and line 2 (rental.days_fair) < 15 (rental.min_rental_days)
+- rental.prior_any "A loss from this rental held back on the 2024 return" (on rental) (Bool): Input — Was a loss from this rental held back (not deducted) on any of your (or, on a joint return, your spouse's) earlier returns, even a separate one?
+- rental.prior_amt "Prior years unallowed loss" (on rental) (NonNegDollars): Input — The loss held back for this rental, from your 2024 Form 8582, Part VII, column (c)
+- rental.prior_and_active "A held-back loss on a rental with active participation" (on rental) (Bool): helper "A loss from this rental held back on the 2024 return" = true and helper "Active participation" = true
+- rental.prior_not_active "Part of the held-back loss arose in a year without active participation" (on rental) (Bool): Input — Did any of that held-back loss come from a year when neither you nor your spouse helped make its decisions, or when you and your spouse together owned under 10% of it at some time?
+- rental.no "No (false)" (on rental) (Bool): Enter false (household.no).
+- rental.prior_ws51 "Part of the carryover is expenses carried over from a year the filer also used it as a home (Worksheet 5-1)" (on rental) (Bool): Input — Was any of it rental costs carried over from an earlier year when you also used the place as a home (Pub. 527, Worksheet 5-1)?
+- rental.home "Used as a home: personal use more than the greater of 14 days or 10% of the fair rental days" (on rental) (Bool): helper "Personal use days (as cents), asked only when there was personal use (none otherwise)" > $0.14 (rental.home_days) and helper "Ten times the personal use days (as cents), when there was personal use (zero otherwise)" > helper "Fair rental days less days also used personally, for the home test (as cents)"
+- rental line 2 "Fair rental days" (on rental) (Count): Input — How many days in 2025 was it rented at a fair price? Count a day rented at a fair price even if you also used it that day; do not count days it was empty but offered for rent.
+- rental line 2 "Personal use days" (on rental) (Count): Input — How many days in 2025 was it used that way (by you, your family or another owner, or by anyone staying free, below a fair rent or under a home swap)? Leave out days spent mostly repairing it, and days it was your main home before or after renting it out (or trying to) for 12 months or more in a row, or for less if you then sold or traded it.
+- rental.active "Active participation" (on rental) (Bool): Input — Did you or your spouse help make decisions for it, such as approving tenants, setting the rent or approving repairs, even if a manager did the daily work?
+- rental.personal_c "Personal use days (as cents), asked only when there was personal use (none otherwise)" (on rental) (NonNegDollars): Choose — [helper "Any day of personal use in 2025" = true → helper "Personal use days as answered (as cents)"] [helper "Any day of personal use in 2025" = false → helper "Zero"]
+- rental.home_pers10_if_any "Ten times the personal use days (as cents), when there was personal use (zero otherwise)" (on rental) (NonNegDollars): Choose — [helper "Any day of personal use in 2025" = true → helper "Ten times the personal use days (as cents)"] [helper "Any day of personal use in 2025" = false → helper "Zero"]
+- rental.home_rent_c "Fair rental days less days also used personally, for the home test (as cents)" (on rental) (NonNegDollars): Subtract helper "Overlap days (as cents), asked only when there was personal use (none otherwise)" from helper "Fair rental days (as cents)". If zero or less, enter -0-.
+- rental.personal_any "Any day of personal use in 2025" (on rental) (Bool): Input — On any day in 2025, did you, your family or another owner use it, or did anyone stay free, below a fair rent or under a home swap?
+- rental.personal_raw "Personal use days as answered (as cents)" (on rental) (NonNegDollars): Multiply helper "One day carried as one cent" by the number on line 2 (rental.days_personal).
+- rental.home_pers10 "Ten times the personal use days (as cents)" (on rental) (NonNegDollars): Multiply helper "One day of personal use carried as ten cents (against one cent per rental day: the 10% test)" by the number on line 2 (rental.days_personal).
+- rental.overlap_c "Overlap days (as cents), asked only when there was personal use (none otherwise)" (on rental) (NonNegDollars): Choose — [helper "Any day of personal use in 2025" = true → helper "Overlap days as answered (as cents)"] [helper "Any day of personal use in 2025" = false → helper "Zero"]
+- rental.fair_c "Fair rental days (as cents)" (on rental) (NonNegDollars): Multiply helper "One day carried as one cent" by the number on line 2 (rental.days_fair).
+- rental.day_cents "One day carried as one cent" (on rental) (NonNegDollars): Enter $0.01 (rental.day_cents).
+- rental.tenth_cents "One day of personal use carried as ten cents (against one cent per rental day: the 10% test)" (on rental) (NonNegDollars): Enter $0.10 (rental.tenth_cents).
+- rental.overlap_raw "Overlap days as answered (as cents)" (on rental) (NonNegDollars): Multiply helper "One day carried as one cent" by the number on helper "Days of personal use that were also fair rental days".
+- rental.days_overlap "Days of personal use that were also fair rental days" (on rental) (Count): Input — Of those days, how many were also days it was rented at a fair price (for example, a renter let you stay a weekend)?
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i8582 (2025) page 1 of 16, in reading order =====
+2025
+Instructions for Form 8582
+Passive Activity Loss Limitations
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8582 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form8582.
+What’s New
+New section 174A. Section 70302 of P.L. 119-21, commonly known as the One Big Beautiful Bill Act, adds new section 174A to the Internal Revenue Code generally allowing a deduction for domestic research and experimental expenditures. Under section 174A, these expenditures, by definition, must be paid or incurred in the taxpayer’s “trade or business.”
+Reminders
+Prior-year unallowed commercial revitalization deduction (CRD). If you have prior-year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations as shown in the Specific Instructions, beginning with Part I, later.
+Excess business loss limitation. If you are a noncorporate taxpayer and have allowable business losses after taking into account first the at-risk limitations and then the passive loss limitations (this form), your losses may be subject to the excess business loss limitation. After taking into account all the other loss limitations, complete Form 461, Limitation on Business Losses, to figure the amount of your excess business loss. See Form 461 and its instructions for details on the excess business loss limitation.
+Reporting prior-year unallowed losses. Form 8582 must generally be filed by taxpayers who have an overall gain (including any prior-year unallowed losses) from business or rental passive activities. See Exception under Who Must File, later.
+Regrouping due to net investment income tax (NIIT). You may be able to regroup your activities if you’re subject to the NIIT. See Regrouping Due to NIIT under Grouping of Activities, later, for more information.
+General Instructions
+Purpose of Form
+Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL) for the current
+tax year and to report the application of prior-year unallowed PALs.
+A PAL occurs when total losses (including prior-year unallowed losses) from all your passive activities exceed the total income from all your passive activities.
+Generally, passive activities include the following.
+• Trade or business activities in which you did not
+materially participate for the tax year. • Rental activities, regardless of your participation.
+PALs can’t be used to offset income from nonpassive activities. However, a special allowance for rental real estate activities may allow some losses even if the losses exceed passive income.
+PALs not allowed in the current year are carried forward until they’re allowed either against passive activity income; against the special allowance, if applicable; or when you sell or exchange your entire interest in the activity in a fully taxable transaction to an unrelated party.
+For more information, see Pub. 925, Passive Activity and At-Risk Rules.
+Note: Corporations subject to the passive activity rules must use Form 8810, Corporate Passive Activity Loss and Credit Limitations.
+Who Must File
+Form 8582 is filed by individuals, estates, and trusts who have passive activity deductions (including prior year unallowed losses). However, you don’t have to file Form 8582 if you meet the following exception.
+Exception
+You actively participated in rental real estate activities (see Special Allowance for Rental Real Estate Activities, later), and you meet all of the following conditions. • Rental real estate activities with active participation were your only passive activities. • You have no prior-year unallowed losses from these (or any other passive) activities. • Your total loss from the rental real estate activities wasn’t more than $25,000 ($12,500 if married filing separately). • If you’re married filing separately, you lived apart from your spouse all year. • You have no current or prior-year unallowed credits from a passive activity. • Your modified adjusted gross income (see the instructions for line 6, later) was not more than $100,000 ($50,000 if married filing separately). • You don’t hold any interest in a rental real estate activity as a limited partner or as a beneficiary of an estate or a trust.
+Instructions for Form 8582 (2025) Catalog Number 64294A
+Nov 26, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8582 (2025) page 4 of 16, in reading order =====
+4. You customarily make the rental property available during defined business hours for nonexclusive use by various customers. 5. You provide property for use in a nonrental activity of a partnership, S corporation, or a joint venture in your capacity as an owner of an interest in the partnership, S corporation, or joint venture.
+Example. If a partner contributes the use of property to a partnership, none of the partner's distributive share of partnership income is income from a rental activity unless the partnership is engaged in a rental activity.
+Also, a partner's gross income from a guaranteed payment under section 707(c) isn’t income from a rental activity. The determination of whether the property used in the activity is provided in the partner's capacity as an owner of an interest in the partnership is made on the basis of all the facts and circumstances.
+Reporting Income and Losses From the Activities
+If an activity meets any of the five exceptions listed above, it’s not a rental activity. You must then determine: 1. Whether your rental of the property is a trade or business activity (see Trade or Business Activities, earlier), and, if so, 2. Whether you materially participated in the activity for the tax year (see Material Participation, later).
+If the activity is a trade or business activity in which you didn’t materially participate, enter the income and losses from the activity in Part V.
+If the activity is a trade or business activity in which you did materially participate, report any income or loss from the activity on the forms or schedules normally used.
+If the rental activity didn’t meet any of the five exceptions, it’s generally a passive activity. However, special rules apply if you conduct the rental activity through a publicly traded partnership (PTP) or if any of the rules described under Recharacterization of Passive Income, later, apply. Also see the PTP rules, later.
+If none of the special rules apply, enter the income and losses from the passive rental activity in Parts IV or V. See the instructions for Parts IV and V for details.
+Special Allowance for Rental Real Estate Activities
+Active participation. If you actively participated in a passive rental real estate activity, you may be able to deduct up to $25,000 of loss from the activity from your nonpassive income. This special allowance is an exception to the general rule disallowing losses in excess of income from passive activities. The special allowance isn’t available if you were married, are filing a separate return for the year, and lived with your spouse at any time during the year.
+Only an individual, a qualifying estate, or a qualified revocable trust that made an election to treat the trust as part of the decedent's estate may actively participate in a rental real estate activity. Limited partners are not treated
+as actively participating in a partnership's rental real estate activity. A qualifying estate is the estate of a decedent for tax years ending less than 2 years after the date of the decedent's death if the decedent would’ve satisfied the active participation requirements for the rental real estate activity for the tax year the decedent died. A qualified revocable trust may elect to be treated as part of a decedent's estate for purposes of the special allowance for active participation in rental real estate activities. The election must be made by both the executor (if any) of the decedent's estate and the trustee of the revocable trust. For details, see Regulations section 1.645-1. To make this election, see the instructions on Form 8855, Election To Treat a Qualified Revocable Trust as Part of an Estate. You aren’t considered to actively participate in a rental real estate activity if at any time during the tax year your interest (including your spouse's interest) in the activity was less than 10% (by value) of all interests in the activity. Active participation is a less stringent requirement than material participation (see Material Participation, later). You may be treated as actively participating if, for example, you participated in making management decisions or arranged for others to provide services (such as repairs) in a significant and bona fide sense. Management decisions that may count as active participation include: • Approving new tenants, • Deciding on rental terms, • Approving capital or repair expenditures, and • Other similar decisions. The maximum special allowance is: • $25,000 for single individuals and married individuals filing a joint return for the tax year. • $12,500 for married individuals who file separate returns for the tax year and lived apart from their spouses at all times during the tax year. • $25,000 for a qualifying estate, reduced by the special allowance for which the surviving spouse qualified.
+Modified adjusted gross income limitation. If your modified adjusted gross income (see the instructions for line 6, later) is $100,000 or less ($50,000 or less if married filing separately), your loss is deductible up to the amount of the maximum special allowance referred to in the preceding paragraph. If your modified adjusted gross income is more than $100,000 ($50,000 if married filing separately) but less than $150,000 ($75,000 if married filing separately), your special allowance is limited to 50% of the difference between $150,000 ($75,000 if married filing separately) and your modified adjusted gross income. Generally, if your modified adjusted gross income is $150,000 or more ($75,000 or more if married filing separately), there is no special allowance. If you qualify under the active participation rules, use Part IV. See the instructions for Part IV, later.
+Material Participation
+For the material participation tests listed below, participation generally includes any work done in
+4
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 10 of 16, in reading order =====
+Line 3. If you have prior-year unallowed commercial revitalization deductions (CRD) from rental real estate activities, treat that dollar amount as negative and combine with lines 1d and 2d. Enter the combined amount on line 3 and enter “CRD” and the dollar amount of the CRD (as a negative) on the dotted line.
+Note: If you included prior-year unallowed CRD from rental real estate activities in line 3, and line 3 is a loss and line 1d is zero or more, go to the instructions for Part II, line 9, later.
+Tip: If you need additional lines for any of the Parts IV through IX, you can either attach copies of the applicable pages of Form 8582, or your own schedule that’s in the same format as the applicable part(s).
+Part IV
+Individuals and qualifying estates who actively participated in rental real estate activities must include the income or loss from those activities in Part IV to figure the amounts to enter on Part I, lines 1a through 1c, of Form 8582.
+Don’t enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year. If you didn’t actively participate in both years, enter the prior-year unallowed loss in column (c) of Part V.
+Caution: Married individuals who file separate returns and lived with their spouses at any time during the tax year don’t qualify under the active participation rule and must use Part V instead of Part IV.
+Column (a). Enter the current year net income from each activity. Enter the total of column (a) on Part I, line 1a, of Form 8582.
+Example. A Schedule E rental activity has current year profit of $5,000 and a Form 4797 gain of $2,000. You enter $7,000 in column (a).
+Column (b). Enter the current year net loss for each activity. Don’t enter any prior-year unallowed losses in this column. Enter the total of column (b) on Part I, line 1b, of Form 8582. If an activity has net income on one form or schedule and a net loss on another form or schedule, report the net amounts separately in columns (a) and (b) of Part IV.
+Example. A Schedule E rental activity has current year income of $1,000 on line 21 of Schedule E and a current year Form 4797 loss of $4,500. You enter $1,000 in column (a) and $4,500 in column (b).
+Column (c). Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582. Enter the total of column (c) from your 2025 Part IV on Part I, line 1c, of Form 8582.
+Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity, and either enter the overall gain for the activity in column (d) or enter the overall loss for the activity in column (e). Don’t enter amounts from columns (d) and (e) in Part I, II, or III of Form 8582. These amounts will be used when the rest of Form
+8582 is completed to figure the loss allowed for the current year.
+Part V
+Use Part V to figure the amounts to enter on Part I, lines 2a through 2c, for: • Passive trade or business activities, • Passive rental real estate activities that don’t qualify for the special allowance, and • Rental activities other than rental real estate activities.
+If you have prior-year unallowed CRD from passive activities other than rental real estate activities, include that amount in Part V. Add "CRD" after the name of the activity.
+Column (a). Enter the current year net income for each activity. Enter the total of column (a) on Part I, line 2a, of Form 8582. (See the example under Column (a) for Part IV, earlier.)
+Column (b). Enter the current year net loss for each activity. Enter the total of column (b) on Part I, line 2b, of Form 8582. (See the example under Column (b) for Part IV, earlier.)
+Column (c). Enter the unallowed losses for the prior years for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582. Enter the total of column (c) from your 2025 Part V on Part I, line 2c, of Form 8582.
+Columns (d) and (e). Combine income and losses in columns (a) through (c) for each activity, and either enter the overall gain for the activity in column (d) or enter the overall loss for the activity in column (e). Don’t enter amounts from columns (d) and (e) in Part I, II, or III of Form 8582. These amounts will be used when the rest of Form 8582 is completed to figure the loss allowed for the current year.
+Part II—Special Allowance for Rental Real Estate Activities With Active Participation
+Caution: If your filing status is married filing separately and you lived with your spouse at any time during the year, you are not eligible for the special allowances in Part II. Do not complete Part II. Instead, go to Part III of Form 8582. See the instructions for Part III, later. Use Part II to figure the maximum amount of rental loss allowed if you have an overall loss on Part I, line 1d, from your rental real estate activities you actively participated in during 2025.
+Note: If you included prior-year unallowed CRD from rental real estate activities in line 3, first figure the special $25,000 allowance for losses from rental real estate activities with active participation from Part I, line 1d, if any, without regard to the CRD, by completing lines 4 through 8. To apply any remaining portion of the $25,000 allowance to prior-year unallowed CRD from rental real estate activities, see the instructions for line 9.
+Caution: If you’re claiming both the premium tax credit (PTC) and self-employed health insurance deduction (SEHID) and Part I, lines 1d and 3, of Form 8582 are both
+10
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 11 of 16, in reading order =====
+losses, see Self-Employed Health Insurance Deduction and PTC in Pub. 974. You’ll have to complete worksheets in Pub. 974 before you complete Part II of Form 8582.
+Enter all numbers in Part II as positive amounts (that is, greater than zero).
+Example. Part II, line 4, has a loss of $42,000 (reported as a positive amount) and line 8 is $25,000. You enter $25,000 on line 9 (the smaller of line 4 or line 8, both treated as positive amounts).
+Note: If you included prior-year unallowed CRD from rental real estate activities in line 3, and line 3 is a loss and line 1d is a loss, complete lines 4 through 8, then see the instructions for line 9 below. If line 1d of Part I is zero or more, and line 3 is a loss, go directly to the instructions for line 9 below.
+Line 4. Enter on line 4 the smaller of the loss on Part I, line 1d, or the loss on line 3.
+Example. Part I, line 1d, has a loss of $3,000 and line 2d has a gain of $100. The combined loss on line 3 is $2,900. You enter $2,900 as a positive number on Part II, line 4 (the smaller of the loss on Part I, line 1d, or the loss on line 3).
+Line 5. Married persons filing separate returns who lived apart from their spouses at all times during the year must enter $75,000 on line 5 instead of $150,000.
+Line 6. To figure modified adjusted gross income, combine all the amounts used to figure adjusted gross income, except don’t take into account: • Any passive activity loss as defined in section 469(d) (1), • Any rental real estate loss allowed to real estate professionals (defined under Activities That Are Not Passive Activities,earlier), • The taxable amount of social security and tier 1 railroad retirement benefits, • Deductible contributions to traditional individual retirement accounts (IRAs) and section 501(c)(18) pension plans, • The deduction allowed for the deductible part of self-employment taxes, • The exclusion from income of interest from series EE and I U.S. savings bonds used to pay higher education expenses, • The exclusion of amounts received under an employer's adoption assistance program, • The student loan interest deduction, or • The deduction allowed for foreign-derived intangible income and global intangible low-taxed income. Include in modified adjusted gross income any portfolio income and expenses that are clearly and directly allocable to portfolio income. Also include any income that’s treated as nonpassive income, such as overall gain from a PTP and net income from an activity or item of property subject to the recharacterization of passive income rules. When figuring modified adjusted gross income, include any overall loss from the entire disposition of a passive activity (considered a nonpassive loss).
+Example. Your adjusted gross income on line 11 of Form 1040 or Form 1040-SR is $92,000 and you have taxable social security benefits of $5,500 on line 6b. Your modified adjusted gross income is $86,500 ($92,000 – $5,500).
+Line 8. Don’t enter more than $12,500 on line 8 if you’re married filing a separate return and you and your spouse lived apart at all times during the year.
+Line 9. If you do not have prior-year unallowed CRD from rental real estate activities, enter the smaller of line 4 or line 8 on line 9. If you have prior-year unallowed CRD from rental real estate activities included in line 3 of Part I, and you have a loss on line 1d and line 3 of Part I, first figure the $25,000 special allowance for losses from rental real estate activities with active participation, without regard to the CRD, by completing lines 4 through 8, then go to the Worksheet below. If line 1d of Part I is zero or more, and line 3 is a loss, complete the Worksheet below and enter the result on line 9 as described below. The remaining portion of the $25,000 allowance, if any, is available for the prior-year unallowed CRD from rental real estate activities. Use the Worksheet to figure the maximum amount of prior year unallowed CRD allowed from rental real estate activities.
+Worksheet for Special Allowance for Prior Unallowed Commercial Revitalization Deductions From Rental Real Estate Activities
+Enter all numbers in this calculation as positive amounts (greater than zero)
+A. Enter $25,000* reduced by the amount, if any, of the smaller of Part II, line 4 or line 8 . . . . . . . . . . . . . . . . . . . $
+B. Enter the loss from Part I, line 3
+................. $
+C. Reduce line B by the amount of the smaller of Part II, line 4 or line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+D. Enter the smallest of the amount of the prior unallowed CRD (as a positive amount), the amount on line A, or the amount on line C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . $
+* Enter $12,500 (reduced by the amount, if any, of the smaller of Part II, line 4 or line 8) on line A if you’re married but filing a separate return and you and your spouse lived apart at all times during the year.
+Combine line D with the smaller of line 4 or line 8 and enter the combined amount on line 9. Enter “CRD” and the dollar amount of the special allowance for CRD on the dotted line.
+Part III—Total Losses Allowed
+Use Part III to figure the amount of the losses from all passive activities (as determined in Part I) allowed for 2025.
+Line 11. Use Parts IV through IX of Form 8582 and the related instructions to figure the unallowed loss to be carried forward and the allowed loss to report on your forms and schedules for 2025.
+11
+Instructions for Form 8582 (2025)
+
+
+===== i8582 (2025) page 13 of 16, in reading order =====
+Column (c). Complete the following computation.
+A. Enter as a positive amount Part I, line 3, of Form 8582 . . . . . . . . . . . . . . . . . . . .
+B. Enter Part II, line 9, of Form 8582 . . . . . .
+C. Subtract line B from line A . . . . . . . . . .
+Multiply each ratio in column (b) by the amount on line C above, and enter the result in column (c).
+Parts VIII and IX
+Parts VIII and IX figure your unallowed and allowed losses for each activity.
+If you have losses from any activity that are reported on two or more different forms or schedules, use Part IX instead of Part VIII for that activity.
+Also use Part IX instead of Part VIII for any activity with two or more transactions that are reported on the same form or schedule but must be separately identified for tax purposes. Transactions that must be separately identified include capital losses that are 28% rate losses and those that aren’t.
+Note: 28% rate gain or loss includes all collectibles gains and deductible long-term losses and section 1202 gain on the sale of qualified small business stock. See the Instructions for Schedule D for details.
+Part VIII—Allowed Losses
+Use Part VIII for any activity listed in Part VII if all the loss from that activity is reported on one form or schedule and no transactions need to be identified separately (as discussed in Part IX, later). Also see Identification of Disallowed Passive Activity Deductions in Pub. 925 for more information.
+Example. You will report all the allowed loss from an activity listed in Part VII on Schedule E. Use Part VIII to determine the allowed loss, even if part of the loss is a current year Schedule E loss and part of it is a prior-year unallowed Schedule E loss.
+In Part VIII, enter the name of each activity and the form or schedule and line number on which the loss is reported. Identify each CRD from Part VII on a separate line of Part VIII and add "CRD" after the name of the activity. See the Example for Part VI.
+Column (a). For each activity entered in Part VIII, enter the net loss plus the prior-year unallowed loss for the activity. Figure this amount by adding the losses in columns (b) and (c) of Parts IV and V and any prior-year unallowed CRD included in Part I, line 3.
+Column (b). For each activity entered in Part VIII, enter the amount from column (c) of Part VII for the activity. These are your unallowed losses for 2025. Keep a record of these amounts so the losses can be used to figure your PAL next year.
+Column (c). Subtract column (b) from column (a). These amounts are the losses allowed for 2025 under the
+passive loss rules. Report the amounts in this column on the forms and schedules normally used, subject to any further limitations described in Coordination With Other Limitations, earlier. See the forms and schedules listed under How To Report Allowed Losses, later.
+Part IX—Activities With Losses Reported on Two or More Forms or Schedules
+Use Part IX for any activity listed in Part VII that has losses that are reported on two or more different forms and schedules or are identified separately on the same form or schedule (for example, 28% rate and non-28%-rate capital losses reported on Form 8949). Part IX allocates the allowed and unallowed loss for the activity and allocates the allowed loss to the different forms or schedules (or where identified separately on the same form or schedule) used to report the losses.
+Only losses that would cause a difference in tax liability if they were reported on a different form or schedule or are identified separately on the same form or schedule are kept separate. Those forms, schedules, and parts are the following. • Schedules C, E, and F. • Form 8949 (Parts I and II (28% rate losses and non-28%-rate losses)).
+Note: You must generally make a separate entry in Form 8949, Part I or Part II, for each transaction reported. See the Instructions for Form 8949. • Forms 4684 (Section B), 4797 (Parts I and II), and 4835.
+Use a separate copy of Part IX for each activity for which you have losses reported on two or more different forms or schedules or which are identified separately on the same form or schedule.
+In Part IX, enter the form or schedule and line number on the dotted line above each line 1a (for example, Schedule D, line 12, to report a long-term capital loss from a partnership).
+Line 1a, column (a). Enter the net loss plus any prior-year unallowed loss from the activity that’s reported on the same form or, in the case of Form 4797 and Form 8949, the same part. If you have a Form 8949 28% rate loss and a Form 8949 non-28%-rate loss, see Example of Form 8949 transactions, later, before completing Part IX.
+Line 1b, column (a). Enter any net income from the activity that’s reported on the same form or schedule (or on the same part of the same form or schedule) as the loss on line 1a, column (a).
+Example. You enter a prior-year unallowed loss from Form 4797, Part I, on line 1a. If the activity has a current year Form 4797, Part I, gain, enter the gain on line 1b, column (a). If the activity doesn’t have a Form 4797, Part I, gain, enter -0- on line 1b, column (a).
+Column (b). Subtract line 1b, column (a), from line 1a, column (a), and enter the result in column (b). If line 1b,
+13
+Instructions for Form 8582 (2025)
+
+
+===== f8582 (2025) page 1 of 3, as laid out =====
+       8582                                 Passive Activity Loss Limitations                                                        OMB No. 1545-1008
+
+
+                                                                                                                                      2025
+Form
+                                                         See separate instructions.
+Department of the Treasury                         Attach to Form 1040, 1040-SR, or 1041.
+                                                                                                                                     Attachment
+Internal Revenue Service            Go to www.irs.gov/Form8582 for instructions and the latest information.                          Sequence No. 858
+Name(s) shown on return                                                                                                 Identifying number
+
+
+  Part I         2025 Passive Activity Loss
+                 Caution: Complete Parts IV and V before completing Part I.
+Rental Real Estate Activities With Active Participation (For the definition of active participation, see Special
+Allowance for Rental Real Estate Activities in the instructions.)
+  1a    Activities with net income (enter the amount from Part IV, column (a)) . .        .      1a
+   b    Activities with net loss (enter the amount from Part IV, column (b)) . . .        .      1b (                       )
+   c    Prior years’ unallowed losses (enter the amount from Part IV, column (c)) .       .      1c (                       )
+   d    Combine lines 1a, 1b, and 1c . . . . . . . . . . . . . . .                        .    . . . .      .   .   .   .       1d
+All Other Passive Activities
+  2a    Activities with net income (enter the amount from Part V, column (a)) .       .   .      2a
+   b    Activities with net loss (enter the amount from Part V, column (b)) . .       .   .      2b (                       )
+   c    Prior years’ unallowed losses (enter the amount from Part V, column (c))      .   .      2c (                       )
+   d    Combine lines 2a, 2b, and 2c . . . . . . . . . . . . . .                      .   .    . . . .      .   .   .   .       2d
+  3      Combine lines 1d and 2d and subtract any prior year unallowed CRD. See instructions. If this line is
+         zero or more, stop here and include this form with your return; all losses are allowed, including any
+         prior year unallowed losses entered on line 1c or 2c. Report the losses on the forms and schedules
+         normally used . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                       3
+         If line 3 is a loss and: • Line 1d is a loss, go to Part II.
+                                  • Line 2d is a loss (and line 1d is zero or more), skip Part II and go to line 10.
+Caution: If your filing status is married filing separately and you lived with your spouse at any time during the year, do not complete
+Part II. Instead, go to line 10.
+  Part II        Special Allowance for Rental Real Estate Activities With Active Participation
+                Note: Enter all numbers in Part II as positive amounts. See instructions for an example.
+  4     Enter the smaller of the loss on line 1d or the loss on line 3 . . . . . . . . . . . . . .                              4
+  5     Enter $150,000. If married filing separately, see instructions . . . . . .              5
+  6     Enter modified adjusted gross income, but not less than zero. See instructions          6
+        Note: If line 6 is greater than or equal to line 5, skip lines 7 and 8 and enter -0-
+        on line 9. Otherwise, go to line 7.
+  7     Subtract line 6 from line 5 . . . . . . . . . . . . . . . . .                           7
+  8     Multiply line 7 by 50% (0.50). Do not enter more than $25,000. If married filing separately, see instructions           8
+  9     Enter the smaller of line 4 or line 8. If line 3 includes any CRD, see instructions . . . . . . . .                     9
+ Part III        Total Losses Allowed
+ 10     Add the income, if any, on lines 1a and 2a and enter the total . . . . . . . . . . . . . .                              10
+ 11     Total losses allowed from all passive activities for 2025. Add lines 9 and 10. See instructions to
+        find out how to report the losses on your tax return . . . . . . . . . . . . . . . . .                                  11
+ Part IV         Complete This Part Before Part I, Lines 1a, 1b, and 1c. See instructions.
+                                                            Current year                   Prior years                  Overall gain or loss
+                 Name of activity
+                                                 (a) Net income       (b) Net loss        (c) Unallowed
+                                                                                                                    (d) Gain               (e) Loss
+                                                     (line 1a)          (line 1b)          loss (line 1c)
+
+
+
+
+Total. Enter on Part I, lines 1a, 1b, and 1c
+For Paperwork Reduction Act Notice, see instructions.                        Cat. No. 63704F                            Form 8582 (2025) Created 5/8/25
+
+
+===== f8582 (2025) page 2 of 3, as laid out =====
+Form 8582 (2025)                                                                                                                                                   Page 2
+  Part V           Complete This Part Before Part I, Lines 2a, 2b, and 2c. See instructions.
+                                                                             Current year                      Prior years                  Overall gain or loss
+                   Name of activity
+                                                                (a) Net income           (b) Net loss         (c) Unallowed
+                                                                                                                                      (d) Gain             (e) Loss
+                                                                    (line 2a)              (line 2b)           loss (line 2c)
+
+
+
+
+Total. Enter on Part I, lines 2a, 2b, and 2c
+ Part VI           Use This Part if an Amount Is Shown on Part II, Line 9. See instructions.
+                                                            Form or schedule
+                                                                                                                                                         (d) Subtract
+                                                             and line number                                                         (c) Special
+                   Name of activity                                                          (a) Loss              (b) Ratio                           column (c) from
+                                                            to be reported on                                                        allowance
+                                                                                                                                                          column (a).
+                                                            (see instructions)
+
+
+
+
+Total     .   .    .    .   .   .   .   .   .   .   .   .   .    .   .   .   .   .                                   1.00
+ Part VII          Allocation of Unallowed Losses. See instructions.
+                                                                     Form or schedule
+                                                                      and line number
+                       Name of activity                                                                 (a) Loss                (b) Ratio          (c) Unallowed loss
+                                                                     to be reported on
+                                                                     (see instructions)
+
+
+
+
+Total     .   .    .    .   .   .   .   .   .   .   .   .   .    .   .   .   .   .   .   .                                        1.00
+Part VIII          Allowed Losses. See instructions.
+                                                                     Form or schedule
+                                                                      and line number
+                       Name of activity                                                                 (a) Loss            (b) Unallowed loss       (c) Allowed loss
+                                                                     to be reported on
+                                                                     (see instructions)
+
+
+
+
+Total     .   .    .    .   .   .   .   .   .   .   .   .   .    .   .   .   .   .   .   .
+                                                                                                                                                        Form 8582 (2025)
+
+
+===== f8582 (2025) page 3 of 3, as laid out =====
+Form 8582 (2025)                                                                                                                Page 3
+ Part IX           Activities With Losses Reported on Two or More Forms or Schedules. See instructions.
+Name of activity:                                                                                      (d) Unallowed   (e) Allowed
+                                                                       (a)           (b)   (c) Ratio
+                                                                                                            loss           loss
+Form or schedule and line number to
+be reported on (see instructions):
+
+  1a    Net loss plus prior year unallowed
+        loss from form or schedule . .
+
+    b Net income from form or schedule
+
+   c Subtract line 1b from line 1a. If zero or less, enter -0-
+Form or schedule and line number to
+be reported on (see instructions):
+
+  1a    Net loss plus prior year unallowed
+        loss from form or schedule . .
+
+    b Net income from form or schedule
+
+   c Subtract line 1b from line 1a. If zero or less, enter -0-
+Form or schedule and line number to
+be reported on (see instructions):
+
+  1a    Net loss plus prior year unallowed
+        loss from form or schedule . .
+
+    b Net income from form or schedule
+
+    c   Subtract line 1b from line 1a. If zero or less, enter -0-
+
+Total     .   .    .   .   .   .   .   .   .   .   .   .   .   .   .     .   .   .           1.00
+                                                                                                                       Form 8582 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 14 of 126, in reading order =====
+U.S. residents for the entire year if both of you are U.S. citizens or residents at the end of the year and either (or both) of you were a nonresident at the beginning of the year (the dual-status spouse(s)). You can only make this choice for 1 year, and it does not apply to any future years. If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. Also check the box and enter their name if you and your nonresident spouse made the choice to be treated as residents in a prior year and the choice remains in effect.
+To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. To find out what information must be included in the statement, as well as more information on these choices, see Nonresident Spouse Treated as a Resident for nonresident aliens and Choosing Resident Alien Status for dual-status aliens in Pub. 519.
+!
+CAUTION
+Married Filing Separately
+Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return. Enter your spouse’s name in the entry space. Be sure to enter your spouse’s SSN or ITIN in the space for spouse’s SSN on Form 1040 or 1040-SR. If your spouse doesn’t have and isn’t required to have an SSN or ITIN, enter “NRA” in the entry space.
+For electronic filing, enter the spouse’s name or “NRA” if the spouse doesn’t have an SSN or ITIN in the entry space.
+If you are married and file a separate return, you generally report only your own income, deductions, and credits. Generally, you are responsible only for the tax on your own income. Different rules apply to people in community property states; see Pub. 555.
+However, you will usually pay more tax than if you use another filing status for which you qualify. Also, if you file a
+separate return, you can’t take the deduction for qualified tips, the deduction for qualified overtime, the enhanced senior deduction, the student loan interest deduction, or the education credits, and you will only be able to take the earned income credit and child and dependent care credit in very limited circumstances. You also can’t take the standard deduction if your spouse itemizes deductions. For situations when you might want to file separately, see Joint and several tax liability, earlier.
+You may be able to file as head
+of household if you had a child
+TIP
+living with you and you lived apart from your spouse during the last 6 months of 2025. See Married persons who live apart, later.
+Head of Household
+You can check the “Head of household” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are unmarried and provide a home for certain other persons. You are considered unmarried for this purpose if any of the following applies. • You were legally separated according to your state law under a decree of divorce or separate maintenance at the end of 2025. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married. • You are married but lived apart from your spouse for the last 6 months of 2025 and you meet the other rules under Married persons who live apart, later. • You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made. See Nonresident aliens and dual-status aliens, earlier. Check the “Head of household” box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent, except under a multiple support agreement (see Who Qualifies as Your Dependent, later). Your parent didn’t have to live with you.
+Test 2. You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year (if half or less, see Exception to time lived with you, later). 1. Any person whom you can claim as a dependent. But don’t include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later; b. Any person who is your dependent only because the person lived with you for all of 2025; or c. Any person you claimed as a dependent under a multiple support agreement. See Who Qualifies as Your Dependent, later. 2. Your unmarried qualifying child who isn’t your dependent. 3. Your married qualifying child who isn’t your dependent only because you can be claimed as a dependent on someone else’s 2025 return. 4. Your qualifying child who, even though you are the custodial parent, isn’t your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later. If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.
+Qualifying child. To find out if someone is your qualifying child, see Step 1 under Who Qualifies as Your Dependent, later. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a
+14
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 15 of 126, in reading order =====
+juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household. If the person is your qualifying child, the child must have lived with you for more than half the part of the year the child was alive. If the person is anyone else, see Pub. 501. Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person’s main home for more than half the time since the person was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Married persons who live apart. Even if you weren’t divorced or legally separated at the end of 2025, you are considered unmarried if all of the following apply. • You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home. • You file a separate return from your spouse. • You paid over half the cost of keeping up your home for 2025. • Your home was the main home of your child, stepchild, or foster child for more than half of 2025 (if half or less, see Exception to time lived with you, earlier). • You can claim this child as your dependent or could claim the child except that the child’s other parent can claim the child under the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later.
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.
+Qualifying Surviving Spouse
+You can check the “Qualifying surviving spouse” box in the Filing Status section on page 1 of Form 1040 or 1040-SR and use joint return tax rates for 2025 if all of the following apply. 1. Your spouse died in 2023 or 2024 and you didn’t remarry before the end of 2025. 2. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent except that, for 2025: a. The child had gross income of $5,200 or more, b. The child filed a joint return, or c. You could be claimed as a dependent on someone else’s return.
+If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return. 3. This child lived in your home for all of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. 4. You paid over half the cost of keeping up your home. 5. You could have filed a joint return with your spouse the year your spouse died, even if you didn’t actually do so.
+If your spouse died in 2025, you can't file as qualifying surviving spouse. Instead, see the instructions for Married Filing Jointly, earlier. Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. A child is considered to have lived with you for all of 2025 if the child was born or died in 2025 and your home was the child’s home for the entire time the child was alive. Similarly, if you adopted the child in 2025, or the child was lawfully placed with you for legal adoption by you in 2025, the child is considered to have lived with you for all of 2025 if your main home was this child’s main home for the entire time since the child was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Digital Assets
+Digital assets are any digital representations of value that are recorded on a cryptographically secured distributed ledger or any similar technology. For example, digital assets include non-fungible tokens (NFTs) and virtual currencies, such as cryptocurrencies and stablecoins. If a particular asset has the characteristics of a digital asset, it will be treated as a digital asset for federal income tax purposes.
+Check the “Yes” box next to the question on digital assets on page 1 of Form 1040 or 1040-SR if at any time during 2025, you (a) received (as a reward, award, or payment for property or services); or (b) sold, exchanged, or otherwise disposed of a digital asset (or any financial interest in any digital asset).
+For example, check “Yes” if at any time during 2025, you: • Received digital assets as payment for property or services provided; • Received digital assets as a result of a reward or award;
+15
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 31 of 126, in reading order =====
+box 1 on line 5c. See Rollovers, earlier, for more information.
+If you are making the election to exclude from your income distributions made from your eligible retirement plan to pay premiums for coverage by an accident or health plan or a long-term care contract, check box 2 on line 5c. See Insurance Premiums for Retired Public Safety Officers, earlier, for more information.
+If another publication or instruction tells you to write a word or a code next to line 5b, check box 3 on line 5c and enter that word or code on the entry space next to box 3.
+Check each box that applies to you.
+Lines 6a, 6b, 6c, and 6d
+Lines 6a and 6b Social Security Benefits
+You should receive a Form SSA-1099 showing in box 3 the total social security benefits paid to you. Box 4 will show the amount of any benefits you repaid in 2025. If you received railroad retirement benefits treated as social security, you should receive a Form RRB-1099.
+Use the Social Security Benefits Worksheet in these instructions to see if any of your benefits are taxable. Exception. Do not use the Social Security Benefits Worksheet in these instructions if any of the following applies. • You made contributions to a traditional IRA for 2025 and you or your spouse were covered by a retirement plan at work or through self-employment. Instead, use the worksheets in Pub. 590-A to see if any of your social security benefits are taxable and to figure your IRA deduction. • You repaid any benefits in 2025 and your total repayments (box 4) were more than your total benefits for 2025 (box 3). None of your benefits are taxable for 2025. Also, if your total repayments in 2025 exceed your total benefits received in 2025 by more than $3,000, you may be able to take an itemized deduction or a credit for part of the excess repayments if they were for benefits you included in income in an earlier year. For more details, see Pub. 915.
+• You file Form 2555, 4563, or 8815, or you exclude employer-provided adoption benefits or income from sources within Puerto Rico. Instead, use the worksheet in Pub. 915.
+Social security information.
+Social security beneficiaries
+TIP
+can now get a variety of information from the SSA website with a my Social Security account, including getting a replacement Form SSA-1099 if needed. For more information and to set up an account, go to SSA.gov/ myaccount.
+Disability payments. Don’t include in your income any disability payments (including Social Security Disability Insurance (SSDI) payments) you receive for injuries incurred as a direct result of a terrorist attack directed against the United States (or its allies), whether outside or within the United States. In the case of the September 11 attacks, injuries eligible for coverage by the September 11 Victim Compensation Fund are treated as incurred as a direct result of the attack. If these payments are incorrectly reported as taxable on Form SSA-1099, don’t include the nontaxable portion of income on your tax return. You may receive a notice from the IRS regarding the omitted payments. Follow the instructions in the notice to explain that the excluded payments aren’t taxable. For more information about these payments, see Pub. 3920.
+Example. You were a firefighter who was disabled as a direct result of the September 11 terrorist attack on the World Trade Center. You began receiving SSDI benefits at age 54. Your full retirement age for social security retirement benefits is age 66. Your birthday is April 25. In the year you turned age 66, you received $1,500 per month in benefits from the SSA (for a total of $18,000 for the year). Because you became eligible for a full retirement benefit in May, the month after you turned age 66, you can exclude only 4 months (January through April) of your annual benefit from income ($6,000). You must report the remaining $12,000 on line 6a. You must also complete the Social Security Benefits Worksheet to find out if any part of the $12,000 is taxable.
+Form RRB-1099. If you need a
+replacement Form RRB-1099,
+TIP
+call the Railroad Retirement Board at 877-772-5772 or go to www.rrb.gov.
+Accrued leave payment. If you retire on disability, any lump-sum payment you receive for accrued annual leave is a salary payment. The payment is not a disability payment. Include it in your income in the tax year you receive it.
+Line 6c
+Check the box on line 6c if you elect to use the lump-sum election method for your benefits. If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year, you may be able to reduce the taxable amount with the lump-sum election. See Lump-Sum Election in Pub. 915 for details.
+Line 6d
+If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d. If you don’t check the box on line 6d, you may get a math error notice from the IRS.
+Line 7a
+Capital Gain or (Loss)
+If you sold a capital asset, such as a stock, bond, or digital asset, you must complete and attach Form 8949 and Schedule D. Exception 1. You don’t have to file Form 8949 or Schedule D if you aren’t deferring any capital gain by investing in a qualified opportunity fund and both of the following apply. 1. You have no capital losses, and your only capital gains are capital gain distributions from Form(s) 1099-DIV, box 2a (or substitute statements); and 2. None of the Form(s) 1099-DIV (or substitute statements) have an amount in box 2b (unrecaptured section 1250 gain), box 2c (section 1202 gain), or box 2d (collectibles (28%) gain).
+Exception 2. You must file Schedule D but generally don’t have to file Form 8949 if Exception 1 doesn’t apply, you aren’t deferring any capital gain by investing in a qualified opportunity fund or terminating deferral from an
+31
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 32 of 126, as laid out =====
+Social Security Benefits Worksheet—Lines 6a and 6b                                                                                                Keep for Your Records
+ Before you begin:                    If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                      write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                      If you are married filing separately and you lived apart from your spouse for all of 2025, check the box
+                                      on line 6d.
+                                      Be sure you have read the Exception in the line 6a and 6b instructions to see if you can use this
+                                      worksheet instead of a publication to find out if any of your benefits are taxable.
+
+
+ 1.    Enter the total amount from box 5 of all your Forms SSA-1099 and
+       RRB-1099. Also enter this amount on Form 1040 or 1040-SR,
+       line 6a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.    Multiply line 1 by 50% (0.50) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         2.
+ 3.    Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8 . . . . . . . . .                                                  3.
+ 4.    Enter the amount, if any, from Form 1040 or 1040-SR, line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                4.
+ 5.    Combine lines 2, 3, and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     5.
+ 6.    Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25 . . . . . . . . . . .                                              6.
+ 7.    Is the amount on line 6 less than the amount on line 5?
+            No.              None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                 STOP
+                             1040-SR, line 6b.
+             Yes. Subtract line 6 from line 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          7.
+
+ 8.    If you are:
+           • Married filing jointly, enter $32,000
+           • Single, head of household, qualifying surviving spouse, or
+           married filing separately and you lived apart from your spouse for
+           all of 2025, enter $25,000                                                                                ...............                         8.
+           • Married   filing separately and you  lived    with    your     spouse       at  any    time
+           in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and
+           enter the result on line 16. Then, go to line 17
+ 9.    Is the amount on line 8 less than the amount on line 7?
+            No.           None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                  STOP
+                          1040-SR, line 6b. If you are married filing separately and you lived apart from
+                          your spouse for all of 2025, be sure you checked the box on line 6d.
+            Yes. Subtract line 8 from line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           9.
+
+10.    Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving
+       spouse, or married filing separately and you lived apart from your spouse for all of 2025 . . . . . . 10.
+11.    Subtract line 10 from line 9. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12.    Enter the smaller of line 9 or line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13.    Enter one-half of line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14.    Enter the smaller of line 2 or line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+15.    Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+16.    Add lines 14 and 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+17.    Multiply line 1 by 85% (0.85) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17.
+18.    Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount
+       on Form 1040 or 1040-SR, line 6b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+      TIP    If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier
+             year, you may be able to reduce the taxable amount. See Lump-Sum Election in Pub. 915 for details.
+
+
+
+
+32                                                                                                                     Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 97 of 126, as laid out =====
+IRA Deduction Worksheet—Schedule 1, Line 20
+ Before you begin:                    Be sure you have read the instructions for this line. You may not be able to use this worksheet.
+                                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that write-in
+                                      before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                      If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20.
+                                                                                                                                Your IRA            Spouse’s IRA
+ 1a.   Were you covered by a retirement plan (see Were You Covered by a Retirement
+       Plan)? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a.    Yes   No
+  b.   If married filing jointly, was your spouse covered by a retirement plan? . . . . . . . . . . . . . . . . . . . . . . . . .             1b.        Yes       No
+        Next. If you checked “No” on line 1a (and “No” on line 1b if married filing
+        jointly), skip lines 2 through 6, enter the applicable amount below on line 7a
+        (and line 7b, if applicable), and go to line 8.
+            • $7,000 if under age 50 at the end of 2025.
+            • $8,000 if age 50 or older at the end of 2025.
+         Otherwise, go to line 2.
+  2.    Enter the amount shown below that applies to you.
+       • Single, head of household, or married filing separately and you
+       lived apart from your spouse for all of 2025, enter $89,000.
+       • Qualifying surviving spouse, enter $146,000.                                                                       2a.               2b.
+       • Married filing jointly, enter $146,000 in both columns. But if you checked
+       “No” on either line 1a or 1b, enter $246,000 for the person who wasn’t
+        covered by a plan.
+       • Married filing separately and you lived with your spouse at any time in
+       2025, enter $10,000.
+  3.    Enter the amount from Form 1040 or 1040-SR,
+        line 9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3.
+  4.    Enter the total of the amounts from Schedule 1,
+        lines 11 through 19a, plus 23 and 25 . . . . . . . . . . .                     4.
+  5.    Subtract line 4 from line 3. If married filing jointly, enter the result in both
+        columns . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   5a.               5b.
+  6.    Is the amount on line 5 less than the amount on line 2?
+             No.              None of your IRA contributions are deductible. For details on
+                      STOP
+                              nondeductible IRA contributions, see Form 8606.
+
+             Yes.       Subtract line 5 from line 2 in each column. Follow the instructions
+                        below that apply to you.
+                           • If single, head of household, or married filing separately,
+                            and the result is $10,000 or more, enter the applicable
+                            amount below on line 7 for that column and go to line 8.
+                              i. $7,000 if under age 50 at the end of 2025.
+                              ii. $8,000 if age 50 or older at the end of 2025.
+                            If the result is less than $10,000, go to line 7.                                               6a.               6b.
+                           • If married filing jointly or qualifying surviving spouse,
+                            and the result is $20,000 or more ($10,000 or more in the
+                            column for the IRA of a person who wasn’t covered by a
+                            retirement plan), enter the applicable amount below on
+                            line 7 for that column and go to line 8.
+                              i. $7,000 if under age 50 at the end of 2025.
+                              ii. $8,000 if age 50 or older at the end of 2025.
+                            Otherwise, go to line 7.
+
+
+
+
+                                                                                                                                                                        97
+
+
+===== p527 (2025) page 25 of 37, in reading order =====
+Because your adjusted basis is less than the FMV on the date of the change, you use $39,000 as your basis for depreciation.
+As specified for residential rental property, you must use the straight line method of depreciation over the GDS or ADS recovery period. You choose the GDS recovery period of 27.5 years.
+You use Table 2-2d to find your depreciation percentage. Because you placed the property in service in February, the percentage is 3.182%.
+On April 1, you bought a new dishwasher for the rental property at a cost of $425. The dishwasher is personal property used in a rental real estate activity, which has a 5-year recovery period. You use Table 2-2a to find the depreciation percentage for Year 1 under “Half-year convention” (20%) to figure your depreciation deduction.
+On May 1, you paid $4,000 to have a furnace installed in the house. The furnace is residential rental property. Because you placed the property in service in May, the depreciation percentage from Table 2-2d is 2.273%.
+You figured your net rental income or loss for the house as follows.
+Total rental income received ($750 × 11) . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+$8,250
+Minus: Expenses Mortgage interest ($1,800 × 11 / 12 ) . . . . . . . . Fire insurance ($100 × 11 / 12 ) . . . . . . . . . . . Miscellaneous repairs . . . . . . . . . . . . . . . Real estate taxes ($1,200 × 11 / 12 ) . . . . . . . .
+$1,650 92 297 1,100
+Total expenses . . . . . . . . . . . . . . . . . . . . . . . . . .
+3,139
+Balance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+$5,111
+Minus: Depreciation House ($39,000 × 0.03182) . . . . . . . . . . . Dishwasher ($425 × 0.20) . . . . . . . . . . . . Furnace ($4,000 × 0.02273) . . . . . . . . . . .
+$1,241 85 91
+Total depreciation . . . . . . . . . . . . . . . . . . . . . . . . .
+1,417
+$3,694
+Net rental income for house . . . . . . . . . . .
+You use Schedule E, Part I, to report your rental income and expenses. You enter your income, expenses, and depreciation for the house in the column for Property A. Because all property was placed in service this year, you must use Form 4562 to figure the depreciation. See the instructions for Form 4562 for more information on preparing the form.
+5.
+Personal Use of Dwelling Unit (Including Vacation Home)
+If you have any personal use of a dwelling unit (including a vacation home) that you rent, you must divide your expenses between rental use and personal use. In general, your rental expenses will be no more than your total expenses multiplied by a fraction, the denominator of which is the total number of days the dwelling unit is used and the numerator of which is the total number of days actually rented at a fair rental price. Only your rental expenses may be deducted on Schedule E (Form 1040). Some of your personal expenses may be deductible on Schedule A (Form 1040) if you itemize your deductions.
+You must also determine if the dwelling unit is considered a home. The amount of rental expenses that you can deduct may be limited if the dwelling unit is considered a home. Whether a dwelling unit is considered a home depends on how many days during the year are considered to be days of personal use. There is a special rule if you used the dwelling unit as a home and you rented it for less than 15 days during the year.
+Dwelling unit. A dwelling unit includes a house, apartment, condominium, mobile home, boat, vacation home, or similar property. It also includes all structures or other property belonging to the dwelling unit. A dwelling unit has basic living accommodations, such as sleeping space, a toilet, and cooking facilities. A dwelling unit doesn’t include property (or part of the property) used solely as a hotel, motel, inn, or similar establishment. Property is used solely as a hotel, motel, inn, or similar establishment if it is regularly available for occupancy by paying customers and isn’t used by an owner as a home during the year.
+Example. You rent a room in your home that is always available for short-term occupancy by paying customers. You don’t use the room yourself and you allow only paying customers to use the room. This room is used solely as a hotel, motel, inn, or similar establishment and isn’t a dwelling unit.
+Dividing Expenses
+If you use a dwelling unit for both rental and personal purposes, divide your expenses between the rental use and the personal use based on the number of days used for each purpose.
+Publication 527 (2025)
+Chapter 5
+Personal Use of Dwelling Unit (Including
+25
+Vacation Home)
+
+
+===== p527 (2025) page 26 of 37, in reading order =====
+When dividing your expenses, follow these rules.
+• Any day that the unit is rented at a fair rental price is a
+day of rental use even if you used the unit for personal purposes that day. (This rule doesn’t apply when determining whether you used the unit as a home.)
+• Any day that the unit is available for rent but not ac-
+tually rented isn’t a day of rental use.
+Fair rental price. A fair rental price for your property is generally the amount of rent that a person who isn’t related to you would be willing to pay. The rent you charge isn’t a fair rental price if it is substantially less than the rents charged for other properties that are similar to your property in your area. Ask yourself the following questions when comparing another property with yours.
+• Is it used for the same purpose? • Is it approximately the same size? • Is it in approximately the same condition? • Does it have similar furnishings? • Is it in a similar location?
+If any of the answers are no, the properties probably aren’t similar.
+Example. Your beach cottage was available for rent from June 1 through August 31 (92 days). Except for the first week in August (7 days), when you were unable to find a renter, you rented the cottage at a fair rental price during that time. The person who rented the cottage for July allowed you to use it over the weekend (2 days) without any reduction in or refund of rent. Your family also used the cottage during the last 2 weeks of May (14 days). The cottage wasn’t used at all before May 17 or after August 31.
+You figure the part of the cottage expenses to treat as rental expenses as follows.
+• The cottage was used for rental a total of 85 days (92
+− 7). The days it was available for rent but not rented (7 days) aren’t days of rental use. The July weekend (2 days) you used it is rental use because you received a fair rental price for the weekend.
+• You used the cottage for personal purposes for 14
+days (the last 2 weeks in May).
+• The total use of the cottage was 99 days (14 days per-
+sonal use + 85 days rental use).
+• Your rental expenses are 85/99 (86%) of the cottage
+expenses.
+Note: When determining whether you used the cottage as a home, the July weekend (2 days) you used it is considered personal use even though you received a fair rental price for the weekend. Therefore, you had 16 days of personal use and 83 days of rental use for this purpose. Because you used the cottage for personal purposes more than 14 days and more than 10% of the days of rental use (8 days), you used it as a home. If you have a
+net loss, you may not be able to deduct all of the rental expenses. See Dwelling Unit Used as a Home next.
+Dwelling Unit Used as a Home
+If you use a dwelling unit for both rental and personal purposes, the tax treatment of the rental expenses you figured earlier under Dividing Expenses and rental income depends on whether you are considered to be using the dwelling unit as a home.
+You use a dwelling unit as a home during the tax year if you use it for personal purposes more than the greater of:
+1. 14 days, or
+2. 10% of the total days it is rented to others at a fair rental price.
+See What is a day of personal use, later.
+If a dwelling unit is used for personal purposes on a day it is rented at a fair rental price (discussed earlier), don’t count that day as a day of rental use in applying (2) above. Instead, count it as a day of personal use in applying both (1) and (2) above.
+What is a day of personal use? A day of personal use of a dwelling unit is any day that the unit is used by any of the following persons.
+1. You or any other person who owns an interest in it, unless you rent it to another owner as their main home under a shared equity financing agreement (defined later). However, see Days used as a main home before or after renting, later.
+2. A member of your family or a member of the family of any other person who owns an interest in it, unless the family member uses the dwelling unit as their main home and pays a fair rental price. Family includes only your spouse, siblings, half siblings, ancestors (pa- rents, grandparents, etc.), and lineal descendants (children, grandchildren, etc.).
+3. Anyone under an arrangement that lets you use some other dwelling unit.
+4. Anyone at less than a fair rental price.
+Main home. If the other person or member of the family in (1) or (2) has more than one home, their main home is ordinarily the one they lived in most of the time.
+Shared equity financing agreement. This is an agreement under which two or more persons acquire undivided interests for more than 50 years in an entire dwelling unit, including the land, and one or more of the co-owners are entitled to occupy the unit as their main home upon payment of rent to the other co-owner(s).
+Donation of use of the property. You use a dwelling unit for personal purposes if:
+• You donate the use of the unit to a charitable organiza-
+tion,
+26
+Chapter 5
+Personal Use of Dwelling Unit (Including
+Publication 527 (2025)
+Vacation Home)
+
+
+===== p527 (2025) page 28 of 37, in reading order =====
+for the last 3 weeks (21 days) in July. You figured 10% of the total days rented to others at a fair rental price is 3 days. The room was used as a home because you used it for personal purposes for 21 days. That is more than the greater of 14 days or 10% of the 27 days it was rented (3 days).
+Example 3. You own a condominium apartment in a resort area. You rented it at a fair rental price for a total of 170 days during the year. For 12 of these days, the tenant wasn’t able to use the apartment and allowed you to use it even though you didn’t refund any of the rent. Your family actually used the apartment for 10 of those days. Therefore, the apartment is treated as having been rented for 160 (170 – 10) days. You figured 10% of the total days rented to others at a fair rental price is 16 days. Your family also used the apartment for 7 other days during the year. You used the apartment as a home because you used it for personal purposes for 17 days. That is more than the greater of 14 days or 10% of the 160 days it was rented (16 days).
+Minimal rental use. If you use the dwelling unit as a home and you rent it less than 15 days during the year, that period isn’t treated as rental activity. See Used as a home but rented less than 15 days, later, for more information.
+Limit on deductions. Renting a dwelling unit that is considered a home isn’t a passive activity. Instead, if your rental expenses are more than your rental income, some or all of the excess expenses can’t be used to offset income from other sources. The excess expenses that can’t be used to offset income from other sources are carried forward to the next year and treated as rental expenses for the same property. Any expenses carried forward to the next year will be subject to any limits that apply for that year. This limitation will apply to expenses carried forward to another year even if you don’t use the property as your home for that subsequent year. To figure your deductible rental expenses for this year and any carryover to next year, use Worksheet 5-1.
+Reporting Income and Deductions
+Property not used for personal purposes. If you don’t use a dwelling unit for personal purposes, see chapter 3 for how to report your rental income and expenses.
+Property used for personal purposes. If you do use a dwelling unit for personal purposes, then how you report your rental income and expenses depends on whether you used the dwelling unit as a home.
+Not used as a home. If you use a dwelling unit for personal purposes, but not as a home, report all the rental income in your income. Because you used the dwelling unit for personal purposes, you must divide your expenses between the rental use and the personal use, as described earlier in this chapter under Dividing Expenses. The expenses for personal use aren’t deductible as rental expenses. Your deductible rental expenses can be more than your gross rental income; however, see Limits on Rental Losses in chapter 3.
+Used as a home but rented less than 15 days. If you use a dwelling unit as a home and you rent it less than 15 days during the year, its primary function isn’t considered to be rental and it shouldn’t be reported on Schedule E (Form 1040). You aren’t required to report the rental income and rental expenses from this activity. Any expenses related to the home, such as mortgage interest, property taxes, and any qualified casualty loss, will be reported as normally allowed on Schedule A (Form 1040). See the Instructions for Schedule A for more information on deducting these expenses.
+Used as a home and rented 15 days or more. If you use a dwelling unit as a home and rent it 15 days or more during the year, include all your rental income in your income. Because you used the dwelling unit for personal purposes, you must divide your expenses between the rental use and the personal use, as described earlier in this chapter under Dividing Expenses. The expenses for personal use aren’t deductible as rental expenses. If you had a net profit from renting the dwelling unit for the year (that is, if your rental income is more than the total of your rental expenses, including depreciation), deduct all of your rental expenses. You don’t need to use Worksheet 5-1. However, if you had a net loss from renting the dwelling unit for the year, your deduction for certain rental expenses is limited. To figure your deductible rental expenses and any carryover to next year, use Worksheet 5-1.
+28
+Chapter 5
+Personal Use of Dwelling Unit (Including
+Publication 527 (2025)
+Vacation Home)
+
+
+===== i1040se (2025) page 1 of 11, in reading order =====
+2025
+2025 Instructions for Schedule E (Form 1040)
+Supplemental Income and Loss
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule E (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleE.
+What’s New
+Standard mileage rate. The standard mileage rate for miles driven in connection with your rental activities increased to 70 cents a mile for 2025.
+Bonus depreciation. The 100% special depreciation allowance is restored for qualified property acquired after January 19, 2025. However, property put into service between January 1, 2025, and January 19, 2025, or acquired before January 20, 2025, and put into service later will remain subject to the phase-down rules under prior law. For more information, see Form 4562, Depreciation and Amortization, and its instructions.
+Increased section 179 deduction dollar limits. For tax years beginning in 2025, the maximum section 179 expense deduction is $2,500,000. This amount is reduced by the amount by which the cost of section 179 property placed in service exceeds $4,000,000.
+Business interest expense limitation. The business interest expense in your rental real estate activity may be limited. See Limitation on business interest. For tax years beginning in 2025, the calculation of adjusted taxable income includes a requirement to add back to taxable income the deductions for depreciation, amortization, and depletion to arrive at the amount that is used to determine if your interest expense is limited. For more information, see Form 8990, Limitation on Business Interest Expense Under Section 163(j), and its instructions.
+No tax on car loan interest. If you are self-employed and use your vehicle for personal and business use, you may be eligible to take a deduction for the interest for the personal use on Schedule 1-A (Form 1040). You can only deduct the part of the interest expense that represents the business use of your vehicle on Schedule E (Form 1040). See the Instructions for Schedule 1-A (Form 1040) for more information.
+Reminders
+Form 7205, Energy Efficient Commercial Buildings Deduction. This form and its separate instructions are used to claim the section 179D deduction for the cost of energy efficient commercial building property and energy efficient building retrofit property placed in service during the tax year.
+Excess business loss limitation. If you report a loss on line 26, 32, 37, or 39 of your Schedule E (Form 1040), you may be subject to a business loss limitation. The disallowed loss resulting from the limitation will not be reflected on line 26, 32, 37, or 39 of your Schedule E. Instead, use Form 461 to
+determine the amount of your excess business loss, which will be included as income on Schedule 1 (Form 1040), line 8p. Any disallowed loss resulting from this limitation will be treated as a net operating loss that must be carried forward and deducted in a subsequent year. See Form 461 and its instructions for details on the excess business loss limitation.
+Figuring a shareholder’s stock and debt basis. See Form 7203 and its separate instructions, which have been developed to replace the three-part Worksheet for Figuring a Shareholder’s Stock and Debt Basis and its related instructions formerly found in the Shareholder’s Instructions for Schedule K-1 (Form 1120-S) .
+General Instructions
+Use Schedule E (Form 1040) to report income or loss from rental real estate, royalties, partnerships, S corporations, estates, trusts, and residual interests in REMICs.
+You can attach your own schedule(s) to report income or loss from any of these sources. Use the same format as on Schedule E.
+Enter separately on Schedule E the total income and the total loss for each part. Enclose loss figures in (parentheses).
+Other Schedules and Forms You May Have To File
+• Schedule A (Form 1040) to deduct interest, taxes, and casualty losses not related to your business. • Form 461 to report an excess business loss. • Form 941 to report the employer share and employee share of social security tax and Medicare tax, withheld federal income tax, and, if applicable, withheld Additional Medicare Tax. • Form 944 for smallest employers (those whose annual liability for social security, Medicare, and withheld federal income taxes is $1,000 or less) to file and pay these taxes only once a year instead of every quarter. • Form 1041 to report information for estates and trusts. • Form 3520 to report certain transactions with foreign trusts and receipt of certain large gifts or bequests from certain foreign persons. • Form 4562 to claim depreciation and amortization (including information on listed property) on assets placed in service in 2025, to claim amortization that began in 2025, to make an election under section 179 to expense certain property, or to report information on listed property. • Form 4684 to report a casualty or theft gain or loss involving property used in your trade or business or income-producing property. • Form 4797 to report sales, exchanges, and involuntary conversions (not from a casualty or theft) of trade or business property. • Form 6198 to apply a limitation to your loss from an at-risk activity.
+Instructions for Schedule E (Form 1040) (2025) Catalog Number 24332T
+Nov 12, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040se (2025) page 4 of 11, in reading order =====
+declares you are a qualifying taxpayer for the year and you are making the election under section 469(c)(7)(A). The election applies for the year made and all later years in which you are a real estate professional. You can revoke the election only if your facts and circumstances materially change.
+If you did not make this election on your timely filed
+return, you may be eligible to make a late election to
+TIP
+treat all your interest in rental real estate as one activity. See Rev. Proc. 2011-34, 2011-24 I.R.B. 875, available at IRS.gov/irb/2011-24_IRB#RP-2011-34
+If you were a real estate professional for 2025, complete Schedule E, line 43.
+Other activities. The rental of a dwelling unit that you used as a home is not subject to the passive loss limitation rules. See Line 2, later, to see if you used the dwelling unit as a home. A working interest in an oil or gas well you held directly or through an entity that did not limit your liability is not a passive activity even if you did not materially participate. Royalty income not derived in the ordinary course of a trade or business reported on Schedule E in most cases is not considered income from a passive activity. For more details on passive activities, see the Instructions for Form 8582 and Pub. 925.
+Exception for Certain Rental Real Estate Activities
+If you meet all of the following conditions, your rental real estate losses are not limited by the passive activity loss rules, and you do not need to complete Form 8582. If you do not meet all of these conditions, see the Instructions for Form 8582 to find out if you must complete and attach Form 8582 to figure any losses allowed. 1. Rental real estate activities are your only passive activities. 2. You do not have any prior-year unallowed losses from any passive activities. 3. All of the following apply if you have an overall net loss from these activities. a. You actively participated (defined later) in all of the rental real estate activities. b. If married filing separately, you lived apart from your spouse all year. c. Your overall net loss from these activities is $25,000 or less ($12,500 or less if married filing separately). d. You have no current or prior-year unallowed credits from passive activities. e. Your modified adjusted gross income (MAGI) is $100,000 or less ($50,000 or less if married filing separately). For a definition of MAGI, see Special $25,000 allowance in Pub. 925. Also, see Line 6 in the Instructions for Form 8582. f. You do not hold any interest in a rental real estate activity as a limited partner or as a beneficiary of an estate or a trust.
+Active participation. You can meet the active participation requirement without regular, continuous, and substantial involvement in real estate activities. But you must have participated in making management decisions or arranging for others to provide services (such as repairs) in a significant and bona fide sense. Such management decisions include: • Approving new tenants, • Deciding on rental terms, • Approving capital or repair expenditures, and • Other similar decisions.
+You are not considered to actively participate if, at any time during the tax year, your interest (including your spouse’s interest) in the activity was less that 10% by value of all interests in the activity. Except as provided in regulations, limited partners aren’t treated as actively participating in a partnership’s rental real estate activities.
+Recordkeeping
+You must keep records to support items reported on Schedule E in case the IRS has questions about them. If the IRS examines your tax return, you may be asked to explain the items reported. Good records will help you explain any item and arrive at the correct tax with a minimum of effort. If you do not have records, you may have to spend time getting statements and receipts from various sources. If you cannot produce the correct documents, you may have to pay additional tax and be subject to penalties.
+Specific Instructions
+Filers of Form 1041. If you are a fiduciary filing Schedule E with Form 1041, enter the estate’s or trust’s employer identification number (EIN) in the space for “Your social security number.”
+Part I
+Before you begin, see Line 3 and Line 4, later, to determine if you should report your rental real estate and royalty income on Schedule C or Form 4835 , instead of Schedule E.
+!
+CAUTION
+Line A
+If you made any payments in 2025 that would require you to file any Forms 1099, check the “Yes” box. Otherwise, check the “No” box. In general, if you paid at least $600 for services performed by someone who is not your employee (nonemployee compensation), you must file Form 1099-NEC. Generally, you must file Form 1099-MISC if you paid at least $600 in rents, prizes, medical and health care payments, or other miscellaneous amounts that would be income to the person receiving them. See the 2025 General Instructions for Certain Information Returns if you are unsure whether you were required to file any Forms 1099. Also, see the separate instructions for each Form 1099.
+Income or Loss From Rental Real Estate and Royalties
+Use Part I to report the following. • Income and expenses from rental real estate (including personal property leased with real estate). • Royalty income and expenses. • For an estate or trust only, farm rental income and expenses based on crops or livestock produced by the tenant. Estates and trusts do not use Form 4835 or Schedule F (Form 1040) for this purpose.
+If you own a part interest in a rental real estate property, report only your part of the income and expenses on Schedule E.
+Complete lines 1a, 1b, and 2 for each rental real estate property. For royalty property, enter code “6” on line 1b and leave lines 1a and 2 blank for that property.
+If you have more than three rental real estate or royalty properties, complete and attach as many Schedules E as you need to list them. But answer lines A and B and fill in lines 23a through 26 on only one Schedule E. The figures on lines 23a through 26 on that Schedule E should be the combined totals for all properties reported on your Schedules E. If you are also using
+4
+
+
+===== i1040se (2025) page 5 of 11, in reading order =====
+page 2 of Schedule E, use the same Schedule E on which you entered the combined totals for Part I.
+Personal property. Do not use Schedule E to report income and expenses from the rental of personal property, such as equipment or vehicles. Instead, use Schedule C if you are in the business of renting personal property. You are in the business of renting personal property if the primary purpose for renting the property is income or profit and you are involved in the rental activity with continuity and regularity. If your rental of personal property is not a business, see the instructions for Schedule 1 (Form 1040), lines 8l and 24b, to find out how to report the income and expenses.
+Extraterritorial income exclusion. Except as otherwise provided in the Internal Revenue Code, gross income includes all income from whatever source derived. Gross income, however, does not include extraterritorial income that is qualifying foreign trade income under certain circumstances. Use Form 8873 to figure the extraterritorial income exclusion. Report it on Schedule E as explained in the Instructions for Form 8873.
+Chapter 11 bankruptcy cases. If you were a debtor in a chapter 11 bankruptcy case, see Chapter 11 Bankruptcy Cases under Income in the Instructions for Form 1040.
+Income you report on Schedule E may be qualified
+business income and entitle you to a deduction on Form
+TIP
+1040, 1040-SR, or 1040-NR. See the Instructions for Form 8995-A for more information about this deduction.
+Line 1a
+For rental real estate property only, show the street address, city or town, state, and ZIP code. If the property is located in a foreign country, enter the city, province or state, country, and postal code.
+Line 1b
+Enter one of the codes listed under “Type of Property” in Part I of the form.
+Land rental. Enter code “5” for rental of land. For details about the tax treatment of income from this type of rental property, see Rental of Nondepreciable Property in Pub. 925.
+Self-rental. Enter code “7” for self-rental if you rent property to a trade or business in which you materially participated. See Rental of Property to a Nonpassive Activity in Pub. 925 for details about the tax treatment of income from this type of rental property.
+Other. Enter code “8” if the property is not one of the other types listed on the form. Attach a statement to your return describing the property.
+Line 2
+If you rented out a dwelling unit that you also used for personal purposes during the year, you may not be able to deduct all the expenses for the rental part. “Dwelling unit” (unit) means a house, apartment, condominium, mobile home, boat, or similar property.
+For each property listed on line 1a, report the number of days in the year each property was rented at fair rental value and the number of days of personal use.
+A day of personal use is any day, or part of a day, that the unit was used by: • You for personal purposes; • Any other person for personal purposes, if that person owns part of the unit (unless rented to that person under a “shared equity” financing agreement);
+• Anyone in your family (or in the family of someone else who owns part of the unit), unless the unit is rented at a fair rental price to that person as his or her main home; • Anyone who pays less than a fair rental price for the unit; or • Anyone under an agreement that lets you use some other unit.
+Do not count as personal use:
+• Any day you spent working substantially full time repairing and
+maintaining the unit, even if family members used it for recreational purposes on that day; or • Any days you used the unit as your main home before or after renting it or offering it for rent, if you rented or tried to rent it for at least 12 consecutive months (or for a period of less than 12 consecutive months at the end of which you sold or exchanged it).
+Whether or not you can deduct expenses for the unit depends on whether or not you used the unit as a home in 2025. You used the unit as a home if your personal use of the unit was more than the greater of: • 14 days, or • 10% of the total days it was rented to others at a fair rental price.
+If you did not use the unit as a home, you can deduct all your expenses for the rental part, subject to the at-risk rules and the passive activity loss rules, explained earlier.
+If you did use the unit as a home and rented the unit out for fewer than 15 days in 2025, do not report the rental income and do not deduct any rental expenses. If you itemize deductions on Schedule A, you can deduct allowable interest, taxes, and casualty losses.
+If you did use the unit as a home and rented the unit out for 15 or more days in 2025, you may not be able to deduct all your rental expenses. See Pub. 527 for more information.
+Regardless of whether you used the unit as a home, expenses related to days of personal use do not qualify as rental expenses. You must allocate your expenses based on the number of days of personal use to total use of the property. For example, you used your property for personal use for 7 days and rented it for 63 days. In most cases, 10% (7 ÷ 70) of your expenses are not rental expenses and cannot be deducted on Schedule E.
+!
+CAUTION
+QJV. Check the box for “QJV” if you owned the property as a member of a QJV reporting income not subject to self-employment tax. See Qualified Joint Venture (QJV), earlier.
+Line 3
+If you received rental income from real estate (including personal property leased with real estate), report the income on line 3. Use a separate column (A, B, or C) for each rental property. Include income received for renting a room or other space.
+Any other income should be included and reported on line 3, with a statement attached to your return.
+If you received services or property instead of money as rent, report the fair market value of the services or property as rental income on line 3.
+Generally, rental real estate activity is reported on Schedule E even if it is also a trade or business activity; however, if you provided significant services to the renter, such as maid service, report the rental activity on Schedule C, not on Schedule E. Significant services do not include the furnishing of heat and light, cleaning of public areas, trash collection, or similar services.
+If you were a real estate dealer, include only the rent received from real estate (including personal property leased with this real
+5
+
+
+===== i1040se (2025) page 7 of 11, in reading order =====
+The easiest way to trace disbursements to specific uses
+is to keep the proceeds of a particular loan separate
+TIP
+from any other funds.
+Limitation on business interest. Interest you paid as part of your rental real estate activity is not subject to the limitation on business interest unless your rental real estate activity is a trade or business. If your rental real estate activity is a trade or business, you must file Form 8990 to deduct any interest expenses of that rental real estate activity unless you meet one of the filing exceptions in the Instructions for Form 8990. If the interest you paid in your rental real estate trade or business is limited, figure the limit on your business interest expenses on Form 8990 before completing lines 12 and 13. Follow the instructions under How to report, later, but report the reduced interest on lines 12 and 13. The interest you can’t deduct this year will carry forward to next year on Form 8990. If your real estate activity is not a trade or business or you meet one of the filing exceptions for Form 8990, follow the instructions under How to report, later, and report all of your deductible interest on lines 12 and 13.
+How to report. If you have a mortgage on your rental property, enter on line 12 the amount of interest you paid for 2025 to banks or other financial institutions. Do not deduct prepaid interest when you paid it. You can deduct it only in the year to which it is properly allocable. Points, including loan origination fees, charged only for the use of money must be deducted over the life of the loan. If you paid $600 or more in interest on a mortgage during 2025, the recipient should send you a Form 1098 or similar statement by January 31, 2026, showing the total interest received from you. If you paid more mortgage interest than is shown on your Form 1098 or similar statement, see Pub. 334 regarding deduction limits to find out if you can deduct part or all of the additional interest. If you can, enter the entire deductible amount on line 12. Attach a statement to your return explaining the difference. In the space to the left of line 12, enter “See attached.”
+Note: If the recipient was not a financial institution or you did not receive a Form 1098 from the recipient, report your deductible mortgage interest on line 13. If you and at least one other person (other than your spouse if you file a joint return) were liable for and paid interest on the mortgage, and the other person received Form 1098, report your share of the deductible interest on line 13. Attach a statement to your return showing the name and address of the person who received Form 1098. On the dotted line next to line 13, enter “See attached.”
+If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule E. See Schedule 1-A (Form 1040) and its instructions for more information.
+!
+CAUTION
+Line 14
+You can deduct the amounts paid for repairs and maintenance. However, you cannot deduct the cost of improvements. Repairs and maintenance costs are those costs that keep the property in an ordinarily efficient operating condition. Examples are fixing a broken lock or painting a room.
+In contrast, improvements are amounts paid to better or restore your property or adapt it to a new or different use. Examples of improvements are adding substantial insulation or
+replacing an entire HVAC system. Amounts paid to improve your property must generally be capitalized and depreciated (that is, they cannot be deducted in full in the year they are paid or incurred). See Line 18, later.
+Line 17
+You can deduct the cost of ordinary and necessary telephone calls related to your rental activities or royalty income (for example, calls to the renter). However, the base rate (including taxes and other charges) for local telephone service for the first telephone line into your residence is a personal expense and is not deductible.
+Line 18
+Depreciation is the annual deduction you must take to recover the cost or other basis of business or investment property having a useful life substantially beyond the tax year. Land is not depreciable.
+Depreciation starts when the property is available and ready for use in your business or for the production of income. It ends when you deduct all your depreciable cost or other basis or no longer use the property in your business or for the production of income.
+See the Instructions for Form 4562 to figure the amount of depreciation to enter on line 18.
+You must complete and attach Form 4562 only if you are claiming: • Depreciation on property first placed in service during 2025; • Depreciation on listed property (defined in the Instructions for Form 4562), including a vehicle, regardless of the date it was placed in service; or • A section 179 expense deduction or amortization of costs that began in 2025.
+See Pub. 527 for more information on depreciation of residential rental property. See Pub. 946 for a more comprehensive guide to depreciation.
+If you have an economic interest in mineral property, you may be able to take a deduction for depletion. Mineral property includes oil and gas wells, mines, and other natural deposits (including geothermal deposits). See section 614 and the related regulations for rules on how to treat separate mineral interests.
+Separating cost of land and buildings. If you buy buildings and your cost includes the cost of the land on which they stand, you must divide the cost between the land and the buildings to figure the basis for depreciation of the buildings. The part of the cost that you allocate to each asset is the ratio of the fair market value of that asset to the fair market value of the whole property at the time you buy it. If you are not certain of the fair market values of the land and the buildings, you can divide the cost between them based on their assessed values for real estate tax purposes.
+Line 19
+Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18.
+You may be able to deduct, on line 19, part or all of the cost of energy efficient commercial building property and energy efficient building retrofit property placed in service during the tax year. For details, see section 179D, Form 7205 and its separate instructions, and Rev. Proc. 2024-23, 2024-24 I.R.B. 580, available at Rev. Proc. 2024-23.
+Line 21
+If you have amounts for which you are not at risk, use Form 6198 to determine the amount of your deductible loss. Enter that
+7
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 8 of 31, in reading order =====
+5. You can’t take the exclusion or credit for adoption expenses in most cases.
+6. You can’t take the education credits (the American opportunity credit and lifetime learning credit), or the deduction for student loan interest.
+7. You can’t exclude any interest income from qualified U.S. savings bonds you used for higher education expenses.
+8. If you lived with your spouse at any time during the tax year:
+a. You can’t claim the credit for the elderly or the disabled, and
+b. You must include in income a greater percentage (up to 85%) of any social security or equivalent railroad retirement benefits you received.
+9. The following credits and deductions are reduced at income levels half those for a joint return.
+a. The child tax credit and the credit for other dependents.
+b. The retirement savings contributions credit.
+10. Your capital loss deduction limit is $1,500 (instead of $3,000 on a joint return).
+11. If your spouse itemizes deductions, you can’t claim the standard deduction. If you can claim the standard deduction, your basic standard deduction is half the amount allowed on a joint return.
+There are special rules that allow a
+separated spouse to claim the earned
+TIP
+income credit under certain circumstances. See line 27a instructions in the Instructions for Form 1040 and Schedule EIC (Form 1040) to see if you meet the qualifications to claim the earned income credit even though you are married and don’t file a joint return.
+Adjusted gross income (AGI) limits. If your AGI on a separate return is lower than it would have been on a joint return, you may be able to deduct a larger amount for certain deductions that are limited by AGI, such as medical expenses.
+Individual retirement arrangements (IRAs). You may not be able to deduct all or part of your contributions to a traditional IRA if you or your spouse was covered by an employee retirement plan at work during the year. Your deduction is reduced or eliminated if your income is more than a certain amount. This amount is much lower for married individuals who file separately and lived together at any time during the year. For more information, see How Much Can You Deduct? in chapter 1 of Pub. 590-A.
+Rental activity losses. If you actively participated in a passive rental real estate activity that produced a loss, you can generally deduct the loss from your nonpassive income up to $25,000. This is called a special allowance. However, married persons filing separate returns who lived together at any time during the year can’t claim this special allowance. Married persons filing separate returns who lived apart
+at all times during the year are each allowed a $12,500 maximum special allowance for losses from passive real estate activities. See Rental Activities in Pub. 925.
+Community property states. Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you live in a community property state and file separately, your income may be considered separate income or community income for income tax purposes. See Pub. 555.
+Joint Return After Separate Returns
+You can change your filing status from a separate return to a joint return by filing an amended return using Form 1040-X.
+You can generally change to a joint return any time within 3 years from the due date of the separate return or returns. This doesn’t include any extensions. A separate return includes a return filed by you or your spouse claiming married filing separately, single, or head of household filing status.
+Separate Returns After Joint Return
+Once you file a joint return, you can’t choose to file separate returns for that year after the due date of the return.
+Exception. A personal representative for a decedent can change from a joint return elected by the surviving spouse to a separate return for the decedent. The personal representative has 1 year from the due date (including extensions) of the return to make the change. See Pub. 559 for more information on filing income tax returns for a decedent.
+Head of Household
+You may be able to file as head of household if you meet all the following requirements.
+1. You are unmarried or considered unmarried on the last day of the year. See Marital Status, earlier, and Considered Unmarried, later.
+2. You paid more than half the cost of keeping up a home for the year.
+3. A qualifying person lived with you in the home for more than half the year (except for temporary absences, such as school). However, if the qualifying person is your dependent parent, your dependent parent doesn’t have to live with you. See Special rule for parent, later, under Qualifying Person.
+If you qualify to file as head of household, your tax rate will usually be lower than the rates for single or married filing separately. You will also receive a higher standard deduction than if you file as single or married filing separately.
+TIP
+How to file. Select this filing status by checking the “Head of household” box on the Filing Status line near the top of Form 1040 or 1040-SR. If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes. Use the Head of a household column of the Tax Table, or Section D of the Tax Computation Worksheet, to figure your tax.
+Considered Unmarried
+To qualify for head of household status, you must be either unmarried or considered unmarried on the last day of the year. You are considered unmarried on the last day of the tax year if you meet all the following tests.
+1. You file a separate return. A separate return includes a return claiming married filing separately, single, or head of household filing status.
+2. You paid more than half the cost of keeping up your home for the tax year.
+3. Your spouse didn’t live in your home during the last 6 months of the tax year. Your spouse is considered to live in your home even if your spouse is temporarily absent due to special circumstances. See Temporary absences, later.
+4. Your home was the main home of your child, stepchild, or foster child for more than half the year. (See Home of qualifying person, later, for rules applying to a child’s birth, death, or temporary absence during the year.)
+5. You must be able to claim the child as a dependent. However, you meet this test if you can’t claim the child as a dependent only because the noncustodial parent can claim the child using the rules described later in Children of divorced or separated parents (or parents who live apart) under Qualifying Child or in Support Test for Children of Divorced or Separated Parents (or Parents Who Live Apart) under Qualifying Relative. The general rules for claiming a child as a dependent are explained later under Dependents.
+You may be considered unmarried for the purpose of using head of household status but not for other purposes, such as claiming the EIC. Different tests apply depending on the tax benefit you claim.
+If you were considered married for part of the year and lived in a community property state (listed earlier under Married Filing Separately), special rules may apply in determining your income and expenses. See Pub. 555 for more information.
+!
+CAUTION
+Nonresident alien spouse. You are considered unmarried for head of household purposes if your spouse was a nonresident alien at any time during the year and you don’t choose to treat your nonresident spouse as a resident alien. However, your spouse isn’t a qualifying person for head of household purposes. You must have another qualifying person and meet
+8
+Publication 501 (2025)
+

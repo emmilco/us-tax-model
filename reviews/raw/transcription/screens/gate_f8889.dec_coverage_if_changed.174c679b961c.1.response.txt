@@ -1,0 +1,10 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who was an eligible individual with self-only or family coverage for all of 2025 is still asked whether to use the last-month rule, though it changes nothing for them."
+    irs_text: "i8889 (2025) p. 4, Line 3, rule 3: \"If you were, or were considered, an eligible individual for the entire year and you did not change your type of coverage, enter $4,300 for a self-only HDHP or $8,550 for a family HDHP on line 3.\""
+    why: "The full-year amount already applies without the last-month rule, so the gated question has no effect on any amount here; it only costs an extra question."
+  - kind: "WIDE"
+    situation: "A filer whose coverage changed and who had HDHP coverage on December 1, 2025 but was not an eligible individual that day (for example, enrolled in Medicare or with other disqualifying coverage) may answer self-only or family and be offered the last-month rule."
+    irs_text: "i8889 (2025) p. 2: \"You may consider yourself an \"eligible individual\" for the entire year if you are an eligible individual on the 1st day of the last month of the tax year (December 1, for most individuals).\""
+    why: "The December 1 helper is worded as HDHP coverage rather than eligible-individual status, so the condition can hold where the IRS text makes the last-month rule unavailable; this is over-inclusion, not a dropped amount."

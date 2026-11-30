@@ -1,0 +1,16 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person's Medicaid waiver payments are all nontaxable and already in W-2 box 1, so the condition holds even though the choice changes nothing."
+    irs_text: "i1040gi p. 92, Line 8s: \"If nontaxable payments were reported to you in box 1 of Form(s) W-2, report the amount on Form 1040 or 1040-SR, line 1a.\""
+    why: "Box 1 amounts go on line 1a and count as earned income automatically. The election applies only to nontaxable payments that were not in box 1 or not on line 1a, so asking here costs only a question."
+  - kind: "WIDE"
+    situation: "A person's only Medicaid waiver payments are taxable, so the condition holds although the election concerns only nontaxable payments."
+    irs_text: "i1040gi p. 24, Line 1d: \"Enter your taxable Medicaid waiver payments that were not reported on Form(s) W-2. Also enter ... if you choose to include nontaxable payments in earned income\""
+    why: "Taxable payments are entered on line 1d with no election. The choice matters only for nontaxable amounts, so the gate asks more often than needed."
+  - kind: "WIDE"
+    situation: "A sole proprietor in a home care business reports the payments on Schedule C, so the condition holds while the line 1d election does not apply."
+    irs_text: "i1040gi p. 24, Line 1d: \"If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts.\""
+    why: "The condition counts all of the person's Medicaid waiver payments, including those reported through a Schedule C business, so it asks more often than the election requires."
+```

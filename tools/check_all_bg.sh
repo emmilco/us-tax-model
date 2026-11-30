@@ -13,9 +13,11 @@
 # wrapped in a commit object no ref points to. It is checked out in
 # .git/check-all-worktree, a worktree this script owns and resets before each
 # run (forced checkout, then `git clean -fd`). Ignored data the suite reads is
-# copied in from the main tree as copy-on-write clones (cp -c): the review and
-# extraction folders, node_modules and .engines/work fresh each run, the other
-# .engines folders linked (read-only installs); lean/.lake is kept between runs;
+# copied in from the main tree as copy-on-write clones (cp -c): node_modules and
+# .engines/work (which tools/engines/run.sh leaves holding only its cache) fresh each run, the other
+# .engines folders linked (read-only installs); lean/.lake is kept between runs.
+# No check reads the scratch folders (.transcription/, .classm/, .extraction-review/,
+# .direct-file/): the raw review evidence is tracked under reviews/raw/, so they are removed, not copied;
 # canonical/ and engine/dist are removed so the suite rebuilds them from the
 # snapshot. tools/check_all.sh does the run; a green run records its tree in the
 # clone's list of green trees for its tier, which both hooks read, and
@@ -29,12 +31,9 @@
 # once (unset: two, and more while the machine has room; tools/check_slot.py), the others waiting
 # their turn; the slot is taken before the snapshot is checked out.
 #
-# It runs from the main worktree or a linked one (an agent's). The snapshot and the
-# review data come from the worktree it runs in, which must hold the review data
-# in full (tools/worktree_data.py check; a linked worktree starts with none of it:
-# tools/worktree_data.py clone <worktree> clones it in). node_modules, .engines and
-# lean/.lake, which are installs, come from the main worktree when the worktree it
-# runs in has none.
+# It runs from the main worktree or a linked one (an agent's). The snapshot comes from
+# the worktree it runs in. node_modules, .engines and lean/.lake, which are installs, come
+# from the main worktree when the worktree it runs in has none.
 #
 # Run on the branch next, or in the main worktree on the branch main, it first folds the finished agent-run rows into
 # research/costs/agent_runs.jsonl (tools/agent_runs_fold.py), before taking the snapshot, so the
@@ -48,7 +47,8 @@ common="$(cd "$(git rev-parse --git-common-dir)" && pwd)"
 wt="$common/check-all-worktree"
 state="$common/check-all-bg"
 lock="$state/lock"
-cloned=(.transcription .classm .extraction-review .direct-file node_modules)
+cloned=(node_modules)
+scratch=(.transcription .classm .extraction-review .direct-file)
 # The clone's main worktree (the first git lists): where installs come from when this worktree has none.
 primary="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 # from NAME: the copy of the ignored folder NAME to use: this worktree's, or for an install
@@ -108,6 +108,7 @@ prepare() {
   fi
   git -C "$wt" reset -q --soft "$base"
   rm -rf "$wt/canonical" "$wt/engine/dist"
+  for e in "${scratch[@]}"; do rm -rf "${wt:?}/$e"; done
   for e in "${cloned[@]}"; do
     rm -rf "${wt:?}/$e"
     if [ -e "$(from "$e")" ]; then cp -cR "$(from "$e")" "$wt/$e"; fi
@@ -221,7 +222,6 @@ if [ "$(cd "$main" && pwd -P)" = "$(cd "$wt" 2>/dev/null && pwd -P)" ]; then
   echo "check-all-bg: this is the background run's own worktree; run it from the worktree you edit" >&2
   exit 2
 fi
-python3 tools/worktree_data.py check || exit 1
 timeout 300 python3 tools/worktree_gc.py check || true  # listed, not failed: a release fails on it (release.sh)
 refuse_sizing_env || exit 2
 if [ "${AGENT_RUNS_FOLD:-1}" != 0 ]; then python3 tools/agent_runs_fold.py --if-main || exit 1; fi

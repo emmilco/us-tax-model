@@ -1,0 +1,140 @@
+```yaml
+lines:
+  - id: sc.h_ho5_small
+    printed: "(helper)"
+    label: "Smaller of line 1 or line 4 of the Simplified Method Worksheet, before the zero floor"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.ho_line1, sc.ho_line4]}
+  - id: sc.ho_line5
+    printed: "5 (sc.ho_line5)"
+    label: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho5_small, take: {const: 0}}
+  - id: sc.profit_pos
+    printed: "(helper)"
+    label: "Net profit of this business (Schedule C, line 31, if a profit; a net loss is not included)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.line31, take: {const: 0}}
+  - id: sc.f7206_line4
+    printed: "4 (sc.f7206_line4)"
+    label: "Enter your net profit* and any other earned income** from the trade or business under which the insurance plan is established. Don't include Conservation Reserve Program payments exempt from self-employment tax."
+    type: NonNegDollars
+    expr: {op: copy, from: sc.profit_pos}
+    refuses: [sc.hi_screen]
+    note: "The footnote says that if either optional method for net earnings from self-employment was used, the amount from Schedule SE line 4b is entered instead of the net profit. That case is covered by sc.hi_screen, which this line refuses. No other earned income from the business is in the closed interface, so the line is the net profit of this Schedule C (line 31 if a profit, otherwise zero)."
+  - id: sc.qbi
+    printed: "1(c)"
+    label: "Qualified business income or (loss) (Form 8995, line 1(c)) for this trade or business"
+    type: Dollars
+    expr: {op: copy, from: sc.line31}
+    refuses: [sc.special]
+    note: "The Form 8995 instructions say QBI accounts for items attributable to the business: the deductible part of SE tax, the SE health insurance deduction and retirement plan contributions. Those are person-level amounts (Schedule 1 lines 15-17) and are not allocated per business by this interface. This line gives the Schedule C line 31 profit or loss and leaves those reductions to the person-level total (person.qbi). Statutory employee income is QBI per the instructions. Screened situations (services to a former employer, income not effectively connected with a US business, suspended prior-year losses) are refused through sc.special."
+  - id: sc.result
+    printed: "(helper)"
+    label: "Net profit or (loss) of this business carried to Schedule 1 (Form 1040), line 3 (Schedule C, line 31)"
+    type: Dollars
+    expr: {op: copy, from: sc.line31}
+  - id: sc.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+  - id: sc.h_dep_14
+    printed: "(helper)"
+    label: "Form 4562 line 14 for this business (special depreciation allowance, non-listed property)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line14}
+  - id: sc.h_dep_17
+    printed: "(helper)"
+    label: "Form 4562 line 17 for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line17}
+  - id: sc.h_dep_19a
+    printed: "(helper)"
+    label: "Form 4562 line 19a(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19a}
+  - id: sc.h_dep_19b
+    printed: "(helper)"
+    label: "Form 4562 line 19b(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19b}
+  - id: sc.h_dep_19c
+    printed: "(helper)"
+    label: "Form 4562 line 19c(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19c}
+  - id: sc.h_dep_19d
+    printed: "(helper)"
+    label: "Form 4562 line 19d(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19d}
+  - id: sc.h_dep_19e
+    printed: "(helper)"
+    label: "Form 4562 line 19e(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19e}
+  - id: sc.h_dep_19f
+    printed: "(helper)"
+    label: "Form 4562 line 19f(g) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line19f}
+  - id: sc.h_dep_21
+    printed: "(helper)"
+    label: "Form 4562 line 21 (listed property, from line 28) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line21}
+  - id: sc.h_dep_25
+    printed: "(helper)"
+    label: "Form 4562 line 25 (special depreciation allowance for qualified listed property) for this business"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4562, field: f4562.line25}
+  - id: sc.bonus_all
+    printed: "(helper)"
+    label: "Total special depreciation allowance claimed for this business (Form 4562 lines 14 and 25)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_dep_14, sc.h_dep_25]}
+  - id: sc.h_line13_pre179
+    printed: "(helper)"
+    label: "Depreciation of this business without the section 179 expense deduction (Form 4562 lines 14 through 17, 19 and 21; line 22 less line 12)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.h_dep_14, sc.h_dep_17, sc.h_dep_19a, sc.h_dep_19b, sc.h_dep_19c, sc.h_dep_19d, sc.h_dep_19e, sc.h_dep_19f, sc.h_dep_21]}
+  - id: sc.h_line28_pre179
+    printed: "(helper)"
+    label: "Total expenses before business use of home (lines 8 through 27b), figured without the section 179 expense deduction"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.line8, sc.line9, sc.line10, sc.line11, sc.line12, sc.h_line13_pre179, sc.line14, sc.line15, sc.line16a, sc.interest_other, sc.line17, sc.line18, sc.line19, sc.line20a, sc.line20b, sc.line21, sc.line22, sc.line23, sc.line24a, sc.line24b, sc.line25, sc.line26, sc.line27a, sc.line27b]}
+  - id: sc.h_line29_pre179
+    printed: "(helper)"
+    label: "Tentative profit or (loss) figured without the section 179 expense deduction (line 7 less the line 28 total)"
+    type: Dollars
+    expr: {op: subtract, from: sc.line7, take: sc.h_line28_pre179}
+  - id: sc.h_ho_small_pre179
+    printed: "(helper)"
+    label: "Smaller of the gross income limitation (tentative profit without section 179) or the simplified method amount"
+    type: Dollars
+    expr: {op: smaller_of, of: [sc.h_line29_pre179, sc.ho_line4]}
+  - id: sc.h_ho_pre179
+    printed: "(helper)"
+    label: "Simplified method home office amount without the section 179 deduction; if zero or less, -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.h_ho_small_pre179, take: {const: 0}}
+  - id: sc.h_line30_pre179
+    printed: "(helper)"
+    label: "Expenses for business use of home, figured without the section 179 deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sc.ho_uses, {const: true}]}
+          then: sc.h_ho_pre179
+        - guard: {op: test, eq: [sc.ho_uses, {const: false}]}
+          then: sc.h_zero
+    note: "The gross income limitation (worksheet line 1) is read here as the tentative profit (line 29). It is recomputed without the section 179 deduction to avoid a circular dependence through the business income limit."
+  - id: sc.line31_pre179
+    printed: "(helper)"
+    label: "Net profit or (loss) of this business figured without regard to the section 179 expense deduction (for the business income limitation, Form 4562 line 11)"
+    type: Dollars
+    expr: {op: subtract, from: sc.h_line29_pre179, take: sc.h_line30_pre179}
+    note: "The section 179 business income limit uses taxable income from the active conduct of a business, figured without regard to the section 179 deduction (Pub. 946; i4562 line 11). This line rebuilds line 31 from its components with Form 4562 line 12 left out of line 13. Copying line 31 instead would make it depend on the allowed section 179 deduction, which itself depends on this line. The simplified home office amount is rebuilt the same way."
+```

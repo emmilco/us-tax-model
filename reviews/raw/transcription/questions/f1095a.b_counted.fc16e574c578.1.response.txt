@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer married in December 2025, and the spouses (or members of their tax families) were enrolled in separate qualified health plans in the same state, so each Form 1095-A's column B must be added on line 11(b), but the question tells the filer to count only one form when another same-state form covers every month this one does."
+    source_text: "i8962 (2025) p. 15, Column (b): \"However, if you got married in December of 2025 and you and your spouse, or individuals in your and your spouse's tax family, were enrolled in separate qualified health plans, add the amounts from Form 1095-A, column B, for each plan (or plans) and enter the total.\""
+    why: "Following the one-form rule, the filer truthfully answers no for one spouse's form. The lines need both forms counted, so line 11(b) is understated."
+    bound: ""
+  - kind: "WIDE"
+    situation: "Two Forms 1095-A from the same state partially overlap (one covers January–August, the other June–December), so neither covers every month of the other and the filer answers yes for both."
+    source_text: "i8962 (2025) p. 16, Column (b): \"If you have more than one Form 1095-A showing coverage in a particular month ... Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.\""
+    why: "The question says \"Count it unless another Form 1095-A from the same state ... shows coverage in every month this one does,\" so both forms count in full. The June–August column B amounts are then added twice on lines 17(b), 18(b) and onward. A single per-form yes/no cannot apply the per-month one-form rule."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "Two same-state Forms 1095-A cover exactly the same months, so each one is fully covered by the other."
+    source_text: "i8962 (2025) p. 16, Column (b): \"Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form.\""
+    why: "The test \"another Form 1095-A from the same state, whose column B you count\" is circular. A filer could reasonably answer no for both forms (column B becomes zero) or yes for both (column B is doubled), and nothing tells them which single form to keep."
+    bound: ""
+```

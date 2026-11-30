@@ -1,0 +1,6 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer preparing a late or amended 2025 return has excess foreign taxes from 2026 that carry back one year to 2025; the question says 'from another tax year', but the help describes only tax unused 'in an earlier year' whose amount 'is on the Form 1116 of an earlier return'."
+    irs_text: "i1116 p. 19, Line 10: \"Enter the unused foreign taxes in the separate category from another tax year that are eligible to be carried forward to or back to 2025\" and \"You can carry back 1 year and then forward 10 years any foreign tax you paid or accrued\""
+    why: "Line 10 covers carrybacks from a later year as well as carryforwards, but the help frames the carryover only as coming from an earlier year's Form 1116, so a filer with a 2026 carryback could reasonably answer No and the tool would then compute the credit without it."

@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A partner or S corporation shareholder whose entity reports New York modifications other than state/local bond interest (EA-113) or U.S. bond interest (ES-125), with no small business modification, would answer No."
+    source_text: "ny_it201i p. 7: \"For all other additions and subtractions relating to your partnership and S corporation income, complete Form IT-225.\""
+    why: "The question and its help never show the filer what is on the IT-225 list. The only pass-through example is the 15% small business subtraction, so a filer with other entity-reported modifications has no prompt to answer Yes, even though the gate needs it."
+    bound: ""
+  - kind: "NARROW"
+    situation: "An estate or trust beneficiary whose K-1 shows a net fiduciary adjustment (addition or subtraction), with no accumulation distribution, would answer No."
+    source_text: "ny_it201i p. 7: \"If the adjustment is a net addition, enter the amount and addition modification number EA-901 on Form IT-225, line 5. • If the adjustment is a net subtraction, enter the amount and subtraction modification number ES-901 on Form IT-225, line 14.\""
+    why: "The help mentions only a trust's accumulation distribution, not the much more common fiduciary adjustment passed through to beneficiaries. That adjustment always goes on IT-225, so the gate needs a Yes."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer who amortizes bond premium attributable to a trade or business would answer No."
+    source_text: "ny_it201i p. 7: \"You must report it: • as a subtraction modification on Form IT-225—if the bond premium is attributable to a trade or business\""
+    why: "The question frames IT-225 as \"less common income changes\" and gives no example like this one. A filer with nothing in the listed examples would reasonably answer No, even though an IT-225 subtraction applies."
+    bound: ""
+```

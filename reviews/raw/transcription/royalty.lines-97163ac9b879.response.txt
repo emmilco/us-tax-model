@@ -1,0 +1,95 @@
+```yaml
+lines:
+  - id: royalty.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount entered)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "No royalty-specific zero parameter is supplied. The zero-valued NonNegDollars parameter sales.zero stands in for an empty entry."
+  - id: royalty.line10
+    printed: "10"
+    label: "Legal and other professional fees"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt10
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+    note: "The fee amount is asked only when expenses_any is true, so the line is zero when no costs were paid or withheld."
+  - id: royalty.line16
+    printed: "16"
+    label: "Taxes"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt16
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+  - id: royalty.line19
+    printed: "19"
+    label: "Other (list)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [royalty.expenses_any, {const: true}]}
+          then: royalty.amt19
+        - guard: {op: test, eq: [royalty.expenses_any, {const: false}]}
+          then: royalty.h_zero
+  - id: royalty.line20
+    printed: "20"
+    label: "Total expenses. Add lines 5 through 19"
+    type: NonNegDollars
+    expr: {op: sum, of: [royalty.line10, royalty.line16, royalty.line19]}
+    refuses: [royalty.vehicle, royalty.depreciation, royalty.depletion]
+    note: "For a royalty property this tool computes only lines 10, 16 and 19. Line 6 (auto and travel) and line 18 (depreciation or depletion) are excluded by screening and refused. The text does not determine how this slice treats lines 5, 7-9, 11-15 and 17 for a royalty, so they are taken as not used."
+  - id: royalty.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    expr: {op: subtract, from: royalty.line4, take: royalty.line20}
+    refuses: [royalty.business, royalty.capital]
+    note: "A royalty property has no line 3 (rents), so line 20 is subtracted from line 4 only."
+  - id: royalty.h_loss_before
+    printed: "(helper)"
+    label: "Expenses exceed royalties (line 21 would be a loss)"
+    type: Bool
+    expr: {op: test, gt: [royalty.line20, royalty.line4]}
+  - id: royalty.h_at_risk
+    printed: "(helper)"
+    label: "Loss from an activity with amounts not at risk, or with an earlier Form 6198 or at-risk carryover (Form 6198 required)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [royalty.h_loss_before, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [royalty.not_at_risk, {const: true}]}
+            - {op: test, eq: [royalty.at_risk_prior, {const: true}]}
+    note: "The at-risk rules require Form 6198 when there is a loss and amounts are not at risk. This tool refuses such losses and also any property with a prior Form 6198 or an at-risk carryover."
+  - id: royalty.loss
+    printed: "(helper)"
+    label: "Royalty loss from line 21 (for line 25)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, lt: [royalty.line21, {const: 0}]}
+          then: royalty.line21
+        - guard: {op: test, ge: [royalty.line21, {const: 0}]}
+          then: royalty.h_zero
+    refuses: [royalty.h_at_risk]
+    note: "Read as line 21 when it is a loss (negative), otherwise zero, following line 25: 'Add royalty losses from line 21'. The at-risk refusal is placed here rather than on line 21 to avoid a circular reference to line 21."
+  - id: royalty.loss_abs
+    printed: "(helper)"
+    label: "Royalty loss from line 21, as a positive amount (for line 25, entered in parentheses)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: royalty.h_zero, take: royalty.line21}
+    refuses: [royalty.h_at_risk]
+    note: "Read as the size of the line 21 loss, zero when line 21 is not a loss. Line 25 prints losses in parentheses."
+```

@@ -1,0 +1,117 @@
+```yaml
+lines:
+  - id: f1116.h_ti_base
+    printed: "(helper)"
+    label: "Form 1040, 1040-SR, or 1040-NR, line 11b, minus Form 1040, 1040-SR, or 1040-NR, line 14"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11b, take: f1040.line14}
+
+  - id: f1116.h_l18_sum
+    printed: "(helper)"
+    label: "The sum of (i) line 11b minus line 14 and (ii) Schedule 1-A (Form 1040), line 37"
+    type: Dollars
+    expr: {op: sum, of: [f1116.h_ti_base, s1a.line37]}
+
+  - id: f1116.h_line17_positive
+    printed: "(helper)"
+    label: "Line 17 is more than zero (if the result is zero or less, skip line 18 and enter -0- on line 19)"
+    type: Bool
+    expr: {op: test, gt: [f1116.line17, {const: 0}]}
+
+  - id: f1116.h_qdcg_ws_needed
+    printed: "(helper)"
+    label: "You completed the Qualified Dividends and Capital Gain Tax Worksheet, line 5 of it is greater than zero, and line 23 of it is less than line 24"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.gate.qdcg_applies, {const: true}]}
+        - {op: test, gt: [qdcg.line5, {const: 0}]}
+        - {op: test, lt: [qdcg.line23, qdcg.line24]}
+
+  - id: f1116.h_sdtw_ws_needed
+    printed: "(helper)"
+    label: "You figured your tax using the Schedule D Tax Worksheet, line 18 of it is greater than zero, and line 45 of it is less than line 46"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+        - {op: test, gt: [sdtw.line18, {const: 0}]}
+        - {op: test, lt: [sdtw.line45, sdtw.line46]}
+
+  - id: f1116.h_exc_ceiling
+    printed: "(helper)"
+    label: "Adjustment exception ceiling: $394,600 if married filing jointly or qualifying surviving spouse; $197,300 if married filing separately, single, or head of household"
+    type: NonNegDollars
+    expr: {op: param, ref: f1116.exception_ceiling}
+
+  - id: f1116.h_exc_qd_limit
+    printed: "(helper)"
+    label: "Adjustment exception limit on foreign source qualified dividends plus foreign source net capital gain ($20,000)"
+    type: NonNegDollars
+    expr: {op: param, ref: f1116.exception_qd_limit}
+
+  - id: f1116.h_foreign_div
+    printed: "(helper)"
+    label: "Foreign source dividends reported in the columns of this Form 1116 (an upper bound on foreign source qualified dividends)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f1116col, field: f1116col.div_income_if_div}
+    note: "The adjustment exception tests foreign source qualified dividends, which no supplied line gives. The total foreign dividends of the columns is used as an upper bound: when it is under $20,000, the qualified part is too. When it is not, the exception is treated as not shown and line 18 refuses. Foreign capital gains are refused through f1116.foreign_gain, so foreign net capital gain is zero here."
+
+  - id: f1116.h_exc_income
+    printed: "(helper)"
+    label: "Line 5 of the Qualified Dividends and Capital Gain Tax Worksheet (or line 18 of the Schedule D Tax Worksheet) doesn't exceed the adjustment exception amount for your filing status"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1040.gate.qdcg_applies, {const: true}]}
+            - {op: test, le: [qdcg.line5, f1116.h_exc_ceiling]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.gate.sdtw, {const: true}]}
+            - {op: test, le: [sdtw.line18, f1116.h_exc_ceiling]}
+
+  - id: f1116.h_exc_div
+    printed: "(helper)"
+    label: "The amount of your foreign source net capital gain plus your foreign source qualified dividends is less than $20,000"
+    type: Bool
+    expr: {op: test, lt: [f1116.h_foreign_div, f1116.h_exc_qd_limit]}
+
+  - id: f1116.h_l18_ws_unsupported
+    printed: "(helper)"
+    label: "You must use the Worksheet for Line 18 (worldwide qualified dividends and capital gains) and you don't qualify for the adjustment exception"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          any:
+            - {op: test, eq: [f1116.h_qdcg_ws_needed, {const: true}]}
+            - {op: test, eq: [f1116.h_sdtw_ws_needed, {const: true}]}
+        - op: test
+          not:
+            op: test
+            all:
+              - {op: test, eq: [f1116.h_exc_income, {const: true}]}
+              - {op: test, eq: [f1116.h_exc_div, {const: true}]}
+    note: "The Worksheet for Line 18 multiplies worksheet amounts by 0.4595 and 0.5946. No year parameter supplies these rates, so the worksheet is not computed, and line 18 refuses when the worksheet is required. When the exception is met, the instructions say the election must be made if line 1a was left unadjusted. This reading assumes line 1a (reviewed separately) is left unadjusted in that case, so line 18 is taxable income."
+
+  - id: f1116.line18
+    printed: "18"
+    label: "Individuals: Enter the sum of (i) Form 1040, 1040-SR, or 1040-NR, line 11b, minus Form 1040, 1040-SR, or 1040-NR, line 14, and (ii) Schedule 1-A (Form 1040), line 37. Estates and trusts: Enter your taxable income without the deduction for your exemption. (All filers: If the result is zero or less, enter -0- on line 18.)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1116.h_l18_sum, take: {const: 0}}
+    refuses: [f1116.foreign_gain, f1116.h_l18_ws_unsupported]
+    shown_when: f1116.h_line17_positive
+    note: "Line 17 says to skip line 18 when line 17 is zero or less, so the line is shown only when line 17 is positive. Only the individual case is encoded. The worksheet case (qualified dividends or capital gains adjustments without the adjustment exception) is refused, not computed."
+
+  - id: f1116.line35
+    printed: "35"
+    label: "Subtract line 34 from line 33. This is your foreign tax credit. Enter here and on Schedule 3 (Form 1040), line 1; Form 1041, Schedule G, line 2a; or Form 990-T, Part III, line 1a"
+    type: Dollars
+    expr: {op: subtract, from: f1116.line33, take: f1116.line34}
+```

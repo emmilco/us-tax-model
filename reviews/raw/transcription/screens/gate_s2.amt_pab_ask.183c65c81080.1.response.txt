@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a spouse on a joint return, whose only private activity bond income is exempt-interest dividends from a mutual fund (Form 1099-DIV) has no tax-exempt interest or tax-exempt OID from Forms 1099-INT or 1099-OID, so the first part of the computed condition is false and line 2g is set to zero."
+    irs_text: "i6251 p. 3, Line 2g: \"Exempt-interest dividends paid by a mutual fund or other regulated investment company are treated as interest income\""
+    why: "The first helper is described as 'Tax-exempt interest and tax-exempt OID, net of amortized premium', which does not cover exempt-interest dividends, yet the instructions put those dividends on line 2g. The gated question also counts only 1099-INT box 9 and 1099-OID box 11, so these dividends would be missed even when the gate opens."
+  - kind: "WIDE"
+    situation: "A filer with tax-exempt interest from ordinary governmental bonds and no private activity bonds still gets the question when the worst-case AMT comparison holds."
+    irs_text: "i6251 p. 3: \"Enter on line 2g interest income from “specified private activity bonds”\""
+    why: "The gate assumes all tax-exempt interest is private activity bond interest, so it asks more often than needed. This is by design and does not affect the verdict."
+  - kind: "WIDE"
+    situation: "The second helper compares line 7 with line 10, while AMT arises only when line 9 (line 7 minus the AMT foreign tax credit) exceeds line 10."
+    irs_text: "f6251 p. 1, line 11: \"AMT. Subtract line 10 from line 9. If zero or less, enter -0-.\""
+    why: "Testing line 7 instead of line 9 opens the gate in a few cases where the AMT foreign tax credit already prevents AMT. This leans toward yes and is acceptable."
+```

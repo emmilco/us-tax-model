@@ -1,0 +1,6 @@
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "The S corporation reports section 199A information under box 17, code V as an attached statement, so box 17 shows the code with \"STMT\" or \"*\" and no dollar figure, and the filer answers no to whether box 17 shows an amount."
+    irs_text: "i1120ssk (2025) p. 17, Code V: \"The S corporation will provide the information you need to figure your deduction.\" and \"Use the information provided to you by your S corporation to complete the appropriate form\""
+    why: "Code V information is usually given on a statement, not as a single amount in box 17. A filer could read \"box 17 shows an amount\" as requiring a dollar figure and answer no, so the code V QBI and the section 199A dividends or PTP question would never be asked."

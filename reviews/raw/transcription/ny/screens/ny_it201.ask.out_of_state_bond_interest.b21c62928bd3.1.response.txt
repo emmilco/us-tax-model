@@ -1,0 +1,8 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A partner or S corporation shareholder (or spouse) has a share of the entity's tax-exempt interest from other states' bonds, which the entity reports as modification EA-113, but the filer never held the bonds and may not read the entity's interest as 'your tax-free interest' from bonds issued outside New York."
+    irs_text: "ny_it201i p. 7: \"If you have income from a partnership or S corporation, include any New York adjustments that apply to that income. The entity should provide you with this information... EA-113 Interest income on state and local bonds and obligations 20\""
+    why: "The question and its help speak only of the filer's own bonds and funds. A partner who sees only a K-1 tax-exempt interest amount, or an EA-113 code, could truthfully answer No. Line 20 would then be computed as $0 even though the instructions require the EA-113 amount on line 20."
+```

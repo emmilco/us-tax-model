@@ -1,0 +1,78 @@
+```yaml
+lines:
+  - key: "(screen) (asset.kind_excluded)"
+    status: MATCH
+    reason: "It screens out buildings, land, vehicles, aircraft, films and recordings. These follow other rules: mid-month or real-property rules, Part V vehicle limits, the aircraft tests, and the line 16 film and recording rules. Excluding them only narrows the tool."
+  - key: "(screen) (asset.software)"
+    status: MATCH
+    reason: "Plain input that identifies computer software. The instructions treat software separately: straight line over 36 months on line 16, under section 167(f)(1)."
+  - key: "(screen) (asset.software_spread)"
+    status: MATCH
+    reason: "Software with cost left after section 179 and the special allowance must be depreciated by the straight line method over 36 months on line 16, which is outside lines 14/19/17. Screening it out is a proper narrowing."
+  - key: "(screen) (asset.industry)"
+    status: MATCH
+    reason: "It gates the industry-specific question to the kinds of business the IRS text ties to special property: utilities and energy, reuse and recycling, rent-to-own, motorsports complexes, and floor plan financing."
+  - key: "(screen) (asset.industry_item)"
+    status: MATCH
+    reason: "The list tracks the IRS text. It covers qualified reuse and recycling property (168(m)), rent-to-own (168(i)(14)), energy property (168(e)(3)(B)(vi)), motorsports complexes, natural gas gathering lines, smart meter and grid property, electric transmission property, and initial clearing and grading. It also covers the 168(k)(9)(A)/(B) exclusions with their utility and floor plan financing descriptions. All of these are excluded as a narrowing."
+  - key: "(screen) (asset.long_production)"
+    status: MATCH
+    reason: "Long-production-period property gets a different allowance rate ('60% for property with a long production period'), and qualified production property has its own election. Screening both out is a proper narrowing."
+  - key: "(screen) (asset.got_other)"
+    status: MATCH
+    reason: "Trade-ins, like-kind exchanges, involuntary conversions, related-person acquisitions, and gifts or inheritances have special basis and depreciation rules. Excluding them narrows the tool correctly."
+  - key: "(screen) (asset.acquired_before_bonus_date)"
+    status: MATCH
+    reason: "Property acquired before September 28, 2017 falls outside both special allowance regimes described ('acquired after September 27, 2017'). Excluding it is a proper narrowing."
+  - key: "(screen) (asset.used_before)"
+    status: MATCH
+    reason: "Used property can qualify for the special allowance only under conditions ('certain used property'). Excluding previously used property when the allowance is claimed is a narrowing, not a miscomputation."
+  - key: "(screen) (asset.ended_this_year)"
+    status: MATCH
+    reason: "Dispositions, partial dispositions and conversions to personal use change the convention and the special allowance eligibility ('placed in service... and disposed of in the same tax year'). Excluding them is a proper narrowing."
+  - key: "(screen) (asset.basis_changed)"
+    status: MATCH
+    reason: "Pub. 946 says 'You must stop using the tables if you adjust the basis of the property for any reason other than' depreciation or a separate addition, and it names a casualty loss. Credits and deductions also reduce basis. Excluding these cases is correct."
+  - key: "(screen) (asset.use_changed)"
+    status: MATCH
+    reason: "A change in business use alters the column (c) basis the table rates are applied to. Screening out property placed in service earlier whose business use changed is a proper narrowing."
+  - key: "(screen) (asset.short_year)"
+    status: MATCH
+    reason: "Pub. 946 says 'You cannot use the percentage tables for a short tax year.' Excluding short years is correct."
+  - key: "(screen) (asset.method_other)"
+    status: MATCH
+    reason: "The tool supports only the GDS percentage tables. ADS, straight line and 150% DB elections, general asset accounts (line 18), amortization, and methods outside the tables are properly excluded."
+  - key: "(screen) (asset.ads_required)"
+    status: MATCH
+    reason: "The examples match the line 20 list of property that 'must be depreciated under ADS'. That list includes imported property under an executive order, the 263A(d)(3) farming election, QIP of an electing real property business, and 10-year-plus property of an electing farming business. Required-ADS property is also not qualified property for line 14."
+  - key: "(screen) (asset.outside_use)"
+    status: MATCH
+    reason: "This covers the ADS-required categories 'used predominantly outside the United States', 'tax-exempt use property' (leases to tax-exempt, governmental or foreign users) and 'tax-exempt bond financed property'. It excludes them correctly."
+  - key: "(screen) (asset.qbu_low)"
+    status: MATCH
+    reason: "The excluded uses match the IRS definition of qualified business use: investment use, leasing or compensation of 5% owners or related persons, compensation of others without income inclusion and withholding, and section 274 nondeductible use. The 50%-or-less test matches the line 26/27 split."
+  - key: "(screen) (asset.screen)"
+    status: MATCH
+    reason: "It ORs together each screened condition. Any one being true refuses the asset, which is the intended narrowing to cases the tool computes."
+  - key: "14"
+    status: MATCH
+    reason: "The allowance applies 'only for the first year the property is placed in service' and is figured 'by multiplying the depreciable basis... by the applicable percentage'. The basis is business cost less the section 179 election. The rate is 100% if acquired after January 19, 2025 (or 40% if elected), 40% if acquired after September 27, 2017 and before January 20, 2025, and zero if elected out. It is zero in later years."
+  - key: "25"
+    status: MATCH
+    reason: "Line 25 instructions say 'See the instructions for line 14 for the definition of qualified property and how to figure the deduction'. For listed property placed in service in 2025, it carries the same line 14 computation; vehicles are excluded."
+  - key: "26(i)"
+    status: MATCH
+    reason: "Line 6 instructions say 'Enter the elected section 179 cost of listed property in column (i) of line 26.' This uses the line 6(c) elected cost."
+  - key: "19(c)"
+    status: MATCH
+    reason: "Column (c) is 'cost or other basis... by the percentage of business/investment use' minus credits and deductions including the 'Section 179 expense deduction' and 'Any special depreciation allowance included on line 14'. The restatement computes column (c) less 6(c) less line 14, with other basis adjustments screened out."
+  - key: "19(g)"
+    status: MATCH
+    reason: "Column (g) is 'Multiply column (c) by the applicable rate from the appropriate table'. The mid-quarter test is fourth-quarter bases 'more than 40%' of all bases, using bases after section 179 but 'not... any reduction... for any special depreciation allowance'. Five times Q4 greater than two times the total is the same test."
+  - key: "17"
+    status: MATCH
+    reason: "For MACRS property placed in service before 2025, 'apply the table rates to your property's unadjusted basis', meaning basis reduced by the section 179 deduction and special allowance. Use the original convention and the 2025 year of recovery. The result is zero once the recovery period has ended, which holds for non-automobile property."
+  - key: "26(h)"
+    status: MATCH
+    reason: "For listed property used more than 50% in qualified business use, 'figure column (h) by following the instructions for line 19, column (g)'. The restatement uses the line 19(g) computation for 2025 property and the line 17 table computation for earlier property. Property used 50% or less is refused."
+```

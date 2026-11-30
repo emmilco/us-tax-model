@@ -1,0 +1,52 @@
+```yaml
+lines:
+  - id: person.tip_employers
+    printed: "(helper)"
+    label: "Number of employers from whom this person received qualified tips as an employee (rows of the Qualified Tips From More Than One Employer Worksheet)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: tipjob
+      field: tipjob.one
+    note: "Schedule 1-A line 4c applies the Qualified Tips From More Than One Employer Worksheet when tips came from more than one employer. Each tipjob entry is one worksheet row, one employer, so this counts the entries. The pages do not say whether a row with zero tips counts. Every entry is counted, which assumes the filer enters only employers that paid tips."
+  - id: person.h_tip_total
+    printed: "(helper)"
+    label: "Qualified tips reported by this person's employers (total of worksheet line 1, column (b))"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: tipjob
+      field: tipjob.amount
+  - id: person.h_w2_box1
+    printed: "(helper)"
+    label: "Total of Form W-2, box 1 (wages, tips, other compensation) of this person's Forms W-2"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: w2
+      field: w2.box1
+  - id: person.h_ot_total
+    printed: "(helper)"
+    label: "Qualified overtime compensation from this person's employers (total of worksheet line 1, column (b))"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: otjob
+      field: otjob.col_b
+  - id: person.tips_over_wages
+    printed: "(helper)"
+    label: "Are the qualified tips reported by this person's employers more than this person's total Form W-2 box 1 wages?"
+    type: Bool
+    expr:
+      op: test
+      gt: [person.h_tip_total, person.h_w2_box1]
+    note: "The pages do not define this interface. Line 4a tells the filer to see the instructions when Form W-2 box 5 is more than $176,100, but that is a wage-base condition, not tips exceeding wages. This line is read instead as a consistency check: tips reported in W-2 box 7, which box 1 includes, cannot exceed total box 1 wages. It is meant for use as a when_known refusal."
+  - id: person.ot_over_wages
+    printed: "(helper)"
+    label: "Is the qualified overtime compensation from this person's employers more than this person's total Form W-2 box 1 wages?"
+    type: Bool
+    expr:
+      op: test
+      gt: [person.h_ot_total, person.h_w2_box1]
+    note: "The pages do not define this interface. Schedule 1-A line 14a covers qualified overtime 'included in Form W-2, box 1', so this line is read as a consistency check that the overtime does not exceed box 1 wages. The line 14a instructions also allow overtime not included in box 1, such as amounts deferred under a qualified plan, so a true result does not prove an error. That is the reason to use it only as a when_known check."
+```

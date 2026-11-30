@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose creditable foreign taxes were reported on a Schedule K-1 (Form 1041), a Schedule K-3 (Form 1065 or 1120-S), or a substitute statement follows the help, enters only Form 1099-INT box 6 plus Form 1099-DIV box 7, and leaves those taxes out."
+    source_text: "i1116 p. 1: \"Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements.\" and \"Your total creditable foreign taxes aren't more than $300 ($600 if married filing a joint return).\""
+    why: "The total must include all creditable foreign taxes from every qualified payee statement, but the help names only the two 1099 boxes. An undercount lowers the credit on Schedule 3 line 1 and can make the total look like it is within the $300/$600 limit when it is not."
+    bound: ""
+```

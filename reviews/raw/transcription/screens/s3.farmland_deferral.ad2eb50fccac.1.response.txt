@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer sold farmland but did not make the Form 1062 installment election, yet has U.S. tax allocable to the U.S. Virgin Islands (or a section 960(c) credit) to report on Schedule 3 line 13z."
+    irs_text: "i1040gi p. 117: 'Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid.'"
+    why: "The screening question asks only about choosing to pay the farmland-sale tax in installments on Form 1062, so this filer truthfully answers NO; the tool then enters $0 for line 14 and ignores the Form 8689/line 13z amount."

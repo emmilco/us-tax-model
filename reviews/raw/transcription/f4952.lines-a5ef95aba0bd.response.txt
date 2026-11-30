@@ -1,0 +1,71 @@
+```yaml
+lines:
+  - id: f4952.line4a
+    printed: "4a"
+    label: "Gross income from property held for investment (excluding any net gain from the disposition of property held for investment)"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f1040.line2b, f1040.line3b]
+    refuses: [f4952.unsupported]
+    note: "Line 4a includes income from interest, ordinary dividends (except Alaska Permanent Fund dividends), annuities and royalties, plus K-1, estate or trust, PTP and Form 8814 income. The supported slice is interest, dividends and securities sales; f4952.unsupported refuses any other investment income. Within that slice, line 4a is read as taxable interest (Form 1040 line 2b) plus ordinary dividends (Form 1040 line 3b). Alaska Permanent Fund dividends are reported on Schedule 1, not line 3b, so they are already left out."
+  - id: f4952.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: sales.zero
+  - id: f4952.line2
+    printed: "2"
+    label: "Disallowed investment interest expense from 2024 Form 4952, line 7"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f4952.carryover, {const: true}]}
+          then: f4952.prior_7
+        - guard: {op: test, eq: [f4952.carryover, {const: false}]}
+          then: f4952.h_zero
+    refuses: [f4952.unsupported]
+  - id: f4952.line8
+    printed: "8"
+    label: "Investment interest expense deduction. Enter the smaller of line 3 or line 6"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [f4952.line3, f4952.line6]
+    refuses: [f4952.unsupported]
+    note: "The line 8 instructions send any part attributable to royalties or to a nonpassive trade or business to other schedules, and any part attributable to an at-risk activity to Form 6198. Those cases are refused through f4952.unsupported, so the whole of line 8 is the amount carried to Schedule A, line 9."
+  - id: f4952.h_div_nonqual
+    printed: "(helper)"
+    label: "Ordinary dividends minus qualified dividends"
+    type: Dollars
+    expr:
+      op: subtract
+      from: f1040.line3b
+      take: f1040.line3a
+  - id: f4952.h_exc_income
+    printed: "(helper)"
+    label: "Investment income from interest and ordinary dividends minus any qualified dividends"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f1040.line2b, f4952.h_div_nonqual]
+  - id: f4952.required
+    printed: "(helper)"
+    label: "You must file Form 4952 to claim a deduction for your investment interest expense, unless all of the exception conditions apply"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f4952.has_interest, {const: true}]}
+        - op: test
+          not:
+            op: test
+            all:
+              - {op: test, gt: [f4952.h_exc_income, f4952.line1]}
+              - {op: test, eq: [f4952.carryover, {const: false}]}
+    refuses: [f4952.unsupported]
+    note: "Who Must File: the form is required to claim the deduction, except when all three of these hold: (1) investment income from interest and ordinary dividends minus qualified dividends is more than the investment interest expense; (2) there are no other deductible investment expenses; (3) there is no carryover from 2024. Condition (2) has no input of its own; other deductible investment expenses fall under f4952.unsupported, which is refused here, so within scope condition (2) always holds. The carryover is zero whenever the exception applies, so 'investment interest expense' in condition (1) is read as line 1."
+```

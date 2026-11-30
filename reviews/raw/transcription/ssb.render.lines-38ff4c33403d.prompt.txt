@@ -1,0 +1,357 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: ssb
+Title: Social Security Benefits Worksheet—Lines 6a and 6b
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "8" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Line 8 amount, $25,000"] [f1040 line Filing Status = 'mfj' → helper "Line 8 amount, $32,000"] [f1040 line Filing Status = 'mfs' → helper "Line 8 for married filing separately: $25,000 if you lived apart all year (otherwise lines 8 to 15 are skipped)"] [f1040 line Filing Status = 'hoh' → helper "Line 8 amount, $25,000"] [f1040 line Filing Status = 'qss' → helper "Line 8 amount, $25,000"]
+    reported on this line only for an entry where: Lines 8 and 9 are completed (lines 8 to 15 are not skipped, and the worksheet did not stop at line 7) (otherwise the line is left out for that entry)
+- printed "9" (NonNegDollars): Subtract line 8 from line 7. If zero or less, enter -0-.
+    reported on this line only for an entry where: Lines 8 and 9 are completed (lines 8 to 15 are not skipped, and the worksheet did not stop at line 7) (otherwise the line is left out for that entry)
+- printed "10" (NonNegDollars): Choose — [f1040 line Filing Status = 'single' → helper "Line 10 amount, $9,000"] [f1040 line Filing Status = 'mfj' → helper "Line 10 amount, $12,000"] [f1040 line Filing Status = 'mfs' → helper "Line 10 for married filing separately: $9,000 if you lived apart all year"] [f1040 line Filing Status = 'hoh' → helper "Line 10 amount, $9,000"] [f1040 line Filing Status = 'qss' → helper "Line 10 amount, $9,000"]
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "11" (NonNegDollars): Subtract line 10 from line 9. If zero or less, enter -0-.
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "12" (NonNegDollars): Enter the smaller of line 9 or line 10.
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "13" (NonNegDollars): Multiply line 12 by 1/2 (ssb.half).
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "14" (NonNegDollars): Enter the smaller of line 2 or line 13.
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "15" (NonNegDollars): Multiply line 11 by 85% (0.85) (ssb.rate85).
+    reported on this line only for an entry where: Lines 10 through 15 are completed (lines 8 and 9 are completed, and the worksheet did not stop at line 9) (otherwise the line is left out for that entry)
+- printed "16" (NonNegDollars): Choose — [helper "Married filing separately and lived with your spouse at any time in 2025" = true → helper "Married filing separately and living with your spouse: line 7 times 85% (0.85)"] [helper "Married filing separately and lived with your spouse at any time in 2025" = false → helper "Add lines 14 and 15"]
+    reported on this line only for an entry where: Lines 16 through 18 are completed (the worksheet did not stop at line 7, nor at line 9 when lines 8 to 15 are completed) (otherwise the line is left out for that entry)
+- printed "17" (NonNegDollars): Multiply line 1 by 85% (0.85) (ssb.rate85).
+    reported on this line only for an entry where: Lines 16 through 18 are completed (the worksheet did not stop at line 7, nor at line 9 when lines 8 to 15 are completed) (otherwise the line is left out for that entry)
+- printed "18" (NonNegDollars): Choose — [helper "Any social security benefits (otherwise the worksheet is not needed)" = true → helper "The smaller of line 16 or line 17"] [helper "Any social security benefits (otherwise the worksheet is not needed)" = false → helper "No amount"]
+    reported on this line only for an entry where: Lines 16 through 18 are completed (the worksheet did not stop at line 7, nor at line 9 when lines 8 to 15 are completed) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ssb.base_single "Line 8 amount, $25,000" (NonNegDollars): Enter $25,000 (ssb.base_single).
+- ssb.base_joint "Line 8 amount, $32,000" (NonNegDollars): Enter $32,000 (ssb.base_joint).
+- ssb.mfs_base "Line 8 for married filing separately: $25,000 if you lived apart all year (otherwise lines 8 to 15 are skipped)" (NonNegDollars): Choose — [helper "Married filing separately, and you lived apart from your spouse for all of 2025" = true → helper "Line 8 amount, $25,000"] [helper "Married filing separately, and you lived apart from your spouse for all of 2025" = false → helper "No amount"]
+- line 7 "Is the amount on line 6 less than the amount on line 5? If yes, subtract line 6 from line 5 (if no, none of the benefits are taxable)" (a line of this form judged separately) (NonNegDollars): Subtract line 6 from line 5. If zero or less, enter -0-.
+- ssb.adjust_single "Line 10 amount, $9,000" (NonNegDollars): Enter $9,000 (ssb.adjust_single).
+- ssb.adjust_joint "Line 10 amount, $12,000" (NonNegDollars): Enter $12,000 (ssb.adjust_joint).
+- ssb.mfs_adjust "Line 10 for married filing separately: $9,000 if you lived apart all year" (NonNegDollars): Choose — [helper "Married filing separately, and you lived apart from your spouse for all of 2025" = true → helper "Line 10 amount, $9,000"] [helper "Married filing separately, and you lived apart from your spouse for all of 2025" = false → helper "No amount"]
+- line 2 "Multiply line 1 by 50% (0.50)" (a line of this form judged separately) (NonNegDollars): Multiply line 1 by 1/2 (ssb.half).
+    refusal: when ssb.lump_sum is true, cannot complete Lump-Sum Election (Pub. 915). The lump-sum election method is outside this tool.
+    refusal: when ssb.terror_disability is true, cannot complete Pub. 3920 (disability payments for injuries from a terrorist attack). Excluding disability payments for injuries from a terrorist attack is outside this tool.
+- ssb.mfs_together "Married filing separately and lived with your spouse at any time in 2025" (Bool): f1040 line Filing Status = 'mfs' and helper "Married filing separately, and you lived apart from your spouse for all of 2025" = false
+- ssb.line16_together "Married filing separately and living with your spouse: line 7 times 85% (0.85)" (NonNegDollars): Multiply line 7 by 85% (0.85) (ssb.rate85).
+- ssb.line16_sum "Add lines 14 and 15" (NonNegDollars): Add line 14 and line 15.
+- line 1 "Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099" (a line of this form judged separately) (NonNegDollars): Enter the amount from helper "Net benefits, asked only of a filer who got social security or railroad retirement benefits (none otherwise)".
+- ssb.has_benefits "Any social security benefits (otherwise the worksheet is not needed)" (Bool): line 1 > $0 (sales.zero)
+- ssb.line18_figured "The smaller of line 16 or line 17" (NonNegDollars): Enter the smaller of line 16 or line 17.
+- ssb.zero "No amount" (NonNegDollars): Enter $0 (sales.zero).
+- ssb.lived_apart "Married filing separately, and you lived apart from your spouse for all of 2025" (Bool): Enter the amount from household helper "Married filing separately, and you lived apart from your spouse for all of 2025".
+- household.mfs_apart_all_year "Married filing separately, and you lived apart from your spouse for all of 2025" (on household) (Bool): helper "When you lived with your spouse in 2025, asked only on a married filing separately return (together_late otherwise, so that neither lived-apart test is met)" = 'apart_all_year'
+- household.mfs_living_if_mfs "When you lived with your spouse in 2025, asked only on a married filing separately return (together_late otherwise, so that neither lived-apart test is met)" (on household) (Enum(mfs_living)): Choose — [helper "Filing status married filing separately" = true → helper "Married filing separately: when you lived with your spouse in 2025 (together_late: at some time from July through December; apart_last6: only before July; apart_all_year: not at any time)"] [helper "Filing status married filing separately" = false → helper "Year parameter household.mfs_living_else (together_late)"]
+- household.mfs "Filing status married filing separately" (on household) (Bool): f1040 line Filing Status = 'mfs'
+- household.mfs_living "Married filing separately: when you lived with your spouse in 2025 (together_late: at some time from July through December; apart_last6: only before July; apart_all_year: not at any time)" (on household) (Enum(mfs_living)): Input — Married filing separately: did you live with your spouse at any time in 2025? together_late if you lived together at some time from July 1 through December 31, 2025; apart_last6 if you lived together only before July 1, 2025; apart_all_year if you did not live together at any time in 2025. A temporary absence for special circumstances, such as business, medical care, school or military service, counts as time lived together, and so does time you shared a home while separated.
+- household.mfs_living_else "Year parameter household.mfs_living_else (together_late)" (on household) (Enum(mfs_living)): Enter together_late (household.mfs_living_else).
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 14 of 126, in reading order =====
+U.S. residents for the entire year if both of you are U.S. citizens or residents at the end of the year and either (or both) of you were a nonresident at the beginning of the year (the dual-status spouse(s)). You can only make this choice for 1 year, and it does not apply to any future years. If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. Also check the box and enter their name if you and your nonresident spouse made the choice to be treated as residents in a prior year and the choice remains in effect.
+To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. To find out what information must be included in the statement, as well as more information on these choices, see Nonresident Spouse Treated as a Resident for nonresident aliens and Choosing Resident Alien Status for dual-status aliens in Pub. 519.
+!
+CAUTION
+Married Filing Separately
+Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return. Enter your spouse’s name in the entry space. Be sure to enter your spouse’s SSN or ITIN in the space for spouse’s SSN on Form 1040 or 1040-SR. If your spouse doesn’t have and isn’t required to have an SSN or ITIN, enter “NRA” in the entry space.
+For electronic filing, enter the spouse’s name or “NRA” if the spouse doesn’t have an SSN or ITIN in the entry space.
+If you are married and file a separate return, you generally report only your own income, deductions, and credits. Generally, you are responsible only for the tax on your own income. Different rules apply to people in community property states; see Pub. 555.
+However, you will usually pay more tax than if you use another filing status for which you qualify. Also, if you file a
+separate return, you can’t take the deduction for qualified tips, the deduction for qualified overtime, the enhanced senior deduction, the student loan interest deduction, or the education credits, and you will only be able to take the earned income credit and child and dependent care credit in very limited circumstances. You also can’t take the standard deduction if your spouse itemizes deductions. For situations when you might want to file separately, see Joint and several tax liability, earlier.
+You may be able to file as head
+of household if you had a child
+TIP
+living with you and you lived apart from your spouse during the last 6 months of 2025. See Married persons who live apart, later.
+Head of Household
+You can check the “Head of household” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are unmarried and provide a home for certain other persons. You are considered unmarried for this purpose if any of the following applies. • You were legally separated according to your state law under a decree of divorce or separate maintenance at the end of 2025. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married. • You are married but lived apart from your spouse for the last 6 months of 2025 and you meet the other rules under Married persons who live apart, later. • You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made. See Nonresident aliens and dual-status aliens, earlier. Check the “Head of household” box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent, except under a multiple support agreement (see Who Qualifies as Your Dependent, later). Your parent didn’t have to live with you.
+Test 2. You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year (if half or less, see Exception to time lived with you, later). 1. Any person whom you can claim as a dependent. But don’t include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later; b. Any person who is your dependent only because the person lived with you for all of 2025; or c. Any person you claimed as a dependent under a multiple support agreement. See Who Qualifies as Your Dependent, later. 2. Your unmarried qualifying child who isn’t your dependent. 3. Your married qualifying child who isn’t your dependent only because you can be claimed as a dependent on someone else’s 2025 return. 4. Your qualifying child who, even though you are the custodial parent, isn’t your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later. If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.
+Qualifying child. To find out if someone is your qualifying child, see Step 1 under Who Qualifies as Your Dependent, later. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a
+14
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 15 of 126, in reading order =====
+juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household. If the person is your qualifying child, the child must have lived with you for more than half the part of the year the child was alive. If the person is anyone else, see Pub. 501. Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person’s main home for more than half the time since the person was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Married persons who live apart. Even if you weren’t divorced or legally separated at the end of 2025, you are considered unmarried if all of the following apply. • You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home. • You file a separate return from your spouse. • You paid over half the cost of keeping up your home for 2025. • Your home was the main home of your child, stepchild, or foster child for more than half of 2025 (if half or less, see Exception to time lived with you, earlier). • You can claim this child as your dependent or could claim the child except that the child’s other parent can claim the child under the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later.
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.
+Qualifying Surviving Spouse
+You can check the “Qualifying surviving spouse” box in the Filing Status section on page 1 of Form 1040 or 1040-SR and use joint return tax rates for 2025 if all of the following apply. 1. Your spouse died in 2023 or 2024 and you didn’t remarry before the end of 2025. 2. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent except that, for 2025: a. The child had gross income of $5,200 or more, b. The child filed a joint return, or c. You could be claimed as a dependent on someone else’s return.
+If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return. 3. This child lived in your home for all of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. 4. You paid over half the cost of keeping up your home. 5. You could have filed a joint return with your spouse the year your spouse died, even if you didn’t actually do so.
+If your spouse died in 2025, you can't file as qualifying surviving spouse. Instead, see the instructions for Married Filing Jointly, earlier. Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. A child is considered to have lived with you for all of 2025 if the child was born or died in 2025 and your home was the child’s home for the entire time the child was alive. Similarly, if you adopted the child in 2025, or the child was lawfully placed with you for legal adoption by you in 2025, the child is considered to have lived with you for all of 2025 if your main home was this child’s main home for the entire time since the child was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Digital Assets
+Digital assets are any digital representations of value that are recorded on a cryptographically secured distributed ledger or any similar technology. For example, digital assets include non-fungible tokens (NFTs) and virtual currencies, such as cryptocurrencies and stablecoins. If a particular asset has the characteristics of a digital asset, it will be treated as a digital asset for federal income tax purposes.
+Check the “Yes” box next to the question on digital assets on page 1 of Form 1040 or 1040-SR if at any time during 2025, you (a) received (as a reward, award, or payment for property or services); or (b) sold, exchanged, or otherwise disposed of a digital asset (or any financial interest in any digital asset).
+For example, check “Yes” if at any time during 2025, you: • Received digital assets as payment for property or services provided; • Received digital assets as a result of a reward or award;
+15
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 31 of 126, in reading order =====
+box 1 on line 5c. See Rollovers, earlier, for more information.
+If you are making the election to exclude from your income distributions made from your eligible retirement plan to pay premiums for coverage by an accident or health plan or a long-term care contract, check box 2 on line 5c. See Insurance Premiums for Retired Public Safety Officers, earlier, for more information.
+If another publication or instruction tells you to write a word or a code next to line 5b, check box 3 on line 5c and enter that word or code on the entry space next to box 3.
+Check each box that applies to you.
+Lines 6a, 6b, 6c, and 6d
+Lines 6a and 6b Social Security Benefits
+You should receive a Form SSA-1099 showing in box 3 the total social security benefits paid to you. Box 4 will show the amount of any benefits you repaid in 2025. If you received railroad retirement benefits treated as social security, you should receive a Form RRB-1099.
+Use the Social Security Benefits Worksheet in these instructions to see if any of your benefits are taxable. Exception. Do not use the Social Security Benefits Worksheet in these instructions if any of the following applies. • You made contributions to a traditional IRA for 2025 and you or your spouse were covered by a retirement plan at work or through self-employment. Instead, use the worksheets in Pub. 590-A to see if any of your social security benefits are taxable and to figure your IRA deduction. • You repaid any benefits in 2025 and your total repayments (box 4) were more than your total benefits for 2025 (box 3). None of your benefits are taxable for 2025. Also, if your total repayments in 2025 exceed your total benefits received in 2025 by more than $3,000, you may be able to take an itemized deduction or a credit for part of the excess repayments if they were for benefits you included in income in an earlier year. For more details, see Pub. 915.
+• You file Form 2555, 4563, or 8815, or you exclude employer-provided adoption benefits or income from sources within Puerto Rico. Instead, use the worksheet in Pub. 915.
+Social security information.
+Social security beneficiaries
+TIP
+can now get a variety of information from the SSA website with a my Social Security account, including getting a replacement Form SSA-1099 if needed. For more information and to set up an account, go to SSA.gov/ myaccount.
+Disability payments. Don’t include in your income any disability payments (including Social Security Disability Insurance (SSDI) payments) you receive for injuries incurred as a direct result of a terrorist attack directed against the United States (or its allies), whether outside or within the United States. In the case of the September 11 attacks, injuries eligible for coverage by the September 11 Victim Compensation Fund are treated as incurred as a direct result of the attack. If these payments are incorrectly reported as taxable on Form SSA-1099, don’t include the nontaxable portion of income on your tax return. You may receive a notice from the IRS regarding the omitted payments. Follow the instructions in the notice to explain that the excluded payments aren’t taxable. For more information about these payments, see Pub. 3920.
+Example. You were a firefighter who was disabled as a direct result of the September 11 terrorist attack on the World Trade Center. You began receiving SSDI benefits at age 54. Your full retirement age for social security retirement benefits is age 66. Your birthday is April 25. In the year you turned age 66, you received $1,500 per month in benefits from the SSA (for a total of $18,000 for the year). Because you became eligible for a full retirement benefit in May, the month after you turned age 66, you can exclude only 4 months (January through April) of your annual benefit from income ($6,000). You must report the remaining $12,000 on line 6a. You must also complete the Social Security Benefits Worksheet to find out if any part of the $12,000 is taxable.
+Form RRB-1099. If you need a
+replacement Form RRB-1099,
+TIP
+call the Railroad Retirement Board at 877-772-5772 or go to www.rrb.gov.
+Accrued leave payment. If you retire on disability, any lump-sum payment you receive for accrued annual leave is a salary payment. The payment is not a disability payment. Include it in your income in the tax year you receive it.
+Line 6c
+Check the box on line 6c if you elect to use the lump-sum election method for your benefits. If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier year, you may be able to reduce the taxable amount with the lump-sum election. See Lump-Sum Election in Pub. 915 for details.
+Line 6d
+If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 6d. If you don’t check the box on line 6d, you may get a math error notice from the IRS.
+Line 7a
+Capital Gain or (Loss)
+If you sold a capital asset, such as a stock, bond, or digital asset, you must complete and attach Form 8949 and Schedule D. Exception 1. You don’t have to file Form 8949 or Schedule D if you aren’t deferring any capital gain by investing in a qualified opportunity fund and both of the following apply. 1. You have no capital losses, and your only capital gains are capital gain distributions from Form(s) 1099-DIV, box 2a (or substitute statements); and 2. None of the Form(s) 1099-DIV (or substitute statements) have an amount in box 2b (unrecaptured section 1250 gain), box 2c (section 1202 gain), or box 2d (collectibles (28%) gain).
+Exception 2. You must file Schedule D but generally don’t have to file Form 8949 if Exception 1 doesn’t apply, you aren’t deferring any capital gain by investing in a qualified opportunity fund or terminating deferral from an
+31
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 32 of 126, as laid out =====
+Social Security Benefits Worksheet—Lines 6a and 6b                                                                                                Keep for Your Records
+ Before you begin:                    If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                      write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                      If you are married filing separately and you lived apart from your spouse for all of 2025, check the box
+                                      on line 6d.
+                                      Be sure you have read the Exception in the line 6a and 6b instructions to see if you can use this
+                                      worksheet instead of a publication to find out if any of your benefits are taxable.
+
+
+ 1.    Enter the total amount from box 5 of all your Forms SSA-1099 and
+       RRB-1099. Also enter this amount on Form 1040 or 1040-SR,
+       line 6a . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+ 2.    Multiply line 1 by 50% (0.50) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         2.
+ 3.    Combine the amounts from Form 1040 or 1040-SR, lines 1z, 2b, 3b, 4b, 5b, 7a, and 8 . . . . . . . . .                                                  3.
+ 4.    Enter the amount, if any, from Form 1040 or 1040-SR, line 2a . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                4.
+ 5.    Combine lines 2, 3, and 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     5.
+ 6.    Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and 25 . . . . . . . . . . .                                              6.
+ 7.    Is the amount on line 6 less than the amount on line 5?
+            No.              None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                 STOP
+                             1040-SR, line 6b.
+             Yes. Subtract line 6 from line 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          7.
+
+ 8.    If you are:
+           • Married filing jointly, enter $32,000
+           • Single, head of household, qualifying surviving spouse, or
+           married filing separately and you lived apart from your spouse for
+           all of 2025, enter $25,000                                                                                ...............                         8.
+           • Married   filing separately and you  lived    with    your     spouse       at  any    time
+           in 2025, skip lines 8 through 15; multiply line 7 by 85% (0.85) and
+           enter the result on line 16. Then, go to line 17
+ 9.    Is the amount on line 8 less than the amount on line 7?
+            No.           None of your social security benefits are taxable. Enter -0- on Form 1040 or
+                  STOP
+                          1040-SR, line 6b. If you are married filing separately and you lived apart from
+                          your spouse for all of 2025, be sure you checked the box on line 6d.
+            Yes. Subtract line 8 from line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           9.
+
+10.    Enter $12,000 if married filing jointly; $9,000 if single, head of household, qualifying surviving
+       spouse, or married filing separately and you lived apart from your spouse for all of 2025 . . . . . . 10.
+11.    Subtract line 10 from line 9. If zero or less, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11.
+12.    Enter the smaller of line 9 or line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.
+13.    Enter one-half of line 12 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13.
+14.    Enter the smaller of line 2 or line 13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14.
+15.    Multiply line 11 by 85% (0.85). If line 11 is zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15.
+16.    Add lines 14 and 15 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16.
+17.    Multiply line 1 by 85% (0.85) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17.
+18.    Taxable social security benefits. Enter the smaller of line 16 or line 17. Also enter this amount
+       on Form 1040 or 1040-SR, line 6b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18.
+      TIP    If any of your benefits are taxable for 2025 and they include a lump-sum benefit payment that was for an earlier
+             year, you may be able to reduce the taxable amount. See Lump-Sum Election in Pub. 915 for details.
+
+
+
+
+32                                                                                                                     Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 97 of 126, as laid out =====
+IRA Deduction Worksheet—Schedule 1, Line 20
+ Before you begin:                    Be sure you have read the instructions for this line. You may not be able to use this worksheet.
+                                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that write-in
+                                      before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                      If you are married filing separately and you lived apart from your spouse for all of 2025, check the box on line 20.
+                                                                                                                                Your IRA            Spouse’s IRA
+ 1a.   Were you covered by a retirement plan (see Were You Covered by a Retirement
+       Plan)? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1a.    Yes   No
+  b.   If married filing jointly, was your spouse covered by a retirement plan? . . . . . . . . . . . . . . . . . . . . . . . . .             1b.        Yes       No
+        Next. If you checked “No” on line 1a (and “No” on line 1b if married filing
+        jointly), skip lines 2 through 6, enter the applicable amount below on line 7a
+        (and line 7b, if applicable), and go to line 8.
+            • $7,000 if under age 50 at the end of 2025.
+            • $8,000 if age 50 or older at the end of 2025.
+         Otherwise, go to line 2.
+  2.    Enter the amount shown below that applies to you.
+       • Single, head of household, or married filing separately and you
+       lived apart from your spouse for all of 2025, enter $89,000.
+       • Qualifying surviving spouse, enter $146,000.                                                                       2a.               2b.
+       • Married filing jointly, enter $146,000 in both columns. But if you checked
+       “No” on either line 1a or 1b, enter $246,000 for the person who wasn’t
+        covered by a plan.
+       • Married filing separately and you lived with your spouse at any time in
+       2025, enter $10,000.
+  3.    Enter the amount from Form 1040 or 1040-SR,
+        line 9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3.
+  4.    Enter the total of the amounts from Schedule 1,
+        lines 11 through 19a, plus 23 and 25 . . . . . . . . . . .                     4.
+  5.    Subtract line 4 from line 3. If married filing jointly, enter the result in both
+        columns . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   5a.               5b.
+  6.    Is the amount on line 5 less than the amount on line 2?
+             No.              None of your IRA contributions are deductible. For details on
+                      STOP
+                              nondeductible IRA contributions, see Form 8606.
+
+             Yes.       Subtract line 5 from line 2 in each column. Follow the instructions
+                        below that apply to you.
+                           • If single, head of household, or married filing separately,
+                            and the result is $10,000 or more, enter the applicable
+                            amount below on line 7 for that column and go to line 8.
+                              i. $7,000 if under age 50 at the end of 2025.
+                              ii. $8,000 if age 50 or older at the end of 2025.
+                            If the result is less than $10,000, go to line 7.                                               6a.               6b.
+                           • If married filing jointly or qualifying surviving spouse,
+                            and the result is $20,000 or more ($10,000 or more in the
+                            column for the IRA of a person who wasn’t covered by a
+                            retirement plan), enter the applicable amount below on
+                            line 7 for that column and go to line 8.
+                              i. $7,000 if under age 50 at the end of 2025.
+                              ii. $8,000 if age 50 or older at the end of 2025.
+                            Otherwise, go to line 7.
+
+
+
+
+                                                                                                                                                                        97
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 8 of 31, in reading order =====
+5. You can’t take the exclusion or credit for adoption expenses in most cases.
+6. You can’t take the education credits (the American opportunity credit and lifetime learning credit), or the deduction for student loan interest.
+7. You can’t exclude any interest income from qualified U.S. savings bonds you used for higher education expenses.
+8. If you lived with your spouse at any time during the tax year:
+a. You can’t claim the credit for the elderly or the disabled, and
+b. You must include in income a greater percentage (up to 85%) of any social security or equivalent railroad retirement benefits you received.
+9. The following credits and deductions are reduced at income levels half those for a joint return.
+a. The child tax credit and the credit for other dependents.
+b. The retirement savings contributions credit.
+10. Your capital loss deduction limit is $1,500 (instead of $3,000 on a joint return).
+11. If your spouse itemizes deductions, you can’t claim the standard deduction. If you can claim the standard deduction, your basic standard deduction is half the amount allowed on a joint return.
+There are special rules that allow a
+separated spouse to claim the earned
+TIP
+income credit under certain circumstances. See line 27a instructions in the Instructions for Form 1040 and Schedule EIC (Form 1040) to see if you meet the qualifications to claim the earned income credit even though you are married and don’t file a joint return.
+Adjusted gross income (AGI) limits. If your AGI on a separate return is lower than it would have been on a joint return, you may be able to deduct a larger amount for certain deductions that are limited by AGI, such as medical expenses.
+Individual retirement arrangements (IRAs). You may not be able to deduct all or part of your contributions to a traditional IRA if you or your spouse was covered by an employee retirement plan at work during the year. Your deduction is reduced or eliminated if your income is more than a certain amount. This amount is much lower for married individuals who file separately and lived together at any time during the year. For more information, see How Much Can You Deduct? in chapter 1 of Pub. 590-A.
+Rental activity losses. If you actively participated in a passive rental real estate activity that produced a loss, you can generally deduct the loss from your nonpassive income up to $25,000. This is called a special allowance. However, married persons filing separate returns who lived together at any time during the year can’t claim this special allowance. Married persons filing separate returns who lived apart
+at all times during the year are each allowed a $12,500 maximum special allowance for losses from passive real estate activities. See Rental Activities in Pub. 925.
+Community property states. Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you live in a community property state and file separately, your income may be considered separate income or community income for income tax purposes. See Pub. 555.
+Joint Return After Separate Returns
+You can change your filing status from a separate return to a joint return by filing an amended return using Form 1040-X.
+You can generally change to a joint return any time within 3 years from the due date of the separate return or returns. This doesn’t include any extensions. A separate return includes a return filed by you or your spouse claiming married filing separately, single, or head of household filing status.
+Separate Returns After Joint Return
+Once you file a joint return, you can’t choose to file separate returns for that year after the due date of the return.
+Exception. A personal representative for a decedent can change from a joint return elected by the surviving spouse to a separate return for the decedent. The personal representative has 1 year from the due date (including extensions) of the return to make the change. See Pub. 559 for more information on filing income tax returns for a decedent.
+Head of Household
+You may be able to file as head of household if you meet all the following requirements.
+1. You are unmarried or considered unmarried on the last day of the year. See Marital Status, earlier, and Considered Unmarried, later.
+2. You paid more than half the cost of keeping up a home for the year.
+3. A qualifying person lived with you in the home for more than half the year (except for temporary absences, such as school). However, if the qualifying person is your dependent parent, your dependent parent doesn’t have to live with you. See Special rule for parent, later, under Qualifying Person.
+If you qualify to file as head of household, your tax rate will usually be lower than the rates for single or married filing separately. You will also receive a higher standard deduction than if you file as single or married filing separately.
+TIP
+How to file. Select this filing status by checking the “Head of household” box on the Filing Status line near the top of Form 1040 or 1040-SR. If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes. Use the Head of a household column of the Tax Table, or Section D of the Tax Computation Worksheet, to figure your tax.
+Considered Unmarried
+To qualify for head of household status, you must be either unmarried or considered unmarried on the last day of the year. You are considered unmarried on the last day of the tax year if you meet all the following tests.
+1. You file a separate return. A separate return includes a return claiming married filing separately, single, or head of household filing status.
+2. You paid more than half the cost of keeping up your home for the tax year.
+3. Your spouse didn’t live in your home during the last 6 months of the tax year. Your spouse is considered to live in your home even if your spouse is temporarily absent due to special circumstances. See Temporary absences, later.
+4. Your home was the main home of your child, stepchild, or foster child for more than half the year. (See Home of qualifying person, later, for rules applying to a child’s birth, death, or temporary absence during the year.)
+5. You must be able to claim the child as a dependent. However, you meet this test if you can’t claim the child as a dependent only because the noncustodial parent can claim the child using the rules described later in Children of divorced or separated parents (or parents who live apart) under Qualifying Child or in Support Test for Children of Divorced or Separated Parents (or Parents Who Live Apart) under Qualifying Relative. The general rules for claiming a child as a dependent are explained later under Dependents.
+You may be considered unmarried for the purpose of using head of household status but not for other purposes, such as claiming the EIC. Different tests apply depending on the tax benefit you claim.
+If you were considered married for part of the year and lived in a community property state (listed earlier under Married Filing Separately), special rules may apply in determining your income and expenses. See Pub. 555 for more information.
+!
+CAUTION
+Nonresident alien spouse. You are considered unmarried for head of household purposes if your spouse was a nonresident alien at any time during the year and you don’t choose to treat your nonresident spouse as a resident alien. However, your spouse isn’t a qualifying person for head of household purposes. You must have another qualifying person and meet
+8
+Publication 501 (2025)
+

@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer drives a motorcycle or another vehicle that is not a car or truck to manage the royalty property and could deduct the mileage or actual costs on line 6, but answers NO because the box names only cars and trucks and local driving does not feel like 'travel'."
+    irs_text: "i1040se p. 6, Line 6: \"You can deduct ordinary and necessary auto and travel expenses ... If you take the standard mileage rate, multiply the number of miles driven ... Include this amount and your parking fees and tolls on line 6\"; \"If you claim any auto expenses ... complete Part V of Form 4562.\""
+    why: "Line 6 and Form 4562 Part V cover any vehicle used for the activity, but the label 'Car, truck or travel costs' lets the owner of another kind of vehicle truthfully answer NO. The tool would then leave those costs out of line 20 and overstate line 21."
+  - kind: "UNCLEAR"
+    situation: "The filer's only costs are meals bought while traveling away from home for the royalty, or parking and tolls, and the filer may not see these as 'car, truck or travel costs'."
+    irs_text: "i1040se p. 6, Line 6: \"including 50% of meal expenses incurred while traveling away from home\"; \"Include this amount and your parking fees and tolls on line 6.\""
+    why: "A filer could reasonably treat meals as a meal cost and parking or tolls as a separate fee rather than a car or travel cost. Read that way, the filer answers NO and the line 6 amounts are lost."
+```

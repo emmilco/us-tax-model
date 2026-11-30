@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer's W-2 shows a USERRA make-up designated Roth contribution for a prior year (for example 'BB 24 1000.00') as well as a current-year 'BB' entry, and the filer enters both as 'the code BB amount in box 12.'"
+    source_text: "iw2w3 p. 20: 'are make-up amounts under ... (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount'; f8880 line 2: 'Elective deferrals ... for 2025'"
+    why: "The question asks only for 'The code BB amount in box 12, zero if none' and does not tell the filer to leave out year-designated BB entries. Form 8880 line 2 counts only 2025 contributions, so a prior-year USERRA amount would be wrongly included."
+    bound: ""
+```

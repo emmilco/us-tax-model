@@ -1,0 +1,576 @@
+```yaml
+lines:
+  - id: rental.h_zero
+    printed: "(helper)"
+    label: "Zero (no amount)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: rental.h_day
+    printed: "(helper)"
+    label: "One day, expressed as one cent so that day counts can be compared and divided"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.day_cents}
+  - id: rental.h_tenth
+    printed: "(helper)"
+    label: "Ten cents per personal-use day (10 x personal days, for the 10% test)"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.tenth_cents}
+  - id: rental.h_fourteen
+    printed: "(helper)"
+    label: "14 days (expressed in cents)"
+    type: NonNegDollars
+    expr: {op: param, ref: rental.home_days}
+  - id: rental.h_fair_c
+    printed: "(helper)"
+    label: "Days rented at a fair rental price (in cents)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_fair}
+  - id: rental.h_pers_c
+    printed: "(helper)"
+    label: "Days of personal use (in cents)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_personal}
+  - id: rental.h_pers_tenfold
+    printed: "(helper)"
+    label: "Ten times the days of personal use (in cents)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_tenth, count: rental.days_personal}
+  - id: rental.h_overlap_c
+    printed: "(helper)"
+    label: "Days of personal use that were also rented at a fair rental price (in cents)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: rental.h_day, count: rental.days_overlap}
+  - id: rental.h_rented_net_c
+    printed: "(helper)"
+    label: "Days rented to others at a fair rental price, not counting days also used personally (for the home test)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_fair_c, take: rental.h_overlap_c}
+  - id: rental.h_pers_only_c
+    printed: "(helper)"
+    label: "Days of personal use that were not days rented at a fair rental price (for dividing expenses)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: rental.h_pers_c, take: rental.h_overlap_c}
+  - id: rental.h_use_c
+    printed: "(helper)"
+    label: "Total days of rental and personal use (for dividing expenses)"
+    type: NonNegDollars
+    expr: {op: sum, of: [rental.h_fair_c, rental.h_pers_only_c]}
+  - id: rental.h_used_home
+    printed: "(helper)"
+    label: "You used the unit as a home: personal use more than the greater of 14 days or 10% of the days rented to others at a fair rental price"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.personal_any, {const: true}]}
+        - {op: test, gt: [rental.h_pers_c, rental.h_fourteen]}
+        - {op: test, gt: [rental.h_pers_tenfold, rental.h_rented_net_c]}
+    note: "Per Pub. 527, a day used personally on which the unit was rented at a fair price counts as personal use and not as rental use for this test."
+  - id: rental.reported
+    printed: "(helper)"
+    label: "The rental is reported on Schedule E (not a unit used as a home and rented fewer than 15 days)"
+    type: Bool
+    expr:
+      op: test
+      not:
+        op: test
+        all:
+          - {op: test, eq: [rental.h_used_home, {const: true}]}
+          - {op: test, lt: [rental.days_fair, {param: rental.min_rental_days}]}
+    note: "Read as: if you used the unit as a home and rented it fewer than 15 days, do not report the rental income or deduct any rental expenses. Otherwise the property is reported. Screened-out situations are refused on the lines instead."
+
+  - id: rental.line5
+    printed: "5"
+    label: "Advertising"
+    type: NonNegDollars
+    shown_when: rental.reported
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_advertising, {const: true}]}]}
+          then: rental.amt5
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_advertising, {const: true}]}]}}
+          then: rental.h_zero
+    note: "Treated as a direct rental expense (Pub. 527 Worksheet 5-1 line 2d names advertising), so it is not divided for personal use."
+
+  - id: rental.h_amt7
+    printed: "(helper)"
+    label: "Cleaning and maintenance before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_cleaning, {const: true}]}]}
+          then: rental.amt7
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_cleaning, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro7
+    printed: "(helper)"
+    label: "Rental part of cleaning and maintenance (days rented ÷ total days of use)"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt7, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+    note: "The IRS text gives no rounding for the rental-use percentage (Worksheet 5-1 line F). Chose 4 decimal places."
+  - id: rental.line7
+    printed: "7"
+    label: "Cleaning and maintenance"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt7
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro7
+
+  - id: rental.line8
+    printed: "8"
+    label: "Commissions"
+    type: NonNegDollars
+    shown_when: rental.reported
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_commissions, {const: true}]}]}
+          then: rental.amt8
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_commissions, {const: true}]}]}}
+          then: rental.h_zero
+    note: "Treated as a direct rental expense (rental agency fees, Worksheet 5-1 line 2d), so it is not divided for personal use."
+
+  - id: rental.h_amt9
+    printed: "(helper)"
+    label: "Insurance before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_insurance, {const: true}]}]}
+          then: rental.amt9
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_insurance, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro9
+    printed: "(helper)"
+    label: "Rental part of insurance"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt9, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line9
+    printed: "9"
+    label: "Insurance"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt9
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro9
+
+  - id: rental.line10
+    printed: "10"
+    label: "Legal and other professional fees"
+    type: NonNegDollars
+    shown_when: rental.reported
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_legal, {const: true}]}]}
+          then: rental.amt10
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_legal, {const: true}]}]}}
+          then: rental.h_zero
+    note: "Fees for the rental, such as tax preparation, are treated as direct rental expenses and are not divided."
+
+  - id: rental.line11
+    printed: "11"
+    label: "Management fees"
+    type: NonNegDollars
+    shown_when: rental.reported
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_management, {const: true}]}]}
+          then: rental.amt11
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_management, {const: true}]}]}}
+          then: rental.h_zero
+    note: "Treated as a direct rental expense, so it is not divided for personal use."
+
+  - id: rental.h_mortgage_excess
+    printed: "(helper)"
+    label: "Paid more mortgage interest than the Form 1098 shows (Pub. 334 limits)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.has_mortgage, {const: true}]}
+        - {op: test, eq: [rental.mortgage_excess, {const: true}]}
+  - id: rental.h_amt12
+    printed: "(helper)"
+    label: "Mortgage interest before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_mortgage, {const: true}]}]}
+          then: rental.amt12
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_mortgage, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro12
+    printed: "(helper)"
+    label: "Rental part of mortgage interest"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt12, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line12
+    printed: "12"
+    label: "Mortgage interest paid to banks, etc. (see instructions)"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home, rental.h_mortgage_excess]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt12
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro12
+
+  - id: rental.h_amt13
+    printed: "(helper)"
+    label: "Other interest before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_other_interest, {const: true}]}]}
+          then: rental.amt13
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_other_interest, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro13
+    printed: "(helper)"
+    label: "Rental part of other interest"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt13, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line13
+    printed: "13"
+    label: "Other interest"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt13
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro13
+    note: "Interest on money borrowed and spent on the unit is treated as divided by days of use, like mortgage interest."
+
+  - id: rental.h_amt14
+    printed: "(helper)"
+    label: "Repairs before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_repairs, {const: true}]}]}
+          then: rental.amt14
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_repairs, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro14
+    printed: "(helper)"
+    label: "Rental part of repairs"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt14, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line14
+    printed: "14"
+    label: "Repairs"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt14
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro14
+
+  - id: rental.h_amt15
+    printed: "(helper)"
+    label: "Supplies before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_supplies, {const: true}]}]}
+          then: rental.amt15
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_supplies, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro15
+    printed: "(helper)"
+    label: "Rental part of supplies"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt15, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line15
+    printed: "15"
+    label: "Supplies"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt15
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro15
+    note: "Open point: office supplies are a direct rental expense (Worksheet 5-1 line 2d), but supplies for the unit are shared. The single supplies input is divided by days of use."
+
+  - id: rental.h_amt16
+    printed: "(helper)"
+    label: "Taxes before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_taxes, {const: true}]}]}
+          then: rental.amt16
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_taxes, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro16
+    printed: "(helper)"
+    label: "Rental part of taxes"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt16, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line16
+    printed: "16"
+    label: "Taxes"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt16
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro16
+
+  - id: rental.h_amt17
+    printed: "(helper)"
+    label: "Utilities before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_utilities, {const: true}]}]}
+          then: rental.amt17
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_utilities, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro17
+    printed: "(helper)"
+    label: "Rental part of utilities"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt17, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line17
+    printed: "17"
+    label: "Utilities"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt17
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro17
+
+  - id: rental.h_amt19
+    printed: "(helper)"
+    label: "Other expenses before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_other, {const: true}]}]}
+          then: rental.amt19
+        - guard: {op: test, not: {op: test, all: [{op: test, eq: [rental.reported, {const: true}]}, {op: test, eq: [rental.has_other, {const: true}]}]}}
+          then: rental.h_zero
+  - id: rental.h_pro19
+    printed: "(helper)"
+    label: "Rental part of other expenses"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt19, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line19
+    printed: "19"
+    label: "Other (list)"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.part_home, rental.bought_lease]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt19
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro19
+    note: "The single other-expenses input is divided by days of use. A purchased leasehold, which is amortized over the lease term (Pub. 527), is refused."
+
+  - id: rental.h_dep_raw
+    printed: "(helper)"
+    label: "Depreciation of the property's buildings and improvements (Form 4562 column (g))"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: rprop, field: rprop.dep}
+    note: "Line 18 comes from the Form 4562 instructions. When Form 4562 is required, its line 22 total is lines 17, 19i and 19j, which is the sum of the same per-asset amounts. Other Form 4562 items (bonus, section 179, listed property) are screened out, so the per-asset total is used either way."
+  - id: rental.h_amt18
+    printed: "(helper)"
+    label: "Depreciation before dividing for personal use"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.reported, {const: true}]}
+          then: rental.h_dep_raw
+        - guard: {op: test, eq: [rental.reported, {const: false}]}
+          then: rental.h_zero
+  - id: rental.h_pro18
+    printed: "(helper)"
+    label: "Rental part of depreciation"
+    type: NonNegDollars
+    expr: {op: prorate, amount: rental.h_amt18, part: rental.h_fair_c, whole: rental.h_use_c, places: 4}
+  - id: rental.line18
+    printed: "18"
+    label: "Depreciation expense or depletion"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.depletion, rental.vehicle, rental.part_home]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.personal_any, {const: false}]}
+          then: rental.h_amt18
+        - guard: {op: test, eq: [rental.personal_any, {const: true}]}
+          then: rental.h_pro18
+    note: "Vehicle depreciation (actual expenses; Form 4562 Part V) and depletion are refused."
+
+  - id: rental.line3
+    printed: "3"
+    label: "Rents received"
+    type: NonNegDollars
+    shown_when: rental.reported
+    refuses: [rental.services, rental.held_for_sale, rental.not_for_profit, sche.accrual]
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.reported, {const: true}]}
+          then: rental.rents
+        - guard: {op: test, eq: [rental.reported, {const: false}]}
+          then: rental.h_zero
+
+  - id: rental.h_ws51
+    printed: "(helper)"
+    label: "Used as a home, rented 15 days or more, and rental expenses and depreciation are more than rental income (Pub. 527 Worksheet 5-1 needed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.h_used_home, {const: true}]}
+        - {op: test, gt: [rental.line20, rental.line3]}
+  - id: rental.h_prior_ws51
+    printed: "(helper)"
+    label: "Carryover of unallowed expenses from a prior Worksheet 5-1"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.prior_any, {const: true}]}
+        - {op: test, eq: [rental.prior_ws51, {const: true}]}
+  - id: rental.h_at_risk
+    printed: "(helper)"
+    label: "A loss with amounts not at risk (Form 6198 needed)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [rental.line20, rental.line3]}
+        - {op: test, eq: [rental.not_at_risk, {const: true}]}
+  - id: rental.line21
+    printed: "21"
+    label: "Subtract line 20 from line 3 (rents) and/or 4 (royalties). If result is a (loss), see instructions to find out if you must file Form 6198"
+    type: Dollars
+    shown_when: rental.reported
+    refuses: [rental.h_ws51, rental.h_prior_ws51, rental.h_at_risk]
+    expr: {op: subtract, from: rental.line3, take: rental.line20}
+
+  - id: rental.h_on_8582
+    printed: "(helper)"
+    label: "Form 8582 is completed"
+    type: Bool
+    expr: {op: test, eq: [f8582.required, {const: true}]}
+  - id: rental.prior_loss
+    printed: "IV/V (c)"
+    label: "Prior-year unallowed losses (from Part VII, column (c), of your 2024 Form 8582)"
+    type: NonNegDollars
+    shown_when: rental.h_on_8582
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [rental.prior_any, {const: true}]}
+          then: rental.prior_amt
+        - guard: {op: test, eq: [rental.prior_any, {const: false}]}
+          then: rental.h_zero
+
+  - id: rental.h_neg_allowed
+    printed: "(helper)"
+    label: "Loss allowed for the activity on Form 8582, Part VIII, column (c), as a negative amount"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_zero, take: rental.allowed}
+  - id: rental.h_loss_total
+    printed: "(helper)"
+    label: "Current-year net loss plus prior-year unallowed loss"
+    type: NonNegDollars
+    expr: {op: sum, of: [rental.net_loss, rental.prior_loss]}
+  - id: rental.h_neg_loss
+    printed: "(helper)"
+    label: "Current-year loss plus prior-year unallowed loss, as a negative amount (all allowed)"
+    type: Dollars
+    expr: {op: subtract, from: rental.h_zero, take: rental.h_loss_total}
+  - id: rental.h_line22_shown
+    printed: "(helper)"
+    label: "There is a rental real estate loss to report on line 22"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [rental.reported, {const: true}]}
+        - op: test
+          any:
+            - {op: test, gt: [rental.net_loss, {const: 0}]}
+            - {op: test, gt: [rental.prior_loss, {const: 0}]}
+  - id: rental.line22
+    printed: "22"
+    label: "Deductible rental real estate loss after limitation, if any, on Form 8582 (see instructions)"
+    type: Dollars
+    shown_when: rental.h_line22_shown
+    refuses: [rental.business_incidental, sche.re_pro, sche.grouped]
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f8582.required, {const: true}]}
+              - {op: test, gt: [rental.overall_loss, {const: 0}]}
+          then: rental.h_neg_allowed
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [f8582.required, {const: true}]}
+                - {op: test, gt: [rental.overall_loss, {const: 0}]}
+          then: rental.h_neg_loss
+    note: "Form 8582 limits the loss only when the activity has an overall loss (column (e)). Then line 22 is Part VIII column (c). Otherwise, the activity has an overall gain or Form 8582 is not required (the exception is met or the loss is nonpassive). In that case the line 21 loss is entered, plus any prior-year unallowed loss included this year. The amount is entered as a negative, since it is printed in parentheses."
+```

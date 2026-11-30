@@ -1,0 +1,90 @@
+```yaml
+lines:
+  - key: "box1a"
+    status: MATCH
+    reason: "Box 1a 'Shows total ordinary dividends that are taxable', and Schedule B line 5 says this 'should be shown in box 1a.' The helper takes that total, or zero when the filer had no dividends."
+  - key: "box2a"
+    status: MATCH
+    reason: "Box 2a 'Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT).' The helper takes that total, or zero when the filer had no dividends."
+  - key: "section1202"
+    status: MATCH
+    reason: "Box 2c gain 'may be subject to an exclusion' and is reported with code 'Q' on Form 8949, with an AMT adjustment on Form 6251 line 13. Flagging any box 2c amount above zero correctly triggers a refusal that names those forms."
+  - key: "amt"
+    status: MATCH
+    reason: "Box 13 'Shows exempt-interest dividends subject to the alternative minimum tax... See the Instructions for Form 6251.' Flagging any amount above zero triggers a refusal naming Form 6251."
+  - key: "unsupported"
+    status: MATCH
+    reason: "The flag covers boxes 2e and 2f (section 897 USRPI gain), boxes 9 and 10 ('liquidation distributions'), and box 3 when basis was not reconciled. The text says box 3 amounts reduce basis and 'Any amount received in excess of your basis is taxable to you as capital gain.' Each of these narrows scope through a refusal, read with 'and' binding only the box 3 test."
+  - key: "bad_special"
+    status: UNCLEAR
+    reason: "The individual checks match the text: boxes 2b, 2c and 2d each show 'the portion of the amount in box 2a.' The added check that their sum cannot exceed box 2a assumes the three components never overlap, and the given text does not say they are mutually exclusive."
+  - key: "screen"
+    status: MATCH
+    reason: "This helper is a $0 placeholder that only carries refusals. Each refusal names an excluded case that the text supports: code Q and Form 6251 for box 2c, components that are portions of box 1a or 2a, Form 6251 for box 13, and the section 897, liquidation and return-of-capital cases."
+  - key: "bad_components"
+    status: MATCH
+    reason: "Qualified dividends 'are also included in the ordinary dividend total' (line 3a instructions), and box 5 'Shows the portion of the amount in box 1a.' Either amount exceeding box 1a is therefore inconsistent."
+  - key: "special_total"
+    status: MATCH
+    reason: "This is a plain sum of the box 2b, 2c and 2d amounts, which matches its label. Whether using the sum is valid is addressed under bad_special."
+  - key: "any"
+    status: MATCH
+    reason: "This is a filer screening question with no IRS line counterpart. It reasonably gates whether Form 1099-DIV amounts apply."
+  - key: "has_ordinary"
+    status: MATCH
+    reason: "This is a plain test that box 1a is above zero, as its label states."
+  - key: "has_capital_gain"
+    status: MATCH
+    reason: "This is a plain test that box 2a is above zero, as its label states."
+  - key: "has_return_of_capital"
+    status: MATCH
+    reason: "This is a plain test that box 3 ('Nondividend distributions') is above zero, as its label states."
+  - key: "no"
+    status: MATCH
+    reason: "This is a constant false used when a question is not asked, consistent with its label."
+  - key: "other_boxes"
+    status: MATCH
+    reason: "This input asks whether any Form 1099-DIV shows an amount in boxes 2b, 2c, 2d, 2e, 2f, 3, 9, 10 or 13. All of these boxes appear on the form as printed."
+  - key: "other_boxes_if_dividends"
+    status: MATCH
+    reason: "The question is asked only when the filer owned shares or received a Form 1099-DIV, and is false otherwise, as labeled."
+  - key: "capital_gain_boxes"
+    status: MATCH
+    reason: "Gating on box 2a above zero is consistent with the text, because boxes 2b, 2c, 2d and 2f are each 'the portion of the amount in box 2a.'"
+  - key: "ordinary_boxes"
+    status: MATCH
+    reason: "Gating on box 1a above zero is consistent with the text, because box 2e 'Shows the portion of the amount in box 1a.'"
+  - key: "box2b_if_capital_gain"
+    status: MATCH
+    reason: "Box 2b (unrecaptured section 1250 gain, a portion of box 2a) is entered when its gate holds and is zero otherwise."
+  - key: "box2c_if_capital_gain"
+    status: MATCH
+    reason: "Box 2c (section 1202 gain, a portion of box 2a) is entered when its gate holds and is zero otherwise."
+  - key: "box2d_if_capital_gain"
+    status: MATCH
+    reason: "Box 2d (collectibles 28% gain, a portion of box 2a) is entered when its gate holds and is zero otherwise."
+  - key: "box2f_if_capital_gain"
+    status: MATCH
+    reason: "Box 2f (section 897 capital gain, 'the portion of the amount in box 2a') is entered when its gate holds and is zero otherwise."
+  - key: "box2e_if_ordinary"
+    status: MATCH
+    reason: "Box 2e (section 897 ordinary dividends, 'the portion of the amount in box 1a') is entered when its gate holds and is zero otherwise."
+  - key: "box3_if_dividends"
+    status: MATCH
+    reason: "Box 3 is not tied to box 1a or 2a, so gating it only on the less-common-boxes question is correct."
+  - key: "box9_if_dividends"
+    status: MATCH
+    reason: "Box 9 cash liquidation distributions are entered when the less-common-boxes question is answered yes, and are zero otherwise."
+  - key: "box10_if_dividends"
+    status: MATCH
+    reason: "Box 10 noncash liquidation distributions are entered when the less-common-boxes question is answered yes, and are zero otherwise."
+  - key: "box12_if_dividends"
+    status: MATCH
+    reason: "Box 12 'Shows exempt-interest dividends from a mutual fund or other RIC', and the input note matches the text that the box 13 amount 'is included in box 12.'"
+  - key: "box13_if_dividends"
+    status: MATCH
+    reason: "Box 13 specified private activity bond interest dividends are entered when the less-common-boxes question is answered yes, and are zero otherwise."
+  - key: "basis_reconciled_if_return_of_capital"
+    status: MATCH
+    reason: "The question tracks the box 3 text: 'To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain.' It is asked only when box 3 is above zero."
+```

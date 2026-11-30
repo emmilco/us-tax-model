@@ -1,0 +1,19 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "February column A shows -0- because premiums were only partly paid, the shortfall was never cured by the return due date, and the filer still paid some amount; a truthful answer gives that partial amount instead of zero."
+    source_text: "i8962 p. 16: \"If so, and the premiums for the month are not paid by the due date of your return (not including extensions), enter -0- for the month\"; i1095a p. 2: \"For other months where the monthly premiums were not fully paid, enter a -0- for that month.\""
+    why: "The question says \"zero only if no premiums were paid for that month by that date\". A filer who made a partial payment would therefore enter a nonzero amount. The text requires -0- unless the month's enrollment premiums were paid in full by the return due date."
+    bound: ""
+  - kind: "WIDE"
+    situation: "The policy on this Form 1095-A is shared with another tax family and the filer completes Part IV of Form 8962; a truthful answer gives the full column A amount, but only the allocated portion belongs on line 13(a)."
+    source_text: "i8962 p. 16: \"If you completed Part IV for any Form 1095-A, add the monthly premium amounts allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (e)\""
+    why: "The question asks for \"the amount in column A\" with no allocation step. The help does not list shared-policy allocation among the refusals, so the unallocated premium flows into line 13(a) and line 11(a)."
+    bound: ""
+  - kind: "WRONG_FIGURE"
+    situation: "Form 1095-A shows -0- in February column A, but the filer paid their share of February's premium by the return due date and APTC covered the rest; the filer reports only their out-of-pocket payment."
+    source_text: "i8962 p. 16: \"If the enrollment premiums for the month are paid by the due date of your return (not including extensions), enter the enrollment premiums for the month ... This amount is the total of your enrollment premiums for the month, including the portion paid by APTC.\""
+    why: "The question asks for \"the premiums you paid\", which a filer reads as their own payments. The lines need the full monthly enrollment premium for the policy, including the APTC-paid portion."
+    bound: ""
+```

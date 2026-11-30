@@ -1,0 +1,103 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Restates box 1 ordinary business income (loss) and the loss sign rule."
+  - key: "2"
+    status: MATCH
+    reason: "Restates box 2 net rental real estate income (loss) and the loss sign rule."
+  - key: "3"
+    status: MATCH
+    reason: "Restates box 3 other net rental income (loss) and the loss sign rule."
+  - key: "4a"
+    status: MATCH
+    reason: "Restates box 4a guaranteed payments for services as an input amount."
+  - key: "5"
+    status: MATCH
+    reason: "Restates box 5 interest income as an input amount."
+  - key: "6a"
+    status: MATCH
+    reason: "Restates box 6a ordinary dividends as an input amount."
+  - key: "8"
+    status: MATCH
+    reason: "Restates box 8 net short-term capital gain (loss) and the loss sign rule."
+  - key: "9a"
+    status: MATCH
+    reason: "Restates box 9a net long-term capital gain (loss) and the loss sign rule."
+  - key: "14 A"
+    status: MATCH
+    reason: "Restates box 14 code A net earnings (loss) from self-employment and the loss sign rule."
+  - key: "15 O"
+    status: MATCH
+    reason: "Restates box 15 code O backup withholding as an input amount."
+  - key: "18 A"
+    status: MATCH
+    reason: "Restates box 18 code A tax-exempt interest income as an input amount."
+  - key: "20 Z"
+    status: MATCH
+    reason: "Restates box 20 code Z section 199A information as the QBI or loss from the statement."
+  - key: "6b"
+    status: MATCH
+    reason: "Restates box 6b qualified dividends, with blank as zero."
+  - key: "9b"
+    status: MATCH
+    reason: "Restates box 9b collectibles (28%) gain or loss, with loss negative and blank as zero."
+  - key: "9c"
+    status: MATCH
+    reason: "Restates box 9c unrecaptured section 1250 gain, with blank as zero."
+  - key: "V (a) (k1p.b1_net_income)"
+    status: MATCH
+    reason: "Part V column (a) includes current-year net income from passive trade or business activities; the restatement includes box 1 income only when box 1 is passive."
+  - key: "V (b) (k1p.b1_net_loss)"
+    status: MATCH
+    reason: "Part V column (b) includes current-year net loss from passive trade or business activities; the restatement includes box 1 loss only when box 1 is passive."
+  - key: "IV/V (a)"
+    status: MATCH
+    reason: "Part IV/V column (a) enters current-year net income from the box 2 rental real estate activity."
+  - key: "IV/V (b)"
+    status: MATCH
+    reason: "Part IV/V column (b) enters current-year net loss from the box 2 rental real estate activity."
+  - key: "V (a) (k1p.b3_net_income)"
+    status: MATCH
+    reason: "Part V column (a) includes current-year net income from other rental activities, matching box 3 income."
+  - key: "V (b) (k1p.b3_net_loss)"
+    status: MATCH
+    reason: "Part V column (b) includes current-year net loss from other rental activities, matching box 3 loss."
+  - key: "(e) (k1p.b1_overall_loss)"
+    status: MATCH
+    reason: "Part V column (e) combines income and losses in columns (a) through (c); the restatement subtracts column (a) income from the loss plus prior-year unallowed loss and floors at zero."
+  - key: "(e) (k1p.b2_overall_loss)"
+    status: MATCH
+    reason: "Part IV/V column (e) combines income and losses in columns (a) through (c); the restatement subtracts column (a) income from the box 2 loss plus prior-year unallowed loss and floors at zero."
+  - key: "(e) (k1p.b3_overall_loss)"
+    status: MATCH
+    reason: "Part V column (e) combines income and losses in columns (a) through (c); the restatement subtracts column (a) income from the box 3 loss plus prior-year unallowed loss and floors at zero."
+  - key: "IV (a)"
+    status: MATCH
+    reason: "Part IV column (a) includes current-year net income from rental real estate activities with active participation; the restatement uses the box 2 income only when active participation is true."
+  - key: "IV (b)"
+    status: MATCH
+    reason: "Part IV column (b) includes current-year net loss from rental real estate activities with active participation; the restatement uses the box 2 loss only when active participation is true."
+  - key: "IV (c)"
+    status: MISMATCH
+    reason: "IRS says: \"Don’t enter a prior-year unallowed loss in column (c) of Part IV unless you actively participated in the activity in both the year the loss arose and the current tax year.\" The restatement gates Part IV only on current active participation."
+  - key: "VI (a)"
+    status: MISMATCH
+    reason: "IRS says: \"Complete Part VI only if you entered an amount (other than zero) on Part II, line 9, of Form 8582. Otherwise, skip Part VI...\" The restatement computes Part VI column (a) loss whenever active participation is true."
+  - key: "V (a) (k1p.p5_income)"
+    status: MATCH
+    reason: "Part V column (a) totals current-year net income from passive trade or business, non-active rental real estate, and other rental activities; the restatement adds those income components."
+  - key: "V (b) (k1p.p5_loss)"
+    status: MATCH
+    reason: "Part V column (b) totals current-year net loss from passive trade or business, non-active rental real estate, and other rental activities; the restatement adds those loss components."
+  - key: "V (c)"
+    status: MISMATCH
+    reason: "IRS says: \"If you didn’t actively participate in both years, enter the prior-year unallowed loss in column (c) of Part V.\" The restatement’s Part V prior-loss helper is keyed only to current active participation, so it omits prior-year losses when current active but not active in the year the loss arose."
+  - key: "28 (h)"
+    status: MISMATCH
+    reason: "IRS says box 2 income \"isn’t from a passive activity if you were a real estate professional ... and you materially participated.\" The restatement adds box 2 income (IV/V(a)) to column (h) without that exception."
+  - key: "28 (k)"
+    status: MISMATCH
+    reason: "IRS says box 4b guaranteed payments for capital \"should be reported in column (k) of Schedule E,\" and box 2 income is column (k) if a real estate professional materially participated. The restatement adds only box 1 material-participation income and box 4a."
+  - key: "28 (i)"
+    status: MISMATCH
+    reason: "IRS says if you were a real estate professional and materially participated, report box 2 income (loss) in column (i) or (k) of Schedule E. The restatement uses only box 1 loss and omits box 2 nonpassive loss."

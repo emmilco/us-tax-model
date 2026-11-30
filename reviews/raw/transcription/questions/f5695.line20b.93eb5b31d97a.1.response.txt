@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer installed qualifying windows as part of building their main home and enters their cost, because neither the question nor its help says to leave out construction-related costs."
+    source_text: "f5695 (2025) p.2, line 17e: \"you can only claim the energy efficient home improvement credit for qualifying improvements that were not related to the construction of the home. Do not include expenses related to the construction of your main home, even if the improvements were made after you moved into the home.\""
+    why: "Answering Yes on 17e does not stop the filer from going on. The construction-related windows therefore have to be left out of line 20b, but the question asks for the cost of all qualifying windows and its help only mentions timing for reconstruction. A truthful answer brings in costs that line 20c must not include."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer who installed six qualifying windows reads \"all other exterior windows and skylights\" with nothing to say what they are other than, and enters the cost of all six instead of the two not reported on line 20a."
+    source_text: "i5695 (2025) p.6: \"Line 20a. Enter the QMID and amounts you paid for the four most expensive exterior windows and skylights ... Line 20b. Enter the amount you paid for all other exterior windows and skylights\"; question: \"The cost of all other exterior windows and skylights that meet the Energy Star most efficient certification requirements\""
+    why: "Neither the question nor its help names the four most expensive items reported on line 20a as the ones to leave out. A filer can reasonably read \"all other\" as all windows other than doors or other components. If so, the four windows from line 20a are counted twice when line 20c adds lines 20a and 20b."
+    bound: ""
+```

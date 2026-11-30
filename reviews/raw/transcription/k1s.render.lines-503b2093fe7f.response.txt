@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "28 (k)"
+    status: MATCH
+    reason: "The instructions say to report box 1 income from activities in which you materially participated in column (i) or (k) of Schedule E line 28; nonpositive amounts go to (i), so (k) takes the income. The cases excluded here are refused by name: tests 2, 4 and 7, a real estate professional's box 2, trading, and personal-use dwellings."
+  - key: "28 (i)"
+    status: MATCH
+    reason: "The instructions say to report a nonpassive box 1 loss in column (i) or (k) 'after applying the basis and at-risk limitations on losses.' The restatement uses the loss allowed by stock basis from Form 7203 column (c). At-risk cases, basis carryovers and formerly passive prior-year losses are refused by name."
+  - key: "28 (h)"
+    status: MATCH
+    reason: "The instructions direct passive box 1 income ('If income is reported in box 1, report the income in column (h)'), box 2 passive income and box 3 income to column (h). The restatement sums those three income amounts, each floored at zero, and leaves losses to column (g)."
+```

@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer not filing married filing separately completes Form 8962 Part IV for a Form 1095-A policy shared with another tax family (for example, after a divorce or a marriage, or because a dependent is claimed by someone else), and enters the full December column C amount printed on that Form 1095-A."
+    source_text: "i8962 p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for the column C amount as shown on the form (\"December 2025, column C ... zero if blank\"), and line 23(f) adds that amount unchanged across entries. When Part IV allocation applies, line 23(f) needs only the allocated share, and the help refuses only married filing separately, not other shared-policy allocations."
+    bound: ""

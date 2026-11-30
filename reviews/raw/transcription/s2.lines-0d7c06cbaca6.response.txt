@@ -1,0 +1,29 @@
+```yaml
+lines:
+  - id: s2.line1z
+    printed: "1z"
+    label: "Add lines 1a through 1y"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: s2.line1a
+    refuses: [s2.credit_recapture, s2.other_tax]
+    note: "Line 1z adds lines 1a through 1y. The tool computes only line 1a (Form 8962, line 29), so the line is a copy of line 1a. Lines 1b through 1f (clean vehicle credit repayments and Form 4255 elective-payment recapture and excessive payments) and line 1y (for example recapture of the alternative fuel vehicle refueling property credit) are recaptures or repayments of credits, or other additions to tax. These are screened by s2.credit_recapture and s2.other_tax and are refused rather than entered as zero."
+  - id: s2.line21
+    printed: "21"
+    label: "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [s2.line4, s2.ss_medicare_total, s2.tax_favored_accounts, s2.line11, s2.niit, s2.other_additional_total]
+    refuses: [s2.household_employee, s2.w2_marks, s2.credit_recapture, sd.installment]
+    note: "The tool computes lines 4, 7, 8, 11, 12 and 18. Line 10 is reserved. The remaining lines are refused rather than entered as zero: line 9 (household employment taxes) through s2.household_employee; line 13 (uncollected tax shown in Form W-2 box 12 with codes A, B, M or N) through s2.w2_marks; lines 16 and 19 (recapture of the low-income housing credit and of net EPE) through s2.credit_recapture. Lines 14 and 15 are interest on tax due on installment income and on deferred tax from installment sales. No screening input names them directly, so I chose the existing installment-sale screen sd.installment to cover them. That was a judgement call."
+  - id: s2.other
+    printed: "(helper)"
+    label: "Total other taxes (line 21) is more than zero"
+    type: Bool
+    expr:
+      op: test
+      gt: [s2.line21, {const: 0}]
+    note: "The IRS pages do not define this interface. I read it as whether there are other taxes to carry to Form 1040, line 23, that is, whether line 21 ('your total other taxes') is more than zero. If it is meant to say whether Schedule 2 as a whole is required (line 3 or line 21 more than zero), it would also need line 3."
+```

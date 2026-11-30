@@ -1,0 +1,68 @@
+```yaml
+lines:
+  - id: scope.h_reservist
+    printed: "(helper)"
+    label: "Reserve or National Guard travel expenses (Schedule 1, line 12) claimed by a filer who served"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.reservist_expenses, {const: true}]}
+  - id: scope.h_military_move
+    printed: "(helper)"
+    label: "Armed Forces moving expenses or storage fees (Schedule 1, line 14; Form 3903)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.armed_forces, {const: true}]}
+        - {op: test, eq: [scope.military_move, {const: true}]}
+  - id: scope.h_performer
+    printed: "(helper)"
+    label: "Performing-arts-related expenses or business expenses of fee-basis state or local government officials (Schedule 1, line 12; Form 2106)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.artist_official, {const: true}]}
+        - {op: test, eq: [scope.performer_expenses, {const: true}]}
+  - id: scope.h_rent_personal
+    printed: "(helper)"
+    label: "Rental of personal property (Schedule 1, lines 8l and 24b; not Schedule E)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.rental, {const: true}]}
+        - {op: test, eq: [scope.rent_personal, {const: true}]}
+  - id: scope.schedule1
+    printed: "(helper)"
+    label: "Schedule 1 adjustments to income this tool does not compute (lines 12, 14, 23, 24d, 24e, 24h, 24i)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.h_reservist, {const: true}]}
+        - {op: test, eq: [scope.h_military_move, {const: true}]}
+        - {op: test, eq: [scope.h_performer, {const: true}]}
+        - {op: test, eq: [scope.archer_msa, {const: true}]}
+        - {op: test, eq: [scope.reforestation, {const: true}]}
+        - {op: test, eq: [scope.trade_act_repaid, {const: true}]}
+        - {op: test, eq: [scope.attorney_fees, {const: true}]}
+    note: "The pages do not define this interface. Read as: the return has a Schedule 1 adjustment the screening questions mark as unsupported (reservist travel and performing-artist/fee-basis official expenses, line 12; Armed Forces moving expenses, line 14; Archer MSA deduction, line 23 and Form 8853; reforestation amortization, line 24d; repayment of supplemental unemployment benefits under the Trade Act, line 24e; attorney fees and court costs for discrimination claims or whistleblower awards, lines 24h and 24i). NOL (line 8a) and recoveries (line 8z) are left out because the catalog shows they are computed elsewhere (s1.line8a, rec form)."
+  - id: scope.other_income
+    printed: "(helper)"
+    label: "Income items this tool does not compute (farm, REMIC, personal-property rental, excess deferrals, employer adoption benefits, qualified disaster distributions)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.farm, {const: true}]}
+        - {op: test, eq: [scope.remic, {const: true}]}
+        - {op: test, eq: [scope.h_rent_personal, {const: true}]}
+        - {op: test, eq: [scope.excess_deferral, {const: true}]}
+        - {op: test, eq: [scope.adoption_benefits, {const: true}]}
+        - {op: test, eq: [scope.disaster_distribution, {const: true}]}
+    note: "The pages do not define this interface. Read as: the return has income the screening questions mark as outside scope: farm income (Schedule F), a REMIC residual interest (Schedule E, Part IV), rental of personal property (Schedule 1, lines 8l/24b), excess elective deferrals (Form 1040, line 1h), employer-provided adoption benefits (line 1f, Form 8839), or qualified disaster distributions spread or repaid (Form 8915-F). Rentals, K-1s, household pay, tips, Medicaid waiver payments and contractor wages are left out because the catalog computes them elsewhere."
+```

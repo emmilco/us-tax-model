@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "under24_count"
+    status: MATCH
+    reason: "The IRS says a child born on January 1, 2002, is considered age 24 at the end of 2025, so 'under 24' means born after January 1, 2002. Counting the filer's own confirmed entry on that test matches."
+  - key: "under24"
+    status: MATCH
+    reason: "A count above zero of the filer's own under-24 entry gives the under-24 test the Form 8615 conditions use: under 18, 18, or a full-time student at least 19 but under 24."
+  - key: "under24_if_not_joint"
+    status: MATCH
+    reason: "Form 8615 condition 5 is 'You don't file a joint return in 2025'. Setting the value to false for married filing jointly and passing the under-24 answer through for every other filing status matches."
+  - key: "unearned_2700"
+    status: MATCH
+    reason: "This restates condition 1, 'more than $2,700 of unearned income (such as taxable interest, ordinary dividends, or capital gains)'. The i8615 defines unearned income as all income other than pay for work actually performed, which matches 'income that was not pay for work'."
+  - key: "unearned_2700_if_under24"
+    status: MATCH
+    reason: "This only gates the $2,700 question behind the under-24, not-joint answer and is false otherwise. All of these are conjunctive Form 8615 conditions, so the gating changes nothing."
+  - key: "f8615"
+    status: MATCH
+    reason: "It restates conditions 3 and 4: under 18, or age 18 or a full-time student at least 19 and under 24 whose earned income was not more than half of support, and a parent alive at the end of 2025. Leaving out condition 2 ('required to file a tax return') only widens the refusal, and the refusal names Form 8615."
+  - key: "f8615_if_unearned_2700"
+    status: MATCH
+    reason: "This chains the conjunctive Form 8615 conditions, so it is true only when all of the screened conditions hold."
+  - key: "other_line16"
+    status: UNCLEAR
+    reason: "The line 16 instructions also list 'Tax from Form 4972 (relating to lump-sum distributions)' and 'Triggering event under section 965(i)'. Neither is among the ORed screens here. The IRS text given cannot show whether another screen excludes them."
+  - key: "ready_other_line16"
+    status: MATCH
+    reason: "This is a screen that passes only through its refusal. The refusal names the excluded line 16 additional-tax forms, as allowed for narrowing."
+  - key: "ready"
+    status: MATCH
+    reason: "It is the AND of the four declared screen helpers, which matches its label 'All declared scope screens passed'."
+```

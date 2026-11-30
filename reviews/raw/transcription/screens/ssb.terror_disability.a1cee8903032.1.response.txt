@@ -1,0 +1,6 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer receives Social Security disability benefits for an injury that was caused by a terrorist attack but was not incurred as a direct result of the attack."
+    irs_text: "i1040gi p. 31: “Don’t include in your income any disability payments ... you receive for injuries incurred as a direct result of a terrorist attack directed against the United States (or its allies)...”"
+    why: "The question asks only whether the injury is “from” an attack and omits the IRS’s “direct result” requirement, so a filer could answer YES even though the exclusion does not apply and the tool computes line 2 correctly from line 1."

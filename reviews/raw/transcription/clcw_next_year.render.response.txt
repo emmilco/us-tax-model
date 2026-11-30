@@ -1,0 +1,42 @@
+```yaml
+lines:
+  - key: "1"
+    status: UNCLEAR
+    reason: "IRS line 1 says \"Enter the amount from your ... Form 1040 ... line 15,\" in parentheses if it would be negative. The program instead subtracts f1040 line 14 from line 11b. The pages given never state the wording of Form 1040 line 15, so they cannot confirm that 11b minus 14, without the floor at zero, equals line 15."
+  - key: "2"
+    status: MATCH
+    reason: "\"Enter the loss from your ... Schedule D, line 21, as a positive amount.\" Subtracting the signed line 21 from zero and flooring at zero gives that positive loss."
+  - key: "3"
+    status: MATCH
+    reason: "\"Combine lines 1 and 2. If zero or less, enter -0-.\" The program combines lines 1 and 2 and floors the result at zero."
+  - key: "4"
+    status: MATCH
+    reason: "\"Enter the smaller of line 2 or line 3\" matches the restatement."
+  - key: "5"
+    status: MATCH
+    reason: "\"Enter the loss from your ... Schedule D, line 7, as a positive amount,\" and enter -0- if line 7 is not a loss. Zero minus line 7, floored at zero, gives the same result."
+  - key: "6"
+    status: MATCH
+    reason: "\"Enter any gain from your ... Schedule D, line 15. If a loss, enter -0-.\" Line 15 floored at zero gives this. Showing the line only when line 7 is a loss matches the instruction to skip to line 9 otherwise."
+  - key: "7"
+    status: MATCH
+    reason: "\"Add lines 4 and 6\" matches the restatement."
+  - key: "8"
+    status: MATCH
+    reason: "\"Subtract line 7 from line 5. If zero or less, enter -0-.\" This matches the restatement."
+  - key: "9"
+    status: MATCH
+    reason: "\"Enter the loss from your ... Schedule D, line 15, as a positive amount.\" This is shown only if line 15 is a loss, which matches \"otherwise, skip lines 9 through 13.\""
+  - key: "10"
+    status: MATCH
+    reason: "\"Enter any gain from your ... Schedule D, line 7. If a loss, enter -0-.\" Line 7 floored at zero gives this."
+  - key: "11"
+    status: MATCH
+    reason: "\"Subtract line 5 from line 4. If zero or less, enter -0-.\" This matches the restatement."
+  - key: "12"
+    status: MATCH
+    reason: "\"Add lines 10 and 11\" matches the restatement."
+  - key: "13"
+    status: MATCH
+    reason: "\"Subtract line 12 from line 9. If zero or less, enter -0-.\" This matches the restatement."
+```

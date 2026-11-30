@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer's only foreign tax came through a mutual fund (1099-DIV) or a partnership/S corporation K-1. That filer generated an excess on Form 1116 in an earlier year, such as 2019, still within the 10-year carryforward, and filed only Form 1040 and its schedules for 2024. The filer could read 'paid income tax to a foreign country' as not covering tax withheld by a fund or entity, answer no, and then also answer no to the 2024-forms question."
+    irs_text: "i1116 (2025) p. 19, Line 10: \"You can carry back 1 year and then forward 10 years any foreign tax you paid or accrued to any foreign country or U.S. territory ... on income in a separate category that is more than the limitation.\""
+    why: "The carryforward covers any foreign tax paid or accrued, including tax passed through on a 1099-DIV or K-1. The gate's wording 'paid income tax to a foreign country' can reasonably be read as excluding such indirect payments, and the fallback question about the 2024 return misses carryovers from earlier years when 2024 had no extra forms."
+  - kind: "WIDE"
+    situation: "A filer who once paid foreign tax but never exceeded the limitation, or always used the election to claim the credit without Form 1116, satisfies the gate even though line 10 can have no amount."
+    irs_text: "i1116 (2025) p. 19, Line 10: \"You can't carry over unused foreign taxes paid or accrued in a year to which the election doesn't apply to or from any year for which you made the election.\""
+    why: "The condition asks only whether foreign tax was ever paid, not whether any excess carryover arose, so it triggers the question in situations where the carryover is necessarily zero."
+  - kind: "WIDE"
+    situation: "A filer whose 2024 return included any unrelated form (for example Form 8889 or Form 2441) satisfies the second branch without any foreign tax history."
+    irs_text: "i1116 (2025) p. 19, Line 10: \"Enter the unused foreign taxes in the separate category from another tax year that are eligible to be carried forward to or back to 2025.\""
+    why: "Any non-1040 form on the 2024 return makes the computed condition true even though no foreign tax exists to carry over."
+```

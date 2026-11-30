@@ -1,0 +1,9 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer's box 12 shows more than one code G entry because some 457(b) contributions are USERRA make-up amounts for earlier years (for example 'G 24 1250.00' plus 'G 7000.00'), and the filer must decide which to enter."
+    source_text: "iw2w3 p. 20: \"If any elective deferrals, salary reduction amounts, or nonelective contributions under a section 457(b) plan during the year are make-up amounts under ... (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount.\""
+    why: "The question and help ask for 'the code G amount' as if there is a single entry. One filer may enter only the undated current-year entry and another may add every code G entry, so the gate gets different values. The gate compares the elective part with this amount, and a filer whose elective part includes make-up amounts could trip it when the box 12 total was not entered."
+    bound: ""
+```

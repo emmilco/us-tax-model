@@ -1,0 +1,196 @@
+lines:
+  - key: "18, 19"
+    status: MATCH
+    reason: "Restates the two check boxes for more than one activity for at-risk and passive activity purposes."
+  - key: "(screen) (k1s.disposed)"
+    status: MATCH
+    reason: "Restates the Form 7203 disposition/redemption screen for S corporation stock."
+  - key: "1 (k1s.box1_any)"
+    status: MATCH
+    reason: "Asks whether box 1, ordinary business income or loss, shows an amount."
+  - key: "2 (k1s.box2_any)"
+    status: MATCH
+    reason: "Asks whether box 2, net rental real estate income or loss, shows an amount."
+  - key: "3 (k1s.box3_any)"
+    status: MATCH
+    reason: "Asks whether box 3, other net rental income or loss, shows an amount."
+  - key: "4 (k1s.box4_any)"
+    status: MATCH
+    reason: "Asks whether box 4, interest income, shows an amount."
+  - key: "5a (k1s.box5_any)"
+    status: MATCH
+    reason: "Asks whether box 5a, ordinary dividends, shows an amount."
+  - key: "1 (k1s.box1)"
+    status: MATCH
+    reason: "Copies the amount from box 1, ordinary business income or loss, with losses as negative."
+  - key: "2 (k1s.box2)"
+    status: MATCH
+    reason: "Copies the amount from box 2, net rental real estate income or loss, with losses as negative."
+  - key: "3 (k1s.box3)"
+    status: MATCH
+    reason: "Copies the amount from box 3, other net rental income or loss, with losses as negative."
+  - key: "4 (k1s.box4)"
+    status: MATCH
+    reason: "Copies the amount from box 4, interest income."
+  - key: "5a (k1s.box5a)"
+    status: MATCH
+    reason: "Copies the amount from box 5a, ordinary dividends."
+  - key: "5b"
+    status: MATCH
+    reason: "Copies the amount from box 5b, qualified dividends."
+  - key: "6"
+    status: MATCH
+    reason: "Asks whether box 6, royalties, shows an amount."
+  - key: "7 (k1s.box7_any)"
+    status: MATCH
+    reason: "Asks whether box 7, net short-term capital gain or loss, shows an amount."
+  - key: "8a (k1s.box8_any)"
+    status: MATCH
+    reason: "Screens the long-term capital gain or loss boxes 8a through 8c; the actual box 8a amount is captured separately."
+  - key: "9"
+    status: MATCH
+    reason: "Asks whether box 9, net section 1231 gain or loss, shows an amount."
+  - key: "10"
+    status: MATCH
+    reason: "Asks whether box 10, other income or loss, shows an amount."
+  - key: "11, 12"
+    status: MATCH
+    reason: "Asks whether box 11 or box 12 shows an amount."
+  - key: "7 (k1s.box7)"
+    status: MATCH
+    reason: "Copies the amount from box 7, net short-term capital gain or loss, with losses as negative."
+  - key: "8a (k1s.box8a)"
+    status: MATCH
+    reason: "Copies the amount from box 8a, net long-term capital gain or loss, with losses as negative."
+  - key: "8b"
+    status: MATCH
+    reason: "Copies the amount from box 8b, collectibles (28%) gain or loss, with losses as negative."
+  - key: "8c"
+    status: MATCH
+    reason: "Copies the amount from box 8c, unrecaptured section 1250 gain."
+  - key: "(screen) (k1s.box8_stmt)"
+    status: MATCH
+    reason: "Detects a box 8c STMT or attached statement for the other types of unrecaptured section 1250 gain."
+  - key: "13 O (k1s.box13o_any)"
+    status: MATCH
+    reason: "Asks whether box 13 shows code O, backup withholding."
+  - key: "13"
+    status: MATCH
+    reason: "Asks whether box 13 shows a credit code other than code O."
+  - key: "14"
+    status: MATCH
+    reason: "Asks whether box 14 is checked, indicating Schedule K-3 is attached."
+  - key: "15"
+    status: MATCH
+    reason: "Asks whether box 15, alternative minimum tax items, shows an amount."
+  - key: "16"
+    status: MATCH
+    reason: "Asks whether box 16, items affecting shareholder basis, shows an amount."
+  - key: "17 (k1s.box17_any)"
+    status: MATCH
+    reason: "Asks whether box 17, other information, shows an amount."
+  - key: "13 O (k1s.box13o)"
+    status: MATCH
+    reason: "Copies the box 13 code O backup withholding amount."
+  - key: "16 A (k1s.box16a_any)"
+    status: MATCH
+    reason: "Asks whether box 16 shows code A, tax-exempt interest income."
+  - key: "16 B (k1s.box16b_any)"
+    status: MATCH
+    reason: "Asks whether box 16 shows code B, other tax-exempt income."
+  - key: "16 C (k1s.box16c_any)"
+    status: MATCH
+    reason: "Asks whether box 16 shows code C, nondeductible expenses."
+  - key: "16 D (k1s.box16d_any)"
+    status: MATCH
+    reason: "Asks whether box 16 shows code D, distributions."
+  - key: "16 E, F"
+    status: MATCH
+    reason: "Asks whether box 16 shows code E, repayment of loans from shareholders, or code F, foreign taxes."
+  - key: "16 A (k1s.box16a)"
+    status: MATCH
+    reason: "Copies the box 16 code A tax-exempt interest income amount."
+  - key: "16 B (k1s.box16b)"
+    status: MATCH
+    reason: "Copies the box 16 code B other tax-exempt income amount."
+  - key: "16 C (k1s.box16c)"
+    status: MATCH
+    reason: "Copies the box 16 code C nondeductible expenses amount."
+  - key: "16 D (k1s.box16d)"
+    status: MATCH
+    reason: "Copies the box 16 code D distributions amount."
+  - key: "17 V (k1s.box17v_any)"
+    status: MATCH
+    reason: "Asks whether box 17 shows code V, section 199A information."
+  - key: "17 (k1s.box17_other)"
+    status: MATCH
+    reason: "Asks whether box 17 shows any code other than the supported A, B, V, or AC."
+  - key: "17 V (k1s.qbi_stmt)"
+    status: MATCH
+    reason: "Copies the QBI or loss from the box 17 code V statement, with losses as negative."
+  - key: "17 V (k1s.v_other)"
+    status: MATCH
+    reason: "Asks whether the code V statement shows section 199A dividends or qualified PTP income."
+  - key: "(screen) (k1s.work)"
+    status: MATCH
+    reason: "Asks about work in the corporation’s business, including work by a spouse, for material participation."
+  - key: "(screen) (k1s.hours500)"
+    status: MATCH
+    reason: "Restates the more-than-500-hours material participation test, counting work by the shareholder or spouse."
+  - key: "(screen) (k1s.most_hours)"
+    status: MATCH
+    reason: "Restates the more-than-100-hours and not-less-than-any-other-individual participation test."
+  - key: "(screen) (k1s.past_years)"
+    status: MATCH
+    reason: "Restates the 5-of-10-prior-years and 3-prior-years personal service activity tests."
+  - key: "(screen) (k1s.mp_other)"
+    status: MATCH
+    reason: "Covers the remaining material participation tests, including substantially all participation and the 100/500-hour significant participation test."
+  - key: "(screen) (k1s.active)"
+    status: MATCH
+    reason: "Uses the IRS active participation examples of management decisions such as tenants, rental terms, and repairs."
+  - key: "(screen) (k1s.tenth)"
+    status: MATCH
+    reason: "Restates the requirement that the shareholder’s interest not be less than 10 percent by value for active participation."
+  - key: "(screen) (k1s.prior_any)"
+    status: MATCH
+    reason: "Asks about a prior-year passive activity loss held back on Form 8582."
+  - key: "(screen) (k1s.basis_carry)"
+    status: MATCH
+    reason: "Asks about a loss or deduction carried from an earlier year by the basis limitation."
+  - key: "(screen) (k1s.risk_carry)"
+    status: MATCH
+    reason: "Asks about a loss carried from an earlier year by the at-risk rules."
+  - key: "(c) (k1s.b1_prior)"
+    status: MATCH
+    reason: "Uses the prior-year unallowed box 1 loss from the 2024 Form 8582, Part VII, column (c)."
+  - key: "(c) (k1s.b2_prior)"
+    status: MATCH
+    reason: "Uses the prior-year unallowed box 2 loss from the 2024 Form 8582, Part VII, column (c)."
+  - key: "(c) (k1s.b3_prior)"
+    status: MATCH
+    reason: "Uses the prior-year unallowed box 3 loss from the 2024 Form 8582, Part VII, column (c)."
+  - key: "(screen) (k1s.not_at_risk)"
+    status: MISMATCH
+    reason: "The IRS at-risk rules exclude nonrecourse debt 'except for certain qualified nonrecourse financing' and exclude indebtedness from a related person 'other than a creditor'; the restatement treats any nonrecourse or related-party borrowing as not at risk."
+  - key: "(screen) (k1s.trader)"
+    status: MATCH
+    reason: "Restates the nonpassive activity of trading personal property for the account of the owners."
+  - key: "(screen) (k1s.re_pro)"
+    status: MISMATCH
+    reason: "The IRS requires the more-than-750-hours and more-than-half tests in real property trades or businesses 'in which you materially participated'; the restatement omits that material-participation condition."
+  - key: "(screen) (k1s.dwelling)"
+    status: MATCH
+    reason: "Restates personal use exceeding the greater of 14 days or 10% of fair-rental days."
+  - key: "(screen) (k1s.interest_buy)"
+    status: MATCH
+    reason: "Restates interest on debt-financed acquisition of S corporation stock or capital contribution."
+  - key: "28 (k)"
+    status: MATCH
+    reason: "Reports nonpassive box 1 income in the nonpassive income column when the K-1 is supported."
+  - key: "28 (i)"
+    status: MATCH
+    reason: "Reports the nonpassive box 1 loss allowed by basis in the nonpassive loss column."
+  - key: "28 (h)"
+    status: MATCH
+    reason: "Reports passive income from boxes 1, 2, and 3 in the passive income column."

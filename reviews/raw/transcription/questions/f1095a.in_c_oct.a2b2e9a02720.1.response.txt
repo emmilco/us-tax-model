@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who shares a policy with another tax family, such as a former spouse or a dependent claimed by someone else, completes Part IV, enters the full October column C from that Form 1095-A, and the tool adds it to line 21(f)."
+    source_text: "i8962 (2025) p. 17, Column (f): \"If you completed Part IV for any Form 1095-A, include only the amounts of the monthly APTC allocated to you, if any, using the allocation percentage you entered on Form 8962, lines 30 through 33, column (g)\""
+    why: "The question asks for the raw Form 1095-A column C amount (\"October 2025, column C ... zero if blank\"), and line 21(f) adds those raw amounts with no allocation percentage. The refusals cover only married filing separately and \"unsupported items\", so a shared-policy allocation outside MFS (divorce, or a dependent claimed by another filer) is not clearly refused, and the APTC allocated to the other taxpayer flows into lines 11(f)/21(f) and the reconciliation that follows from them."
+    bound: ""
+```

@@ -1,0 +1,12 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer signed a non-binding order or reservation form and paid a small refundable deposit by September 30, 2025, but only entered into the binding purchase contract after that date; they would truthfully answer Yes."
+    source_text: "i8936 p. 1, What's New: \"a vehicle is “acquired” as of the date a written binding contract is entered into and a payment has been made\""
+    why: "The question asks only for \"the contract signed and a payment made by September 30, 2025\", and the help adds \"a small deposit\", so it drops the requirement that the contract be written and binding. A Yes then covers a vehicle acquired after September 30, 2025, for which \"Taxpayers cannot claim clean vehicle credits\"."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer received more than one clean vehicle in 2025, for example one leased and one bought, or one bought in August and one in November, and cannot tell which one \"the vehicle\" means."
+    source_text: "i8936 p. 1, New Clean Vehicle Credit: \"The credit is equal to the sum of the credit amounts figured for each new clean vehicle you placed in service during your tax year\""
+    why: "The line needs Yes if any vehicle received in 2025 was bought and acquired by September 30, 2025, but \"Did you ... buy the vehicle, not lease it\" can be read as referring to one particular vehicle. A filer thinking of the leased or later-bought one could answer No."
+    bound: ""

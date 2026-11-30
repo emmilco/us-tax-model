@@ -1,0 +1,51 @@
+```yaml
+lines:
+  - key: "1a"
+    status: MATCH
+    reason: "Line 1a says to enter the amount from Part IV, column (a). The restatement carries the Part IV column (a) total of net income."
+  - key: "1b"
+    status: MATCH
+    reason: "Line 1b takes the Part IV column (b) total and prints it in parentheses as a loss. Subtracting the total from zero gives that negative amount."
+  - key: "1c"
+    status: MATCH
+    reason: "Line 1c takes the Part IV column (c) prior-year unallowed losses and prints them in parentheses. Subtracting the total from zero gives that negative amount."
+  - key: "2a"
+    status: MATCH
+    reason: "Line 2a says to enter the amount from Part V, column (a). The restatement carries the Part V column (a) total of net income."
+  - key: "2b"
+    status: MATCH
+    reason: "Line 2b takes the Part V column (b) total and prints it in parentheses. The restatement enters it as a negative amount."
+  - key: "2c"
+    status: MATCH
+    reason: "Line 2c takes the Part V column (c) total and prints it in parentheses. The restatement enters it as a negative amount."
+  - key: "4"
+    status: MATCH
+    reason: "Line 4 says 'Enter the smaller of the loss on line 1d or the loss on line 3', as positive amounts. The restatement uses the smaller of the two losses, gated on both being losses and on the married-filing-separately caution not applying, which follows the Part I routing to Part II."
+  - key: "5"
+    status: MATCH
+    reason: "The form says to enter $150,000, and the instructions say $75,000 for married persons filing separately who lived apart all year. Separate filers who lived together never reach Part II, so the filing-status table matches."
+  - key: "6"
+    status: MATCH
+    reason: "Modified AGI combines the amounts used to figure AGI but leaves out the passive activity loss, taxable social security, the IRA deduction, the deductible part of SE tax and the student loan interest deduction. The restatement leaves out Schedule 1 line 5 rentals (adding royalties back), line 6b, and Schedule 1 lines 15, 20 and 21, and floors the result at zero. That matches within the supported items."
+  - key: "7"
+    status: MATCH
+    reason: "Line 7 subtracts line 6 from line 5. The note on line 6 says to enter -0- on line 9 when line 6 is at least line 5, and the zero floor gives the same result."
+  - key: "8"
+    status: MATCH
+    reason: "Line 8 multiplies line 7 by 50% with a cap of $25,000. The instructions cap it at $12,500 for married filing separately and living apart all year, and the restatement uses the same caps."
+  - key: "9"
+    status: MATCH
+    reason: "Line 9 says 'Enter the smaller of line 4 or line 8'. The prior-year CRD case does not arise because no CRD is entered."
+  - key: "11"
+    status: MATCH
+    reason: "Line 11 says 'Add lines 9 and 10'."
+  - key: "VI (a) total"
+    status: MATCH
+    reason: "Part VI column (a) is 'the overall loss from column (e) of Part IV for each activity', and the total sums those amounts. The restatement sums each rental's Part VI loss, which is its Part IV column (e) overall loss."
+  - key: "VII (a) total"
+    status: MATCH
+    reason: "Part VII column (a) takes Part VI column (d) (column (a) minus column (c)), or Part IV column (e) if Part VI wasn't needed, plus the Part V column (e) losses. Each rental's figure is its column (e) loss less its Part VI special allowance, which is zero for Part V activities, and these are summed."
+  - key: "VII worksheet C"
+    status: MATCH
+    reason: "The Part VII column (c) computation says 'A. Enter as a positive amount Part I, line 3 ... B. Enter Part II, line 9 ... C. Subtract line B from line A'. The restatement subtracts line 9 from the line 3 loss taken as a positive amount."
+```

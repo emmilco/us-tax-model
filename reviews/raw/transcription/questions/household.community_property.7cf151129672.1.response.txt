@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A married filer filing as head of household lived in Texas during 2025, but the spouse lived all year in a non-community-property state (common, since a HOH spouse must have lived apart for the last six months). The filer truthfully answers yes, and household.hoh_cp_married flags them for refusal."
+    source_text: "i1040gi p. 23: \"If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income.\""
+    why: "The text's condition is that you and your spouse lived in a community property state. The question asks only whether \"you\" lived in one, so it brings in married filers whose spouse never lived there."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer lived in Arizona from January to March 2025 while single, then moved to Ohio and married there in November. They truthfully answer yes, and household.hoh_cp_married (married at end of 2025 and the answer is yes) flags them."
+    source_text: "Question: \"Did you live in a community property state ... at any time in 2025?\"; i1040gi p. 23: \"If you and your spouse lived in a community property state...\""
+    why: "Community income arises only while the spouses were married and living in the community property state. 'At any time in 2025' also counts residence there before the marriage. Unlike cp_not_joint, hoh_cp_married has no 'while married' limit."
+    bound: ""
+```

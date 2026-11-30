@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "The worksheet says 'Enter the total amount from box 5 of all your Forms SSA-1099 and RRB-1099.' The restatement enters that total when the filer got such benefits, and none otherwise."
+  - key: "2"
+    status: MATCH
+    reason: "The worksheet says 'Multiply line 1 by 50% (0.50)', which equals the restatement's 1/2. The refusals exclude cases outside the worksheet or outside the tool: the Exception cases (IRA contribution while covered by a plan, repayments more than benefits), the lump-sum election in Pub. 915, and terrorist-attack disability payments (Pub. 3920)."
+  - key: "6"
+    status: MATCH
+    reason: "The worksheet adds 'Schedule 1, lines 11 through 20, and 23 and 25.' The restatement adds lines 11, 13, 15–18, 19a, 20 (the IRA deduction with no one covered, since the covered case is refused) and 25. The omitted lines 12, 14 and 23 are excluded by the named Schedule 1 refusal, whose screen covers reservist, performer/fee-basis, military moving and Archer MSA items."
+  - key: "17"
+    status: MATCH
+    reason: "The worksheet says 'Multiply line 1 by 85% (0.85)'. The restatement does the same and reports it only when the worksheet does not stop at line 7 or line 9, which matches the worksheet's flow."
+  - key: "18"
+    status: MATCH
+    reason: "The worksheet says 'Enter the smaller of line 16 or line 17.' The restatement enters that amount when there are benefits and $0 otherwise, and is gated to entries that reach lines 16–18."
+```

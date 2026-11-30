@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The code Z statement labels the partner's share as 'qualified REIT dividends' rather than 'section 199A dividends', so a filer could truthfully answer NO even though the tool does not compute the amount."
+    irs_text: "i1065sk1 p. 29, Code Z: \"20% of your qualified REIT dividends, also known as section 199A dividends\"; p. 30: \"Section 199A dividends. The amount reported reflects your distributive share of the partnership's net section 199A dividends.\""
+    why: "The IRS treats qualified REIT dividends and section 199A dividends as the same item. The question names only the 'section 199A dividends' label, so a filer whose statement uses the REIT-dividend label may not see that the item is covered."
+  - kind: "UNCLEAR"
+    situation: "A farming partnership's code Z statement shows ordinary QBI, W-2 wages and UBIA for its farm business and nothing about any cooperative."
+    irs_text: "i1065sk1 p. 30: \"If the partnership was a patron of an agricultural or horticultural cooperative (specified cooperative), you must use Form 8995-A\""
+    why: "'anything about a farm or garden (agricultural or horticultural) cooperative' can be read as 'anything about a farm' or about a cooperative. Under the first reading, a filer would answer YES and be refused for ordinary farm QBI that has no cooperative involvement."
+  - kind: "UNCLEAR"
+    situation: "The statement lists section 199A dividends or cooperative lines with zero amounts, or says the partnership was not a patron of a specified cooperative."
+    irs_text: "i1065sk1 p. 30: \"Section 199A(g) deduction from specified cooperatives. The amount reported reflects your distributive share of the partnership's net section 199A(g) deduction.\""
+    why: "'show section 199A dividends' and 'anything about' a cooperative could be read to include a zero entry or a negative statement. A filer reading it that way would answer YES even though nothing outside the tool's computation is present."
+```

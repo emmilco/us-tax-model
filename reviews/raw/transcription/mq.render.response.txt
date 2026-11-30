@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "q4"
+    status: MATCH
+    reason: "Pub. 946 tests 'the total depreciable bases of MACRS property you placed in service during the last 3 months of the tax year'. Summing each business's October–December assets and owned actual-expense vehicles does that for a calendar year. Real property, dispositions, non-MACRS methods and short tax years are screened out by refusals."
+  - key: "total"
+    status: MATCH
+    reason: "This sums the depreciable bases of all 2025 property across every business, matching 'the total depreciable bases of all MACRS property you placed in service during the entire year'. Those bases are reduced for section 179 and personal use and are before any special allowance, as the Pub. 946 Caution requires."
+  - key: "five"
+    status: MATCH
+    reason: "This is a constant 5 used to express the 40% threshold as an exact integer comparison (5 × Q4 > 2 × total is the same as Q4 > 40% of total)."
+  - key: "two"
+    status: MATCH
+    reason: "This is a constant 2 used with the constant 5 to express the 40% threshold exactly."
+  - key: "q4x5"
+    status: MATCH
+    reason: "Five times the fourth-quarter bases is the left side of the exact form of the 'more than 40%' comparison."
+  - key: "totalx2"
+    status: MATCH
+    reason: "Two times all 2025 bases is the right side of the exact form of the 'more than 40%' comparison."
+  - key: "applies"
+    status: MATCH
+    reason: "5 × Q4 > 2 × total is equivalent to Q4 > 0.40 × total, matching 'are more than 40% of' (Pub. 946) and 'exceed 40%' (i4562). The strict inequality agrees with both texts."
+```

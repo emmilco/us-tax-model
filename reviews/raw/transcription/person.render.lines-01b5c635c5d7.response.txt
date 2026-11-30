@@ -1,0 +1,18 @@
+```yaml
+lines:
+  - key: "27"
+    status: MATCH
+    reason: "For an AOC-eligible student, the program enters the smaller of $4,000 or the worksheet result: qualified expenses (tuition, fees and course materials wherever bought) minus lines 2a+2b+2c, floored at zero. This matches 'Adjusted qualified education expenses... Don't enter more than $4,000', and the refusal covers period-by-period netting the program does not handle."
+  - key: "28"
+    status: MATCH
+    reason: "The program subtracts $2,000 from line 27 and enters zero if the result is zero or less, as the form says: 'Subtract $2,000 from line 27. If zero or less, enter -0-'."
+  - key: "29"
+    status: MATCH
+    reason: "The program multiplies line 28 by 25%, as the form says: 'Multiply line 28 by 25% (0.25)'."
+  - key: "30"
+    status: MATCH
+    reason: "If line 28 is zero the program enters line 27; otherwise it enters line 29 plus $2,000. This matches 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29'."
+  - key: "31"
+    status: MATCH
+    reason: "For an eligible student who is not an AOC student, the program enters expenses required to be paid to the institution, less lines 2a+2b+2c, floored at zero. This matches the lifetime learning credit definition of qualified expenses and the worksheet, and the refusals name the cases it does not handle: an ITIN only applied for, and netting across academic periods."
+```

@@ -1,0 +1,10 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer makes a direct trustee-to-trustee transfer from an ongoing SEP IRA or SIMPLE IRA to an HSA in 2025."
+    irs_text: "i8889 (2025) p. 7, Line 10: 'This distribution cannot be made from an ongoing SEP IRA or SIMPLE IRA.'"
+    why: "The question asks about any money moved straight from an IRA, so this filer would answer YES, but the IRS excludes an ongoing SEP/SIMPLE transfer from line 10; the tool's line 13 computation is correct without line 10."
+  - kind: "WIDE"
+    situation: "A filer who already made a lifetime qualified HSA funding distribution makes another direct IRA-to-HSA transfer in a later year."
+    irs_text: "i8889 (2025) p. 7, Line 10: 'You can make only one qualified HSA funding distribution during your lifetime.'"
+    why: "The question's any money wording would make the filer answer YES, but the IRS does not treat a second lifetime transfer as a qualified HSA funding distribution on line 10; line 13 can be computed without line 10."

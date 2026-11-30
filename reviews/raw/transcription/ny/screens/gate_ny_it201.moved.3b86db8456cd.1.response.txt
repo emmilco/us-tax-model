@@ -1,0 +1,18 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: 'A full-year New York State resident who moved into New York State outside New York City on January 1, 2025 and has a 2025 bonus paid in 2026.'
+    irs_text: 'ny_it201i p. 31: "Full-year New York State residents You are subject to the special accrual rules only if you have accrued income for 2025 and • you were a nonresident of New York State on December 31, 2024; or • you will be a New York State nonresident on January 1, 2026."'
+    why: 'The gate is false because there was no move into New York City, but the cited text subjects this full-year New York State resident with accrued income to special accruals.'
+  - kind: "NARROW"
+    situation: 'A New York City part-year resident for 2025 who moved into New York City mid-year and has accrued income.'
+    irs_text: 'ny_it201i p. 31: "Full-year and part-year New York City residents You are subject to the special accrual rules only if you have accrued income for 2025 ... and you were a: ... • New York City part-year resident for tax year 2025."'
+    why: 'The gate only catches a move into New York City at the start of 2025 or out at the start of 2026, so a mid-year move makes it false even though the text applies special accruals to any New York City part-year resident with accrued income.'
+  - kind: "SOURCE"
+    situation: 'The cited text conditions special accruals on accrued income plus specified New York State or New York City residency status at the year boundaries, not merely on moving into or out of New York City at the start of a year.'
+    irs_text: 'ny_it201i p. 31: "You are subject to the special accrual rules only if you have accrued income for 2025 and • you were a nonresident of New York State on December 31, 2024; or • you will be a New York State nonresident on January 1, 2026."'
+    why: 'The gate substitutes a New York City move event for the text’s accrued-income and New York State/New York City residency-status conditions, and it omits New York State residents outside New York City.'
+  - kind: "WIDE"
+    situation: 'A filer who moved into New York City on January 1, 2025 but has no accrued income at all.'
+    irs_text: 'ny_it201i p. 31: "You are subject to the special accrual rules only if you have accrued income for 2025..."'
+    why: 'The gate holds on the move alone, so the tool asks the gated question even though the text gives no special-accrual amount without accrued income.'

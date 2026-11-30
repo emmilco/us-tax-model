@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A caregiver paid on Form 1099-NEC for home care to several unrelated clients, often through an agency or a state program, who would not describe this as 'running a business of my own' but whose regular, profit-seeking work is a separate trade or business of providing home care."
+    irs_text: "i1040gi p. 24, Line 1d: \"If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions ... If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC.\""
+    why: "The IRS test is whether the person has a separate trade or business, which can exist without the person setting up or thinking of a business of their own. A contract caregiver could truthfully answer NO to 'Do you run a business of your own', and the tool would then put Schedule C income on line 1d. Another contract caregiver could answer YES."
+  - kind: "UNCLEAR"
+    situation: "A filer caring for a family member or one client who gets a 1099-NEC may answer YES because the parenthetical says the pay 'belongs on a business schedule, Schedule C', and 1099-NEC pay is commonly reported on Schedule C."
+    irs_text: "i1040gi p. 24, Line 1d: \"If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC.\""
+    why: "The question reads 'Its pay belongs on a business schedule, Schedule C.' A filer could read that note as describing their 1099-NEC pay rather than as a consequence of a YES answer. That filer would answer YES and be refused, even though the tool computes line 1d correctly for someone with no separate home-care business."
+```

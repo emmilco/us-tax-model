@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - key: "1"
+    status: MATCH
+    reason: "Line 1 says \"Enter the total interest you paid in 2025 on qualified student loans ... Don't enter more than $2,500.\" The program takes the smaller of qualified interest and $2,500. It figures qualified interest by removing interest on non-qualified loans and interest paid from tax-free QTP earnings or repayment assistance, which follows the line 21 instructions and Pub. 4681. The refusal follows the Exception for Form 2555, Form 4563 and Puerto Rico income."
+  - key: "8"
+    status: MATCH
+    reason: "If line 4 is more than line 5, the program multiplies line 1 by line 6 divided by $15,000 ($30,000 if married filing jointly), rounded to three places and capped at 1.000. Otherwise it enters zero, as line 6 directs (\"No. Skip lines 6 and 7, enter -0- on line 8\"). Rounding to exactly three places satisfies \"rounded to at least three places.\""
+  - key: "9"
+    status: MATCH
+    reason: "The program subtracts line 8 from line 1, as the worksheet says. The zero floor cannot change the result, because line 8 is never more than line 1 (line 7 is at most 1.000)."
+```

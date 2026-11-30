@@ -1,0 +1,160 @@
+```yaml
+lines:
+  - id: sales.h_basis_reported_box
+    printed: "(helper)"
+    label: "Transaction reported on Part I with box A or box G checked, or on Part II with box D or box J checked (basis reported to the IRS)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+
+  - id: sales.h_detail
+    printed: "(helper)"
+    label: "Transaction is reported on its own row of Form 8949 (not aggregated directly on Schedule D line 1a or 8a)"
+    type: Bool
+    expr:
+      op: test
+      eq: [sales.route, {const: "detail"}]
+
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis. See the Note below and see Column (e) in the separate instructions."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_basis_reported_box, {const: true}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.h_basis_reported_box, {const: false}]}
+          then: sales.correct_basis
+    shown_when: sales.h_detail
+    note: "For box A, D, G or J, column (e) is the basis shown on Form 1099-B or 1099-DA even if it is incorrect, with any correction made in column (g) under code B. For every other box, column (e) is the correct basis. The instructions also apply this to box B, E, H or K when the reported basis is incorrect or no basis was reported, and to box C, F, I or L when there is no report. I assumed that for box A, D, G or J without code B the reported basis equals the correct basis. Column (e) is shown only for entries listed on Form 8949. Aggregated entries are totalled directly on Schedule D."
+
+  - id: sales.h_code_b
+    printed: "(helper)"
+    label: "Code B entered in column (f) (basis shown on Form 1099-B or 1099-DA is incorrect)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "B"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_w
+    printed: "(helper)"
+    label: "Code W entered in column (f) (nondeductible loss from a wash sale)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "W"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+
+  - id: sales.h_code_other
+    printed: "(helper)"
+    label: "An adjustment code other than B or W applies (for example E, D, O, N or L)"
+    type: Bool
+    expr:
+      op: test
+      eq: [sales.code, {const: "other"}]
+
+  - id: sales.h_has_code
+    printed: "(helper)"
+    label: "A code is entered in column (f), so column (g) is completed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_detail, {const: true}]}
+        - {op: test, ne: [sales.code, {const: "none"}]}
+
+  - id: sales.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr:
+      op: param
+      ref: sales.zero
+
+  - id: sales.h_basis_diff
+    printed: "(helper)"
+    label: "Worksheet for Basis Adjustments in Column (g): line 1 (basis shown on Form 1099-B or 1099-DA) minus line 2 (correct basis). Line 4 is positive if line 1 is larger; line 3 is negative if line 2 is larger."
+    type: Dollars
+    expr:
+      op: subtract
+      from: sales.reported_basis
+      take: sales.correct_basis
+
+  - id: sales.h_basis_adj
+    printed: "(helper)"
+    label: "Code B adjustment in column (g): from the Worksheet for Basis Adjustments for box A, D, G or J; -0- for other boxes (correct basis entered in column (e))"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [sales.h_code_b, {const: true}]}
+              - {op: test, eq: [sales.h_basis_reported_box, {const: true}]}
+          then: sales.h_basis_diff
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [sales.h_code_b, {const: true}]}
+                - {op: test, eq: [sales.h_basis_reported_box, {const: true}]}
+          then: sales.h_zero
+
+  - id: sales.h_wash_adj
+    printed: "(helper)"
+    label: "Code W adjustment in column (g): the nondeductible wash sale loss as a positive number"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_code_w, {const: true}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.h_code_w, {const: false}]}
+          then: sales.h_zero
+
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment. If you enter an amount in column (g), enter a code in column (f). If more than one code applies, enter the net adjustment."
+    type: Dollars
+    expr:
+      op: sum
+      of: [sales.h_basis_adj, sales.h_wash_adj]
+    refuses: [sales.h_code_other]
+    shown_when: sales.h_has_code
+    note: "Only codes B and W are computed. With more than one code, column (g) is their net adjustment. Code B gives a nonzero amount only for box A, D, G or J; for box B, E, H or K the correct basis goes in column (e) and the code B adjustment is -0-. Other codes (E, D, O, N, L and so on) cannot be figured from the supplied inputs. Those entries are refused rather than treated as zero. Columns (f) and (g) are left blank when no adjustments apply, so column (g) is shown only when a code is entered for a detailed entry."
+
+  - id: sales.digital
+    printed: "(helper)"
+    label: "Digital asset transaction (reported with box G, H, I, J, K or L)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "H"}]}
+        - {op: test, eq: [sales.box, {const: "I"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+        - {op: test, eq: [sales.box, {const: "K"}]}
+        - {op: test, eq: [sales.box, {const: "L"}]}
+    note: "The IRS pages do not name this interface. I read it as 'this sale is a digital asset transaction', which the text ties to boxes G to L ('Digital asset transactions should not be reported using box C or F ... box G, H, or I ... Box J, K, or L')."
+
+  - id: sales.one
+    printed: "(helper)"
+    label: "One (count of this transaction)"
+    type: Count
+    expr:
+      op: param
+      ref: sales.one
+    note: "The IRS pages do not name this interface. I read it as a per-entry count of one, so other forms can count transactions with sum_over. It is taken from the year parameter sales.one."
+```

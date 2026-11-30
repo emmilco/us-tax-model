@@ -1,0 +1,116 @@
+```yaml
+lines:
+  - id: f5329.h_part1
+    printed: "(helper)"
+    label: "Part I is completed (early distributions includible in income on line 1)"
+    type: Bool
+    expr: {op: test, gt: [f5329.l1, {const: 0}]}
+    note: "Part I says to complete it if you took a taxable early distribution. Chosen reading: the part is shown when line 1 is more than zero."
+  - id: f5329.l1
+    printed: "1"
+    label: "Early distributions includible in income (see instructions). For Roth IRA distributions, see instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_l1}
+    shown_when: f5329.h_part1
+  - id: f5329.l2
+    printed: "2"
+    label: "Early distributions included on line 1 that are not subject to the additional tax (see instructions). Enter the appropriate exception number from the instructions"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.x_other_exc, person.x_capped_sum]}
+    shown_when: f5329.h_part1
+    note: "The catalog does not say how the per-person exception fields combine into line 2. Chosen reading: exceptions without dollar limits (person.x_other_exc) plus the exceptions after their dollar limits (person.x_capped_sum: 05 medical, 09 first home, 19 birth/adoption, 22 domestic abuse, 23 emergency)."
+  - id: f5329.l3
+    printed: "3"
+    label: "Amount subject to additional tax. Subtract line 2 from line 1"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f5329.l1, take: f5329.l2}
+    shown_when: f5329.h_part1
+    note: "The form says only to subtract. A zero floor is applied so the line keeps its NonNegDollars type; line 2 amounts are included on line 1, so the floor should not bind."
+  - id: f5329.h_simple3
+    printed: "(helper)"
+    label: "Part of line 3 from a SIMPLE IRA received within 2 years of first participating (code S)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.x_l1_s, take: person.x_l2_s}
+  - id: f5329.h_simple3c
+    printed: "(helper)"
+    label: "SIMPLE IRA part of line 3, not more than line 3"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5329.h_simple3, f5329.l3]}
+  - id: f5329.h_regular3
+    printed: "(helper)"
+    label: "Part of line 3 subject to the 10% rate"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f5329.l3, take: f5329.h_simple3c}
+  - id: f5329.h_tax10
+    printed: "(helper)"
+    label: "10% (0.10) of the part of line 3 not from a SIMPLE IRA within 2 years"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5329.h_regular3, rate: {param: f5329.early_rate}}
+  - id: f5329.h_tax25
+    printed: "(helper)"
+    label: "25% of the SIMPLE IRA amount on line 3 received within 2 years from the date you first participated"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5329.h_simple3c, rate: {param: f5329.simple_rate}}
+  - id: f5329.l4
+    printed: "4"
+    label: "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 8 (25% instead of 10% for a SIMPLE IRA distribution received within 2 years)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5329.h_tax10, f5329.h_tax25]}
+    shown_when: f5329.h_part1
+    note: "Each of the two products is rounded half-up to the cent before they are added."
+  - id: f5329.h_part7
+    printed: "(helper)"
+    label: "Part VII is completed (excess HSA contributions for 2025)"
+    type: Bool
+    expr: {op: test, gt: [f5329.l47, {const: 0}]}
+    note: "Part VII says to complete it if more was contributed than is allowable. Prior-year excess is outside scope (person.x_other), so the part is shown when line 47 is more than zero."
+  - id: f5329.l47
+    printed: "47"
+    label: "Excess contributions for 2025 (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: person.x_hsa_excess}
+    shown_when: f5329.h_part7
+    note: "The instructions define this as contributions (Form 8889 line 2, unless withdrawn) over the limit (Form 8889 line 12), plus the employer's excess contributions. The published per-person aggregate person.x_hsa_excess is used."
+  - id: f5329.l48
+    printed: "48"
+    label: "Total excess contributions. Add lines 46 and 47"
+    type: NonNegDollars
+    expr: {op: copy, from: f5329.l47}
+    refuses: [person.x_other]
+    shown_when: f5329.h_part7
+    note: "Lines 42-46 (prior-year HSA excess) are outside this slice. person.x_other refuses any prior-year excess, so line 46 is zero and line 48 equals line 47."
+  - id: f5329.h_l49_base
+    printed: "(helper)"
+    label: "Smaller of line 48 or the value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f5329.l48, person.x_hsa_value]}
+  - id: f5329.l49
+    printed: "49"
+    label: "Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2025 (including 2025 contributions made in 2026). Include this amount on Schedule 2 (Form 1040), line 8"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f5329.h_l49_base, rate: {param: f5329.excess_rate}}
+    shown_when: f5329.h_part7
+  - id: f5329.tax
+    printed: "(helper)"
+    label: "Additional taxes from this Form 5329 included on Schedule 2 (Form 1040), line 8 (lines 4 and 49)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5329.l4, f5329.l49]}
+    refuses: [person.x_other]
+    note: "Only Parts I and VII are computed. person.x_other refuses the situations that would put amounts in Parts II-VI, VIII or IX."
+  - id: f5329.must
+    printed: "(helper)"
+    label: "Form 5329 must be filed (not reporting the 10% tax directly on Schedule 2, line 8)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [person.x_must, {const: 0, type: Count}]}
+        - {op: test, gt: [f5329.l48, {const: 0}]}
+    note: "Who Must File: the form is required unless every early distribution is correctly coded 1 and the tax is owed on the full amount; it is also required for excess HSA contributions. person.x_must is read as the count of distributions that require the form."
+  - id: f5329.one
+    printed: "(helper)"
+    label: "One Form 5329 (count)"
+    type: Count
+    expr: {op: param, ref: person.one}
+    note: "The IRS text does not determine this interface. It is read as a constant count of one form, for counting Forms 5329."
+```

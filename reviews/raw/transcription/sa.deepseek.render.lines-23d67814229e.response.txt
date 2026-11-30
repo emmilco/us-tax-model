@@ -1,0 +1,82 @@
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "IRS line 1 says 'Enter the total of your medical and dental expenses after you reduce these expenses by any payments received from insurance or other sources.' The restatement zeroes line 1 based on a 7.5%/premium condition that belongs to the deduction computation, not to line 1 itself."
+  - key: "5a"
+    status: MISMATCH
+    reason: "IRS line 5a allows either state and local income taxes or general sales taxes ('You may include either income taxes or general sales taxes on line 5a, but not both'). The restatement only adds income taxes and has no refusal for the sales-tax election."
+  - key: "5b"
+    status: MATCH
+    reason: "Subtracting the nondeductible part from real estate taxes is consistent with the line 5b instructions not to include foreign taxes, itemized service charges, improvements, refunds, or taxes not assessed before 2026."
+  - key: "5c"
+    status: MATCH
+    reason: "The restatement uses zero when no personal property tax was paid and otherwise the deductible value-only, yearly personal property tax amount, matching line 5c."
+  - key: "8a"
+    status: MISMATCH
+    reason: "IRS line 8a says to enter Form 1098 mortgage interest and points 'unless one or more of the limits on home mortgage interest apply to you.' The restatement unconditionally uses the Form 1098 amount and has no refusal for the mortgage debt/use limits."
+  - key: "11"
+    status: MISMATCH
+    reason: "IRS line 11 says to enter cash/check gifts 'unless a limit on deducting gifts applies to you.' The restatement does not reduce or refuse for charitable income limits even though line 12 does."
+  - key: "2 (sa.line2)"
+    status: MISMATCH
+    reason: "IRS line 2 says 'Enter amount from Form 1040 or 1040-SR, line 11b.' The restatement instead uses adjusted gross income 'but not less than zero.'"
+  - key: "3 (sa.line3)"
+    status: MATCH
+    reason: "IRS line 3 multiplies line 2 by 7.5% (0.075), which is the same as 75/1000."
+  - key: "4"
+    status: MATCH
+    reason: "The restatement subtracts line 3 from line 1 and enters -0- if zero or less, matching line 4."
+  - key: "5d"
+    status: MATCH
+    reason: "IRS line 5d adds lines 5a through 5c, matching the restatement."
+  - key: "5e"
+    status: MISMATCH
+    reason: "The SALT worksheet adds excluded Puerto Rico/Form 2555/Form 4563 income before applying the limitation, but the restatement's helper uses AGI alone and line 5e has no excluded-income refusal."
+  - key: "6"
+    status: MISMATCH
+    reason: "IRS line 6 includes 'income taxes you paid to a foreign country and generation-skipping tax (GST) imposed on certain income distributions.' The restatement enters zero and has no refusal covering GST."
+  - key: "8b"
+    status: MATCH
+    reason: "Line 8b is for home mortgage interest not reported on Form 1098; the restatement enters zero unless the unreported-interest unsupported refusal applies."
+  - key: "8c"
+    status: MATCH
+    reason: "Line 8c is for points not reported on Form 1098; the restatement enters zero unless the unreported interest/points unsupported refusal applies."
+  - key: "13"
+    status: MATCH
+    reason: "Line 13 is the prior-year charitable carryover; the restatement enters zero when there is no carryover and refuses when a carryover or charitable limitation applies."
+  - key: "15"
+    status: MISMATCH
+    reason: "IRS line 15 says 'Only enter the amount from Form 4684, line 18, on line 15.' The restatement always enters zero and does not refuse for casualty or theft losses."
+  - key: "16"
+    status: MISMATCH
+    reason: "IRS line 16 also includes a net qualified disaster loss from Form 4684, line 15, reported next to line 16. The restatement handles only gambling losses and its unsupported refusal does not cover the net qualified disaster loss."
+  - key: "7"
+    status: MATCH
+    reason: "IRS line 7 adds lines 5e and 6, matching the restatement."
+  - key: "8e"
+    status: MATCH
+    reason: "IRS line 8e adds lines 8a through 8c, matching the restatement."
+  - key: "12"
+    status: MATCH
+    reason: "The restatement enters noncash gifts before income limits and refuses when charitable income limits apply, consistent with line 12's supported-case treatment."
+  - key: "14"
+    status: MATCH
+    reason: "IRS line 14 adds lines 11 through 13, matching the restatement."
+  - key: "17"
+    status: MATCH
+    reason: "The restatement adds the category totals for lines 4, 7, 10, 14, 15, and 16, which is how Schedule A line 17 is computed."
+  - key: "2 (sa.dep_line2)"
+    status: MISMATCH
+    reason: "The dependent worksheet defines earned income using Form 1040 line 1z and Schedule 1 lines 3, 6, 8r, 8t, and 8u minus line 15. The helper uses only line 1z, Schedule 1 line 3, and line 8r."
+  - key: "3 (sa.dep_line3)"
+    status: MATCH
+    reason: "The standard-base amounts match the worksheet line 3 amounts for single/MFS, married filing jointly, and head of household."
+  - key: "4a"
+    status: MATCH
+    reason: "IRS line 4a enters the smaller of line 2 or line 3, matching the restatement."
+  - key: "4b"
+    status: MATCH
+    reason: "Adding separate age and blindness amounts at the same per-box rate is equivalent to multiplying the total number of boxes by that rate, as line 4b requires."
+  - key: "4c"
+    status: MATCH
+    reason: "IRS line 4c adds lines 4a and 4b, matching the restatement."

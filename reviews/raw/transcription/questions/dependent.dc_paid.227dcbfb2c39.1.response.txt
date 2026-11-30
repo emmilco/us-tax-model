@@ -1,0 +1,14 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A joint filer works while their spouse is a full-time student or is disabled, and pays for care during the months the spouse was in school or disabled rather than working or looking for work."
+    source_text: "i2441 p. 4, If You or Your Spouse Was a Student or Disabled: \"For each month or part of a month your spouse was a student or was disabled, they are considered to have worked and earned income.\"; p503 p. 6: \"If you or your spouse was a full-time student or disabled, see Rule for student-spouse or spouse not able to care for self\""
+    why: "The question limits expenses to care \"so that you (and your spouse, if filing jointly) could work or look for work\" and counts \"only for the days of work or looking for work.\" A truthful filer would leave out care paid during the spouse's months of school or disability, which the text treats as work-related."
+    bound: ""
+  - kind: "WIDE"
+    situation: "In 2025 the filer paid a former spouse (divorced partway through the year) or a stepchild or foster child under 19 to provide care."
+    source_text: "p503 p. 8, Payments to Relatives or Dependents: \"don't count any amounts you pay to: ... 2. Your child (including stepchild or foster child) who was under age 19 at the end of the year ... 3. A person who was your spouse any time during the year\""
+    why: "The question excludes only payments to \"your spouse\" and \"your child under 19.\" An ordinary filer would include payments to someone who was a spouse earlier in the year, or to a stepchild or foster child under 19, and the text bars both."
+    bound: ""
+```

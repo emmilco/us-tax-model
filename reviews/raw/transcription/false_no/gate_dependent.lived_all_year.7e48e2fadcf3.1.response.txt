@@ -1,0 +1,12 @@
+```yaml
+verdict: "SOUND"
+findings:
+  - kind: "UNCLEAR"
+    pattern: "8"
+    who: "A parent whose child disappeared for a few days or weeks in 2025 and was thought at the time to be a runaway or lost, then came home. Only later, possibly after 2025, did police presume an abduction by a stranger. The child is a non-relative or other household member whose dependency rests on living with the filer all year."
+    why_no: "The gate's help says to answer No only 'for a child who was missing because of a kidnapping'. The filer did not think of the episode as a kidnapping when it happened, or does not know of the later presumption. They also read the help's list of absences (vacation, hospital) as covering a short time away. So they answer Yes to 'live with you for all of 2025'. The gated question's own help ('Answer Yes even if the authorities first presumed the kidnapping after 2025') is never shown to them."
+    line: "dependent.kidnapped_if_part_year"
+    irs_text: "p501 p. 18, Kidnapped child: 'You can treat a child as your qualifying relative even if the child has been kidnapped ... 1. The child is presumed by law enforcement authorities to have been kidnapped by someone who isn't a member of your family or the child's family.'"
+    severity: "low"
+    fix: "Change the gate help to: 'If the child was missing at any time in 2025, even briefly, answer No, including when the police presumed a kidnapping only later or the child has since come home.'"
+```

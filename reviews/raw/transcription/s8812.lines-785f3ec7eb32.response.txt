@@ -1,0 +1,12 @@
+```yaml
+lines:
+  - id: s8812.line22
+    printed: "22"
+    label: "Enter the total of the amounts from Schedule 1 (Form 1040), line 15; Schedule 2 (Form 1040), line 5; Schedule 2 (Form 1040), line 6; and Schedule 2 (Form 1040), line 13"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [s1.line15, s2.line5, s2.line6]
+    shown_when: s8812.show_iib
+    note: "The IRS text adds four amounts: Schedule 1 line 15 and Schedule 2 lines 5, 6 and 13. The supplied catalog has no line for Schedule 2 line 13 (uncollected social security and Medicare or RRTA tax on tips or group-term life insurance). No screening input in the supplied list covers that situation, and the input interface is closed. So this line adds only the three amounts the catalog provides. It is correct only where Schedule 2 line 13 is zero. The project should supply an s2.line13 interface, or a refusal gate for W-2 box 12 codes A, B, M or N, to complete it. Line 22 is printed in Part II-B, which is completed only when the 'Next' instructions after line 20 send the filer to line 21. So it is shown under s8812.show_iib, and its amount is computed either way."
+```

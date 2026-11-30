@@ -1,0 +1,677 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8919
+Title: Form 8919 — Uncollected Social Security and Medicare Tax on Wages, lines 6 to 13, one per person
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "6" (NonNegDollars): Enter the amount from person helper "This person's Form 8919 line 6 (the column (f) wages of the firms listed; zero for a person not paid by such a firm)".
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "7" (NonNegDollars): Enter $176,100 (se.wage_base).
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "8" (NonNegDollars): Add person line wages and person helper "This person's Form 4137 line 10 (unreported tips subject to social security tax)".
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+    refusal: when person.rrta is true, cannot complete Form 8919 with railroad retirement (RRTA) compensation. Form 8919 line 8 adds railroad retirement (RRTA) compensation to the social security wages, and this tool does not take railroad compensation.
+- printed "9" (NonNegDollars): Subtract line 8 from line 7. If zero or less, enter -0-.
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "10" (NonNegDollars): Enter the smaller of line 6 or line 9.
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "11" (NonNegDollars): Multiply line 10 by helper "0.062 (social security tax rate)".
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "12" (NonNegDollars): Multiply line 6 by helper "0.0145 (Medicare tax rate)".
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+- printed "13" (NonNegDollars): Add line 11 and line 12.
+    reported on this line only for an entry where: Form 8919 is prepared for this person (line 6 is more than zero) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- person.f8919_wages "This person's Form 8919 line 6 (the column (f) wages of the firms listed; zero for a person not paid by such a firm)" (on person) (NonNegDollars): Choose — [scope helper "Wages from a firm that treated the worker as an independent contractor (Form 8919) (asked only after a Yes to pay not on a W-2; otherwise no)" = true → helper "Total of column (f) of this person's firms (Form 8919, lines 1 to 5)"] [scope helper "Wages from a firm that treated the worker as an independent contractor (Form 8919) (asked only after a Yes to pay not on a W-2; otherwise no)" = false → line zero]
+- person.f4137_line10 "This person's Form 4137 line 10 (unreported tips subject to social security tax)" (on person) (NonNegDollars): Add f4137.line10 over every confirmed f4137 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line rrta "Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?" (on person) (Bool): Input — Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?
+- f8919.rate_062 "0.062 (social security tax rate)" (Rate): Enter 62/1000 (f8919.rate_062).
+- f8919.rate_0145 "0.0145 (Medicare tax rate)" (Rate): Enter 145/10000 (f8919.rate_0145).
+- scope.contractor_pay_if_pay "Wages from a firm that treated the worker as an independent contractor (Form 8919) (asked only after a Yes to pay not on a W-2; otherwise no)" (on scope) (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?" = true → helper "In 2025, did a firm pay you (or, on a joint return, your spouse) as an independent contractor, when you believe you were its employee, without taking out social security or Medicare tax?"] [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?" = false → helper "Year parameter household.no (false)"]
+- person.f8919_firms "Total of column (f) of this person's firms (Form 8919, lines 1 to 5)" (on person) (NonNegDollars): Add f8919firm.wages over every confirmed f8919firm entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line zero "No excess credit" (on person) (NonNegDollars): Enter $0 (ss.zero).
+- f4137 line 10 "Unreported tips subject to social security tax. Enter the smaller of line 6 or line 9" (on f4137) (NonNegDollars): Enter the smaller of line 6 or line 9.
+    refusal: when person.tips_gov_if_rows is true, cannot complete Form 4137, line 10, tips received as a government employee whose pay was subject only to the 1.45% Medicare tax. The tips received for work as a federal, state or local government employee whose pay was subject only to the 1.45% Medicare tax are taken out of line 6 for the comparison with line 9 on line 10; this tool does not prepare Form 4137 with such tips.
+- scope.pay_no_w2 "In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?" (on scope) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?
+- scope.contractor_pay "In 2025, did a firm pay you (or, on a joint return, your spouse) as an independent contractor, when you believe you were its employee, without taking out social security or Medicare tax?" (on scope) (Bool): Input — In 2025, did a firm pay you (or, on a joint return, your spouse) as an independent contractor, when you believe you were its employee, without taking out social security or Medicare tax?
+- scope.no "Year parameter household.no (false)" (on scope) (Bool): Enter false (household.no).
+- f8919firm line 1(f) "Total wages received with no social security or Medicare tax withholding and not reported on Form W-2" (on f8919firm) (NonNegDollars): Input — Total wages you received from this firm in 2025 with no social security or Medicare tax withholding and not reported on a Form W-2
+- person.tips_gov_if_rows "Unreported tips received as a government employee whose pay was subject only to the 1.45% Medicare tax (asked only of a person with an employer row on Form 4137; otherwise no)" (on person) (Bool): Choose — [helper "This person has tips on Form 4137 (line 2 more than zero)" = true → helper "Did you receive any of these unreported tips for work as a federal, state or local government employee whose pay was subject only to the 1.45% Medicare tax?"] [helper "This person has tips on Form 4137 (line 2 more than zero)" = false → helper "Year parameter household.no (false)"]
+- f4137 line 6 "Unreported tips subject to Medicare tax. Subtract line 5 from line 4" (on f4137) (NonNegDollars): Subtract line 5 from line 4. If zero or less, enter -0-.
+    refusal: when f4137.line5_over is true, cannot complete Form 4137, line 5 more than line 4. The tips under $20 a month that you did not report (line 5) are more than all the tips you did not report (line 4). Check the amounts of tips received and reported for each employer.
+- f4137 line 9 "Subtract line 8 from line 7. If line 8 is more than line 7, enter -0-" (on f4137) (NonNegDollars): Subtract line 8 from line 7. If zero or less, enter -0-.
+- person.f4137_filed "This person has tips on Form 4137 (line 2 more than zero)" (on person) (Bool): helper "This person's Form 4137 line 2 (the column (c) tips of the employers listed; zero for a person with no unreported tips)" > $0 (sales.zero)
+- person.tips_gov "Did you receive any of these unreported tips for work as a federal, state or local government employee whose pay was subject only to the 1.45% Medicare tax?" (on person) (Bool): Input — Did you receive any of these unreported tips for work as a federal, state or local government employee whose pay was subject only to the 1.45% Medicare tax?
+- person.no "Year parameter household.no (false)" (on person) (Bool): Enter false (household.no).
+- f4137.line5_over "Line 5 is more than line 4 (tips under $20 a month that were not reported cannot be more than the unreported tips)" (on f4137) (Bool): line 5 > line 4
+- f4137 line 4 "Subtract line 3 from line 2. Include as income on Form 1040, 1040-SR, or 1040-NR, line 1c" (on f4137) (NonNegDollars): Subtract line 3 from line 2. If zero or less, enter -0-.
+- f4137 line 5 "Cash and charge tips you received but didn’t report to your employer because the total was less than $20 in a calendar month" (on f4137) (NonNegDollars): Enter the amount from person helper "Form 4137 line 5 (asked only of a person with an employer row on Form 4137; otherwise zero)".
+- f4137 line 7 "Maximum amount of wages (including tips) subject to social security tax" (on f4137) (NonNegDollars): Enter $176,100 (se.wage_base).
+- f4137 line 8 "Total social security wages and social security tips (total of your Form(s) W-2, boxes 3 and 7) and railroad retirement (RRTA) compensation (subject to 6.2% rate)" (on f4137) (NonNegDollars): Enter the amount from person line wages.
+    refusal: when person.rrta is true, cannot complete Form 4137 with railroad retirement (RRTA) compensation. Form 4137 line 8 adds railroad retirement (RRTA) compensation to the social security wages, and tips for work covered by the Railroad Retirement Tax Act are not reported on Form 4137; this tool does not take railroad compensation.
+- person.f4137_col_c "This person's Form 4137 line 2 (the column (c) tips of the employers listed; zero for a person with no unreported tips)" (on person) (NonNegDollars): Choose — [scope helper "Tips not reported in full to an employer, or noncash tips (Form 4137 and line 1c) (asked only after a Yes to pay not on a W-2; otherwise no)" = true → helper "Total of column (c) of this person's employer rows (Form 4137, line 1)"] [scope helper "Tips not reported in full to an employer, or noncash tips (Form 4137 and line 1c) (asked only after a Yes to pay not on a W-2; otherwise no)" = false → line zero]
+- f4137 line 2 "Total cash and charge tips you received in 2025. Add the amounts from line 1, column (c)" (on f4137) (NonNegDollars): Enter the amount from person helper "This person's Form 4137 line 2 (the column (c) tips of the employers listed; zero for a person with no unreported tips)".
+- f4137 line 3 "Total cash and charge tips you reported to your employer(s) in 2025. Add the amounts from line 1, column (d)" (on f4137) (NonNegDollars): Enter the amount from person helper "This person's Form 4137 line 3 (the column (d) tips of the employers listed; zero for a person with no unreported tips)".
+- person.f4137_under20_if_rows "Form 4137 line 5 (asked only of a person with an employer row on Form 4137; otherwise zero)" (on person) (NonNegDollars): Choose — [helper "This person has tips on Form 4137 (line 2 more than zero)" = true → helper "Cash and charge tips you received but did not report to your employer because the total was less than $20 in a calendar month"] [helper "This person has tips on Form 4137 (line 2 more than zero)" = false → line zero]
+- scope.tips_unreported_if_pay "Tips not reported in full to an employer, or noncash tips (Form 4137 and line 1c) (asked only after a Yes to pay not on a W-2; otherwise no)" (on scope) (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?" = true → helper "In 2025, did you (or, on a joint return, your spouse) get cash or card tips at a job that were not reported in full to the employer, or tips that were not money, such as tickets or other items of value?"] [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips or strike benefits that are not on a W-2?" = false → helper "Year parameter household.no (false)"]
+- person.f4137_rows_c "Total of column (c) of this person's employer rows (Form 4137, line 1)" (on person) (NonNegDollars): Add f4137row.col_c over every confirmed f4137row entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person.f4137_col_d "This person's Form 4137 line 3 (the column (d) tips of the employers listed; zero for a person with no unreported tips)" (on person) (NonNegDollars): Choose — [scope helper "Tips not reported in full to an employer, or noncash tips (Form 4137 and line 1c) (asked only after a Yes to pay not on a W-2; otherwise no)" = true → helper "Total of column (d) of this person's employer rows (Form 4137, line 1)"] [scope helper "Tips not reported in full to an employer, or noncash tips (Form 4137 and line 1c) (asked only after a Yes to pay not on a W-2; otherwise no)" = false → line zero]
+- person.f4137_under20 "Cash and charge tips you received but did not report to your employer because the total was less than $20 in a calendar month" (on person) (NonNegDollars): Input — Of the cash and charge tips you did not report, how much did you not have to report because the tips at one job came to less than $20 in a calendar month? Zero if none.
+- scope.tips_unreported "In 2025, did you (or, on a joint return, your spouse) get cash or card tips at a job that were not reported in full to the employer, or tips that were not money, such as tickets or other items of value?" (on scope) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) get cash or card tips at a job that were not reported in full to the employer, or tips that were not money, such as tickets or other items of value?
+- f4137row line 1(c) "Total cash and charge tips you received (including unreported tips)" (on f4137row) (NonNegDollars): Input — Total cash and charge tips you received in 2025 while working for this employer, including the tips you reported and the tips you did not report
+- person.f4137_rows_d "Total of column (d) of this person's employer rows (Form 4137, line 1)" (on person) (NonNegDollars): Add f4137row.col_d over every confirmed f4137row entry, within the current person when parent-bound. An unanswered roster is unknown.
+- f4137row line 1(d) "Total cash and charge tips you reported to your employer" (on f4137row) (NonNegDollars): Input — Total cash and charge tips you reported to this employer for 2025
+
+Lines of other forms named above, with the IRS wording of each:
+- person line wages: "Total w2.wages for this person"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8919 (2025; created 2025-10-22 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 2, as laid out =====
+Form   8919                                          Uncollected Social Security and
+                                                        Medicare Tax on Wages
+                                                                                                                                                    OMB No. 1545-0074
+
+
+                                                                                                                                                     2025
+                                                     Attach to Form 1040, 1040-SR, 1040-NR, or 1040-SS.
+Department of the Treasury                                                                                                                           Attachment
+Internal Revenue Service                             Go to www.irs.gov/Form8919 for the latest information.                                          Sequence No. 61
+Name of person who must file this form. If married, complete a separate Form 8919 for each spouse who must file this form.         Social security number
+
+
+Who must file.        You must file Form 8919 if all of the following apply.
+                      • You performed services for a firm.
+                      • You believe your pay from the firm wasn’t for services as an independent contractor.
+                      • The firm didn’t withhold your share of social security and Medicare taxes from your pay.
+                      • One of the reasons listed below under Reason codes applies to you.
+Reason codes. For each firm listed below, enter in column (c) the applicable reason code for filing this form. If none of the reason
+              codes apply to you, but you believe you should have been treated as an employee, enter reason code G and file
+              Form SS-8 on or before the date you file your tax return.
+
+                  A I filed Form SS-8 and received a determination letter stating that I am an employee of this firm.
+
+                  C I received other correspondence from the IRS stating that I am an employee.
+
+                  G I filed Form SS-8 with the IRS and haven’t received a reply.
+
+                  H I received a Form W-2 and a Form 1099-MISC and/or 1099-NEC from this firm for 2025. The amount on Form
+                    1099-MISC and/or 1099-NEC should have been included as wages on Form W-2. (Don’t file Form SS-8 if you
+                    select reason code H.)
+                                                                                                                                         (e) Check      (f) Total wages
+                                                                                                                (d) Date of IRS
+                                                                     (b) Firm’s federal                                                    if Form       received with
+                                                                                              (c) Enter       determination or
+                                                                       identification                                                   1099-MISC      no social security
+                        (a) Name of firm                                                    reason code        correspondence
+                                                                          number                                                           and/or       or Medicare tax
+                                                                                            from above.        (MM/DD/YYYY)
+                                                                     (see instructions)                                                 1099-NEC      withholding and not
+                                                                                                              (see instructions)
+                                                                                                                                       was received. reported on Form W-2
+
+
+   1
+
+   2
+
+   3
+
+   4
+
+  5
+  6      Total wages. Combine lines 1 through 5 in column (f). Enter here and on Form 1040, 1040-SR, or
+         1040-NR, line 1g . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                               6
+  7      Maximum amount of wages subject to social security tax . . . . . . .                                    7           $176,100
+  8      Total social security wages and social security tips (total of boxes 3 and 7 on
+         Form(s) W-2), railroad retirement (RRTA) compensation (subject to the 6.2%
+         rate), and unreported tips subject to social security tax from Form 4137, line
+         10. See instructions . . . . . . . . . . . . . . . . . . .                               8
+  9      Subtract line 8 from line 7. If line 8 is more than line 7, enter -0- here and on line 10 . . . . . .                                  9
+ 10      Wages subject to social security tax. Enter the smaller of line 6 or line 9 . . . . . . . . . .                                       10
+ 11      Multiply line 10 by 0.062 (social security tax rate) . . . . . . . . . . . . . . . . . .                                              11
+ 12      Multiply line 6 by 0.0145 (Medicare tax rate) . . . . . . . . . . . . . . . . . . .                                                   12
+ 13      Add lines 11 and 12. Enter here. Include as tax on your annual tax return (Schedule 2 (Form 1040), line 6,
+         or Form 1040-SS, Part I, line 6c). See the instructions there . . . . . . . . . . . . . . .                                           13
+For Paperwork Reduction Act Notice, see your tax return instructions.                              Cat. No. 37730B                    Form 8919 (2025) Created 10/22/25
+
+
+===== f8919 (2025; created 2025-10-22 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 2 of 2, in reading order =====
+Form 8919 (2025)
+Future Developments
+For the latest information about developments related to Form 8919 and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form8919.
+What’s New
+Increase in wage amount subject to social security tax. On line 7, the maximum amount of wages subject to social security tax has increased from $168,600 to $176,100 for 2025.
+General Instructions
+Purpose of form. Use Form 8919 to figure and report your share of the uncollected social security and Medicare taxes due on your compensation if you were an employee but were treated as an independent contractor by your employer. By filing this form, your social security earnings will be credited to your social security record. See www.irs.gov/ICorEE for more information. Don’t use this form: • For services you performed as an independent contractor. Instead, use Schedule C (Form 1040), Profit or Loss From Business, to report the income. And use Schedule SE (Form 1040), Self-Employment Tax, to figure the tax on net earnings from self-employment. • To figure the social security and Medicare tax owed on tips you didn’t report to your employer, including any allocated tips shown on your Form(s) W-2 that you must report as income. Instead, use Form 4137, Social Security and Medicare Tax on Unreported Tip Income. Firm. For purposes of this form, the term “firm” means any individual, business enterprise, company, nonprofit organization, state, or other entity for which you performed services. This firm may or may not have paid you directly for these services. Form SS-8, Determination of Worker Status for Purposes of Federal Employment Taxes and Income Tax Withholding. File Form SS-8 if you want the IRS to determine whether you are an independent contractor or an employee. See the form instructions for information on completing the form. Also see www.irs.gov/CompleteSS8. If you select reason code G, you must file Form SS-8 on or before the date you file Form 8919. Don’t attach Form SS-8 to your tax return. Form SS-8 must be filed separately. The IRS doesn’t issue a determination letter for cases involving state or local government workers who may be performing services under an agreement entered into pursuant to Section 218 of the Social Security Act, unless the worker or firm provides a written determination issued by the Social Security Administration on whether the position is covered by a Section 218 agreement. The state or local government worker should contact the State Social Security Administrator for assistance. Form 8959, Additional Medicare Tax. A 0.9% Additional Medicare Tax applies to Medicare wages, Railroad Retirement Tax Act compensation, and self-employment income over a threshold amount based on your filing status. Use Form 8959 to figure this tax. See www.irs.gov/ADMTfaqs for more information.
+▲ !
+CAUTION
+Specific Instructions
+Lines 1 through 5. Complete a separate line for each firm. If you worked as an employee for more than five firms in 2025, attach additional Form(s) 8919 with lines 1 through 5 completed. Complete lines 6 through 13 on only one Form 8919. The line 6 amount on that Form 8919 should be the combined totals of all lines 1 through 5 of all your Forms 8919.
+Page 2
+Column (a). Enter the name of the firm for which you worked. If you received a Form 1099-MISC and/or 1099-NEC from the firm, enter the firm’s name exactly as it is entered on Form 1099-MISC and/or 1099-NEC. Column (b). The federal identification number for a firm can be an employer identification number (EIN) or a social security number (SSN) (if the firm is an individual). An EIN is a nine-digit number assigned by the IRS to a business. Enter an EIN like this: XX-XXXXXXX. Enter an SSN like this: XXX-XX-XXXX. If you received a Form 1099-MISC and/or 1099-NEC from the firm, enter the firm’s federal identification number that is entered on Form 1099-MISC and/or 1099-NEC. If you don’t know the firm’s federal identification number, you can use Form W-9, Request for Taxpayer Identification Number and Certification, to request it from the firm. If you are unable to obtain the number, enter “unknown.” Column (c). Enter the reason code for why you are filing this form. Enter only one reason code on each line. If none of the reason codes apply to you, but you believe you should have been treated as an employee, enter reason code G and file Form SS-8 on or before the date you file your tax return. Don’t attach Form SS-8 to your tax return. Form SS-8 must be filed separately. Enter reason code C if you were designated as a “section 530 employee” by the IRS. You are a section 530 employee, for these purposes, if you were determined to be an employee by the IRS, but your employer was granted relief from payment of employment taxes under section 530 of the Revenue Act of 1978. Enter reason code H if you received both a Form W-2 and a Form 1099-MISC and/or 1099-NEC from the firm and the amount on the Form 1099-MISC and/or 1099-NEC should have been included as wages on Form W-2 as an amount you received for services you provided as an employee. If reason code H applies to your situation, don’t file Form SS-8. Examples of amounts that are sometimes erroneously included on Form 1099-MISC and/or 1099-NEC that should be reported as wages on Form W-2 include employee bonuses, awards, travel expense reimbursements not paid under an accountable plan, scholarships, and signing bonuses. Generally, amounts paid by an employer to an employee aren’t reported on Form 1099-MISC and/or 1099-NEC. Form 1099-MISC and/or 1099-NEC is used for reporting nonemployee compensation, rents, royalties, and certain other payments.
+If you enter reason code G, you or the firm that paid you may be contacted for additional information. Use of this reason code isn’t a guarantee that the IRS will agree with your worker status determination. If the IRS doesn’t agree that you are an employee, you may be billed for the additional tax, penalties, and interest resulting from the change to your worker status. Column (d). Complete only if reason code A or C is entered in column (c). Line 6. Also enter this amount on Form 8959, line 3, if you are required to file that form. Line 8. For railroad retirement (RRTA) compensation, don’t include an amount greater than $176,100, which is the amount subject to the 6.2% rate for 2025.
+▲ !
+CAUTION
+
+
+===== f1040sse (2025; created 2025-05-07) page 1 of 2, as laid out =====
+SCHEDULE SE                                                                                                                                OMB No. 1545-0074
+(Form 1040)                                                 Self-Employment Tax
+Department of the Treasury                     Attach to Form 1040, 1040-SR, 1040-SS, or 1040-NR.
+                                                                                                                                            2025
+                                                                                                                                           Attachment
+Internal Revenue Service              Go to www.irs.gov/ScheduleSE for instructions and the latest information.                            Sequence No. 17
+Name of person with self-employment income (as shown on Form 1040, 1040-SR, 1040-SS, or 1040-NR)   Social security number of person
+                                                                                                   with self-employment income
+ Part I        Self-Employment Tax
+Note: If your only income subject to self-employment tax is church employee income, see instructions for how to report your income
+and the definition of church employee income.
+A       If you are a minister, member of a religious order, or Christian Science practitioner and you filed Form 4361, but you had
+        $400 or more of other net earnings from self-employment, check here and continue with Part I . . . . . . . . .
+Skip lines 1a and 1b if you use the farm optional method in Part II. See instructions.
+  1a Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065),
+        box 14, code A . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      1a
+    b If you received social security retirement or disability benefits, enter the amount of Conservation Reserve
+        Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ 1b (              )
+Skip line 2 if you use the nonfarm optional method in Part II. See instructions.
+  2     Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than
+        farming). See instructions for other income to report or if you are a minister or member of a religious order  2
+  3     Combine lines 1a, 1b, and 2 . . . . . . . . . . . . . . . . . . . . . . . . .                                  3
+  4a If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3 .           4a
+        Note: If line 4a is less than $400 due to Conservation Reserve Program payments on line 1b, see instructions.
+    b If you elect one or both of the optional methods, enter the total of lines 15 and 17 here . . . . .             4b
+    c Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If
+        less than $400 and you had church employee income, enter -0- and continue . . . . . . . .                     4c
+  5a Enter your church employee income from Form W-2. See instructions for
+        definition of church employee income . . . . . . . . . . . . .                         5a
+    b Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0- . . . . . . . . . . . . .                     5b
+  6     Add lines 4c and 5b . . . . . . . . . . . . . . . . . . . . . . . . . . .                                      6
+  7     Maximum amount of combined wages and self-employment earnings subject to social security tax or
+        the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025 . . . . . . . . . . .                  7   $176,100
+  8a  Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2)
+      and railroad retirement (tier 1) compensation. If $176,100 or more, skip lines
+      8b through 10, and go to line 11 . . . . . . . . . . . . . . .                         8a
+    b Unreported tips subject to social security tax from Form 4137, line 10 . . .           8b
+    c Wages subject to social security tax from Form 8919, line 10 . . . . . .               8c
+    d Add lines 8a, 8b, and 8c . . . . . . . . . . . . . . . . . . . . . . . . . .                                                    8d
+  9   Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11 . . . .                           9
+ 10   Multiply the smaller of line 6 or line 9 by 12.4% (0.124) . . . . . . . . . . . . . . . .                                       10
+ 11   Multiply line 6 by 2.9% (0.029) . . . . . . . . . . . . . . . . . . . . . . . .                                                 11
+ 12   Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or
+      Form 1040-SS, Part I, line 3 . . . . . . . . . . . . . . . . . . . . . . . .                                                    12
+ 13   Deduction for one-half of self-employment tax.
+      Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040),
+      line 15 . . . . . . . . . . . . . . . . . . . . . . . .                                13
+For Paperwork Reduction Act Notice, see your tax return instructions.                     Cat. No. 11358Z          Schedule SE (Form 1040) 2025 Created 5/7/25
+
+
+===== f1040sse (2025; created 2025-05-07) page 2 of 2, as laid out =====
+Schedule SE (Form 1040) 2025                                                                                                                            Page 2
+    Part II   Optional Methods To Figure Net Earnings (see instructions)
+Farm Optional Method. You may use this method only if (a) your gross farm income1 wasn’t more than
+$10,860, or (b) your net farm profits2 were less than $7,840.
+ 14   Maximum income for optional methods . . . . . . . . . . . . . . . . . . . . .                                               14              $7,240
+ 15   Enter the smaller of: two-thirds (2/3) of gross farm income1 (not less than zero) or $7,240. Also, include
+      this amount on line 4b above . . . . . . . . . . . . . . . . . . . . . . . .                                                15
+Nonfarm Optional Method. You may use this method only if (a) your net nonfarm profits3 were less than $7,840
+and also less than 72.189% of your gross nonfarm income,4 and (b) you had net earnings from self-employment
+of at least $400 in 2 of the prior 3 years. Caution: You may use this method no more than five times.
+ 16     Subtract line 15 from line 14 . . . . . . . . . . . . . . . . . . . . . . . . .                                           16
+ 17     Enter the smaller of: two-thirds (2/3) of gross nonfarm income4 (not less than zero) or the amount on
+        line 16. Also, include this amount on line 4b above . . . . . . . . . . . . . . . . .                                     17
+1                                                                                   3
+  From Sch. F, line 9; and Sch. K-1 (Form 1065), box 14, code B.                      From Sch. C, line 31; and Sch. K-1 (Form 1065), box 14, code A.
+2                                                                                   4
+  From Sch. F, line 34; and Sch. K-1 (Form 1065), box 14, code A—minus the amount     From Sch. C, line 7; and Sch. K-1 (Form 1065), box 14, code C.
+  you would have entered on line 1b had you not used the optional method.
+                                                                                                                               Schedule SE (Form 1040) 2025
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 12 of 35, in reading order =====
+reissued Form W-2 to the SSA. Employers are not prohibited (by the Internal Revenue Code) from charging a fee for the issuance of a duplicate Form W-2.
+Military differential pay. Employers paying their employees while they are on active duty in the U.S. uniformed services should treat these payments as wages. Differential wage payments made to an individual while on active duty for periods scheduled to exceed 30 days are subject to income tax withholding, but are not subject to social security, Medicare, and unemployment taxes. Report differential wage payments in box 1 and any federal income tax withholding in box 2. Differential wage payments made to an individual while on active duty for 30 days or less are subject to income tax withholding, social security, Medicare, and unemployment taxes and are reported in boxes 1, 3, and 5. See Rev. Rul. 2009-11, 2009-18 I.R.B. 896, available at IRS.gov/irb/ 2009-18_IRB#RR-2009-11.
+Moving expenses. Effective for tax years 2018 through 2025, the exclusion for qualified moving expense reimbursements applies only to members of the U.S. Armed Forces on active duty who move pursuant to a military order and incident to a permanent change of station. All other employees have only nonqualified moving expenses and expense reimbursements subject to tax and withholding. Report qualified moving expenses for members of the Armed Forces as follows. • Qualified moving expenses that an employer paid to a third party on behalf of the employee (for example, to a moving company), and services that an employer furnished in kind to an employee, are not reported on Form W-2. • Qualified moving expense reimbursements paid directly to an employee by an employer are reported only in box 12 of Form W-2 with code P. Nonqualified moving expenses and expense reimbursements are reported in boxes 1, 3, and 5 (use box 14 if railroad retirement taxes apply) of Form W-2. These amounts are subject to federal income tax withholding and social security and Medicare taxes (or railroad retirement taxes, if applicable).
+Nonqualified deferred compensation plans. Section 409A provides that all amounts deferred under a nonqualified deferred compensation (NQDC) plan for all tax years are currently includible in gross income to the extent not subject to a substantial risk of forfeiture and not previously included in gross income, unless certain requirements are met. Generally, section 409A is effective with respect to amounts deferred in tax years beginning after December 31, 2004, but deferrals made before that year may be subject to section 409A under some circumstances. It is not necessary to show amounts deferred during the year under an NQDC plan subject to section 409A. If you report section 409A deferrals, show the amount in box 12 using code Y. For more information, see Notice 2008-115, 2008-52 I.R.B. 1367, available at IRS.gov/irb/ 2008-52_IRB#NOT-2008-115. Income included under section 409A from an NQDC plan will be reported in box 1 and in box 12 using code Z.
+This income is also subject to an additional tax of 20% that is reported on Form 1040 or 1040-SR. For more information on amounts includible in gross income and reporting requirements, see Notice 2008-115, available at IRS.gov/irb/2008-52_IRB#NOT-2008-115. For information on correcting failures to comply with section 409A and related reporting, see Notice 2008-113, 2008-51 I.R.B. 1305, available at IRS.gov/irb/ 2008-51_IRB#NOT-2008-113; Notice 2010-6, 2010-3 I.R.B. 275, available at IRS.gov/irb/ 2010-03_IRB#NOT-2010-6; and Notice 2010-80, 2010-51 I.R.B. 853, available at IRS.gov/irb/ 2010-51_IRB#NOT-2010-80. See the Nonqualified Deferred Compensation Reporting Example Chart.
+Qualified equity grants under section 83(i). Report the amount includible in gross income from qualified equity grants under section 83(i)(1)(A) for the calendar year in box 12 using code GG. This amount is wages for box 1 and you must withhold income tax under section 3401(i) at the rate and manner prescribed in section 3402(t). You must withhold at the maximum rate of tax without regard to the employee’s Form W-4. Social security and Medicare taxation of the deferral stock is not affected by these rules. See Notice 2018-97, 2018-52 I.R.B. 1062, available at IRS.gov/irb/ 2018-52_IRB#NOT-2018-97.
+Qualified small employer health reimbursement arrangement. Use box 12, code FF, to report the total amount of permitted benefits under a qualified small employer health reimbursement arrangement (QSEHRA). QSEHRAs allow eligible employers to pay or reimburse medical care expenses of eligible employees after the employees provide proof of coverage. The maximum reimbursement for an eligible employee under a QSEHRA for 2025 is $6,350 ($12,800 if it also provides reimbursements for family members). For more information about QSEHRAs, see Notice 2017-67, 2017-47 I.R.B. 517, available at IRS.gov/irb/ 2017-47_IRB#NOT-2017-67 and Pub. 15-B under Accident and Health Benefits. For information on employer reporting requirements, see Code FF—Permitted benefits under a qualified small employer health reimbursement, later.
+Railroad employers (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). Railroad employers must file Form W-2 to report their employees' wages and income tax withholding in boxes 1 and 2. You must file a separate Form W-3 to transmit the Forms W-2 if you have employees covered under the Federal Insurance Contributions Act (FICA) (social security and Medicare) and the Railroad Retirement Tax Act (RRTA).
+For employees covered by RRTA tax. Check the “CT-1” checkbox on Form W-3, box b, “Kind of Payer,” to transmit Forms W-2 for employees with box 1 wages and box 2 tax withholding. Use Form W-2, box 14, to report total RRTA compensation, Tier 1, Tier 2, Medicare (excluding Additional Medicare Tax), and any Additional Medicare Tax withheld for each employee covered by RRTA tax. Label them “RRTA compensation,” “Tier 1 tax,” “Tier 2 tax,” “Medicare tax,” and “Additional Medicare Tax.”
+12
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 13 of 35, in reading order =====
+Include tips reported by the employee to the employer in “RRTA compensation.” Employers should withhold Tier 1 and Tier 2 RRTA taxes on all money remuneration that stems from the employer–employee relationship, including award payments to employees to compensate for working time lost due to an on-the-job injury and lump-sum payments made to unionized employees upon ratification of collective bargaining agreements. Employee stock options are not “money remuneration” subject to the RRTA. Railroad employers should not withhold Tier 1 and Tier 2 taxes when employees covered by the RRTA exercise stock options. Employers should still withhold federal income tax on taxable compensation from railroad employees exercising their stock options. For employees covered by social security and Medicare. Check the “941” checkbox on Form W-3, box b, “Kind of Payer,” to transmit Forms W-2 with box 1 wages and box 2 tax withholding for employees covered by social security and Medicare. Use Form W-2, boxes 3, 4, 5, 6, and 7, to report each employee’s social security and Medicare wages and taxes, including Additional Medicare Tax. These boxes are not to be used to report railroad retirement compensation and taxes.
+Railroad employers must withhold social security and Medicare taxes from taxable compensation of employees covered by social security and Medicare who are exercising their employee stock options.
+!
+CAUTION
+Repayments. If an employee repays you for wages received in error, do not offset the repayments against current-year wages unless the repayments are for amounts received in error in the current year. Repayments made in the current year, but related to a prior year or years, must be repaid in gross, not net, and require special tax treatment by employees in some cases. You may advise the employee of the total repayments made during the current year and the amount (if any) related to prior years. This information will help the employee account for such repayments on their federal income tax return. If the repayment was for a prior year, you must file Form W-2c with the SSA to correct only social security and Medicare wages and taxes, and furnish a copy to the employee. Do not correct "Wages, tips, other compensation" in box 1, or "Federal income tax withheld" in box 2, on Form W-2c. Also do not correct any Additional Medicare Tax withheld on the repaid wages (reported with Medicare tax withheld in box 6) on Form W-2c. File the “X” return that is appropriate for the return on which the wages or compensation was originally reported (Forms 941-X, 943-X, 944-X, or CT-1X). Correct the social security and Medicare wages and taxes for the period during which the wages or compensation was originally paid. For information on reporting adjustments to Forms 941, 943, 944, or Form CT-1, see section 13 of Pub. 15 (Circular E) or the Instructions for Form CT-1X.
+Tell your employee that the wages paid in error in
+a prior year remain taxable to them for that year.
+TIP
+This is because the employee received and had use of those funds during that year. The employee is not
+entitled to file an amended return (Form 1040-X) to recover the income tax on these wages. For repayments greater than $3,000, the employee may be entitled to a deduction or credit for the repaid wages on their Form 1040 or 1040-SR for the year of repayment. However, the employee is entitled to file an amended return (Form 1040-X) to recover Additional Medicare Tax on these wages, if any. Refer your employee to Repayments in Pub. 525, for additional information.
+Scholarship and fellowship grants. Give a Form W-2 to each recipient of a scholarship or fellowship grant only if you are reporting amounts includible in income under section 117(c) (relating to payments for teaching, research, or other services required as a condition for receiving the qualified scholarship). Also see Pub. 15-A and Pub. 970. These payments are subject to federal income tax withholding. However, their taxability for social security and Medicare taxes (or railroad retirement taxes, if applicable) depends on the nature of the employment and the status of the organization. See Students, scholars, trainees, teachers, etc., in section 15 of Pub. 15 (Circular E).
+SEP arrangements and SIMPLE IRA plans. An employee's salary reduction contributions under a SEP arrangement to a traditional IRA or under a SIMPLE (savings incentive match plan for employees) IRA plan to a SIMPLE IRA are not subject to federal income tax withholding but are subject to social security, Medicare, and railroad retirement taxes. Do not include an employee's contribution in box 1, but do include it in boxes 3 and 5. (Use box 14 if railroad retirement taxes apply.) An employee's total contribution must also be included in box 12 with code D or S. An employer's matching or nonelective contribution to an employee's SIMPLE retirement account is not subject to federal income tax withholding or social security, Medicare, or railroad retirement taxes, and is not to be shown on Form W-2. However, if a SEP arrangement or SIMPLE IRA plan provides for, and an employee elects to designate, a Roth IRA as the IRA to which contributions under the arrangement or plan are made, salary reduction contributions contributed to the account are subject to federal income tax, social security, Medicare, or railroad retirement tax withholding. These contributions are included on Form W-2 in boxes 1, 3, and 5 (or box 14 for railroad retirement taxes) and are reported in box 12 using code F (for a SEP) or code S (for a SIMPLE IRA). Employer matching and nonelective contributions made to a Roth IRA under a SIMPLE IRA plan or SEP arrangement must be reported on Form 1099-R for the year in which the contributions are made to the employee's Roth IRA. Report the total in boxes 1 and 2a of Form 1099-R and complete box 7 as specified in the Instructions for Forms 1099-R and 5498. For additional guidance on SEP arrangements or SIMPLE IRA plans to which salary reduction contributions are made to Roth IRAs, see Q&A K-1 through K-8 of Notice 2024-2, 2024-2 I.R.B. 316, at IRS.gov/irb/2024-02_IRB#NOT-2024-2. For more information on SIMPLE retirement accounts, see Notice 98-4, 1998-1 C.B. 269. You can find Notice
+13
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 20 of 35, in reading order =====
+amounts for other types of plans. See the example for reporting elective deferrals under a section 401(k) plan, later. The amount reported as elective deferrals and designated Roth contributions is only the part of the employee's salary (or other compensation) that they did not receive because of the deferrals or designated Roth contributions. Only elective deferrals and designated Roth contributions should be reported in box 12 for all coded plans; except, when using code G for section 457(b) plans, include both elective and nonelective deferrals. For employees who were 50 years of age or older at any time during the year and made elective deferral and/or designated Roth “catch-up” contributions, report the elective deferrals and the elective deferral “catch-up” contributions as a single sum in box 12 using the appropriate code and the designated Roth contributions and designated Roth “catch-up” contributions as a single sum in box 12 using the appropriate code.
+If any elective deferrals, salary reduction amounts,
+or nonelective contributions under a section
+TIP
+457(b) plan during the year are make-up amounts under the Uniformed Services Employment and Reemployment Rights Act of 1994 (USERRA) for a prior year, you must enter the prior-year contributions separately. Beginning with the earliest year, enter the code, the year, and the amount. For example, elective deferrals of $2,250 for 2023 and $1,250 for 2024 under USERRA under a section 401(k) plan are reported in box 12 as follows.
+D 23 2250.00, D 24 1250.00. A 2025 contribution of $7,000 does not require a year designation; enter it as D 7000.00. Report the code (and year for prior-year USERRA contributions) to the left of the vertical line in boxes 12a through 12d. The following are not elective deferrals and may be reported in box 14, but not in box 12. • Nonelective employer contributions made on behalf of an employee. • After-tax contributions that are not designated Roth contributions, such as voluntary contributions to a pension plan that are deducted from an employee's pay. See the box 12 instructions for Code AA—Designated Roth contributions under a section 401(k) plan, Code BB—Designated Roth contributions under a section 403(b) plan, and Code EE—Designated Roth contributions under a governmental section 457(b) plan for reporting designated Roth contributions. • Required employee contributions. • Employer matching contributions. Code D—Elective deferrals under a section 401(k) cash or deferred arrangement (plan). Also show deferrals under a SIMPLE retirement account that is part of a section 401(k) arrangement.
+Example of reporting excess elective deferrals and designated Roth contributions under a section 401(k) plan. For 2025, Alex (age 45) elected to defer $26,500 under a section 401(k) plan. Alex also made a designated Roth contribution to the plan of $1,000, and made a voluntary (non-Roth) after-tax contribution of $600. In addition, the employer, on Alex's behalf, made a
+qualified nonelective contribution of $2,000 to the plan and a nonelective profit-sharing employer contribution of $3,000. Even though the 2025 limit for elective deferrals and designated Roth contributions is $23,500, Alex's total elective deferral amount of $26,500 is reported in box 12 with code D (D 26500.00). The designated Roth contribution is reported in box 12 with code AA (AA 1000.00). The employer must separately report the actual amounts of $26,500 and $1,000 in box 12 with the appropriate codes. The amount deferred in excess of the limit is not reported in box 1. The return of excess elective deferrals and excess designated Roth contributions, including earnings on both, is reported on Form 1099-R. The $600 voluntary after-tax contribution may be reported in box 14 (this is optional) but not in box 12. The $2,000 qualified nonelective contribution and the $3,000 nonelective profit-sharing employer contribution are not required to be reported on Form W-2, but may be reported in box 14. Check the “Retirement plan” box in box 13. Code E—Elective deferrals under a section 403(b) salary reduction agreement. Code F—Elective deferrals under a section 408(k) (6) salary reduction SEP (this includes elective deferrals made to a Roth SEP IRA). Code G—Elective deferrals and employer contributions (including nonelective deferrals) to any governmental or nongovernmental section 457(b) deferred compensation plan. Do not report either section 457(b) or section 457(f) amounts that are subject to a substantial risk of forfeiture. Code H—Elective deferrals under section 501(c) (18)(D) tax-exempt organization plan. Be sure to include this amount in box 1 as wages. The employee will deduct the amount on their Form 1040 or 1040-SR. Code J—Nontaxable sick pay. Show any sick pay that was paid by a third party and was not includible in income (and not shown in boxes 1, 3, and 5) because the employee contributed to the sick pay plan. Do not include nontaxable disability payments made directly by a state. Code K—20% excise tax on excess golden parachute payments (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). If you made excess golden parachute payments to certain key corporate employees, report the 20% excise tax on these payments. If the excess payments are considered to be wages, report the 20% excise tax withheld as income tax withheld in box 2. Code L—Substantiated employee business expense reimbursements. Use this code only if you reimbursed your employee for employee business expenses using a per diem or mileage allowance and the amount that you reimbursed exceeds the amount treated as substantiated under IRS rules. See Employee business expense reimbursements. Report in box 12 only the amount treated as substantiated (such as the nontaxable part). Include in boxes 1, 3 (up to the social security wage base), and 5 the part of the reimbursement that is more than the amount treated as substantiated. Report the unsubstantiated amounts in box 14 if you are a railroad employer.
+20
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 24 of 126, in reading order =====
+If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t.
+!
+CAUTION
+Line 1b
+Household Employee Wages Not Reported on Form(s) W-2
+Enter the total of your wages received as a household employee that was not reported on Form(s) W-2. An employer isn’t required to provide a Form W-2 to you if they paid you wages of less than $2,800 in 2025. For information on employment taxes for household employees, see Tax Topic 756.
+Line 1c
+Tip Income Not Reported on Line 1a
+Enter the total of your tip income that was not reported on Form 1040, line 1a. This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8. Allocated tips aren’t included as income in box 1. See Pub. 531 for more details. Also, include the value of any noncash tips you received, such as tickets, passes, or other items of value. Although you don’t report these noncash tips to your employer, you must report them on line 1c.
+You may owe social security and Medicare or railroad retirement (RRTA) tax on unreported tips. See the instructions for Schedule 2, line 5.
+!
+CAUTION
+Line 1d
+Medicaid Waiver Payments Not Reported on Form(s) W-2, Box 1
+Enter your taxable Medicaid waiver payments that were not reported on
+Form(s) W-2. Also enter the total of your taxable and nontaxable Medicaid waiver payments that were not reported on Form(s) W-2, or not reported in box 1 of Form(s) W-2, if you choose to include nontaxable payments in earned income for purposes of claiming a credit or other tax benefit. If you and your spouse both received nontaxable Medicaid waiver payments during the year, you and your spouse can make different choices about including payments in earned income. See the instructions for Schedule 1, line 8s.
+If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts. If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC. Also, enter your nontaxable Medicaid waiver payments on Schedule 1, line 8s.
+Your
+nontaxable
+Medicaid
+waiver payments may have
+TIP
+been reported to you Form(s) W-2, box 12, with Code II.
+on
+If you received nontaxable Medicaid waiver payments, and box 1 of your Form(s) W-2 is blank or has zeros, and you are choosing not to include nontaxable payments in earned income for purposes of claiming a credit, do not attach any of these Form(s) W-2 to your return.
+!
+CAUTION
+Line 1e
+Taxable Dependent Care Benefits From Form 2441, Line 26
+Enter the total of your taxable dependent care benefits from Form 2441, line 26. Dependent care benefits should be shown in box 10 of your Form(s) W-2. But first complete Form 2441 to see if you can exclude part or all of the benefits.
+Line 1f
+Employer-Provided Adoption Benefits From Form 8839, Line 31
+Enter the total of your employer-provided adoption benefits from Form 8839, line 31. Employer-provided adoption benefits should be shown in box 12 of your Form(s) W-2 with code T. But see the Instructions for Form 8839 to find out if you can exclude part or all of the benefits. You may also be able to exclude amounts if you adopted a child with special needs and the adoption became final in 2025.
+Line 1g
+Wages From Form 8919, Line 6
+Enter the total of your wages from Form 8919, line 6.
+Line 1h
+Other Earned Income
+If you received scholarship or
+fellowship grants that were not
+TIP
+reported to you on Form W-2, report these amounts on Schedule 1, line 8r. See the instructions for Schedule 1, line 8r.
+The following types of income must be included in the total on line 1h. • Strike or lockout benefits (other than bona fide gifts). • Excess elective deferrals. The amount deferred should be shown in box 12 of your Form W-2, and the “Retirement plan” box in box 13 should be checked. If the total amount you (or your spouse if filing jointly) deferred for 2025 under all plans was more than $23,500 (excluding catch-up contributions, as explained later), include the excess on line 1h. This limit is generally (a) $16,500 if you have only SIMPLE plans, and (b) $26,500 for section 403(b) plans if you qualify for the 15-year rule in Pub. 571. Although designated Roth contributions are subject to this limit, don’t include the excess attributable to such contributions on line 1h. They are already included as income in box 1 of your Form W-2.
+24
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 104 of 126, in reading order =====
+Qualified Tips From More Than One Employer Worksheet — Keep for Your Records
+1
+(a) Name of employer
+(b) Amount of qualified tips
+(c) Qualified tips reported on
+(d) Enter the greater of column (b)
+reported by this employer on
+Form 4137, column 1(c), for this
+or column (c)
+Form W-2, or reported by you to
+employer
+this employer on Form(s) 4070
+A
+B
+C
+D
+E
+2
+Add lines 1A through 1E, column (d), and enter this amount on Schedule 1-A, line 4c
+the fares you earned and tips you received during the year. In order to figure the amount of your qualified tips for 2025, you can use the amount designated as tips by the rideshare company in your earnings statement on the rideshare app or website.
+Example 2. You are a self-employed travel guide who operates as a sole proprietor. In 2025, you received cash tips from customers in connection with guided tours. These tips are voluntarily paid by customers in addition to the stated price of the tour. During 2025, you receive a Form 1099-K from the online booking platform customers use to book the guided tours. The Form 1099-K shows $55,000 of total payments, of which $7,000 is customer tips. The Form 1099-K doesn’t separately identify the tips, but you keep a log of each tour that shows the date, customer, and tip amount. Because you have daily tip logs substantiating the $7,000 tip amount, you can use the $7,000 tip amount to figure your deduction for qualified tips. You enter $7,000 on Schedule 1-A, line 5.
+Only amounts that appear in
+the aggregate on Forms 1099
+TIP
+can be considered qualified tips. Any “cash tips” received by the tour guide in actual cash that don’t appear on Form 1099-K cannot be included in the deduction.
+If you received qualified tips in the course of more than one trade or business, see the instructions for line 5 and the Multiple Trades or Businesses Worksheet.
+Valid SSN for No Tax on Tips. You and/or your spouse who received qualified tips must have a valid social security number to claim the deduction for qualified tips. A valid SSN for purposes of the deduction for qualified tips is one that is valid for employment and that is issued by the Social Security Administration (SSA) before the due date of your 2025 return (including extensions). If you were a U.S. citizen when you received your SSN, the SSN is valid for employment. If “Not Valid for Employment” is printed on your social security card and your immigration status has changed so that you are now a U.S. citizen or permanent resident, ask the SSA for a new social security card without the legend. However, if “Valid for Work Only with DHS Authorization” is printed on your social security card, your SSN is valid only as long as the DHS authorization is valid. Line 4a. See Determining the amount of qualified tips received by an employee for 2025, earlier, for the amount to enter on this line. If you received qualified tips as an employee with respect to employment with more than one employer, enter -0- on line 4a and see the instructions for line 4c. Line 4b. Enter the qualified tips included on Form 4137, line 1, row A, column (c). If you have multiple jobs for which you filed a Form 4137, see the instructions for line 4c and the Qualified Tips From More Than One Employer Worksheet. Line 4c. If you and/or your spouse received qualified tips as employees with respect to employment with more than one employer, complete the Qualified
+Tips From More Than One Employer Worksheet. Line 5. Include the qualified tips you and/or your spouse received in the course of a trade or business, but only to the extent the trade or business in which you received the qualified tips has net income. See Net income limitation, later. If you and/or your spouse received qualified tips in the course of more than one trade or business, complete the Multiple Trades or Businesses Worksheet. If you and/or your spouse received more than three Forms 1099-NEC, 1099-MISC, or 1099-K, then complete as many copies of the worksheet as needed and include the total for all worksheets in column (i) on the row for the business in which you received the Forms 1099.
+Net income limitation. Qualified tips from a trade or business can’t be more than the gross income from the trade or business in which the qualified tips were received minus the total of all deductions allocable to that trade or business, including the deductible part of self-employment tax; the deduction for contributions to self-employed SEP, SIMPLE, and qualified plans; and the self-employed health insurance deduction, but not including the deduction for qualified tips. After you determine the other deductions that apply to the trade or business in which you earned qualified tips, reduce the net profit (Schedule C, line 31; the total of Schedule E, line 28(g) through 28(k); or Schedule F, line 34) by the amount of these deductions. Do not reduce it below zero. The net income limitation applies to each separate trade or business in which you
+104
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== f4137 (2025; created 2025-03-27 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 2, as laid out =====
+Form   4137                                        Social Security and Medicare Tax
+                                                      on Unreported Tip Income
+                                                                                                                                         OMB No. 1545-0074
+
+
+
+                                                                 Attach to your tax return.
+                                                                                                                                          2025
+Department of the Treasury                                                                                                               Attachment
+Internal Revenue Service                           Go to www.irs.gov/Form4137 for the latest information.                                Sequence No. 24
+Name of person who received tips. If married, complete a separate Form 4137 for each spouse with unreported tips.              Social security number
+
+
+  1             (a) Name of employer to whom you were required to                       (b) Employer           (c) Total cash and     (d) Total cash and
+                    but didn’t report all your tips (see instructions)              identification number charge tips you received charge tips you reported
+                                                                                      (see instructions)  (including unreported tips)  to your employer
+                                                                                                                (see instructions)
+
+
+    A
+
+    B
+
+    C
+
+    D
+
+    E
+  2     Total cash and charge tips you received in 2025. Add the amounts from line 1,
+        column (c)     . . . . . . . . . . . . . . . . . . . . . .                      2
+  3     Total cash and charge tips you reported to your employer(s) in 2025. Add the amounts from line 1,
+        column (d) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                                      3
+  4     Subtract line 3 from line 2. Include as income on Form 1040, 1040-SR, or 1040-NR, line 1c. (See
+        Allocated tips in the instructions.) . . . . . . . . . . . . . . . . . . . . . . .                                          4
+  5     Cash and charge tips you received but didn’t report to your employer because the total was less than
+        $20 in a calendar month (see instructions) . . . . . . . . . . . . . . . . . . . .                                          5
+  6     Unreported tips subject to Medicare tax. Subtract line 5 from line 4 . . . . . . . . . . . .                                6
+  7     Maximum amount of wages (including tips) subject to social security tax . .     7          176,100
+  8     Total social security wages and social security tips (total of your Form(s) W-2,
+        boxes 3 and 7) and railroad retirement (RRTA) compensation (subject to 6.2%
+        rate) (see instructions) . . . . . . . . . . . . . . . . . . .                         8
+  9     Subtract line 8 from line 7. If line 8 is more than line 7, enter -0- . . . . . . . . . . . . .                             9
+ 10     Unreported tips subject to social security tax. Enter the smaller of line 6 or line 9. If you received tips
+        as a federal, state, or local government employee, see instructions . . . . . . . . . . . .                                 10
+ 11     Multiply line 10 by 0.062 (social security tax rate) . . . . . . . . . . . . . . . . . .                                    11
+ 12     Multiply line 6 by 0.0145 (Medicare tax rate) . . . . . . . . . . . . . . . . . . .                                         12
+ 13     Add lines 11 and 12. Include as tax on Schedule 2 (Form 1040), line 5, or Form 1040-SS, Part I, line
+        6a. (See instructions there.) . . . . . . . . . . . . . . . . . . . . . . . . .                                             13
+
+General Instructions                                                                   Purpose of form. Use Form 4137 only to figure the social
+                                                                                       security and Medicare tax owed on tips you didn’t report to your
+Future Developments                                                                    employer, including any allocated tips shown on your Form(s)
+For the latest information about developments related to Form                          W-2 that you must report as income. You must also report the
+4137 and its instructions, such as legislation enacted after they                      income on Form 1040, 1040-SR, or 1040-NR, line 1c. By filing
+were published, go to www.irs.gov/Form4137.                                            this form, your social security and Medicare tips will be credited
+                                                                                       to your social security record (used to figure your benefits).
+What’s New                                                                             Don’t use Form 4137 as a substitute Form W-2.
+For 2025, the maximum wages and tips subject to social                                             If you believe you’re an employee and you received
+security tax increases to $176,100. The social security tax rate
+an employee must pay on tips remains at 6.2%.                                          ▲
+                                                                                       !           Form 1099-MISC, Miscellaneous Information, or Form
+                                                                                                   1099-NEC, Nonemployee Compensation, instead of
+                                                                                        CAUTION Form W-2, Wage and Tax Statement, because your
+Reminder                                                                               employer didn’t consider you an employee, don’t use this form
+A 0.9% Additional Medicare Tax applies to Medicare wages,                              to report the social security and Medicare tax on that income.
+Railroad Retirement Tax Act (RRTA) compensation, and self-                             Instead, use Form 8919, Uncollected Social Security and
+employment income over a threshold amount based on your                                Medicare Tax on Wages.
+filing status. Use Form 8959, Additional Medicare Tax, to figure                       Who must file. You must file Form 4137 if you received cash
+this tax. See the Instructions for Form 8959 for more information                      and charge tips of $20 or more in a calendar month and didn’t
+on the Additional Medicare Tax.                                                        report all of those tips to your employer. You must also file Form
+                                                                                       4137 if your Form(s) W-2, box 8, shows allocated tips that you
+                                                                                       must report as income.
+For Paperwork Reduction Act Notice, see your tax return instructions.                             Cat. No. 12626C           Form 4137 (2025) Created 3/27/25
+
+
+===== f4137 (2025; created 2025-03-27 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 2 of 2, in reading order =====
+Form 4137 (2025)
+Allocated tips. You must report all your tips from 2025, including both cash tips and noncash tips, as income on Form 1040, 1040-SR, or 1040-NR. Any tips you reported to your employer in 2025 are included in the wages shown on your Form W-2, box 1. Enter on Form 1040, 1040-SR, or 1040-NR, line 1c, only the tips you received in 2025 and didn’t report to your employer. This should include any allocated tips shown on your Form(s) W-2, box 8, unless you have adequate records to show that your unreported tips are less than the amount in box 8. Although allocated tips are shown on your Form W-2, box 8, they aren’t included in Form W-2, box 1, and no tax is withheld from these tips. Tips you must report to your employer. If you receive $20 or more in cash tips (defined next), you must report 100% of those tips to your employer through a written report. Cash tips include tips paid by cash, check, debit card, and credit card. The written report should include tips your employer paid to you for tips customers paid electronically, tips you received directly from customers, tips you received from other employees, and tips you received under any other tip-sharing arrangement. If, in any month, you worked for two or more employers and received tips while working for each, the $20 rule applies separately to the tips you received while working for each employer and not to the total you received. You must report your tips to your employer by the 10th day of the month following the month you received them. If the 10th day of the month falls on a Saturday, Sunday, or legal holiday, give your employer the report by the next business day. Employees subject to the Railroad Retirement Tax Act. Don’t use Form 4137 to report tips received for work covered by the Railroad Retirement Tax Act. To get railroad retirement credit, you must report these tips to your employer. Payment of tax. Tips you reported to your employer are subject to social security and Medicare tax (or railroad retirement tax), Additional Medicare Tax, and income tax withholding. Your employer collects these taxes from wages (excluding tips) or other funds of yours available to cover them. If your wages weren’t enough to cover these taxes, you may have given your employer the additional amounts needed. Your Form W-2 will include the tips you reported to your employer and the taxes withheld. If there wasn’t enough money to cover the social security and Medicare tax (or railroad retirement tax), your Form W-2, box 12 (codes A and B), will show the uncollected tax due. See the instructions for Schedule 2 (Form 1040), line 13, to see how to report the tax due. If you worked in American Samoa, Guam, or the U.S. Virgin Islands, the amount of uncollected tax due is identified in box 12 on Form W-2AS, W-2GU, or W-2VI with codes A and B. If you worked in Puerto Rico, Form 499R-2/ W-2PR shows the uncollected tax due in the boxes for “Seguro Social no Retenido en Propinas - Uncollected Social Security Tax on Tips” and “Contrib. Medicare no Retenida en Propinas - Uncollected Medicare Tax on Tips.” Unlike the uncollected portion of the regular (1.45%) Medicare tax, the uncollected Additional Medicare Tax isn’t reported on Form W-2, box 12, with code B. Penalty for not reporting tips. If you didn’t report tips to your employer as required, you may be charged a penalty equal to 50% of the social security, Medicare, and Additional Medicare Taxes due on those tips. You can avoid this penalty if you can show (in a statement attached to your return) that your failure to report tips to your employer was due to reasonable cause and not due to willful neglect. Additional information. See Pub. 531, Reporting Tip Income. See Rev. Rul. 2012-18 for guidance on taxes imposed on tips and the difference between tips and service charges. You can find Rev. Rul. 2012-18, 2012-26 I.R.B. 1032, at www.irs.gov/irb/2012-26_IRB#RR-2012-18.
+Page 2
+Specific Instructions
+Line 1. Complete a separate row for each employer. If you had more than five employers in 2025, attach a statement that contains all of the information (and in a similar format) as required on Form 4137, line 1, or complete and attach line 1 of additional Form(s) 4137. Complete lines 2 through 13 on only one Form 4137. The line 2 and line 3 amounts on that Form 4137 should be the combined totals of all your Forms 4137 and attached statements. Include your name, social security number, and calendar year (2025) on the top of any attachment. Column (a). Enter your employer’s name exactly as shown on your Form W-2. Column (b). For each employer’s name you entered in column (a), enter the employer identification number (EIN) or the words “Applied For” exactly as shown on your Form W-2. Columns (c) and (d). Include all cash and charge tips you received. All of the following tips must be included. • Total tips you reported to your employer timely. Tips reported timely are included in gross income of the employee for the month and year in which the report is made. Example. You earn and receive tips during December 2025 and report them to your employer during January 1 through January 12, 2026. (January 10-11, 2026 is a Saturday-Sunday.) You include the tips on your 2026 Form 4137, line 1, columns (c) and (d). • Total tips you reported to your employer late. Tips reported late are included in gross income of the employee for the month and year earned and received. Example. You earn and receive tips during December 2025 and report them to your employer after January 12, 2026. (January 10-11, 2026 is a Saturday-Sunday.) You include the tips on your 2025 Form 4137, line 1, columns (c) and (d). • Tips you didn’t report at all (include any allocated tips (see Allocated tips, earlier) shown on your Form(s) W-2, box 8, unless you can prove that your unreported tips are less than the amount in box 8). Include these tips in column (c). These tips are considered income to you in the month you actually received them. • Tips you received that you weren’t required to report to your employer because they totaled less than $20 during the month. Include these tips in column (c). Line 5. Enter only the tips you weren’t required to report to your employer because the total received was less than $20 in a calendar month. These tips aren’t subject to social security and Medicare tax. Line 6. Enter this amount on Form 8959, line 2, if you’re required to file that form. Line 8. For railroad retirement (RRTA) compensation, don’t include an amount greater than $176,100, which is the amount subject to the 6.2% rate for 2025. Line 10. If line 6 includes tips you received for work you did as a federal, state, or local government employee and your pay was subject only to the 1.45% Medicare tax, subtract the amount of those tips from the line 6 amount only for the purpose of comparing lines 6 and 9. Don’t reduce the actual entry on line 6. Enter “1.45% tips” and the amount you subtracted on the dotted line next to line 10.
+
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+

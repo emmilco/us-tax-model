@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the spouse alone installs qualifying insulation in the spouse's separate main home; the IRS text gives that separate home's line 18a amount, but the gate helper does not say it covers the spouse and the filer can answer no for the filer."
+    irs_text: "i5695 p. 3: 'If both you and your spouse owned and lived apart in separate main homes... If you are filing a joint return, figure your energy efficient home improvement credit as follows. 1. Complete lines 17a through 30 of a separate Form 5695 for each main home.'"
+    why: "The IRS text requires separate Forms 5695 for each spouse's main home and combining line 30, so the spouse's insulation can produce a line 18a amount. The gate's insulation helper is not worded as 'you or your spouse,' so a truthful no can silently drop the spouse's amount."
+  - kind: "WIDE"
+    situation: "Insulation is installed as part of new-home construction, or the installed material provides structural support or a finished surface, so the gate is true but line 18a is zero."
+    irs_text: "i5695 p. 5: 'Line 17e. You cannot claim the credit for expenses related to the construction of a new home ... If you check the Yes box, skip lines 18a through 20d'; 'A component isn't specifically and primarily designed to reduce the heat loss or gain of your home if it provides structural support or a finished surface ...'"
+    why: "The gate only asks whether insulation or air sealing was installed; the cited text denies line 18a for new construction and for nonqualifying structural or finished-surface components. This over-inclusiveness adds questions but does not drop an amount."

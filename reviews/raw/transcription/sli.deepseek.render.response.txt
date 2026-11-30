@@ -1,0 +1,25 @@
+lines:
+  - key: "1"
+    status: MATCH
+    reason: 'The restatement takes the smaller of total qualified student loan interest and $2,500, matching the IRS instruction not to enter more than $2,500, and the Pub. 970 refusal matches the stated exception.'
+  - key: "2"
+    status: MATCH
+    reason: 'The IRS line says to enter the amount from Form 1040 or 1040-SR line 9; the restatement uses f1040 line 9.'
+  - key: "3"
+    status: MISMATCH
+    reason: 'The IRS line says to total "Schedule 1, lines 11 through 20, and 23 and 25"; the restatement omits Schedule 1 line 23 (Archer MSA deduction).'
+  - key: "4"
+    status: MATCH
+    reason: 'The IRS line says "Subtract line 3 from line 2," which is exactly what the restatement does.'
+  - key: "5"
+    status: MISMATCH
+    reason: 'The IRS says the deduction requires "any status except married filing separately" and line 5 lists only $85,000 for single/HOH/QSS and $170,000 for MFJ; assigning MFS $0 is not in the IRS text and does not exclude MFS.'
+  - key: "6"
+    status: MISMATCH
+    reason: 'The IRS line says "No. Skip lines 6 and 7, enter -0- on line 8, and go to line 9"; the restatement subtracts line 5 from line 4 without that condition, so line 6 would be negative when line 4 is not more than line 5.'
+  - key: "8"
+    status: MATCH
+    reason: 'The restatement implements line 8 as line 1 times the line 7 ratio, with the ratio capped at 1.000 and zero when line 4 is not more than line 5, matching the IRS worksheet.'
+  - key: "9"
+    status: MATCH
+    reason: 'The IRS line says to subtract line 8 from line 1; the added zero-or-less floor does not change the value because line 8 is capped at line 1.'

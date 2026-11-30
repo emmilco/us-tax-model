@@ -1,0 +1,34 @@
+lines:
+  - key: "17"
+    status: MATCH
+    reason: "The form says to total box 1 of all Forms 1099-LTC received for the insured with the \"Per diem\" box in box 3 checked. The Filing Requirements chart supports adding the spouse on a joint return (\"you (or your spouse, if filing jointly)\")."
+  - key: "18"
+    status: MATCH
+    reason: "The IRS line is \"the part of the amount on line 17 that is from qualified LTC insurance contracts.\" Payments under non-qualified contracts trigger a refusal, so within supported cases all of line 17 qualifies and entering line 17 is correct."
+  - key: "19"
+    status: MATCH
+    reason: "This follows the form and instructions: per diem or periodic accelerated death benefits, generally box 2 of Form 1099-LTC, \"Include only amounts you received while the insured was a chronically ill individual,\" excluding amounts received while the insured was terminally ill."
+  - key: "20"
+    status: MATCH
+    reason: "The form says \"Add lines 18 and 19.\" Line 19 is gated on whether any payments were made at a set rate, which is the same per diem or periodic condition that line 19 itself requires."
+  - key: "15"
+    status: MATCH
+    reason: "The question matches the form's line 15. Treating a joint-return spouse as \"you\" is consistent with the Filing Requirements chart, which treats \"you (or your spouse, if filing jointly)\" as one recipient."
+  - key: "21"
+    status: MATCH
+    reason: "The form says \"Multiply $420 by the number of days in the LTC period.\" The days input follows the Equal Payment Rate method, which the instructions allow the filer to choose. Multiple rates or contracts trigger a refusal, and a zero result when line 20 is zero does not change line 26."
+  - key: "22"
+    status: MISMATCH
+    reason: "The instructions define qualified LTC services as \"necessary diagnostic, preventive, therapeutic, curing, treating, mitigating, and rehabilitative services, and maintenance or personal care services required to treat a chronically ill individual.\" The restatement drops \"curing\" and \"mitigating\" and the condition \"required to treat a chronically ill individual,\" which can change which costs are entered."
+  - key: "23"
+    status: MATCH
+    reason: "The form says \"Enter the larger of line 21 or line 22.\" Gating line 22 to zero when line 20 is zero does not affect the taxable result."
+  - key: "24"
+    status: MATCH
+    reason: "This matches the instructions: \"reimbursements you received or expect to receive through insurance or otherwise for qualified LTC services provided for the insured for LTC periods in 2025.\" The pre-August 1, 1996 caution case is handled by a refusal."
+  - key: "25"
+    status: MISMATCH
+    reason: "The form says only \"Per diem limitation. Subtract line 24 from line 23\" and gives no zero floor. The restatement adds \"If zero or less, enter -0-,\" which changes line 26 whenever line 24 exceeds line 23."
+  - key: "26"
+    status: MATCH
+    reason: "This matches \"Taxable payments. Subtract line 25 from line 20. If zero or less, enter -0-.\" The refusals properly exclude non-qualified contracts (per the line 17 caution), Multiple Payees (the line 20 note), and more than one LTC period (the line 18 instruction)."

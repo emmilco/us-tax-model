@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer or spouse rents a building to a business they commonly control, such as their own S corporation, partnership or Schedule C business. They only collect rent and are not regularly and continuously involved in the rental, so they truthfully answer NO."
+    irs_text: "i8995 (2025) p. 2: \"The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A.\""
+    why: "This self-rental rule makes the rental a trade or business for QBI no matter how involved the owner is. The question and its help test only profit motive with regular, continuous involvement, or the safe harbor, so a passive self-rental landlord answers NO and the tool treats the rental's QBI as zero."
+  - kind: "WIDE"
+    situation: "The filer's 2024 Form 8995 listed a rental, but in 2025 that rental was sold or is no longer run with continuity and regularity. The help still tells the filer to answer YES."
+    irs_text: "i8995 (2025) p. 1: \"an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you're involved in the activity with continuity and regularity.\""
+    why: "Trade-or-business status depends on the facts of the current year, not on last year's form. The rule \"Yes also if your 2024 Form 8995 or 8995-A listed a rental\" therefore refuses filers whose 2025 rentals are not trade or business rentals and whose line 26 the tool computes correctly."
+  - kind: "UNCLEAR"
+    situation: "The filer uses a property manager who runs the rental day to day, while the filer only approves major decisions. The filer cannot tell whether they personally are \"involved in it regularly and continuously.\""
+    irs_text: "i8995 (2025) p. 1: \"Material participation under section 469 isn't required to qualify for the QBI deduction.\"; \"Rental real estate that doesn't meet the requirements of the safe harbor may still be treated as a trade or business for purposes of the QBI deduction if it's a section 162 trade or business.\""
+    why: "The question asks whether \"you (or ... your spouse) run\" the rental and are personally involved. A filer could read that as requiring personal hands-on work and answer NO, even though work done through agents can still make the rental a section 162 trade or business."
+```

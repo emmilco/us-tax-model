@@ -1,0 +1,588 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: f8995a
+Title: Form 8995-A — Part IV dividend-only computation
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "28" (NonNegDollars): Enter the amount from qbi helper "Amount from qbi.dividends_if_ordinary".
+- printed "30" (NonNegDollars): Enter the amount from line 28.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- qbi.eligible "Amount from qbi.dividends_if_ordinary" (on qbi) (NonNegDollars): Enter the amount from helper "Qualified section 199A dividends (Form 1099-DIV box 5), when ordinary dividends (box 1a) are above zero; zero otherwise".
+    refusal: when qbi.unsupported is true, cannot complete Forms 8995 / 8995-A business or PTP path. Only section 199A dividend income without loss carryovers is supported.
+- qbi.dividends_if_ordinary "Qualified section 199A dividends (Form 1099-DIV box 5), when ordinary dividends (box 1a) are above zero; zero otherwise" (on qbi) (NonNegDollars): Choose — [div helper "Ordinary dividends (box 1a) are above zero" = true → helper "Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements"] [div helper "Ordinary dividends (box 1a) are above zero" = false → helper "Year parameter sales.zero"]
+- qbi.unsupported "Do you have any of these: qualified business income or loss, or PTP income or loss, other than section 199A dividends and the Schedule C businesses entered in this tool; a prior-year REIT or PTP loss carryforward, or losses or deductions suspended in an earlier year by another provision and allowed this year; or are you a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?" (on qbi) (Bool): Input — Do you have any of these: qualified business income or loss, or PTP income or loss, other than section 199A dividends and the Schedule C businesses entered in this tool; a prior-year REIT or PTP loss carryforward, or losses or deductions suspended in an earlier year by another provision and allowed this year; or are you a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?
+- div.has_ordinary "Ordinary dividends (box 1a) are above zero" (on div) (Bool): sb helper "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" > $0
+- qbi.dividends "Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements" (on qbi) (NonNegDollars): Input — Qualified section 199A dividends from Form 1099-DIV box 5 after confirming holding-period and related-payment requirements
+- qbi.zero "Year parameter sales.zero" (on qbi) (NonNegDollars): Enter $0 (sales.zero).
+- sb.ordinary_dividends_if_dividends "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" (on sb) (NonNegDollars): Choose — [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = true → helper "Total ordinary dividends, Form 1099-DIV box 1a"] [div helper "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:" = false → helper "Year parameter sales.zero"]
+- div.any "In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form" (on div) (Bool): Input — In 2025, did you (or your spouse) receive any dividends or other distributions from a company or a fund, with or without a Form 1099-DIV? Count amounts that were reinvested, credited to an account or paid in shares or other property. Answer Yes if any of these applies:
+
+    - a Form 1099-DIV for 2025, or the dividends section of a broker's consolidated statement or another substitute statement, shows an amount in your (or your spouse's) name, even if it was paid in early 2026 or no cash was paid (such as a deemed dividend on a convertible bond)
+    - dividends from stock or from a mutual fund, ETF, money market fund or REIT
+    - capital gain distributions, exempt-interest dividends, nondividend distributions (a return of capital) or liquidation distributions
+    - dividends paid to you as a participant in an employee stock ownership plan (ESOP)
+    - dividends received in your name that belong to someone else (as a nominee), or dividends that belong to you but were paid in someone else's name, such as your share of an account you own with a parent or another person
+    - a corporation you own paid your personal expenses or gave you property, and the amount is treated as a dividend
+    - dividends from a foreign company, dividends reported on a Schedule K-1, or dividends received without any form
+- sb.ordinary_dividends "Total ordinary dividends, Form 1099-DIV box 1a" (on sb) (NonNegDollars): Input — Total ordinary dividends, Form 1099-DIV box 1a
+- sb.zero "Year parameter sales.zero" (on sb) (NonNegDollars): Enter $0 (sales.zero).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8995a (2025; created 2025-09-12) page 1 of 2, as laid out =====
+       8995-A                                     Qualified Business Income Deduction                                                         OMB No. 1545-0074
+
+
+                                                                                                                                                   2025
+Form
+
+                                                                        Attach to your tax return.
+Department of the Treasury                                                                                                                     Attachment
+Internal Revenue Service                   Go to www.irs.gov/Form8995A for instructions and the latest information.                            Sequence No. 55A
+Name(s) shown on return                                                                                                          Your taxpayer identification number
+
+
+Note: You can claim the qualified business income deduction only if you have qualified business income from a qualified trade or
+business, real estate investment trust dividends, publicly traded partnership income, or a domestic production activities deduction
+passed through from an agricultural or horticultural cooperative. See instructions.
+   Use this form if your taxable income, before your qualified business income deduction, is above $197,300 ($394,600 if married filing
+jointly), or you’re a patron of an agricultural or horticultural cooperative.
+ Part I        Trade, Business, or Aggregation Information
+Complete Schedules A, B, and/or C (Form 8995-A), as applicable, before starting Part I. Attach additional worksheets when needed. See
+instructions.
+                                                                                       (b) Check if         (c) Check if       (d) Taxpayer          (e) Check if
+  1                          (a) Trade, business, or aggregation name
+                                                                                     specified service      aggregation    identification number        patron
+
+
+      A
+
+      B
+
+      C
+ Part II       Determine Your Adjusted Qualified Business Income
+                                                                                                               A                   B                    C
+
+  2       Qualified business income from the trade, business, or aggregation.
+          See instructions . . . . . . . . . . . . . . . . .                                     2
+  3       Multiply line 2 by 20% (0.20). If your taxable income is $197,300
+          or less ($394,600 if married filing jointly), skip lines 4 through 12
+          and enter the amount from line 3 on line 13       . . . . . . .                        3
+  4       Allocable share of W-2 wages from the trade, business, or
+          aggregation . . . . . . . . . . . . . . . . . .                                        4
+  5       Multiply line 4 by 50% (0.50) . . . . . . . . . . . .                                  5
+  6       Multiply line 4 by 25% (0.25) . . . . . . . . . . . .                                  6
+  7       Allocable share of the unadjusted basis immediately after
+          acquisition (UBIA) of all qualified property . . . . . . . .                           7
+  8       Multiply line 7 by 2.5% (0.025) . . . . . . . . . . . .                                8
+  9       Add lines 6 and 8 . . . . . . . . . . . . . . . .                                      9
+ 10       Enter the greater of line 5 or line 9 . . . . . . . . . . .                           10
+ 11       W-2 wage and UBIA of qualified property limitation. Enter the
+          smaller of line 3 or line 10 . . . . . . . . . . . . .                                11
+ 12       Phased-in reduction. Enter the amount from line 26, if any . . .                      12
+ 13       Qualified business income deduction before patron reduction.
+          Enter the greater of line 11 or line 12 . . . . . . . . . .                           13
+ 14       Patron reduction. Enter the amount from Schedule D (Form 8995-A),
+          line 6, if any. See instructions . . . . . . . . . . . .                              14
+ 15       Qualified business income component. Subtract line 14 from line 13                    15
+ 16       Total qualified business income component. Add all amounts
+          reported on line 15 . . . . . . . . . . . . . . . .                                   16
+For Privacy Act and Paperwork Reduction Act Notice, see separate instructions.                           Cat. No. 71661B      Form 8995-A (2025) Created 9/12/25
+
+
+===== f8995a (2025; created 2025-09-12) page 2 of 2, as laid out =====
+Form 8995-A (2025)                                                                                                                 Page 2
+Part III      Phased-in Reduction
+Complete Part III only if your taxable income is more than $197,300 but not $247,300 ($394,600 and $494,600 if married filing jointly)
+and line 10 is less than line 3. Otherwise, skip Part III.
+
+                                                                                          A                 B                  C
+
+ 17     Enter the amounts from line 3 . . . . . . . . . . . .                17
+ 18     Enter the amounts from line 10 . . . . . . . . . . . .               18
+ 19     Subtract line 18 from line 17     . . . . . . . . . . . .            19
+ 20     Taxable income before qualified business
+        income deduction . . . . . . . .                 20
+ 21     Threshold. Enter $197,300 ($394,600 if
+        married filing jointly) . . . . . . .            21
+ 22     Subtract line 21 from line 20     . . . .        22
+ 23     Phase-in range. Enter $50,000 ($100,000 if
+        married filing jointly) . . . . . . .            23
+ 24     Phase-in percentage. Divide line 22 by line 23 24               %
+ 25     Total phase-in reduction. Multiply line 19 by line 24 . . . . .      25
+ 26     Qualified business income after phase-in reduction. Subtract line
+        25 from line 17. Enter this amount here and on line 12, for the
+        corresponding trade or business . . . . . . . . . . .                26
+Part IV       Determine Your Qualified Business Income Deduction
+ 27     Total qualified business income component from all qualified trades,
+        businesses, or aggregations. Enter the amount from line 16 . . . . . .           27
+ 28     Qualified REIT dividends and publicly traded partnership (PTP) income or
+        (loss). See instructions . . . . . . . . . . . . . . . . . .                     28
+ 29     Qualified REIT dividends and PTP (loss) carryforward from prior years . . .      29 (               )
+ 30     Total qualified REIT dividends and PTP income. Combine lines 28 and 29. If
+        less than zero, enter -0- . . . . . . . . . . . . . . . . . .                    30
+ 31     REIT and PTP component. Multiply line 30 by 20% (0.20) . . . . . . .             31
+ 32     Qualified business income deduction before the income limitation. Add lines 27 and 31 . . . . .           32
+ 33     Taxable income before qualified business income deduction . . . . . .            33
+ 34     Enter your net capital gain, if any, increased by any qualified dividends (see
+        instructions) . . . . . . . . . . . . . . . . . . . . . .                        34
+ 35     Subtract line 34 from line 33. If zero or less, enter -0- . . . . . . . . . . . . . . . .                 35
+ 36     Income limitation. Multiply line 35 by 20% (0.20) . . . . . . . . . . . . . . . . . .                     36
+ 37     Qualified business income deduction before the domestic production activities deduction (DPAD)
+        under section 199A(g). Enter the smaller of line 32 or line 36 . . . . . . . . . . . . . .                37
+ 38     DPAD under section 199A(g) allocated from an agricultural or horticultural cooperative. Don’t enter
+        more than line 33 minus line 37      . . . . . . . . . . . . . . . . . . . . . . .                        38
+ 39     Total qualified business income deduction. Add lines 37 and 38 . . . . . . . . . . . . .                  39
+ 40     Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 28 and 29. If zero or
+        greater, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                40 (                   )
+                                                                                                                       Form 8995-A (2025)
+
+
+===== f8995 (2025; created 2025-09-12) page 1 of 1, as laid out =====
+Form     8995                            Qualified Business Income Deduction                                                   OMB No. 1545-0074
+
+                                                 Simplified Computation
+                                                        Attach to your tax return.
+                                                                                                                                2025
+Department of the Treasury                                                                                                     Attachment
+Internal Revenue Service           Go to www.irs.gov/Form8995 for instructions and the latest information.                     Sequence No. 55
+
+Name(s) shown on return                                                                                      Your taxpayer identification number
+
+
+Note: You can claim the qualified business income deduction only if you have qualified business income from a qualified trade or
+business, real estate investment trust dividends, publicly traded partnership income, or a domestic production activities deduction
+passed through from an agricultural or horticultural cooperative. See instructions.
+Use this form if your taxable income, before your qualified business income deduction, is at or below $197,300 ($394,600 if married
+filing jointly), and you aren’t a patron of an agricultural or horticultural cooperative.
+
+  1                               (a) Trade, business, or aggregation name                           (b) Taxpayer           (c) Qualified business
+                                                                                                 identification number         income or (loss)
+
+
+
+    i
+
+   ii
+
+   iii
+
+   iv
+
+   v
+  2      Total qualified business income or (loss). Combine lines 1i through 1v,
+         column (c)     . . . . . . . . . . . . . . . . . . . . . .                            2
+  3      Qualified business net (loss) carryforward from the prior year . . . . . .            3 (                )
+  4      Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-    4
+  5      Qualified business income component. Multiply line 4 by 20% (0.20) . . . . . . . . . . .                         5
+  6      Qualified REIT dividends and publicly traded partnership (PTP) income or (loss)
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                            6
+  7      Qualified REIT dividends and qualified PTP (loss) carryforward from the prior
+         year . . . . . . . . . . . . . . . . . . . . . . . . .                                7 (                )
+  8      Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero
+         or less, enter -0- . . . . . . . . . . . . . . . . . . . .                            8
+  9      REIT and PTP component. Multiply line 8 by 20% (0.20) . . . . . . . . . . . . . . .                               9
+ 10      Qualified business income deduction before the income limitation. Add lines 5 and 9 . . . . . .                  10
+ 11      Taxable income before qualified business income deduction (see instructions)         11
+ 12      Enter your net capital gain, if any, increased by any qualified dividends
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                           12
+ 13      Subtract line 12 from line 11. If zero or less, enter -0- . . . . . . . .            13
+ 14      Income limitation. Multiply line 13 by 20% (0.20) . . . . . . . . . . . . . . . . . .                            14
+ 15      Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on
+         the applicable line of your return (see instructions) . . . . . . . . . . . . . . . . .                          15
+ 16      Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0- . .         16 (                       )
+ 17      Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than
+         zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        17 (                       )
+For Privacy Act and Paperwork Reduction Act Notice, see instructions.              Cat. No. 37806C                Form 8995 (2025) Created 9/12/25
+
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 1 of 3, in reading order =====
+2025
+Instructions for Schedule B (Form 1040)
+Interest and Ordinary Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleB.
+General Instructions
+Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends. • You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID. • You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium. • You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989. • You received interest or ordinary dividends as a nominee. • You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+You can list more than one payer on each entry
+space for lines 1 and 5, but be sure to clearly
+TIP
+show the amount paid next to each payer’s name. Add the separate amounts paid by the payers listed on an entry space and enter the total in the “Amount” column. If you still need more space, attach separate statements using the same format as lines 1 and 5, but show your totals on Schedule B. Put your name and social security number (SSN) on the statements and attach them at the end of your return.
+Specific Instructions
+Interest and Ordinary Dividends
+Part I. Interest
+Line 1. Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income. List each payer’s name and the amount. Don't report on line 1 any tax-exempt interest. See Tax-exempt interest, later, for more information. For more information on stated interest, original issue discount (OID), market discount, contingent payment debt instruments, and premium, see Pub. 550 and Pub. 1212.
+The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.
+!
+CAUTION
+Seller-financed mortgages. If you sold your home or other property and the buyer used the property as a personal residence, list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer’s name, address, and SSN. You must also let the buyer know your SSN. If you don't show the buyer’s name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty. If you or the buyer do not have an SSN, use the appropriate TIN for the filer or recipient of Form 1098. For more information, see General Instructions for Certain Information Returns (2025). Nominees. If you received a Form 1099-INT that includes interest you received as a nominee (that is, in your name, but the interest actually belongs to someone else), report the total on line 1. Do this even if you later distributed some or all of this income to others. Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter “Nominee Distribution” and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.
+Instructions for Schedule B (Form 1040) (2025) Catalog Number 70541Y
+Apr 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 2 of 3, in reading order =====
+If you received interest as a nominee, you must
+give the actual owner a Form 1099-INT (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-INT with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Forms 1099-INT and 1099-OID.
+Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller, this interest is taxable to the seller. If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees to see how to report the accrued interest. But identify the amount to be subtracted as “Accrued Interest.” Original issue discount (OID). If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees to see how to report the OID. But identify the amount to be subtracted as “OID Adjustment.” However, if the payer reported to you a net amount of OID on the bond reflecting the offset of the gross amount of OID by any acquisition premium, no reduction of the amount of OID income reported to you by the payer is permitted on Schedule B for the bond. Amortizable bond premium. If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees to see how to report the interest. But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond. Tax-exempt interest. If you received any tax-exempt interest (including any tax-exempt OID), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium. Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV. If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251. See the Instructions for Form 6251 at IRS.gov/Form6251 for details.
+Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses for yourself, your spouse, or your dependents, you may be able to exclude part or all of the interest on those bonds. See Form 8815 at IRS.gov/ Form8815 for details.
+Part II. Ordinary Dividends
+You may have to file Form 5471 if, in 2025, you
+were an officer or director of a foreign corporation.
+TIP
+You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation’s stock, or (b) combined voting power of all classes of a foreign corporation’s stock with voting rights. For details, see Form 5471 and its instructions at IRS.gov/ Form5471.
+Line 5. Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements. Nominees. If you received a Form 1099-DIV that includes ordinary dividends you received as a nominee (that is, in your name, but the ordinary dividends actually belong to someone else), report the total on line 5. Do this even if you later distributed some or all of this income to others. Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter “Nominee Distribution” and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.
+If you received dividends as a nominee, you must
+give the actual owner a Form 1099-DIV (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-DIV with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Form 1099-DIV.
+Part III. Foreign Accounts and Trusts
+Regardless of whether you are required to file
+FinCEN Form 114 (FBAR), you may be required to
+TIP
+file Form 8938, Statement of Specified Foreign Financial Assets, with your income tax return. Failure to file Form 8938 may result in penalties and extension of the statute of limitations. See IRS.gov/Form8938 for more information.
+Line 7a—Question 1. Check the “Yes” box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. See the definitions that follow. Check the “Yes” box even if you aren't required to file FinCEN Form 114. Financial account. A financial account includes, but isn't limited to, a securities, brokerage, savings, demand, checking, deposit, time deposit, or other account maintained with a financial institution (or other person performing the services of a financial institution). A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund (that is, a fund that is available to the general
+2
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 3 of 3, in reading order =====
+public with a regular net asset value determination and regular redemptions). Financial account located in a foreign country. A financial account is located in a foreign country if the account is physically located outside of the United States. For example, an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account. An account maintained with a branch of a foreign bank that is physically located in the United States isn't a foreign financial account. Signature authority. “Signature authority” is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets held in a foreign financial account by direct communication (whether in writing or otherwise) to the bank or other financial institution that maintains the financial account. See the FinCEN Form 114 instructions for exceptions. Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a. Other definitions. For definitions of “financial interest,” “United States,” and other relevant terms, see the instructions for FinCEN Form 114.
+Line 7a—Question 2. See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form. Check the “Yes” box if you are required to file the form. Check the “No” box if you aren't required to file the form. If you checked the “Yes” box to Question 2 on line 7a, you must electronically file FinCEN Form 114 with Treasury's Financial Crimes Enforcement Network. A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds
+$10,000 at any time during 2025. Do not attach FinCEN Form 114 to your tax return. For the due date and more information about FinCEN Form 114, see FINCEN.gov.
+If you are required to file FinCEN Form 114 but don't properly do so, you may have to pay a civil penalty up to $10,000. A person who willfully fails to report an account or provide account identifying information may be subject to a civil penalty equal to the greater of $100,000 or 50% of the balance in the account at the time of the violation. Willful violations may also be subject to criminal penalties.
+!
+CAUTION
+Line 7b. If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b. Attach a separate statement if you need more space.
+Line 8. If you received a distribution from a foreign trust, you must provide additional information. For this purpose, a loan of cash or marketable securities is generally considered to be a distribution. See the Instructions for Form 3520 at IRS.gov/Form3520 for details. If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520. Don't attach Form 3520 to Form 1040 or Form 1040-SR. Instead, file it at the address shown in its instructions. If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A. Form 3520-A is due on March 16, 2026, for a calendar year trust. See the Instructions for Form 3520-A at IRS.gov/ Form3520A for details.
+3
+
+
+===== i8995a (2025; printed date 2026-01-26) page 6 of 12, in reading order =====
+Schedule B (Form 8995-A)—Aggregation of Business Operations
+If you qualify and choose to aggregate multiple trades or businesses into a single trade or business, you must complete Schedule B before starting Part I.
+Line 3(c). Enter your QBI for each separate trade or business.
+Line 4. If any of your aggregations have a qualified business loss for the current year or you have a qualified business net loss carryforward from prior years, you must complete Schedule C (Form 8995-A) before starting Part I. If none of your aggregations have a qualified business loss in the current year and you don’t have a qualified business loss carryforward from prior years, enter the total amounts on the appropriate lines of Form 8995-A, Part II.
+Schedule C (Form 8995-A)—Loss Netting and Carryforward
+If any of your trades, businesses, or aggregations have a qualified business loss for the current year or you have a qualified business net loss carryforward from prior years, you must complete Schedule C (Form 8995-A) before starting Form 8995-A, Part I. This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence.
+Schedule C (Form 8995-A) offsets your trade or business that generated a qualified business loss against the QBI from your other trades or businesses. The qualified business loss must be apportioned among all your trades or businesses with QBI in proportion to their QBI.
+Note: The line items for this schedule are computed out of order: first figure line 1, column (a); then skip to lines 2 through 5; and come back to line 1, columns (b) and (c).
+Line 1, column (a). If you aggregated multiple trades or businesses into a single business on Schedule B (Form 8995-A), enter the aggregation group name, Aggregation 1, 2, 3, etc., instead of entering the business name along with the aggregated trade’s or business’s QBI.
+Line 2. This includes the amount reported in the prior year on Schedule C (Form 8995-A), line 6, or if the simplified worksheet was previously used, Form 8995, line 16, including prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence. This also includes the QBI portion of losses or deductions suspended from use in calculating taxable income in the year generated that are included in taxable income in the current year. See Determining your QBI, earlier, and QBI Loss Tracking Worksheet, later.
+Line 1, column (b). Apportion the amount from line 5 among all your trades or businesses with QBI, but not loss, in proportion to their QBI.
+Line 1, column (c). Enter this amount on the corresponding line on Form 8995-A, Part II.
+Note: If the adjusted QBI from the trade or business is zero or less after the reduction for loss netting, then the amount reported for W-2 wages and UBIA of qualified property must be zero for that trade or business, as the W-2 wages and UBIA of qualified property from that trade or business aren’t allowed in computing your QBI limitations.
+Line 6. The amount reported on this line must be reported in the next tax year on Schedule C (Form 8995-A), line 2, or Form 8995, line 3, Qualified business net (loss) carryforward from prior years, as applicable. This amount will offset QBI in subsequent tax years regardless of whether it is reported and whether the trade or business that generated the loss is still in existence. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Note: If you have an overall qualified business net loss carryforward for the year, you don’t qualify for a QBI deduction in the current year unless you have qualified REIT dividends or qualified PTP income.
+Schedule D (Form 8995-A)—Special Rules for Patrons of Agricultural or Horticultural Cooperatives
+You must complete Schedule D (Form 8995-A) if you’re a patron in a specified agricultural or horticultural cooperative and are claiming a QBI deduction in relation to your trade or business conducted with the cooperative. A specified agricultural or horticultural cooperative is a cooperative that markets or is engaged in the manufacturing, production, growth, or extraction of any agricultural or horticultural products to which Part I of subchapter T applies. See section 199A(g)(3). Also see T.D. 9947.
+Line 2. Input the QBI for the trade or business as properly allocable to qualified payments received from the cooperative. Qualified payments include patronage dividends and per-unit retains allocations.
+Line 4. Enter the portion of W-2 wages from Form 8995-A, line 4, that are allocable to the qualified payments.
+Part I—Trade, Business, and Aggregation Information
+You must complete Part I if you have QBI from a qualified trade, business, or aggregation. If you don’t have QBI, and only have REIT or PTP, skip Parts I through III and complete Part IV. Before you begin completing Part I, determine if you need to complete Schedule A, B, or C by answering the following questions. 1. Do you have an SSTB? If yes, see Schedule A (Form 8995-A) Specified Service Trades or Businesses, earlier. 2. Are you choosing to aggregate multiple trades or businesses into a single trade or business? If yes, complete Schedule B (Form 8995-A) before starting Part I. 3. Did any of your trades, businesses, or aggregations have QBI for the year or do you have a qualified business loss carryforward from prior years? If yes, complete Schedule C (Form 8995-A) before starting Part I.
+Line 1. If you aggregated multiple trades or businesses into a single business on Schedule B (Form 8995-A), enter the aggregation group name, for example, Aggregation 1, 2, 3, etc., instead of entering the business name, check the box under line 1(c), and leave line 1(d) blank. Enter on line 1(d) the employer identification number (EIN). If you don’t have an EIN, enter your social security number (SSN) or individual taxpayer identification number (ITIN). If you’re the sole owner of a limited liability company (LLC) that isn’t treated as a separate entity for federal income tax purposes, enter the EIN given to the LLC. If you don’t have such an EIN, enter the owner's name, and tax identification number.
+Part II—Determine Your Adjusted QBI
+You must complete Part II if you have QBI from a qualified trade, business, or aggregation.
+Line 2. If you have four or more trades or businesses, attach a statement with the information for Parts I, II, and III, as applicable. SeeSchedule C (Form 8995-A)—Loss Netting and Carryforward, earlier.
+Line 4. Enter your W-2 wages from the trade, business, or aggregation.
+Note: If the QBI on line 2, for the trade, business, or aggregation, is zero, then the amount reported on line 4, for that trade or business, must also be zero.
+Line 7. Enter your share of the UBIA for all qualified property for the trade or business.
+6
+Instructions for Form 8995-A (2025)
+
+
+===== i8995 (2025; printed date 2026-01-26) page 3 of 11, in reading order =====
+• Amounts received as guaranteed payments. • Amounts received as payments by a partner for services other
+than in a capacity as a partner. • Items treated as capital gains or losses under any provision of the Internal Revenue Code (Code). • Dividends and dividend equivalents. • Interest income not properly allocable to a trade or business. • Commodities transactions or foreign currency gains or losses. • Income, loss, or deductions from notional principal contracts. • Annuities (unless received in connection with the trade or business). • Qualified REIT dividends. • Qualified PTP income. • Tip income under section 224 that is excluded from the net profit of the trade or business.
+See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income.
+When losses or deductions are suspended, you must determine the qualified portion of the losses or deductions that must be included in QBI in subsequent years when allowed in calculating your taxable income. In general, losses and deductions incurred prior to 2018 are not qualified losses or deductions and are not included in QBI in the year they are included in calculating taxable income.
+If a loss or deduction is partially suspended, only the portion of the allowed loss or deduction attributable to QBI must be considered when determining QBI from the trade or business in the year the loss or deduction is incurred. The portion of the allowed loss or deduction attributable to QBI is determined by first calculating the percentage of the total loss attributable to QBI by dividing the portion of the total loss attributable to QBI by the overall total loss. The allowed loss or deduction is then multiplied by this percentage to determine the portion of the allowed loss or deduction attributable to QBI.
+If your trade or business is an SSTB, whether the trade or business is a qualified trade or business is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction.
+Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each category of loss or deduction until the loss or deduction is no longer suspended. For an example of a reasonable method to track and compute the amount of previously disallowed losses or deductions to be included in your QBI deduction calculation in the year allowed, see Tracking Losses or Deductions Suspended by Other Provisions, later.
+When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward from a separate trade or business when calculating the current year’s QBI deduction. See Line 3.
+Any qualified loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A
+(Form 8995-A) as the applicable percentage was previously determined and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Determining if items included on Schedule K-1 are included in QBI. The amounts reported on your Schedule K-1 as “QBI/Qualified PTP Items Subject to Taxpayer-Specific Determinations” from a partnership, S corporation, estate, or trust aren’t automatically included in your QBI. To figure if the item of income, gain, deduction, or loss is included in QBI, you must look to how it’s reported on your federal income tax return. For example, ordinary business income or loss is generally included in QBI if it was used in computing your taxable income, not excluded, suspended, or disallowed under any other section of the Code. Also, a section 1231 gain or loss is only includible in QBI if it isn’t capital gain or loss. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining if information reported on your Form 1099-PATR is included in QBI. The amounts reported to you as your share of patronage dividends and similar payments on Form 1099-PATR aren’t automatically included in your QBI. Payments may be included in QBI to the extent they are (1) related to your trade or business, (2) reported to you by the cooperative as qualified income items on an attachment to Form 1099-PATR, and (3) not payments reported as from an SSTB, unless your taxable income is at or below the threshold, in which case payments from SSTBs are included in your QBI. If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.
+Determining if items on Schedule C (Form 1040) are included in QBI. The net gain or loss reported on your Schedule C (Form 1040) isn’t automatically included in your QBI. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining Your Qualified REIT Dividends and Qualified PTP Income/ Loss
+Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn’t obligated to someone else and that isn’t a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC). This amount is reported to you on Form 1099-DIV, line 5.
+Qualified PTP income or loss includes your share of qualified items of income, gain, deduction, and loss from a PTP that is not treated as a corporation for federal income tax purposes. It may also include gain or loss recognized on the disposition of your partnership interest that isn’t treated as a capital gain or loss.
+Note: PTP income generated by an SSTB may be limited to the applicable percentage or excluded if your taxable income exceeds the threshold, in which case you may need to complete Part II of Schedule A (Form 8995-A). See the Instructions for Form 8995-A for more information. When losses or deductions from a PTP are suspended in the year incurred, you must determine the qualified portion of the losses or deductions that must be included as qualified PTP losses or deductions in subsequent years when allowed in calculating your taxable income. In general, losses and deductions that were incurred prior to 2018 are not qualified PTP losses or deductions and are not included in calculating taxable income.
+3
+Instructions for Form 8995 (2025)
+
+
+===== i8995 (2025; printed date 2026-01-26) page 4 of 11, in reading order =====
+If your PTP is an SSTB, whether the PTP loss is a qualified loss is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction. Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each loss or deduction from a PTP until the loss or deduction is no longer suspended. When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed for each PTP is treated as a qualified net loss carryforward from a separate PTP when calculating the current year’s QBI deduction. See Line 7. Any qualified PTP loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A (Form 8995-A) as the applicable percentage was previously calculated and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Specific Instructions
+Line 1
+If you aggregated multiple trades or businesses into a single business, enter the aggregation group name. For example, Aggregation 1, 2, 3, etc., instead of entering the business name, and leave line 1(b) blank.
+Note: If you aggregated trades or businesses, you must attach Schedule B (Form 8995-A) or similar schedule.
+If you’re relying on the safe harbor contained in Rev. Proc. 2019-38, enter each enterprise as identified on the statement required for use on the safe harbor. For example, Enterprise 1, 2, 3, etc.
+Enter on line 1(b) the employer identification number (EIN). If you don’t have an EIN, enter your social security number (SSN) or individual taxpayer identification number (ITIN). If you’re the sole owner of an LLC that isn’t treated as a separate entity for federal income tax purposes, enter the EIN given to the LLC. If you don’t have an EIN, enter the owner's name and tax identification number.
+Enter on line 1(c) the net QBI or (loss) for the trade, business, or aggregation reported in the corresponding row. Do not include here any losses or deductions suspended from use in calculating taxable income in the current year or any portion of qualified losses or deductions previously suspended by other Code provisions that are allowed in calculating taxable income in the current year. For qualified business net (loss) carryforward from the prior year, see instructions for line 3.
+Line 2
+If you have more than five trades or businesses, attach a statement with the name and taxpayer identification number of the trade(s) or business(es) and include the income and loss from those trade(s) or business(es) in the total for line 2.
+Line 3
+Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a trade or business that is no longer in existence. See Determining Your Qualified Business Income, earlier, and Tracking Losses or Deductions Suspended by Other Provisions, later. Losses and deductions that remain suspended by other Code provisions are not qualified losses and
+deductions and must be tracked separately for use when subsequently allowed in calculating taxable income.
+Line 4
+If you have a qualified business net loss for the year, you don’t qualify for the QBI deduction unless you have qualified REIT dividends or qualified PTP income. The loss will be carried forward to next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 6
+Enter income as a positive number and losses as a negative number.
+Line 7
+Include here the qualified portion of PTP (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a PTP that you no longer hold an interest in or is no longer in existence. Losses and deductions that remain suspended by other Code provisions are not qualified losses and deductions and must be tracked separately from any qualified trade or business losses for use when subsequently allowed in calculating taxable income.
+Line 8
+Any negative amount will be carried forward to the next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 11
+Enter your taxable income figured before any QBI deduction, computed as follows. • Form 1040 or 1040-SR filers: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b. • 1040-NR filers: 1040-NR, line 11a, minus lines 12, 13b, and 13c. • Form 1041 filers: Form 1041, line 17, minus lines 18, 19, and 21. • Form 1041-N filers: Form 1041-N, line 5, minus lines 12 (except for any QBI that would be reported on line 9). • Form 990-T filers: Form 990-T, Part I, line 7, minus line 8. • S-corporation portion of ESBT filers: ESBT Tax Worksheet, line 5, minus lines 6 through 10.
+Line 12
+Enter the amount from your tax return as follows. • Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net capital gain. If you’re not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a. If you file Schedule D (Form 1040), your net capital gain is the smaller of Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to the qualified dividends. • Form 1041, line 2b(2), plus your net capital gain. For estates or trusts required to file Schedule D (Form 1041), add the qualified dividends to the smaller of Schedule D (Form 1041), line 18a(2), or line 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case nothing is added to the qualified dividends. • Form 1041-N, line 2b, plus the smaller of Form 1041-N, Schedule D, line 10 or 11, unless line 10 or 11 is zero or less, in which case nothing is added to the qualified dividends. • Form 990-T filers who are trusts, Schedule D (Form 1041), the smaller of line 18a(2) or 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case the net capital gain for purposes of section 199A is zero. • S-corporation portion of an ESBT, your ESBT Tax Worksheet, line 2b, plus the smaller of your ESBT’s Schedule D (Form
+4
+Instructions for Form 8995 (2025)
+

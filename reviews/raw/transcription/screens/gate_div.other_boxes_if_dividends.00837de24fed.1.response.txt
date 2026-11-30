@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer whose share of a return of capital or liquidation distribution was reported on a Form 1099-DIV issued in someone else's name (for example a co-owner acting as nominee) could read 'any Form 1099-DIV' as only the forms they or their spouse received, and answer no."
+    irs_text: "f1099div p. 5: \"Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient.\" The IRS text describes no box 3, 9, 10 or 13 amount outside a Form 1099-DIV."
+    why: "Each gated question's help says to include 'your share of amounts paid in someone else's name, and any amount received without a form', but the gate asks only about 'an amount in box ... of any Form 1099-DIV'. A truthful filer could therefore answer no and lose amounts the gated questions are meant to collect."
+  - kind: "WIDE"
+    situation: "A filer whose only less common amounts are in box 2b, 2c or 2d meets the condition, but none of the gated lines (boxes 3, 9, 10, 13) has an amount."
+    irs_text: "f1099div p. 5: \"Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain\""
+    why: "The condition also includes boxes that belong to no gated line. This only costs a few extra questions."
+```

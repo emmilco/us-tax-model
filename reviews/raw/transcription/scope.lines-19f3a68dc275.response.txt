@@ -1,0 +1,47 @@
+```yaml
+lines:
+  - id: scope.h_reservist
+    printed: "(helper)"
+    label: "Certain business expenses of National Guard and reserve members who traveled more than 100 miles from home (Schedule 1, line 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["scope.armed_forces", {const: true}]}
+        - {op: test, eq: ["scope.reservist_expenses", {const: true}]}
+    note: "The reservist-expense question is read only when the armed-forces question is answered yes. The two are combined so that a no to the first question settles this line without the second."
+  - id: scope.h_military_move
+    printed: "(helper)"
+    label: "Moving expenses of a member of the Armed Forces on active duty moving under a military order for a permanent change of station, or storage fees (Schedule 1, line 14)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["scope.armed_forces", {const: true}]}
+        - {op: test, eq: ["scope.military_move", {const: true}]}
+  - id: scope.h_performer
+    printed: "(helper)"
+    label: "Performing-arts-related expenses as a qualified performing artist, or business expenses of fee-basis state or local government officials (Schedule 1, line 12)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["scope.artist_official", {const: true}]}
+        - {op: test, eq: ["scope.performer_expenses", {const: true}]}
+  - id: scope.schedule1
+    printed: "(helper)"
+    label: "Schedule 1 items this tool does not compute"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: ["scope.h_reservist", {const: true}]}
+        - {op: test, eq: ["scope.h_performer", {const: true}]}
+        - {op: test, eq: ["scope.h_military_move", {const: true}]}
+        - {op: test, eq: ["scope.archer_msa", {const: true}]}
+        - {op: test, eq: ["scope.reforestation", {const: true}]}
+        - {op: test, eq: ["scope.trade_act_repaid", {const: true}]}
+        - {op: test, eq: ["scope.attorney_fees", {const: true}]}
+        - {op: test, eq: ["scope.farm", {const: true}]}
+    note: "The IRS pages do not say what this interface means. Read as true when the return has a Schedule 1 item the tool does not compute, using the supplied screening questions that map to Schedule 1 lines in the text: line 12 (reservists, performing artists, fee-basis officials), line 14 (military moving expenses), line 23 (Archer MSA, Form 8853), line 24d (reforestation), line 24e (Trade Act repayment), lines 24h and 24i (attorney fees), and farm income (Schedule F, carried to Schedule 1 line 6). Items the catalog shows other forms computing are left out: NOL (s1.nol_amount), recoveries (rec, oi8z), rentals, K-1s and educator expenses. Excess deferrals, disaster distributions and income averaging are left out because they feed Form 1040 or Schedule J rather than Schedule 1. If the intended meaning is instead 'Schedule 1 is required', this line does not supply it."
+```

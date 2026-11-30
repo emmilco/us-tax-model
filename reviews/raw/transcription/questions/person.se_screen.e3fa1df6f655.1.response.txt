@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The person reports notary public fees as net profit on Schedule C, and none of the listed items applies, so the filer answers no."
+    source_text: "i1040sse p. 4, Income and Losses Not Included in Net Earnings From Self-Employment, item 2: \"Fees received for services performed as a notary public. If you had no other income subject to SE tax, check box number 3 and enter 'Exempt—Notary' on Schedule 2 (Form 1040), line 4. Don't file Schedule SE. However, if you had other earnings ... enter 'Exempt—Notary' and the amount of your net profit as a notary public from Schedule C on the dotted line to the left of Schedule SE, line 3. Subtract that amount...\""
+    why: "Schedule C notary profit must be taken out of SE earnings through a special entry, which the tool's ordinary Schedule C path cannot do. The list does not mention notary fees, so the gate stays closed and the tool includes them in SE tax."
+    bound: ""
+  - kind: "NARROW"
+    situation: "The person is a statutory employee whose W-2 income and expenses are reported on Schedule C (statutory employee box), and nothing on the list applies, so the filer answers no."
+    source_text: "i1040sse p. 4, Statutory Employee Income: \"If you were a statutory employee, don't include the net profit or (loss) from Schedule C, line 31, on Schedule SE, line 2. But be sure to include on line 8a statutory employee social security wages and tips from Form W-2.\""
+    why: "Statutory-employee Schedule C profit must be left out of SE earnings, and the wages must go on line 8a. That treatment is out of scope for the tool, but the list names only Form 4137 tips and Form 8919 wages, not statutory employees."
+    bound: ""
+  - kind: "NARROW"
+    situation: "As a landlord, the person materially participates in farm production on rented-out land and reports crop-share rent on Form 4835 rather than Schedule F, so the filer answers no."
+    source_text: "i1040sse pp. 3-4, Other Income and Losses Included in Net Earnings From Self-Employment, item 1: \"Rental income from a farm if, as landlord, you materially participated in the production or management of the production of farm products on this land. This income is farm earnings.\""
+    why: "The bullet reads \"farm income (Schedule F) or Conservation Reserve Program payments\". A materially participating landlord who files Form 4835 has SE farm earnings that the filer would not take to be Schedule F farm income."
+    bound: ""
+```

@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "1"
+    status: MISMATCH
+    reason: "The expense definition follows the line 1 instructions, but the gate sets line 1 to $0 unless the filer says costs were more than 7.5% of their 'income'. The IRS threshold is 'the part of your medical and dental expenses that exceeds 7.5% of the amount of your adjusted gross income on Form 1040 or 1040-SR, line 11b'. A filer measuring against a larger income figure could answer no when expenses exceed 7.5% of AGI, and that zeroes line 1 and line 4."
+  - key: "4"
+    status: MATCH
+    reason: "The form says 'Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-', which is the same as subtracting with a floor of zero."
+```

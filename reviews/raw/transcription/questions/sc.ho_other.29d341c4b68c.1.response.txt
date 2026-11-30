@@ -1,0 +1,12 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "The filer runs two or more of their own businesses from the same home, each on its own Schedule C. The question asks only about sharing the area with someone else's business, so the filer truthfully answers no, and the tool could allow up to 300 square feet for each business."
+    source_text: "i1040sc p. 10: \"If you conduct more than one business that qualifies for this deduction in your home, your election to use the simplified method applies to all your qualified business uses of your home. You are limited to a maximum of 300 square feet for all of the businesses you conduct in your home ... Allocate the actual square footage used (up to the maximum 300 square feet) among your qualified business uses\""
+    why: "The 300-square-foot cap is shared across all of the filer's own home businesses, and the area must be allocated among them. None of the listed conditions covers the filer's other businesses, so this case is not screened even though the per-business figure needs that allocation."
+    bound: ""
+  - kind: "NARROW"
+    situation: "Spouses run the business as a qualified joint venture and must split the home-office square footage between them. None of the listed items applies, so the filer answers no."
+    source_text: "i1040sc p. 11, Line 2: \"If you and your spouse conducted the business as a qualified joint venture, split the square feet between you and your spouse in the same manner you split your other tax attributes.\""
+    why: "Line 2 needs a split square-footage figure for qualified joint venture spouses. The question does not ask about that split, and an ordinary filer would not treat a spouse's share as \"someone else's business.\""
+    bound: ""

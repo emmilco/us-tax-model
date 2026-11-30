@@ -1,0 +1,127 @@
+lines:
+  - id: f8995.line2
+    printed: "2"
+    label: "Total qualified business income or (loss). Combine lines 1i through 1v, column (c)"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.qbi}
+    refuses: [qbi.unsupported]
+    note: "Within the closed interface, Schedule C QBI is summed over person entries; other QBI and PTP income/loss are refused via qbi.unsupported."
+  - id: f8995.line3
+    printed: "3"
+    label: "Qualified business net (loss) carryforward from the prior year"
+    type: Dollars
+    expr: {op: subtract, from: qbi.zero, take: qbi.carryforward}
+    note: "qbi.carryforward is supplied as a positive prior-year loss carryforward; line 3 is entered with a negative sign because the form prints its amount in parentheses."
+  - id: f8995.line4
+    printed: "4"
+    label: "Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.h_line4_raw, take: {const: 0}}
+  - id: f8995.line5
+    printed: "5"
+    label: "Qualified business income component. Multiply line 4 by 20% (0.20)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8995.line4, rate: {param: qbi.rate}}
+  - id: f8995.line7
+    printed: "7"
+    label: "Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.zero}
+    refuses: [qbi.unsupported]
+    note: "Any prior-year REIT/PTP loss carryforward is refused via qbi.unsupported; within scope this amount is zero."
+  - id: f8995.line16
+    printed: "16"
+    label: "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-"
+    type: Dollars
+    expr: {op: smaller_of, of: [f8995.h_line4_raw, qbi.zero]}
+    note: "A negative result is carried as a negative Dollars amount, matching the parentheses on the form."
+  - id: f8995.line17
+    printed: "17"
+    label: "Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than zero, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.line7, take: f8995.line6}
+    note: "The remaining carryforward is stored as a positive NonNegDollars amount."
+  - id: f8995.line6
+    printed: "6"
+    label: "Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions)"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.dividends}
+    refuses: [qbi.unsupported]
+    note: "Within scope qbi.unsupported excludes PTP income/loss; the line is the supplied section 199A REIT dividends."
+  - id: f8995.line8
+    printed: "8"
+    label: "Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.line6, take: f8995.line7}
+  - id: f8995.line9
+    printed: "9"
+    label: "REIT and PTP component. Multiply line 8 by 20% (0.20)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8995.line8, rate: {param: qbi.rate}}
+  - id: f8995.line10
+    printed: "10"
+    label: "Qualified business income deduction before the income limitation. Add lines 5 and 9"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8995.line5, f8995.line9]}
+  - id: f8995.line11
+    printed: "11"
+    label: "Taxable income before qualified business income deduction (see instructions)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.h_line11_after12e, take: f1040.line13b}
+    note: "The instructions give Form 1040 line 11a minus lines 12e and 13b; the result is floored at zero to satisfy the declared NonNegDollars type."
+  - id: f8995.line12
+    printed: "12"
+    label: "Enter your net capital gain, if any, increased by any qualified dividends (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [f1040.line3a, f8995.h_net_capital_gain]}
+  - id: f8995.line13
+    printed: "13"
+    label: "Subtract line 12 from line 11. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.line11, take: f8995.line12}
+  - id: f8995.line14
+    printed: "14"
+    label: "Income limitation. Multiply line 13 by 20% (0.20)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: f8995.line13, rate: {param: qbi.rate}}
+  - id: f8995.line15
+    printed: "15"
+    label: "Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on the applicable line of your return (see instructions)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8995.line10, f8995.line14]}
+  - id: f8995.h_line4_raw
+    printed: "(helper)"
+    label: "Line 2 plus line 3 before the zero floor"
+    type: Dollars
+    expr: {op: sum, of: [f8995.line2, f8995.line3]}
+  - id: f8995.h_line11_after12e
+    printed: "(helper)"
+    label: "Form 1040 line 11a minus line 12e"
+    type: Dollars
+    expr: {op: subtract, from: f1040.line11a, take: f1040.line12e}
+  - id: f8995.h_no_sd_net
+    printed: "(helper)"
+    label: "Net capital gain when Schedule D is not filed"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1040.line7a, take: qbi.zero}
+  - id: f8995.h_sd_min
+    printed: "(helper)"
+    label: "Smaller of Schedule D lines 15 and 16"
+    type: Dollars
+    expr: {op: smaller_of, of: [sd.line15, sd.line16]}
+  - id: f8995.h_sd_net
+    printed: "(helper)"
+    label: "Net capital gain from Schedule D, floored at zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8995.h_sd_min, take: qbi.zero}
+  - id: f8995.h_net_capital_gain
+    printed: "(helper)"
+    label: "Net capital gain for line 12"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sd.filed, {const: true}]}
+          then: f8995.h_sd_net
+        - guard: {op: test, eq: [sd.filed, {const: false}]}
+          then: f8995.h_no_sd_net

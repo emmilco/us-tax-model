@@ -1,0 +1,30 @@
+```yaml
+lines:
+  - key: "(39) (ny_it201.tax_low)"
+    status: MATCH
+    reason: "The instructions say to use the 2025 New York State Tax Table, or 'if line 38 is $65,000 or more, use the New York State tax rate schedule.' The restatement uses the table when line 38 is under $65,000 and the schedule otherwise, which is the same rule."
+  - key: "(39) (ny_it201.tcw.mfj)"
+    status: MATCH
+    reason: "The taxable-income bands match worksheets 1 to 5: $161,550 or less; over $161,550 to $323,200; over $323,200 to $2,155,350; over $2,155,350 to $5,000,000; over $5,000,000. Each worksheet's AGI floor is implied because line 38 cannot exceed line 33, and the AGI conditions over $107,650 and up to $25,000,000 are handled by the parent choices."
+  - key: "(39) (ny_it201.tcw.single)"
+    status: MATCH
+    reason: "The bands match worksheets 7 to 10: $215,400 or less; over $215,400 to $1,077,550; over $1,077,550 to $5,000,000; over $5,000,000. The AGI conditions are handled by the parent choices."
+  - key: "(39) (ny_it201.tcw.hoh)"
+    status: MATCH
+    reason: "The bands match worksheets 12 to 15: $269,300 or less; over $269,300 to $1,616,450; over $1,616,450 to $5,000,000; over $5,000,000. The AGI conditions are handled by the parent choices."
+  - key: "(39) (ny_it201.tcw.by_status)"
+    status: MATCH
+    reason: "The worksheet groups are 'Married filing jointly and qualifying surviving spouse', 'Single and married filing separately' and 'Head of household', and the mapping follows them. The program reads the filing status from the federal return rather than from IT-201 item A; the mapping is correct either way."
+  - key: "(39) (ny_it201.tax_high)"
+    status: MATCH
+    reason: "Worksheets 6, 11 and 16 apply 'If your New York adjusted gross income (line 33) is more than $25,000,000'. Otherwise the worksheet for the filer's filing status applies."
+  - key: "39"
+    status: MATCH
+    reason: "This follows 'Is line 33 (your New York adjusted gross income) $107,650 or less? If Yes, ... Tax Table ... or rate schedule ... If No, see Tax computation – New York adjusted gross income of more than $107,650.'"
+  - key: "54b"
+    status: MATCH
+    reason: "If neither spouse has net earnings from self-employment over $50,000 allocated to either zone, the instructions say 'skip lines 54a through 54e', so $0 is correct. The refusal names the excluded case, where the MCTMT applies."
+  - key: "54d"
+    status: MATCH
+    reason: "The instructions say 'Multiply the amount on line 54b by 0.34% (0.0034).' Rounding to whole dollars agrees with the form's 'Whole dollars only' and with the example '$57,000 x 0.0034 = $194'."
+```

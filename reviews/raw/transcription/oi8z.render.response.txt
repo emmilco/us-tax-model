@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "8z (type)"
+    status: MATCH
+    reason: "Each kind matches the line 8z examples in the instructions or Pub. 525: RTAA, insurance dividends, recoveries, corrective distributions, both charitable recaptures, disaster relief, Coverdell/QTP, kickbacks, personal-representative fees, found property and ordinary-income damages, plus a catch-all for 'any taxable income not reported elsewhere'. The remark that a state or local income tax refund belongs on line 1 is not supported by the pages given, but it does not change any amount."
+  - key: "8z (amount)"
+    status: MISMATCH
+    reason: "The instructions list 'Loss on certain corrective distributions of excess deferrals' as a line 8z item. A loss reduces income, but NonNegDollars cannot hold a negative amount, so that item cannot be entered as the IRS text describes."
+```

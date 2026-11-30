@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or a joint-filing spouse, must report U.S. tax allocable to the U.S. Virgin Islands figured on Form 8689 on line 13z, but claims no section 960(c) credit, so they truthfully answer NO."
+    irs_text: "i1040gi 2025 p. 117, Line 13z: \"Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid.\""
+    why: "The question asks only about a section 960(c) credit, so it misses the Form 8689 amount. Line 14 is computed as $0, so this amount is dropped even though the refusal cites it."
+  - kind: "NARROW"
+    situation: "A filer, or a joint-filing spouse, elected to defer net income tax on the sale of qualified farmland property and must enter 75% of the Form 1062 applicable net tax liability on line 13z, but has no section 960(c) credit and answers NO."
+    irs_text: "i1040gi 2025 p. 117, Line 13z: \"If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 ... On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”\""
+    why: "The wording and help text describe only a rare credit for owners of foreign companies, so a farmland seller answers NO. The tool then enters line 14 as $0 and omits the 1062NL amount."

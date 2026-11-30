@@ -1,0 +1,334 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s1
+Title: Schedule 1 — Additional Income and Adjustments to Income (the lines this tool computes)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "24a" (NonNegDollars): Enter the amount from helper "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)".
+    refusal: when s1.jury_over is true, cannot complete Schedule 1, line 24a (more than the jury duty pay received). The jury duty pay given to your employer cannot be more than the jury duty pay reported on line 8h; correct the two amounts.
+- printed "25" (NonNegDollars): Enter the amount from line 24a.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s1.jury_to_employer_if_pay "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)" (NonNegDollars): Choose — [helper "Jury duty pay on line 8h is more than zero" = true → helper "Jury duty pay you gave to your employer because your employer paid your salary while you served on the jury"] [helper "Jury duty pay on line 8h is more than zero" = false → helper "Year parameter sales.zero"]
+- s1.jury_over "The jury duty pay given to the employer is more than the jury duty pay on line 8h" (Bool): helper "Jury duty pay you gave to your employer, asked only when there is jury duty pay on line 8h (zero otherwise)" > line 8h
+- line 8h "Jury duty pay" (a line of this form judged separately) (NonNegDollars): Input — Jury duty pay you (and, on a joint return, your spouse) received in 2025, including any you gave to your employer; zero if none
+- s1.has_jury_pay "Jury duty pay on line 8h is more than zero" (Bool): line 8h > helper "Year parameter sales.zero"
+- s1.jury_to_employer "Jury duty pay you gave to your employer because your employer paid your salary while you served on the jury" (NonNegDollars): Input — The part of the jury duty pay on line 8h that you (or, on a joint return, your spouse) gave to your employer because your employer paid your salary while you served on the jury; zero if none
+- s1.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s1 (2025; created 2025-07-25) page 1 of 2, as laid out =====
+SCHEDULE 1                                                                                                                    OMB No. 1545-0074
+                                Additional Income and Adjustments to Income
+(Form 1040)
+Department of the Treasury
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.                                       2025
+                                                                                                                              Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                     Sequence No. 01
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                             Your social security number
+
+
+For 2025, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items
+sold at a loss . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Note: The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the
+nature of the transaction. See www.irs.gov/1099k.
+  Part I       Additional Income
+  1   Taxable refunds, credits, or offsets of state and local income taxes . . . . . . . . . .               .   .        1
+  2a  Alimony received . . . . . . . . . . . . . . . . . . . . . . . . . .                                   .   .       2a
+    b Date of original divorce or separation agreement (see instructions):
+  3   Business income or (loss). Attach Schedule C . . . . . . . . . . . . . . . . .                         . .         3
+  4   Other gains or (losses). Check if any from Form(s):       4797          4684     . . . . . . .         . .         4
+  5   Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E . . .      .  .        5
+  6   Farm income or (loss). Attach Schedule F . . . . . . . . . . . . . . . . . .                           . .         6
+  7   Unemployment compensation. If you repaid a 2025 overpayment (see instructions), check here              and
+      enter amount repaid:                          . . . . . . . . . . . . . . . . . .                      . .         7
+  8   Other income:
+    a Net operating loss . . . . . . . . . . . . . . . . . . . .                           8a (                      )
+    b Gambling . . . . . . . . . . . . . . . . . . . . . . .                               8b
+    c Cancellation of debt . . . . . . . . . . . . . . . . . . .                           8c
+    d Foreign earned income exclusion from Form 2555 . . . . . . . . .                     8d (                      )
+    e Income from Form 8853 . . . . . . . . . . . . . . . . . .                            8e
+    f Income from Form 8889 . . . . . . . . . . . . . . . . . .                             8f
+    g Alaska Permanent Fund dividends         . . . . . . . . . . . . . .                  8g
+    h Jury duty pay . . . . . . . . . . . . . . . . . . . . .                              8h
+    i Prizes and awards . . . . . . . . . . . . . . . . . . . .                             8i
+    j Activity not engaged in for profit income     . . . . . . . . . . . .                 8j
+    k Stock options . . . . . . . . . . . . . . . . . . . . .                              8k
+    l Income from the rental of personal property if you engaged in the rental for
+      profit but were not in the business of renting such property . . . . . .              8l
+    m Olympic and Paralympic medals and USOC prize money (see instructions) .              8m
+    n Section 951(a) inclusion (see instructions) . . . . . . . . . . . .                  8n
+    o Section 951A(a) inclusion (see instructions) . . . . . . . . . . . .                 8o
+    p Section 461(l) excess business loss adjustment . . . . . . . . . .                   8p
+    q Taxable distributions from an ABLE account (see instructions) . . . . .              8q
+    r Scholarship and fellowship grants not reported on Form W-2 . . . . . .                8r
+    s Nontaxable amount of Medicaid waiver payments included on Form 1040, line
+      1a or 1d . . . . . . . . . . . . . . . . . . . . . . .                               8s (                      )
+    t Pension or annuity from a nonqualifed deferred compensation plan or a
+      nongovernmental section 457 plan . . . . . . . . . . . . . .                          8t
+    u Wages earned while incarcerated . . . . . . . . . . . . . . .                        8u
+    v Digital assets received as ordinary income not reported elsewhere. See
+      instructions . . . . . . . . . . . . . . . . . . . . . .                             8v
+    z Other income. List type and amount:
+
+                                                                                    8z
+  9     Total other income. Add lines 8a through 8z . . . . . . . . . . . . . . . . . . .                                9
+ 10     Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040,
+        1040-SR, or 1040-NR, line 8 . . . . . . . . . . . . . . . . . . . . . . . .                                      10
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71479F         Schedule 1 (Form 1040) 2025 Created 7/25/25
+
+
+===== f1040s1 (2025; created 2025-07-25) page 2 of 2, as laid out =====
+Schedule 1 (Form 1040) 2025                                                                                                            Page 2
+  Part II     Adjustments to Income
+ 11     Educator expenses       . . . . . . . . . . . . . . . . . . . . . . . . . . .                                11
+ 12     Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach
+        Form 2106 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        12
+ 13     Health savings account deduction. Attach Form 8889 . . . . . . . . . . . . . . . .                           13
+ 14     Moving expenses for members of the Armed Forces. Attach Form 3903. If claiming only storage fees
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            14
+ 15     Deductible part of self-employment tax. Attach Schedule SE . . . . . . . . . . . . . .                       15
+ 16     Self-employed SEP, SIMPLE, and qualified plans . . . . . . . . . . . . . . . . . .                           16
+ 17     Self-employed health insurance deduction . . . . . . . . . . . . . . . . . . . .                             17
+ 18     Penalty on early withdrawal of savings . . . . . . . . . . . . . . . . . . . . .                             18
+ 19a    Alimony paid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                    19a
+    b   Recipient’s SSN      . . . . . . . . . . . . . . . . . . . . . .
+    c   Date of original divorce or separation agreement (see instructions):
+ 20     IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year
+        (see instructions), check here      . . . . . . . . . . . . . . . . . . . . . . .                            20
+ 21     Student loan interest deduction . . . . . . . . . . . . . . . . . . . . . . .                                21
+ 22     Reserved for future use . . . . . . . . . . . . . . . . . . . . . . . . . .                                  22
+ 23     Archer MSA deduction . . . . . . . . . . . . . . . . . . . . . . . . . .                                     23
+ 24     Other adjustments:
+    a   Jury duty pay (see instructions)    . . . . . . . . . . . . . . .                 24a
+    b   Deductible expenses related to income reported on line 8l from the rental of
+        personal property engaged in for profit . . . . . . . . . . . . .                 24b
+    c   Nontaxable amount of the value of Olympic and Paralympic medals and USOC
+        prize money reported on line 8m . . . . . . . . . . . . . . .                     24c
+    d   Reforestation amortization and expenses . . . . . . . . . . . .                   24d
+    e   Repayment of supplemental unemployment benefits under the Trade Act of
+        1974 . . . . . . . . . . . . . . . . . . . . . . . .                              24e
+    f   Contributions to section 501(c)(18)(D) pension plans . . . . . . . . .            24f
+    g   Contributions by certain chaplains to section 403(b) plans . . . . . . .          24g
+    h   Attorney fees and court costs for actions involving certain unlawful
+        discrimination claims (see instructions) . . . . . . . . . . . . .                24h
+    i   Attorney fees and court costs you paid in connection with an award from the
+        IRS for information you provided that helped the IRS detect tax law violations 24i
+    j   Housing deduction from Form 2555 . . . . . . . . . . . . . .                      24j
+    k   Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)         24k
+    z   Other adjustments. List type and amount:
+
+                                                                                  24z
+ 25     Total other adjustments. Add lines 24a through 24z . . . . . . . . . . . . . . . . .                         25
+ 26     Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form
+        1040, 1040-SR, or 1040-NR, line 10 . . . . . . . . . . . . . . . . . . . . . .                               26
+                                                                                                                   Schedule 1 (Form 1040) 2025
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 99 of 126, as laid out =====
+Student Loan Interest Deduction Worksheet—Schedule 1, Line 21
+
+ Before you begin:                      If the instructions for Schedule 1, line 24z, have you enter a write-in adjustment on line 24z, figure that
+                                        write-in before completing this worksheet (see the instructions for Schedule 1, line 24z).
+                                        Be sure you have read the Exception in the instructions for this line to see if you can use this worksheet
+                                        instead of Pub. 970 to figure your deduction.
+  1.   Enter the total interest you paid in 2025 on qualified student loans (see the instructions for line 21). Don’t
+       enter more than $2,500 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1.
+  2.   Enter the amount from Form 1040 or 1040-SR, line 9 . . . . . . . . . . . . . . . . . . . . . . . . . 2.
+  3.   Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and
+       25 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3.
+  4.   Subtract line 3 from line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4.
+  5.   Enter the amount shown below for your filing status.
+       • Single, head of household, or qualifying
+        surviving spouse—$85,000                                                                                       ...........
+                                                                                                                                               5.
+       • Married filing jointly—$170,000
+  6.   Is the amount on line 4 more than the amount on line 5?
+             No. Skip lines 6 and 7, enter -0- on line 8, and go to line 9.
+             Yes. Subtract line 5 from line 4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6.
+  7.   Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at
+       least three places). If the result is 1.000 or more, enter 1.000 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7.                                 .
+  8.   Multiply line 1 by line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8.
+  9.   Student loan interest deduction. Subtract line 8 from line 1. Enter the result here and on Schedule 1,
+       line 21.
+       Don’t include this amount in figuring any other deduction on your return (such as on Schedule A, C,
+       E, etc.) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9.
+
+
+
+   2. Any person who was your de-                                   books and supplies. The expenses must                                      Line 24b
+pendent when the loan was taken out.                                be for education in a degree, certificate,
+                                                                    or similar program at an eligible educa-                                   Enter the deductible expenses related to
+   3. Any person you could have
+                                                                    tional institution. An eligible education-                                 income reported on line 8l from the rent-
+claimed as a dependent for the year the
+                                                                    al institution includes most colleges,                                     al of personal property you engaged in
+loan was taken out except that:
+                                                                    universities, and certain vocational                                       for profit but were not in the business of
+   a. The person filed a joint return;                                                                                                         renting such property.
+                                                                    schools. For details, see Pub. 970.
+   b. The person had gross income that
+                                                                                                                                               Line 24c
+was equal to or more than the exemption
+amount for that year or $5,200 for 2025;
+                                                                    Line 22
+                                                                    Line 22 has been reserved for future use.                                  Enter the nontaxable amount of the val-
+or                                                                                                                                             ue of Olympic and Paralympic medals
+   c. You, or your spouse if filing
+                                                                    Line 23
+                                                                                                                                               and USOC prize money reported on
+jointly, could be claimed as a dependent                                                                                                       line 8m.
+on someone else’s return.
+                                                                    Archer MSA Deduction
+   However, a loan isn’t a qualified stu-                                                                                                      Line 24d
+                                                                    See Form 8853.
+dent loan if (a) any of the proceeds were                                                                                                      Enter reforestation amortization and ex-
+used for other purposes, or (b) the loan
+                                                                    Lines 24a Through 24z                                                      penses (see the Instructions for Form
+was from either a related person or a                                                                                                          4562).
+person who borrowed the proceeds un-                                Line 24a
+der a qualified employer plan or a con-
+                                                                    Jury duty pay. Enter your jury duty                                        Line 24e
+tract purchased under such a plan. For
+                                                                    pay if you gave the pay to your employ-                                    Enter repayment of supplemental unem-
+details, see Pub. 970.
+                                                                    er because your employer paid your sal-                                    ployment benefits under the Trade Act
+Qualified higher education expenses.                                ary while you served on the jury.                                          of 1974 (see Pub. 525).
+Qualified higher education expenses
+generally include tuition, fees, room and
+board, and related expenses such as
+
+
+
+                                                                                                                                                                                       99
+
+
+===== p525 (2025) page 34 of 42, in reading order =====
+gross income on Schedule 1 (Form 1040), line 8z.
+Bequest for services. If you receive cash or other property as a bequest for services you performed while the decedent was alive, the value is taxable compensation.
+Gulf oil spill. If you received payments for lost wages or income, property damage, or physical injury due to the Gulf oil spill, the payment may be taxable.
+Lost wages or income. Payments you received for lost wages, lost business income, or lost profits are taxable.
+Property damage. Payments you received for property damage aren’t taxable if the payments aren’t more than your adjusted basis in the property. If the payments are more than your adjusted basis, you’ll realize a gain. If the damage was due to an involuntary conversion, you may defer the tax on the gain if you purchase qualified replacement property. See Pub. 544. If the payments (including insurance proceeds) you received, or expect to receive, are less than your adjusted basis, you may be able to claim a casualty deduction. See Pub. 547.
+Physical injury. Payments you received for personal physical injuries or physical sickness aren’t taxable. This includes payments for emotional distress that is attributable to personal physical injuries or physical sickness. Payments for emotional distress that aren’t attributable to personal physical injuries or physical sickness are taxable.
+Historic preservation grants. Don’t include in your income any payment you receive under the National Historic Preservation Act to preserve a historically significant property.
+Hobby losses. Losses from a hobby aren’t deductible from other income. A hobby is an activity from which you don’t expect to make a profit. See Activity not for profit, earlier, under Other Income.
+Caution: If you collect stamps, coins, or other items as a hobby for recreation and pleasure, and you sell any of the items, your gain is taxable as a capital gain. However, if you sell items from your collection at a loss, you can’t deduct the loss.
+Holocaust victims restitution. Restitution payments you receive as a Holocaust victim (or the heir of a Holocaust victim) and interest earned on the payments aren’t taxable. Excludable interest is earned by escrow accounts or settlement funds established for holding funds prior to the settlement. You also don’t include the restitution payments and interest the funds earned prior to disbursement in any calculation in which you would ordinarily add excludable income to your AGI, such as the calculation to determine the taxable part of social security benefits. If the payments are made in property, your basis in the property is its FMV when you receive it. Excludable restitution payments are payments or distributions made by any country or any other entity because of persecution of an individual on the basis of race, religion, physical
+or mental disability, or sexual orientation by Nazi Germany, any other Axis regime, or any other Nazi-controlled or Nazi-allied country, whether the payments are made under a law or as a result of a legal action. They include compensation or reparation for property losses resulting from Nazi persecution, including proceeds under insurance policies issued before and during World War II by European insurance companies.
+Illegal activities. Income from illegal activities, such as money from dealing illegal drugs, must be included in your income on Schedule 1 (Form 1040), line 8z, or on Schedule C (Form 1040) if from your self-employment activity.
+Indian fishing rights. If you’re a member of a qualified Indian tribe that has fishing rights secured by treaty, Executive order, or an Act of Congress as of March 17, 1988, don’t include in your income amounts you receive from activities related to those fishing rights. The income isn’t subject to income tax, self-employment tax, or employment taxes.
+Indian money account litigation settlement. Amounts received by an individual Indian as a lump sum or periodic payment pursuant to the Class Action Settlement Agreement dated December 7, 2009, aren’t included in gross income. This amount won’t be used to figure AGI or MAGI in applying any Internal Revenue Code provision that takes into account excludable income.
+Interest on frozen deposits. In general, you exclude from your income the amount of interest earned on a frozen deposit. A deposit is frozen if, at the end of the calendar year, you can’t withdraw any part of the deposit because: • The financial institution is bankrupt or insolvent, or • The state where the institution is located has placed limits on withdrawals because other financial institutions in the state are bankrupt or insolvent.
+Excludable amount. The amount of interest you exclude from income for the year is the interest that was credited on the frozen deposit for that tax year minus the sum of:
+1. The net amount withdrawn from the deposit during that year, and
+2. The amount that could have been withdrawn at the end of that tax year (not reduced by any penalty for premature withdrawals of a time deposit).
+The excluded part of the interest is included in your income in the tax year it becomes withdrawable.
+Interest on qualified savings bonds. You may be able to exclude from income the interest from qualified U.S. savings bonds you redeem if you pay qualified higher education expenses in the same year. Qualified higher education expenses are those you pay for tuition and required fees at an eligible educational institution for you, your spouse, or your dependent. A qualified U.S. savings bond is a series EE bond issued after 1989 or a series I bond. The bond must have been issued to you when you were
+24 years of age or older. For more information on this exclusion, see Education Savings Bond Program in chapter 1 of Pub. 550 and in chapter 9 of Pub. 970.
+Interest on state and local government obligations. This interest is usually exempt from federal tax. However, you must show the amount of any tax-exempt interest on your federal income tax return. For more information, see State or Local Government Obligations in chapter 1 of Pub. 550.
+Job interview expenses. If a prospective employer asks you to appear for an interview and either pays you an allowance or reimburses you for your transportation and other travel expenses, the amount you receive isn’t taxable in most cases. You include in income only the amount you receive that is more than your actual expenses.
+Jury duty. Jury duty pay you receive must be included in your income on Schedule 1 (Form 1040), line 8h. If you must give the pay to your employer because your employer continues to pay your salary while you serve on the jury, you can deduct the amount turned over to your employer as an adjustment to income. Enter the amount you repay your employer on Schedule 1 (Form 1040), line 24a.
+Kickbacks. You must include kickbacks, side commissions, push money, or similar payments you receive in your income on Schedule 1 (Form 1040), line 8z; or on Schedule C (Form 1040) if from your self-employment activity.
+Example 37. You sell cars and help ar- range car insurance for buyers. Insurance brokers pay back part of their commissions to you for referring customers to them. You must include the kickbacks in your income.
+Manufacturer incentive payments. You must include as other income on Schedule 1 (Form 1040), line 8z (or Schedule C (Form 1040) if you’re self-employed), incentive payments from a manufacturer that you receive as a salesperson. This is true whether you receive the payment directly from the manufacturer or through your employer.
+Example 38. You sell cars for an automobile dealership and receive incentive payments from the automobile manufacturer every time you sell a particular model of car. You report the incentive payments on Schedule 1 (Form 1040), line 8z.
+Medical savings accounts (Archer MSAs and Medicare Advantage MSAs). In most cases, you don’t include in income amounts you withdraw from your Archer MSA or Medicare Advantage MSA if you use the money to pay for qualified medical expenses. Generally, qualified medical expenses are those you can deduct on Schedule A (Form 1040). For more information about Archer MSAs or Medicare Advantage MSAs, see Pub. 969.
+Overtime. If you earned qualified overtime, you may be eligible to deduct up to $12,500 ($25,000 if married filing jointly) of your qualified
+34
+Publication 525 (2025)
+

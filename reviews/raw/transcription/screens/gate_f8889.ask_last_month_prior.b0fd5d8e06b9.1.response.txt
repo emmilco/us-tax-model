@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer made a qualified HSA funding distribution early in 2024 and stopped being an eligible individual during its testing period. They became eligible again by December 1, 2024, used the last-month rule for 2024, and then stopped being eligible again in 2025. Because the 2024 QHFD testing period was already failed, the computed condition is false, so the last-month-rule question is never asked and line 18 is zero."
+    irs_text: "i8889 p. 9, Part III: 'Use Part III to figure any additional income ... for failure to be an eligible individual during the testing period for: • Last-month rule ... or • A qualified HSA funding distribution'; Line 18: 'Enter on line 18 the excess of the amount contributed over the redetermined amount.' Line 19: 'Enter the total of any qualified HSA funding distribution.'"
+    why: "The instructions treat the two testing periods as separate and give each its own line, with nothing saying that failing the QHFD testing period cancels the last-month-rule inclusion. The 'Year parameter hsa.no' branch therefore drops a line 18 amount that the IRS text requires."
+  - kind: "NARROW"
+    situation: "A filer's 2024 QHFD testing period and 2024 last-month-rule testing period are both failed in 2025, for example by losing HDHP coverage in mid-2025. The tool treats the QHFD failure as already failed and never asks about the last-month rule."
+    irs_text: "i8889 p. 2, Testing period: 'If you fail to remain an eligible individual during this period ... you will have to include in income the total contributions made that would not have been made except for the last-month rule.' i8889 p. 8, Testing period: '... you will have to include the qualified HSA funding distribution in income in the year in which you fail to be an eligible individual.'"
+    why: "Both inclusions arise in the same year from the same failure, and the IRS text requires each one. A gate that turns off the last-month-rule question whenever the QHFD testing period has failed misses the line 18 amount."
+```

@@ -1,0 +1,859 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s3
+Title: Schedule 3 — selected lines
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+- printed "1" (Dollars): Enter the amount from ftc helper "Credit is the smaller of creditable foreign tax and regular income tax; zero if no foreign tax".
+- printed "2" (NonNegDollars): Choose — [f2441 helper "Did you pay for the care of a qualifying person so you could work or look for work?" = true → f2441 line 11] [f2441 helper "Did you pay for the care of a qualifying person so you could work or look for work?" = false → helper "Year parameter sales.zero"]
+- printed "3" (Dollars): Choose — [f8863 helper "An education credit can be claimed on this return: expenses paid, and neither you nor your spouse is claimed as a dependent" = true → f8863 line 19] [f8863 helper "An education credit can be claimed on this return: expenses paid, and neither you nor your spouse is claimed as a dependent" = false → helper "Year parameter sales.zero"]
+- printed "4" (NonNegDollars): Enter the amount from f8880 line 12.
+- printed "5a" (NonNegDollars): Choose — [f5695 helper "Any residential clean energy property paid for in 2025, or a carryforward from 2024" = true → f5695 line 15] [f5695 helper "Any residential clean energy property paid for in 2025, or a carryforward from 2024" = false → helper "Year parameter sales.zero"]
+- printed "5b" (NonNegDollars): Choose — [f5695 helper "Any energy efficient home improvement costs for 2025 (counted when the original installation is completed)" = true → f5695 line 32] [f5695 helper "Any energy efficient home improvement costs for 2025 (counted when the original installation is completed)" = false → helper "Year parameter sales.zero"]
+- printed "8" (Dollars): Add line 1, line 2, line 3, line 4, line 5a, line 5b, and helper "Year parameter sales.zero".
+    refusal: when scope.credits is true, cannot complete Other credit forms (Schedule 3 lines 6a to 6z; Form 1040 lines 30 and 31). Credits other than the foreign tax credit by election, the excess social security credit, the Schedule 8812 credits, the earned income credit, the child and dependent care credit, the saver's credit, the residential energy credits, the net premium tax credit figured on Form 8962 and the education credits (Form 8863) require forms outside this proof of concept.
+- printed "9" (NonNegDollars): Choose — [f8962 helper "Any Form 1095-A, so Form 8962 is prepared" = true → f8962 line 26] [f8962 helper "Any Form 1095-A, so Form 8962 is prepared" = false → helper "Year parameter sales.zero"]
+- printed "10" (NonNegDollars): Input — Amount paid with request for extension to file
+- printed "11" (NonNegDollars): Add person.credit over every confirmed person entry, within the current person when parent-bound. An unanswered roster is unknown.
+    refusal: when s3.mfs is true, cannot complete Married filing separately. The rules for a married filing separately return (among them a spouse who itemizes, the Social Security base for spouses who lived together and the credits a separate return cannot take) are outside this tool. Married filing jointly is supported.
+- printed "12" (NonNegDollars): Input — Credit for federal tax on fuels from Form 4136 (supplied subtotal; preparation outside Stage 2)
+- printed "14" (NonNegDollars): Input — Total other payments or refundable credits (supplied subtotal; preparation outside Stage 2)
+- printed "15" (NonNegDollars): Add line 9, line 10, line 11, line 12, and line 14.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- ftc.credit "Credit is the smaller of creditable foreign tax and regular income tax; zero if no foreign tax" (on ftc) (Dollars): Choose — [helper "Positive foreign taxes" = true → helper "Smaller of ftc.taxes, ftc.regular_tax"] [helper "Positive foreign taxes" = false → helper "Year parameter sales.zero"]
+    refusal: when ftc.needs1116 is true, cannot complete Form 1116. The small-tax election is unavailable or not chosen. Form 1116 is deferred, not dropped; prepare it separately.
+- f2441.care "Did you pay for the care of a qualifying person so you could work or look for work?" (on f2441) (Bool): Input — In 2025, did you (or your spouse, if filing jointly) pay for, or incur expenses for, the care of a qualifying person — your child under age 13, or a dependent or spouse who was not able to care for themselves — so that you (and your spouse) could work or look for work? Include 2024 care you paid for in 2025 and 2025 care you will pay for in 2026.
+- s3.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- f8863.eligible "An education credit can be claimed on this return: expenses paid, and neither you nor your spouse is claimed as a dependent" (on f8863) (Bool): helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" = true and helper "Number of the people on the return (you, and your spouse if filing jointly) claimed as a dependent on another person's 2025 tax return" = 0 (a count)
+- f5695.part1_any "Any residential clean energy property paid for in 2025, or a carryforward from 2024" (on f5695) (Bool): Input — Did you pay in 2025 for solar electric, solar water heating, small wind energy, geothermal heat pump, battery storage or fuel cell property for a home in the United States, or do you have a residential clean energy credit carryforward from line 16 of your 2024 Form 5695?
+- f5695.part2_any "Any energy efficient home improvement costs for 2025 (counted when the original installation is completed)" (on f5695) (Bool): Input — Did you have 2025 costs for insulation or air sealing, exterior doors, exterior windows or skylights, central air conditioners, natural gas, propane or oil water heaters, furnaces or hot water boilers, electric or natural gas heat pumps or heat pump water heaters, biomass stoves or boilers, panelboards, subpanelboards, branch circuits or feeders, or a home energy audit, for a home in the United States? A cost of an item counts in 2025 when its original installation is completed in 2025 (for a cost connected with the reconstruction of your home, when your original use of the reconstructed home begins), whenever you paid it; an item installed after 2025 does not qualify.
+- scope.credits "Do you want to claim any credit other than the foreign tax credit claimed without Form 1116, the excess social security credit, the child tax credit, the credit for other dependents, the additional child tax credit, the earned income credit, the credit for child and dependent care expenses (Form 2441), the retirement savings contributions credit (Form 8880), the residential energy credits (Form 5695), the net premium tax credit this tool figures on Form 8962 from your Forms 1095-A (Schedule 3 line 9) and the education credits this tool figures on Form 8863 (the American opportunity and lifetime learning credits), or do you have any other amount for Schedule 3 Part I (for example a Form 8978 adjustment)?" (on scope) (Bool): Input — Do you want to claim any credit other than the foreign tax credit claimed without Form 1116, the excess social security credit, the child tax credit, the credit for other dependents, the additional child tax credit, the earned income credit, the credit for child and dependent care expenses (Form 2441), the retirement savings contributions credit (Form 8880), the residential energy credits (Form 5695), the net premium tax credit this tool figures on Form 8962 from your Forms 1095-A (Schedule 3 line 9) and the education credits this tool figures on Form 8863 (the American opportunity and lifetime learning credits), or do you have any other amount for Schedule 3 Part I (for example a Form 8978 adjustment)?
+- f8962.any "Any Form 1095-A, so Form 8962 is prepared" (on f8962) (Bool): helper "Number of Forms 1095-A" > 0 (a count)
+- s3.mfs "Married filing separately" (Bool): f1040 line Filing Status = 'mfs'
+- person line credit "Excess social security tax withheld, figured separately for this person" (on person) (NonNegDollars): Choose — [line eligible = true → line excess] [line eligible = false → line zero]
+    refusal: when person.rrta is true, cannot complete Schedule 3 line 11 (RRTA path). This stage handles Social Security only. Use the railroad retirement instructions; excess Tier 2 tax uses Form 843 rather than Form 1040.
+    refusal: when person.over is true, cannot complete Form 843. An employer withheld more than $10,918.20. Ask that employer to adjust the tax. If the employer does not adjust the overcollection, you can file a refund claim using Form 843. This tool cannot complete the credit until the overcollection is resolved.
+- ftc.has_tax "Positive foreign taxes" (on ftc) (Bool): helper "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7" > $0
+- ftc.limited "Smaller of ftc.taxes, ftc.regular_tax" (on ftc) (Dollars): Enter the smaller of helper "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7" or helper "Regular tax for the limit (Form 1040 line 16 plus Schedule 2 line 1z)".
+- ftc.zero "Year parameter sales.zero" (on ftc) (NonNegDollars): Enter $0 (sales.zero).
+- ftc.needs1116 "Fails a condition of the election" (on ftc) (Bool): helper "Positive foreign taxes" = true and (helper "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7" > helper "Year parameter ftc.limit" or helper "Was all foreign-source gross income passive category income under the small-tax election rules?" = false or helper "Were all foreign income and taxes reported on qualified payee statements?" = false or helper "Have creditability, holding-period, related-payment and required foreign-tax reduction rules been satisfied?" = false or helper "Elect the credit without Form 1116, with no carryover to or from this election year?" = false)
+- f8863.paid "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim" (on f8863) (Bool): Input — Did anyone pay qualified education expenses in 2025 for you, your spouse if filing jointly, or a dependent you claim, at a college, university, vocational school or other postsecondary school (for tuition, required fees or course materials)?
+- f8863.claimed_count "Number of the people on the return (you, and your spouse if filing jointly) claimed as a dependent on another person's 2025 tax return" (on f8863) (Count): Add person.one over every confirmed person entry for which helper "Are you claimed as a dependent on someone else's 2025 tax return?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- f8962.forms "Number of Forms 1095-A" (on f8962) (Count): Add f1095a.one over every confirmed f1095a entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line rrta "Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?" (on person) (Bool): Input — Do any wage statements report railroad retirement compensation or taxes (W-2 box 14), or did you file Form CT-2 as an employee representative?
+- person line over "Any employer withheld more than the limit" (on person) (Bool): line overcount > 0 (a count)
+- person line eligible "More than one employer and total social security wages over $176,100" (on person) (Bool): line employers > 1 (a count) and line wages > $176,100 (ss.base)
+- person line excess "Withholding above $10,918.20, if any" (on person) (NonNegDollars): Subtract $10,918.20 (ss.limit) from line withheld. If zero or less, enter -0-.
+- person line zero "No excess credit" (on person) (NonNegDollars): Enter $0 (ss.zero).
+- ftc.taxes "Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7" (on ftc) (NonNegDollars): Input — Total creditable foreign taxes after required reductions; generally Form 1099-INT box 6 and Form 1099-DIV box 7
+- ftc.regular_tax "Regular tax for the limit (Form 1040 line 16 plus Schedule 2 line 1z)" (on ftc) (Dollars): Add f1040 line 16 and s2 line 1z.
+- ftc.limit "Year parameter ftc.limit" (on ftc) (NonNegDollars): Enter single $300; mfj $600; mfs $300; hoh $300; qss $300 (ftc.limit).
+- ftc.all_passive "Was all foreign-source gross income passive category income under the small-tax election rules?" (on ftc) (Bool): Input — Was all foreign-source gross income passive category income under the small-tax election rules?
+- ftc.statements "Were all foreign income and taxes reported on qualified payee statements?" (on ftc) (Bool): Input — Were all foreign income and taxes reported on qualified payee statements?
+- ftc.eligible "Have creditability, holding-period, related-payment and required foreign-tax reduction rules been satisfied?" (on ftc) (Bool): Input — Have creditability, holding-period, related-payment and required foreign-tax reduction rules been satisfied?
+- ftc.elect "Elect the credit without Form 1116, with no carryover to or from this election year?" (on ftc) (Bool): Input — Elect the credit without Form 1116, with no carryover to or from this election year?
+- person.one "One entry for this person" (on person) (Count): Enter 1 (person.one).
+- f1095a.one "One Form 1095-A" (on f1095a) (Count): Enter 1 (sales.one).
+- person line overcount "Number of employers that withheld more than the limit" (on person) (Count): Add w2.one over every confirmed w2 entry for which helper "Did this employer withhold more than $10,918.20?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- person line employers "Total w2.one for this person" (on person) (Count): Add w2.one over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line wages "Total w2.wages for this person" (on person) (NonNegDollars): Add w2.wages over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- person line withheld "Total w2.box4 for this person" (on person) (NonNegDollars): Add w2.box4 over every confirmed w2 entry, within the current person when parent-bound. An unanswered roster is unknown.
+- w2.one "One employer entry" (on w2) (Count): Enter 1 (ss.one).
+- w2.wages "Add social security wages and social security tips" (on w2) (NonNegDollars): Add line 3 and line 7.
+- w2 line 4 "Social security tax withheld" (on w2) (NonNegDollars): Input — Social security tax withheld
+- w2 line 3 "Social security wages" (on w2) (NonNegDollars): Input — Social security wages
+- w2 line 7 "Social security tips" (on w2) (NonNegDollars): Input — Social security tips
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+- f1040 line 16: "Tax (see instructions). Check if any from Form(s): 1 8814 2 4972 3"
+- f2441 line 11: "Credit for child and dependent care expenses. Enter the smaller of line 9c or line 10 here and on Schedule 3 (Form 1040), line 2"
+- f5695 line 1: "Qualified solar electric property costs"
+- f5695 line 3: "Qualified small wind energy property costs"
+- f5695 line 15: "Residential clean energy credit. Enter the smaller of line 13 or line 14. Also include this amount on Schedule 3 (Form 1040), line 5a"
+- f5695 line 32: "Energy efficient home improvement credit. Enter the smaller of line 30 or line 31. Also include this amount on Schedule 3 (Form 1040), line 5b"
+- f8863 line 1: "After completing Part III for each student, enter the total of all amounts from all Parts III, line 30"
+- f8863 line 19: "Nonrefundable education credits. Enter the amount from line 7 of the Credit Limit Worksheet here and on Schedule 3 (Form 1040), line 3"
+- f8880 line 12: "Credit for qualified retirement savings contributions. Enter the smaller of line 10 or line 11 here and on Schedule 3 (Form 1040), line 4"
+- f8962 line 26: "Net PTC (to Schedule 3, line 9)"
+- s2 line 1z: "Add lines 1a through 1y (lines 1b to 1y are refused by the Schedule 2 screen)"
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040s3 (2025; created 2025-11-17) page 1 of 1, as laid out =====
+SCHEDULE 3                                                                                                                     OMB No. 1545-0074
+                                           Additional Credits and Payments
+                                                                                                                                2025
+(Form 1040)
+                                               Attach to Form 1040, 1040-SR, or 1040-NR.
+Department of the Treasury                                                                                                     Attachment
+Internal Revenue Service          Go to www.irs.gov/Form1040 for instructions and the latest information.                      Sequence No. 03
+Name(s) shown on Form 1040, 1040-SR, or 1040-NR                                                                  Your social security number
+
+
+  Part I       Nonrefundable Credits
+  1   Foreign tax credit. Attach Form 1116 if required . . . . . . . . . . . . . .                       .   .    .   .    1
+  2   Credit for child and dependent care expenses from Form 2441, line 11. Attach Form 2441             .   .    .   .    2
+  3   Education credits from Form 8863, line 19 . . . . . . . . . . . . . . . .                          .   .    .   .    3
+  4   Retirement savings contributions credit. Attach Form 8880 . . . . . . . . . .                      .   .    .   .    4
+  5a Residential clean energy credit from Form 5695, line 15 . . . . . . . . . . .                       .   .    .   .   5a
+    b Energy efficient home improvement credit from Form 5695, line 32       . . . . . . .               .   .    .   .   5b
+  6   Other nonrefundable credits:
+    a General business credit. Attach Form 3800 . . . . . . . . . . . .               6a
+    b Credit for prior year minimum tax. Attach Form 8801 . . . . . . . .             6b
+    c Adoption credit. Attach Form 8839 . . . . . . . . . . . . . .                   6c
+    d Credit for the elderly or disabled. Attach Schedule R      . . . . . . . .      6d
+    e Reserved for future use . . . . . . . . . . . . . . . . . .                     6e
+    f Clean vehicle credit. Attach Form 8936 . . . . . . . . . . . . .                 6f
+    g Mortgage interest credit. Attach Form 8396 . . . . . . . . . . .                6g
+    h District of Columbia first-time homebuyer credit. Attach Form 8859 . . . .      6h
+    i Qualified electric vehicle credit. Attach Form 8834 . . . . . . . . .            6i
+    j Alternative fuel vehicle refueling property credit. Attach Form 8911 . . . .     6j
+    k Credit to holders of tax credit bonds. Attach Form 8912 . . . . . . .           6k
+    l Amount on Form 8978, line 14. See instructions . . . . . . . . . .               6l
+    m Credit for previously owned clean vehicles. Attach Form 8936 . . . . .          6m
+    z Other nonrefundable credits. List type and amount:
+
+                                                                                        6z
+  7     Total other nonrefundable credits. Add lines 6a through 6z . . . . . . . . . . . . .                          .    7
+  8     Add lines 1 through 4, 5a, 5b, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20               .    8
+  Part II      Other Payments and Refundable Credits
+  9   Net premium tax credit. Attach Form 8962 . . . . . . . . . . . . . . .                       .     .   .    .   .    9
+ 10   Amount paid with request for extension to file (see instructions) . . . . . . . .            .     .   .    .   .   10
+ 11   Excess social security and tier 1 RRTA tax withheld . . . . . . . . . . . .                  .     .   .    .   .   11
+ 12   Credit for federal tax on fuels. Attach Form 4136 . . . . . . . . . . . . .                  .     .   .    .   .   12
+ 13   Other payments or refundable credits:
+    a Form 2439 . . . . . . . . . . . . . . . . . . . . . .                             13a
+    b Section 1341 credit for repayment of amounts included in income from earlier
+      years . . . . . . . . . . . . . . . . . . . . . . . .                             13b
+    c Net elective payment election amount from Form 3800, Part III, line 6, column (j) 13c
+    d Deferred amount of net 965 tax liability (see instructions) . . . . . . .         13d
+    z Other refundable credits (see instructions):
+
+                                                                                      13z
+ 14     Total other payments or refundable credits. Add lines 13a through 13z . . . . . . .                  .    .   .   14
+ 15     Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31             .    .   .   15
+For Paperwork Reduction Act Notice, see your tax return instructions.        Cat. No. 71480G           Schedule 3 (Form 1040) 2025 Created 11/17/25
+
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 14 of 126, in reading order =====
+U.S. residents for the entire year if both of you are U.S. citizens or residents at the end of the year and either (or both) of you were a nonresident at the beginning of the year (the dual-status spouse(s)). You can only make this choice for 1 year, and it does not apply to any future years. If you and your spouse are making either of these choices to be treated as U.S. residents for 2025, check the box in the Filing Status section and enter the name of the nonresident spouse or dual-status spouse(s) (whichever applies to you) in the entry space. Also check the box and enter their name if you and your nonresident spouse made the choice to be treated as residents in a prior year and the choice remains in effect.
+To make either choice for 2025, you and your spouse must file a joint return and attach a statement, signed by both spouses, to your return. To find out what information must be included in the statement, as well as more information on these choices, see Nonresident Spouse Treated as a Resident for nonresident aliens and Choosing Resident Alien Status for dual-status aliens in Pub. 519.
+!
+CAUTION
+Married Filing Separately
+Check the “Married filing separately” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are married at the end of 2025 and file a separate return. Enter your spouse’s name in the entry space. Be sure to enter your spouse’s SSN or ITIN in the space for spouse’s SSN on Form 1040 or 1040-SR. If your spouse doesn’t have and isn’t required to have an SSN or ITIN, enter “NRA” in the entry space.
+For electronic filing, enter the spouse’s name or “NRA” if the spouse doesn’t have an SSN or ITIN in the entry space.
+If you are married and file a separate return, you generally report only your own income, deductions, and credits. Generally, you are responsible only for the tax on your own income. Different rules apply to people in community property states; see Pub. 555.
+However, you will usually pay more tax than if you use another filing status for which you qualify. Also, if you file a
+separate return, you can’t take the deduction for qualified tips, the deduction for qualified overtime, the enhanced senior deduction, the student loan interest deduction, or the education credits, and you will only be able to take the earned income credit and child and dependent care credit in very limited circumstances. You also can’t take the standard deduction if your spouse itemizes deductions. For situations when you might want to file separately, see Joint and several tax liability, earlier.
+You may be able to file as head
+of household if you had a child
+TIP
+living with you and you lived apart from your spouse during the last 6 months of 2025. See Married persons who live apart, later.
+Head of Household
+You can check the “Head of household” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if you are unmarried and provide a home for certain other persons. You are considered unmarried for this purpose if any of the following applies. • You were legally separated according to your state law under a decree of divorce or separate maintenance at the end of 2025. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married. • You are married but lived apart from your spouse for the last 6 months of 2025 and you meet the other rules under Married persons who live apart, later. • You are married and your spouse was a nonresident alien at any time during the year and the election to treat the alien spouse as a resident alien is not made. See Nonresident aliens and dual-status aliens, earlier. Check the “Head of household” box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies. Test 1. You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent, except under a multiple support agreement (see Who Qualifies as Your Dependent, later). Your parent didn’t have to live with you.
+Test 2. You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year (if half or less, see Exception to time lived with you, later). 1. Any person whom you can claim as a dependent. But don’t include: a. Your child whom you claim as your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later; b. Any person who is your dependent only because the person lived with you for all of 2025; or c. Any person you claimed as a dependent under a multiple support agreement. See Who Qualifies as Your Dependent, later. 2. Your unmarried qualifying child who isn’t your dependent. 3. Your married qualifying child who isn’t your dependent only because you can be claimed as a dependent on someone else’s 2025 return. 4. Your qualifying child who, even though you are the custodial parent, isn’t your dependent because of the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later. If the child isn’t claimed as your dependent, enter the child’s name in the entry space below qualifying surviving spouse. If you don’t enter the name, it will take us longer to process your return.
+Qualifying child. To find out if someone is your qualifying child, see Step 1 under Who Qualifies as Your Dependent, later. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the other person for special circumstances, such as school, vacation, business, medical care, military service, or detention in a
+14
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 117 of 126, in reading order =====
+your spouse, or a dependent enrolled in health insurance through the Marketplace. Eligible individuals may have advance payments of the premium tax credit made on their behalf directly to the insurance company. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance credit payments. Complete Form 8962 to determine the amount of your premium tax credit, if any. If the premium tax credit you can claim exceeds your advance credit payments, your net premium tax credit will be shown on Form 8962, line 26. Enter that amount, if any, on line 9. For more information, see the Instructions for Form 8962.
+Line 10
+Amount Paid With Request for Extension To File
+If you got an automatic extension of time to file Form 1040, 1040-SR, or 1040-NR by filing Form 4868 or by making a payment, enter the amount of the payment or any amount you paid with Form 4868. If you paid a fee when making your payment, don’t include on line 10 the fee you were charged. Also, include any amounts paid with Form 2350.
+Line 11
+Excess Social Security and Tier 1 RRTA Tax Withheld
+If you, or your spouse if filing a joint return, had more than one employer for 2025 and total wages of more than $176,100, too much social security or
+tier 1 railroad retirement (RRTA) tax may have been withheld. You can take a credit on this line for the amount withheld in excess of $10,918.20. But if any one employer withheld more than $10,918.20, you can’t claim the excess on your return. The employer should adjust the tax for you. If the employer doesn’t adjust the overcollection, you can file a claim for refund using Form 843. Figure this amount separately for you and your spouse. You can’t claim a refund for excess tier 2 RRTA tax on Form 1040, 1040-SR, or 1040-NR. Instead, use Form 843.
+Line 12
+Credit for Federal Tax on Fuels
+Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.
+Lines 13a Through 13z Other Payments or Refundable Credits
+Line 13b
+If you are claiming a credit for repayment of amounts you included in your income in an earlier year because it appeared you had a right to the income, enter the amount on line 13b. See Pub. 525 for details about this credit.
+Line 13c
+Enter any net elective payment election amount from Form 3800, Part III, line 6, column (j).
+Line 13d
+If you elected to pay your net 965 tax liability in installments, report the deferred amount on line 13d. Enter the amount of net 965 tax liability remaining to be paid in future years.
+Line 13z
+Other refundable credits. Use line 13z to report the credit under section 960(c) with respect to an excess limitation account. If an increase in the limitation under section 960(c) is more than your U.S. income tax reported on Form 1116, Part III, line 20, the amount of the excess is deemed an overpayment of tax and can be claimed on line 13z as a refundable credit. See section 960(c)(5). Enter “960(c)” and the amount of the credit. See section 960(c) for more information about the circumstances under which an excess in limitation arises. Also, see the instructions for Form 1116, Part III, line 22, for your increase in limitation. Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands. Enter “Form 8689” and the amount paid. If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property, use Form 1062 to figure the amount of your applicable net tax liability. On line 13z, enter 75% of your applicable net tax liability from Form 1062, line 14. Identify as “1062NL.”
+117
+
+
+===== i1116 (2025; printed date 2025-12-23) page 1 of 26, in reading order =====
+2025
+Instructions for Form 1116
+Foreign Tax Credit (Individual, Estate, or Trust)
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 1116 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form1116.
+What’s New
+Form 1116, Part IV. Lines 25 through 32 in Part IV must now be completed even when filing only one Form 1116. We revised the text on Form 1116, line 24, to reflect this change. If filing more than one Form 1116, see Part IV, later.
+New legislation. Recent legislation (P.L. 119-21), adds new section 151(d)(5)(C), which generally provides a $6,000 deduction for the taxpayer and (in the case of a joint return) the taxpayer’s spouse, if they have reached age 65 before the close of the tax year. This deduction is reported on Schedule 1-A (Form 1040), line 37, and needs to be removed from taxable income for purposes of computing the foreign tax credit limitation. See the instructions for line 3b and line 18, later. This deduction is in effect for tax years 2025 through 2028. P.L. 119-21 also adds new section 960(d)(4), which disallows a credit under section 901 for 10% of any foreign income taxes paid or accrued (or deemed paid under section 960(b)(1)) with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a). Section 960(d)(4) applies to foreign income taxes paid or accrued (or deemed paid under section 960(b)(1)) with respect to any amount excluded from gross income under section 959(a) by reason of an inclusion in gross income under section 951A(a) after June 28, 2025. See Part II, later.
+Reminders
+Final foreign tax credit regulations. Final foreign tax credit regulations were published January 4, 2022. The regulations made changes to the rules relating to the creditability of foreign taxes under sections 901 and 903, the applicable period for claiming a credit or deduction for foreign taxes, and the election to claim a provisional credit for contested foreign taxes. A Notice was subsequently released on July 21, 2023, allowing taxpayers to apply prior rules in place of certain rules provided in the regulations. The rules described in this Notice were modified in part by a Notice released on December 11, 2023, to address their application to partnerships and their partners and to extend the relief period until further notice. For more information, see Treasury Decision (T.D.) 9959, 2022-03 I.R.B. 328, available at IRS.gov/irb/ 2022-03_IRB#TD-9959; Notice 2023-55, 2023-32 I.R.B. 427, available at IRS.gov/irb/2023-32_IRB#NOT-2023-55; and
+Notice 2023-80, 2023-52 I.R.B. 1583, available at IRS.gov/irb/2023-52_IRB#NOT-2023-80.
+Alternative minimum tax (AMT). In addition to your regular income tax, you may be liable for the AMT. A foreign tax credit may be allowed in figuring this tax. See the Instructions for Form 6251, Alternative Minimum Tax—Individuals, or the Instructions for Schedule I (Form 1041), Alternative Minimum Tax—Estates and Trusts, for a discussion of the AMT foreign tax credit.
+More Information
+For more information about, or assistance with, figuring the foreign tax credit, the following IRS resources are available.
+Publications. See Pub. 514, Foreign Tax Credit for Individuals. The following publications may also be helpful. • Pub. 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad. • Pub. 519, U.S. Tax Guide for Aliens. • Pub. 570, Tax Guide for Individuals With Income From U.S. Territories. If you are overseas, call 267-941-1000 (not toll free). Write to: Internal Revenue Service, International Accounts, Philadelphia, PA 19255-0725
+General Instructions
+Election To Claim the Foreign Tax Credit Without Filing Form 1116
+You may be able to claim the foreign tax credit without filing Form 1116. By making this election, the foreign tax credit limitation (lines 15 through 23 of the form) won’t apply to you. This election is available only if you meet all of the following conditions.
+• All of your foreign source gross income was “passive category income” (which includes most interest and dividends). See c. Passive Category Income, later. However, for this purpose, passive income also includes (a) income subject to the special rule for high-taxed income, described later; and (b) certain export financing interest. • All the income and any foreign taxes paid on it were reported to you on a qualified payee statement. Qualified payee statements include Form 1099-DIV, Form 1099-INT, Schedule K-1 (Form 1041), Schedule K-3 (Form 1065), Schedule K-3 (Form 1120-S), or similar substitute statements. • Your total creditable foreign taxes aren’t more than $300 ($600 if married filing a joint return).
+This election isn’t available to estates or trusts.
+If you make this election, the following rules apply.
+• You can’t carry over to or from any other year any foreign
+taxes paid or accrued in a tax year to which the election
+Instructions for Form 1116 (2025) Catalog Number 11441F
+Dec 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1116 (2025; printed date 2025-12-23) page 2 of 26, in reading order =====
+applies (but carryovers to and from other years are unaffected). See the instructions for line 10, later. • You are still required to take into account the general rules for determining whether a tax is creditable. See Foreign Taxes Eligible for a Credit and Foreign Taxes Not Eligible for a Credit, later. • You are still required to reduce the taxes available for credit by any amount you would have entered on line 12 of Form 1116. See the instructions for line 12, later.
+To make the election, just enter on the foreign tax credit line of your tax return (for example, Schedule 3 (Form 1040), Part I, line 1) the smaller of (a) your total foreign tax, or (b) your regular tax. See the instructions for line 20, later, for how to figure your regular tax.
+Purpose of Form
+Who should file. File Form 1116 to claim the foreign tax credit if the election, earlier, doesn’t apply and: • You are an individual, estate, or trust; and • You paid or accrued certain foreign taxes to a foreign country or U.S. territory. See Foreign Taxes Eligible for a Credit, later, to determine if the taxes you paid or accrued qualify for the credit. Don’t use Form 1116 to figure a credit for taxes paid to the U.S. Virgin Islands. Instead, use Form 8689, Allocation of Individual Income Tax to the U.S. Virgin Islands.
+Nonresident aliens. If you are a nonresident alien, you generally can’t take the credit. However, you may be able to take the credit if: • You were a resident of Puerto Rico during your entire tax year, or • You pay or accrue tax to a foreign country or U.S. territory on income from foreign sources that is effectively connected with a trade or business in the United States. But if you must pay tax to a foreign country or U.S. territory on income from U.S. sources only because you are a citizen or a resident of that country or U.S. territory, don’t use that tax in figuring the amount of your credit. See section 906 for more information on the foreign tax credit allowed to a nonresident alien individual.
+Separate Schedules and Forms
+• Use Schedule B (Form 1116) to reconcile your prior-year foreign tax carryover with your current-year foreign tax carryover. See Schedule B (Form 1116) and its instructions, and the instructions for line 10, later, for more information. • Use Schedule C (Form 1116) to report foreign tax redeterminations that occurred in the current tax year and that relate to prior tax years. See Schedule C (Form 1116) and its instructions, and Foreign Tax Redeterminations, later, for more information. • Use Form 7204 to consent to extend the time to assess tax related to contested foreign income taxes, if you are electing to claim a provisional foreign tax credit for the contested foreign income taxes.
+Credit or Deduction
+Instead of claiming a credit for eligible foreign taxes, you can choose to deduct foreign income taxes. Form 1040 or 1040-SR filers choosing to do so would deduct foreign income taxes on Schedule A (Form 1040), Itemized Deductions. Generally, if you take the credit for any eligible foreign taxes, you can’t take any part of that year’s foreign taxes as a deduction. However, even if you take the credit for
+eligible foreign taxes for the year, you can take a deduction for the following. • Foreign taxes not allowed as a credit because of boycott provisions. • Taxes paid to certain foreign countries for which a credit has been denied, as described in item 4 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because you don’t meet the holding period requirement, as described in item 5 or 7 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because you have to make related payments, as described in item 6 or 8 under Foreign Taxes Not Eligible for a Credit, later. • Certain taxes paid or accrued to a foreign country in connection with the purchase or sale of oil or gas extracted in that country, as described in item 10 under Foreign Taxes Not Eligible for a Credit, later. • Taxes on income or gain that aren’t creditable because they were paid or accrued in connection with a covered asset acquisition, as described in item 12 under Foreign Taxes Not Eligible for a Credit, later. • If you are an accrual-basis taxpayer or if you elected to claim your foreign tax credit on an accrual basis, taxes paid that relate to a prior tax year in which you elected to claim a deduction instead of a credit in that prior year. See Regulations section 1.901-1(c)(3).
+You may make an election to claim a credit or to change from claiming a deduction to claiming a credit at any time before the end of a special 10-year limitation period described in section 6511(d)(3) (or section 6511(c) if the period is extended by agreement). You may make an election to claim a deduction or to change from claiming a credit to claiming a deduction at any time before the end of the standard 3-year limitation period described in section 6511(a) (or section 6511(c) if the period is extended by agreement). See Regulations section 1.901-1(d) and Pub. 514 for more information.
+Foreign Taxes Eligible for a Credit
+You can take a credit for income, war profits, and excess profits taxes paid or accrued during your tax year to any foreign country or U.S. territory, or any political subdivision (for example, city, state, or province) of the country or territory. This includes taxes paid or accrued in lieu of a foreign or territory income, war profits, or excess profits tax that is otherwise generally imposed. For purposes of the credit, U.S. territories include Puerto Rico, the U.S. Virgin Islands, Guam, the Commonwealth of the Northern Mariana Islands, and American Samoa. See Pub. 514 for more information on what foreign taxes qualify for the credit.
+U.S. citizens living in certain treaty countries may be able to take an additional foreign tax credit for foreign tax imposed on certain items of income from the United States. See Tax Treaties in Pub. 514 for details. If this applies to you, use the worksheet near the end of Pub. 514 to help you figure this additional credit.
+If you make the election under section 962 to be taxed at corporate rates on the amount you must include in gross income under sections 951(a) and 951A(a) from your controlled foreign corporations (CFCs), you can claim the credit based on your share of foreign taxes paid or accrued by the CFC. If you make this election, you must claim the credit by filing Form 1118. If you receive a distribution of earnings that you previously included in gross income under sections 951(a) and 951A(a), and you paid or accrued
+2
+Instructions for Form 1116 (2025)
+
+
+===== i1116 (2025; printed date 2025-12-23) page 25 of 26, in reading order =====
+instructions or line 36 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 6. Enter the amount (if any) from line 33 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 30 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 8. Enter the amount (if any) from line 30 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 26 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions. Line 10. Enter the amount (if any) from line 22 of the Schedule D Tax Worksheet in the Schedule D (Form 1040) instructions or line 19 of the Schedule D Tax Worksheet in the Schedule D (Form 1041) instructions.
+Complete all other lines as instructed on the worksheet.
+Line 19
+Divide line 17 by line 18. If line 18 is zero, enter “0.” If line 18 is greater than zero and line 17 is more than line 18, enter “1.”
+Line 20
+Enter on line 20 your total U.S. income tax against which the credit is allowed (regular tax liability, as defined in section 26(b)(1)). Don’t include any taxes listed in section 26(b)(2).
+Note: Regular tax liability does not include the section 1411 net investment income tax.
+If you are completing line 20 for separate category g (lump-sum distributions), enter the amount from line 5 of the Worksheet for Lump-Sum Distributions.
+Don’t complete line 20 for separate category e (section 901(j) income), discussed earlier.
+For all other applicable categories, complete line 20 as follows.
+Individuals. Enter the total of Form 1040, 1040-SR, or 1040-NR, line 16, and Schedule 2 (Form 1040), Part I, line 1z, less any tax included on line 16 from Form 4972.
+Estates and trusts. • Form 1041 filers. Enter the amount from Form 1041, Schedule G, line 1a and 1d. • Form 990-T filers. Enter the total of Form 990-T, Part II, lines 2, 3, 4a, 4b, and 6. However, don’t include any taxes listed in section 26(b)(2) that are included on Part II, line 4b. For example, don’t include the base erosion minimum tax under section 59A, and the tax and interest on a nonqualified withdrawal from a capital construction fund (section 7518). • Form 1040-NR filers. Enter the amount from Form 1040-NR, line 16, less any tax included on line 16 of Form 1040-NR from Form 4972.
+You may need to adjust the amount you report on Form 1116, line 20, by the amounts reported on Form 8978, line 14. If you file Form 8978, Partner’s Additional Reporting Year Tax, you will need to increase or decrease the amount you report on Form 1116, line 20, by the amount of any positive or negative tax from Form 8978, line 14, that you report on your tax return and that isn’t already included on the lines specified earlier. For example, for Form 1040, a positive Form 8978 adjustment is already included in the tax reported on Form 1040, line 16, while a negative tax adjustment is not. If, after your adjustment, the amount of your tax is zero or less, enter -0- on Form 1116, line 20.
+Line 22
+If you have included in gross income an amount of income of a CFC in prior years under section 951(a), you may have established an excess limitation account under section 960(c). If that is the case and you receive a distribution of previously taxed earnings of the CFC in the current year that are excluded from your gross income under section 959(a) and you paid or accrued foreign tax with respect to that distribution, you may be eligible for an increase in your foreign tax credit limitation under section 960(c). Report on line 22 any such increase in limitation. See section 960(c) and Regulations section 1.960-4 for more details to determine if you are eligible for an increase in limitation.
+If the line 22 amount exceeds your U.S. income tax as reported on line 20, the excess is deemed an overpayment of tax and can be claimed on your income tax return as a refundable credit (Schedule 3 (Form 1040), Part II, line 13z). See section 960(c)(5).
+Line 24
+The maximum foreign tax credit you can claim in the current year is generally limited to the allocated amount of U.S. tax imposed on the foreign income, or the actual amount of foreign tax paid or accrued on the foreign income (after reductions required on line 12), whichever is less. However, see Foreign Taxes Eligible for a Credit, earlier, for additional information.
+If the amount on line 23 is smaller than the amount on line 14, see Pub. 514 for more information on carryback and carryforward provisions, including examples.
+Part IV—Summary of Separate Credits From Parts III
+If you are filing more than one Form 1116, complete Part IV on only one Form 1116 (the one with the largest amount entered on line 24) to summarize the credits you figured on all of your Forms 1116. However, see Exception below. Enter the credits from line 24 of all of your Forms 1116 on lines 25 through 31 of the Form 1116 you are using to summarize your credits. File the other Forms 1116 as attachments.
+Exception. If you completed a Form 1116 for category g (lump-sum distributions) or e (section 901(j) income), don’t use Part IV of that Form 1116 as your summary, unless you are filing both a Form 1116 for category g and a Form 1116 for category e but no other category.
+Line 33
+Enter the smaller of line 20 or line 32.
+Note: Generally, line 32 will exceed line 20 only if you have U.S. capital gains or qualified dividends that are subject to the capital gain rate differential (figured in the Worksheet for Line 18).
+Schedule B (Form 1116) and Schedule C (Form 1116)
+See the separate instructions for Schedule B (Form 1116) and Schedule C (Form 1116) to see if you must file these schedules.
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the United States. You’re required to provide this
+25
+Instructions for Form 1116 (2025)
+
+
+===== i2441 (2025) page 1 of 7, in reading order =====
+2025
+Instructions for Form 2441
+Child and Dependent Care Expenses
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 2441 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form2441.
+Reminders
+Married persons filing separately checkbox on line A. Generally, married persons must file a joint return to claim the credit. If you claim the credit and your filing status is married filing separately, you are required to show you meet the special requirements listed later under Married Persons Filing Separately by checking the checkbox located on line A above Part I on Form 2441. See Line A, later, for more information.
+Purpose of Form
+If you paid someone to care for your child or other qualifying person so you (or your spouse if filing jointly) could work or look for work in 2025, you may be able to take the credit for child and dependent care expenses.
+In addition, if you (or your spouse if filing jointly) received any dependent care benefits for 2025, you must use Form 2441 to figure the amount, if any, of the benefits you can exclude from your income. You must complete Part III of Form 2441 before you can figure the credit, if any, in Part II.
+You (and your spouse if filing jointly) must have earned income to take the credit or exclude dependent care benefits from your income. But see If You or Your Spouse Was a Student or Disabled, later, if either of these circumstances applies.
+Additional information. See Pub. 503 for more details.
+Definitions
+Dependent Care Benefits
+Dependent care benefits may include: • Amounts your employer paid directly to either you or your care provider for the care of your qualifying person(s) while you worked, • The fair market value of care in a daycare facility provided or sponsored by your employer, and • Pre-tax contributions you made under a dependent care flexible spending account.
+Your salary may have been reduced to pay for these benefits. If you received dependent care benefits as an employee, they should be shown in box 10 of your Form W-2, Wage and Tax Statement. Benefits you received as a partner should be shown in box 13 of your Schedule K-1 (Form 1065) with code O.
+Qualifying Person(s)
+A qualifying person is any of the following. 1. A qualifying child under age 13 whom you can claim as a dependent. If the child turned 13 during the year, the child is a qualifying person for the part of the year they were under age 13.
+2. Your disabled spouse who wasn't physically or mentally able to care for themselves and lived with you for more than half the year. 3. Any disabled person who wasn't physically or mentally able to care for themselves who lived with you for more than half the year and whom you can claim as a dependent or could claim as a dependent except: a. The disabled person had gross income of $5,200 or more, b. The disabled person filed a joint return, or c. You (or your spouse if filing jointly) could be claimed as a dependent on another taxpayer's 2025 tax return.
+If you are divorced or separated, see Special rule for children of divorced or separated parents or parents who live apart below.
+To find out who is a qualifying child and who is a dependent and for information about an adopted child or foster child, see Pub. 501, Dependents, Standard Deduction, and Filing Information. See Pub. 503 for information about the birth or death of an otherwise qualifying person.
+To be a qualifying person, generally the person must have lived with you for more than half of 2025.
+!
+CAUTION
+Physically or mentally not able to care for oneself. Persons who can't dress, clean, or feed themselves because of physical or mental disabilities are considered not able to care for themselves. Also, persons who must have constant attention to prevent them from injuring themselves or others are considered not able to care for themselves.
+Special rule for children of divorced or separated parents or parents who live apart. Even if you can't claim your child as a dependent, they are treated as your qualifying person if: • The child was under age 13 or wasn't physically or mentally able to care for themselves; • The child received over half of their support during the calendar year from one or both parents who are divorced or legally separated under a decree of divorce or separate maintenance, are separated under a written separation agreement, or lived apart at all times during the last 6 months of the calendar year; • The child was in the custody of one or both parents for more than half the year; and • You were the child's custodial parent. Generally, the custodial parent is the parent with whom the child lived for the greater number of nights in 2025. If the child was with each parent for an equal number of nights, the custodial parent is the parent with the higher adjusted gross income. For details and an exception for a parent who works at night, see Pub. 501. Generally, the noncustodial parent can't treat the child as a qualifying person even if that parent is entitled to claim the child as a dependent under the special rules for a child of divorced or separated parents or parents who live apart.
+Qualified Expenses
+These include amounts paid for household services and care of the qualifying person while you worked or looked for work. Your
+Instructions for Form 2441 (2025) Catalog Number 10842K
+Jul 22, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8863 (2025) page 2 of 9, as laid out =====
+   A refundable credit can give you a refund when the                Both of these credits have different rules that can affect
+credit is more than the tax you owe, even if you aren’t           your eligibility to claim a specific credit. These differences
+required to file a tax return. A nonrefundable credit can         are shown in Table 1.
+reduce your tax, but any excess isn’t refunded to you.
+Table 1. Comparison of Education Credits for 2025
+           Caution: You can claim both the American opportunity credit and the lifetime learning credit on the same
+           return, but not for the same student.
+
+                            American opportunity credit                     Lifetime learning credit
+ Maximum credit             Up to $2,500 credit per eligible student        Up to $2,000 credit per return
+ Limit on modified          $180,000 if married filing jointly;             $180,000 if married filing jointly;
+ adjusted gross             $90,000 if single, head of household, or        $90,000 if single, head of household, or
+ income (MAGI)              qualifying surviving spouse                     qualifying surviving spouse
+ Refundable or              40% of credit may be refundable; the rest is    Nonrefundable—credit limited to the amount
+ nonrefundable              nonrefundable                                   of tax you must pay on your taxable income
+ Number of years of         Available ONLY if the student had not           Available for all years of postsecondary
+ postsecondary              completed the first 4 years of postsecondary education and for courses to acquire or
+ education                  education before 2025                           improve job skills
+ Number of tax years        Available ONLY for 4 tax years per eligible     Available for an unlimited number of tax years
+ credit available           student
+ Type of program            Student must be pursuing a program leading Student doesn’t need to be pursuing a
+ required                   to a degree or other recognized education       program leading to a degree or other
+                            credential                                      recognized education credential
+ Number of courses          Student must be enrolled at least half-time for Available for one or more courses
+                            at least one academic period beginning
+                            during 2025 (or the first 3 months of 2026 if
+                            the qualified expenses were paid in 2025)
+ Felony drug                As of the end of 2025, the student had not      Felony drug convictions don’t make the
+ conviction                 been convicted of a felony for possessing or    student ineligible
+                            distributing a controlled substance
+ Qualified expenses         Tuition, required enrollment fees, and course Tuition and required enrollment fees
+                            materials that the student needs for a course (including amounts required to be paid to the
+                            of study whether or not the materials are       institution for course-related books, supplies,
+                            bought at the educational institution as a      and equipment)
+                            condition of enrollment or attendance
+ Payments for               Payments made in 2025 for academic periods beginning in 2025 or beginning in the first 3
+ academic periods           months of 2026
+ TIN needed by filing       Filers and students must have been issued a Students must have been issued a TIN by the
+ due date                   TIN by the due date of their 2025 return        due date of their 2025 return (including
+                            (including extensions)                          extensions)
+ Educational                You must provide the educational institution’s Educational institution’s employer
+ institution’s EIN          employer identification number (EIN) on your identification number (EIN) is not required on
+                            Form 8863                                       your Form 8863
+
+
+Who Can Claim an Education Credit                                 Who can claim a dependent’s expenses. If a student is
+You may be able to claim an education credit if you, your         claimed as a dependent on another person’s tax return, all
+spouse, or a dependent you claim on your tax return was a         qualified education expenses of the student are treated as
+student enrolled at or attending an eligible educational          having been paid by that person. Therefore, only that
+institution. For 2025, the credits are based on the amount        person can claim an education credit for the student. If a
+of adjusted qualified education expenses paid for the             student isn’t claimed as a dependent on another person’s
+student in 2025 for academic periods beginning in 2025 or         tax return, only the student can claim the credit.
+beginning in the first 3 months of 2026.                          Expenses paid by a third party. Qualified education
+Academic period. An academic period is any quarter,               expenses paid on behalf of the student by someone other
+semester, trimester, or any other period of study as              than the student (such as a relative) are treated as paid by
+reasonably determined by an eligible educational                  the student. However, qualified education expenses paid
+institution. If an eligible educational institution uses credit   (or treated as paid) by a student who is claimed as a
+hours or clock hours and doesn’t have academic terms,             dependent on your tax return are treated as paid by you.
+each payment period may be treated as an academic                 Therefore, you’re treated as having paid expenses that
+period. For details, see Academic period in chapters 2            were paid by the third party. For more information and an
+and 3 of Pub. 970.
+
+2                                                                                            Instructions for Form 8863 (2025)
+
+
+===== i8863 (2025) page 3 of 9, in reading order =====
+example, see Who Can Claim a Dependent’s Expenses in Pub. 970, chapters 2 and 3.
+Who cannot claim a credit. You cannot claim an education credit on a 2025 tax return if any of the following apply. 1. You’re claimed as a dependent on another person’s tax return, such as your parent’s return. 2. Your filing status is married filing separately. 3. You (or your spouse) were a nonresident alien for any part of 2025 and didn’t elect to be treated as a resident alien for tax purposes. 4. Your MAGI is $180,000 or more if married filing jointly; or $90,000 or more if single, head of household, or qualifying surviving spouse with dependent child. 5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).
+Generally, your MAGI is the amount on your Form 1040 or 1040-SR, line 11b. However, if you’re filing Form 2555, Foreign Earned Income; or Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa; or are excluding income from Puerto Rico, add to the amount on your Form 1040 or 1040-SR, line 11b, the amount of income you excluded. For details, see Pub. 970.
+American Opportunity Credit
+Caution: Don’t claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud. If you disagree with the final determination, see the Instructions for Form 8862. You may be able to claim a credit of up to $2,500 for adjusted qualified education expenses (defined later) paid for each student who qualifies for the American opportunity credit. This credit equals 100% of the first $2,000 and 25% of the next $2,000 of adjusted qualified education expenses paid for each eligible student. The amount of your credit is gradually reduced (phased out) if your MAGI is between $80,000 and $90,000 ($160,000 and $180,000 if you file a joint return). You cannot claim a credit if your MAGI is $90,000 or more ($180,000 or more if you file a joint return).
+Tip: If you can choose between using a student’s adjusted qualified education expenses for the American opportunity credit or the lifetime learning credit, the American opportunity credit will always be greater than the lifetime learning credit.
+Student qualifications. Generally, you can claim the American opportunity credit for a student on a 2025 tax return only if all of the following seven requirements are met. 1. As of the beginning of 2025, the student had not completed the first 4 years of postsecondary education (generally, the freshman through senior years of college), as determined by the eligible educational institution. For this purpose, don’t include academic credit awarded solely because of the student’s performance on proficiency examinations.
+2. The American opportunity credit has not been claimed (by you or anyone else) for this student for any 4 tax years before 2025. If the American opportunity credit has been claimed for this student for any 3 or fewer tax years before 2025, this requirement is met.
+Example 1. Sharon was eligible for the American opportunity credit for 2019, 2020, 2022, and 2024. Sharon’s parents claimed the American opportunity credit for her on their 2019, 2020, and 2022 tax returns. Sharon claimed the American opportunity credit on her own 2024 tax return. The American opportunity credit has been claimed for Sharon for 4 tax years before 2025. Therefore, the American opportunity credit cannot be claimed for Sharon for 2025. If Sharon files Form 8863 for 2025, she would check “Yes” for Part III, line 23, and would be eligible to claim only the lifetime learning credit if she meets all other requirements.
+Example 2. Wilbert was eligible for the American opportunity credit for 2021, 2022, 2023, and 2025. Wilbert’s parents claimed the American opportunity credit for Wilbert on their tax returns for 2021, 2022, and 2023. No one claimed an American opportunity credit for Wilbert for any other tax year. The American opportunity credit has been claimed for Wilbert for only 3 tax years before 2025. Therefore, Wilbert meets the second requirement to be eligible for the American opportunity credit. If Wilbert files Form 8863 for 2025, he would check “No” for Part III, line 23. If Wilbert meets all of the other requirements, he is eligible for the American opportunity credit. 3. For at least one academic period beginning or treated as beginning (see next) in 2025, the student both: a. Was enrolled in a program that leads to a degree, certificate, or other recognized educational credential; and b. Carried at least one-half the normal full-time workload for his or her course of study. The standard for what is half of the normal full-time workload is determined by each eligible educational institution. However, the standard may not be lower than any of those established by the U.S. Department of Education under the Higher Education Act of 1965. For 2025, you must treat an academic period beginning in the first 3 months of 2026 as if it began in 2025 if qualified education expenses for the student were paid in 2025 for that academic period. See Prepaid Expenses, later.
+Example. You enroll on a full-time basis in a degree program for the 2026 spring semester, which begins in January 2026. You pay your tuition for the 2026 spring semester in December 2025. Because the tuition you paid in 2025 relates to an academic period that begins in the first 3 months of 2026, your eligibility to claim an American opportunity credit in 2025 is determined as if the 2026 spring semester began in 2025. Therefore, you satisfy this third requirement. 4. As of the end of 2025, the student had not been convicted of a federal or state felony for possessing or distributing a controlled substance. 5. Filers and students must have been issued a TIN by the due date of their 2025 return (including extensions).
+3
+Instructions for Form 8863 (2025)
+
+
+===== i5695 (2025) page 1 of 7, in reading order =====
+2025
+Instructions for Form 5695
+Residential Energy Credits
+Section references are to the Internal Revenue Code unless otherwise noted.
+General Instructions
+Future Developments
+For the latest information about developments related to Form 5695 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form5695.
+What’s New
+Termination of credits. You can’t claim residential clean energy credits for expenditures made after December 31, 2025. You can’t claim energy efficient home improvement credits for expenditures or property placed in service after December 31, 2025. See Who Can Take the Credits, later, for details. For additional information and frequently asked questions about the modification of energy efficient home improvements and residential clean energy property credits, see Fact Sheet 2025-05 at IRS.gov/EnergyCreditFAQs.
+Qualified manufacturer identification numbers. Beginning January 1, 2025, if you are claiming the energy efficient home improvement credit for specified property placed into service in 2025, you must include the four-character alphanumeric unique qualified manufacturer identification number (QMID) for each item.
+Enabling property. A new line was added to document the required relationship between enabling property and enabled property.
+Condominium or cooperative owners with fractional shares of credits. A new checkbox was added to show you live in a condominium or cooperative and have a fractional share of the qualified energy efficiency improvements or residential energy property expenditures.
+Reminders
+Residential clean energy credit. The residential energy efficient property credit is now the residential clean energy credit. The credit rate for property placed in service in 2022 through 2025 is 30%.
+Energy efficient home improvement credit. The nonbusiness energy property credit is now the energy efficient home improvement credit. The credit is allowed for property placed in service through December 31, 2025. The energy efficient home improvement credit instructions are now divided into two sections to differentiate between qualified energy efficiency improvements and residential energy property expenditures. For the energy efficient home improvement credit, the lifetime limitation has been replaced by an annual credit limit. A 30% credit, up to a maximum of $1,200, may be allowed for: • Insulation material or air sealing material or systems; • Exterior doors; • Windows and skylights; • Central air conditioners; • Natural gas, propane or oil water heaters; • Natural gas, propane or oil furnaces or hot water boilers; • Improvements to or replacement of panelboards, subpanelboards, branch circuits, or feeders; and • Home energy audits.
+The limits for each category of these items that qualify for a credit is discussed later in Energy Efficient Home Improvement Credit (Part II). Heat pumps and heat pump water heaters, biomass stoves and biomass boilers have a separate annual credit limit of $2,000 with no lifetime limitation, which replaces the prior lifetime limitation of $500.
+Home energy audits. Beginning January 1, 2024, home energy audits must be performed by a Qualified Home Energy Auditor or under the supervision of a Qualified Home Energy Auditor. The Qualified Home Energy Auditor must be certified by a Qualified Certification Program at the time of the home energy audit. See Lines 26a Through 26c, later, for details.
+For additional information and frequently asked questions about energy efficient home improvements and residential clean energy property credits, see Fact Sheet 2025-01 at https://www.irs.gov/pub/ taxpros/fs-2025-01.pdf.
+Purpose of Form
+Use Form 5695 to figure and take your residential energy credits. The residential energy credits are: • The residential clean energy credit, and • The energy efficient home improvement credit.
+Also use Form 5695 to take any residential clean energy credit carryforward from 2024 or to carry the unused portion of the residential clean energy credit to 2026.
+Who Can Take the Credits
+You may be able to take the credits if you made energy saving improvements to your home located in the United States in 2025.
+Home. A home is where you lived in 2025 and can include a house, houseboat, mobile home, cooperative apartment, condominium, and a manufactured home that conforms to Federal Manufactured Home Construction and Safety Standards. You must reduce the cost basis of your home if a residential energy credit is allowed for any expense for any property. The increase in the basis of the property that would result from the expenses will be reduced by the amount of the allowed credit.
+Main home. Your main home is generally the home where you live most of the time. A temporary absence due to special circumstances, such as illness, education, business, military service, or vacation, won't change your main home.
+Caution: You may only have one main home at a time.
+Costs. For purposes of both credits, costs are treated as being paid when the original installation of the item is completed, or, in the case of costs connected with the reconstruction of your home, when your original use of the reconstructed home begins. For purposes of the residential clean energy credit only, costs connected with the construction of a home are treated as being paid when your original use of the constructed home begins. If less than 80% of the use of an item is for nonbusiness purposes, only that portion of the costs that is allocable to the nonbusiness use can be used to determine either credit.
+Caution: The residential clean energy credit (Part I) is available for both existing homes and homes being constructed. The energy efficient home improvement credit (Part II) is only available for existing homes.
+Instructions for Form 5695 (2025) Catalog Number 66412G
+Jan 22, 2026
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i5695 (2025) page 2 of 7, in reading order =====
+Caution: IRS guidance issued with respect to the energy credit under section 48, such as Notice 2018-59 and Notice 2021-41, does not apply to the residential energy credits. Association or cooperative costs. If you are a member of a condominium management association for a condominium you own or a tenant-stockholder in a cooperative housing corporation, you are treated as having paid your proportionate share of any costs of such association or corporation.
+Caution: If you received a subsidy from a public utility for the purchase or installation of an energy conservation product and that subsidy wasn't included in your gross income, you must reduce your cost for the product by the amount of that subsidy before you figure your credit. This rule also applies if a third party (such as a contractor) receives the subsidy on your behalf. See Fact Sheet 2025-01 at https://www.irs.gov/pub/taxpros/fs-2025-01.pdf, for details.
+Residential Clean Energy Credit (Part I)
+If you made energy saving improvements to more than one home that you used as a residence during 2025, enter the total of those costs on the applicable line(s) of one Form 5695. For qualified fuel cell property, see Lines 7a Through 7c, later.
+You may be able to take a credit of 30% of your costs of qualified solar electric property, solar water heating property, small wind energy property, geothermal heat pump property, battery storage technology, and fuel cell property. Include any labor costs properly allocable to the onsite preparation, assembly, or original installation of the residential clean energy property and for piping or wiring to interconnect such property to the home. The credit amount for costs paid for qualified fuel cell property is limited to $500 for each one-half kilowatt of capacity of the property.
+Qualified solar electric property costs. Qualified solar electric property costs are costs for property that uses solar energy to generate electricity for use in your home located in the United States. No costs relating to a solar panel or other property installed as a roof (or portion thereof) will fail to qualify solely because the property constitutes a structural component of the structure on which it is installed. Some solar roofing tiles and solar roofing shingles serve the function of both traditional roofing and solar electric collectors, and thus serve functions of both solar electric generation and structural support. These solar roofing tiles and solar roofing shingles can qualify for the credit. This is in contrast to structural components such as a roof's decking or rafters that serve only a roofing or structural function and thus do not qualify for the credit. The home doesn't have to be your main home.
+Qualified solar water heating property costs. Qualified solar water heating property costs are costs for property to heat water for use in your home located in the United States if at least half of the energy used by the solar water heating property for such purpose is derived from the sun. No costs relating to a solar panel or other property installed as a roof (or portion thereof) will fail to qualify solely because the property constitutes a structural component of the structure on which it is installed. Some solar roofing tiles and solar roofing shingles serve the function of both traditional roofing and solar electric collectors, and thus serve functions of both solar electric generation and structural support. These solar roofing tiles and solar roofing shingles can qualify for the credit. This is in contrast to structural components such as a roof's decking or rafters that serve only a roofing or structural function and thus do not qualify for the credit. To qualify for the credit, the property must be certified for performance by the nonprofit Solar Rating Certification Corporation or a comparable entity endorsed by the government of the state in which the property is installed. The home doesn't have to be your main home.
+Qualified small wind energy property costs. Qualified small wind energy property costs are costs for property that uses a wind turbine to generate electricity for use in connection with your home
+located in the United States. The home doesn't have to be your main home.
+Qualified geothermal heat pump property costs. Qualified geothermal heat pump property costs are costs for qualified geothermal heat pump property installed on or in connection with your home located in the United States. Qualified geothermal heat pump property is any equipment that uses the ground or ground water as a thermal energy source to heat your home or as a thermal energy sink to cool your home. To qualify for the credit, the geothermal heat pump property must meet the requirements of the Energy Star program that are in effect at the time of purchase. The home doesn't have to be your main home.
+Qualified battery storage technology costs. Qualified battery storage technology costs are costs for battery storage technology that is installed in connection with your home located in the United States and has a capacity of at least 3 kilowatt hours.
+Qualified fuel cell property costs. Qualified fuel cell property costs are costs for qualified fuel cell property installed on or in connection with your main home located in the United States. Qualified fuel cell property is an integrated system comprised of a fuel cell stack assembly and associated balance of plant components that converts a fuel into electricity using electrochemical means. To qualify for the credit, the fuel cell property must have a nameplate capacity of at least one-half kilowatt of electricity using an electrochemical process and an electricity-only generation efficiency greater than 30%.
+Caution: Costs allocable to a swimming pool, hot tub, or any other energy storage medium that has a function other than the function of such storage don’t qualify for the residential clean energy credit.
+Joint occupancy. If you occupied your home jointly with someone, each occupant must complete their own Form 5695. To figure the credit, the maximum qualifying costs that can be taken into account by all occupants for qualified fuel cell property costs is $1,667 for each one-half kilowatt of capacity of the property. The amount allocable to you for qualified fuel cell property costs is the lesser of: 1. The amount you paid, or 2. The maximum qualifying cost of the property multiplied by a fraction. The numerator is the amount you paid and the denominator is the total amount paid by you and all other occupants.
+These rules don't apply to married individuals filing a joint return.
+Example. Ava owns a house with Bruce where they both reside. In 2025, they installed qualified fuel cell property at a cost of $20,000 with a kilowatt capacity of 5. Ava paid $12,000 towards the cost of the property and Bruce paid the remaining $8,000. The amount to be allocated is $16,670 ($1,667 x 10 (kilowatt capacity x 2)). The amount of cost allocable to Ava is $10,002 ($16,670 x $12,000/$20,000). The amount of cost allocable to Bruce is $6,668 ($16,670 x $8,000/$20,000).
+Energy Efficient Home Improvement Credit (Part II)
+You may be able to take a credit equal to 30% of the sum of:
+1. The amount paid or incurred for qualified energy efficiency improvements installed during 2025, 2. The amount of the residential energy property costs paid or incurred in 2025, and 3. The amount paid or incurred for home energy audits during 2025.
+However, this credit is limited as follows.
+• A total combined credit limit of $1,200 for qualified energy
+property. • A credit limit of $600 for any qualified energy property item. • A combined credit limit of $600 for all exterior windows and skylights.
+2
+Instructions for Form 5695 (2025)
+
+
+===== i8962 (2025) page 3 of 24, in reading order =====
+Who Must File
+You must file Form 8962 with your income tax return (Form 1040, 1040-SR, or 1040-NR) if any of the following apply to you. • You are taking the PTC. • APTC was paid for you or another individual in your tax family. • APTC was paid for an individual you told the Marketplace would be in your tax family and neither you nor anyone else included that individual in a tax family. See Individual you enrolled who is not included in a tax family under Lines 12 Through 23, later.
+If any of the circumstances above apply to you, you must file an income tax return and attach Form 8962 even if you are not otherwise required to file. You must use Form 1040, 1040-SR, or 1040-NR. For help determining which of these forms to file, see the Instructions for Form 1040 or the Instructions for Form 1040-NR.
+If you are filing Form 8962, you cannot file Form 1040-SS.
+!
+CAUTION
+If someone else enrolled an individual in your tax family in coverage, and APTC was paid for that individual’s coverage, you must file Form 8962 to reconcile the APTC. You need to obtain a copy of the Form 1095-A from the person who enrolled the individual.
+If you are claimed as a dependent on another
+person’s tax return, the person who claims you will
+TIP
+file Form 8962 to take the PTC and, if necessary, repay excess APTC for your coverage. You do not need to file Form 8962.
+Who Can Take the PTC
+You can take the PTC for 2025 if you meet the conditions under (1), (2), and (3) below. 1. For at least 1 month of the year, all of the following were true. a. An individual in your tax family was enrolled in one or more qualified health plans offered through the Marketplace on the first day of the month. b. That individual was not eligible for MEC for the month, other than coverage in the individual market. An individual is generally considered eligible for MEC for the month only if they were eligible for every day of the month (see Minimum essential coverage, later). c. The portion of the enrollment premiums (described later) for the month for which you are responsible was paid by the due date of your tax return (not including extensions), the entire premium is covered by APTC, or the amount of the premium paid for the month is sufficient to avoid termination of the individual's coverage for that month under one of the scenarios described under Enrollment premiums, later. However, if you became eligible for APTC because of a successful eligibility appeal and you retroactively enrolled in the plan, then the portion of the enrollment premium for which you are responsible must be paid on or before the 120th day following the date of the appeals decision. 2. No one can claim you as a dependent for the year.
+3. You are an applicable taxpayer for 2025. To be an applicable taxpayer, you must meet the requirements under (a) and (b) below. a. Your household income for 2025 is at least 100% of the federal poverty line for your family size (see Line 4, later). However, having household income below 100% of the federal poverty line will not disqualify you from taking the PTC if you meet certain requirements described under Household income below 100% of the federal poverty line, later. b. If you were married at the end of 2025, generally you must file a joint return. However, filing a separate return from your spouse will not disqualify you from being an applicable taxpayer if you meet certain requirements described under Married taxpayers, later.
+Unlawfully present in the United States. You are not entitled to the PTC for health coverage for an individual for any period during which the individual is not lawfully present in the United States.
+Individual coverage health reimbursement arrangements (HRAs). Starting in 2020, employers can offer individual coverage HRAs to help employees and their families with their medical expenses. Under an individual coverage HRA, employers can reimburse eligible employees for medical expenses, including premiums for Marketplace health insurance. If you were covered under an individual coverage HRA for 2025, you are not allowed a PTC for your 2025 Marketplace health insurance. Also, if another member of your tax family was covered under an individual coverage HRA for 2025, you are not allowed a PTC for the family member’s 2025 Marketplace health insurance. If you or a family member could have been covered by an individual coverage HRA for 2025, but you opted out of receiving reimbursements under the individual coverage HRA, you may be allowed a PTC for your, and your family member’s, Marketplace health insurance if the individual coverage HRA is considered unaffordable. See Pub. 974 for guidance on determining whether an individual coverage HRA is affordable. For additional requirements and more details, see Applicable taxpayer, later.
+Terms You May Need To Know
+Tax family. For purposes of the PTC, your tax family consists of the following individuals. • You, if you file a tax return for the year and you can’t be claimed as a dependent on someone else’s 2025 tax return. • Your spouse if filing jointly and your spouse can’t be claimed as a dependent on someone else’s 2025 tax return. • Your dependents whom you claim on your 2025 tax return. If you are filing Form 1040-NR, you should include your dependents in your tax family only if you are a U.S. national; a resident of Canada, Mexico, or South Korea; or a resident of India who was a student or business apprentice. Your family size equals the number of qualifying individuals in your tax family (including yourself). See
+3
+Instructions for Form 8962 (2025)
+
+
+===== i8962 (2025) page 15 of 24, in reading order =====
+through the federally facilitated Marketplace, go to HealthCare.gov/Tax-Tool/. If your correct applicable SLCSP premium is not the same for all 12 months, check “No” and continue to lines 12 through 23. 2. Change in circumstances affecting SLCSP. If you had a change in circumstances during 2025 that you did not report to the Marketplace, the SLCSP premium reported in Part III, lines 21 through 32, column B, of Form 1095-A may be wrong. Examples of changes in circumstances that may affect your applicable SLCSP premium include the following. • You enrolled an individual newly added to your tax family during 2025 (for example, a newborn). • An individual in your tax family was enrolled in your qualified health plan for some but not all of 2025. • An individual in your coverage family became eligible for or lost eligibility for employer coverage or other MEC during 2025. • You are including an individual in your tax family for the year of coverage but you did not indicate to the Marketplace at enrollment that you would do so. • You indicated to the Marketplace at enrollment that you would include an individual in your tax family for the year of coverage but you are not doing so. • An individual enrolled in the coverage died during 2025. • You moved during 2025.
+If any of the above apply and you did not notify the Marketplace or if you have reason to believe the Marketplace reported the wrong applicable SLCSP premium, determine the correct applicable SLCSP premium for the months affected. See Pub. 974 for information on determining the correct applicable SLCSP premium or, if you enrolled through the federally facilitated Marketplace, go to HealthCare.gov/Tax-Tool/. If your correct applicable SLCSP premium is not the same for all 12 months, check “No” and continue to lines 12 through 23. Example 1. Lee receives a Form 1095-A, which reports in column A $1,000 on lines 21 through 32 for January through December and in column B $900 on lines 21 through 31 for January through November. However, column B reports $650 for December on line 32 because an individual included in Lee’s coverage family was eligible for MEC (other than coverage in the individual market) for the entire month of December and Lee reported the change to the Marketplace. Lee checks “No” on line 10 and completes lines 12 through 23. Example 2. Mike and Susan enroll together in a qualified health plan through the Marketplace. They do not have a change in circumstances during the year. They receive a Form 1095-A, which reports $800 for the enrollment premiums in column A on lines 21 through 32 and $850 for the applicable SLCSP premium in column B on lines 21 through 32 for January through December. They check “Yes” on Form 8962, line 10, and complete line 11 because for each of columns A and B there is an amount for all 12 months and the amounts did not change. Example 3. The facts are the same as in Example 2 above, but starting on August 1, Mike is eligible for MEC (other than individual market coverage) and does not notify the Marketplace. Because Mike is eligible for other MEC, their coverage family changed starting in August. As
+a result, the applicable SLCSP premium reported on Form 1095-A for August through December is incorrect and Mike and Susan must determine the correct applicable SLCSP premium for these months by following the instructions in Pub. 974. Because the SLCSP premium is not the same for every month of the year, Mike and Susan cannot use line 11 and must complete lines 12 through 23 on Form 8962. Mike and Susan check “No” on Form 8962, line 10, and complete lines 12 through 23. They determine that the applicable SLCSP premium for the coverage family of one (Susan) for August through December is $400 each month. Mike and Susan enter $850 in Form 8962, lines 12 through 18, column (b); and $400 in lines 19 through 23, column (b).
+Line 11—Annual Totals
+Note: If you checked “Yes” on line 10 and you are completing line 11, do not complete lines 12 through 23. Once you complete line 11, skip to line 24.
+If you are using filing status married filing separately and Exception 2, earlier, does not apply to you, skip columns (a) through (e), and complete only column (f).
+Column (a). Enter the annual enrollment premiums from Form 1095-A, line 33, column A. If you have more than one Form 1095-A, add the amounts together and enter the total on Form 8962, line 11, column (a). This amount is the total of your enrollment premiums for the year, including the portion paid by APTC.
+If you or a member of your tax family was enrolled
+in a stand-alone dental plan that provided
+TIP
+pediatric benefits, the portion of the dental plan premiums for the pediatric benefits will be included in the amount in column A on the Form 1095-A that reports the coverage in your primary health plan. If your plan covered benefits that are not essential health benefits, such as adult dental or vision benefits, the amount in this column will be reduced by the premiums for the nonessential benefits.
+Column (b). Enter the annual applicable SLCSP premium from Form 1095-A, line 33, column B. If you have more than one Form 1095-A, enter the amount as follows. • If individuals in your coverage family enrolled in more than one policy in the same state, you will receive a Form 1095-A for each policy. The Marketplace should have entered the same SLCSP premium, which applies to all members of your coverage family, on each Form 1095-A. Enter the amount from column B of only one Form 1095-A—do not add the amounts from each form. However, if you got married in December of 2025 and you and your spouse, or individuals in your and your spouse’s tax family, were enrolled in separate qualified health plans, add the amounts from Form 1095-A, column B, for each plan (or plans) and enter the total. If you got married in a month other than December, your applicable SLCSP premium may not be the same for every month. If it is not the same for every month, you cannot use line 11. • For individuals enrolled in qualified health plans in different states, add together the amounts from column B of the Forms 1095-A from each state and enter the total on Form 8962, line 11, column (b).
+15
+Instructions for Form 8962 (2025)
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 12 of 35, in reading order =====
+reissued Form W-2 to the SSA. Employers are not prohibited (by the Internal Revenue Code) from charging a fee for the issuance of a duplicate Form W-2.
+Military differential pay. Employers paying their employees while they are on active duty in the U.S. uniformed services should treat these payments as wages. Differential wage payments made to an individual while on active duty for periods scheduled to exceed 30 days are subject to income tax withholding, but are not subject to social security, Medicare, and unemployment taxes. Report differential wage payments in box 1 and any federal income tax withholding in box 2. Differential wage payments made to an individual while on active duty for 30 days or less are subject to income tax withholding, social security, Medicare, and unemployment taxes and are reported in boxes 1, 3, and 5. See Rev. Rul. 2009-11, 2009-18 I.R.B. 896, available at IRS.gov/irb/ 2009-18_IRB#RR-2009-11.
+Moving expenses. Effective for tax years 2018 through 2025, the exclusion for qualified moving expense reimbursements applies only to members of the U.S. Armed Forces on active duty who move pursuant to a military order and incident to a permanent change of station. All other employees have only nonqualified moving expenses and expense reimbursements subject to tax and withholding. Report qualified moving expenses for members of the Armed Forces as follows. • Qualified moving expenses that an employer paid to a third party on behalf of the employee (for example, to a moving company), and services that an employer furnished in kind to an employee, are not reported on Form W-2. • Qualified moving expense reimbursements paid directly to an employee by an employer are reported only in box 12 of Form W-2 with code P. Nonqualified moving expenses and expense reimbursements are reported in boxes 1, 3, and 5 (use box 14 if railroad retirement taxes apply) of Form W-2. These amounts are subject to federal income tax withholding and social security and Medicare taxes (or railroad retirement taxes, if applicable).
+Nonqualified deferred compensation plans. Section 409A provides that all amounts deferred under a nonqualified deferred compensation (NQDC) plan for all tax years are currently includible in gross income to the extent not subject to a substantial risk of forfeiture and not previously included in gross income, unless certain requirements are met. Generally, section 409A is effective with respect to amounts deferred in tax years beginning after December 31, 2004, but deferrals made before that year may be subject to section 409A under some circumstances. It is not necessary to show amounts deferred during the year under an NQDC plan subject to section 409A. If you report section 409A deferrals, show the amount in box 12 using code Y. For more information, see Notice 2008-115, 2008-52 I.R.B. 1367, available at IRS.gov/irb/ 2008-52_IRB#NOT-2008-115. Income included under section 409A from an NQDC plan will be reported in box 1 and in box 12 using code Z.
+This income is also subject to an additional tax of 20% that is reported on Form 1040 or 1040-SR. For more information on amounts includible in gross income and reporting requirements, see Notice 2008-115, available at IRS.gov/irb/2008-52_IRB#NOT-2008-115. For information on correcting failures to comply with section 409A and related reporting, see Notice 2008-113, 2008-51 I.R.B. 1305, available at IRS.gov/irb/ 2008-51_IRB#NOT-2008-113; Notice 2010-6, 2010-3 I.R.B. 275, available at IRS.gov/irb/ 2010-03_IRB#NOT-2010-6; and Notice 2010-80, 2010-51 I.R.B. 853, available at IRS.gov/irb/ 2010-51_IRB#NOT-2010-80. See the Nonqualified Deferred Compensation Reporting Example Chart.
+Qualified equity grants under section 83(i). Report the amount includible in gross income from qualified equity grants under section 83(i)(1)(A) for the calendar year in box 12 using code GG. This amount is wages for box 1 and you must withhold income tax under section 3401(i) at the rate and manner prescribed in section 3402(t). You must withhold at the maximum rate of tax without regard to the employee’s Form W-4. Social security and Medicare taxation of the deferral stock is not affected by these rules. See Notice 2018-97, 2018-52 I.R.B. 1062, available at IRS.gov/irb/ 2018-52_IRB#NOT-2018-97.
+Qualified small employer health reimbursement arrangement. Use box 12, code FF, to report the total amount of permitted benefits under a qualified small employer health reimbursement arrangement (QSEHRA). QSEHRAs allow eligible employers to pay or reimburse medical care expenses of eligible employees after the employees provide proof of coverage. The maximum reimbursement for an eligible employee under a QSEHRA for 2025 is $6,350 ($12,800 if it also provides reimbursements for family members). For more information about QSEHRAs, see Notice 2017-67, 2017-47 I.R.B. 517, available at IRS.gov/irb/ 2017-47_IRB#NOT-2017-67 and Pub. 15-B under Accident and Health Benefits. For information on employer reporting requirements, see Code FF—Permitted benefits under a qualified small employer health reimbursement, later.
+Railroad employers (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). Railroad employers must file Form W-2 to report their employees' wages and income tax withholding in boxes 1 and 2. You must file a separate Form W-3 to transmit the Forms W-2 if you have employees covered under the Federal Insurance Contributions Act (FICA) (social security and Medicare) and the Railroad Retirement Tax Act (RRTA).
+For employees covered by RRTA tax. Check the “CT-1” checkbox on Form W-3, box b, “Kind of Payer,” to transmit Forms W-2 for employees with box 1 wages and box 2 tax withholding. Use Form W-2, box 14, to report total RRTA compensation, Tier 1, Tier 2, Medicare (excluding Additional Medicare Tax), and any Additional Medicare Tax withheld for each employee covered by RRTA tax. Label them “RRTA compensation,” “Tier 1 tax,” “Tier 2 tax,” “Medicare tax,” and “Additional Medicare Tax.”
+12
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 13 of 35, in reading order =====
+Include tips reported by the employee to the employer in “RRTA compensation.” Employers should withhold Tier 1 and Tier 2 RRTA taxes on all money remuneration that stems from the employer–employee relationship, including award payments to employees to compensate for working time lost due to an on-the-job injury and lump-sum payments made to unionized employees upon ratification of collective bargaining agreements. Employee stock options are not “money remuneration” subject to the RRTA. Railroad employers should not withhold Tier 1 and Tier 2 taxes when employees covered by the RRTA exercise stock options. Employers should still withhold federal income tax on taxable compensation from railroad employees exercising their stock options. For employees covered by social security and Medicare. Check the “941” checkbox on Form W-3, box b, “Kind of Payer,” to transmit Forms W-2 with box 1 wages and box 2 tax withholding for employees covered by social security and Medicare. Use Form W-2, boxes 3, 4, 5, 6, and 7, to report each employee’s social security and Medicare wages and taxes, including Additional Medicare Tax. These boxes are not to be used to report railroad retirement compensation and taxes.
+Railroad employers must withhold social security and Medicare taxes from taxable compensation of employees covered by social security and Medicare who are exercising their employee stock options.
+!
+CAUTION
+Repayments. If an employee repays you for wages received in error, do not offset the repayments against current-year wages unless the repayments are for amounts received in error in the current year. Repayments made in the current year, but related to a prior year or years, must be repaid in gross, not net, and require special tax treatment by employees in some cases. You may advise the employee of the total repayments made during the current year and the amount (if any) related to prior years. This information will help the employee account for such repayments on their federal income tax return. If the repayment was for a prior year, you must file Form W-2c with the SSA to correct only social security and Medicare wages and taxes, and furnish a copy to the employee. Do not correct "Wages, tips, other compensation" in box 1, or "Federal income tax withheld" in box 2, on Form W-2c. Also do not correct any Additional Medicare Tax withheld on the repaid wages (reported with Medicare tax withheld in box 6) on Form W-2c. File the “X” return that is appropriate for the return on which the wages or compensation was originally reported (Forms 941-X, 943-X, 944-X, or CT-1X). Correct the social security and Medicare wages and taxes for the period during which the wages or compensation was originally paid. For information on reporting adjustments to Forms 941, 943, 944, or Form CT-1, see section 13 of Pub. 15 (Circular E) or the Instructions for Form CT-1X.
+Tell your employee that the wages paid in error in
+a prior year remain taxable to them for that year.
+TIP
+This is because the employee received and had use of those funds during that year. The employee is not
+entitled to file an amended return (Form 1040-X) to recover the income tax on these wages. For repayments greater than $3,000, the employee may be entitled to a deduction or credit for the repaid wages on their Form 1040 or 1040-SR for the year of repayment. However, the employee is entitled to file an amended return (Form 1040-X) to recover Additional Medicare Tax on these wages, if any. Refer your employee to Repayments in Pub. 525, for additional information.
+Scholarship and fellowship grants. Give a Form W-2 to each recipient of a scholarship or fellowship grant only if you are reporting amounts includible in income under section 117(c) (relating to payments for teaching, research, or other services required as a condition for receiving the qualified scholarship). Also see Pub. 15-A and Pub. 970. These payments are subject to federal income tax withholding. However, their taxability for social security and Medicare taxes (or railroad retirement taxes, if applicable) depends on the nature of the employment and the status of the organization. See Students, scholars, trainees, teachers, etc., in section 15 of Pub. 15 (Circular E).
+SEP arrangements and SIMPLE IRA plans. An employee's salary reduction contributions under a SEP arrangement to a traditional IRA or under a SIMPLE (savings incentive match plan for employees) IRA plan to a SIMPLE IRA are not subject to federal income tax withholding but are subject to social security, Medicare, and railroad retirement taxes. Do not include an employee's contribution in box 1, but do include it in boxes 3 and 5. (Use box 14 if railroad retirement taxes apply.) An employee's total contribution must also be included in box 12 with code D or S. An employer's matching or nonelective contribution to an employee's SIMPLE retirement account is not subject to federal income tax withholding or social security, Medicare, or railroad retirement taxes, and is not to be shown on Form W-2. However, if a SEP arrangement or SIMPLE IRA plan provides for, and an employee elects to designate, a Roth IRA as the IRA to which contributions under the arrangement or plan are made, salary reduction contributions contributed to the account are subject to federal income tax, social security, Medicare, or railroad retirement tax withholding. These contributions are included on Form W-2 in boxes 1, 3, and 5 (or box 14 for railroad retirement taxes) and are reported in box 12 using code F (for a SEP) or code S (for a SIMPLE IRA). Employer matching and nonelective contributions made to a Roth IRA under a SIMPLE IRA plan or SEP arrangement must be reported on Form 1099-R for the year in which the contributions are made to the employee's Roth IRA. Report the total in boxes 1 and 2a of Form 1099-R and complete box 7 as specified in the Instructions for Forms 1099-R and 5498. For additional guidance on SEP arrangements or SIMPLE IRA plans to which salary reduction contributions are made to Roth IRAs, see Q&A K-1 through K-8 of Notice 2024-2, 2024-2 I.R.B. 316, at IRS.gov/irb/2024-02_IRB#NOT-2024-2. For more information on SIMPLE retirement accounts, see Notice 98-4, 1998-1 C.B. 269. You can find Notice
+13
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== iw2w3 (2025; printed date 2025-02-19) page 18 of 35, in reading order =====
+Box 3—Social security wages. Show the total wages paid (before payroll deductions) subject to employee social security tax but not including social security tips and allocated tips. If reporting these amounts in a subsequent year (due to lapse of risk of forfeiture), the amount must be adjusted by any gain or loss. See Box 7—Social security tips and Box 8—Allocated tips. Generally, noncash payments are considered to be wages. Include employee business expense reimbursements and moving expenses reported in box 1. If you paid the employee's share of social security and Medicare taxes rather than deducting them from wages, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. The total of boxes 3 and 7 cannot exceed $176,100 (2025 maximum social security wage base). Report in box 3 elective deferrals to certain qualified cash or deferred compensation arrangements and to retirement plans described in box 12 (codes D, E, F, G, and S) even though the deferrals are not includible in box 1. Also report in box 3 designated Roth contributions made under a section 401(k) plan, under a section 403(b) salary reduction agreement, or under a governmental section 457(b) plan described in box 12 (codes AA, BB, and EE). Amounts deferred (plus earnings or less losses) under a section 457(f) or nonqualified plan or nongovernmental section 457(b) plan must be included in boxes 3 and/or 5 as social security and/or Medicare wages as of the later of when the services giving rise to the deferral are performed or when there is no substantial forfeiture risk of the rights to the deferred amount. Include both elective and nonelective deferrals for purposes of nongovernmental section 457(b) plans. Wages reported in box 3 also include: • Signing bonuses an employer pays for signing or ratifying an employment contract. See Rev. Rul. 2004-109, 2004-50 I.R.B. 958, available at IRS.gov/irb/ 2004-50_IRB#RR-2004-109. • Taxable cost of group-term life insurance over $50,000 included in box 1. See Group-term life insurance. • Cost of accident and health insurance premiums for 2%-or-more shareholder-employees paid by an S corporation, but only if not excludable under section 3121(a)(2)(B). • Employee and nonexcludable employer contributions to an MSA or HSA. However, do not include employee contributions to an HSA that were made through a cafeteria plan. See Archer MSA and Health savings account (HSA). • Salary reduction contributions under a SEP arrangement or SIMPLE IRA plan. See SEP arrangements and SIMPLE IRA plans. • Adoption benefits. See Adoption benefits.
+Box 4—Social security tax withheld. Show the total employee social security tax (not your share) withheld, including social security tax on tips. For 2025, the amount should not exceed $10,918.20 ($176,100 × 6.2%). Include only taxes withheld (or paid by you for the employee) for 2025 wages and tips. If you paid your employee's share, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer.
+Box 5—Medicare wages and tips. The wages and tips subject to Medicare tax are the same as those subject to social security tax (boxes 3 and 7) except that there is no wage base limit for Medicare tax. Enter the total Medicare wages and tips in box 5. Be sure to enter tips that the employee reported even if you did not have enough employee funds to collect the Medicare tax for those tips. See Box 3—Social security wages for payments to report in this box. If you paid your employee's share of taxes, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. If you are a federal, state, or local governmental agency with employees paying only Medicare tax, enter the Medicare wages in this box. See Government employers. Example of how to report social security and Medicare wages. You paid your employee $199,750 in wages. Enter in box 3 (social security wages) 176100.00, but enter in box 5 (Medicare wages and tips) 199750.00. There is no limit on the amount reported in box 5. If the amount of wages paid was $176,100 or less, the amounts entered in boxes 3 and 5 will be the same.
+Box 6—Medicare tax withheld. Enter the total employee Medicare tax (including any Additional Medicare Tax) withheld. Do not include your share. Include only tax withheld for 2025 wages and tips. If you paid your employee's share of the taxes, see Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. For more information on Additional Medicare Tax, go to IRS.gov/ADMTfaqs.
+Box 7—Social security tips. Show the tips that the employee reported to you even if you did not have enough employee funds to collect the social security tax for the tips. The total of boxes 3 and 7 should not be more than $176,100 (the maximum social security wage base for 2025). Report all tips in box 1 along with wages and other compensation. Also include any tips reported in box 7 in box 5.
+Box 8—Allocated tips (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). If you operate a large food or beverage establishment, show the tips allocated to the employee. See the Instructions for Form 8027, Employer's Annual Information Return of Tip Income and Allocated Tips. Do not include this amount in box 1, 3, 5, or 7.
+Box 10—Dependent care benefits (not applicable to Forms W-2AS, W-2CM, W-2GU, or W-2VI). Show the total dependent care benefits under a dependent care assistance program (section 129) paid or incurred by you for your employee. Include the fair market value (FMV) of care in a daycare facility provided or sponsored by you for your employee and amounts paid or incurred for dependent care assistance in a section 125 (cafeteria) plan. Report all amounts paid or incurred (regardless of any employee forfeitures), including those in excess of the $5,000 exclusion. This may include (a) the FMV of benefits provided in kind by the employer, (b) an amount paid directly to a daycare facility by the employer or reimbursed to the employee to subsidize the benefit, or (c) benefits from the pre-tax contributions made by the employee under a section 125 dependent care flexible
+18
+General Instructions for Forms W-2 and W-3 (2025)
+
+
+===== f1095a (2025) page 1 of 3, as laid out =====
+                         CAUTION: NOT FOR FILING
+Form 1095-A is provided here for informational purposes only.
+Health Insurance Marketplaces use Form 1095-A to report information on enrollments in a
+qualified health plan in the individual market through the Marketplace. As the form is to be
+completed by the Marketplaces, individuals cannot complete and use Form 1095-A
+available on IRS.gov. Individuals receiving a completed Form 1095-A from the Health
+Insurance Marketplace will use the information received on the form and the guidance in the
+instructions to assist them in filing an accurate tax return.
+
+
+===== f1095a (2025) page 2 of 3, as laid out =====
+Form   1095-A                   Health Insurance Marketplace Statement                                                       VOID                 OMB No. 1545-2232
+
+
+Department of the Treasury
+Internal Revenue Service
+                                     Do not attach to your tax return. Keep for your records.
+                             Go to www.irs.gov/Form1095A for instructions and the latest information.
+                                                                                                                             CORRECTED              2025
+ Part I       Recipient Information
+  1 Marketplace identifier                        2 Marketplace-assigned policy number       3 Policy issuer’s name
+
+
+  4 Recipient’s name                                                                         5 Recipient’s SSN                       6 Recipient’s date of birth
+
+
+  7 Recipient’s spouse’s name                                                                8 Recipient’s spouse’s SSN              9 Recipient’s spouse’s date of birth
+
+
+10 Policy start date                             11 Policy termination date                 12 Street address (including apartment no.)
+
+
+13 City or town                                  14 State or province                       15 Country and ZIP or foreign postal code
+
+
+
+ Part II      Covered Individuals
+
+                    A. Covered individual name                B. Covered individual SSN   C. Covered individual       D. Coverage start date   E. Coverage termination date
+                                                                                              date of birth
+
+
+16
+
+
+17
+
+
+18
+
+
+19
+
+
+20
+
+Part III      Coverage Information
+                                       A. Monthly enrollment premiums         B. Monthly second lowest cost silver             C. Monthly advance payment of
+                Month
+                                                                                    plan (SLCSP) premium                            premium tax credit
+
+
+ 21 January
+
+
+ 22 February
+
+
+ 23 March
+
+
+ 24 April
+
+
+ 25 May
+
+
+ 26 June
+
+
+ 27 July
+
+
+ 28 August
+
+
+ 29 September
+
+
+ 30 October
+
+
+ 31 November
+
+
+ 32 December
+
+
+ 33 Annual Totals
+For Privacy Act and Paperwork Reduction Act Notice, see separate instructions.                         Cat. No. 60703Q              Form 1095-A (2025) Created 6/5/25
+
+
+===== f1095a (2025) page 3 of 3, in reading order =====
+Form 1095-A (2025)
+Instructions for Recipient
+You received this Form 1095-A because you or a family member enrolled in health insurance coverage through the Health Insurance Marketplace. This Form 1095-A provides information you need to complete Form 8962, Premium Tax Credit (PTC). You must complete Form 8962 and file it with your tax return (Form 1040, Form 1040-SR, or Form 1040-NR) if any amount other than zero is shown in Part III, column C, of this Form 1095-A (meaning that you received premium assistance through advance payments of the premium tax credit (also called advance credit payments)) or if you want to take the premium tax credit. The filing requirement applies whether or not you’re otherwise required to file a tax return. If you are filing Form 8962, you cannot file Form 1040-NR-EZ, Form 1040-SS, or Form 1040-PR. The Marketplace has also reported the information on this form to the IRS. If you or your family members enrolled at the Marketplace in more than one qualified health plan policy, you will receive a Form 1095-A for each policy. Check the information on this form carefully. If you think the information is incorrect, or if you think you should not have received a Form 1095-A because neither you nor anyone else in your family was enrolled in Marketplace health insurance, please contact your Marketplace Call Center. If you purchased insurance through the federally facilitated Marketplace, you can find your Call Center information at www.healthcare.gov/contact-us/. If you purchased insurance through a State-based Marketplace, you can find your Call Center information on your State-based Marketplace website. You can find a list of State- based Marketplace websites at www.healthcare.gov/marketplace-inyour-state/. If you or your family members were enrolled in a Marketplace catastrophic health plan or separate dental policy, you aren’t entitled to take a premium tax credit for this coverage when you file your return, even if you received a Form 1095-A for this coverage. For additional information related to Form 1095-A, go to www.irs.gov/ Affordable-Care-Act/Individuals-and-Families/Health-Insurance- Marketplace-Statements. Additional information. For additional information about the tax provisions of the Affordable Care Act (ACA), including the premium tax credit, see www.irs.gov/Affordable-Care-Act/Individuals-and-Families or call the IRS Healthcare Hotline for ACA questions (800-919-0452). VOID box. If the “VOID” box is checked at the top of the form, you previously received a Form 1095-A for the policy described in Part I. That Form 1095-A was sent in error. You shouldn’t have received a Form 1095-A for this policy. Don’t use the information on this or the previously received Form 1095-A to figure your premium tax credit on Form 8962. CORRECTED box. If the “CORRECTED” box is checked at the top of the form, use the information on this Form 1095-A to figure the premium tax credit and reconcile any advance credit payments on Form 8962. Don’t use the information on the original Form 1095-A you received for this policy. Part I. Recipient Information, lines 1–15. Part I reports information about you, the insurance company that issued your policy, and the Marketplace where you enrolled in the coverage. Line 1. This line identifies the state where you enrolled in coverage through the Marketplace. Line 2. This line is the policy number assigned by the Marketplace to identify the policy in which you enrolled. If you are completing Part IV of Form 8962, enter this number on line 30, 31, 32, or 33, box a. Line 3. This is the name of the insurance company that issued your policy. Line 4. You are the recipient because you are the person the Marketplace identified at enrollment who is expected to file a tax return and who, if qualified, would take the premium tax credit for the year of coverage. Line 5. This is your social security number (SSN). For your protection, this form may show only the last four digits. However, the Marketplace has reported your complete SSN to the IRS. Line 6. A date of birth will be entered if there is no SSN on line 5. Lines 7, 8, and 9. Information about your spouse will be entered only if advance credit payments were made for your coverage. The date of birth will be entered on line 9 only if line 8 is blank. Lines 10 and 11. These are the starting and ending dates of the policy. Lines 12 through 15. Your address is entered on these lines.
+Page 2
+Part II. Covered Individuals, lines 16–20. Part II reports information about each individual who is covered under your policy. This information includes the name, SSN, date of birth, and the starting and ending dates of coverage for each covered individual. For each line, a date of birth is reported in column C only if an SSN isn’t entered in column B. If advance credit payments are made, the only individuals listed on Form 1095-A will be those whom you certified to the Marketplace would be in your tax family for the year of coverage (yourself, spouse, and dependents). If you certified to the Marketplace at enrollment that one or more of the individuals who enrolled in the plan aren’t individuals who would be in your tax family for the year of coverage, those individuals won’t be listed on your Form 1095-A. For example, if you indicated to the Marketplace at enrollment that an individual enrolling in the policy is your adult child who will not be your dependent for the year of coverage, that child will receive a separate Form 1095-A and won’t be listed in Part II on your Form 1095-A. If advance credit payments are made and you certify that one or more enrolled individuals aren’t individuals who would be in your tax family for the year of coverage, your Form 1095-A will include coverage information in Part III that is applicable solely to the individuals listed on your Form 1095-A, and separately issued Forms 1095-A will include coverage information, including dollar amounts, applicable to those individuals not in your tax family. If advance credit payments weren’t made and you didn’t identify at enrollment the individuals who would be in your tax family for the year of coverage, Form 1095-A will list all enrolled individuals in Part II on your Form 1095-A. If there are more than five individuals covered by a policy, you will receive one or more additional Forms 1095-A that continue Part II. Part III. Coverage Information, lines 21–33. Part III reports information about your insurance coverage that you will need to complete Form 8962 to reconcile advance credit payments or to take the premium tax credit when you file your return. Column A. This column is the monthly premiums for the plan in which you or family members were enrolled, including premiums that you paid and premiums that were paid through advance payments of the premium tax credit. If you or a family member enrolled in a separate dental plan with pediatric benefits, this column includes the portion of the dental plan premiums for the pediatric benefits. If your plan covered benefits that aren’t essential health benefits, such as adult dental or vision benefits, the amount in this column will be reduced by the premiums for the nonessential benefits. See the instructions for Form 8962, Part II, on how to complete Form 8962 if -0- is reported for 1 or more months. Column B. This column is the monthly premium for the second lowest cost silver plan (SLCSP) that the Marketplace has determined applies to members of your family enrolled in the coverage. The applicable SLCSP premium is used to compute your monthly advance credit payments and the premium tax credit you take on your return. See the instructions for Form 8962, Part II, on how to use the information in this column or how to complete Form 8962 if there is no information entered, the information is incorrect, or the information is reported as -0-. Column C. This column is the monthly amount of advance credit payments that were made to your insurance company on your behalf to pay for all or part of the premiums for your coverage. If this is the only column in Part III that is filled in with an amount other than zero for a month, it means your policy was terminated by your insurance company due to nonpayment of premiums, and you aren’t entitled to take the premium tax credit for that month when you file your tax return. You must still reconcile the entire advance payment that was paid on your behalf for that month using Form 8962. No information will be entered in this column if no advance credit payments were made. Lines 21–33. The Marketplace will report the amounts in columns A, B, and C on lines 21–32 for each month and enter the totals on line 33. Use this information to complete Form 8962, line 11 or lines 12–23.
+

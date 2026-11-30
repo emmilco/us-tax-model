@@ -1,0 +1,6 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "On a joint return, the filer's spouse paid interest in 2025 on money borrowed to buy the spouse's partnership interest or to contribute capital to the partnership."
+    irs_text: 'i1040se p. 9: "If you used loan proceeds to buy an interest in, or make a contribution to the capital of, a partnership (debt-financed acquisition), report your share of deductible partnership interest expense..."'
+    why: 'The question asks whether "you paid" and the label says "You paid interest," so the filer can truthfully answer NO as to the spouse''s debt-financed acquisition; the tool then passes the screen and treats the joint return''s required interest expense as zero.'

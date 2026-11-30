@@ -1,0 +1,216 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: qbi
+Title: Qualified business income and section 199A dividends — amounts and the choice of Form 8995
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "3" (NonNegDollars): Input — The qualified business loss carryforward from line 16 of your latest Form 8995 from 2024 or earlier (or, if that form was a Form 8995-A, from line 6 of Schedule C (Form 8995-A) attached to it), entered as a positive amount (zero if none)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f8995 (2025; created 2025-09-12) page 1 of 1, as laid out =====
+Form     8995                            Qualified Business Income Deduction                                                   OMB No. 1545-0074
+
+                                                 Simplified Computation
+                                                        Attach to your tax return.
+                                                                                                                                2025
+Department of the Treasury                                                                                                     Attachment
+Internal Revenue Service           Go to www.irs.gov/Form8995 for instructions and the latest information.                     Sequence No. 55
+
+Name(s) shown on return                                                                                      Your taxpayer identification number
+
+
+Note: You can claim the qualified business income deduction only if you have qualified business income from a qualified trade or
+business, real estate investment trust dividends, publicly traded partnership income, or a domestic production activities deduction
+passed through from an agricultural or horticultural cooperative. See instructions.
+Use this form if your taxable income, before your qualified business income deduction, is at or below $197,300 ($394,600 if married
+filing jointly), and you aren’t a patron of an agricultural or horticultural cooperative.
+
+  1                               (a) Trade, business, or aggregation name                           (b) Taxpayer           (c) Qualified business
+                                                                                                 identification number         income or (loss)
+
+
+
+    i
+
+   ii
+
+   iii
+
+   iv
+
+   v
+  2      Total qualified business income or (loss). Combine lines 1i through 1v,
+         column (c)     . . . . . . . . . . . . . . . . . . . . . .                            2
+  3      Qualified business net (loss) carryforward from the prior year . . . . . .            3 (                )
+  4      Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-    4
+  5      Qualified business income component. Multiply line 4 by 20% (0.20) . . . . . . . . . . .                         5
+  6      Qualified REIT dividends and publicly traded partnership (PTP) income or (loss)
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                            6
+  7      Qualified REIT dividends and qualified PTP (loss) carryforward from the prior
+         year . . . . . . . . . . . . . . . . . . . . . . . . .                                7 (                )
+  8      Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero
+         or less, enter -0- . . . . . . . . . . . . . . . . . . . .                            8
+  9      REIT and PTP component. Multiply line 8 by 20% (0.20) . . . . . . . . . . . . . . .                               9
+ 10      Qualified business income deduction before the income limitation. Add lines 5 and 9 . . . . . .                  10
+ 11      Taxable income before qualified business income deduction (see instructions)         11
+ 12      Enter your net capital gain, if any, increased by any qualified dividends
+         (see instructions) . . . . . . . . . . . . . . . . . . . .                           12
+ 13      Subtract line 12 from line 11. If zero or less, enter -0- . . . . . . . .            13
+ 14      Income limitation. Multiply line 13 by 20% (0.20) . . . . . . . . . . . . . . . . . .                            14
+ 15      Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on
+         the applicable line of your return (see instructions) . . . . . . . . . . . . . . . . .                          15
+ 16      Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0- . .         16 (                       )
+ 17      Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than
+         zero, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                        17 (                       )
+For Privacy Act and Paperwork Reduction Act Notice, see instructions.              Cat. No. 37806C                Form 8995 (2025) Created 9/12/25
+
+
+===== i8995 (2025; printed date 2026-01-26) page 3 of 11, in reading order =====
+• Amounts received as guaranteed payments. • Amounts received as payments by a partner for services other
+than in a capacity as a partner. • Items treated as capital gains or losses under any provision of the Internal Revenue Code (Code). • Dividends and dividend equivalents. • Interest income not properly allocable to a trade or business. • Commodities transactions or foreign currency gains or losses. • Income, loss, or deductions from notional principal contracts. • Annuities (unless received in connection with the trade or business). • Qualified REIT dividends. • Qualified PTP income. • Tip income under section 224 that is excluded from the net profit of the trade or business.
+See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income.
+When losses or deductions are suspended, you must determine the qualified portion of the losses or deductions that must be included in QBI in subsequent years when allowed in calculating your taxable income. In general, losses and deductions incurred prior to 2018 are not qualified losses or deductions and are not included in QBI in the year they are included in calculating taxable income.
+If a loss or deduction is partially suspended, only the portion of the allowed loss or deduction attributable to QBI must be considered when determining QBI from the trade or business in the year the loss or deduction is incurred. The portion of the allowed loss or deduction attributable to QBI is determined by first calculating the percentage of the total loss attributable to QBI by dividing the portion of the total loss attributable to QBI by the overall total loss. The allowed loss or deduction is then multiplied by this percentage to determine the portion of the allowed loss or deduction attributable to QBI.
+If your trade or business is an SSTB, whether the trade or business is a qualified trade or business is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction.
+Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each category of loss or deduction until the loss or deduction is no longer suspended. For an example of a reasonable method to track and compute the amount of previously disallowed losses or deductions to be included in your QBI deduction calculation in the year allowed, see Tracking Losses or Deductions Suspended by Other Provisions, later.
+When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed under each provision is treated as a qualified net loss carryforward from a separate trade or business when calculating the current year’s QBI deduction. See Line 3.
+Any qualified loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A
+(Form 8995-A) as the applicable percentage was previously determined and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Determining if items included on Schedule K-1 are included in QBI. The amounts reported on your Schedule K-1 as “QBI/Qualified PTP Items Subject to Taxpayer-Specific Determinations” from a partnership, S corporation, estate, or trust aren’t automatically included in your QBI. To figure if the item of income, gain, deduction, or loss is included in QBI, you must look to how it’s reported on your federal income tax return. For example, ordinary business income or loss is generally included in QBI if it was used in computing your taxable income, not excluded, suspended, or disallowed under any other section of the Code. Also, a section 1231 gain or loss is only includible in QBI if it isn’t capital gain or loss. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining if information reported on your Form 1099-PATR is included in QBI. The amounts reported to you as your share of patronage dividends and similar payments on Form 1099-PATR aren’t automatically included in your QBI. Payments may be included in QBI to the extent they are (1) related to your trade or business, (2) reported to you by the cooperative as qualified income items on an attachment to Form 1099-PATR, and (3) not payments reported as from an SSTB, unless your taxable income is at or below the threshold, in which case payments from SSTBs are included in your QBI. If you received qualified payments reported to you on Form 1099-PATR from a specified agricultural or horticultural cooperative, you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.
+Determining if items on Schedule C (Form 1040) are included in QBI. The net gain or loss reported on your Schedule C (Form 1040) isn’t automatically included in your QBI. See the QBI Flow Chart, later, to figure if an item of income, gain, deduction, or loss is included in QBI.
+Determining Your Qualified REIT Dividends and Qualified PTP Income/ Loss
+Qualified REIT dividends include any dividends you received from a REIT held for more than 45 days and for which the payment isn’t obligated to someone else and that isn’t a capital gain dividend or qualified dividend, plus your qualified REIT dividends received from a regulated investment company (RIC). This amount is reported to you on Form 1099-DIV, line 5.
+Qualified PTP income or loss includes your share of qualified items of income, gain, deduction, and loss from a PTP that is not treated as a corporation for federal income tax purposes. It may also include gain or loss recognized on the disposition of your partnership interest that isn’t treated as a capital gain or loss.
+Note: PTP income generated by an SSTB may be limited to the applicable percentage or excluded if your taxable income exceeds the threshold, in which case you may need to complete Part II of Schedule A (Form 8995-A). See the Instructions for Form 8995-A for more information. When losses or deductions from a PTP are suspended in the year incurred, you must determine the qualified portion of the losses or deductions that must be included as qualified PTP losses or deductions in subsequent years when allowed in calculating your taxable income. In general, losses and deductions that were incurred prior to 2018 are not qualified PTP losses or deductions and are not included in calculating taxable income.
+3
+Instructions for Form 8995 (2025)
+
+
+===== i8995 (2025; printed date 2026-01-26) page 4 of 11, in reading order =====
+If your PTP is an SSTB, whether the PTP loss is a qualified loss is determined based on your taxable income in the year the loss or deduction is incurred. If your taxable income is within the phase-in range in that year, you must determine and apply the applicable percentage in the year the loss or deduction was incurred to determine the qualified portion of the suspended loss or deduction. Losses and deductions retain their status as either qualified or non-qualified from year to year while suspended. Therefore, you must track each loss or deduction from a PTP until the loss or deduction is no longer suspended. When losses or deductions previously suspended by other Code provisions are allowed in calculating taxable income, the qualified portion of the loss or deduction allowed for each PTP is treated as a qualified net loss carryforward from a separate PTP when calculating the current year’s QBI deduction. See Line 7. Any qualified PTP loss or deduction from an SSTB allowed in calculating taxable income isn’t included on the Schedule A (Form 8995-A) as the applicable percentage was previously calculated and applied in the year the loss or deduction was incurred and should not be redetermined in the year the loss or deduction is allowed.
+Specific Instructions
+Line 1
+If you aggregated multiple trades or businesses into a single business, enter the aggregation group name. For example, Aggregation 1, 2, 3, etc., instead of entering the business name, and leave line 1(b) blank.
+Note: If you aggregated trades or businesses, you must attach Schedule B (Form 8995-A) or similar schedule.
+If you’re relying on the safe harbor contained in Rev. Proc. 2019-38, enter each enterprise as identified on the statement required for use on the safe harbor. For example, Enterprise 1, 2, 3, etc.
+Enter on line 1(b) the employer identification number (EIN). If you don’t have an EIN, enter your social security number (SSN) or individual taxpayer identification number (ITIN). If you’re the sole owner of an LLC that isn’t treated as a separate entity for federal income tax purposes, enter the EIN given to the LLC. If you don’t have an EIN, enter the owner's name and tax identification number.
+Enter on line 1(c) the net QBI or (loss) for the trade, business, or aggregation reported in the corresponding row. Do not include here any losses or deductions suspended from use in calculating taxable income in the current year or any portion of qualified losses or deductions previously suspended by other Code provisions that are allowed in calculating taxable income in the current year. For qualified business net (loss) carryforward from the prior year, see instructions for line 3.
+Line 2
+If you have more than five trades or businesses, attach a statement with the name and taxpayer identification number of the trade(s) or business(es) and include the income and loss from those trade(s) or business(es) in the total for line 2.
+Line 3
+Include here the qualified portion of trade or business (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a trade or business that is no longer in existence. See Determining Your Qualified Business Income, earlier, and Tracking Losses or Deductions Suspended by Other Provisions, later. Losses and deductions that remain suspended by other Code provisions are not qualified losses and
+deductions and must be tracked separately for use when subsequently allowed in calculating taxable income.
+Line 4
+If you have a qualified business net loss for the year, you don’t qualify for the QBI deduction unless you have qualified REIT dividends or qualified PTP income. The loss will be carried forward to next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 6
+Enter income as a positive number and losses as a negative number.
+Line 7
+Include here the qualified portion of PTP (loss) carryforward allowed in calculating taxable income in the current year, even if the loss was from a PTP that you no longer hold an interest in or is no longer in existence. Losses and deductions that remain suspended by other Code provisions are not qualified losses and deductions and must be tracked separately from any qualified trade or business losses for use when subsequently allowed in calculating taxable income.
+Line 8
+Any negative amount will be carried forward to the next year. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Line 11
+Enter your taxable income figured before any QBI deduction, computed as follows. • Form 1040 or 1040-SR filers: Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b. • 1040-NR filers: 1040-NR, line 11a, minus lines 12, 13b, and 13c. • Form 1041 filers: Form 1041, line 17, minus lines 18, 19, and 21. • Form 1041-N filers: Form 1041-N, line 5, minus lines 12 (except for any QBI that would be reported on line 9). • Form 990-T filers: Form 990-T, Part I, line 7, minus line 8. • S-corporation portion of ESBT filers: ESBT Tax Worksheet, line 5, minus lines 6 through 10.
+Line 12
+Enter the amount from your tax return as follows. • Form 1040, 1040-SR, or 1040-NR, line 3a, plus your net capital gain. If you’re not required to file Schedule D (Form 1040), your net capital gain is the amount reported on Form 1040, 1040-SR, or 1040-NR, line 7a. If you file Schedule D (Form 1040), your net capital gain is the smaller of Schedule D (Form 1040), line 15 or 16, unless line 15 or 16 is zero or less, in which case nothing is added to the qualified dividends. • Form 1041, line 2b(2), plus your net capital gain. For estates or trusts required to file Schedule D (Form 1041), add the qualified dividends to the smaller of Schedule D (Form 1041), line 18a(2), or line 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case nothing is added to the qualified dividends. • Form 1041-N, line 2b, plus the smaller of Form 1041-N, Schedule D, line 10 or 11, unless line 10 or 11 is zero or less, in which case nothing is added to the qualified dividends. • Form 990-T filers who are trusts, Schedule D (Form 1041), the smaller of line 18a(2) or 19(2), unless either line 18a(2) or 19(2) is zero or less, in which case the net capital gain for purposes of section 199A is zero. • S-corporation portion of an ESBT, your ESBT Tax Worksheet, line 2b, plus the smaller of your ESBT’s Schedule D (Form
+4
+Instructions for Form 8995 (2025)
+
+
+===== i8995 (2025; printed date 2026-01-26) page 5 of 11, in reading order =====
+1041), line 18a(2) or 19(2) is zero or less, in which case nothing is added to your qualified dividends.
+Line 15
+Enter this amount on your Form 1040, 1040-SR, or Form 1040-NR, line 13a; Form 1041, line 20; Form 1041-N, line 9; Form 990-T, line 9; and S-corporation portion of an ESBT, line 11.
+Line 16
+This is the amount to be carried forward to the next year. This amount will offset QBI in later tax years regardless of whether
+the trade(s) or business(es) that generated the loss is still in existence. This carryforward doesn’t affect the deductibility of any loss for purposes of any other provisions of the Code.
+Line 17
+This amount must be carried forward to next year. This amount will offset qualified REIT dividends and qualified PTP income in later tax years regardless of whether the qualified PTP(s) that generated the loss is still in existence. This carryforward doesn’t affect the deductibility of any loss for purposes of any other provisions of the Code.
+5
+Instructions for Form 8995 (2025)
+
+
+===== i8995a (2025; printed date 2026-01-26) page 6 of 12, in reading order =====
+Schedule B (Form 8995-A)—Aggregation of Business Operations
+If you qualify and choose to aggregate multiple trades or businesses into a single trade or business, you must complete Schedule B before starting Part I.
+Line 3(c). Enter your QBI for each separate trade or business.
+Line 4. If any of your aggregations have a qualified business loss for the current year or you have a qualified business net loss carryforward from prior years, you must complete Schedule C (Form 8995-A) before starting Part I. If none of your aggregations have a qualified business loss in the current year and you don’t have a qualified business loss carryforward from prior years, enter the total amounts on the appropriate lines of Form 8995-A, Part II.
+Schedule C (Form 8995-A)—Loss Netting and Carryforward
+If any of your trades, businesses, or aggregations have a qualified business loss for the current year or you have a qualified business net loss carryforward from prior years, you must complete Schedule C (Form 8995-A) before starting Form 8995-A, Part I. This includes prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence.
+Schedule C (Form 8995-A) offsets your trade or business that generated a qualified business loss against the QBI from your other trades or businesses. The qualified business loss must be apportioned among all your trades or businesses with QBI in proportion to their QBI.
+Note: The line items for this schedule are computed out of order: first figure line 1, column (a); then skip to lines 2 through 5; and come back to line 1, columns (b) and (c).
+Line 1, column (a). If you aggregated multiple trades or businesses into a single business on Schedule B (Form 8995-A), enter the aggregation group name, Aggregation 1, 2, 3, etc., instead of entering the business name along with the aggregated trade’s or business’s QBI.
+Line 2. This includes the amount reported in the prior year on Schedule C (Form 8995-A), line 6, or if the simplified worksheet was previously used, Form 8995, line 16, including prior year loss carryforwards even if the loss was unreported or the trade or business that generated the loss is no longer in existence. This also includes the QBI portion of losses or deductions suspended from use in calculating taxable income in the year generated that are included in taxable income in the current year. See Determining your QBI, earlier, and QBI Loss Tracking Worksheet, later.
+Line 1, column (b). Apportion the amount from line 5 among all your trades or businesses with QBI, but not loss, in proportion to their QBI.
+Line 1, column (c). Enter this amount on the corresponding line on Form 8995-A, Part II.
+Note: If the adjusted QBI from the trade or business is zero or less after the reduction for loss netting, then the amount reported for W-2 wages and UBIA of qualified property must be zero for that trade or business, as the W-2 wages and UBIA of qualified property from that trade or business aren’t allowed in computing your QBI limitations.
+Line 6. The amount reported on this line must be reported in the next tax year on Schedule C (Form 8995-A), line 2, or Form 8995, line 3, Qualified business net (loss) carryforward from prior years, as applicable. This amount will offset QBI in subsequent tax years regardless of whether it is reported and whether the trade or business that generated the loss is still in existence. This carryforward doesn’t affect the deductibility of the loss for purposes of any other provisions of the Code.
+Note: If you have an overall qualified business net loss carryforward for the year, you don’t qualify for a QBI deduction in the current year unless you have qualified REIT dividends or qualified PTP income.
+Schedule D (Form 8995-A)—Special Rules for Patrons of Agricultural or Horticultural Cooperatives
+You must complete Schedule D (Form 8995-A) if you’re a patron in a specified agricultural or horticultural cooperative and are claiming a QBI deduction in relation to your trade or business conducted with the cooperative. A specified agricultural or horticultural cooperative is a cooperative that markets or is engaged in the manufacturing, production, growth, or extraction of any agricultural or horticultural products to which Part I of subchapter T applies. See section 199A(g)(3). Also see T.D. 9947.
+Line 2. Input the QBI for the trade or business as properly allocable to qualified payments received from the cooperative. Qualified payments include patronage dividends and per-unit retains allocations.
+Line 4. Enter the portion of W-2 wages from Form 8995-A, line 4, that are allocable to the qualified payments.
+Part I—Trade, Business, and Aggregation Information
+You must complete Part I if you have QBI from a qualified trade, business, or aggregation. If you don’t have QBI, and only have REIT or PTP, skip Parts I through III and complete Part IV. Before you begin completing Part I, determine if you need to complete Schedule A, B, or C by answering the following questions. 1. Do you have an SSTB? If yes, see Schedule A (Form 8995-A) Specified Service Trades or Businesses, earlier. 2. Are you choosing to aggregate multiple trades or businesses into a single trade or business? If yes, complete Schedule B (Form 8995-A) before starting Part I. 3. Did any of your trades, businesses, or aggregations have QBI for the year or do you have a qualified business loss carryforward from prior years? If yes, complete Schedule C (Form 8995-A) before starting Part I.
+Line 1. If you aggregated multiple trades or businesses into a single business on Schedule B (Form 8995-A), enter the aggregation group name, for example, Aggregation 1, 2, 3, etc., instead of entering the business name, check the box under line 1(c), and leave line 1(d) blank. Enter on line 1(d) the employer identification number (EIN). If you don’t have an EIN, enter your social security number (SSN) or individual taxpayer identification number (ITIN). If you’re the sole owner of a limited liability company (LLC) that isn’t treated as a separate entity for federal income tax purposes, enter the EIN given to the LLC. If you don’t have such an EIN, enter the owner's name, and tax identification number.
+Part II—Determine Your Adjusted QBI
+You must complete Part II if you have QBI from a qualified trade, business, or aggregation.
+Line 2. If you have four or more trades or businesses, attach a statement with the information for Parts I, II, and III, as applicable. SeeSchedule C (Form 8995-A)—Loss Netting and Carryforward, earlier.
+Line 4. Enter your W-2 wages from the trade, business, or aggregation.
+Note: If the QBI on line 2, for the trade, business, or aggregation, is zero, then the amount reported on line 4, for that trade or business, must also be zero.
+Line 7. Enter your share of the UBIA for all qualified property for the trade or business.
+6
+Instructions for Form 8995-A (2025)
+

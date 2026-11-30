@@ -1,0 +1,303 @@
+```yaml
+lines:
+  - id: person.h_born_before_cut
+    printed: "(helper)"
+    label: "Born before January 2, 1961 (Form 1040, line 12d)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, lt: [person.birth_year, {param: age.cut_65}]}
+        - op: test
+          all:
+            - {op: test, eq: [person.birth_year, {param: age.cut_65}]}
+            - {op: test, eq: [person.born_jan1, {const: true}]}
+
+  - id: person.died_before_65
+    printed: "(helper)"
+    label: "Born before January 2, 1961, but died in 2025 before reaching age 65 (a person reaches age 65 on the day before the 65th birthday)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_born_before_cut, {const: true}]}
+        - {op: test, eq: [person.died_at_64, {const: true}]}
+    note: "Read as the Form 1040 line 12d death rule: born before January 2, 1961 and died in 2025 before reaching age 65, so the box is not checked."
+
+  - id: person.age65_box
+    printed: "(helper)"
+    label: "Form 1040, line 12d: Were born before January 2, 1961"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [person.h_born_before_cut, {const: true}]}
+        - op: test
+          not: {op: test, eq: [person.died_before_65, {const: true}]}
+
+  - id: person.household_wages_if_pay
+    printed: "(helper)"
+    label: "Household employee wages not reported on Form(s) W-2 (Form 1040, line 1b), for this person"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scope.household_pay_if_pay, {const: true}]}
+          then: person.household_wages
+        - guard:
+            op: test
+            not: {op: test, eq: [scope.household_pay_if_pay, {const: true}]}
+          then: person.zero
+
+  - id: person.line1d
+    printed: "(helper)"
+    label: "Medicaid waiver payments not reported on Form(s) W-2 (Form 1040, line 1d), for this person"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.mw_business, {const: true}]}
+          then: person.zero
+        - guard:
+            op: test
+            all:
+              - op: test
+                not: {op: test, eq: [person.mw_business, {const: true}]}
+              - {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.mw_not_box1
+        - guard:
+            op: test
+            all:
+              - op: test
+                not: {op: test, eq: [person.mw_business, {const: true}]}
+              - op: test
+                not: {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.mw_1099
+    note: "The interface treats all of these Medicaid waiver payments as nontaxable. If you choose to count them as earned income, line 1d gets the payments not in box 1. Otherwise it gets only those reported on Form 1099-MISC/NEC. A sole proprietor in the home care business reports them under the Schedule C instructions, so nothing goes on line 1d."
+
+  - id: person.line8s
+    printed: "(helper)"
+    label: "Schedule 1, line 8s: nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d (entered as a negative number)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.mw_box1, person.line1d]}
+    note: "Kept as a positive amount. Schedule 1 shows it in parentheses."
+
+  - id: person.mw_not_earned
+    printed: "(helper)"
+    label: "EIC Step 5, line 2: Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, unless you choose to include them in earned income (then -0-)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.zero
+        - guard:
+            op: test
+            not: {op: test, eq: [person.mw_earned, {const: true}]}
+          then: person.line8s
+
+  - id: person.h_strike_if_pay
+    printed: "(helper)"
+    label: "Strike or lockout benefits (other than bona fide gifts)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [scope.strike_pay_if_pay, {const: true}]}
+          then: person.strike
+        - guard:
+            op: test
+            not: {op: test, eq: [scope.strike_pay_if_pay, {const: true}]}
+          then: person.zero
+
+  - id: person.h_dis_pension
+    printed: "(helper)"
+    label: "Disability pensions shown on Form 1099-R received before minimum retirement age (taxable amount)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: retirement
+      field: retirement.taxable
+      where: {op: test, eq: [retirement.dis_wages, {const: true}]}
+    note: "Takes retirement.taxable as the taxable amount of a disability pension that is reported as wages (retirement.dis_wages). Excess elective deferrals and corrective distributions are outside scope (scope.excess_deferral)."
+
+  - id: person.line1h
+    printed: "(helper)"
+    label: "Other earned income (Form 1040, line 1h), for this person"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_strike_if_pay, person.h_dis_pension]}
+
+  - id: person.h_w2_box1
+    printed: "(helper)"
+    label: "Total of Form(s) W-2, box 1, for this person"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box1}
+
+  - id: person.h_f4137_4
+    printed: "(helper)"
+    label: "Form 4137, line 4 (unreported tips included on Form 1040, line 1c)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f4137
+      field: f4137.line4
+      where: {op: test, eq: [f4137.files, {const: true}]}
+
+  - id: person.h_line1c
+    printed: "(helper)"
+    label: "Tip income not reported on line 1a (Form 1040, line 1c), for this person, including noncash tips"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_f4137_4, person.tips_noncash]}
+    note: "Allocated tips in W-2 box 8 have no input in this interface and are left out."
+
+  - id: person.h_f8919_6
+    printed: "(helper)"
+    label: "Wages from Form 8919, line 6 (Form 1040, line 1g)"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f8919
+      field: f8919.line6
+      where: {op: test, eq: [f8919.files, {const: true}]}
+
+  - id: person.h_wages_part
+    printed: "(helper)"
+    label: "This person's Form 1040 line 1z amounts other than line 1e (lines 1a, 1b, 1c, 1d, 1g, 1h)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [person.h_w2_box1, person.household_wages_if_pay, person.h_line1c, person.line1d, person.h_f8919_6, person.line1h]
+    note: "Line 1f (employer adoption benefits) is screened out by scope.adoption_benefits."
+
+  - id: person.h_sc_net
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31 (Schedule SE, lines 2 and 3)"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+
+  - id: person.h_w2_box3
+    printed: "(helper)"
+    label: "Total of Form(s) W-2, box 3"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+
+  - id: person.h_w2_box7
+    printed: "(helper)"
+    label: "Total of Form(s) W-2, box 7"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+
+  - id: person.h_line8a
+    printed: "(helper)"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) (Schedule SE, line 8a)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_w2_box3, person.h_w2_box7]}
+
+  - id: person.h_f4137_10
+    printed: "(helper)"
+    label: "Unreported tips subject to social security tax from Form 4137, line 10"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f4137
+      field: f4137.line10
+      where: {op: test, eq: [f4137.files, {const: true}]}
+
+  - id: person.h_f8919_10
+    printed: "(helper)"
+    label: "Wages subject to social security tax from Form 8919, line 10"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: f8919
+      field: f8919.line10
+      where: {op: test, eq: [f8919.files, {const: true}]}
+
+  - id: person.h_se_ded
+    printed: "(helper)"
+    label: "Deduction for one-half of self-employment tax (Schedule SE, line 13; Schedule 1, line 15), for this person"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from:
+        def: se
+        bind:
+          line2: person.h_sc_net
+          line8a: person.h_line8a
+          line8b: person.h_f4137_10
+          line8c: person.h_f8919_10
+        line: line13
+    note: "The shared Schedule SE definition is referenced by the id 'se'. Its stop (line 4c under $400) gives a zero deduction."
+
+  - id: person.h_se_net
+    printed: "(helper)"
+    label: "Schedule SE, line 3, minus the deduction on Schedule 1, line 15"
+    type: Dollars
+    expr: {op: subtract, from: person.h_sc_net, take: person.h_se_ded}
+    note: "Line 3 is the Schedule C result, because farm, partnership, church and optional-method income are screened out. Pub. 503 says to include it even if under $400 and to reduce earned income by a net loss."
+
+  - id: person.dc_earned_b
+    printed: "(helper)"
+    label: "Earned income for Form 2441, lines 18 and 19 (figured as for lines 4 and 5, but not including any dependent care benefits shown on line 12)"
+    type: Dollars
+    expr: {op: sum, of: [person.h_wages_part, person.h_se_net]}
+    note: "Line 12 benefits are not in W-2 box 1, so they reach earned income only through Form 1040, line 1e, which is left out here. Clergy, church and statutory employee income are screened out. No input exists for nontaxable combat pay or foreign earned income."
+
+  - id: person.h_box10_count
+    printed: "(helper)"
+    label: "Number of this person's Forms W-2 with dependent care benefits in box 10"
+    type: Count
+    expr:
+      op: sum_over
+      collection: w2
+      field: w2.one
+      where: {op: test, eq: [w2.has_box10, {const: true}]}
+
+  - id: person.h_line1e_share
+    printed: "(helper)"
+    label: "This person's taxable dependent care benefits on Form 1040, line 1e"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, gt: [person.h_box10_count, {const: 0, type: Count}]}
+              - {op: test, eq: [f2441.one_box10, {const: true}]}
+          then: f1040.line1e
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, gt: [person.h_box10_count, {const: 0, type: Count}]}
+                - {op: test, eq: [f2441.one_box10, {const: true}]}
+          then: person.zero
+    note: "Open point: line 1e is a return total, and the pages do not say how to split it between spouses. Chosen reading: line 1e goes to the person whose W-2 shows box 10 benefits when only one person has them (f2441.one_box10). When both spouses have them, no line 1e is attributed to either."
+
+  - id: person.dc_earned
+    printed: "(helper)"
+    label: "Earned income for Form 2441, lines 4 and 5 (Form 1040, line 1z amounts plus Schedule SE, line 3 minus Schedule 1, line 15)"
+    type: Dollars
+    expr: {op: sum, of: [person.dc_earned_b, person.h_line1e_share]}
+
+  - id: person.x_other
+    printed: "(helper)"
+    label: "Form 5329 parts this tool does not compute apply to this person (education or ABLE account distributions or excess contributions, Archer MSA or prior-year IRA excess contributions, or a missed required minimum distribution)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [person.x_edu_account, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [person.x_edu_taxable, {const: true}]}
+                - {op: test, eq: [person.x_edu_excess, {const: true}]}
+        - {op: test, eq: [person.x_archer_excess, {const: true}]}
+        - {op: test, eq: [person.x_ira_prior_excess, {const: true}]}
+        - {op: test, eq: [person.rmd_missed, {const: true}]}
+    note: "The supplied pages do not define this interface. Chosen reading: true when the person needs a Form 5329 part outside the computed Parts I and VII. Those are Parts II and V (education/ABLE accounts), VI (Archer MSA), III/IV (prior-year IRA excess) and IX (missed RMD)."
+```

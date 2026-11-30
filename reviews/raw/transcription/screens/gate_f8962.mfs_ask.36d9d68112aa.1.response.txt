@@ -1,0 +1,10 @@
+verdict: "SOURCE"
+findings:
+  - kind: "SOURCE"
+    situation: "A married-filing-separately filer with a Form 1095-A who used Exception 2 for the prior three consecutive years answers yes to living apart and being unable to file jointly because of abuse or abandonment."
+    irs_text: "i8962 p. 7: 'You do not meet the 3-year limit for Exception 2' and 'You cannot claim the PTC using this exception for more than 3 consecutive years.'"
+    why: "The gate asks only about MFS plus a Form 1095-A, and the gated question omits the 3-year limit that is part of Exception 2, so it can treat the exception as true in a year the IRS disallows it."
+  - kind: "WIDE"
+    situation: "A married-filing-separately filer with a Form 1095-A who is not a victim of domestic abuse or spousal abandonment is asked the gated question and truthfully answers no."
+    irs_text: "i8962 p. 7: 'If you are a victim of domestic abuse or spousal abandonment, you can file a return as married filing separately and take the PTC for 2025 if all of the following apply to you.'"
+    why: "The gate is broader than the IRS exception, so it asks some MFS filers with a 1095-A who do not qualify; the answer is no and the line is zero."

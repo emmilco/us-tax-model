@@ -7,7 +7,7 @@ New York form's rounds are summarized here.
 
 Lane land3-adj11 (claude-opus-5-5, judgment, tax year 2025, jurisdiction ny). Open lines of the Claude
 transcription log `.transcription/logs/ny/2025/transcription/ny_it201.md`. `carry.py --jurisdiction ny` ruled
-nothing; triage was rerun (`.transcription/triage/ny/2025/ny_it201.json`). The deepseek family is dormant and not
+nothing; triage was rerun (`reviews/raw/transcription/triage/ny/2025/ny_it201.json`). The deepseek family is dormant and not
 ruled.
 
 | family | kind | line | class | evidence | deciding source | reason |

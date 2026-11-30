@@ -1,0 +1,68 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: w2
+Title: Form W-2 — wage, withholding and Social Security boxes by employer
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "2" (NonNegDollars): Input — Federal income tax withheld (box 2 of a Form W-2; on a Form W-2AS, W-2CM, W-2GU or W-2VI, box 2 is American Samoa, CNMI, Guam or U.S. Virgin Islands income tax, not federal income tax, so enter zero for it)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+(none)
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== iw2w3 (2025; printed date 2025-02-19) page 17 of 35, in reading order =====
+word. Include all parts of a compound name in the appropriate name field. For example, for the name “Jessie R Smith-Jones,” enter “Smith-Jones” or “Smith Jones” in the last name field. If the name has changed, the employee must get a corrected social security card from any SSA office. Use the name on the original card until you see the corrected card. Do not show titles or academic degrees, such as “Dr.,” “RN,” or “Esq.,” at the beginning or end of the employee's name. Generally, do not enter “Jr.,” “Sr.,” or other suffix in the “Suff.” box on Copy A unless the suffix appears on the card. However, the SSA still prefers that you do not enter the suffix on Copy A. Include in the address the number, street, and apartment or suite number (or P.O. box number if mail is not delivered to a street address). The U.S. Postal Service recommends that no commas or periods be used in delivery addresses. For a foreign address, give the information in the following order: city, province or state, and country. Follow the country's practice for entering the postal code. Do not abbreviate the country name.
+Box 1—Wages, tips, other compensation. Show the total taxable wages, tips, and other compensation that you paid to your employee during the year. However, do not include elective deferrals (such as employee contributions to a section 401(k) or 403(b) plan) except section 501(c) (18) contributions. Include the following. 1. Total wages, bonuses (including signing bonuses), prizes, and awards paid to employees during the year. See Calendar year basis. 2. Total noncash payments, including certain fringe benefits. See Fringe benefits. 3. Total tips reported by the employee to the employer (not allocated tips). 4. Certain employee business expense reimbursements. See Employee business expense reimbursements. 5. The cost of accident and health insurance premiums for 2%-or-more shareholder-employees paid by an S corporation. 6. Taxable benefits from a section 125 (cafeteria) plan if the employee chooses cash. 7. Employee contributions to an Archer MSA. 8. Employer contributions to an Archer MSA if includible in the income of the employee. See Archer MSA. 9. Employer contributions for qualified long-term care services to the extent that such coverage is provided through a flexible spending or similar arrangement. 10. Taxable cost of group-term life insurance in excess of $50,000. See Group-term life insurance. 11. Unless excludable under Educational assistance programs, payments for non-job-related education expenses or for payments under a nonaccountable plan. See Pub. 970. 12. The amount includible as wages because you paid your employee's share of social security and Medicare taxes (or railroad retirement taxes, if applicable). See
+Employee's social security and Medicare taxes (or railroad retirement taxes, if applicable) paid by employer. If you also paid your employee's income tax withholding, treat the grossed-up amount of that withholding as supplemental wages and report those wages in boxes 1, 3, 5, and 7. (Use box 14 if railroad retirement taxes apply.) No exceptions to this treatment apply to household or agricultural wages. 13. Designated Roth contributions made under a section 401(k) plan, a section 403(b) salary reduction agreement, or a governmental section 457(b) plan. See Designated Roth contributions. 14. Distributions to an employee or former employee from an NQDC plan (including a rabbi trust) or a nongovernmental section 457(b) plan. 15. Amounts includible in income under section 457(f) because the amounts are no longer subject to a substantial risk of forfeiture. 16. Payments to statutory employees who are subject to social security and Medicare taxes but not subject to federal income tax withholding must be shown in box 1 as other compensation. See Statutory employee. 17. Cost of current insurance protection under a compensatory split-dollar life insurance arrangement. 18. Employee contributions to a health savings account (HSA). 19. Employer contributions to an HSA if includible in the income of the employee. See Health savings account (HSA). 20. Amounts includible in income under section 409A from an NQDC because the amounts are no longer subject to a substantial risk of forfeiture and were not previously included in income. See Nonqualified deferred compensation plans under Special Reporting Situations for Form W-2. 21. Nonqualified moving expenses and expense reimbursements. See Moving expenses. 22. Payments made to former employees while they are on active duty in the U.S. Armed Forces or other uniformed services. 23. All other compensation, including certain scholarship and fellowship grants. See Scholarship and fellowship grants. Other compensation includes taxable amounts that you paid to your employee from which federal income tax was not withheld. You may show other compensation on a separate Form W-2. See Multiple forms. 24. Salary reduction contributions made to a Roth IRA pursuant to a SEP arrangement or SIMPLE IRA plan. See SEP arrangements and SIMPLE IRA plans.
+Box 2—Federal income tax withheld. Show the total federal income tax withheld from the employee's wages for the year. Include the 20% excise tax withheld on excess parachute payments. See Golden parachute payments. For Forms W-2AS, W-2CM, W-2GU, or W-2VI, show the total American Samoa, CNMI, Guam, or U.S. Virgin Islands income tax withheld.
+17
+General Instructions for Forms W-2 and W-3 (2025)
+

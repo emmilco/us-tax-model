@@ -1,0 +1,10 @@
+lines:
+  - key: "(screen) (scveh.screen)"
+    status: MATCH
+    reason: "The listed conditions correspond to IRS exclusions and complications (prior standard mileage, ADS/straight line/150% DB, listed property 50% or less, insufficient records, special-allowance exceptions), so the program's screen is a permissible narrowing and names the excluded cases."
+  - key: "(d)"
+    status: MATCH
+    reason: "Matches Form 4562 Part V column (d): actual cost (including sales tax; Pub. 463 adds destination charges and dealer preparation) or other basis unadjusted for prior depreciation, with converted property using the lesser of adjusted basis or FMV, and Pub. 463's gas guzzler tax reduction."
+  - key: "13"
+    status: MISMATCH
+    reason: "The IRS line is 'Depreciation and section 179 expense deduction'; the restatement instead computes Form 4562 Part V column (e), 'Basis for depreciation (business/investment use only),' by multiplying column (d) by business-use percentage, omitting the depreciation rate and passenger automobile limits."

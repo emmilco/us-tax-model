@@ -1,0 +1,12 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer installed a new panelboard in 2024 and a heat pump water heater in 2025, and elects the consecutive-year safe harbor so both count as installed in 2025."
+    irs_text: "i5695 p. 6, Lines 25a Through 25e: \"if the enabling property was installed in 2024 and the enabled property was installed in 2025, then you may choose to treat both as being installed in 2025\"; Example: \"In 2024, you installed a new panelboard ... and in 2025, you install a new electric heat pump water heater\""
+    why: "The panel question states no year, but it is asked only after a question about what was \"installed in 2025.\" A filer whose panel work was done in 2024 could read it as asking about 2025 and answer no, which would drop line 25a and the panelboard credit. The help that explains the 2024/2025 treatment appears only with line 25a, after the gate."
+  - kind: "WIDE"
+    situation: "A filer's panel was upgraded years before 2025, or was not installed to enable any qualified item, and the filer answers the panel question yes."
+    irs_text: "i5695 p. 6: \"both the enabling property and the enabled property must be installed in 2025\""
+    why: "The gate holds, but line 25a is then answered no and no enabling-property credit results. This only costs extra questions."
+```

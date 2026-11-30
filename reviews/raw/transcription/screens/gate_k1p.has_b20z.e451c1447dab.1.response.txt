@@ -1,0 +1,6 @@
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "Box 20 shows code Z, but the statement reports only W-2 wages, UBIA or PTP items, with no QBI, section 199A dividends or cooperative items."
+    irs_text: "W-2 wages. The amounts reported reflect your distributive share of the partnership's W-2 wages allocable to the QBI of each qualified trade, business, or aggregation. (i1065sk1 2025 p. 30)"
+    why: "The gate holds, so both gated questions are asked, but the filer enters 0 for QBI and answers no on dividends or cooperatives. This costs a few questions and drops no amount."

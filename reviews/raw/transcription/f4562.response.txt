@@ -1,0 +1,84 @@
+```yaml
+lines:
+  - id: f4562.line12
+    printed: "12"
+    label: "Section 179 expense deduction. Add lines 9 and 10, but don't enter more than line 11"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.s179_allowed}
+    note: "The i4562 line 12 text says the lines 5 and 11 limits apply to the taxpayer, not to each business. On each business's Form 4562, line 12 is the amount allocated to that business from the 'Summary'. This Form 4562 entry sits inside its Schedule C entry, so it copies that business's allocated amount (sc.s179_allowed). The return-level Summary is figured on the s179 form."
+  - id: f4562.line14
+    printed: "14"
+    label: "Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f14}
+    note: "This entry is nested in its sc entry, and the asset collection is a sibling, not a child, so this form cannot sum over it. The business's total of the asset entries' line 14 amounts is copied from sc.f14."
+  - id: f4562.line17
+    printed: "17"
+    label: "MACRS deductions for assets placed in service in tax years beginning before 2025"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f17}
+    note: "Copies the business's total of the prior-year MACRS deductions for its assets (sc.f17). The asset collection cannot be summed from this nested entry."
+  - id: f4562.line19a
+    printed: "19a(g)"
+    label: "3-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y3}
+  - id: f4562.line19b
+    printed: "19b(g)"
+    label: "5-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y5}
+  - id: f4562.line19c
+    printed: "19c(g)"
+    label: "7-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y7}
+  - id: f4562.line19d
+    printed: "19d(g)"
+    label: "10-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y10}
+  - id: f4562.line19f
+    printed: "19f(g)"
+    label: "20-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f19_y20}
+  - id: f4562.line19e
+    printed: "19e(g)"
+    label: "15-year property, depreciation deduction"
+    type: NonNegDollars
+    expr: {op: sum, of: [sc.f19_y15, sc.f19_y15sl]}
+    note: "Per the instructions, 15-year property includes qualified improvement property placed in service after 2017, which is depreciated straight line. Line 19e therefore adds the 15-year declining-balance total (sc.f19_y15) and the 15-year straight-line total (sc.f19_y15sl)."
+  - id: f4562.line21
+    printed: "21"
+    label: "Listed property. Enter amount from line 28"
+    type: NonNegDollars
+    expr: {op: copy, from: f4562.line28}
+  - id: f4562.line22
+    printed: "22"
+    label: "Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21. Enter here and on the appropriate lines of your return"
+    type: NonNegDollars
+    expr: {op: sum, of: [f4562.line12, f4562.line14, f4562.line17, f4562.line19a, f4562.line19b, f4562.line19c, f4562.line19d, f4562.line19e, f4562.line19f, f4562.line21]}
+    note: "Several lines are outside this slice, and the interface supplies no amounts for them: 15 (section 168(f)(1) property), 16 (other depreciation, including ACRS), 19g to 19j (25-year, 50-year and real property) and 20 (ADS). The asset and vehicle screening questions exclude that property. The sum covers the lines the tool computes."
+  - id: f4562.line25
+    printed: "25"
+    label: "Special depreciation allowance for qualified listed property placed in service during the tax year and used more than 50% in a qualified business use"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f25}
+  - id: f4562.line26h
+    printed: "26(h)"
+    label: "Property used more than 50% in a qualified business use, depreciation deduction (column (h) total)"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f26h}
+  - id: f4562.line28
+    printed: "28"
+    label: "Add amounts in column (h), lines 25 through 27. Enter here and on line 21"
+    type: NonNegDollars
+    expr: {op: sum, of: [f4562.line25, f4562.line26h]}
+    note: "Line 27 (property used 50% or less in a qualified business use) is not included. That property is refused by the asset and vehicle gates (asset.listed_low, scveh.low_use, and the screening questions), and no line 27 amount is supplied."
+  - id: f4562.line29
+    printed: "29"
+    label: "Add amounts in column (i), line 26. Enter here and on line 7"
+    type: NonNegDollars
+    expr: {op: copy, from: sc.f29}
+```

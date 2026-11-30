@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer's adopted child is not a U.S. citizen, national or resident alien and lives with the U.S.-citizen filer outside Canada and Mexico for the whole year, so the filer truthfully answers no, but the citizen test is met through the adoption exception."
+    source_text: "i1040gi p. 18, Step 2, question 1: \"Was the child a U.S. citizen, U.S. national, U.S. resident alien, or a resident of Canada or Mexico? ... If the child was adopted, see Exception to citizen test, later.\""
+    why: "Step 2, question 1 is the test that `dependent.resident` stands for, and it includes the adoption exception. Neither this question nor the citizen/national/resident-alien helper asks about the exception, so the line returns false when the dependency test is actually met."
+    bound: ""
+```

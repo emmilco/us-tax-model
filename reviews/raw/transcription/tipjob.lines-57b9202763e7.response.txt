@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: tipjob.h_zero
+    printed: "(helper)"
+    label: "Zero (no qualified tips from this employer)"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: tipjob.amount
+    printed: "1(b)"
+    label: "Amount of qualified tips reported by this employer on Form W-2, or reported by you to this employer on Form(s) 4070"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [tipjob.listed, {const: true}]}
+          then: tipjob.tips
+        - guard: {op: test, eq: [tipjob.listed, {const: false}]}
+          then: tipjob.h_zero
+    refuses: [tipjob.other_work, tipjob.charged, tipjob.unlawful]
+    note: "The text says to count only tips received in an occupation on the list of tipped occupations. It also excludes service charges, automatic gratuities, negotiated amounts, noncash tips, and tips for unlawful work, prostitution or pornographic activity. The box 7, box 14 or Form 4070 amount cannot be split between qualified and nonqualified parts. Chosen reading: if no tips were for a listed occupation, the amount is zero. If the tips mix in work not on the list, charged or noncash amounts, or unlawful work, the tool refuses rather than guessing. Otherwise it uses the employer-reported tip amount (tipjob.tips), per methods 1 to 3 of the instructions."
+```

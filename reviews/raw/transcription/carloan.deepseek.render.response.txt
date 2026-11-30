@@ -1,0 +1,7 @@
+lines:
+  - key: "22(ii)"
+    status: MISMATCH
+    reason: "The IRS text says 'enter the amount of the QPVLI, if any, that was deducted elsewhere on your return (for example, on Schedule C, Schedule E, or Schedule F),' but the restatement computes only the QPVLI part of Schedule C interest and omits other elsewhere-deducted QPVLI such as Schedule E or Schedule F."
+  - key: "22(iii)"
+    status: MATCH
+    reason: "The restatement subtracts line 22(ii) from the QPVLI paid or accrued on the loan and floors the result at zero, matching the instruction to enter total QPVLI paid or accrued minus line 22(ii)."

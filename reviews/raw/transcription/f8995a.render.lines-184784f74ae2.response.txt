@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "33"
+    status: MATCH
+    reason: "Line 33 is 'Taxable income before qualified business income deduction'. The Form 8995-A instructions point to 'Taxable income before QBI deduction, earlier', which is not among the pages given. The post-release correction for the same concept on Form 8995 gives 'Form 1040 or 1040-SR, line 11a, minus lines 12e and 13b'. The restatement subtracts lines 12e and 13b from line 11b, and line 11b equals line 11a, so it computes the same amount."
+  - key: "35"
+    status: MATCH
+    reason: "The form says 'Subtract line 34 from line 33. If zero or less, enter -0-', and the restatement does exactly that."
+```

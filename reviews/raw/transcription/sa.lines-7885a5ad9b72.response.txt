@@ -1,0 +1,236 @@
+```yaml
+lines:
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sa.h_5b_leave_out_over
+    printed: "(helper)"
+    label: "The amount entered as not deductible is more than the real estate tax amount entered"
+    type: Bool
+    expr: {op: test, gt: [sa.property_tax_leave_out, sa.line5b]}
+
+  - id: sa.h_5b_net
+    printed: "(helper)"
+    label: "Real estate taxes less the part that is not deductible"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.line5b, take: sa.property_tax_leave_out}
+    refuses:
+      - {when: sa.h_5b_leave_out_over, when_known: true}
+
+  - id: sa.h_5b_owner
+    printed: "(helper)"
+    label: "State and local real estate taxes, for an owner of real estate"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.property_tax_other_any, {const: true}]}
+          then: sa.h_5b_net
+        - guard: {op: test, eq: [sa.property_tax_other_any, {const: false}]}
+          then: sa.line5b
+
+  - id: sa.line5b_total
+    printed: "5b"
+    label: "State and local real estate taxes (see instructions)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.home_owner, {const: true}]}
+          then: sa.h_5b_owner
+        - guard: {op: test, eq: [sa.home_owner, {const: false}]}
+          then: sa.h_zero
+    note: "The instructions allow only taxes on real estate you own. Where the filer owned no real estate in 2025, this line is zero. Where the filer says the amount entered includes nondeductible amounts, that part is subtracted. A part larger than the amount entered is refused as a consistency check."
+
+  - id: sa.line5d
+    printed: "5d"
+    label: "Add lines 5a through 5c"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line5a_total, sa.line5b_total, sa.line5c_if_taxed]}
+
+  - id: sa.line6
+    printed: "6"
+    label: "Other taxes. List type and amount"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sa.foreign_tax_deduct]
+    note: "Line 6 covers foreign income taxes and generation-skipping tax on certain income distributions. The closed interface provides no amount for either. Foreign income tax taken as a deduction is refused. Generation-skipping tax has no screening input, so the line is zero apart from the refused case."
+
+  - id: sa.line8b
+    printed: "8b"
+    label: "Home mortgage interest not reported to you on Form 1098. See instructions if limited. If paid to the person from whom you bought the home, see instructions and show that person's name, identifying no., and address"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sa.mortgage_unreported, sa.home_other]
+    note: "Two situations are refused: interest not reported on a Form 1098 (sa.mortgage_unreported), and interest on a home in another person's name, whose Form 1098 goes to someone else (sa.home_other). Otherwise the line is zero."
+
+  - id: sa.line8c
+    printed: "8c"
+    label: "Points not reported to you on Form 1098. See instructions for special rules"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sa.mortgage_unreported]
+    note: "Points not reported on Form 1098, and points deducted over the life of the loan, are refused through sa.mortgage_unreported. Otherwise the line is zero."
+
+  - id: sa.h_12_sum
+    printed: "(helper)"
+    label: "Total value of contributions of property other than by cash or check"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: gift, field: gift.allowed}
+    refuses: [sa.charity_limited]
+    note: "gift.allowed is the catalog's per-group amount. It is read here as the deductible value of each Form 8283 group, before income limits. Gifts reduced by income limits are refused (sa.charity_limited)."
+
+  - id: sa.line12
+    printed: "12"
+    label: "Other than by cash or check. If you made any gift of $250 or more, see instructions. You must attach Form 8283 if over $500"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.gifts, {const: true}]}
+          then: sa.h_12_sum
+        - guard: {op: test, eq: [sa.gifts, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.line13
+    printed: "13"
+    label: "Carryover from prior year"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sa.gift_carryover]
+    note: "A carryover from an earlier year is refused. Otherwise the line is zero."
+
+  - id: sa.line15
+    printed: "15"
+    label: "Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See instructions"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    refuses: [sd.casualty]
+    note: "The tool does not compute Form 4684. The only interface asking whether property was damaged, destroyed or stolen is sd.casualty, which covers more than federally declared disasters. Refusing on it is conservative. Otherwise the line is zero."
+
+  - id: sa.h_gambling
+    printed: "(helper)"
+    label: "Gambling losses, but only to the extent of gambling winnings reported on Schedule 1, line 8b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.gambling_losses, s1.line8b]}
+
+  - id: sa.line16
+    printed: "16"
+    label: "Other—from list in instructions. List type and amount"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, gt: [s1.line8b, {const: 0}]}
+          then: sa.h_gambling
+        - guard: {op: test, le: [s1.line8b, {const: 0}]}
+          then: sa.h_zero
+    refuses: [sa.estate_tax_income, sa.bond_premium, sa.debt_instrument_loss, sa.pension_unrecovered, sa.impairment_work, s3.repaid_income]
+    note: "Only gambling losses are computed, limited to the winnings on Schedule 1, line 8b. With no winnings the line is zero. The other listed expenses are refused through their screening inputs. Two items have no input in the closed interface: casualty losses of income-producing property, and net qualified disaster losses. Both are left to the casualty screening."
+
+  - id: sa.line17
+    printed: "17"
+    label: "Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form 1040 or 1040-SR, line 12e"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line4, sa.line7, sa.line10, sa.line14, sa.line15, sa.line16]}
+    note: "Pub. 504 allocates expenses paid jointly on separate returns. That allocation is left to the lines that take the amounts (sa.mfs_joint_paid is not used here)."
+
+  - id: sa.h_std_base
+    printed: "(helper)"
+    label: "Standard deduction for the filing status"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_base}
+
+  - id: sa.h_std_per_box
+    printed: "(helper)"
+    label: "Additional amount per box checked ($1,600; $2,000 if single or head of household)"
+    type: NonNegDollars
+    expr: {op: param, ref: sa.standard_extra}
+
+  - id: sa.h_age_boxes
+    printed: "(helper)"
+    label: "Number of born-before-January-2-1961 boxes checked"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.age65_box, {const: true}]}
+
+  - id: sa.h_blind_boxes
+    printed: "(helper)"
+    label: "Number of blind boxes checked"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.blind, {const: true}]}
+
+  - id: sa.h_age_amount
+    printed: "(helper)"
+    label: "Additional standard deduction for age"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_std_per_box, count: sa.h_age_boxes}
+
+  - id: sa.h_blind_amount
+    printed: "(helper)"
+    label: "Additional standard deduction for blindness"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: sa.h_std_per_box, count: sa.h_blind_boxes}
+
+  - id: sa.h_std_regular
+    printed: "(helper)"
+    label: "Standard deduction (amount to the left of line 12e, or Standard Deduction Chart for People Who Were Born Before January 2, 1961, or Were Blind)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_std_base, sa.h_age_amount, sa.h_blind_amount]}
+    refuses: [sa.spouse_extra]
+    note: "Boxes for the filer and, on a joint return, the spouse are counted from the person entries. Each box adds the per-box amount, which reproduces the chart's rows. Spouse boxes on a married filing separately return have no count in the interface, so they are refused."
+
+  - id: sa.h_std_not12b
+    printed: "(helper)"
+    label: "Standard deduction where line 12b is not checked"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.dependent, {const: true}]}
+          then: sa.dep_line4c
+        - guard: {op: test, eq: [sa.dependent, {const: false}]}
+          then: sa.h_std_regular
+
+  - id: sa.h_std
+    printed: "(helper)"
+    label: "Standard deduction"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f1040.line12b, {const: true}]}
+          then: sa.h_zero
+        - guard: {op: test, eq: [f1040.line12b, {const: false}]}
+          then: sa.h_std_not12b
+    note: "Exception 2: if line 12b is checked (spouse itemizes on a separate return), the standard deduction is zero. Exception 1: if the filer can be claimed as a dependent, the Standard Deduction Worksheet for Dependents applies. Exception 3 (dual-status alien) has no input here and is assumed handled by scope screening. Exception 5 (net qualified disaster loss) is also assumed handled by scope screening."
+
+  - id: sa.h_larger
+    printed: "(helper)"
+    label: "Larger of itemized deductions or standard deduction"
+    type: NonNegDollars
+    expr: {op: larger_of, of: [sa.line17, sa.h_std]}
+
+  - id: sa.deduction
+    printed: "(helper)"
+    label: "Standard deduction or itemized deductions (Form 1040 or 1040-SR, line 12e)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.elect_itemize, {const: true}]}
+          then: sa.line17
+        - guard: {op: test, eq: [sa.elect_itemize, {const: false}]}
+          then: sa.h_larger
+    note: "Read as the amount for Form 1040 line 12e. It is the larger of itemized deductions (line 17) or the standard deduction. Line 17 is used outright when the filer elects to itemize (line 18 box). The interface name alone does not settle this meaning; the reading follows the instructions for line 12e."
+```

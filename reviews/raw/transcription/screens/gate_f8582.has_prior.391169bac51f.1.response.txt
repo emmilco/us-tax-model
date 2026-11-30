@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer whose only carryover is a prior-year unallowed CRD from a rental real estate activity they do not list as a 2025 rental (for example, no 2025 income or loss for that property), so the count of listed rentals with a held-back loss is 0 even though line 3 must take the CRD."
+    irs_text: "i8582 p. 10, Line 3: \"If you have prior-year unallowed commercial revitalization deductions (CRD) from rental real estate activities, treat that dollar amount as negative and combine with lines 1d and 2d. Enter the combined amount on line 3 and enter “CRD” ...\""
+    why: "Line 3 takes the CRD directly, not through a listed activity's column (c). A gate that counts listed rentals can therefore be false while line 3 still needs the CRD amount."
+  - kind: "UNCLEAR"
+    situation: "A filer with a CRD carryover but no ordinary prior-year unallowed loss may not count the rental as having \"a loss held back,\" because the instructions treat a CRD as a deduction distinct from passive losses."
+    irs_text: "i8582 p. 1, Reminders: \"If you have prior-year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations\""
+    why: "The parenthetical in the helper label tries to fold the CRD in. But a filer answering a per-rental count can reasonably read \"loss held back\" as the Part VII column (c) loss only and leave out a CRD that line 3 takes directly."
+  - kind: "UNCLEAR"
+    situation: "On a joint return where only the spouse's rental carries a prior-year unallowed CRD, the gate's count wording does not say it covers the spouse's rentals."
+    irs_text: "i8582 p. 10, Line 3: \"If you have prior-year unallowed commercial revitalization deductions (CRD) from rental real estate activities...\""
+    why: "The gated question names the spouse, but the gate's count ('rentals listed') does not. If the spouse's rentals are not listed or counted, the gate can be false."
+  - kind: "WIDE"
+    situation: "A filer whose listed rental carries only an ordinary prior-year unallowed loss and no CRD passes the gate even though line 3 has no CRD amount."
+    irs_text: "i8582 p. 10, Part IV Column (c): \"Enter the prior-year unallowed losses for each activity. You find these amounts in Part VII, column (c), of your 2024 Form 8582.\""
+    why: "Ordinary carryovers go to lines 1c/2c, not to the line 3 CRD entry, so the gate is broader than the gated line needs. This costs only an extra question."
+```

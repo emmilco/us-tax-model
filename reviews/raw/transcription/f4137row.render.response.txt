@@ -1,0 +1,7 @@
+lines:
+  - key: "1(c)"
+    status: MISMATCH
+    reason: "The restatement covers tips 'received in 2025', but the instructions assign timely-reported tips to the year of the report: tips earned in December 2025 and reported by January 12, 2026 go 'on your 2026 Form 4137, line 1, columns (c) and (d)'. By the same rule, December 2024 tips reported timely in January 2025 belong on the 2025 form. Only late-reported and unreported tips follow the year 'earned and received.'"
+  - key: "1(d)"
+    status: MATCH
+    reason: "This matches column (d), 'Total cash and charge tips you reported to your employer,' for this employer's row. 'For 2025' is consistent with the instructions only if it follows their timing rule: timely-reported tips count in the year the report is made, and late-reported tips count in the year earned and received."

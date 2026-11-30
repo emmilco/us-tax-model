@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer receives income from a farm operated mostly for recreation and pleasure but does not consider it a hobby."
+    irs_text: "p525 p. 31: 'An example of this type of activity is a hobby or a farm you operate mostly for recreation and pleasure. Enter this income on Schedule 1 (Form 1040), line 8j.'"
+    why: "The IRS example makes the farm income reportable on line 8j even though the gate asks only about a hobby and can be truthfully answered no."
+  - kind: "SOURCE"
+    situation: "The gate asks about a hobby, while the cited line covers any activity not engaged in for profit, even if the filer does not expect to make a profit."
+    irs_text: "p525 p. 31: 'Activity not for profit. You must include on your return income from an activity, even if you don’t expect to make a profit from that activity.'"
+    why: "The stated condition is an activity not for profit, not a hobby; the gate's hobby wording is a narrower condition."

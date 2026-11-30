@@ -1,0 +1,10 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer did not make management decisions but did arrange for others to provide services in a significant and bona fide sense, and otherwise met the 10% ownership test."
+    irs_text: "i1120ssk p. 5: You may be treated as actively participating if you participated, for example, in making management decisions or arranging for others to provide services (such as repairs) in a significant and bona fide sense."
+    why: "The gate asks only about management decisions, so it can be false and force the 10%-all-year line to false even though the IRS text allows active participation through arranging services; the 10% test still matters."
+  - kind: "SOURCE"
+    situation: "A filer made management decisions but at some time during the year had less than 10% interest, including the spouse’s interest."
+    irs_text: "i1120ssk p. 5: You aren’t considered to actively participate in a rental real estate activity if, at any time during the tax year, your interest (including your spouse’s interest) in the activity was less than 10% (by value) of all interests in the activity."
+    why: "The cited active-participation condition includes the 10%-at-any-time limit, while the gate condition is management decisions alone; the gate can hold even though the source condition says there is no active participation."

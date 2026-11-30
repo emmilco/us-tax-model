@@ -1,0 +1,38 @@
+```yaml
+lines:
+  - id: f4952.line4h
+    printed: "4h"
+    label: "Investment income. Add lines 4c, 4f, and 4g"
+    type: Dollars
+    expr:
+      op: sum
+      of: [f4952.line4c, f4952.line4f, f4952.line4g]
+  - id: f4952.line8
+    printed: "8"
+    label: "Investment interest expense deduction. Enter the smaller of line 3 or line 6. See instructions"
+    type: NonNegDollars
+    expr:
+      op: smaller_of
+      of: [f4952.line3, f4952.line6]
+    refuses: [f4952.unsupported]
+    note: "The line 8 instructions send parts of the deduction attributable to royalties (Schedule E), a nonpassive trade or business, or an at-risk activity (Form 6198) elsewhere. Only the case where the whole amount goes to Schedule A, line 9 is computed. The other cases are refused through f4952.unsupported."
+  - id: f4952.h_exception
+    printed: "(helper)"
+    label: "Exception: you don't have to file Form 4952 if all of the following apply. Your investment income from interest and ordinary dividends minus any qualified dividends is more than your investment interest expense; you don't have any other deductible investment expenses; you don't have any carryover of disallowed investment interest expense from 2024"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, gt: [f4952.line4c, f4952.line1]}
+        - {op: test, eq: [f4952.line5, {const: 0}]}
+        - {op: test, eq: [f4952.carryover, {const: false}]}
+    note: "Line 4c (line 4a minus qualified dividends) is used for 'investment income from interest and ordinary dividends minus any qualified dividends'. Under the f4952.unsupported screen, line 4a holds only interest and ordinary dividends. Line 1 (2025 investment interest expense) is used for 'your investment interest expense', because the 2024 carryover is tested separately. Line 5 equal to zero is used for 'no other deductible investment expenses'."
+  - id: f4952.required
+    printed: "(helper)"
+    label: "If you are an individual, an estate, or a trust, you must file Form 4952 to claim a deduction for your investment interest expense, unless the exception applies"
+    type: Bool
+    expr:
+      op: test
+      not: {op: test, eq: [f4952.h_exception, {const: true}]}
+    note: "Open point: the text says you must file Form 4952 'to claim a deduction', so filing is only required when a deduction is claimed. This result is true whenever the exception does not apply. It does not separately test whether any investment interest is claimed (for example, whether line 1 is more than zero); callers decide whether a deduction is being claimed."
+```

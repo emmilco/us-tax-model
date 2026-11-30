@@ -1,0 +1,7 @@
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A business claims the Form 4136 credit for a nontaxable use that is not off-road use, such as taxable fuel it exported, and so truthfully answers no to a question about fuel used off the road in equipment or a boat."
+    source_text: "i1040gi p. 117, Line 12: \"Enter any credit for federal excise taxes paid on fuels that are ultimately used for a nontaxable purpose (for example, an off-highway business use). Attach Form 4136.\"; i4136 p. 2: \"Exported taxable fuel. The claim rates for exported taxable fuel are listed on lines 1d, 2c, 3e, 4d, 14b, 16a, and 16b.\""
+    why: "The tax text gives off-highway business use only as one example of a nontaxable purpose, but the question makes off-road use the whole test. A filer claiming Form 4136 for exported fuel or another type of use answers no, and the refusal that should fire for any Form 4136 claim does not."
+    bound: ""
