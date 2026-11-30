@@ -1101,10 +1101,16 @@ note and checked once a value is staged, so the relabel goes in with the staging
   only shrinks. A tax year with no list refuses every such id. An id the rules take for a year whose number is not
   one is recorded under `look_alikes` with what the number is. The list holds no replacement names. `--self-test`
   (`year_ids_self_test`) plants ids of each shape and the look-alikes.
-- **Form claims** (`tools/claims.py`): two lanes never edit the same form at once. `tools/hooks/pre-commit` refuses a
-  commit that changes a form another branch holds, or adds an input id while another branch holds `inputs`; a commit on
-  a lane's branch claims what it changes, and `tools/hooks/post-commit` releases a branch's claims when it is merged.
-  `tools/claims.py claim <form> --reason TEXT` claims before work starts; `list` shows the claims.
+- **Form claims** (`tools/claims.py`): two lanes never edit the same form at once, and lanes commit as they go on
+  their own branches. `tools/hooks/pre-commit` refuses a commit that changes a form another branch holds; a commit on
+  a lane's branch claims the forms it changes, and `tools/hooks/post-commit` releases a branch's claims when it is
+  merged. A lane may add input ids and commit without any `inputs` claim: its commit is refused only when an input id it
+  adds is also added by another live branch (since that branch left the lane's history), in a form file of the same
+  directory (tax year, jurisdiction), with a different line definition. The `inputs` claim lives on the integration
+  path: a commit on an `integrate*` or `integration*` branch that adds input ids claims it and is refused while another
+  branch holds it, and a commit on `next` that adds input ids is refused while an integration branch holds it. Commits
+  on `main` and `next` claim nothing (no merge or deletion would ever release their claims). `tools/claims.py claim
+  <form> --reason TEXT` claims before work starts (`inputs` only on an integration branch); `list` shows the claims.
 - **Twin lines** (`tools/check_twins.py`, check-all step `twins`, full tier: a release runs it, a commit does not): Form 8863 Part III is stated twice
   in the form data, for a person on the return (`person.edu*` in `person.yaml`) and for a dependent (`dependent.edu*` in
   `dependent.yaml`), because no line can range over both collections. The check pairs the two blocks by local id and

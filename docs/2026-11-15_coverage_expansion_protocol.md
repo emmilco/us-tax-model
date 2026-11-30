@@ -337,14 +337,14 @@ year, N+1:
 - A lane that edits one twin claims both. Shared forms the plan lets several lanes touch (`f1040`, `s1`, `person`,
   `dependent`, `household`) are assigned to one lane per batch. A second lane needing a change there writes it under
   "Requests" in its note, for the owner to route.
-- **The `inputs` claim serializes new inputs.** Verified in `tools/claims.py` `check`:
-  - a commit on a lane branch that adds an input id claims `inputs` for that branch;
-  - another branch's commit that adds an input id is then refused until the holder merges.
-- Coverage lanes all add inputs. **[R]** Lanes commit only when the integrator calls them in, in turn. Before each
-  lane's commit, the integrator releases the previous holder's `inputs` claim with `claims.py release inputs` and
-  gives the reason in the merge message. New input ids are prefixed by their own claimed form, so two lanes' new ids
-  cannot collide, and the integrator does the ripple through shared files (8.4).
-- A per-form inputs claim in `claims.py` would remove this step. That is a tool task, not part of this protocol.
+- **New inputs.** Lanes commit as they go on their own branches, including lanes that add input ids
+  (`tools/claims.py` `check`, tools/README.md "Form claims"):
+  - a lane's commit that adds an input id claims nothing beyond its forms; it is refused only when the id is also
+    added by another live branch, in the same year and jurisdiction, with a different definition;
+  - the `inputs` claim is held on the integration path: an `integrate*` branch's commit that adds input ids claims it,
+    and another integration branch's (or `next`'s) commit that adds input ids is refused until the holder merges.
+- New input ids are prefixed by their own claimed form, so two lanes' new ids rarely collide. Shared files they ripple
+  through (fixture defaults, the question bank) are merged by the integrator (8.4).
 
 8.2 **Worktrees and review data.**
 - `git worktree add .claude/worktrees/<round>-<lane> -b <round>-<lane> <base>`.
@@ -405,7 +405,7 @@ commit. `880445b2` merged six lanes as one commit with seven parents.
    run `python3 tools/new_bug.py --assign`, then `git add -A`.
 4. Run `tools/check_all.sh --tier full` on that tree. The hook requires only fast for a merge, but the bar of 6.5
    needs mutation, the Lean comparison and the engine differential.
-5. `git commit -F <message>`. The message lists each lane, the `BUG-NEW -> BUG-NNNN` lines, any `inputs` release
+5. `git commit -F <message>`. The message lists each lane, the `BUG-NEW -> BUG-NNNN` lines, any claim release
    reasons, and the `Fixture-default-changed:` lines. Merging releases the lanes' claims.
 6. Run the coordinator's bookkeeping commit (section 9).
 

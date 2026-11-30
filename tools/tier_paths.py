@@ -147,7 +147,7 @@ WALKERS = {
     ("tools/check_all.sh", "--name-only"): "the run's guard: paths changed during the run, not an input of a step",
     ("tools/change_scope.py", "--name-only"): "git diff-tree of HEAD against the working tree's tree: the paths a change touches, not an input of a step",
     ("tools/commit_tested.sh", "--name-only"): "commits a tested tree; not a check-all step",
-    ("tools/claims.py", "--name-only"): "pre-commit: the forms a commit changes; its self-test uses a temporary repository",
+    ("tools/claims.py", "--name-only"): "pre-commit: the forms a commit changes, and those other branches changed (input id collisions); its self-test uses a temporary repository",
     ("tools/claims.py", "ls-tree"): "pre-commit, root commit only: the forms of the first tree; not a check-all step",
     ("tools/build_fresh.py", ".rglob("): "the model sources and canonical/ by modification time; reads no docs-tier path",
     ("tools/check_bug_inventory.py", "git grep"): "named in a comment; the search for placeholders over every file is worktree_files.grep (below), a docs-tier step",
