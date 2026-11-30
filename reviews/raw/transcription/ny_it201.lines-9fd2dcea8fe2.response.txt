@@ -1,0 +1,101 @@
+```yaml
+lines:
+  - id: ny_it201.item_c
+    printed: "C"
+    label: "Can you be claimed as a dependent on another taxpayer's federal return?"
+    type: Bool
+    expr: {op: copy, from: ny_it201.ask.item_c}
+
+  - id: ny_it201.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+
+  - id: ny_it201.line34
+    printed: "34"
+    label: "Enter your standard deduction or your itemized deduction (from Form IT-196)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [f1040.status, {const: "single"}]}
+              - {op: test, eq: [ny_it201.item_c, {const: true}]}
+          then: ny_it201.std_deduction_dependent
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [f1040.status, {const: "single"}]}
+                - {op: test, eq: [ny_it201.item_c, {const: true}]}
+          then: ny_it201.std_deduction
+    refuses: [ny_it201.ask.itemize]
+    note: "The itemized deduction (Form IT-196, line 49) is not computed. The tool refuses when it is larger than the standard deduction, or when the filer is married filing separately and the spouse itemizes (ny_it201.ask.itemize). Otherwise the larger of the two is the standard deduction from the table. Single with item C Yes uses $3,100; every other status uses the table amount for that status. The New York filing status (item A) is read from f1040.status because the catalog has no separate NY status line."
+
+  - id: ny_it201.h_sut_owed
+    printed: "(helper)"
+    label: "Sales or use tax from the sales and use tax chart (purchases under $1,000 each, not business related, full-year abode)"
+    type: NonNegDollars
+    expr: {op: copy, from: ny_it201.sut.chart}
+    refuses: [ny_it201.ask.use_tax_st141, ny_it201.ask.use_tax_exact, ny_it201.ask.abode_part_year]
+    note: "Form ST-141 (an exact calculation, an item of $1,000 or more, or a business, rental or royalty purchase) is not supported. The part-year abode proration (months times chart amount, divided by 12) is also not supported, because no month count is provided. Both are refused here, and only on the branch where tax is owed."
+
+  - id: ny_it201.line59
+    printed: "59"
+    label: "Sales or use tax (do not leave blank)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [ny_it201.ask.bought_untaxed, {const: true}]}
+              - {op: test, eq: [ny_it201.ask.use_tax_dmv_only, {const: false}]}
+          then: ny_it201.h_sut_owed
+        - guard:
+            op: test
+            not:
+              op: test
+              all:
+                - {op: test, eq: [ny_it201.ask.bought_untaxed, {const: true}]}
+                - {op: test, eq: [ny_it201.ask.use_tax_dmv_only, {const: false}]}
+          then: ny_it201.h_zero
+    note: "If no sales or use tax is owed, enter 0. Tax on motor vehicles, trailers, ATVs, vessels and snowmobiles is paid to the DMV and may not be reported on this line, so it gives 0 when every such purchase is of that kind."
+
+  - id: ny_it201.line68
+    printed: "68"
+    label: "College tuition credit"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.college_tuition]
+    note: "The credit is computed on Form IT-272, which is not in this slice, so the tool refuses when college tuition was paid. When none was paid, the instructions say the filer does not qualify, and the line is 0."
+
+  - id: ny_it201.line72
+    printed: "72"
+    label: "Total New York State tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.state_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "Totals the whole-dollar NYS withholding from all Form IT-2 W-2 records. Withholding reported on Form IT-1099-R, Form 1099-G or W-2G is not supported and is refused."
+
+  - id: ny_it201.line73
+    printed: "73"
+    label: "Total New York City tax withheld"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: ny_it2, field: ny_it2.city_whole}
+    refuses: [ny_it201.ask.other_withholding]
+    note: "Totals the whole-dollar NYC withholding from all Form IT-2 W-2 records. Withholding from Form 1099-R, Form 1099-G or W-2G is not supported and is refused."
+
+  - id: ny_it201.line82
+    printed: "82"
+    label: "Other penalties and interest"
+    type: NonNegDollars
+    expr: {op: param, ref: ny.zero}
+    refuses: [ny_it201.ask.late_penalty]
+    note: "Late filing and late payment penalties and interest come from the department's Penalty and Interest Calculator and are not computed here, so the tool refuses when they are owed. Otherwise the line is 0."
+```

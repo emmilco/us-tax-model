@@ -295,8 +295,15 @@
 ## (helper) — `dependent.born_died_or_placed`
 
 - **Authored helper label:** Born or died in 2025, or adopted or placed with you in 2025
-- **Encoded (Bool):** Choose — [helper "Born or died in 2025?" = true → helper "Born or died in 2025?"] [helper "Born or died in 2025?" = false → helper "Adopted, placed for adoption or placed as a foster child in 2025?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.born_died",{"const":true}],"op":"test"},"then":"dependent.born_died"},{"guard":{"eq":["dependent.born_died",{"const":false}],"op":"test"},"then":"dependent.placed"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "Born or died in 2025?" = true → helper "Born or died in 2025?"] [helper "Born or died in 2025?" = false → helper "Adopted or placed with you in 2025 (asked only of someone not born and not deceased in 2025; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.born_died",{"const":true}],"op":"test"},"then":"dependent.born_died"},{"guard":{"eq":["dependent.born_died",{"const":false}],"op":"test"},"then":"dependent.placed_if_not_born_died"}],"op":"choose"}`
+- Cite: [p501] p. 9, Death or birth, "To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following"; i1040gi p. 15, "the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025" (2025 returns; PDF created 2026-02-04; sha256 288b62a4)
+
+## (gate) — `dependent.placed_if_not_born_died`
+
+- **Authored helper label:** Adopted or placed with you in 2025 (asked only of someone not born and not deceased in 2025; otherwise no)
+- **Encoded (Bool):** Choose — [helper "Born or died in 2025?" = false → helper "Adopted, placed for adoption or placed as a foster child in 2025?"] [helper "Born or died in 2025?" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.born_died",{"const":false}],"op":"test"},"then":"dependent.placed"},{"guard":{"eq":["dependent.born_died",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [p501] p. 9, Death or birth, "To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following"; i1040gi p. 15, "the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025" (2025 returns; PDF created 2026-02-04; sha256 288b62a4)
 
 ## (helper) — `dependent.hoh_lived_half`
@@ -469,8 +476,15 @@
 ## (helper) — `dependent.resident`
 
 - **Authored helper label:** U.S. citizen, national or resident alien, or a resident of Canada or Mexico
-- **Encoded (Bool):** Choose — [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = true → helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else"] [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = false → helper "Resident of Canada or Mexico (if not a U.S. citizen, national or resident alien)?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_known",{"const":true}],"op":"test"},"then":"dependent.citizen_known"},{"guard":{"eq":["dependent.citizen_known",{"const":false}],"op":"test"},"then":"dependent.canada_mexico"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = true → helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else"] [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = false → helper "A resident of Canada or Mexico (asked only of someone who is not a U.S. citizen, national or resident alien; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_known",{"const":true}],"op":"test"},"then":"dependent.citizen_known"},{"guard":{"eq":["dependent.citizen_known",{"const":false}],"op":"test"},"then":"dependent.canada_mexico_if_not_citizen"}],"op":"choose"}`
+- Cite: [i1040gi] p. 18, Step 2, question 1 (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.canada_mexico_if_not_citizen`
+
+- **Authored helper label:** A resident of Canada or Mexico (asked only of someone who is not a U.S. citizen, national or resident alien; otherwise no)
+- **Encoded (Bool):** Choose — [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = false → helper "Resident of Canada or Mexico (if not a U.S. citizen, national or resident alien)?"] [helper "U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_known",{"const":false}],"op":"test"},"then":"dependent.canada_mexico"},{"guard":{"eq":["dependent.citizen_known",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 18, Step 2, question 1 (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.qc_dependent_resident`
@@ -747,9 +761,23 @@
 ## (helper) — `dependent.hoh_test2_lived`
 
 - **Authored helper label:** A Test 2 person who lived with you more than half the year, or of the part of the year a relative was alive, counting every absence you counted (the home-cost condition of Test 2 is tested on the household form)
-- **Encoded (Bool):** (helper "Your dependent" = true and helper "Relationship to you" ≠ 'household_member' and helper "Relationship to you" ≠ 'sibling_descendant' and helper "Relationship to you" ≠ 'other' and helper "Lived with you more than half of 2025, or, for a relative other than a qualifying child (whose months already count the part of the year), more than half of the part of 2025 they were alive or since their adoption or placement" = true or helper "Qualifying child (Step 1)" = true and helper "Married at the end of 2025 or on a 2025 joint return, read without the refusal: asked only of a person who has ever been married (false for one who has not)" = false and helper "Lived with you for more than half of 2025" = true)
-- Expr: `{"any":[{"all":[{"eq":["dependent.claimed",{"const":true}],"op":"test"},{"ne":["dependent.relationship",{"const":"household_member"}],"op":"test"},{"ne":["dependent.relationship",{"const":"sibling_descendant"}],"op":"test"},{"ne":["dependent.relationship",{"const":"other"}],"op":"test"},{"eq":["dependent.hoh_lived_half",{"const":true}],"op":"test"}],"op":"test"},{"all":[{"eq":["dependent.qualifying_child",{"const":true}],"op":"test"},{"eq":["dependent.married_known",{"const":false}],"op":"test"},{"eq":["dependent.lived_half",{"const":true}],"op":"test"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** (helper "Your dependent" = true and helper "Relationship to you" ≠ 'household_member' and helper "Relationship to you" ≠ 'sibling_descendant' and helper "Relationship to you" ≠ 'other' and helper "For a person you claim: lived with you more than half of 2025, or of the part of 2025 a relative was alive or since their adoption or placement (read only once the person is known to be claimed; otherwise no)" = true or helper "Qualifying child (Step 1)" = true and helper "Married at the end of 2025 or on a 2025 joint return, read without the refusal: asked only of a person who has ever been married (false for one who has not)" = false and helper "For a qualifying child: lived with you for more than half of 2025 (read only once the person is known to be a qualifying child; otherwise no)" = true)
+- Expr: `{"any":[{"all":[{"eq":["dependent.claimed",{"const":true}],"op":"test"},{"ne":["dependent.relationship",{"const":"household_member"}],"op":"test"},{"ne":["dependent.relationship",{"const":"sibling_descendant"}],"op":"test"},{"ne":["dependent.relationship",{"const":"other"}],"op":"test"},{"eq":["dependent.hoh_lived_half_if_claimed",{"const":true}],"op":"test"}],"op":"test"},{"all":[{"eq":["dependent.qualifying_child",{"const":true}],"op":"test"},{"eq":["dependent.married_known",{"const":false}],"op":"test"},{"eq":["dependent.lived_half_if_qc",{"const":true}],"op":"test"}],"op":"test"}],"op":"test"}`
 - Cite: [i1040gi] p. 14, Head of Household, Test 2 (a dependent, other than one who is your dependent only because they lived with you all year, which is any person claimed through the last Step 4 bullet, or your unmarried qualifying child, who lived with you more than half the year) (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `dependent.lived_half_if_qc`
+
+- **Authored helper label:** For a qualifying child: lived with you for more than half of 2025 (read only once the person is known to be a qualifying child; otherwise no)
+- **Encoded (Bool):** Choose — [helper "Qualifying child (Step 1)" = true → helper "Lived with you for more than half of 2025"] [helper "Qualifying child (Step 1)" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.qualifying_child",{"const":true}],"op":"test"},"then":"dependent.lived_half"},{"guard":{"eq":["dependent.qualifying_child",{"const":false}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 2, "2. Your unmarried qualifying child who isn’t your dependent." (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `dependent.hoh_lived_half_if_claimed`
+
+- **Authored helper label:** For a person you claim: lived with you more than half of 2025, or of the part of 2025 a relative was alive or since their adoption or placement (read only once the person is known to be claimed; otherwise no)
+- **Encoded (Bool):** Choose — [helper "Your dependent" = true → helper "Lived with you more than half of 2025, or, for a relative other than a qualifying child (whose months already count the part of the year), more than half of the part of 2025 they were alive or since their adoption or placement"] [helper "Your dependent" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.claimed",{"const":true}],"op":"test"},"then":"dependent.hoh_lived_half"},{"guard":{"eq":["dependent.claimed",{"const":false}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.hoh_absence`
 
@@ -761,8 +789,8 @@
 ## (helper) — `dependent.hoh_test2`
 
 - **Authored helper label:** A Test 2 person who lived with you more than half the year, or of the part of the year a relative was alive, counting only absences head of household counts (the home-cost condition of Test 2 is tested on the household form)
-- **Encoded (Bool):** helper "A Test 2 person who lived with you more than half the year, or of the part of the year a relative was alive, counting every absence you counted (the home-cost condition of Test 2 is tested on the household form)" = true and helper "Counted an absence the person was not expected to return from, or during which you did not keep up the home" = false
-- Expr: `{"all":[{"eq":["dependent.hoh_test2_lived",{"const":true}],"op":"test"},{"eq":["dependent.absence_no_return",{"const":false}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** helper "A Test 2 person who lived with you more than half the year, or of the part of the year a relative was alive, counting every absence you counted (the home-cost condition of Test 2 is tested on the household form)" = true and helper "A Test 2 person only by counting an absence head of household does not count" = false
+- Expr: `{"all":[{"eq":["dependent.hoh_test2_lived",{"const":true}],"op":"test"},{"eq":["dependent.hoh_absence",{"const":false}],"op":"test"}],"op":"test"}`
 - Cite: [i1040gi] p. 14, Head of Household, Test 2 (a dependent, other than one who is your dependent only because they lived with you all year, which is any person claimed through the last Step 4 bullet, or your unmarried qualifying child, who lived with you more than half the year); p501 p. 9, Temporary absences, "It must be reasonable to assume the absent person will return to the home after the temporary absence. You must continue to keep up the home during the absence." (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.hoh_test1`
@@ -1279,8 +1307,15 @@
 ## (gate) — `dependent.edu_llc_tin_refused`
 
 - **Authored helper label:** A lifetime learning credit student whose ITIN or ATIN was only applied for by the due date of the return
-- **Encoded (Bool):** helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = true and helper "The student's SSN, ITIN or ATIN was issued on or before the due date of your return" = false
-- Expr: `{"all":[{"eq":["dependent.edu_llc",{"const":true}],"op":"test"},{"eq":["dependent.edu_tin_issued",{"const":false}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = true → helper "No SSN, ITIN or ATIN issued by the due date of the return (read only for a lifetime learning credit student)"] [helper "A lifetime learning credit student: an eligible student who is not an American opportunity credit student" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.edu_llc",{"const":true}],"op":"test"},"then":"dependent.edu_tin_missing"},{"guard":{"eq":["dependent.edu_llc",{"const":false}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
+- Cite: [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)." (2025; sha256 195cfd5e)
+
+## (helper) — `dependent.edu_tin_missing`
+
+- **Authored helper label:** No SSN, ITIN or ATIN issued by the due date of the return (read only for a lifetime learning credit student)
+- **Encoded (Bool):** helper "The student's SSN, ITIN or ATIN was issued on or before the due date of your return" = false
+- Expr: `{"eq":["dependent.edu_tin_issued",{"const":false}],"op":"test"}`
 - Cite: [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)." (2025; sha256 195cfd5e)
 
 ## 27 — `dependent.edu_line27`
@@ -1444,8 +1479,15 @@
 ## (helper) — `dependent.household_all_year`
 
 - **Authored helper label:** Lived with you all of 2025 as a member of your household: Yes for a person who lived with you for all of 2025, asked for anyone else
-- **Encoded (Bool):** Choose — [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = true → helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?"] [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = false → helper "Lived with you all of 2025 as a member of your household (qualifying relative test)"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.lived_all_year",{"const":true}],"op":"test"},"then":"dependent.lived_all_year"},{"guard":{"eq":["dependent.lived_all_year",{"const":false}],"op":"test"},"then":"dependent.qr_all_year"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = true → helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?"] [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = false → helper "Lived with you all of 2025 as a member of your household (asked only of someone who did not live with you for all of 2025; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.lived_all_year",{"const":true}],"op":"test"},"then":"dependent.lived_all_year"},{"guard":{"eq":["dependent.lived_all_year",{"const":false}],"op":"test"},"then":"dependent.qr_all_year_if_not_lived_all_year"}],"op":"choose"}`
+- Cite: [p501] p. 19, Member of Household or Relationship Test, "If at any time during the year the person was your spouse, that person can’t be your qualifying relative." (2025 returns; PDF created 2026-02-04; sha256 288b62a4)
+
+## (gate) — `dependent.qr_all_year_if_not_lived_all_year`
+
+- **Authored helper label:** Lived with you all of 2025 as a member of your household (asked only of someone who did not live with you for all of 2025; otherwise no)
+- **Encoded (Bool):** Choose — [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = false → helper "Lived with you all of 2025 as a member of your household (qualifying relative test)"] [helper "Lived with you for all of 2025 (for a person born, adopted or placed with you in 2025, or who died in 2025, all of their part of the year)?" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.lived_all_year",{"const":false}],"op":"test"},"then":"dependent.qr_all_year"},{"guard":{"eq":["dependent.lived_all_year",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [p501] p. 19, Member of Household or Relationship Test, "If at any time during the year the person was your spouse, that person can’t be your qualifying relative." (2025 returns; PDF created 2026-02-04; sha256 288b62a4)
 
 ## (helper) — `dependent.ever_married`
@@ -1588,8 +1630,15 @@
 ## (gate) — `dependent.self_support_by_view`
 
 - **Authored helper label:** Whether this person provided over half of their own support: by the plain answer where it is clear, by the full support test where it is close or unsure
-- **Encoded (Bool):** Choose — [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "The filer answered that this person clearly provided over half of their own support"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "Provided over half of their own support?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.self_support_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.self_support_view",{"const":"over_half"}],"op":"test"},"then":"dependent.self_support_view_over"},{"guard":{"eq":["dependent.self_support_view",{"const":"unsure"}],"op":"test"},"then":"dependent.self_support"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "The filer answered that this person clearly provided over half of their own support"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "Provided over half of their own support, by the full support test (asked only when the plain answer is unsure; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.self_support_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.self_support_view",{"const":"over_half"}],"op":"test"},"then":"dependent.self_support_view_over"},{"guard":{"eq":["dependent.self_support_view",{"const":"unsure"}],"op":"test"},"then":"dependent.self_support_if_unsure"}],"op":"choose"}`
+- Cite: [i1040gi] p. 17, Step 1, "Who didn't provide over half of their own support for 2025" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.self_support_if_unsure`
+
+- **Authored helper label:** Provided over half of their own support, by the full support test (asked only when the plain answer is unsure; otherwise no)
+- **Encoded (Bool):** Choose — [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "Year parameter household.no (false)"] [helper "Provided over half of their own support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "Provided over half of their own support?"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.self_support_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.self_support_view",{"const":"over_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.self_support_view",{"const":"unsure"}],"op":"test"},"then":"dependent.self_support"}],"op":"choose"}`
 - Cite: [i1040gi] p. 17, Step 1, "Who didn't provide over half of their own support for 2025" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.supported_view`
@@ -1609,8 +1658,15 @@
 ## (gate) — `dependent.supported_by_view`
 
 - **Authored helper label:** Whether you provided over half of this person's support: by the plain answer where it is clear, by the full support test where it is close or unsure
-- **Encoded (Bool):** Choose — [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "The filer answered that they clearly provided over half of this person's support"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "You provided over half of this person's support?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.supported_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.supported_view",{"const":"over_half"}],"op":"test"},"then":"dependent.supported_view_over"},{"guard":{"eq":["dependent.supported_view",{"const":"unsure"}],"op":"test"},"then":"dependent.supported"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "The filer answered that they clearly provided over half of this person's support"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "You provided over half of this person's support, by the full support test (asked only when the plain answer is unsure; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.supported_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.supported_view",{"const":"over_half"}],"op":"test"},"then":"dependent.supported_view_over"},{"guard":{"eq":["dependent.supported_view",{"const":"unsure"}],"op":"test"},"then":"dependent.supported_if_unsure"}],"op":"choose"}`
+- Cite: [i1040gi] p. 19, Step 4, "For whom you provided over half of the person's support in 2025" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.supported_if_unsure`
+
+- **Authored helper label:** You provided over half of this person's support, by the full support test (asked only when the plain answer is unsure; otherwise no)
+- **Encoded (Bool):** Choose — [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'under_half' → helper "Year parameter household.no (false)"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'over_half' → helper "Year parameter household.no (false)"] [helper "You provided over half of this person's support: clearly not, clearly so, or close or not sure" = 'unsure' → helper "You provided over half of this person's support?"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.supported_view",{"const":"under_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.supported_view",{"const":"over_half"}],"op":"test"},"then":"dependent.no"},{"guard":{"eq":["dependent.supported_view",{"const":"unsure"}],"op":"test"},"then":"dependent.supported"}],"op":"choose"}`
 - Cite: [i1040gi] p. 19, Step 4, "For whom you provided over half of the person's support in 2025" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.citizen_ssn`
@@ -1623,8 +1679,15 @@
 ## (helper) — `dependent.citizen_known`
 
 - **Authored helper label:** U.S. citizen, U.S. national or U.S. resident alien: Yes for a U.S. citizen with a social security number, asked for anyone else
-- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "U.S. citizen, U.S. national or U.S. resident alien?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.citizen"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "U.S. citizen, U.S. national or U.S. resident alien (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.citizen_if_not_ssn"}],"op":"choose"}`
+- Cite: [i1040gi] p. 18, Step 2, question 1, and Step 3, question 2 (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.citizen_if_not_ssn`
+
+- **Authored helper label:** U.S. citizen, U.S. national or U.S. resident alien (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "U.S. citizen, U.S. national or U.S. resident alien?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.citizen"},{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 18, Step 2, question 1, and Step 3, question 2 (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.tin_known`
@@ -1637,15 +1700,29 @@
 ## (helper) — `dependent.work_ssn_known`
 
 - **Authored helper label:** SSN valid for employment issued before the due date of your return: Yes for a U.S. citizen with a social security number on an unrestricted card, asked for anyone else
-- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for employment issued before the due date of your return?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.work_ssn"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for employment issued before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.work_ssn_if_not_ssn"}],"op":"choose"}`
+- Cite: [i1040gi] p. 18, Step 3, question 4; p. 22, "if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.work_ssn_if_not_ssn`
+
+- **Authored helper label:** SSN valid for employment issued before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for employment issued before the due date of your return?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.work_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 18, Step 3, question 4; p. 22, "if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.eic_ssn_known`
 
 - **Authored helper label:** SSN valid for the EIC issued on or before the due date of your return: Yes for a U.S. citizen with a social security number on an unrestricted card, asked for anyone else
-- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for the EIC, issued on or before the due date of your return?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.eic_ssn"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for the EIC issued on or before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.citizen_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.eic_ssn_if_not_ssn"}],"op":"choose"}`
+- Cite: [i1040gi] pp. 44–45, Social security number (SSN), "For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card" and "your SSN is valid for EIC purposes only as long as the DHS authorization is still valid" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `dependent.eic_ssn_if_not_ssn`
+
+- **Authored helper label:** SSN valid for the EIC issued on or before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+- **Encoded (Bool):** Choose — [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = false → helper "SSN valid for the EIC, issued on or before the due date of your return?"] [helper "A U.S. citizen with a social security number issued by the due date of your return, on a card with no work restriction?" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["dependent.citizen_ssn",{"const":false}],"op":"test"},"then":"dependent.eic_ssn"},{"guard":{"eq":["dependent.citizen_ssn",{"const":true}],"op":"test"},"then":"dependent.no"}],"op":"choose"}`
 - Cite: [i1040gi] pp. 44–45, Social security number (SSN), "For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card" and "your SSN is valid for EIC purposes only as long as the DHS authorization is still valid" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `dependent.married_known`

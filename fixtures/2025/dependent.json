@@ -6084,7 +6084,7 @@
         "household"
       ],
       "evidence": "synthetic regression (not class B)",
-      "evidence_note": "Mutation fixture (T-159: the absence_no_return operand of dependent.hoh_test2), predicted before evaluating: stage8.hoh.child.ctc with the number of months the child lived with you left unanswered and an absence counted from which the child was not expected to return. Counting such an absence is what head of household does not allow, so the child is not a Test 2 person through the countable-absence route (dependent.hoh_test2) whatever the months turn out to be; the all-test decides false on its second conjunct even past the unknown first one (spec 4.7.2).",
+      "evidence_note": "Mutation fixture (T-159: the absence_no_return operand of dependent.hoh_test2), predicted before evaluating: stage8.hoh.child.ctc with the number of months the child lived with you left unanswered and an absence counted from which the child was not expected to return. Counting such an absence is what head of household does not allow, so the child is not a Test 2 person through the countable-absence route (dependent.hoh_test2) whatever the months turn out to be; the absence question is asked only once the months show the child lived with you more than half the year (dependent.hoh_absence, a choice on dependent.hoh_test2_lived), so with the months unanswered the absence answer is not read and the test waits on the months (spec 4.7.2: a choice with an unknown guard is unknown).",
       "inputs": {
         "f1040.status": "hoh",
         "ftc.taxes": 2500,
@@ -6115,8 +6115,57 @@
       },
       "expect": {
         "dependent[child].hoh_test2": {
+          "kind": "unknown",
+          "reason": "no input supplied for dependent[child].months",
+          "input": "dependent[child].months"
+        }
+      }
+    },
+    {
+      "id": "stage8.mut.hoh_qc_not_dependent_never_married",
+      "covers": [
+        "dependent",
+        "household"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Mutation fixture (the never-married alternative of dependent.married_known), predicted before evaluating: a head of household filer whose child, age 10, lived with the filer all year and was never married, but is neither a U.S. citizen, national or resident alien nor a resident of Canada or Mexico, so cannot be the filer's dependent; the child has a social security number valid for the EIC. i1040gi p. 14, Head of Household, Test 2, item 2, \"Your unmarried qualifying child who isn't your dependent\": the child is a Test 2 person through that item (dependent.hoh_test2_lived's second disjunct), and married_known is false for a person never married.",
+      "inputs": {
+        "f1040.status": "hoh",
+        "ftc.taxes": 2500,
+        "s3.foreign_any": true,
+        "ftc.all_passive": true,
+        "ftc.statements": true,
+        "ftc.eligible": true,
+        "$w2@person[taxpayer]": [
+          "emp_a"
+        ],
+        "person[taxpayer].w2[emp_a].box1": 12000000,
+        "person[taxpayer].w2[emp_a].box2": 1200000,
+        "person[taxpayer].w2[emp_a].box4": 744000,
+        "person[taxpayer].w2[emp_a].box5": 12000000,
+        "person[taxpayer].w2[emp_a].box6": 174000,
+        "$dependent": [
+          "child"
+        ],
+        "household.home_cost": true,
+        "household.considered_unmarried": true,
+        "dependent[child].age": 10,
+        "dependent[child].lived_all_year": true,
+        "dependent[child].supported": true,
+        "dependent[child].citizen_ssn": false,
+        "dependent[child].citizen": false,
+        "dependent[child].canada_mexico": false,
+        "dependent[child].eic_ssn": true,
+        "dependent[child].ever_married": false
+      },
+      "expect": {
+        "dependent[child].married_known": {
           "kind": "bool",
           "value": false
+        },
+        "dependent[child].hoh_test2_lived": {
+          "kind": "bool",
+          "value": true
         }
       }
     },

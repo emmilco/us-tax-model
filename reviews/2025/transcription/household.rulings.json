@@ -151,6 +151,16 @@
    }
   },
   {
+   "printed": "household.cp_marriage_ended",
+   "project_expr_sha256": "d8f1a4a5bbf9f47f39f8aa82f7704bae534e875d9055848c456a96730b823eb0",
+   "second_expr_sha256": "5194301a85f90521f069ff6d0c53dedffb60ac7926112954039410fe46e8db58",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-30 (\"model error; p501 p. 6, Spouse died during the year, \"If your spouse died during the year, you are considered married for the whole year for filing status purposes\". The reply leaves out a marriage ended by death. A filer whose spouse died in 2025 and who files as single, head of household or separately is refused or settled by the death rules (household.widowed_this_year on a single or head of household return; a separate return is married all year and meets household.mfs_community_property), so the death case never reaches a value through this line; the project's question household.cp_married asks of any marriage during 2025. Re-reviewed because household.cp_not_joint now reads household.marriage_possible first (T-308, lane lows-gr). Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "588841beb355aa34f2235ea9534e4fb009d2f28922c9330508609c7d6cf44e2c"
+  },
+  {
    "printed": "household.ctc_disallowed_claim",
    "project_expr_sha256": "24b13fdbd3e03b284d10b51b3af86ed520b968c8716ebf84e6ebbe9f4c52ab49",
    "second_expr_sha256": "1b5c204078e8c8f915ab442de2b7bd1b9d7eabdac60ed3520e96b04c69603856",
@@ -588,6 +598,16 @@
   },
   {
    "printed": "household.filing_status_conflict",
+   "project_expr_sha256": "906725c3ef7a5c1ed304b6bbfd053eedb2bc7eba0e497dff46a94a0710cf0ccc",
+   "second_expr_sha256": "06dc3262bd88b793837ef2887cdfe0e75c9b9f7ed8b0186da61480c47120e72d",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; p501 p. 6, Spouse died during the year, \"If your spouse died during the year, you are considered married for the whole year for filing status purposes\"; i1040gi p. 14 allows married filing separately to a married filer. The reply refuses every separate return not married on December 31, so it refuses a 2025 widow filing separately; its other additions fold in cases other gates refuse (a 2025 death on a single or head-of-household return: household.widowed_this_year; the head-of-household tests: household.hoh_fails). Same reading as the ruling of 2026-11-15 on this line. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "d98bfbdc647a0b4731493e73d8e14e087dd1d4ecdd50570004a90b54e847d02f"
+  },
+  {
+   "printed": "household.filing_status_conflict",
    "project_expr_sha256": "a09db17f7f8efd1f764d625c8887efab0515975d229594f11f0cc0b2e424c110",
    "second_expr_sha256": "99d711caea0e786414f84261b8517d47ef62c9f049b64c7b365e6c3c23bac19a",
    "ruling": "Ruling: scope — i1040gi pp. 13–15 and p501 pp. 6–8. The published gate (BUG-0286) checks the marriage-status entry conflict (single with married == true, or mfj with married == false and spouse_died_2025 == false) and refuses scope.ready alongside the dedicated status gates (s3.mfs for married filing separately, household.widowed_2025 for single/HOH with spouse_died_2025, household.hoh_fails for HOH, and household.qss_fails for QSS). The candidate folds widowed_2025, mfs && !married, and qss && married into this single gate. On completed returns there are zero value differences and only 2 partial-record candidate-unknowns where household.married was withheld on a QSS return; the 128 value differences are all on already-refused returns (such as MFS returns refused by s3.mfs or death-year single/HOH returns refused by widowed_2025). Evidence: triage/household.json, executable-triage-v2, 2216 comparisons, 2048 agreements; differences by return state {\"completed\": {\"candidate-unknown\": 2}, \"incomplete\": {\"candidate-unknown\": 23}, \"refused\": {\"candidate-unknown\": 15, \"value\": 128}}. Sample witnesses: {\"base\": \"classm.dependent.3.deepseek\", \"kind\": \"partial\", \"withheld\": \"household.married\"}, {\"base\": \"classm.f5695.2.deepseek\", \"kind\": \"partial\", \"withheld\": \"household.married\"}.",
@@ -728,6 +748,16 @@
   },
   {
    "printed": "household.hoh_fails",
+   "project_expr_sha256": "9234b971efcc02b00bbb9493305362437d27de2ea914a8db9e80db26ed833368",
+   "second_expr_sha256": "a5a91d6aafbacaba34f463028d67c0038455a39ede52f4a5a3c44858212b1d39",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-30 (\"representation; i1040gi p. 14, Head of Household, \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies\". The reply's note restates the line's own test (head of household chosen and the tests not met, false on any other status), which is the project's expression; the textual difference is the refusal list the project attaches (household.hoh_missed now reads Test 1 through household.hoh_missed_single_tests on a single return, T-304, lane lows-gr), whose refusals the per-line comparison inlines. Hand-predicted fixtures lowsgr.household.single_parent_test1_hoh_missed and lowsgr.household.single_parent_home_not_paid pass. Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "8fc4a626d362781b0a3d170e99586bed164d8f09f59982cbab2d78e3d3bfd76c"
+  },
+  {
+   "printed": "household.hoh_fails",
    "project_expr_sha256": "aefc1d08d93efb79753329d665d77dbc5a09677ca75f4aa802b67b5de534aed4",
    "second_expr_sha256": "f22897c3edd682c43b5b24d8cb9b6bce5d989c87a4d83992b208c1dd9da68973",
    "ruling": "Ruling: finding; p501 p. 9, Death or birth: \"To qualify you for head of household filing status, the qualifying person ... must be one of the following. • Your qualifying child or qualifying relative who lived with you for more than half the part of the year they were alive. • Your parent for whom you paid, for the entire part of the year your parent was alive, more than half the cost of keeping up the home your parent lived in\" (i1040gi p. 15 sends the case there: \"If the person is anyone else, see Pub. 501\"). The candidate composed the project's own dependent.hoh_test1 and dependent.hoh_test2, so its review never tested them (the BUG-0146 gap); checked here against i1040gi p. 14 Tests 1 and 2 and p501 Table 4, they are right for persons alive all year, but their inputs default the death case: dependent.months tells the filer, for any non-qualifying-child person who died in 2025, to \"enter 12 only if your home was their home for the entire time they were alive ... and 0 otherwise\", and dependent.parent_home_paid asks about the parent's main home \"for all of 2025\". Witness (constructed from fixture stage8.hoh.parent.test1, evaluated by the engine): a dependent parent who died in 2025 after living with the filer for more than half but not all of her lifetime that year, filer paying over half the home cost (home_cost true, months 0 as instructed, parent_home_paid false): project household.hoh_fails true and Form 1040 line 12e refused ('Head of household is checked but the tests are not met'); Pub. 501 makes her a qualifying person, and with months 7 the same return computes line 12e $23,625.00. Triage executable-triage-v1 (triage/household.json): 1,782 of 1,783 agree; the one difference (project-refuses, audit.household.hoh_community_property) is the owner's choice amb.2025.hoh_community_property (i1040gi p. 23, Community Property States) and is ambiguity on its own. Finding recorded in reviews/raw/transcription/proposed/household.findings.md.",
@@ -826,6 +856,16 @@
   },
   {
    "printed": "household.marriage_possible",
+   "project_expr_sha256": "0f4a9874914e7603a15cdf6c7cb52b38ba34d48eae0e0114ef5d9e439226e1c6",
+   "second_expr_sha256": "6d994b90a31febe481bad9b7c098530f885e822ef60ebe49d1e0e88c06fe7a1e",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-15 (\"representation; Pub. 501 Marital Status; i1040gi p. 13, Single. Both are true for a married filing status (mfj, mfs, qss) and household.ever_married for single or head of household; the reply writes it as an any() that reads household.ever_married raw, which the project asks only of a single or head of household filer. Same value wherever the reply's input is asked. Ruled by reading: the triage record predates this reply (pass de16cc0a21be not in reviews/raw/transcription/triage/2025/household.json).\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "cf4efc0a59ec3dec2fa1641d167066c957f0d6d877ea0b931380118b5927eca9"
+  },
+  {
+   "printed": "household.marriage_possible",
    "project_expr_sha256": "7b1938342f7513ecc879b34c080055b90551cc6c8613bab256fa5f8681f1ea4e",
    "second_expr_sha256": "c240aca8ba683132709652fde02ff546c6652a62a968e3c1d8a7d772c2a206e7",
    "ruling": "Ruling: representation; Pub. 501 Marital Status; i1040gi p. 13, Single. Both are true for a married filing status (mfj, mfs, qss) and household.ever_married for single or head of household; the reply writes it as an any() that reads household.ever_married raw, which the project asks only of a single or head of household filer. Same value wherever the reply's input is asked. Ruled by reading: the triage record predates this reply (pass de16cc0a21be not in reviews/raw/transcription/triage/2025/household.json).",
@@ -833,6 +873,16 @@
    "date": "2026-11-15",
    "run": "4072eddc5d7176db08a6183dcbc3e602718d7db07a2d08fd80396f41268338f3",
    "subject_key": "ae093a947108158ccea2a9d5c9ec1cc898f2239c9077bdc512fee9ea365b271c"
+  },
+  {
+   "printed": "household.married",
+   "project_expr_sha256": "51d3d6dd4ecbca2543538af012b7056cf639d8766764c36f106d9ecbacf518ab",
+   "second_expr_sha256": "caade141446bce88442c299ecc61183a35b87eaedabfd5eed95033bfdc875d7a",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-14 (\"model error; p501 p. 6, Marital Status: \"If your spouse died during the year, you are considered married for the whole year for filing status purposes\" is a filing-status rule, which the project carries in household.widowed_this_year and household.joint_unmarried; the interface itself is \"Married at the end of 2025\", and its readers use that year-end fact (i8889 p. 6, Line 3 Limitation Chart, \"If, at the end of 2025, you were unmarried and age 55 or older\"; f8889.sf_married, \"Married at the end of 2025\"). The reply makes a filer whose spouse died in 2025 married, changing the year-end status read by Form 8889 and by the head of household test, and reads household.married_dec31 and household.spouse_died_this_year where the interview asks neither (a never-married single or head of household filer). Ruled by reading: no household triage (triage.py refuses the form because an earlier pass na...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "89c6c0d40356d05ee842c04189517910d59a0a4e17bfbaf132a64e072fec7809"
   },
   {
    "printed": "household.married",
@@ -893,6 +943,16 @@
    "date": "2026-11-17",
    "run": "b780f5bb53223d15287c5ce971c1050bf0944df771b496cfe43cd918bb21060a",
    "subject_key": "e9f2ce60ef6dc55f0e17c7bc3e2ad8af8f4330007e62b0256e11e93b02a11e87"
+  },
+  {
+   "printed": "household.mfs_community_property",
+   "project_expr_sha256": "d55af08718656baca386014c0fba06502089ed2ab252b92511f341a872f34ecc",
+   "second_expr_sha256": "606c08843820fee5df8bd6f3848ddc0f5fe5b0136a6266290bea51e18a4faa68",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-22 (\"representation; i1040gi p. 14, Married Filing Separately, 'Different rules apply to people in community property states; see Pub. 555', and p555 pp. 5-6 (Pensions; Civil service retirement; Military retirement pay). The reply's (community_property, or spouse_cp_domicile, or cp_retirement) and status mfs is the project's value on every completed return: the project asks household.spouse_cp_domicile only after a No to household.community_property and household.cp_retirement only after a No to both, and gives household.no on every other status. Read without triage (the household triage record predates this pass).\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "ffd90fc0bb3af833976d24d400e6427e68b9cc5f52e6ae0b917f596eb5fbcec0"
   },
   {
    "printed": "household.qss_claimed",
@@ -1012,6 +1072,16 @@
    "subject_key": "0d0c5fecac8d97e7857ffdf49450494155f535ed16c1167a005f0da6dfaca0e9"
   },
   {
+   "printed": "household.spouse_died_this_year_if_ever_married",
+   "project_expr_sha256": "3b2d869eb6db913231a2565889777e1767fe09219ddadddd672885ccc2ae0fde",
+   "second_expr_sha256": "90da55066f72d67f105e5913a45963dbb3c0a048e59b9cd6c7b83e3bf06f89b4",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; p501 p. 6, Spouse died during the year, \"If your spouse died during the year, you are considered married for the whole year for filing status purposes.\" On a single or head-of-household return both read household.ever_married and then the death question. On a joint, separate or qualifying-surviving-spouse return the status itself states a marriage (household.status_states_marriage), so the project does not ask household.ever_married; the reply needs it there, where its answer could only be Yes. No value differs where both are known. This run reviewed the line because the death question's source now also names the Form 2441 route (BUG-0681).\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "2a02a7eaae76d0e0ca2c63c6c8e64f322a1568abfd8c0100106a382ceeb5b6a1"
+  },
+  {
    "printed": "household.taxpayer_work_ssn",
    "project_expr_sha256": "9c19df7c37b0505e2f4c4bb402aebc0ceb35a8ae76307dfd91fd64e90b3c668d",
    "second_expr_sha256": "e586f24f3edc5edc31c8d6b3b247b49e4a64144dc106c71d9990dbf6718f63d1",
@@ -1116,6 +1186,16 @@
    "date": "2026-11-14",
    "run": "fef3948830bfa08d2e8fb58ab1152419d9d8ec6ff0e8540fb07576aa9ffa07d4",
    "subject_key": "9807644855bc7675c1a620885c0bab00a4aafffe307136bde90c6c5c4dd400d7"
+  },
+  {
+   "printed": "household.widowed_this_year",
+   "project_expr_sha256": "4699a72096fe61bb1dca6687d8a44d30b6dc6371d638eeec2921d98f76667d1d",
+   "second_expr_sha256": "563f1c621583ec86a440907eae2d138bcee8e0cb1f8b3fc028b88f2852de2df6",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; i1040gi p. 13, Married Filing Jointly: \"You can choose married filing jointly as your filing status if any of the following apply ... Your spouse died in 2025 and you didn't remarry in 2025\"; the interface is \"Filing as single or head of household although your spouse died in 2025\". The reply adds a joint return not married at the end of 2025 whose spouse died in 2025, the valid death-year joint return, so it would refuse it. Same reading as the ruling of 2026-11-14 on this line. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "93b6187162eb7ca5670def5759de451bb8654a1b563659827ffcc482f0f74237",
+   "date": "2026-11-30",
+   "run": "103a3843a918a2bb8fc685aa41cb750a0d8b2a5488da64c980167c85638e2011",
+   "subject_key": "5d23c95147d195de0fe2a1ccb2160641445853efa430545a7b613121ebe73603"
   }
  ]
 }

@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "(SMW 4)"
+    status: MISMATCH
+    reason: "For a filer who did not complete the worksheet last year and uses Table 1, the restatement always uses the after-November-18-1996 numbers (360/310/260/210/160). No refusal excludes earlier annuities. Table 1 says that if the annuity starting date was \"before November 19, 1996, enter on line 3...\" 300, 260, 240, 170, 120."
+  - key: "(SMW 5)"
+    status: MATCH
+    reason: "Line 5 says \"Multiply line 4 by the number of months for which this year's payments were made,\" and the restatement does exactly that."
+```

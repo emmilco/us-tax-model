@@ -112,6 +112,7 @@ form:
     - id: qbi.coop_patron
       printed: (helper)
       type: Bool
+      gated_by: qbi.coop_patron_if_amount
       label: "Are you (or, on a joint return, your spouse) a patron of any agricultural or horticultural cooperative, specified or not (including any qualified payments from one on Form 1099-PATR)?"
       expr:
         op: input

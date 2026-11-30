@@ -756,6 +756,18 @@
   },
   {
    "case": "classm.f8889.4",
+   "printed": "person[spouse].f8889[hsa].line12",
+   "project": "$5,279.17",
+   "model": "$5,987.50",
+   "ruling": "Ruling: ambiguity; follows line 8 (line 11 is zero) under amb.2025.hsa_step4_other_limits: project $5,279.17, model $5,987.50. Model value dropped.",
+   "drop": true,
+   "context": "d0d005fba1d115e0106b1807b840f87d0000adc48ef441587b5f2f53f2e777b6",
+   "date": "2026-11-30",
+   "run": "1bce7ec902de15137f2724e9f2de182bfbb02d5a1f44303d5b005ef319cbbd07",
+   "subject_key": "b0bb6e46eec355778b9c3976249c08c07fd7dd9fe87cbf7c302583e00e7d3bdd"
+  },
+  {
+   "case": "classm.f8889.4",
    "printed": "person[spouse].f8889[hsa].line6",
    "project": "$4,279.17",
    "model": "$4,445.83",
@@ -765,6 +777,18 @@
    "date": "2026-11-24",
    "run": "bad69dbb0ea279ba88cc091052b207094b06e8342f602150cdc254fb3f3833d5",
    "subject_key": "4c401348bee6f60bb1cefc2b30d6d7a50f29d2f2d8485ce8c9d4455e831616b1"
+  },
+  {
+   "case": "classm.f8889.4",
+   "printed": "person[spouse].f8889[hsa].line6",
+   "project": "$4,279.17",
+   "model": "$4,987.50",
+   "ruling": "Ruling: ambiguity; amb.2025.hsa_step4_other_limits (i8889 p. 7, Line 6, Step 4, \"Determine any other contribution limits that apply for the tax year and add that amount to the result in Step 3\"). The model's $4,987.50 is the recorded second reading (Step 4 is line 5 less Step 1: $8,550 - $7,125 = $1,425 added to Step 3's $3,562.50); the project takes the chosen first reading (Step 4 the self-only amount for the months without family coverage), $4,279.17, the value the ambiguity entry states for this witness. Model value dropped.",
+   "drop": true,
+   "context": "d0d005fba1d115e0106b1807b840f87d0000adc48ef441587b5f2f53f2e777b6",
+   "date": "2026-11-30",
+   "run": "1bce7ec902de15137f2724e9f2de182bfbb02d5a1f44303d5b005ef319cbbd07",
+   "subject_key": "07f722ce01e9a352b1fe6e909aa6081948989b06049e30a6286900793d8a1a89"
   },
   {
    "case": "classm.f8889.4",
@@ -810,6 +834,18 @@
    "date": "2026-11-24",
    "run": "bad69dbb0ea279ba88cc091052b207094b06e8342f602150cdc254fb3f3833d5",
    "subject_key": "fb90b33f078fb69d701b9f433e6f8516132489ede9211c19cd5e8dc99ff0b665"
+  },
+  {
+   "case": "classm.f8889.4",
+   "printed": "person[spouse].f8889[hsa].line8",
+   "project": "$5,279.17",
+   "model": "$5,987.50",
+   "ruling": "Ruling: ambiguity; follows line 6 under amb.2025.hsa_step4_other_limits: the model's $5,987.50 is its line 6 under the second reading ($4,987.50) plus line 7 $1,000; the project's $5,279.17 is $4,279.17 + $1,000. Model value dropped.",
+   "drop": true,
+   "context": "d0d005fba1d115e0106b1807b840f87d0000adc48ef441587b5f2f53f2e777b6",
+   "date": "2026-11-30",
+   "run": "1bce7ec902de15137f2724e9f2de182bfbb02d5a1f44303d5b005ef319cbbd07",
+   "subject_key": "ff64b7614b8f8ee6929d146801bb5ead4941434e49fd12f9dc3f47b41031cec4"
   },
   {
    "case": "classm.f8889.4",

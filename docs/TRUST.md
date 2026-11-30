@@ -143,7 +143,7 @@ anyone but one model family.
 ## 10. Mutation testing, properties, interview checks
 
 The mutation tool applies single-atom mutations to the data (swap `smaller_of` for `larger_of`, drop a
-floor, change an operand) and asks whether the checker or a fixture notices; <!-- figures:trust-mutation -->`reports/2025/mutation.md` reports 10,569 mutants, 472 surviving (464 with a written argument of equivalence, 8 explained by an open defect), so 95.5% raw and 99.8% with the mutants provably equivalent on every input excluded; `reports/ny/2025/mutation.md` reports 976 mutants, 54 surviving (54 with a written argument of equivalence), so 94.5% raw and 100.0% with the mutants provably equivalent on every input excluded<!-- /figures:trust-mutation -->. A
+floor, change an operand) and asks whether the checker or a fixture notices; <!-- figures:trust-mutation -->`reports/2025/mutation.md` reports 10,660 mutants, 464 surviving (456 with a written argument of equivalence, 8 explained by an open defect), so 95.6% raw and 99.7% with the mutants provably equivalent on every input excluded; `reports/ny/2025/mutation.md` reports 976 mutants, 54 surviving (54 with a written argument of equivalence), so 94.5% raw and 100.0% with the mutants provably equivalent on every input excluded<!-- /figures:trust-mutation -->. A
 survivor explained by an open defect stays until that defect is fixed. Property tests check the data-level properties
 of spec 6.3 over generated returns; `reports/2025/properties.md` reports <!-- figures:trust-properties -->9 properties, all holding<!-- /figures:trust-properties -->. The interview checks
 (`engine/src/interview-check.ts`, `spec/spec.md` section 6.4) enumerate every finite answer for the

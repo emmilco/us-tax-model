@@ -2,151 +2,153 @@
  "kind": "transcription",
  "form": "f8889",
  "family": "claude",
- "base": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+ "base": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
  "lines": [
   {
    "key": "f8889.one",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "a29131ac91ec776be5f1e17ec8845345d781ac8280c60b6aa19cc2f6b2e3d5ce"
   },
   {
    "key": "f8889.step1_total",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"representation; i8889 p. 7, Line 6, Step 1. The project's f8889.step1_total is the sum of the monthly family amounts ($8,550 a month) for the months the filer was treated as having family coverage, before division by 12; the reply, as its note says, read the interface as the refigured line 3 (the same amount divided by 12). Triage (executable-triage-v2, reviews/raw/transcription/triage/2025/f8889.json): 1,553 of 1,832 agree; ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "e8323fa53b69d47b0fe1f6aaf9c4676fd56ebf5f1ffe0fc2e81249ac3f0a6777"
   },
   {
    "key": "f8889.step1",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-07, whose reasoning stands: \"representation (+ scope); project retained. i8889 p. 7, Line 6, Step 1, and p. 4, Line 3, rules 2 and 3 (amb.2025.hsa_last_month_all_year, reading 1). With coverage_year changed both sides read the month counts as before; with self-only or family all year the project treats the December 1 coverage as the coverage of every month (rule 3, 'If you were, or were considered, an eligible individual for the entire year and ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "565c65374b599e8b3d3a4d00e2087129a58a3bcc1c6bf8b897ecea32de49c74a"
   },
   {
    "key": "f8889.share_raw",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"ambiguity; inherited from f8889.step1 (amb.2025.hsa_split_spouse_eligible; i8889 p. 7, Line 6, Steps 2 and 3). The equal division halves the shared Step 1 limit in the project and the filer's own family limit in the reply. The completed value differences (stage11.hsa.family_55, stage11.hsa.family_all_year_answer, stage11.hsa.changed, stage11.hsa.last_month, stage11.hsa.no_last_month, stage11.hsa.last_month_changed: ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
-   "subject_key": "e7b4dfceb12904e4b4e289504e70c15b6db493c27759d501b457194a52c25ac1"
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
+   "subject_key": "57fa2919d8624e1a24991d3b99c977ee82b6fc6aa0864221a7f3af2a105b3e11"
   },
   {
    "key": "f8889.step4_total",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: interface gap; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"interface gap; i8889 p. 7, Line 6, Step 4. The project's f8889.step4_total is the sum of the self-only monthly amounts for the eligible months without family coverage (before division by 12); the reply read the same interface name as a line 6 total and so asks f8889.allocation on every return. Triage: 1,205 of 1,779 agree; the differences are this reading (stage11.hsa.self_full_year and stage11.hsa_excess: project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "5e681de732e40372153a1ff2c38342a57bfb7108cfe59001ba5c97be46e20a92"
   },
   {
    "key": "f8889.split",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-15, whose reasoning stands: \"representation; i8889 p. 7, Line 6, \"Spouses who have separate HSAs and had family coverage under an HDHP at any time during 2025\". Both test separate HSAs with family coverage. The 3 value differences are all on refused returns: on a separate return whose spouse has an HSA with family coverage the project refuses (f8889.mfs, this merge's narrowed gate) and leaves split false (mfs.hsa.refuse.family_spouse_hsa: ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: ambiguity; as ruled on this line on 2026-11-23 (\"ambiguity; amb.2025.hsa_split_spouse_eligible; p969 p. 6, Rules for married people, Caution ('The rules for married people apply only if both spouses are eligible individuals'); i8889 p. 7, Line 6. The reply applies the spouse rule whenever both spouses have a Form 8889 and the filer had family coverage; the project also requires the other spouse to have been treated as having family coverage at some time. Completed value differences: classm.f8889.1, fxeduhsa.hsa_spouse_never_eligible (spouse on Medicare all year) and generated returns 141, 186, 222 and 383 (one spouse's Form 8889 with no family month): project false, reply true. The other differences are the project's unknown where coverage_year or married_dec31 is not answered. Triage: 1,646 of 1,779 agree. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 1611 of 1775 agree; {\"candidate-unknown\": 8, \"project-unknown\": 134, \"value\": 22}; completed differences sampled: classm.f8889.14 (value), fxeduhsa.hsa_spouse_never_eligible (value), mut.f8889.spouse_never_eligible_you_part_family (value), generated return 141 (value), generated return 186 (value). The earlier reading stands; project retained.",
    "subject_key": "7d26c3e769f27a9bf490ca99e011240ba49fb0f121b8df40d42bd24385fed936"
   },
   {
    "key": "f8889.excess_amt",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; repeat of the earlier ruling on this line, whose reasoning stands: \"ambiguity — i5329 p. 8, Line 47, and i8889 p. 7, Line 6, Step 4 (amb.2025.hsa_step4_other_limits). The candidate's own excess formula (line 2 less line 12, plus line 9 less line 8) matches the project's when line 12 agrees; the 2 completed value differences (classm.s2.2 and classm.s2.2.deepseek, $2,674.83 vs $1,966.50) are inherited from line 6 Step 4 reading 2 (amb.2025.hsa_step4_other_limits), and the 1 completed ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "59ffdb4282041924d3fcd0290efa5840448ddc8878f562d956ab736f78188cd8"
   },
   {
    "key": "3",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line, whose reasoning stands: \"representation; project retained. Both apply rules 1 to 6 of Line 3 (i8889 pp. 4-5) with the page 5 Note that a married filer with family coverage at any time figures the additional contribution amount on line 7: the second leaves the $1,000 out of the family amount for any married filer and out of the self-only amount when married with family coverage, the project out of both when married with family coverage. A ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: ambiguity, model error and scope; as ruled on this line on an earlier round (\"ambiguity, model error and scope; i8889 p. 4, Line 3, rule 4: \"If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of: a. The limitation shown on the last line of the Line 3 Limitation Chart and Worksheet (in these instructions), or b. The maximum amount that can be contributed based on the type of HDHP coverage you had on the first day of the last month of your tax year\"; i8889 p. 4, Line 3, rule 2: \"If the last-month rule (see Last-month rule, earlier) applies, you are considered an eligible individual for the entire year. You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month of your tax year\"; i8889 p. 5, Line 3, Note: \"If you are married and had family coverage at any time during the year, the ad...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 1582 of 1775 agree; {\"candidate-refuses\": 4, \"candidate-unknown\": 173, \"project-unknown\": 12, \"value\": 4}; completed differences sampled: stage13.mut.hsa_married_last_month_self_only (value), audit.f8889.married_hoh_family_age55 (value). The earlier reading stands; project retained.",
    "subject_key": "bbc22557346d79fe08ac54a185c987847077025d1b94e8fe077812f63dc594ba"
   },
   {
    "key": "4",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "322340eec7ae68172b64cf9b0b24227a500d1b03dcd8273fbf0e3d5a57c8bc49"
   },
   {
    "key": "5",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "282de64da85743b2992d3b4f4a9498a90f33edebc36a27709501dd87e9361eef"
   },
   {
    "key": "6",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; repeat of the earlier ruling on this line of 2026-11-15, whose reasoning stands: \"model error; i8889 p. 7, Line 6, \"If you are not treated as having family coverage for each month ... Step 1. Refigure ... only for the months you were treated as having family coverage\"; p. 2, Last-month rule (elective); amb.2025.hsa_last_month_all_year and amb.2025.hsa_step4_other_limits (chosen: Step 4 the self-only monthly amounts). Triage: 1,849 compared, 1,563 agree, 16 value differences (3 completed). ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
-   "subject_key": "a2aca080a2c55ed68b45a9a60bede4b8dbc06930ff1a2750305b9bd8dc82f195"
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
+   "subject_key": "fefb1f272c33c4c39bc37faf7cdf0be45436c32a7b56e90612083f8835caa0e3"
   },
   {
    "key": "7",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"ambiguity; amb.2025.hsa_line7_months and amb.2025.hsa_last_month_all_year, as ruled on 2026-11-15; i8889 p. 7, Additional Contribution Amount Worksheet. Unchanged by this lane. Triage: 1,820 of 1,832 agree; completed value differences stage13.mut.hsa_married_last_month_self_only (project $0, reply $1,000) and audit.f8889.married_hoh_family_age55 (project $1,000, reply $0; line 8 equal, see line 3). Project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: ambiguity; as ruled on this line on 2026-11-24 (\"ambiguity; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"ambiguity; amb.2025.hsa_line7_months and amb.2025.hsa_last_month_all_year, as ruled on 2026-11-15; i8889 p. 7, Additional Contribution Amount Worksheet. Unchanged by this lane. Triage: 1,820 of 1,832 agree; completed value differences stage13.mut.hsa_married_last_month_self_only (project $0, reply $1,000) and audit.f8889.married_hoh_family_age55 (project $1,000, reply $0; line 8 equal, see line 3). Project ...\". This round changed no value of this line: its form edits are the split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2747/2747 pass unchanged but the one allocation_bad expectation. Triage of this reply (2748 fixtures, 500 generated returns seed 20261026, 777 pa...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 1757 of 1775 agree; {\"project-unknown\": 14, \"value\": 4}; completed differences sampled: stage13.mut.hsa_married_last_month_self_only (value), audit.f8889.married_hoh_family_age55 (value). The earlier reading stands; project retained.",
    "subject_key": "ebaf12aea656093c5342bdcb8a01b2221313711e8cf9fb9a8a4694bdd5823313"
   },
   {
    "key": "8",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
-   "status": "AGREE",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
+   "status": "DISAGREE",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "19822c7927d9671dc92de43cdc99e9ea3d4aec177c9b924ffbe64eaddfd6e719"
   },
   {
    "key": "10",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "93d536f5292660a0779e1b41e4489449181d053c957e40de642393914808f43f"
   },
   {
    "key": "11",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "bb571680045b0796c495000b6557580fc3a14f19befcde258b46031d087b92a8"
   },
   {
    "key": "12",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
-   "status": "AGREE",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
+   "status": "DISAGREE",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "15ad697f3660e51637e0ac2a3adf0b020000c86660d855af8402f1e3ba3e9b25"
   },
   {
    "key": "13",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: interface gap; repeat of the earlier ruling on this line, whose reasoning stands: \"interface gap; i8889 p.8 line13 generally takes the smaller of contributions and remaining limit. With zero personal and employer contributions the project returns zero without computing unavailable limit inputs; the reply still demands the limit. Complete question wording does not establish answer availability. Add source-based HSA partial-input cases before qualification; no general equivalence or model-only-noise ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: model error on the declaration, ruled mechanically: the reply fails the host's schema, type or reference validation on this line or a line it reads (f8889.step1_total: \"f8889.f8889.step1_total: declared NonNegDollars but the expression does not prove non-negativity\"), so the line was not executed. This adjudicates the declaration, not the tax reading.",
    "subject_key": "ee2d48cce96891e44f74688750e0eb2cb03b31f79edbbe884d48b774c30d00e7"
   },
   {
    "key": "14b",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "4fcc28164aed0a15799a42940b3ff5d7b72018bf512d442280da979b4ab3f486"
   },
   {
    "key": "14c",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "AGREE",
    "subject_key": "d963a309c6a679744ee237c47698abf2514f52b6c6e7d41a5770641041764426"
   },
   {
    "key": "15",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-07, whose reasoning stands: \"representation; Form 8889 line 15. Scratch triage of the gate-round-1 reply (triage.py, 1,638 fixtures, 500 generated returns seed 20261026, 477 partial records): 1,403 of 1,403 agree. Project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-07, whose reasoning stands: \"representation; Form 8889 line 15. Scratch triage of the gate-round-1 reply (triage.py, 1,638 fixtures, 500 generated returns seed 20261026, 477 partial records): 1,403 of 1,403 agree. Project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null. (carried over from reviews/2025/transcription/f8889.index.json at db576c25, review of 2026-11-24)",
    "subject_key": "df89531e875139547db1850caa013e306840dc89ebcaa24df33488aa22b852a1"
   },
   {
    "key": "16",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-04, whose reasoning stands: \"representation; same reply and project as the round-2 ruling. Form 8889 line 16. Scratch run of triage.mjs on the full round-3 reply (reviews/raw/transcription/f8889.response.txt; 1,578 fixtures, 500 generated returns seed 20261026, 477 partial records; 1,396 comparisons per line): 1,395 agree; the one difference is a candidate refusal on an incomplete record. Project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-04, whose reasoning stands: \"representation; same reply and project as the round-2 ruling. Form 8889 line 16. Scratch run of triage.mjs on the full round-3 reply (reviews/raw/transcription/f8889.response.txt; 1,578 fixtures, 500 generated returns seed 20261026, 477 partial records; 1,396 comparisons per line): 1,395 agree; the one difference is a candidate refusal on an incomplete record. Project ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null. (carried over from reviews/2025/transcription/f8889.index.json at db576c25, review of 2026-11-24)",
    "subject_key": "d8b15d563803d6c19967c2929faa3a75e40b3718d97e5d70a53234a55b7bee4b"
   },
   {
    "key": "17b",
-   "record": "e26f90a3f69b16d474abdd6b1c0975fa273e815b68b3042f2ecf6c45eb524b80",
+   "record": "619257b6b359e6a4306ff10bf09a75faefbc83cf4a380f86d32759b52eb893de",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"representation; i8889 p. 9, Line 17b. Triage: 1,849 compared, 1,669 agree, no value difference; the differences are candidate-unknown and candidate refusals inherited from line 15 and 11 project refusals on refused records (the cited f8889.subject_bad gate). The reply's guards (17a checked or not, line 16 positive) give the same 20% of line 16 or of f8889.subject_part. (carried over from ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null.",
+   "ruling": "Ruling: representation; repeat of the earlier ruling on this line of 2026-11-23, whose reasoning stands: \"representation; i8889 p. 9, Line 17b. Triage: 1,849 compared, 1,669 agree, no value difference; the differences are candidate-unknown and candidate refusals inherited from line 15 and 11 project refusals on refused records (the cited f8889.subject_bad gate). The reply's guards (17a checked or not, line 16 positive) give the same 20% of line 16 or of f8889.subject_part. (carried over from ...\". This round changed no value of this line: its form edits are the leading split conjunct of f8889.allocation_bad (a printed gate read only on forms that split), the folded unreachable alternative of f8889.ask_spouse_family, and question wording; fixtures 2749/2749 pass (two new cases; one allocation_bad expectation revised). Triage of this reply (2749 fixtures, 500 generated returns seed 20261026, 777 partial records): null. (carried over from reviews/2025/transcription/f8889.index.json at db576c25, review of 2026-11-24)",
    "subject_key": "86b2c2afe2bba2296a0711402afa2478901c0f5993d594f153083fa9e7c3264f"
   }
  ],
@@ -154,14 +156,14 @@
   "f8889.one": "7594673a6ab47d68dbf371361fde8839f04584c5bbada1795628258925b53277",
   "f8889.step1_total": "da2adb4b8b3d148b3f07918fab96e03168f5d135432383f085249a9f6ed57dbc",
   "f8889.step1": "279ce0ccd8dcb4af99417ee302d5cb2a0f9b1a9c530227de7407d9b770390ee9",
-  "f8889.share_raw": "f13e099de670aeaf87be3d2bd3d2b4399f6413df7f9675e6c18eb143e5575e72",
+  "f8889.share_raw": "13b7d2b4d62fb46d10ad09db4ea0d20d941eae658a4f5dfacb1e6f458c7e59fc",
   "f8889.step4_total": "d5529e83c70a6d247f242c02cbe7f7467ec5d19677189fb612b9eafd11b0a3b4",
   "f8889.split": "4fa158c6040ebefabe0ccd3756e1d8b32423c80146064d374caabc197bac1263",
   "f8889.excess_amt": "faf98ab370f551875f0851ec70b42a8851e230d028eb8d0336d194d15005d1aa",
   "3": "cdebd9bb1fd3faff9a93ec12e62f4042f4053e423a04c4d8ade0884a8cc50b6e",
   "4": "bdbcbd3473d26cfe30b4a43c1a03b3fa7b9a024cd4c5abb8ec952495149764a1",
   "5": "b3e43a8bf075344f2dbbf5309f12bbf9f421f91ed1919dd36ec20bca8658b96e",
-  "6": "f929fa0ff092f17bd49aa10d9c90955d466d9d7db460cf141fe1dcb53fcd5316",
+  "6": "f11595a308c307727835487f7c3d34b2a1253e319b4e1ce713704c86efe85029",
   "7": "5558670ee15a7ce79120e1905b4ba03f7b5744c4c08852c9e0cbef980f63a4b9",
   "8": "d1f34d3eb338ae44aa92530768d65c84add035375340fd798c2208537ebfd141",
   "10": "4be51c2e6043d549304c4f147f0c648f8061ce8f2c587a7da68274d1de9cbe39",

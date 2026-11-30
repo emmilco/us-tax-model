@@ -1,19 +1,21 @@
+```yaml
 lines:
   - key: "2(c)"
     status: MATCH
-    reason: "Form 2441 column (c) is checked if the qualifying person 'was over age 12 at the time the care was provided and was disabled.' The restatement covers both cases. A person 14 or older at year end was over 12 all year. A person 13 at year end counts only when care was provided at age 13 or older while not able to self-care, and the person must also be a qualifying person who was not able to care for themselves."
+    reason: "i2441 says to check column (c) if the qualifying person 'was over age 12 at the time the care was provided and was disabled'. The restatement requires inability to self-care, and either age 14+ at year end (over 12 all of 2025) or age 13 at year end with some care given while 13 or older and disabled."
   - key: "27"
     status: MATCH
-    reason: "Line 27 is the worksheet's adjusted qualified education expenses capped at $4,000. The restatement computes that: tuition/fees plus other course materials, minus lines 2a+2b+2c, floored at zero, and only for a student who passes lines 23–26 with TINs and the institution's EIN. The refusal covers the per-academic-period worksheet case it cannot net."
+    reason: "The program applies the Adjusted Qualified Education Expenses Worksheet with line 1 for the American opportunity credit as tuition and fees plus course materials (i8863 p. 4), less lines 2a+2b+2c, floored at zero and capped by 'Don't enter more than $4,000'. Per-period worksheets ('Complete a separate worksheet ... for each academic period') are combined only when no period's adjustments exceed its expenses; the other case is refused."
   - key: "28"
     status: MATCH
-    reason: "Matches 'Subtract $2,000 from line 27. If zero or less, enter -0-', for an American opportunity credit student only."
+    reason: "Matches the form: 'Subtract $2,000 from line 27. If zero or less, enter -0-'. It is shown only for an American opportunity credit student, consistent with lines 23–26 directing to 'Complete lines 27 through 30'."
   - key: "29"
     status: MATCH
-    reason: "Matches 'Multiply line 28 by 25% (0.25)', for an American opportunity credit student only."
+    reason: "Matches the form: 'Multiply line 28 by 25% (0.25)'."
   - key: "30"
     status: MATCH
-    reason: "Matches 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29', for an American opportunity credit student only."
+    reason: "Matches the form: 'If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29'."
   - key: "31"
     status: MATCH
-    reason: "Line 31 is the worksheet's adjusted qualified education expenses for a lifetime learning credit student. The restatement subtracts lines 2a+2b+2c from expenses required to be paid to the institution (excluding other course materials) and floors at zero, with no cap. The refusals name the excluded cases: a student TIN only applied for, and the per-period worksheet."
+    reason: "For a student not taking the American opportunity credit, the program uses worksheet line 4 with line 1 limited to tuition, required fees and books, supplies and equipment 'only if required to be paid to the institution' (i8863 p. 4), less adjustments, floored at zero, with no per-student cap. The 'Don't enter more than $4,000' cap applies only to line 27. Multi-period netting and the case of a student whose ITIN/ATIN was only applied for are refused, consistent with 'Students must have been issued a TIN by the due date'."
+```

@@ -24,12 +24,17 @@
 //                     withheld from the random traversals, which answer only what the bank-order walk asked. An input
 //                     reachable at an incomplete state that the walk never asked, in bank order or in a random
 //                     traversal, is reached only out of bank order: an order-dependent leak, listed under
-//                     order_dependent_reach. Both lists are held in the baseline by template: a template not in its
-//                     list fails, and one no longer seen fails until it is removed
+//                     order_dependent_reach. An input hidden by another box of its own tick-box screen (the same group
+//                     and entry) is not one: the screen asks the open boxes together. Both lists are held in the
+//                     baseline by template: a template not in its list fails, and one no longer seen fails until it is
+//                     removed
 //   minimal returns   per profile, a return answering every question with its closed answer (zero, false, an empty
 //                     roster, the first enum value; the other value where that one refuses), then the same with each
-//                     existence gate (an input a gate line's guard reads) opened alone. Each must complete without
-//                     asking an input gated by a closed gate. Then, on the full profile, the closed return with each
+//                     existence gate (a yes or no or amount input a gate line's guard reads; not an enumerated one)
+//                     opened alone. Each must complete without asking an input gated by a closed gate. A gate the
+//                     closed answers open by design (asked after a No, or of everyone under an age) is declared, with
+//                     its reason, under opens_when_closed in the baseline; its input is answered like any other, and a
+//                     declared input that no minimal return asks fails until it is removed. Then, on the full profile, the closed return with each
 //                     roster it asks given one entry, alone (a roster nested under that entry one entry too), every
 //                     answer closed, gated ones included: each must complete, and is classed and answered in random
 //                     orders like a generated return
@@ -43,9 +48,12 @@
 // random traversals take every New York fixture of RANDOM_EVERY and every other case. On a refused return the
 // questions left open at the refusal are not leaks, so its random traversal checks only order.
 //
-// The seeded orders do not depend on the question set: a random traversal answers, of the open questions, the one whose
-// key has the least hash under its seed (stableRank), a shuffled replay sorts the answers so, and a random subset keeps an
-// answer by its own hash; adding, removing or renaming a question leaves the order among the others as it was.
+// The seeded orders and the generated returns do not depend on the question set: a random traversal answers, of the
+// open questions, the one whose key has the least hash under its seed (stableRank), a shuffled replay sorts the answers
+// so, and a random subset keeps an answer by its own hash; the generated returns draw each declared input's answer from
+// the return's own seed and the input's id (generate.ts, keyed draws). Adding, removing or renaming a question or an
+// input leaves the order among the others, and the other answers of every generated return, as they were; a finding
+// then moves only where the change reaches. INTERVIEW_RULES_SEED sets another seed for both, for a sweep.
 //
 // The walks are independent: each loop's iterations run on worker threads (pool.ts's size), each with its own copy of
 // the data and the seed the serial loop would give it, and their results are taken back in the loop's order, so the
@@ -70,9 +78,9 @@ import { loadCanonical } from "./canonical.js";
 import { RECORD_ALLOWED, answerEvent, askOrder, entryHint, inputMeta, interviewStatus, loadInterview, placeOf, questionTemplate, recordProblems, recordProblemsIn, recordedTemplates, replayState, type AnswerEvent, type ChoiceRecord, type InterviewData, type RosterChoice } from "./interview.js";
 import { evaluate } from "./eval.js";
 import { gateProblems, gatesOf, readsOf } from "./gates.js";
-import { nyReturnArbitrary, sampleReturns } from "./generate.js";
+import { nyReturnArbitrary, sampleReturns, type Draws } from "./generate.js";
 import { loadFixtureCases, walkedCases } from "./fixture-inputs.js";
-import { YEAR } from "./year.js";
+import { YEAR, declaresInput, holdsOfYear } from "./year.js";
 import { formScopeSelfTest, formsOption, scopeLine, touches, touchesAny } from "./form-scope.js";
 import type { CanonicalData, Expr, Inputs, Line } from "./types.js";
 
@@ -86,12 +94,13 @@ const POOL = Number(process.env["INTERVIEW_RULES_POOL"] ?? 2000);
 const RANDOM_EVERY = Number(process.env["INTERVIEW_RULES_RANDOM_EVERY"] ?? 3);
 /** Random traversals per chosen walk, each with its own seed. */
 const RANDOM_SEEDS = Number(process.env["INTERVIEW_RULES_SEEDS"] ?? 5);
-export const SEED = 11;
+/** The seed of the generated returns and of the seeded orders (INTERVIEW_RULES_SEED sets another, for a sweep). */
+export const SEED = Number(process.env["INTERVIEW_RULES_SEED"] ?? 11);
 const BASELINE = resolve(import.meta.dirname, "../..", "tools", "interview_rules_baseline.json");
 const ROOT = resolve(import.meta.dirname, "../..");
 const PRUNING = resolve(ROOT, "reports", String(YEAR), "interview_pruning.md");
 /** The run check-all makes: the pruning report is compared only on it, since its counts follow the run's size. */
-const DEFAULT_RUN = ["INTERVIEW_RULES_RUNS", "INTERVIEW_RULES_COMPLETE", "INTERVIEW_RULES_POOL", "INTERVIEW_RULES_RANDOM_EVERY", "INTERVIEW_RULES_SEEDS"].every((k) => process.env[k] === undefined);
+const DEFAULT_RUN = ["INTERVIEW_RULES_SEED", "INTERVIEW_RULES_RUNS", "INTERVIEW_RULES_COMPLETE", "INTERVIEW_RULES_POOL", "INTERVIEW_RULES_RANDOM_EVERY", "INTERVIEW_RULES_SEEDS"].every((k) => process.env[k] === undefined);
 /** The held lists, each keyed by input template with a reason. */
 interface Baseline { early_completion: Record<string, string>; order_dependent_reach: Record<string, string>; walked_unused: Record<string, string> }
 
@@ -247,6 +256,17 @@ export function readInputs(data: CanonicalData, config: InterviewData, inputs: I
   return read;
 }
 
+/** Whether two answer keys are boxes of one tick-box screen: questions of one group, for the same entry. A screen
+ * shows its open members together and takes an answer for every box, so one member reachable before another member's
+ * answer hides it is answered on the same screen, not left open: no order-dependent leak. */
+export function sameScreen(config: InterviewData, a: string, b: string): boolean {
+  if (a === b) return false;
+  const group = (k: string) => config.questions.find((q) => q.input === questionTemplate(k))?.group;
+  const entry = (k: string) => k.slice(0, k.lastIndexOf("]") + 1);
+  const g = group(a);
+  return g !== undefined && g === group(b) && entry(a) === entry(b);
+}
+
 function classify(data: CanonicalData, config: InterviewData, inputs: Inputs, w: Walk): Classes {
   const read = readInputs(data, config, inputs);
   // An answer a roster choice recorded was given with that choice: it counts as asked.
@@ -254,7 +274,7 @@ function classify(data: CanonicalData, config: InterviewData, inputs: Inputs, w:
   const keys = Object.keys(inputs).filter((k) => !(k in config.initial));
   return {
     askedUnread: [...asked].filter((k) => !read.has(k)).sort(),
-    outOfOrder: Object.fromEntries(Object.entries(w.exposed).filter(([k]) => !asked.has(k))),
+    outOfOrder: Object.fromEntries(Object.entries(w.exposed).filter(([k, by]) => !asked.has(k) && !sameScreen(config, k, by))),
     withheld: keys.filter((k) => !asked.has(k) && !read.has(k)).length,
     readUnasked: keys.filter((k) => read.has(k) && !asked.has(k)).sort(),
   };
@@ -346,8 +366,10 @@ export function closedAnswer(data: CanonicalData, config: InterviewData, key: st
 // The unemployment compensation opens the railroad question (a gated input), answered No: state unemployment.
 const MINIMAL_BASE: Partial<Record<"full" | "ny", Inputs>> = { ny: { "s1.uc_any": true, "s1.uc_paid": 5_000_000, "ny_it201.ask.city_resident": true, "ny_it201.ask.railroad_uc": false } };
 
-/** The existence gates: the inputs a gate line's guard reads directly, and for each the gated inputs it can open (those
- * whose gate line's guards read it, directly or through other lines). */
+/** The existence gates: the yes or no and amount inputs a gate line's guard reads directly, and for each the gated
+ * inputs it can open (those whose gate line's guards read it, directly or through other lines). An enumerated input (the
+ * filing status, a relationship) is not one: every return that reaches it answers it, its first value is not "none", and
+ * each other value needs answers of its own, so opened alone it refuses by construction. */
 export function existenceGates(data: CanonicalData): Map<string, Set<string>> {
   const lines = new Map([...data.forms, ...data.defs].flatMap((d) => d.lines.map((l) => [l.id, l] as const)));
   const memo = new Map<string, Set<string>>();
@@ -362,7 +384,7 @@ export function existenceGates(data: CanonicalData): Map<string, Set<string>> {
   };
   const gates = new Map<string, Set<string>>();
   const gated = gatesOf(data);
-  for (const g of gated) for (const r of g.guardRefs) if (lines.get(r)?.expr.op === "input") gates.set(r, new Set());
+  for (const g of gated) for (const r of g.guardRefs) if (lines.get(r)?.expr.op === "input" && !lines.get(r)!.type.startsWith("Enum(")) gates.set(r, new Set());
   for (const [input, opens] of gates) for (const g of gated) if (g.guardRefs.some((r) => deps(r).has(input))) opens.add(g.input);
   return gates;
 }
@@ -373,12 +395,24 @@ function minimalWalk(data: CanonicalData, config: InterviewData, profile: "full"
   return walk(data, config, minimalAnswers(data, config, profile, open), bankOrder(config), 800, leak);
 }
 
+/** The gated inputs whose gate opens on the closed answers, each with its reason (`opens_when_closed` in
+ * tools/interview_rules_baseline.json): an applicability gate, opened by a No (a question asked after a No to its
+ * parent) or by a fact every return has (an age), rather than an existence gate, whose closed answer, No, keeps it shut.
+ * The minimal returns answer such an input like any other question; every other gated input counts as closed unless
+ * the existence gate opened is one that can open it. In a year other than the file's, a declaration of an input the year
+ * does not declare is dropped (holdsOfYear). */
+export function opensWhenClosed(data: CanonicalData): Record<string, string> {
+  const file = JSON.parse(readFileSync(BASELINE, "utf8")) as { year?: number; opens_when_closed?: Record<string, string> };
+  return holdsOfYear(file.opens_when_closed ?? {}, file.year, (k) => declaresInput(data, k));
+}
+
 /** A minimal return's answers: `open`'s value for the opened existence gate, none for an input gated by a closed gate,
  * else the closed answer (MINIMAL_BASE's value where it has one). */
 export function minimalAnswers(data: CanonicalData, config: InterviewData, profile: "full" | "ny", open: { input: string; value: unknown } | null): Answers {
   const gates = existenceGates(data);
   const allowed = open ? gates.get(open.input) ?? new Set<string>() : new Set<string>();
-  const closed = new Set(gatesOf(data).map((g) => g.input).filter((i) => !allowed.has(i)));
+  const declared = opensWhenClosed(data);
+  const closed = new Set(gatesOf(data).map((g) => g.input).filter((i) => !allowed.has(i) && !(i in declared)));
   const base = MINIMAL_BASE[profile] ?? {};
   const answers: Answers = (key, current) => {
     const t = questionTemplate(key);
@@ -487,7 +521,8 @@ export function runTask({ data, configs }: Context, task: Task): TaskResult {
       if (st.status === "complete" && st.reachableInputs.length) leaks.push(st.reachableInputs);
     }
   }
-  return { kind: "errors", errors, leaks, reached: [...reached].sort() };
+  // An input reached out of bank order is no leak where the bank-order walk asked a box of its screen (sameScreen).
+  return { kind: "errors", errors, leaks, reached: [...reached].filter((k) => !w.events.some((e) => sameScreen(config, k, e.input))).sort() };
 }
 
 /** Threads that each load the data once and do tasks one at a time (interview-rules-worker.ts). */
@@ -587,8 +622,8 @@ export async function interviewRules(args: string[] = []): Promise<number> {
     const groups: { name: string; profile: "full" | "ny"; cases: Case[]; generated: boolean }[] = await timed("generate returns, and select the complete ones", async () => [
       { name: "full: Stage 5 fixtures", profile: "full", cases: scopeCases(fixtureCases("full", data), forms), generated: false },
       { name: "ny: New York fixtures", profile: "ny", cases: scopeCases(fixtureCases("ny", data), forms), generated: false },
-      { name: "full: generated returns", profile: "full", cases: scopeCases(await generatedCases("full", "generated.", sampleReturns(data, POOL, SEED)), forms), generated: true },
-      { name: "ny: generated returns", profile: "ny", cases: scopeCases(await generatedCases("ny", "ny.generated.", fc.sample(nyReturnArbitrary(data), { seed: SEED, numRuns: POOL })), forms), generated: true },
+      { name: "full: generated returns", profile: "full", cases: scopeCases(await generatedCases("full", "generated.", sampleReturns(data, POOL, SEED, "keyed")), forms), generated: true },
+      { name: "ny: generated returns", profile: "ny", cases: scopeCases(await generatedCases("ny", "ny.generated.", fc.sample(nyReturnArbitrary(data, "keyed"), { seed: SEED, numRuns: POOL })), forms), generated: true },
     ]);
     const walks: { group: string; profile: "full" | "ny"; c: Case; w: Walk }[] = [];
     const counts: string[] = [];
@@ -649,6 +684,9 @@ export async function interviewRules(args: string[] = []): Promise<number> {
       }
     });
     const minimal: string[] = [];
+    // The templates the minimal returns ask (every gate closed, or one existence gate opened), for the declarations of
+    // opens_when_closed.
+    const closedAsked = new Set<string>();
     await timed("minimal returns: every gate closed, and each existence gate opened alone", async () => {
       const gates = existenceGates(data);
       const profiles = ["full", "ny"] as const;
@@ -658,6 +696,7 @@ export async function interviewRules(args: string[] = []): Promise<number> {
         const r = closed[i]!;
         if (!minimalResult(`${profile}: every gate closed`, r)) continue;
         const asked = new Map((r as Extract<TaskResult, { kind: "walked" }>).w.events.map((e) => [e.input, e.value]));
+        for (const k of asked.keys()) closedAsked.add(questionTemplate(k));
         const unreached: string[] = [];
         for (const g of [...gates.keys()].filter((k) => touches(k, forms)).sort()) {
           if (!asked.has(g)) { unreached.push(g); continue; }
@@ -668,7 +707,11 @@ export async function interviewRules(args: string[] = []): Promise<number> {
         minimal.push(`${profile}: every gate closed asks ${asked.size} question(s); existence gates not reached there: ${unreached.join(", ") || "none"}`);
       }
       const opened = await mapPool(tasks, ({ profile, open }) => workers.run({ kind: "minimal", profile, open }), limit);
-      for (const [i, { profile, open }] of tasks.entries()) minimalResult(`${profile}: ${open.input} = ${JSON.stringify(open.value)} alone`, opened[i]!);
+      for (const [i, { profile, open }] of tasks.entries()) {
+        const r = opened[i]!;
+        if (r.kind === "walked") for (const e of r.w.events) closedAsked.add(questionTemplate(e.input));
+        minimalResult(`${profile}: ${open.input} = ${JSON.stringify(open.value)} alone`, r);
+      }
       minimal.push(`${tasks.length} return(s) with one existence gate opened`);
       // One entry per roster: the rosters the closed full return asks (the person roster aside: its other choice is
       // the couple, which the existence gates do not reach), each given one entry alone.
@@ -692,6 +735,12 @@ export async function interviewRules(args: string[] = []): Promise<number> {
       }
       minimal.push(`${rosters.length} return(s) with one entry in one roster (${rosters.join(", ")}), each answered in ${RANDOM_SEEDS} random orders`);
     });
+    // A declared gate must still be one the closed answers open: its input gated and asked by an all-closed return.
+    const gated = new Set(gatesOf(data).map((g) => g.input));
+    for (const [input] of Object.entries(opensWhenClosed(data)).sort()) {
+      if (!gated.has(input)) errors.push(`minimal: ${input} is declared under opens_when_closed in tools/interview_rules_baseline.json but is not a gated input; remove it`);
+      else if (forms === null && !closedAsked.has(input)) errors.push(`minimal: ${input} is declared under opens_when_closed in tools/interview_rules_baseline.json but no minimal return asks it; remove it`);
+    }
     return report(walks.length, traversals, [...selection, ...counts], minimal);
   } finally {
     await workers.close();
@@ -710,7 +759,10 @@ export async function interviewRules(args: string[] = []): Promise<number> {
   }
 
   function report(walkCount: number, traversals: number, counts: string[], minimal: string[]): number {
-    const held = JSON.parse(readFileSync(BASELINE, "utf8")) as Baseline;
+    const file = JSON.parse(readFileSync(BASELINE, "utf8")) as Baseline & { year?: number };
+    // In a year other than the file's, a hold of an input the year does not declare is not that year's (holdsOfYear).
+    const ofYear = (list: Record<string, string>) => holdsOfYear(list, file.year, (k) => declaresInput(data, k));
+    const held: Baseline = { early_completion: ofYear(file.early_completion), order_dependent_reach: ofYear(file.order_dependent_reach), walked_unused: ofYear(file.walked_unused) };
     const baseline = held.early_completion;
     // A scoped run sees only some of the walks: a held template it does not see is not judged gone.
     const found = (seenNow: Map<string, string>, list: Record<string, string>, problems: string[]) =>
@@ -725,6 +777,9 @@ export async function interviewRules(args: string[] = []): Promise<number> {
     for (const line of minimal) console.log(`  minimal returns: ${line}`);
     console.log(`  early completion: ${seen.size} input template(s) left reachable at completion, ${Object.keys(baseline).length} held by the baseline`);
     console.log(`  reach: ${classed} complete returns classed; ${withheld} leftover answer(s) withheld from their random traversals; ${outOfOrder.size} template(s) reached only out of bank order (${Object.keys(held.order_dependent_reach).length} held); ${askedUnread.size} asked and unread (${Object.keys(held.walked_unused).length} held)`);
+    for (const [what, seenNow, list] of [["early completion", seen, baseline], ["reached only out of bank order", outOfOrder, held.order_dependent_reach]] as const) {
+      for (const [t, where] of [...seenNow].sort()) if (t in list) console.log(`  held, ${what}: ${t}: first ${where}`);
+    }
     console.log(`  pruning opportunities (asked in bank order, unread by the complete return):`);
     for (const [t, x] of [...askedUnread].sort()) console.log(`    ${t}: ${x.cases} return(s), first ${x.where}`);
     if (args.includes("--write-pruning")) writePruning();
@@ -878,6 +933,30 @@ function selfTest(): number {
     const order = shuffled(events, seed).map((e) => e.input);
     assert.deepEqual(shuffled([...events, { input: "planted.added", value: true }], seed).map((e) => e.input).filter((k) => k !== "planted.added"), order, `seed ${seed}: an added answer reorders the shuffled replay`);
   }
+  // The generated returns do not move with the input set (keyed draws): with a root input added, federal or New York,
+  // each return differs from the same seed's return without it in that input's answer alone. The stream draws the
+  // shared corpora use do move (the control: the check has power).
+  for (const [what, doc, type] of [["federal", "s1", "Bool"], ["New York", "ny_it201", "NonNegDollars"]] as const) {
+    const added = structuredClone(data);
+    const host = added.forms.find((f) => f.id === doc)!;
+    host.lines.push({ id: `${doc}.planted_input`, printed: "(planted)", label: "planted input", type, expr: { op: "input" } as Expr, cite: host.lines[0]!.cite });
+    const draw = (d: CanonicalData, draws: Draws) => doc === "s1" ? sampleReturns(d, 30, SEED, draws) : fc.sample(nyReturnArbitrary(d, draws), { seed: SEED, numRuns: 30 });
+    const moved = (draws: Draws) => {
+      const [before, after] = [draw(data, draws), draw(added, draws)];
+      return before.filter((b, i) => { const a = { ...after[i]! }; delete a[`${doc}.planted_input`]; return JSON.stringify(Object.entries(a).sort()) !== JSON.stringify(Object.entries(b).sort()); }).length;
+    };
+    assert.equal(moved("keyed"), 0, `${what}: an added input moves no other answer of a keyed generated return`);
+    assert.ok(moved("stream") > 0, `${what}: the control: an added input moves the stream draws`);
+  }
+  // Two boxes of one tick-box screen are asked together: one reached before the other hides it is no leak; the same
+  // group for another entry, or a question of no group, is not a screen-mate.
+  const grouped = configs["full"]!.questions.filter((q) => q.group && q.input.startsWith("dependent."));
+  const [m1, m2] = grouped.filter((q) => q.group === grouped[0]!.group);
+  assert.ok(m1 && m2, "a dependent's tick-box group with two members");
+  const at = (q: { input: string }, e: string) => q.input.replace("dependent.", `dependent[${e}].`);
+  assert.ok(sameScreen(configs["full"]!, at(m1!, "a"), at(m2!, "a")), "two boxes of one screen");
+  assert.ok(!sameScreen(configs["full"]!, at(m1!, "a"), at(m2!, "b")), "the same group for another entry");
+  assert.ok(!sameScreen(configs["full"]!, at(m1!, "a"), "f1040.status"), "a question of no group");
   assert.deepEqual(leakProblems(new Map([["p.a", "case 1"]]), { "p.a": "held" }), []);
   assert.match(leakProblems(new Map([["p.a", "case 1"], ["p.b", "case 2"]]), { "p.a": "held" }).join("\n"), /case 2: reported complete while p\.b is reachable/);
   assert.match(leakProblems(new Map(), { "p.a": "held" }).join("\n"), /p\.a no longer leaks/);
@@ -912,7 +991,7 @@ function selfTest(): number {
   assert.equal(r.classes!.outOfOrder[pair.leaked], pair.decider);
   const withheld = runTask({ data: leaky, configs: context.configs }, { kind: "random", profile: "full", group: "self-test", c, w: r.w, seed: SEED });
   assert.ok(withheld.kind === "errors" && !withheld.errors.length, "the random traversal still agrees on the values");
-  console.log(`interview-rules self-test: passed (profile initial, roster choices, value labels and their entry hint, replay, early-completion baseline; what a choice records: ${limits.length} limits each flagged, a gated input, a nested roster, the answer event, a changed choice, replayed records against the bank, a log of the earlier questions, a return the interview cannot produce; seeded orders unmoved by an added or removed question; minimal returns, ${gate.input} ungated and its gate inverted; a leak of leftover ${pair.leaked} behind ${pair.decider})`);
+  console.log(`interview-rules self-test: passed (profile initial, roster choices, value labels and their entry hint, replay, early-completion baseline; what a choice records: ${limits.length} limits each flagged, a gated input, a nested roster, the answer event, a changed choice, replayed records against the bank, a log of the earlier questions, a return the interview cannot produce; seeded orders unmoved by an added or removed question; generated returns unmoved by an added input, federal and New York (keyed draws), with the stream draws moved as the control; boxes of one tick-box screen; minimal returns, ${gate.input} ungated and its gate inverted; a leak of leftover ${pair.leaked} behind ${pair.decider})`);
   return 0;
 }
 

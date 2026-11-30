@@ -4508,6 +4508,7 @@ form:
     printed: (helper)
     label: Did you and your spouse own and live apart in separate main homes?
     type: Bool
+    gated_by: f5695.separate_homes_joint
     expr:
       op: input
       source: Did you and your spouse both own and live apart in separate main homes in 2025?

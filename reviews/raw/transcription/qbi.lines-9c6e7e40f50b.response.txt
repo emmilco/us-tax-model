@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - id: qbi.eligible
+    printed: "(helper)"
+    label: "Qualified REIT dividends (section 199A dividends, Form 1099-DIV box 5) from shares held for more than 45 days and not obligated to someone else, that enter Form 8995 line 6"
+    type: NonNegDollars
+    expr: {op: copy, from: qbi.dividends}
+    note: "Open: the supplied IRS pages do not say what 'eligible' means for this interface. Chosen reading: it is the qualified REIT dividends that enter Form 8995 line 6. The i8995 text defines these as box 5 dividends from a REIT held for more than 45 days, where the payment is not obligated to someone else. The qbi.dividends input already leaves out the shares held 45 days or less and the obligated part, so this line copies it. Qualified PTP income is not in the closed input interface, so it is not included. The prior-year REIT/PTP loss carryforward (line 7, screened by qbi.reit_loss) belongs to the line 8 combination, not to this amount, so it is not netted or refused here."
+```

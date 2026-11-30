@@ -1870,18 +1870,19 @@
    "printed": "59",
    "project_expr_sha256": "2c5961622050a268ad3d453ff17e0e6f2ed0951e1c5d01964343c37dc772997a",
    "second_expr_sha256": "3914b05361f162bca3a72cab061717f87e109846dd12414e81aad8a8d8e22e16",
-   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (reviews/raw/transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935).",
-   "context": "a0774ac26961b9f55121f95be04bc40565aa5e0cbc8801511d8cc6b517bf02d0",
-   "date": "2026-11-22",
-   "run": "220f00a6d3f98538b49563318d7ed5e16f1271e7d6989bac56b5643bd298e856",
-   "subject_key": "d3ad62d2166b40d19ae4c38d017ce106d39fc7fae0ac0e3b34cec7bfad1b93d1",
+   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (reviews/raw/transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935). This round reruns the line because lane iorder marked the gated inputs (ny_it201.ask.item_c, ny_it201.ask.use_tax_exact) gated_by their existing gate lines; no expression or value changed. The earlier reading stands; project retained.",
+   "context": "7ba6ea0fe0dddffc9fbd91943bef18f2a9d5e6359096db67655e1d11c84821cf",
+   "date": "2026-11-30",
+   "run": "625c0982b3618d5055b4a1094c3eba710ccd45c7b3ca0013af4c029423882d48",
+   "subject_key": "327db13eed77244b488601563be9476957e1162c1c06043d6d2363ee02b92fec",
    "triage": {
     "verdict": "differs",
     "kinds": [
      "project-unknown"
     ],
     "witnesses": [
-     "partial:generated 20261026/16-ny_it201.ask.bought_untaxed@ny_it201"
+     "partial:generated 20261026/46-ny_it201.ask.bought_untaxed@ny_it201",
+     "partial:generated 20261026/94-ny_it201.ask.bought_untaxed@ny_it201"
     ],
     "policy": "executable-triage-v2"
    }
@@ -2279,11 +2280,11 @@
    "printed": "C",
    "project_expr_sha256": "f5903e57bb11561e03060f01e96722ebfa8eefe96e93a647ff604e415f04a943",
    "second_expr_sha256": "2ddb9664a78aba095aec7f638603f4b2a941de1e2b46c3e1fa544faddc141dab",
-   "ruling": "Ruling: representation; the reply always asks New York's item C question; the project takes a federal Yes to sa.dependent and asks the New York question only after a federal No (ny_it201.item_c_if_not_federal). A federal Yes ('Can someone claim you or your spouse as a dependent', which excludes a claimant who need not file) implies New York's broader Yes ('If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box', IT-201-I p. 5, Item C; 'even if the other taxpayer did not claim you'), so the two agree whenever the filer answers consistently. Triage b7f692226401: 2,845/2,883 agree; 6 value differences, all on refused returns, and 32 candidate-unknown, every one because the interview does not ask ny_it201.ask.item_c after a federal Yes. Owner decision B8; amb.ny.2025.item_c.",
-   "context": "0eface9c6853719025e37ee02a6c0d87730e09d263527c027fbde4eb85ae8b6b",
-   "date": "2026-11-15",
-   "run": "9bd9843fe6a1c9fb1320a14ec8521c3ea808fe575d12c3c64b9c6f4ed1d63191",
-   "subject_key": "005285859cf78af7d2cc72a95902df516e0fbbe2eab3193d6f0bfdc068be273c",
+   "ruling": "Ruling: representation; the reply always asks New York's item C question; the project takes a federal Yes to sa.dependent and asks the New York question only after a federal No (ny_it201.item_c_if_not_federal). A federal Yes ('Can someone claim you or your spouse as a dependent', which excludes a claimant who need not file) implies New York's broader Yes ('If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box', IT-201-I p. 5, Item C; 'even if the other taxpayer did not claim you'), so the two agree whenever the filer answers consistently. Triage b7f692226401: 2,845/2,883 agree; 6 value differences, all on refused returns, and 32 candidate-unknown, every one because the interview does not ask ny_it201.ask.item_c after a federal Yes. Owner decision B8; amb.ny.2025.item_c. This round reruns the line because lane iorder marked the gated inputs (ny_it201.ask.item_c, ny_it201.ask.use_tax_exact) gated_by their existing gate lines; no expression or value changed. The earlier reading stands; project retained.",
+   "context": "7ba6ea0fe0dddffc9fbd91943bef18f2a9d5e6359096db67655e1d11c84821cf",
+   "date": "2026-11-30",
+   "run": "625c0982b3618d5055b4a1094c3eba710ccd45c7b3ca0013af4c029423882d48",
+   "subject_key": "8bb97e0f2f76a524080265d63e9dafdc267e8ce6914213a0c28898de45f713d9",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -2294,15 +2295,15 @@
      "fixture:classm.f8889.1.deepseek@ny_it201",
      "fixture:classm.f4952.3.deepseek@ny_it201",
      "fixture:classm.clcw.3.deepseek@ny_it201",
-     "fixture:classm.sa.5.deepseek@ny_it201",
      "fixture:classm.tipjob.1@ny_it201",
      "fixture:classm.clcw.3@ny_it201",
-     "generated:20261026.119@ny_it201",
-     "generated:20261026.121@ny_it201",
-     "generated:20261026.362@ny_it201",
-     "generated:20261026.419@ny_it201",
-     "generated:20261026.441@ny_it201",
-     "generated:20261026.499@ny_it201"
+     "fixture:stage8.single.filer_is_dependent@ny_it201",
+     "generated:20261026.36@ny_it201",
+     "generated:20261026.116@ny_it201",
+     "generated:20261026.120@ny_it201",
+     "generated:20261026.152@ny_it201",
+     "generated:20261026.213@ny_it201",
+     "generated:20261026.234@ny_it201"
     ],
     "policy": "executable-triage-v2"
    }

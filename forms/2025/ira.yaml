@@ -1087,6 +1087,7 @@ form:
     label: Is any Schedule C income on this return from a business in which your (or your spouse's) personal services are
       not a material income-producing factor (for example, income mainly from investments or from property)?
     type: Bool
+    gated_by: ira.se_capital_if_sc
     expr:
       op: input
       source: Is any Schedule C income on this return from a business in which your (or your spouse's) personal services are
@@ -1100,20 +1101,42 @@ form:
     label: Traditional IRA contributions with Schedule C income not from personal services (screen)
     type: Bool
     expr:
-      op: test
-      all:
-      - op: test
-        eq:
-        - ira.any_trad
-        - const: true
-      - op: test
-        eq:
-        - s1.has_sc
-        - const: true
-      - op: test
-        eq:
-        - ira.se_capital
-        - const: true
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - ira.any_trad
+          - const: true
+        then: ira.se_capital_if_sc
+      - guard:
+          op: test
+          eq:
+          - ira.any_trad
+          - const: false
+        then: ira.no
+    cite:
+      doc: p590a
+      locator: 'pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor"'
+  - id: ira.se_capital_if_sc
+    printed: (helper)
+    label: Schedule C income not from personal services (asked only when the return has Schedule C income; otherwise no)
+    type: Bool
+    expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - s1.has_sc
+          - const: true
+        then: ira.se_capital
+      - guard:
+          op: test
+          eq:
+          - s1.has_sc
+          - const: false
+        then: ira.no
     cite:
       doc: p590a
       locator: 'pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor"'

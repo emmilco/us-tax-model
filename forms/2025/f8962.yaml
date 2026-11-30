@@ -106,6 +106,7 @@ form:
     printed: (gate)
     label: Married during 2025 with coverage before the first full month of marriage
     type: Bool
+    gated_by: f8962.marriage
     expr:
       op: input
       source: Did you and your spouse marry during 2025, and was anyone in your tax family enrolled in a Marketplace plan

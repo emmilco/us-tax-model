@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "146",
   "agree / disagree / missing": "57 / 89 / 0",
-  "line-scoped reviews": "17 (latest 2026-11-30); see Line-scoped reviews"
+  "line-scoped reviews": "18 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -794,10 +794,10 @@
   },
   {
    "key": "person.x_other",
-   "record": "72b452b6b597b5b03225a4c0ceef2b1ab4d5086cd3d5db7e9d2385bb946a51d6",
+   "record": "be714a4bf236685fa0876fc91e8b1d620b2367af67ec662fb277b455dd220e15",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; f5329 p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\". The candidate reads x_ira_prior_excess directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5234 of 5785 comparisons agree, 5234 of 5785 in scope; completed {\"candidate-unknown\": 319}. Project stands.",
-   "subject_key": "d1e81e9bf3ff91bb23c2a9b9bd971160029455b207765a0811ac37e57d738e53"
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-17 (\"representation; f5329 p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\". The candidate reads x_ira_prior_excess directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5234 of 5785 comparisons agree, 5234 of 5785 in scope; completed {\"candidate-unknown\": 319}. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "subject_key": "59193f8a0fba9702c59c985835b61cbb9cd3625d8932c600163ff50426ce23f6"
   },
   {
    "key": "person.x_hsa_excess",
@@ -1094,7 +1094,7 @@
   "person.x_limited_sum": "0ab13c538ec974c5a181e1b586ae05ddb820749c715d7139609bbdf6380ca781",
   "person.x_other_exc": "a00e0b1a59db195d537856872dff65750b8bec6c479f8c07c3f88686e7c7e70e",
   "person.x_limit_binds": "32b512bbb91c6d6806cc97de514fa5119518d6a53fb74dd95fa2427512e4a719",
-  "person.x_other": "bb18d4862b51aabd53700c109f61461afcfa3d37723b2746f5ae2b7da66a8e30",
+  "person.x_other": "50860c1cc1c6703a6e0f7ecaf892cb1025093f03dafc47d7e0b6e0780cb338c7",
   "person.x_hsa_excess": "fdd45bb5717bf952ebab45851dc751e9befd367d231b938a051c02655fc1ab10",
   "person.senior_work_ssn": "37e3493dc87a0d48343beccdd7c7b73b9901a6f1e9708e87b0e29bc1fc80c1c2",
   "person.spouse_senior_work_ssn": "22fb44ecb4c4fde1e217fff59acd0a8534262d413b170692fc855439681ac508",

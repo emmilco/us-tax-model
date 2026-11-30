@@ -5,8 +5,8 @@
  "base": "784b037447a91b97a42faacd8b81f162f040fd1dccbc031e678411e7c8ee6a3e",
  "head_rows": {
   "lines judged": "25",
-  "match / mismatch / unclear / missing": "22 / 2 / 1 / 0",
-  "line-scoped reviews": "4 (latest 2026-11-24); see Line-scoped reviews"
+  "match / mismatch / unclear / missing": "23 / 1 / 1 / 0",
+  "line-scoped reviews": "5 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -84,10 +84,9 @@
   },
   {
    "key": "9",
-   "record": "784b037447a91b97a42faacd8b81f162f040fd1dccbc031e678411e7c8ee6a3e",
-   "status": "MISMATCH",
-   "ruling": "Ruling: owner ruling (register entry amb.2025.ira_se_floor); project retained. person.ira_se, now shown in the glossary, is each person's Schedule C profit or loss less that person's Schedule 1 lines 15 and 16 deductions, floored at zero per person (i1040gi p. 98, line 9, \"Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-\"); whether one spouse's loss nets against the other's earnings is the ambiguity the owner settled. Partnership earned income is refused before this line by the Schedule SE screen (person.se_screened, 'partnership and other self-employment income'), so only Schedule C earnings reach it.",
-   "subject_key": "7c6dc8968d2e0243cbc0097ddeed9accfc68be28c57d2167fb755d9b1c7c1de5"
+   "record": "6d369f931be13bf07febbc4e109c66c7fb94de54840db0d9a2ca40b86814a881",
+   "status": "MATCH",
+   "subject_key": "10556b7fd4d7ec0516262cba7cda946389a7e5e680d1ee8cac6b1f3595bf11f5"
   },
   {
    "key": "10",
@@ -176,7 +175,7 @@
   "7a": "5ef4420feeae35636a75d3df7713ff900926f8c0fb77cb7884fbe4ae49f4566b",
   "7b": "ffd23f6844274e80b0d17c6909490896ea198db88d82a2ee074c22f886b836b2",
   "8": "a61d15832d90b9633f4f83bd678e1754efd0a12a324689816529b720c183f043",
-  "9": "e0c88b07f9e834cac611e12d20a888d42803b075c71f81601be2737a1b1696e1",
+  "9": "b42816e2a606b426887a985f4eed2b41e777717a60324b3bab35628ce88dbbaa",
   "10": "389eb8677077d1181e6d5dbf147db3f10d3673ac53d23f00268f82729105ab42",
   "(screen) (ira.special)": "201538afb273929ab974776e52fc2e0e9382cff88ad2cc666dcefab249f37792",
   "(screen) (ira.deferred_comp)": "d3065a818a8986b0371d5cdb43fd4d96b557dd18b443c195ea3ee4f0e11db495",

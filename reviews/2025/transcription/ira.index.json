@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "36",
   "agree / disagree / missing": "9 / 27 / 0",
-  "line-scoped reviews": "6 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "7 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -199,10 +199,10 @@
   },
   {
    "key": "9",
-   "record": "b4ed89150e8053bc9ff2c0c87a1cc09929ea3c2fb2956158a134a212cf29fe46",
+   "record": "dd36dda19b65c5a874b873acb46c00f6f74008e1f64f401557b7ff7164a2c392",
    "status": "DISAGREE",
-   "ruling": "Ruling: ambiguity; p590a p. 7: \"Self-employment loss. If you have a net loss from self-employment, don’t subtract the loss from your salaries or wages when figuring your total compensation.\" The project floors each spouse's self-employment earned income at zero before adding (amb.2025.ira_se_floor, owner decision); the candidate floors the combined total, the other recorded reading. Triage executable-triage-v1 (triage/ira.json; 1,083 fixtures, 500 generated returns seed 20261026, 57 partial records): 671 of 1640 comparisons agree; 921 candidate-unknown, 46 project-refuses, 2 value. The 2 value records are joint returns where one spouse has a Schedule C loss (generated 293: $157,316.78 against $109,209.37; generated 491), both refused for other gates. Of the 921 candidate-unknown records, 792 are returns without a Schedule C where the candidate's unconditional ira.se_capital screen asks a question whose answer is necessarily No (representation), and 129 have a Schedule C but no traditional contributions, where the source needs no such answer (model error in the candidate's screen). The 46 project-refuses records are Schedule C returns refused by cited Schedule C and plan screens (person.sc[].screened, s179.multi, person.plan_screened), scope. Project stands.",
-   "subject_key": "96c58efa95b4389b05ff5b5da1a04020bc099f330b85628c6f5827858209c4cc"
+   "ruling": "Ruling: ambiguity; as ruled on this line on an earlier round (\"ambiguity; p590a p. 7: \"Self-employment loss. If you have a net loss from self-employment, don’t subtract the loss from your salaries or wages when figuring your total compensation.\" The project floors each spouse's self-employment earned income at zero before adding (amb.2025.ira_se_floor, owner decision); the candidate floors the combined total, the other recorded reading. Triage executable-triage-v1 (triage/ira.json; 1,083 fixtures, 500 generated returns seed 20261026, 57 partial records): 671 of 1640 comparisons agree; 921 candidate-unknown, 46 project-refuses, 2 value. The 2 value records are joint returns where one spouse has a Schedule C loss (generated 293: $157,316.78 against $109,209.37; generated 491), both refused for other gates. Of the 921 candidate-unknown records, 792 are returns without a Schedule C where the candidate's unconditional ira.se_capital screen asks a questio...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2746 of 3410 agree; {\"candidate-refuses\": 1, \"candidate-unknown\": 641, \"project-refuses\": 13, \"project-unknown\": 9}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "subject_key": "b8c70334b454f4c429bf37fa1ba73008820ae0a8d6a50e58d23a4798c36ad4de"
   },
   {
    "key": "10",
@@ -282,7 +282,7 @@
   "7a": "91c5dba4d0d8f4c5f8fe4c956633c4388eb0ee3087a5450b792f59da64367c12",
   "7b": "009b873ffbba562008d783dd1dbe365542d24f1a185698fe385c1bd2b767348b",
   "8": "e7f0db9c4f9efaa031b7de88584c5dc93d0471a4e0acfce052a5e71821615202",
-  "9": "0b806f1a31e147b2cbc269826fa9e900506495312ab407c0c8f74f3f2de8fda2",
+  "9": "8e620c0ee2b2ea75b208131d12e889d8e11378b85acb6c3c25783711080f4cac",
   "10": "bca4d9e6e7600ac219f8466c342382500fa2e0de9bac73aa2670bcec80f6fe6a",
   "(screen) (ira.special)": "4448ac88ffd76dad53e748b718f5ba4f500e0185235438eae9f5304804efe1d8",
   "(screen) (ira.reservist_repaid)": "85cb353f7249ab5a63609d8ae60312a95768ab8665285db978193a21f2b1b895",
@@ -313,6 +313,7 @@
   "6a": "b641014970eedb986c22ec18b6aa4387f21887beb9a951ed265b0bd257373ad3",
   "6b": "b641014970eedb986c22ec18b6aa4387f21887beb9a951ed265b0bd257373ad3",
   "8": "615e39f13f698c529e66c0150bffdde80a75d3e69a1673fc7ab9859cb1a85a47",
+  "9": "04f6b55543bd5b5d13c9581ce72814ca2f173f9cd702d9ef987058694a2a0b16",
   "(screen) (ira.special)": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "(screen) (ira.reservist_repaid)": "6b5702b76bc91accc9aa3962b054dcf78023d020244c72c564eba6e05003f96e"
  }

@@ -382,7 +382,7 @@ and their recorded disagreements provide the broader verification."*
 Around the stack sit tests of whether the tests are any good.
 
 - **Mutation testing.** The data is mutated one atom at a time (swap `smaller_of` for `larger_of`, drop
-  a floor, change an operand) to see whether the suite notices. <!-- figures:readme-mutation -->Of 10,569 federal mutants, 472 survive: 464 with a written argument that the mutant computes the same thing as the original, and 8 explained by an open defect; of New York's 976, 54 survive, each with a written argument that the mutant computes the same thing as the original.<!-- /figures:readme-mutation -->
+  a floor, change an operand) to see whether the suite notices. <!-- figures:readme-mutation -->Of 10,660 federal mutants, 464 survive: 456 with a written argument that the mutant computes the same thing as the original, and 8 explained by an open defect; of New York's 976, 54 survive, each with a written argument that the mutant computes the same thing as the original.<!-- /figures:readme-mutation -->
 - **Properties.** <!-- figures:readme-properties -->9 stated invariants hold over 400 generated returns<!-- /figures:readme-properties -->, among them that tax is never
   negative, never above the top rate (plus one Tax Table band) and never falls as wages rise, and that a
   refusal never turns into a number.

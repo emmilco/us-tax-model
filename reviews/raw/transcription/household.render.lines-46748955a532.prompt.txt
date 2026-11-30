@@ -1,0 +1,405 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: household
+Title: Household facts for dependents and head of household
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- marriage_possible helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" (Bool): Choose — [f1040 line Filing Status = 'single' → helper "Married at some time (asked only when the filing status is single or head of household; otherwise no)"] [f1040 line Filing Status = 'mfj' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"] [f1040 line Filing Status = 'mfs' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"] [f1040 line Filing Status = 'hoh' → helper "Married at some time (asked only when the filing status is single or head of household; otherwise no)"] [f1040 line Filing Status = 'qss' → helper "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)"]
+- ever_married_if_unmarried_status helper "Married at some time (asked only when the filing status is single or head of household; otherwise no)" (Bool): Choose — [f1040 line Filing Status = 'single' → helper "Have you ever been married?"] [f1040 line Filing Status = 'hoh' → helper "Have you ever been married?"] [f1040 line Filing Status = 'mfj' → helper "Year parameter household.no (false)"] [f1040 line Filing Status = 'mfs' → helper "Year parameter household.no (false)"] [f1040 line Filing Status = 'qss' → helper "Year parameter household.no (false)"]
+- married helper "Married at the end of 2025 (false for a person filing as single or head of household who has never been married)" (Bool): Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Were you married at the end of 2025?"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+- ask_spouse_cp_domicile helper "A marriage is possible and the filing status is not qualifying surviving spouse" (Bool): helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true and f1040 line Filing Status ≠ 'qss'
+- spouse_died_this_year_if_ever_married helper "Your spouse died in 2025, asked only where a marriage is possible (false for a person never married)" (Bool): Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Did your spouse die in 2025?"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+- cp_married_if_ever_married helper "Married for part of 2025 while living in a community property state, asked only where a marriage is possible (false for a person never married)" (Bool): Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Married at any time in 2025 while living in, or having your permanent home in, a community property state, though not married at the end of 2025"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+- cp_not_joint helper "Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)" (Bool): Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- household.status_states_marriage "The filing status is one only a person who is or was married takes (married filing jointly, married filing separately or qualifying surviving spouse)" (Bool): (f1040 line Filing Status = 'mfj' or f1040 line Filing Status = 'mfs' or f1040 line Filing Status = 'qss')
+- household.ever_married "Have you ever been married?" (Bool): Input — Have you ever been married? (Asked when your filing status is single or head of household. A common law marriage recognized in the state where you now live or where it began is a marriage; a registered domestic partnership, civil union or similar relationship not denominated as a marriage is not.)
+- household.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- household.married_dec31 "Were you married at the end of 2025?" (Bool): Input — Were you married at the end of 2025 (including married but considered unmarried for head of household status)?
+
+    Use the marriage recognized under the law of the state or territory where it was entered into; a marriage entered into under foreign or American Indian tribal law counts if at least one U.S. state or territory would recognize it as a marriage.
+
+    Include a common law marriage recognized in the state where you now live or where it began.
+
+    Living apart does not end a marriage; an interlocutory (not final) divorce decree still means married.
+
+    Answer No if, by December 31, you were divorced under a final decree, legally separated under a decree of divorce or separate maintenance, or had a court decree of annulment holding that no valid marriage ever existed.
+
+    A registered domestic partnership, civil union or similar relationship not denominated as a marriage is not a marriage for federal tax purposes.
+
+    This question asks whether you were married at year end; the separate filing-status rules for a spouse who died during 2025 are addressed separately.
+
+    When choosing your filing status, also note: if you divorced solely to file as unmarried, intending at the time to remarry each other in the next tax year, and actually do so, you must file as married in both years.
+- household.spouse_died_this_year "Did your spouse die in 2025?" (Bool): Input — Did your spouse die in 2025? (Asked when your filing status is single or head of household, when filing jointly although not married at the end of 2025, and on a joint return with child or dependent care expenses, Form 2441.)
+- household.cp_married "Married at any time in 2025 while living in, or having your permanent home in, a community property state, though not married at the end of 2025" (Bool): Input — Were you married at any time during 2025, before a divorce or legal separation, while you lived in, or had your permanent home (domicile) in, a community property state (Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington or Wisconsin)? (Asked when you lived in, or had your permanent home in, a community property state in 2025, are not filing jointly and were not married at the end of 2025.)
+- household.cp_not_joint_state "Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there" (Bool): Choose — [helper "Did you live in, or have your permanent home (domicile) in, a community property state at any time in 2025?" = true → helper "Not filing jointly and lived in a community property state: not married at the end of 2025, and married for part of 2025 while living there"] [helper "Did you live in, or have your permanent home (domicile) in, a community property state at any time in 2025?" = false → helper "Year parameter household.no (false)"]
+
+Lines of other forms named above, with the IRS wording of each:
+- f1040 line Filing Status: "Single. Married filing jointly (even if only one had income). Married filing separately. Head of household (HOH). Qualifying surviving spouse (QSS)."
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 13 of 126, in reading order =====
+ment authorization. An ITIN won’t be issued to you once you have been issued an SSN. If you received your SSN after previously using an ITIN, stop using your ITIN. Use your SSN instead.
+IRS Individual Taxpayer Identification Numbers (ITINs) for Aliens
+If you are a nonresident or resident alien and you don’t have and aren’t eligible to get an SSN, you must apply for an ITIN. It takes about 7 weeks to get an ITIN.
+If you already have an ITIN, enter it wherever your SSN is requested on your tax return.
+Some ITINs must be renewed. If you haven’t used your ITIN on a federal tax return at least once for tax year 2022, 2023, or 2024, it has expired and must be renewed if you need to file a federal tax return. You don’t need to renew your ITIN if you don’t need to file a federal tax return. You can find more information at IRS.gov/ITIN.
+An ITIN is for tax use only. It doesn’t entitle you to social security benefits or change your employment or immigration status under U.S. law.
+For more information on ITINs, including application, expiration, and renewal, see Form W-7 and its instructions.
+If you receive an SSN after previously using an ITIN, stop using your ITIN. Use your SSN instead. Visit a local IRS office or write a letter to the IRS explaining that you now have an SSN and want all your tax records combined under your SSN. Details about what to include with the letter and where to mail it are at IRS.gov/ITIN.
+Nonresident Alien Spouse
+If your spouse is a nonresident alien, your spouse must have either an SSN or an ITIN if: • You file a joint return, or • Your spouse is filing a separate return.
+2025 Residency
+If your main home, and your spouse’s if filing a joint return, was in the United States for more than half of 2025, check the box. Answering this question will help the IRS determine your eligibility
+for certain tax benefits, including the earned income credit.
+Presidential Election Campaign Fund
+This fund helps pay for Presidential election campaigns. The fund reduces candidates’ dependence on large contributions from individuals and groups and places candidates on an equal financial footing in the general election. The fund also helps pay for pediatric medical research. If you want $3 to go to this fund, check the box. If you are filing a joint return, your spouse can also have $3 go to the fund. If you check a box, your tax or refund won’t change.
+Filing Status
+Check only the filing status that applies to you. The ones that will usually give you the lowest tax are listed last. • Married filing separately. • Single. • Head of household. • Married filing jointly. • Qualifying surviving spouse. For information about marital status, see Pub. 501.
+More than one filing status can
+apply to you. You can choose
+TIP
+the one for which you qualify that will give you the lowest tax.
+Single
+You can check the “Single” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if any of the following was true on December 31, 2025. • You were never married. • You were legally separated according to your state law under a decree of divorce or separate maintenance. But if, at the end of 2025, your divorce wasn’t final (an interlocutory decree), you are considered married and can’t check the box. • You were widowed before January 1, 2025, and didn’t remarry before the end of 2025. But if you have a child, you may be able to use the qualifying surviving spouse filing status. See the instructions for Qualifying Surviving Spouse, later.
+Married Filing Jointly
+You can check the “Married filing jointly” box in the Filing Status section on page 1 of Form 1040 or 1040-SR if any of the following apply. • You were married at the end of 2025, even if you didn’t live with your spouse at the end of 2025. • Your spouse died in 2025 and you didn’t remarry in 2025. • You were married at the end of 2025 and your spouse died in 2026 before filing a 2025 return.
+A married couple filing jointly report their combined income and deduct their combined allowable expenses on one return. They can file a joint return even if only one had income or if they didn’t live together all year. However, both persons must sign the return. Once you file a joint return, you can’t choose to file separate returns for that year after the due date of the return. Joint and several tax liability. If you file a joint return, both you and your spouse are generally responsible for the tax and interest or penalties due on the return. This means that if one spouse doesn’t pay the tax due, the other may have to. Or, if one spouse doesn’t report the correct tax, both spouses may be responsible for any additional taxes assessed by the IRS. You may want to file separately if: • You believe your spouse isn’t reporting all of their income, or • You don’t want to be responsible for any taxes due if your spouse doesn’t have enough tax withheld or doesn’t pay enough estimated tax. See the instructions for Married Filing Separately. Also see Innocent Spouse Relief under General Information, later.
+Nonresident aliens and dual-status aliens. Generally, a married couple can’t file a joint return if either spouse is a nonresident alien at any time during the year. However, you and your spouse can choose to be treated as U.S. residents for the entire year and file a joint return if one spouse was a nonresident alien at the end of the tax year (the nonresident spouse) and the other was a U.S. citizen or resident at the end of the tax year. This choice remains in effect in subsequent years until terminated. You and your spouse can also choose to file as
+13
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 39 of 126, in reading order =====
+Line 19
+Child Tax Credit and Credit for Other Dependents
+To claim the child tax credit, you must have a valid SSN, which means it must be valid for employment and issued before the due date of your return (including extensions). If you are filing a joint return, only one spouse is required to have a valid SSN to be eligible for the CTC and ACTC. The other spouse must have either an SSN or ITIN, and it must have been issued on or before the due date of the return. To claim the credit for other dependents, you, and your spouse if married filing a joint return, must have either an SSN or ITIN issued on or before the due date of your 2025 return (including extensions).
+!
+CAUTION
+See Schedule 8812 and its instructions for information on figuring and claiming any child tax credit and credit for other dependents that you may qualify to claim. Form 8862, who must file. You must file Form 8862 to claim the child tax credit or credit for other dependents if your child tax credit (refundable or nonrefundable depending on the tax year), additional child tax credit, or credit for other dependents for a year after 2015 was denied or reduced for any reason other than a math or clerical error. Attach a completed Form 8862 to your 2025 return to claim the credit for 2025. Don’t file Form 8862 if you filed Form 8862 for 2024, and the child tax credit, additional child tax credit, or credit for other dependents was allowed for that year. See Form 8862 and its instructions for details.
+If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is determined that your error is due to reckless or intentional disregard of the rules for these credits, you won’t be allowed to take either credit or the additional child tax credit for 2 years even if you’re otherwise eligible to do so. If you claim the child tax credit or credit for other dependents even though you aren’t eligible and it is later determined that you fraudulently claimed ei-
+!
+CAUTION
+ther credit, you won’t be allowed to take either credit or the additional child tax credit for 10 years. You may also have to pay penalties.
+If your qualifying child didn’t have an SSN valid for employment issued before the due date of your 2025 return (including extensions), you can’t claim the child tax credit for that child on your original or amended return. However, you may be able to claim the credit for other dependents for that child.
+!
+CAUTION
+Payments
+Line 25 Federal Income Tax Withheld
+Line 25a—Form(s) W-2
+Add the amounts shown as federal income tax withheld on your Form(s) W-2. Enter the total on line 25a. The amount withheld should be shown in box 2 of Form W-2. Attach your Form(s) W-2 to your return.
+Line 25b—Form(s) 1099
+Include on line 25b any federal income tax withheld on your Form(s) 1099-R. The amount withheld should be shown in box 4. Attach your Form(s) 1099-R to the front of your return if federal income tax was withheld.
+If you received a 2025 Form 1099 showing federal income tax withheld on dividends, taxable or tax-exempt interest income, unemployment compensation, social security benefits, railroad retirement benefits, or other income you received, include the amount withheld in the total on line 25b. This should be shown in box 4 of Form 1099, box 6, of Form SSA-1099, or box 10 of Form RRB-1099.
+Line 25c—Other Forms
+Include on line 25c any • Federal income tax withheld on your Form(s) W-2G. The amount withheld should be shown in box 4. Attach Form(s) W-2G to the front of your return if federal income tax was withheld.
+• Additional Medicare Tax you had withheld. Include the amount shown on Form 8959, line 24, in the total on line 25c. Attach Form 8959. • Federal income tax withheld that is shown on a Schedule K-1. • Tax withheld that is shown on Form 1042-S, Form 8805, or Form 8288-A. To assist in processing, attach the form to your return to claim a credit for the withholding.
+Line 26
+2025 Estimated Tax Payments
+Enter any estimated federal income tax payments you made for 2025. Include any overpayment that you applied to your 2025 estimated tax from your 2024 return or an amended return.
+If you and your spouse paid joint estimated tax but are now filing separate income tax returns, you can divide the amount paid in any way you choose as long as you both agree. If you can’t agree, you must divide the payments in proportion to each spouse’s individual tax as shown on your separate returns for 2025. For more information, see Pub. 505. Be sure to show both SSNs in the space provided on the separate returns. If you or your spouse paid separate estimated tax but you are now filing a joint return, add the amounts you each paid. Follow these instructions even if your spouse died in 2025 or in 2026 before filing a 2025 return. Divorced taxpayers. If you got divorced in 2025 and you made joint estimated tax payments with your former spouse, enter your former spouse’s SSN in the space provided on line 26. If you were divorced and remarried in 2025, enter your present spouse’s SSN in the space provided on the front of Form 1040 or 1040-SR. Name change. If you changed your name and you made estimated tax payments using your former name, attach a statement to the front of Form 1040 or 1040-SR that explains all the payments you and your spouse made in 2025 and the name(s) and SSN(s) under which you made them.
+39
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 41 of 126, in reading order =====
+Qualifying Child
+Step 3
+A qualifying child for the EIC is your...
+Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half brother, half sister, or a descendant of any of them (for example, your grandchild, niece, or nephew)
+AND
+was ...
+Under age 19 at the end of 2025 and younger than you (or your spouse if filing jointly)
+or
+Under age 24 at the end of 2025, a full-time student (defined later), and younger than you (or your spouse if filing jointly). If the child is a full-time student, check the “Full-time student” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR
+or Any age and permanently and totally disabled (defined later). If the child is permanently and totally disabled, check the “Permanently and totally disabled” box on row (6) of the Dependents section on page 1 of Form 1040 or 1040-SR.
+AND
+Who isn't filing a joint return for 2025 or is filing a joint return for 2025 only to claim a refund of withheld income tax or estimated tax paid (see Pub. 596 for examples).
+AND
+Who lived with you in the United States for more than half of 2025. If the child lived with you in the United States for more than half of 2025, check both boxes (box (a) and box (b)) on row (5) of the Dependents section on page 1 of Form 1040 or 1040-SR. Also, make sure to check the box to the right of the address block on page 1 of Form 1040 or 1040-SR. See Main home and United States, later.
+!
+You can’t take the credit for a child who didn’t live with you for more than half the year, even if you paid most of the child’s living expenses. The IRS may ask you for documents to show you lived with each qualifying child. Documents you might want to keep for this purpose include school and child care records and other records that show your child’s address.
+CAUTION
+TIP
+If the child didn’t live with you for more than half of 2025 because of a temporary absence, birth, death, placement with you for foster or adoption, or kidnapping, see Exception to time lived with you, later.
+!
+If the child meets the conditions to be a qualifying child of any other person (other than your spouse, if filing a joint return) for 2025, see Qualifying child of more than one person, later. If the child was married, see Married child , later.
+CAUTION
+1. Do you have at least one child who meets the conditions to be your qualifying child for the purpose of claiming the EIC? Yes. Continue No. Skip questions 2 through 6; go to Step 4. 䊲
+2. Are you filing a joint return for 2025? Yes. Skip questions 3 No. Continue through 6 and Step 4; 䊲 go to Step 5.
+3. Are you a married taxpayer whose filing status is married filing separately or head of household? Yes. Continue No. Skip questions 4 and 5; go to question 6. 䊲
+4. Did you and your spouse have the same principal residence for the last 6 months of 2025? Yes. Continue No. Skip question 5; go to question 6. 䊲
+5. Are you legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you lived apart from your spouse at the end of 2025? Yes. Continue No. STOP
+䊲
+You can’t take the credit.
+6. Could you be a qualifying child of another person for 2025? (Check “No” if the other person isn't required to file, and isn’t filing, a 2025 tax return or is filing a 2025 return only to claim a refund of withheld income tax or estimated tax paid (see Pub. 596 for examples).) No. Check the box in Yes. STOP the Dependents section You can’t take the that discusses the special credit. Check the box on rule for separated line 27c. spouses on page 1 of Form 1040 or 1040-SR. See Special rule for separated spouses, later, under Definitions and Special Rules. Skip Step 4; go to Step 5.
+Filers Without a Qualifying Child
+Step 4
+1. Are you a married taxpayer whose filing status is married filing separately or head of household? No. Continue Yes. STOP
+䊲
+You can’t take the credit.
+2. Were you, or your spouse if filing a joint return, at least age 25 but under age 65 at the end of 2025? (Check “Yes” if you, or your spouse if filing a joint return, were born after December 31, 1960, and before January 2, 2001.) If your
+41
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 43 of 126, in reading order =====
+How To Figure the Credit
+Step 6
+1. Do you want the IRS to figure the credit for you? Yes. See Credit figured No. Go to Worksheet A. by the IRS, later.
+Line 27b
+Check the box on line 27b if you are (1) a minister, member of a religious order who has not taken a vow of poverty, or a Christian Science practitioner; and (2) filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z. See the instructions under Clergy, later, for how to determine the amount of your earned income.
+Line 27c
+Check the box on line 27c if you do not want to claim the earned income credit or if you have been instructed to check the box in the instructions for line 27a.
+Definitions and Special Rules
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Church employees. Determine how much of the amount on Form 1040 or 1040-SR, line 1a, was also reported on Schedule SE, Part I, line 5a. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1a, and enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1a). Be sure to answer “Yes” to question 2 in Step 5. Clergy. The following instructions apply to ministers, members of religious orders who have not taken a vow of poverty, and Christian Science practitioners. If you are filing Schedule SE and the amount on line 2 of that schedule includes an amount that was also reported on Form 1040 or 1040-SR, line 1z, do the following. 1. Check the box on line 27b. 2. Determine how much of the amount on Form 1040 or 1040-SR, line 1z, was also reported on Schedule SE, Part I, line 2. 3. Subtract that amount from the amount on Form 1040 or 1040-SR, line 1z. Enter the result on line 1 of the worksheet in Step 5 (instead of entering the actual amount from Form 1040 or 1040-SR, line 1z). 4. Be sure to answer “Yes” to question 2 in Step 5.
+Combat pay, nontaxable. If you were a member of the U.S. Armed Forces who served in a combat zone, certain pay is excluded from your income. See Combat Zone Exclusion in Pub. 3. You can elect to include this pay in your earned income when figuring the EIC. The amount of your nontaxable combat pay should be shown in box 12 of Form(s) W-2 with code Q. If you are filing a joint return and both you and your spouse received
+nontaxable combat pay, you can each make your own election. In other words, if one of you makes the election, the other one can also make it but doesn’t have to.
+If you elect to use your nontaxable combat pay in figuring your EIC, enter that amount on line 1i.
+!
+CAUTION
+Credit figured by the IRS. To have the IRS figure your EIC, do the following. 1. Enter “EIC” on the dotted line next to line 27a. 2. Be sure you enter the nontaxable combat pay you elect to include in earned income by entering that amount on line 1i. See Combat pay, nontaxable, earlier. 3. If you have a qualifying child, complete and attach Schedule EIC. If your EIC for a year after 1996 was reduced or disallowed, see Form 8862, who must file, later.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time the child lived with you. Also see Kidnapped child under Who Qualifies as Your Dependent, earlier, and Members of the military, later. A child is considered to have lived with you for more than half of 2025 if the child was born or died in 2025 and your home was this child’s home for more than half the time the child was alive in 2025 or, if you adopted the child in 2025, the child was lawfully placed with you for legal adoption by you in 2025, or if the child was an eligible foster child placed with you during 2025 and your main home was the child’s main home for more than half the time since the child was adopted or placed with you in 2025.
+Form 4797 filers. If the amount on Form 1040 or 1040-SR, line 7a, includes an amount from Form 4797, you must use Worksheet 1 in Pub. 596 to see if you can take the EIC. Otherwise, stop; you can’t take the EIC. Form 8862, who must file. You must file Form 8862 if your EIC for a year after 1996 was reduced or disallowed for any reason other than a math or clerical error. But don’t file Form 8862 if either of the following applies. • You filed Form 8862 for another year, the EIC was allowed for that year, and your EIC hasn’t been reduced or disallowed again for any reason other than a math or clerical error. • You are taking the EIC without a qualifying child and the only reason your EIC was reduced or disallowed in the other year was because it was determined that a child listed on Schedule EIC wasn’t your qualifying child. Also, don’t file Form 8862 or take the credit for the: • 2 years after the most recent tax year for which there was a final determination that your EIC claim was due to reckless or intentional disregard of the EIC rules, or • 10 years after the most recent tax year for which there was a final determination that your EIC claim was due to fraud. Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction. For more details on authorized placement agencies, see Pub. 596.
+43
+Need more information or forms? Visit IRS.gov.
+
+
+===== p555 (Rev. December 2024 (Publication 555 (Rev. 12-2024), Catalog Number 15103C, Feb 18, 2025); current irs-pdf edition, not year-specific) page 2 of 15, in reading order =====
+pages that would otherwise be blank. You can help bring these children home by looking at the photographs and calling 1-800-THE-LOST (1-800-843-5678) if you recognize a child.
+Introduction
+Community property laws generally. Community property laws affect how you figure your income on your federal income tax return if you are married, live in a community property state or country, and file separate returns. If you are married, your tax will usually be less if you file married filing jointly than if you file married filing separately. However, sometimes it can be to your advantage to file separate returns. If you and your spouse file separate returns, you have to determine your community income and your separate income. Community property laws also affect your basis in property you inherit from a married person who lived in a community property state. See Death of spouse, later.
+Note. This publication doesn't address the federal tax treatment of income or property subject to the “community property” election under Alaska, Tennessee, and South Dakota state laws.
+Married individuals. This publication is for married taxpayers who are domiciled in one of the following community property states.
+• Arizona. • California. • Idaho. • Louisiana. • Nevada. • New Mexico. • Texas. • Washington. • Wisconsin.
+Registered domestic partners (RDPs). This publication is also for RDPs who are domiciled in Nevada, Washington, or California. RDPs in Nevada, Washington, or California must generally follow state community property laws and report half the combined community income of the individual and his or her RDP. RDPs aren't married for federal tax purposes. They can use the single filing status or, if they qualify, the head of household filing status.
+You can find answers to frequently asked ques-
+tions by going to IRS.gov/Pub555 and clicking on
+TIP
+Answers to Frequently Asked Questions for Registered Domestic Partners and Individuals in Civil Unions under Other Items You May Find Useful.
+Comments and suggestions. We welcome your comments about this publication and suggestions for future editions. You can send us comments through IRS.gov/ FormComments. Or, you can write to the Internal Revenue Service, Tax Forms and Publications, 1111 Constitution Ave. NW, IR-6526, Washington, DC 20224. Although we can’t respond individually to each comment received, we do appreciate your feedback and will consider your comments and suggestions as we revise our tax forms, instructions, and publications. Don’t send tax questions, tax returns, or payments to the above address.
+Getting answers to your tax questions. If you have a tax question not answered by this publication or the How To Get Tax Help section at the end of this publication, go to the IRS Interactive Tax Assistant page at IRS.gov/ Help/ITA where you can find topics by using the search feature or viewing the categories listed.
+Getting tax forms, instructions, and publications. Go to IRS.gov/Forms to download current and prior-year forms, instructions, and publications.
+Ordering tax forms, instructions, and publications. Go to IRS.gov/OrderForms to order current forms, instructions, and publications; call 800-829-3676 to order prior-year forms and instructions. The IRS will process your order for forms and publications as soon as possible. Don’t resubmit requests you’ve already sent us. You can get forms and publications faster online.
+Useful Items
+You may want to see:
+Publications
+504 Divorced or Separated Individuals
+504
+505 Tax Withholding and Estimated Tax
+505
+971 Innocent Spouse Relief
+971
+Forms (and Instructions)
+8857 Request for Innocent Spouse Relief
+8857
+8958 Allocation of Tax Amounts Between Certain Individuals in Community Property States
+8958
+See How To Get Tax Help at the end of this publication for information about getting these publications and forms.
+Domicile
+The law of the state, or the law of the foreign country, where you are domiciled will determine if you have community property, community income, or both. If you and your spouse (or your RDP) have different domiciles, check the laws of each to see if you have community property, community income, or both.
+You have only one domicile even if you have more than one home. Your domicile is a permanent legal home that
+2
+Publication 555 (12-2024)
+
+
+===== p555 (Rev. December 2024 (Publication 555 (Rev. 12-2024), Catalog Number 15103C, Feb 18, 2025); current irs-pdf edition, not year-specific) page 3 of 15, in reading order =====
+you intend to use for an indefinite or unlimited period, and to which, when absent, you intend to return. The question of your domicile is mainly a matter of your intention as indicated by your actions. You must be able to show that you intend a given place or state to be your permanent home. If you move into or out of a community property state during the year, you may or may not have community income.
+Factors considered in determining domicile include:
+• Where you pay state income tax, • Where you vote, • Location of property you own, • Your citizenship, • Length of residence, and • Business and social ties to the community.
+Amount of time spent. The amount of time spent in one place doesn't always explain the difference between home and domicile. A temporary home or residence may continue for months or years while a domicile may be established the first moment you occupy the property. Your intent is the determining factor in proving where you have your domicile.
+Note. When this publication refers to where you live, it means your domicile.
+Community or Separate Property and Income
+If you file a federal tax return separately from your spouse, you must report half of all community income and all of your separate income. Likewise, an RDP must report half of all community income and all of his or her separate income on his or her federal tax return. You each must attach your Form 8958 to your return showing how you figured the amount you are reporting on your return.
+Generally, the laws of the state in which you are domiciled govern whether you have community property and community income or separate property and separate income for federal tax purposes. The following is a summary of the general rules. These rules are also shown in Table 1.
+Community property. Generally, community property is property:
+• That you, your spouse (or your RDP), or both acquire
+during your marriage (or registered domestic partnership) while you and your spouse (or your RDP) are domiciled in a community property state;
+• That you and your spouse (or your RDP) agreed to
+convert from separate to community property; and
+• That can't be identified as separate property.
+Community income. Generally, community income is income from:
+• Community property; • Salaries, wages, and other pay received for the serv-
+ices performed by you, your spouse (or your RDP), or both during your marriage (or registered domestic partnership) while domiciled in a community property state; and
+• Real estate that is treated as community property un-
+der the laws of the state where the property is located.
+Separate property. Generally, separate property is:
+• Property that you or your spouse (or your RDP) owned
+separately before your marriage (or registered domestic partnership);
+• Money earned while domiciled in a noncommunity
+property state;
+• Property that you or your spouse (or your RDP) re-
+ceived separately as a gift or inheritance during your marriage (or registered domestic partnership);
+• Property that you or your spouse (or your RDP)
+bought with separate funds, or acquired in exchange for separate property, during your marriage (or registered domestic partnership);
+• Property that you and your spouse (or your RDP) con-
+verted from community property to separate property through an agreement valid under state law; and
+• The part of property bought with separate funds, if part
+was bought with community funds and part with separate funds.
+Separate income. Generally, income from separate property is the separate income of the spouse (or the RDP) who owns the property.
+In Idaho, Louisiana, Texas, and Wisconsin, income from most separate property is community income.
+!
+CAUTION
+Publication 555 (12-2024)
+3
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 6 of 31, in reading order =====
+• • • •
+Married filing jointly. Married filing separately. Head of household. Qualifying surviving spouse.
+If more than one filing status applies to you, choose the one that will give you the lowest tax.
+Marital Status
+In general, your filing status depends on whether you are considered unmarried or married.
+Unmarried persons. You are considered unmarried for the whole year if, on the last day of your tax year, you are either: • Unmarried, or • Legally separated from your spouse under a divorce or separate maintenance decree.
+State law governs whether you are married or legally separated under a divorce or separate maintenance decree.
+Definition of marriage. A marriage of two individuals is recognized for federal tax purposes if the marriage is recognized by the state or territory of the United States in which the marriage is entered into, regardless of legal residence. Two individuals who enter into a relationship that is denominated as marriage under the laws of a foreign jurisdiction or an American Indian tribe are recognized as married for federal tax purposes if the relationship would be recognized as marriage under the laws of at least one state or territory of the United States, regardless of legal residence. Individuals who have entered into a registered domestic partnership, civil union, or other similar relationship that isn’t denominated as a marriage under the law of the state or territory of the United States where such relationship was entered into aren’t lawfully married for federal tax purposes, regardless of legal residence. See Considered married, later.
+Divorced persons. If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year.
+Divorce and remarriage. If you obtain a divorce for the sole purpose of filing tax returns as unmarried individuals, and at the time of divorce you intend to and do, in fact, remarry each other in the next tax year, you and your spouse must file as married individuals in both years.
+Annulled marriages. If you obtain a court decree of annulment, which holds that no valid marriage ever existed, you are considered unmarried even if you filed joint returns for earlier years. File amended returns (Form(s) 1040-X) claiming single or head of household status for all tax years that are affected by the annulment and not closed by the statute of limitations for filing a tax return. Generally, for a credit or refund, you must file Form(s) 1040-X within 3 years (including extensions) after the date you filed your original return or within 2 years after the date you paid the tax, whichever is later. If you filed your original tax return early (for example, March 1), your return is considered filed on the due date (generally April 15). However, if
+you had an extension to file (for example, until October 15) but you filed earlier and we received it on July 1, your return is considered filed on July 1.
+Head of household or qualifying surviving spouse. If you are considered unmarried, you may be able to file as head of household or as a qualifying surviving spouse. See Head of Household and Qualifying Surviving Spouse, later, to see if you qualify.
+Married persons. If you are considered married, you and your spouse can file a joint return or separate returns.
+Considered married. You are considered married for the whole year if, on the last day of your tax year, you and your spouse meet any one of the following tests.
+1. You are married and living together.
+2. You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began.
+3. You are married and living apart but not legally separated under a decree of divorce or separate maintenance.
+4. You are separated under an interlocutory (not final) decree of divorce.
+Spouse died during the year. If your spouse died during the year, you are considered married for the whole year for filing status purposes. If you didn’t remarry before the end of the tax year, you can file a joint return for yourself and your deceased spouse. For the next 2 years, you may be entitled to the special benefits described later under Qualifying Surviving Spouse. If you remarried before the end of the tax year, you can file a joint return with your new spouse. Your deceased spouse’s filing status is married filing separately for that year.
+Married persons living apart. If you live apart from your spouse and meet certain tests, you may be able to file as head of household even if you aren’t divorced or legally separated. If you qualify to file as head of household instead of as married filing separately, your standard deduction will be higher and your tax may be lower. See Head of Household, later.
+Single
+Your filing status is single if you are considered unmarried and you don’t qualify for another filing status. To determine your marital status, see Marital Status, earlier.
+Spouse died before January 1, 2025. Your filing status may be single if your spouse died before January 1, 2025, and you didn’t remarry before the end of 2025. You may, however, be able to use another filing status that will give you a lower tax. See Head of Household and Qualifying Surviving Spouse, later, to see if you qualify. On Form 1040 or 1040-SR, show your filing status as single by checking the “Single” box on the Filing Status line near the top of the form.
+Use the Single column of the Tax Table, or Section A of the Tax Computation Worksheet, to figure your tax.
+Married Filing Jointly
+You can choose married filing jointly as your filing status if you are considered married and both you and your spouse agree to file a joint return. On a joint return, you and your spouse report your combined income and deduct your combined allowable expenses. You can file a joint return even if one of you had no income or deductions.
+If you and your spouse decide to file a joint return, your tax may be lower than your combined tax for the other filing statuses. Also, your standard deduction (if you don’t itemize deductions) may be higher, and you may qualify for tax benefits that don’t apply to other filing statuses.
+On Form 1040 or 1040-SR, show your filing status as married filing jointly by checking the “Married filing jointly” box on the Filing Status line near the top of the form. Use the Married filing jointly column of the Tax Table, or Section B of the Tax Computation Worksheet, to figure your tax.
+If you and your spouse each have in-
+come, you may want to figure your tax
+TIP
+both on a joint return and on separate returns (using the filing status of married filing separately). You can choose the method that gives the two of you the lower combined tax unless you are required to file separately.
+Spouse died. If your spouse died during the year, you are considered married for the whole year and can choose married filing jointly as your filing status. See Spouse died during the year under Married persons, earlier. If your spouse died in 2026 before filing a 2025 return, you can choose married filing jointly as your filing status on your 2025 return.
+Divorced persons. If you are divorced under a final decree by the last day of the year, you are considered unmarried for the whole year and you can’t choose married filing jointly as your filing status.
+Filing a Joint Return
+Both you and your spouse must include all of your income and deductions on your joint return.
+Accounting period. Both of you must use the same accounting period, but you can use different accounting methods.
+Joint responsibility. Both of you may be held responsible, jointly and individually, for the tax and any interest or penalty due on your joint return. This means that if one spouse doesn’t pay the tax due, the other may have to. Or, if one spouse doesn’t report the correct tax, both spouses may be responsible for any additional taxes assessed by the IRS. One spouse may be held responsible for all the tax due even if all the income was earned by the other spouse.
+6
+Publication 501 (2025)
+
+
+===== i8889 (2025) page 4 of 9, in reading order =====
+income, deduct it as a contribution, or include it as a distribution on line 14a.
+Tax on excess contributions
+Code section 4973 imposes a 6% tax on excess contributions to an HSA. See Code section 4973 and Form 5329.
+Specific Instructions
+Name and social security number (SSN). Enter your name(s) as shown on your tax return and the SSN of the HSA account beneficiary. If married filing jointly and both you and your spouse have HSAs, complete a separate Form 8889 for each of you.
+Part I—HSA Contributions and Deductions
+Use Part I to figure: • Your HSA deduction, • Any excess contributions you made (or those made on your behalf), and • Any excess contributions made by an employer (see Excess Employer Contributions, later).
+Figuring Your HSA Deduction
+The maximum amount that can be contributed to your HSA depends on the type of HDHP coverage you have. If you have self-only coverage, your maximum contribution is $4,300. If you have family coverage, your maximum contribution is $8,550.
+Note. If you are age 55 or older at the end of your tax year, you can make an additional contribution of $1,000.
+Your maximum contribution is reduced by any employer contributions to your HSA, any contributions made to your Archer MSA, and any qualified HSA funding distributions.
+You cannot deduct any contributions for any month in which you were enrolled in Medicare. Also, you cannot deduct contributions if you are someone else's dependent for 2025.
+How To Complete Part I
+If both you and your spouse have HSAs, complete lines 1 through 13 as instructed on the form. However, if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan. Disregard any plans with self-only coverage.
+Complete a separate Form 8889 for each spouse. Combine the amounts on line 13 of both Forms 8889 and enter this amount on Schedule 1 (Form 1040), line 13. Be sure to attach both Forms 8889 to your paper tax return.
+Line 1
+If you were covered, or considered covered, by a self-only HDHP and a family HDHP at different times during the year, check the box for the plan that was in effect for a longer period. If you were covered by both a self-only HDHP and a family HDHP at the same time, you are treated as having family coverage during that period. If you and your spouse are considered covered by a family HDHP, you are considered covered by a family HDHP regardless of whether
+you file jointly or separately. If, on the first day of the last month of your tax year (December 1 for most taxpayers), you had family coverage, check the “family” box.
+Line 2
+Include on line 2 only those amounts you, or others on your behalf, contributed to your HSA for 2025. Also, include amounts contributed for 2025 made in 2026 by the unextended deadline for filing your 2025 federal income tax return, April 15, 2026. If you were serving in, or in support of, the U.S. Armed Forces in a designated combat zone or contingency operation, you may be able to file later. See Pub. 3 for details. Thus, you may contribute to your 2025 HSA through April 15, 2026, or a later date if you served in a designated combat zone or contingency operation.
+Do not include employer contributions (see line 9) or amounts rolled over from another HSA or Archer MSA. See Rollovers, earlier. Also, do not include any qualified HSA funding distributions (see line 10). Payroll contributions through a salary reduction agreement elected by an employee (a cafeteria plan) are treated as employer contributions and are not included on line 2.
+Line 3
+When figuring the amount to enter on line 3, apply the following rules. 1. Use the family coverage amount if you or your spouse had an HDHP with family coverage. Disregard any plan with self-only coverage. 2. If the last-month rule (see Last-month rule, earlier) applies, you are considered an eligible individual for the entire year. You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month of your tax year. 3. If you were, or were considered, an eligible individual for the entire year and you did not change your type of coverage, enter $4,300 for a self-only HDHP or $8,550 for a family HDHP on line 3. (See (6) in this list.) 4. If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of: a. The limitation shown on the last line of the Line 3 Limitation Chart and Worksheet (in these instructions), or b. The maximum amount that can be contributed based on the type of HDHP coverage you had on the first day of the last month of your tax year.
+If you had family coverage on the first day of the last
+month, you do not need to use the worksheet; enter
+TIP
+$8,550 on line 3.
+5. If you were not an eligible individual on the first day of the last month of your tax year, use the Line 3 Limitation Chart and Worksheet (in these instructions) to determine the amount to enter on line 3. (See (6) in this list.) 6. If, at the end of 2025, you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year, you can increase the amount determined in (3) or (4) by $1,000 (the additional contribution amount). The $1,000 additional contribution amount is not allocable among spouses, unlike the $8,550 family contribution discussed below. For the Line 3 Limitation Chart and Worksheet, the additional contribution amount is included for each month you are an eligible individual.
+4
+Instructions for Form 8889 (2025)
+

@@ -1,0 +1,28 @@
+```yaml
+lines:
+  - id: ira.h_se_profit
+    printed: "(helper)"
+    label: "Net earnings from self-employment of you (and your spouse if filing jointly): each person's Schedule C net profit, a person's net loss not counted"
+    type: Dollars
+    expr:
+      op: sum_over
+      collection: person
+      field: person.sc_total
+      where: {op: test, gt: [person.sc_total, {const: 0}]}
+    cite: "i1040gi 2025 p. 98, IRA Deduction Worksheet line 9; Pub. 590-A (2025) p. 6-7, Self-employment income; Self-employment loss"
+    note: "Open: the text does not say whether 'net earnings from self-employment' is the Schedule C net profit or the Schedule SE line 4a amount (92.35%). Pub. 590-A defines compensation as 'the net earnings from your trade or business' reduced by the plan deduction and the deductible part of SE tax. Chosen reading: each person's Schedule C net profit (person.sc_total). Pub. 590-A also says a net loss from self-employment is not subtracted from wages. A person whose total is zero or less is therefore left out, so one spouse's loss does not reduce the other spouse's profit. Partnership and other non-Schedule C self-employment income are out of scope; the per-person screen person.se_screen covers them. No return-level aggregate of that screen is supplied, so it is not listed under refuses."
+  - id: ira.h_se_deductions
+    printed: "(helper)"
+    label: "Deductions on Schedule 1, lines 15 and 16"
+    type: NonNegDollars
+    expr: {op: sum, of: [s1.line15, s1.line16]}
+    cite: "i1040gi 2025 p. 98, IRA Deduction Worksheet line 9 ('minus any deductions on Schedule 1, lines 15 and 16')"
+  - id: ira.line9
+    printed: "9"
+    label: "Enter the earned income you (and your spouse if filing jointly) received as a self-employed individual or a partner. Generally, this is your (and your spouse's if filing jointly) net earnings from self-employment if your personal services were a material income-producing factor, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-."
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: ira.h_se_profit, take: ira.h_se_deductions}
+    refuses: [ira.se_capital]
+    cite: "i1040gi 2025 p. 98, IRA Deduction Worksheet line 9"
+    note: "The tool computes only the case where personal services are a material income-producing factor. Schedule C income from a business where they are not (ira.se_capital) is refused, not encoded as zero. The zero floor is applied to the combined amount, as the worksheet says ('If zero or less, enter -0-')."
+```

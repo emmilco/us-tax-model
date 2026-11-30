@@ -320,11 +320,11 @@
    "printed": "s3.elderly_credit_if_asked",
    "project_expr_sha256": "0a0d9702da33d88ccb425caa388ad59408681bb9398095a51aef2ce13e632667",
    "second_expr_sha256": "76a5b699ebf1af6ccd1fc52122c75767349e2c41a9b941c4a83657d57d284159",
-   "ruling": "Ruling: representation; both ask the wish only when someone is 65 or older or retired on permanent and total disability (i1040sr p. 1, Qualified Individual, \"You were age 65 or older at the end of 2025\" and \"You retired on permanent and total disability\"). The project asks the disability question only of a person under 65 (s3.disability_if_under65) and reads age from person.birth_year; the result is the same. Triage (pass fc3ac0eb0f5d): 3,041/3,089 agree; 48 project-unknown (incomplete/refused); no value difference.",
-   "context": "3ca52d18d2c810d6a567c4917679ad8046d7bec0ea6d27c2fd8473a7eb9fbd81",
-   "date": "2026-11-14",
-   "run": "c5d7ea345f73b9083931441ff452f397b234b5c8e317609682de9816a0a4d251",
-   "subject_key": "b72b853ba81eff7dc88cfa5b168ead0c59600b4c9ea1982f0d8eaaa0fe6774a6",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-14 (\"representation; both ask the wish only when someone is 65 or older or retired on permanent and total disability (i1040sr p. 1, Qualified Individual, \"You were age 65 or older at the end of 2025\" and \"You retired on permanent and total disability\"). The project asks the disability question only of a person under 65 (s3.disability_if_under65) and reads age from person.birth_year; the result is the same. Triage (pass fc3ac0eb0f5d): 3,041/3,089 agree; 48 project-unknown (incomplete/refused); no value difference.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3951 of 3994 agree; {\"project-unknown\": 43}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "25b18190012ecaa0d7fa46d5c2df8b7253992660a69c01fd49105f7eaafaa9a9",
+   "date": "2026-11-30",
+   "run": "e361d9fe56e3315fbfb23e47dbe46e11ad436e6d1505ec9e23a22443a347fdbb",
+   "subject_key": "1da0b4546dfdfdf0a590c61f4792e0a1643bc646ea54d4d113a5df064c04dee8",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -602,6 +602,45 @@
      "fixture:ss.single.over@s3",
      "fixture:redesign.credits.elderly_not_asked@s3",
      "fixture:redesign.credits.mcc_not_asked@s3"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "s3.other_credit",
+   "project_expr_sha256": "1612fe3cde5f415dc109bb0fa254c9277713eb48718fdbc1e22bdb22fc5ae22d",
+   "second_expr_sha256": "dc5b113f023204c6f9f4bb9b218688dd599edb9e9bf32dee4ab6e6a8864d5608",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-12 (\"model error; the page does not state this helper: it is true when any situation the tool refuses for Schedule 3 lines 6a to 6z, 12 and 13a to 13z, or for a foreign tax credit carried from another year, is present, and the five credit limit worksheet lines refuse on it (i1040s8812 p. 4, Credit Limit Worksheet A, line 2; i8863 p. 8, line 5; i5695 pp. 5 and 7, line 2 of each worksheet). The project reads each situation's gate line in asking order as a chain of two-way chooses. The reply reads the questions directly as one `any` and, as its note says, covers only the situations of lines 6a to 6m: it leaves out the kerosene claim of line 12, the line 13 situations and the foreign tax carryover. executable-triage-v2 (`reviews/raw/transcription/triage/2025/s3.json`, pass bcb756ef462c; 1,854 fixtures, 500 generated returns seed 20261026, 616 partial records from 40 bases; 2,969 comparisons): 2,7...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3223 of 3994 agree; {\"candidate-unknown\": 592, \"project-unknown\": 167, \"value\": 12}; completed differences sampled: redesign.credits.mcc_not_asked (value). The earlier reading stands; project retained.",
+   "context": "25b18190012ecaa0d7fa46d5c2df8b7253992660a69c01fd49105f7eaafaa9a9",
+   "date": "2026-11-30",
+   "run": "e361d9fe56e3315fbfb23e47dbe46e11ad436e6d1505ec9e23a22443a347fdbb",
+   "subject_key": "fa1b8af0b329b4cc0ffdf11f85796665fb5da4aa49eb3f81b3609bbb2c793b5f",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@s3",
+     "fixture:classm.f2441.2.deepseek@s3",
+     "fixture:classm.f2441.3.deepseek@s3",
+     "fixture:classm.f2441.4.deepseek@s3",
+     "fixture:classm.f2441.5.deepseek@s3",
+     "fixture:classm.f2441.6.deepseek@s3",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@s3",
+     "fixture:stage16.cleanup.refuse.f1040_line16@s3",
+     "fixture:stage16.cleanup.refuse.f4952_unsupported@s3",
+     "fixture:redesign.hsa.testing_kept_age_unanswered@s3",
+     "fixture:mutation.t2.mfj_no_overtime_part3@s3",
+     "fixture:mutation.t2.s1a.line13_magi_first@s3",
+     "fixture:mutation.m3.scope.l16_f8978@s3",
+     "fixture:ss.other.components@s3",
+     "fixture:redesign.credits.refuse.farmland@s3",
+     "fixture:redesign.credits.refuse.section960c@s3",
+     "fixture:redesign.credits.refuse.section965@s3",
+     "fixture:redesign.credits.refuse.virgin_islands@s3"
     ],
     "policy": "executable-triage-v2"
    }

@@ -8975,33 +8975,11 @@
    "printed": "person.x_other",
    "project_expr_sha256": "3d53e1c3cd344b0050b791f299cf438f8ae18551ef87ff23bb96a34d52e7dbb8",
    "second_expr_sha256": "82106d0fb1e0b314632cc4dfff1d9ef1b4e56922de4cd01d466fa5fc0f14dd1c",
-   "ruling": "Ruling: representation; f5329 Parts II, V, VI, VIII, IX and the prior-year excess lines. The reply reads the screening answers without their parents (person.x_ira_prior_excess asked only of an IRA owner, person.rmd_missed only of a person of RMD age or with an inherited account, the education answers only with an education account). Triage executable-triage-v2 (pass 1b9b7f0d8800; 1,986 fixtures, 500 generated returns, seed 20261026): 4,732/4,969 agree; 100 candidate-unknown (29 on completed returns, the unasked parent-gated answers, classm.eic.1) and 137 project-unknown on refused or partial returns; no value difference.",
-   "context": "5743604db65decd2820a470910b644dc9dc91f00d15598ec3f066219c07d64fc",
-   "date": "2026-11-14",
-   "run": "8825463c7df3916e43b253a217243e126b59b0f793284364dff618fd4c06b426",
-   "subject_key": "4a20d07c1ce7696d3489c7295aabf5022d6cc45b9f45a89db7cd658baa640f2a",
-   "triage": {
-    "verdict": "differs",
-    "kinds": [
-     "candidate-unknown",
-     "project-unknown"
-    ],
-    "witnesses": [
-     "fixture:classm.eic.1@person[taxpayer]",
-     "fixture:classm.eic.2@person[taxpayer]",
-     "fixture:classm.eic.3@person[taxpayer]",
-     "fixture:classm.eic.4@person[taxpayer]",
-     "fixture:classm.eic.6@person[taxpayer]",
-     "fixture:classm.eic.7@person[taxpayer]",
-     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@person[taxpayer]",
-     "fixture:stage16.cleanup.refuse.f1040_line16@person[taxpayer]",
-     "fixture:stage16.cleanup.refuse.scope_credits@person[taxpayer]",
-     "fixture:stage16.cleanup.refuse.f4952_unsupported@person[taxpayer]",
-     "fixture:redesign.hsa.testing_kept_age_unanswered@person[taxpayer]",
-     "fixture:stage16.cleanup.refuse.retirement.special_first@person[spouse]"
-    ],
-    "policy": "executable-triage-v2"
-   }
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-17 (\"representation; f5329 p. 3, Part IX, \"Complete this part if you did not receive the minimum required distribution from your qualified retirement plan.\". The candidate reads x_ira_prior_excess directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/person.json): 5234 of 5785 comparisons agree, 5234 of 5785 in scope; completed {\"candidate-unknown\": 319}. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). The earlier reading stands; project retained.",
+   "context": "3c67e47c4284d540970c48555f708204857825666dc7b57d13637cfddc45fd51",
+   "date": "2026-11-30",
+   "run": "85c8b828f371887ebbf61ded4dfa78336cb36101fb12a71a0eb1c1a7a5fcf379",
+   "subject_key": "d4d57e381e833e322ca753e0c122355e36d09d2fd8bbb74d4367c923c9381c9b"
   },
   {
    "printed": "person.x_other",

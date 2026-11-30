@@ -21,6 +21,7 @@ import { CANON_DIR, loadCanonical } from "./canonical.js";
 import { loadInterview, type InterviewData } from "./interview.js";
 import { formScopeSelfTest, formsOption, scopeLine, touches } from "./form-scope.js";
 import type { CanonicalData } from "./types.js";
+import { declaresInput, holdsOfYear } from "./year.js";
 
 const BASELINE = resolve(import.meta.dirname, "../..", "tools", "spouse_phrase_baseline.json");
 
@@ -63,16 +64,18 @@ export function spousePhraseProblems(hits: Map<string, string>, held: Record<str
   return out;
 }
 
-function loadHeld(): Record<string, string> {
-  const raw = JSON.parse(readFileSync(BASELINE, "utf8")) as { held?: Record<string, string> };
-  return raw.held ?? {};
+/** The holds for the year checked (holdsOfYear: in a year other than the file's, a hold of an input the year does not
+ * declare is dropped); without `data`, every hold as written. */
+function loadHeld(data?: CanonicalData): Record<string, string> {
+  const raw = JSON.parse(readFileSync(BASELINE, "utf8")) as { year?: number; held?: Record<string, string> };
+  return data ? holdsOfYear(raw.held ?? {}, raw.year, (k) => declaresInput(data, k)) : raw.held ?? {};
 }
 
 export function spousePhrase(args: string[] = []): number {
   if (args.includes("--self-test")) return selfTest();
   const forms = formsOption(args);
   const data = loadCanonical();
-  const held = loadHeld();
+  const held = loadHeld(data);
   const hits = new Map<string, string>();
   console.log(`  ${scopeLine(forms)}`);
   for (const profile of ["full", "ny"] as const) {
@@ -118,8 +121,15 @@ function selfTest(): number {
   assert.match(spousePhraseProblems(all, { "a.paid": "an election" }, false).join("\n"), /^b\.paid: asked once per return/, "a hit not held fails");
   assert.match(spousePhraseProblems(all, { "a.paid": "x", "b.paid": "x", "a.both": "x" }, false).join("\n"), /^a\.both: held .* no longer a hit/, "a stale hold fails unscoped");
   assert.equal(spousePhraseProblems(new Map([["b.paid", ""]]), { "b.paid": "x", "a.both": "x" }, true).length, 0, "a scoped run does not report a stale hold");
+  // A baseline shared by every year: in its own year every hold stands; in another, a hold of an input the year does
+  // not declare is dropped (a removed input leaves no stale hold), and one it declares stands.
+  const planted = { "a.paid": "x", "gone.paid": "x" };
+  const declares = (k: string) => declaresInput(data, k);
+  assert.deepEqual(Object.keys(holdsOfYear(planted, 2025, declares, 2025)), ["a.paid", "gone.paid"], "the file's own year: every hold");
+  assert.deepEqual(Object.keys(holdsOfYear(planted, 2025, declares, 2026)), ["a.paid"], "another year: a hold of an undeclared input dropped");
+  assert.deepEqual(Object.keys(holdsOfYear(planted, undefined, declares, 2026)), ["a.paid", "gone.paid"], "a file without a year: every hold");
   const held = loadHeld();
   for (const [k, why] of Object.entries(held)) assert.ok(typeof why === "string" && why.trim().length > 0, `${k}: every hold states its reason`);
-  console.log(`spouse-phrase self-test: passed (a planted bank: 2 hits of 9 questions, the couple phrase found in prompt, help and group heading, an entry's question and a roster skipped; the scope; the baseline: a hit not held, a stale hold unscoped and scoped; ${Object.keys(held).length} holds each with a reason)`);
+  console.log(`spouse-phrase self-test: passed (a planted bank: 2 hits of 9 questions, the couple phrase found in prompt, help and group heading, an entry's question and a roster skipped; the scope; the baseline: a hit not held, a stale hold unscoped and scoped, a hold of an input another year does not declare; ${Object.keys(held).length} holds each with a reason)`);
   return 0;
 }

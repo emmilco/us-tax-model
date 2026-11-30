@@ -15,12 +15,11 @@ Filing status: Single
 These are the amounts that flow into this document from the rest of the return, and the amounts the
 filer supplies. Use them as they are; they are already correct. Amounts are dollars and cents.
 
-- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 11b (Amount from line 11a (adjusted gross income)): $6,464.00
-- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 1z (Add lines 1a through 1h): $6,464.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 11b (Amount from line 11a (adjusted gross income)): $14,928.00
+- Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes), line 1z (Add lines 1a through 1h): $5,261.00
 
 Entries of the keyed collections the document totals (each entry with the fields it reads):
 - person[taxpayer]: One entry for this person = 1; Born before January 2, 2001 = yes; Born after December 31, 1960 = yes; This person's Medicaid waiver payments on Schedule 1 line 8s not chosen as earned income = $0.00; Number of Schedules C for this person = 0; Worksheet B, Parts 1 and 2, for this person = $0.00
-- dependent[dep_a]: One person listed = 1; Qualifying child for the EIC (relationship, age, not filing a joint return, lived with you in the United States for more than half of 2025) = no; One person listed = 1; Qualifying child for the EIC who has a valid SSN = no
 
 # Lines to fill
 
@@ -41,7 +40,18 @@ Only printed IRS output lines are requested. Work any intermediate steps you nee
 - line 2: Look up the amount on line 1 in the EIC Table to find the credit, using the column for your filing status and the number of qualifying children who have valid SSNs [value type: NonNegDollars]
 - line 3: Enter the amount from Form 1040 or 1040-SR, line 11b [value type: Dollars]
 - line 4: Are the amounts on lines 3 and 1 the same? [value type: Bool]
+- line 5: Look up the amount on line 3 in the EIC Table to find the credit, using the column for your filing status and the number of qualifying children who have valid SSNs [value type: NonNegDollars]
 - line 6: This is your earned income credit [value type: NonNegDollars]
+
+# Readings the program has recorded
+
+Where the text leaves a point open, the program follows a recorded reading; the pages each rests on are among the IRS text below. Work those points by the chosen reading.
+
+- amb.2025.eic_self_only_age: A filer whose only EIC qualifying children lack a valid SSN may claim the self-only EIC. The Form 1040 flowchart sends any filer with a qualifying child to Step 3 and skips Step 4 (age 25 to 64, a U.S. home for more than half the year, not a dependent or qualifying child of another); Pub. 596 allows the self-only credit only "if you are otherwise eligible" and requires all four rules for the EIC without a qualifying child. Chosen reading: The second (Pub. 596). A filer whose qualifying children all lack a valid SSN passes Step 3 and then Rules 11 to 14 (eic.self_only_qc, eic.step3_self_only through eic.step4_age); a filer with a qualifying child who has a valid SSN skips Step 4 as before.
+- amb.2025.eic_hoh_nonresident_spouse: EIC Step 1 question 4 asks "Were you or your spouse a nonresident alien for any part of 2025?", and a Yes stops the credit unless the filer chose to treat the spouse as a resident (a joint return). A married filer who is considered unmarried and files as head of household may have a spouse who was a nonresident alien; Pub. 596 Rule 4 bars only the filer's own nonresident status. Chosen reading: The first (Pub. 596 Rule 4), as the tool stands (eic.step1_resident reads scope.other_income, whose nonresident question is shown on a return not filed jointly as about the filer only; no question asks a head of household about the spouse's residence).
+- amb.2025.mfs_lived_apart: i1040gi p. 31, Line 6d, and p. 32, Social Security Benefits Worksheet, line 8: "lived apart from your spouse for all of 2025" and "lived with your spouse at any time in 2025"; p. 97, IRA Deduction Worksheet, line 2, the same words; p. 15, Married persons who live apart: "You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances ... count as time lived in the home." Only the 6-month test states how a temporary absence counts; the all-year test is silent, and Pub. 915 only repeats the line 6d words (p. 1). p501 p. 8, Considered Unmarried, measures the 6-month test by the home: "Your spouse didn't live in your home during the last 6 months of the tax year." None says how spouses who were separated but shared a home count. The Earned Income Credit asks "Did you and your spouse have the same principal residence for the last 6 months of 2025?" (p. 41, Step 3, question 4) where its special rule says "You lived apart from your spouse for the last 6 months of 2025" (p. 44). Chosen reading: The first, with time in a shared home counted as living together whether or not the spouses were separated (the fourth reading rejected). One question (household.mfs_living) asks when the spouses lived together, with the temporary absence rule and the shared home in its help, and every test reads it.
+- amb.2025.eic_below_table: Worksheet A, line 2 says to look up the earned income in the EIC Table, whose first row is "At least 1 But less than 50". An earned income below $1 (for example, no wages) has no row. Chosen reading: The credit on line 2 is zero.
+- amb.2025.separated_spouses_box: Form 1040 (2025), Dependents section: "Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not live in the same household as your spouse at the end of 2025"; the instructions mention the box only for the earned income credit (i1040gi p. 41, Step 3, question 6; p. 44, "If you meet these requirements, make sure you check the box"). Chosen reading: The first (eic.separated_box, copied to f1040.separated_spouses).
 
 # Output
 
@@ -55,6 +65,28 @@ lines:
 No prose before or after the YAML.
 
 # IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040gi (2025; printed date 2026-02-25) page 15 of 126, in reading order =====
+juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. If the person for whom you kept up a home was born or died in 2025, you still may be able to file as head of household. If the person is your qualifying child, the child must have lived with you for more than half the part of the year the child was alive. If the person is anyone else, see Pub. 501. Similarly, if you adopted the person for whom you kept up a home in 2025, the person was lawfully placed with you for legal adoption by you in 2025, or the person was an eligible foster child placed with you during 2025, the person is considered to have lived with you for more than half of 2025 if your main home was this person’s main home for more than half the time since the person was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Married persons who live apart. Even if you weren’t divorced or legally separated at the end of 2025, you are considered unmarried if all of the following apply. • You lived apart from your spouse for the last 6 months of 2025. Temporary absences for special circumstances, such as for business, medical care, school, or military service, count as time lived in the home. • You file a separate return from your spouse. • You paid over half the cost of keeping up your home for 2025. • Your home was the main home of your child, stepchild, or foster child for more than half of 2025 (if half or less, see Exception to time lived with you, earlier). • You can claim this child as your dependent or could claim the child except that the child’s other parent can claim the child under the rule for Children of divorced or separated parents under Who Qualifies as Your Dependent, later.
+Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption.
+Foster child. A foster child is any child placed with you by an authorized placement agency or by judgment, decree, or other order of any court of competent jurisdiction.
+Qualifying Surviving Spouse
+You can check the “Qualifying surviving spouse” box in the Filing Status section on page 1 of Form 1040 or 1040-SR and use joint return tax rates for 2025 if all of the following apply. 1. Your spouse died in 2023 or 2024 and you didn’t remarry before the end of 2025. 2. You have a child or stepchild (not a foster child) whom you can claim as a dependent or could claim as a dependent except that, for 2025: a. The child had gross income of $5,200 or more, b. The child filed a joint return, or c. You could be claimed as a dependent on someone else’s return.
+If the child isn’t claimed as your dependent, enter the child’s name in the entry space. If you don’t enter the name, it will take us longer to process your return. 3. This child lived in your home for all of 2025. If the child didn’t live with you for the required time, see Exception to time lived with you, later. 4. You paid over half the cost of keeping up your home. 5. You could have filed a joint return with your spouse the year your spouse died, even if you didn’t actually do so.
+If your spouse died in 2025, you can't file as qualifying surviving spouse. Instead, see the instructions for Married Filing Jointly, earlier. Adopted child. An adopted child is always treated as your own child. An adopted child includes a child lawfully placed with you for legal adoption. Dependent. To find out if someone is your dependent, see Who Qualifies as Your Dependent, later.
+The dependents you claim are
+those you list by name and SSN
+TIP
+in the Dependents section on Form 1040 or 1040-SR.
+Exception to time lived with you. Temporary absences by you or the child for special circumstances, such as school, vacation, business, medical care, military service, or detention in a juvenile facility, count as time lived in the home. Also see Kidnapped child, later, under Who Qualifies as Your Dependent, if applicable. A child is considered to have lived with you for all of 2025 if the child was born or died in 2025 and your home was the child’s home for the entire time the child was alive. Similarly, if you adopted the child in 2025, or the child was lawfully placed with you for legal adoption by you in 2025, the child is considered to have lived with you for all of 2025 if your main home was this child’s main home for the entire time since the child was adopted or placed with you in 2025. Keeping up a home. To find out what is included in the cost of keeping up a home, see Pub. 501.
+Digital Assets
+Digital assets are any digital representations of value that are recorded on a cryptographically secured distributed ledger or any similar technology. For example, digital assets include non-fungible tokens (NFTs) and virtual currencies, such as cryptocurrencies and stablecoins. If a particular asset has the characteristics of a digital asset, it will be treated as a digital asset for federal income tax purposes.
+Check the “Yes” box next to the question on digital assets on page 1 of Form 1040 or 1040-SR if at any time during 2025, you (a) received (as a reward, award, or payment for property or services); or (b) sold, exchanged, or otherwise disposed of a digital asset (or any financial interest in any digital asset).
+For example, check “Yes” if at any time during 2025, you: • Received digital assets as payment for property or services provided; • Received digital assets as a result of a reward or award;
+15
+Need more information or forms? Visit IRS.gov.
+
 
 ===== i1040gi (2025; printed date 2026-02-25) page 40 of 126, in reading order =====
 Lines 27a, 27b, and 27c— Earned Income Credit (EIC)
@@ -1473,6 +1505,35 @@ Rules for Everyone
 5
 
 
+===== p596 (2025 (Publication 596 (2025), Catalog Number 15173A, Nov 18, 2025)) page 6 of 42, in reading order =====
+Special rule for separated spouses. You can claim the EIC if you are married, not filing a joint return, had a qualifying child who lived with you for more than half of 2025, and either of the following apply.
+• You lived apart from your spouse for the last 6 months
+of 2025, or
+• You are legally separated according to your state law
+under a written separation agreement or a decree of separate maintenance and you didn’t live in the same household as your spouse at the end of 2025.
+If you meet these requirements, check the box in the Dependents section that discusses the special rule for separated spouses on page 1 of Form 1040 or 1040-SR.
+Make sure you complete and attach Schedule EIC
+to your return to list your qualifying child (or chil-
+TIP
+dren). Complete and attach Schedule EIC whether or not your qualifying child (or children) has a valid SSN.
+If the child who meets the conditions to be your
+qualifying child for purposes of claiming the EIC
+TIP
+doesn’t have a valid SSN, you may still qualify to claim a self-only EIC.
+Rule 4—You Must Be a U.S. Citizen or Resident Alien All Year
+If you were a nonresident alien for any part of the year, you can’t claim the EIC unless your filing status is married filing jointly. You can use that filing status only if your spouse is a U.S. citizen or resident alien and you choose to be
+treated as a U.S. resident. If you make this choice, you and your spouse are taxed on your worldwide income. If you need more information on making this choice, get Pub. 519. If you were a nonresident alien for any part of the year and your filing status isn’t married filing jointly, check the box on line 27c (Form 1040 or 1040-SR). See Nonresident aliens and dual-status aliens in the Form 1040 instructions for more information, including information on making the election to treat a nonresident or dual-status alien spouse as a U.S. resident for the entire tax year.
+Rule 5—You Cannot File Form 2555
+You can’t claim the EIC if you file Form 2555, Foreign Earned Income. You file these forms to exclude income earned in foreign countries from your gross income or to deduct or exclude a foreign housing amount. U.S. territories aren’t foreign countries. See Pub. 54 for more detailed information.
+Rule 6—Your Investment Income Must Be $11,950 or Less
+You can’t claim the EIC unless your investment income is $11,950 or less. If your investment income is more than $11,950, you can’t claim the credit.
+Use Worksheet 1 in this chapter to figure your investment income.
+6
+Chapter 1
+Rules for Everyone
+Publication 596 (2025)
+
+
 ===== p596 (2025 (Publication 596 (2025), Catalog Number 15173A, Nov 18, 2025)) page 17 of 42, in reading order =====
 claim the EIC if you meet all the other requirements to do so.
 Example 3—Return filed to get EIC. The facts are the same as in Example 2 except your parent claimed the EIC on their return. Since your parent filed the return to get the EIC, your parent isn’t filing it only to get a refund of income tax withheld. As a result, you are your parent’s qualifying child. You can’t claim the EIC.
@@ -1501,4 +1562,224 @@ Publication 596 (2025)
 Chapter 3
 Rules if You Do Not Have a Qualifying Child
 17
+
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+
+
+===== p501 (2025 returns; PDF created 2026-02-04) page 8 of 31, in reading order =====
+5. You can’t take the exclusion or credit for adoption expenses in most cases.
+6. You can’t take the education credits (the American opportunity credit and lifetime learning credit), or the deduction for student loan interest.
+7. You can’t exclude any interest income from qualified U.S. savings bonds you used for higher education expenses.
+8. If you lived with your spouse at any time during the tax year:
+a. You can’t claim the credit for the elderly or the disabled, and
+b. You must include in income a greater percentage (up to 85%) of any social security or equivalent railroad retirement benefits you received.
+9. The following credits and deductions are reduced at income levels half those for a joint return.
+a. The child tax credit and the credit for other dependents.
+b. The retirement savings contributions credit.
+10. Your capital loss deduction limit is $1,500 (instead of $3,000 on a joint return).
+11. If your spouse itemizes deductions, you can’t claim the standard deduction. If you can claim the standard deduction, your basic standard deduction is half the amount allowed on a joint return.
+There are special rules that allow a
+separated spouse to claim the earned
+TIP
+income credit under certain circumstances. See line 27a instructions in the Instructions for Form 1040 and Schedule EIC (Form 1040) to see if you meet the qualifications to claim the earned income credit even though you are married and don’t file a joint return.
+Adjusted gross income (AGI) limits. If your AGI on a separate return is lower than it would have been on a joint return, you may be able to deduct a larger amount for certain deductions that are limited by AGI, such as medical expenses.
+Individual retirement arrangements (IRAs). You may not be able to deduct all or part of your contributions to a traditional IRA if you or your spouse was covered by an employee retirement plan at work during the year. Your deduction is reduced or eliminated if your income is more than a certain amount. This amount is much lower for married individuals who file separately and lived together at any time during the year. For more information, see How Much Can You Deduct? in chapter 1 of Pub. 590-A.
+Rental activity losses. If you actively participated in a passive rental real estate activity that produced a loss, you can generally deduct the loss from your nonpassive income up to $25,000. This is called a special allowance. However, married persons filing separate returns who lived together at any time during the year can’t claim this special allowance. Married persons filing separate returns who lived apart
+at all times during the year are each allowed a $12,500 maximum special allowance for losses from passive real estate activities. See Rental Activities in Pub. 925.
+Community property states. Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you live in a community property state and file separately, your income may be considered separate income or community income for income tax purposes. See Pub. 555.
+Joint Return After Separate Returns
+You can change your filing status from a separate return to a joint return by filing an amended return using Form 1040-X.
+You can generally change to a joint return any time within 3 years from the due date of the separate return or returns. This doesn’t include any extensions. A separate return includes a return filed by you or your spouse claiming married filing separately, single, or head of household filing status.
+Separate Returns After Joint Return
+Once you file a joint return, you can’t choose to file separate returns for that year after the due date of the return.
+Exception. A personal representative for a decedent can change from a joint return elected by the surviving spouse to a separate return for the decedent. The personal representative has 1 year from the due date (including extensions) of the return to make the change. See Pub. 559 for more information on filing income tax returns for a decedent.
+Head of Household
+You may be able to file as head of household if you meet all the following requirements.
+1. You are unmarried or considered unmarried on the last day of the year. See Marital Status, earlier, and Considered Unmarried, later.
+2. You paid more than half the cost of keeping up a home for the year.
+3. A qualifying person lived with you in the home for more than half the year (except for temporary absences, such as school). However, if the qualifying person is your dependent parent, your dependent parent doesn’t have to live with you. See Special rule for parent, later, under Qualifying Person.
+If you qualify to file as head of household, your tax rate will usually be lower than the rates for single or married filing separately. You will also receive a higher standard deduction than if you file as single or married filing separately.
+TIP
+How to file. Select this filing status by checking the “Head of household” box on the Filing Status line near the top of Form 1040 or 1040-SR. If the child who qualifies you for this filing status isn’t claimed as your dependent in the Dependents section of Form 1040 or 1040-SR, enter the child’s name in the entry space below the filing status checkboxes. Use the Head of a household column of the Tax Table, or Section D of the Tax Computation Worksheet, to figure your tax.
+Considered Unmarried
+To qualify for head of household status, you must be either unmarried or considered unmarried on the last day of the year. You are considered unmarried on the last day of the tax year if you meet all the following tests.
+1. You file a separate return. A separate return includes a return claiming married filing separately, single, or head of household filing status.
+2. You paid more than half the cost of keeping up your home for the tax year.
+3. Your spouse didn’t live in your home during the last 6 months of the tax year. Your spouse is considered to live in your home even if your spouse is temporarily absent due to special circumstances. See Temporary absences, later.
+4. Your home was the main home of your child, stepchild, or foster child for more than half the year. (See Home of qualifying person, later, for rules applying to a child’s birth, death, or temporary absence during the year.)
+5. You must be able to claim the child as a dependent. However, you meet this test if you can’t claim the child as a dependent only because the noncustodial parent can claim the child using the rules described later in Children of divorced or separated parents (or parents who live apart) under Qualifying Child or in Support Test for Children of Divorced or Separated Parents (or Parents Who Live Apart) under Qualifying Relative. The general rules for claiming a child as a dependent are explained later under Dependents.
+You may be considered unmarried for the purpose of using head of household status but not for other purposes, such as claiming the EIC. Different tests apply depending on the tax benefit you claim.
+If you were considered married for part of the year and lived in a community property state (listed earlier under Married Filing Separately), special rules may apply in determining your income and expenses. See Pub. 555 for more information.
+!
+CAUTION
+Nonresident alien spouse. You are considered unmarried for head of household purposes if your spouse was a nonresident alien at any time during the year and you don’t choose to treat your nonresident spouse as a resident alien. However, your spouse isn’t a qualifying person for head of household purposes. You must have another qualifying person and meet
+8
+Publication 501 (2025)
 

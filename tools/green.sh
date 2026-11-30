@@ -28,7 +28,7 @@ worktree_tree() {
 # The variables that change what a check-all step checks (its corpus, its sample, or the file it reads)
 # rather than how fast it runs. A run with one set is not the run a green record claims, so check_all.sh
 # and check_all_bg.sh refuse to start while one is set in the environment.
-SIZING_ENV="PROPERTY_RUNS INTERVIEW_RULES_RUNS INTERVIEW_RULES_RANDOM_EVERY INTERVIEW_RULES_SEEDS MUTATE_TIER SIBLINGS_BUGS NY_REVIEWS_ROOT REVIEW_PENDING_FILE"
+SIZING_ENV="PROPERTY_RUNS INTERVIEW_RULES_SEED INTERVIEW_RULES_RUNS INTERVIEW_RULES_COMPLETE INTERVIEW_RULES_POOL INTERVIEW_RULES_RANDOM_EVERY INTERVIEW_RULES_SEEDS MUTATE_TIER SIBLINGS_BUGS NY_REVIEWS_ROOT REVIEW_PENDING_FILE"
 
 refuse_sizing_env() {
   local v set=()

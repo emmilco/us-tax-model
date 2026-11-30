@@ -1,0 +1,22 @@
+```yaml
+lines:
+  - id: person.x_other
+    printed: "(helper)"
+    label: "Form 5329 parts other than Part I and the current-year HSA excess: Part II (Coverdell ESA, QTP or ABLE account distributions included in income), Part III/IV prior-year IRA excess contributions (line 9, line 18), Part V (Coverdell ESA excess), Part VI (Archer MSA excess), Part VII line 42 (prior-year HSA excess), Part VIII (ABLE excess), Part IX (excess accumulation, minimum required distribution not received)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [person.x_edu_account, {const: true}]}
+            - op: test
+              any:
+                - {op: test, eq: [person.x_edu_taxable, {const: true}]}
+                - {op: test, eq: [person.x_edu_excess, {const: true}]}
+        - {op: test, eq: [person.x_archer_excess, {const: true}]}
+        - {op: test, eq: [person.x_ira_prior_excess, {const: true}]}
+        - {op: test, eq: [person.x_hsa_prior_excess, {const: true}]}
+        - {op: test, eq: [person.rmd_missed, {const: true}]}
+    note: "The supplied pages do not define this interface. I read it as 'this person must complete a Form 5329 part this tool does not compute'. That covers Part II (f5329 page 1: amounts included in income from a Coverdell ESA, QTP or ABLE account) and Part V/VIII (excess Coverdell ESA or ABLE contributions). It also covers Part VI (Archer MSA excess) and Parts III/IV line 9/18 (prior-year IRA excess remaining). It covers Part VII line 42 (prior-year HSA excess carried in): the collection has only lines 47-49 and no input for line 42's amount. It also covers Part IX (minimum required distribution not received; i5329 p. 9). The education-account answers are read only when person.x_edu_account is true, because they are asked only then. The current-year IRA excess (person.ira_extra_left) is left out: it is a separate screening question for the IRA lines. Whether it belongs here is open."
+```

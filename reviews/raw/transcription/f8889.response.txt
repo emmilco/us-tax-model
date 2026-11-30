@@ -2,10 +2,10 @@
 lines:
   - id: f8889.one
     printed: "(helper)"
-    label: "One Form 8889 (counts this form for the person it is filed for)"
+    label: "One Form 8889 (counts this form)"
     type: Count
-    expr: {op: param, ref: person.one}
-    note: "Interface meaning inferred: a count of one per Form 8889 entry, for totals of forms per person. The IRS pages say only that a separate Form 8889 is completed for each spouse with an HSA."
+    expr: {op: param, ref: ss.one}
+    note: "The IRS text does not define this interface. Read as a count of 1 for each Form 8889 entry, so that forms can be counted."
 
   - id: f8889.h_zero
     printed: "(helper)"
@@ -13,225 +13,169 @@ lines:
     type: NonNegDollars
     expr: {op: param, ref: ss.zero}
 
-  - id: f8889.h_p_self
+  - id: f8889.h_married
     printed: "(helper)"
-    label: "Self-only coverage limit ($4,300)"
-    type: NonNegDollars
-    expr: {op: param, ref: hsa.self_only}
-
-  - id: f8889.h_p_self55
-    printed: "(helper)"
-    label: "Self-only coverage limit if age 55 or older ($5,300)"
-    type: NonNegDollars
-    expr: {op: param, ref: hsa.self_only_55}
-
-  - id: f8889.h_p_fam
-    printed: "(helper)"
-    label: "Family coverage limit ($8,550)"
-    type: NonNegDollars
-    expr: {op: param, ref: hsa.family}
-
-  - id: f8889.h_p_fam55
-    printed: "(helper)"
-    label: "Family coverage limit if unmarried and age 55 or older ($9,550)"
-    type: NonNegDollars
-    expr: {op: param, ref: hsa.family_55}
-
-  - id: f8889.h_p_add
-    printed: "(helper)"
-    label: "Additional contribution amount ($1,000)"
-    type: NonNegDollars
-    expr: {op: param, ref: hsa.additional}
+    label: "Married (filing status married filing jointly or married filing separately)"
+    type: Bool
+    expr: {op: test, any: [{op: test, eq: [f1040.status, {const: "mfj"}]}, {op: test, eq: [f1040.status, {const: "mfs"}]}]}
+    note: "Marital status for the $1,000 additional contribution is read from filing status. A filer who is head of household or a qualifying surviving spouse is treated as unmarried."
 
   - id: f8889.h_age55
     printed: "(helper)"
     label: "Age 55 or older at the end of 2025"
     type: Bool
-    expr:
-      op: test
-      lt: [person.birth_year, {param: age.cut_55}]
-    note: "The pages give no rule for a birthday on January 1. Chosen reading: born before 1971, read from the parent person entry's birth year."
+    expr: {op: test, any: [{op: test, lt: [person.birth_year, {param: age.cut_55}]}, {op: test, all: [{op: test, eq: [person.birth_year, {param: age.cut_55}]}, {op: test, eq: [person.age55_at_year_end, {const: true}]}]}]}
 
-  - id: f8889.h_married
+  - id: f8889.h_clear
     printed: "(helper)"
-    label: "Married at the end of 2025"
+    label: "Eligible individual every month (no Medicare, no other coverage, not a dependent, no general-purpose FSA or HRA)"
     type: Bool
-    expr:
-      op: test
-      any:
-        - {op: test, eq: [f1040.status, {const: "mfj"}]}
-        - {op: test, eq: [f1040.status, {const: "mfs"}]}
-    note: "The pages do not define 'married' for lines 3, 6 and 7. Chosen reading: married means a married filing status (jointly or separately). Single, head of household and qualifying surviving spouse count as unmarried."
+    expr: {op: test, all: [{op: test, eq: [f8889.clear_all_year, {const: true}]}, {op: test, eq: [f8889.fsa, {const: false}]}]}
 
-  - id: f8889.h_fast
+  - id: f8889.h_year_family
     printed: "(helper)"
-    label: "Eligible individual on the first day of every month of 2025 with the same coverage (no month-by-month figures needed)"
+    label: "Eligible individual for the entire year with family HDHP coverage throughout"
     type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, ne: [f8889.coverage_year, {const: "changed"}]}
-        - {op: test, eq: [f8889.clear_all_year, {const: true}]}
-        - {op: test, eq: [f8889.fsa, {const: false}]}
-        - op: test
-          not:
-            op: test
-            all:
-              - {op: test, eq: [f8889.coverage_year, {const: "self_only"}]}
-              - op: test
-                any:
-                  - {op: test, eq: [f8889.spouse_family, {const: true}]}
-                  - {op: test, eq: [f8889.former_spouse_family, {const: true}]}
+    expr: {op: test, all: [{op: test, eq: [f8889.coverage_year, {const: "family"}]}, {op: test, eq: [f8889.h_clear, {const: true}]}]}
+
+  - id: f8889.h_year_self
+    printed: "(helper)"
+    label: "Eligible individual for the entire year with self-only HDHP coverage throughout, not treated as family through a spouse"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [f8889.coverage_year, {const: "self_only"}]}, {op: test, eq: [f8889.h_clear, {const: true}]}, {op: test, any: [{op: test, eq: [f8889.h_married, {const: false}]}, {op: test, eq: [f8889.spouse_family, {const: false}]}]}]}
+
+  - id: f8889.h_months_path
+    printed: "(helper)"
+    label: "Coverage or eligibility changed during the year (Line 3 Limitation Chart and Worksheet applies)"
+    type: Bool
+    expr: {op: test, not: {op: test, any: [{op: test, eq: [f8889.h_year_family, {const: true}]}, {op: test, eq: [f8889.h_year_self, {const: true}]}]}}
 
   - id: f8889.h_family_any
     printed: "(helper)"
-    label: "You or your spouse had family coverage under an HDHP at any time during 2025"
+    label: "You or your spouse had family HDHP coverage at any time during 2025"
     type: Bool
-    expr:
-      op: test
-      any:
-        - op: test
-          all:
-            - {op: test, eq: [f8889.h_fast, {const: true}]}
-            - {op: test, eq: [f8889.coverage_year, {const: "family"}]}
-        - op: test
-          all:
-            - {op: test, eq: [f8889.h_fast, {const: false}]}
-            - op: test
-              any:
-                - {op: test, gt: [f8889.months_family, {const: 0, type: Count}]}
-                - {op: test, eq: [f8889.dec_coverage, {const: "family"}]}
-                - {op: test, eq: [f8889.spouse_family, {const: true}]}
+    expr: {op: test, any: [{op: test, eq: [f8889.h_year_family, {const: true}]}, {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, gt: [f8889.months_family, {const: 0, type: Count}]}]}, {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.last_month, {const: true}]}, {op: test, eq: [f8889.dec_coverage, {const: "family"}]}]}, {op: test, all: [{op: test, eq: [f8889.h_married, {const: true}]}, {op: test, eq: [f8889.spouse_family, {const: true}]}]}]}
+    note: "former_spouse_family is not used. The pages do not say how a marriage that ended during the year changes lines 3 to 7."
 
-  - id: f8889.h_add_line3
+  - id: f8889.h_fam_base
     printed: "(helper)"
-    label: "Line 3 rule (6): age 55 or older and unmarried, or married with self-only HDHP coverage for the entire year"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [f8889.h_age55, {const: true}]}
-        - op: test
-          any:
-            - {op: test, eq: [f8889.h_married, {const: false}]}
-            - {op: test, eq: [f8889.h_family_any, {const: false}]}
-
-  - id: f8889.h_fam55
-    printed: "(helper)"
-    label: "Unmarried and age 55 or older at the end of 2025 (family amount $9,550)"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [f8889.h_age55, {const: true}]}
-        - {op: test, eq: [f8889.h_married, {const: false}]}
-
-  - id: f8889.h_self_amt
-    printed: "(helper)"
-    label: "Monthly chart amount for self-only coverage ($4,300, or $5,300 if age 55 or older)"
+    label: "Family coverage amount ($8,550)"
     type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, eq: [f8889.h_add_line3, {const: true}]}
-          then: f8889.h_p_self55
-        - guard: {op: test, eq: [f8889.h_add_line3, {const: false}]}
-          then: f8889.h_p_self
-    note: "For a married person with family coverage at some time in the year, the line 3 note says the additional amount is figured on line 7. So self-only months use $4,300 for that person."
+    expr: {op: param, ref: hsa.family}
+
+  - id: f8889.h_fam_55
+    printed: "(helper)"
+    label: "Family coverage amount, unmarried and age 55 or older ($9,550)"
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.family_55}
+
+  - id: f8889.h_self_base
+    printed: "(helper)"
+    label: "Self-only coverage amount ($4,300)"
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.self_only}
+
+  - id: f8889.h_self_55
+    printed: "(helper)"
+    label: "Self-only coverage amount, age 55 or older ($5,300)"
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.self_only_55}
 
   - id: f8889.h_fam_amt
     printed: "(helper)"
-    label: "Monthly chart amount for family coverage ($8,550, or $9,550 if unmarried and age 55 or older)"
+    label: "Monthly chart amount for family coverage"
     type: NonNegDollars
     expr:
       op: choose
       alternatives:
-        - guard: {op: test, eq: [f8889.h_fam55, {const: true}]}
-          then: f8889.h_p_fam55
-        - guard: {op: test, eq: [f8889.h_fam55, {const: false}]}
-          then: f8889.h_p_fam
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_age55, {const: true}]}, {op: test, eq: [f8889.h_married, {const: false}]}]}
+          then: f8889.h_fam_55
+        - guard: {op: test, any: [{op: test, eq: [f8889.h_age55, {const: false}]}, {op: test, eq: [f8889.h_married, {const: true}]}]}
+          then: f8889.h_fam_base
 
-  - id: f8889.h_ws_self_all
+  - id: f8889.h_self_amt
     printed: "(helper)"
-    label: "Self-only chart amount times months eligible"
+    label: "Monthly chart amount for self-only coverage"
     type: NonNegDollars
-    expr: {op: multiply_count, amount: f8889.h_self_amt, count: f8889.months_eligible}
-
-  - id: f8889.h_ws_self_fam
-    printed: "(helper)"
-    label: "Self-only chart amount times family-coverage months"
-    type: NonNegDollars
-    expr: {op: multiply_count, amount: f8889.h_self_amt, count: f8889.months_family}
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8889.h_age55, {const: false}]}
+          then: f8889.h_self_base
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_age55, {const: true}]}, {op: test, any: [{op: test, eq: [f8889.h_married, {const: false}]}, {op: test, eq: [f8889.h_family_any, {const: false}]}]}]}
+          then: f8889.h_self_55
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_age55, {const: true}]}, {op: test, eq: [f8889.h_married, {const: true}]}, {op: test, eq: [f8889.h_family_any, {const: true}]}]}
+          then: f8889.h_self_base
+    note: "The page 5 note says that a married person with family coverage at any time figures the additional amount on line 7, not line 3. So $4,300 is used here for that person's self-only months."
 
   - id: f8889.h_ws_self
     printed: "(helper)"
-    label: "Line 3 Limitation Chart and Worksheet: total of the amounts for self-only months"
+    label: "Self-only amount times eligible months"
     type: NonNegDollars
-    expr: {op: subtract_floor0, from: f8889.h_ws_self_all, take: f8889.h_ws_self_fam}
+    expr: {op: multiply_count, amount: f8889.h_self_amt, count: f8889.months_eligible}
 
-  - id: f8889.step1_total
+  - id: f8889.h_ws_fam
     printed: "(helper)"
-    label: "Line 3 Limitation Chart and Worksheet: total of the worksheet amounts only for the months you were treated as having family coverage"
+    label: "Family amount times family months"
     type: NonNegDollars
     expr: {op: multiply_count, amount: f8889.h_fam_amt, count: f8889.months_family}
-    note: "Interface meaning inferred from line 6 Step 1: the worksheet total for family months only, before dividing by 12."
+
+  - id: f8889.h_ws_famself
+    printed: "(helper)"
+    label: "Self-only amount times family months (removed from the self-only total)"
+    type: NonNegDollars
+    expr: {op: multiply_count, amount: f8889.h_self_amt, count: f8889.months_family}
+
+  - id: f8889.h_ws_sum
+    printed: "(helper)"
+    label: "Self-only months plus family months, before adjustment"
+    type: NonNegDollars
+    expr: {op: sum, of: [f8889.h_ws_self, f8889.h_ws_fam]}
 
   - id: f8889.h_ws_total
     printed: "(helper)"
     label: "Line 3 Limitation Chart and Worksheet: total for all months"
     type: NonNegDollars
-    expr: {op: sum, of: [f8889.h_ws_self, f8889.step1_total]}
+    expr: {op: subtract_floor0, from: f8889.h_ws_sum, take: f8889.h_ws_famself}
 
   - id: f8889.h_ws_limit
     printed: "(helper)"
     label: "Limitation. Divide the total by 12"
     type: NonNegDollars
     expr: {op: multiply_rate, amount: f8889.h_ws_total, rate: {param: hsa.twelfth}}
+    note: "The worksheet does not say how to round. The result is rounded half-up to the cent."
 
   - id: f8889.h_dec_amt
     printed: "(helper)"
-    label: "Maximum amount that can be contributed based on the type of HDHP coverage on the first day of the last month of your tax year"
+    label: "Maximum contribution based on HDHP coverage on the first day of the last month of the tax year"
     type: NonNegDollars
     expr:
       op: choose
       alternatives:
-        - guard: {op: test, eq: [f8889.dec_coverage, {const: "self_only"}]}
-          then: f8889.h_self_amt
         - guard: {op: test, eq: [f8889.dec_coverage, {const: "family"}]}
           then: f8889.h_fam_amt
+        - guard: {op: test, eq: [f8889.dec_coverage, {const: "self_only"}]}
+          then: f8889.h_self_amt
         - guard: {op: test, eq: [f8889.dec_coverage, {const: "none"}]}
           then: f8889.h_zero
 
-  - id: f8889.h_dec_applies
-    printed: "(helper)"
-    label: "Eligible individual on December 1 and eligible (or considered eligible under the last-month rule) for the entire year"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, ne: [f8889.dec_coverage, {const: "none"}]}
-        - op: test
-          any:
-            - {op: test, eq: [f8889.months_eligible, {param: hsa.year_months}]}
-            - {op: test, eq: [f8889.last_month, {const: true}]}
-
   - id: f8889.h_ws_or_dec
     printed: "(helper)"
-    label: "Greater of the worksheet limitation or the December 1 coverage amount"
+    label: "Greater of the worksheet limitation and the December 1 coverage maximum"
     type: NonNegDollars
     expr: {op: larger_of, of: [f8889.h_ws_limit, f8889.h_dec_amt]}
 
-  - id: f8889.h_line3_months
+  - id: f8889.h_entire_year
     printed: "(helper)"
-    label: "Line 3 amount when coverage or eligibility changed during the year"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, eq: [f8889.h_dec_applies, {const: true}]}
-          then: f8889.h_ws_or_dec
-        - guard: {op: test, eq: [f8889.h_dec_applies, {const: false}]}
-          then: f8889.h_ws_limit
+    label: "Eligible individual, or considered one under the last-month rule, for the entire year"
+    type: Bool
+    expr: {op: test, any: [{op: test, eq: [f8889.months_eligible, {const: 12, type: Count}]}, {op: test, eq: [f8889.last_month, {const: true}]}]}
+
+  - id: f8889.h_months_bad
+    printed: "(helper)"
+    label: "Month counts inconsistent (family months more than eligible months, or more than 12 eligible months)"
+    type: Bool
+    expr: {op: test, any: [{op: test, gt: [f8889.months_family, f8889.months_eligible]}, {op: test, gt: [f8889.months_eligible, {const: 12, type: Count}]}]}
 
   - id: f8889.line3
     printed: "3"
@@ -240,20 +184,17 @@ lines:
     expr:
       op: choose
       alternatives:
-        - guard:
-            op: test
-            all:
-              - {op: test, eq: [f8889.h_fast, {const: true}]}
-              - {op: test, eq: [f8889.coverage_year, {const: "self_only"}]}
-          then: f8889.h_self_amt
-        - guard:
-            op: test
-            all:
-              - {op: test, eq: [f8889.h_fast, {const: true}]}
-              - {op: test, eq: [f8889.coverage_year, {const: "family"}]}
+        - guard: {op: test, eq: [f8889.h_year_family, {const: true}]}
           then: f8889.h_fam_amt
-        - guard: {op: test, eq: [f8889.h_fast, {const: false}]}
-          then: f8889.h_line3_months
+        - guard: {op: test, eq: [f8889.h_year_self, {const: true}]}
+          then: f8889.h_self_amt
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.h_entire_year, {const: true}]}]}
+          then: f8889.h_ws_or_dec
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.h_entire_year, {const: false}]}]}
+          then: f8889.h_ws_limit
+    refuses:
+      - {when: f8889.h_months_bad, when_known: true}
+    note: "Rules 3 and 4 of the line 3 instructions apply when you were eligible all 12 months or use the last-month rule: the greater of the worksheet and the December 1 coverage maximum. Otherwise rule 5 (worksheet only) applies."
 
   - id: f8889.line4
     printed: "4"
@@ -261,6 +202,7 @@ lines:
     type: NonNegDollars
     expr: {op: param, ref: ss.zero}
     refuses: [f8889.archer]
+    note: "Archer MSA contributions are screened out (f8889.archer), so the supported case is zero."
 
   - id: f8889.line5
     printed: "5"
@@ -268,56 +210,65 @@ lines:
     type: NonNegDollars
     expr: {op: subtract_floor0, from: f8889.line3, take: f8889.line4}
 
+  - id: f8889.h_spouse_hsa
+    printed: "(helper)"
+    label: "Your spouse also has a separate HSA"
+    type: Bool
+    expr: {op: test, any: [{op: test, all: [{op: test, eq: [f1040.status, {const: "mfj"}]}, {op: test, eq: [household.hsa_both, {const: true}]}]}, {op: test, all: [{op: test, eq: [f1040.status, {const: "mfs"}]}, {op: test, eq: [f8889.mfs_spouse_hsa, {const: true}]}]}]}
+
+  - id: f8889.split
+    printed: "(helper)"
+    label: "You and your spouse each have separate HSAs and had family coverage under an HDHP at any time during 2025 (line 6 instructions apply)"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [f8889.h_married, {const: true}]}, {op: test, eq: [f8889.h_spouse_hsa, {const: true}]}, {op: test, eq: [f8889.h_family_any, {const: true}]}]}
+
   - id: f8889.h_fam_each
     printed: "(helper)"
     label: "Treated as having family coverage for each month"
     type: Bool
-    expr:
-      op: test
-      any:
-        - op: test
-          all:
-            - {op: test, eq: [f8889.h_fast, {const: true}]}
-            - {op: test, eq: [f8889.coverage_year, {const: "family"}]}
-        - {op: test, eq: [f8889.months_family, {param: hsa.year_months}]}
-        - op: test
-          all:
-            - {op: test, eq: [f8889.dec_coverage, {const: "family"}]}
-            - {op: test, eq: [f8889.h_dec_applies, {const: true}]}
+    expr: {op: test, any: [{op: test, eq: [f8889.h_year_family, {const: true}]}, {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.months_family, {const: 12, type: Count}]}]}, {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.last_month, {const: true}]}, {op: test, eq: [f8889.dec_coverage, {const: "family"}]}]}]}
 
-  - id: f8889.h_fam_limit
+  - id: f8889.h_fam_ws_limit
     printed: "(helper)"
-    label: "Step 1: refigured line 3 (family-month worksheet total divided by 12)"
+    label: "Worksheet amounts for family months only, divided by 12"
     type: NonNegDollars
-    expr: {op: multiply_rate, amount: f8889.step1_total, rate: {param: hsa.twelfth}}
+    expr: {op: multiply_rate, amount: f8889.h_ws_fam, rate: {param: hsa.twelfth}}
 
-  - id: f8889.h_step1_refig
+  - id: f8889.step1_total
     printed: "(helper)"
-    label: "Step 1: refigured line 5, using the same amount previously entered on line 4"
-    type: NonNegDollars
-    expr: {op: subtract_floor0, from: f8889.h_fam_limit, take: f8889.line4}
-
-  - id: f8889.step1
-    printed: "(helper)"
-    label: "Contribution limit to be divided between spouses (line 5 if treated as having family coverage for each month; otherwise the refigured contribution limit from Step 1)"
+    label: "Step 1: line 3 refigured as the total of the worksheet amounts for the months treated as family coverage only"
     type: NonNegDollars
     expr:
       op: choose
       alternatives:
         - guard: {op: test, eq: [f8889.h_fam_each, {const: true}]}
-          then: f8889.line5
+          then: f8889.line3
         - guard: {op: test, eq: [f8889.h_fam_each, {const: false}]}
-          then: f8889.h_step1_refig
+          then: f8889.h_fam_ws_limit
+    note: "Read as the refigured line 3 amount. When you are treated as having family coverage for each month, it is line 3 itself (first bullet of the line 6 instructions)."
+
+  - id: f8889.step1
+    printed: "(helper)"
+    label: "Step 1: refigured contribution limit (line 5), using the same line 4"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8889.step1_total, take: f8889.line4}
 
   - id: f8889.h_half
     printed: "(helper)"
-    label: "Step 2: the limit divided equally between you and your spouse"
+    label: "Step 2: one-half of the Step 1 limit (equal division)"
     type: NonNegDollars
     expr: {op: multiply_rate, amount: f8889.step1, rate: {param: hsa.half}}
+    note: "An odd cent is rounded half-up to your share. Your spouse's part is the rest."
+
+  - id: f8889.h_alloc_over
+    printed: "(helper)"
+    label: "Agreed allocation is more than the Step 1 limit"
+    type: Bool
+    expr: {op: test, gt: [f8889.allocated, f8889.step1]}
 
   - id: f8889.share_raw
     printed: "(helper)"
-    label: "Your part of the divided contribution limit (equal division, or the different allocation you both agree on)"
+    label: "Step 2: your part of the Step 1 limit (equal, or the allocation you both agree on)"
     type: NonNegDollars
     expr:
       op: choose
@@ -326,53 +277,33 @@ lines:
           then: f8889.h_half
         - guard: {op: test, eq: [f8889.allocation, {const: "agreed"}]}
           then: f8889.allocated
+    refuses:
+      - {when: f8889.h_alloc_over, when_known: true}
+
+  - id: f8889.h_spouse_part
+    printed: "(helper)"
+    label: "Step 2: part of the contribution limit allocated to your spouse"
+    type: Dollars
+    expr: {op: subtract, from: f8889.step1, take: f8889.share_raw}
 
   - id: f8889.h_step3
     printed: "(helper)"
-    label: "Step 3: Subtract the part of the contribution limit allocated to your spouse from the amount determined in Step 1"
+    label: "Step 3: subtract the part allocated to your spouse from the Step 1 amount"
     type: NonNegDollars
-    expr: {op: smaller_of, of: [f8889.share_raw, f8889.step1]}
-    note: "Your part is step 1 less your spouse's part. An agreed allocation above step 1 is limited to step 1, which keeps your spouse's part from going below zero."
+    expr: {op: subtract_floor0, from: f8889.step1, take: f8889.h_spouse_part}
 
-  - id: f8889.h_other
+  - id: f8889.h_other_limits
     printed: "(helper)"
-    label: "Step 4: other contribution limits that apply for the tax year (line 5 less the Step 1 limit)"
+    label: "Step 4: other contribution limits that apply for the tax year (the part of line 5 not from family months)"
     type: NonNegDollars
     expr: {op: subtract_floor0, from: f8889.line5, take: f8889.step1}
-    note: "The pages do not say how to figure the 'other contribution limits'. Chosen reading: the part of line 5 not attributable to family months (zero when you are treated as having family coverage each month)."
+    note: "The instructions do not define 'any other contribution limits'. Read as line 5 less the Step 1 refigured limit, which is the self-only months' share."
 
   - id: f8889.step4_total
     printed: "(helper)"
-    label: "Step 4: Determine any other contribution limits that apply for the tax year and add that amount to the result in Step 3"
+    label: "Step 4: Step 3 result plus any other contribution limits"
     type: NonNegDollars
-    expr: {op: sum, of: [f8889.h_step3, f8889.h_other]}
-
-  - id: f8889.h_both_hsa
-    printed: "(helper)"
-    label: "You and your spouse each have separate HSAs"
-    type: Bool
-    expr:
-      op: test
-      any:
-        - op: test
-          all:
-            - {op: test, eq: [f1040.status, {const: "mfj"}]}
-            - {op: test, eq: [household.hsa_both, {const: true}]}
-        - op: test
-          all:
-            - {op: test, eq: [f1040.status, {const: "mfs"}]}
-            - {op: test, eq: [f8889.mfs_spouse_hsa, {const: true}]}
-
-  - id: f8889.split
-    printed: "(helper)"
-    label: "You and your spouse each have separate HSAs and had family coverage under an HDHP at any time during 2025 (line 6 special rules apply)"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [f8889.h_married, {const: true}]}
-        - {op: test, eq: [f8889.h_both_hsa, {const: true}]}
-        - {op: test, eq: [f8889.h_family_any, {const: true}]}
+    expr: {op: sum, of: [f8889.h_step3, f8889.h_other_limits]}
 
   - id: f8889.line6
     printed: "6"
@@ -381,43 +312,41 @@ lines:
     expr:
       op: choose
       alternatives:
-        - guard: {op: test, eq: [f8889.split, {const: true}]}
-          then: f8889.step4_total
         - guard: {op: test, eq: [f8889.split, {const: false}]}
           then: f8889.line5
+        - guard: {op: test, eq: [f8889.split, {const: true}]}
+          then: f8889.step4_total
 
-  - id: f8889.h_line7_applies
+  - id: f8889.h_l7_applies
     printed: "(helper)"
-    label: "Age 55 or older at the end of 2025, married, and you or your spouse had family coverage under an HDHP at any time during 2025"
+    label: "Age 55 or older at the end of 2025, married, and you or your spouse had family coverage at any time"
     type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [f8889.h_age55, {const: true}]}
-        - {op: test, eq: [f8889.h_married, {const: true}]}
-        - {op: test, eq: [f8889.h_family_any, {const: true}]}
+    expr: {op: test, all: [{op: test, eq: [f8889.h_age55, {const: true}]}, {op: test, eq: [f8889.h_married, {const: true}]}, {op: test, eq: [f8889.h_family_any, {const: true}]}]}
 
-  - id: f8889.h_line7_full
+  - id: f8889.h_l7_all_year
     printed: "(helper)"
-    label: "Eligible (or considered eligible) for all months of 2025"
+    label: "Items (1) and (2) of the line 7 instructions apply to all months"
     type: Bool
-    expr:
-      op: test
-      any:
-        - {op: test, eq: [f8889.h_fast, {const: true}]}
-        - {op: test, eq: [f8889.h_dec_applies, {const: true}]}
+    expr: {op: test, any: [{op: test, eq: [f8889.h_year_family, {const: true}]}, {op: test, all: [{op: test, eq: [f8889.h_months_path, {const: true}]}, {op: test, eq: [f8889.h_entire_year, {const: true}]}]}]}
 
-  - id: f8889.h_l7_months
+  - id: f8889.h_additional
+    printed: "(helper)"
+    label: "Additional contribution amount ($1,000)"
+    type: NonNegDollars
+    expr: {op: param, ref: hsa.additional}
+
+  - id: f8889.h_add_months
     printed: "(helper)"
     label: "Additional Contribution Amount Worksheet line 1: $1,000 × number of months eligible"
     type: NonNegDollars
-    expr: {op: multiply_count, amount: f8889.h_p_add, count: f8889.months_eligible}
+    expr: {op: multiply_count, amount: f8889.h_additional, count: f8889.months_eligible}
 
-  - id: f8889.h_l7_ws
+  - id: f8889.h_add_prorated
     printed: "(helper)"
-    label: "Additional Contribution Amount Worksheet line 2: Divide line 1 by 12"
+    label: "Additional Contribution Amount Worksheet line 2: divide line 1 by 12"
     type: NonNegDollars
-    expr: {op: multiply_rate, amount: f8889.h_l7_months, rate: {param: hsa.twelfth}}
+    expr: {op: multiply_rate, amount: f8889.h_add_months, rate: {param: hsa.twelfth}}
+    note: "Worksheet line 1 counts all eligible months, as the worksheet is worded. Item (1) of the line 7 instructions could be read to count family months only. Rounded half-up to the cent."
 
   - id: f8889.line7
     printed: "7"
@@ -426,21 +355,12 @@ lines:
     expr:
       op: choose
       alternatives:
-        - guard: {op: test, eq: [f8889.h_line7_applies, {const: false}]}
+        - guard: {op: test, eq: [f8889.h_l7_applies, {const: false}]}
           then: f8889.h_zero
-        - guard:
-            op: test
-            all:
-              - {op: test, eq: [f8889.h_line7_applies, {const: true}]}
-              - {op: test, eq: [f8889.h_line7_full, {const: true}]}
-          then: f8889.h_p_add
-        - guard:
-            op: test
-            all:
-              - {op: test, eq: [f8889.h_line7_applies, {const: true}]}
-              - {op: test, eq: [f8889.h_line7_full, {const: false}]}
-          then: f8889.h_l7_ws
-    note: "Open point: worksheet line 1 says 'number of months eligible' under conditions that mention family coverage. Chosen reading: all months you were an eligible individual (not in Medicare). The line 3 note moves the additional amount of a married person with family coverage at any time to line 7."
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_l7_applies, {const: true}]}, {op: test, eq: [f8889.h_l7_all_year, {const: true}]}]}
+          then: f8889.h_additional
+        - guard: {op: test, all: [{op: test, eq: [f8889.h_l7_applies, {const: true}]}, {op: test, eq: [f8889.h_l7_all_year, {const: false}]}]}
+          then: f8889.h_add_prorated
 
   - id: f8889.line8
     printed: "8"
@@ -454,6 +374,7 @@ lines:
     type: NonNegDollars
     expr: {op: param, ref: ss.zero}
     refuses: [f8889.ira_transfer]
+    note: "Qualified HSA funding distributions are screened out (f8889.ira_transfer), so the supported case is zero."
 
   - id: f8889.line11
     printed: "11"
@@ -467,40 +388,55 @@ lines:
     type: NonNegDollars
     expr: {op: subtract_floor0, from: f8889.line8, take: f8889.line11}
 
+  - id: f8889.h_l13_min
+    printed: "(helper)"
+    label: "Smaller of line 2 or line 12"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [f8889.line2, f8889.line12]}
+
   - id: f8889.line13
     printed: "13"
     label: "HSA deduction (see instructions)"
     type: NonNegDollars
-    expr: {op: smaller_of, of: [f8889.line2, f8889.line12]}
-    note: "Not encoded: the instructions also add the smaller of Form 5329 line 43 or the prior-year excess carried in. The closed Form 8889 interface has no prior-year excess figure, so line 13 is the smaller of line 2 or line 12."
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8889.line2, {const: 0}]}
+          then: f8889.line2
+        - guard: {op: test, gt: [f8889.line2, {const: 0}]}
+          then: f8889.h_l13_min
+    refuses: [f8889.excess_withdrawn]
+    note: "The smaller of line 2 or line 12 (zero when line 2 is zero). The Form 5329 instructions also add to line 13 a deductible prior-year excess (the smaller of Form 5329 line 43, or line 42 over line 44). That is not encoded because no input or line here supplies it."
 
-  - id: f8889.h_contrib_total
+  - id: f8889.h_excess_own
     printed: "(helper)"
-    label: "Your contributions plus employer contributions and qualified HSA funding distributions (lines 2 and 11)"
+    label: "Excess contributions you make: line 2 minus line 13"
     type: NonNegDollars
-    expr: {op: sum, of: [f8889.line2, f8889.line11]}
+    expr: {op: subtract_floor0, from: f8889.line2, take: f8889.line13}
+
+  - id: f8889.h_employer_excess
+    printed: "(helper)"
+    label: "Excess employer contributions: employer contributions over line 8 reduced by the qualified HSA funding distribution"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f8889.line11, take: f8889.line8}
+
+  - id: f8889.h_employer_unreported
+    printed: "(helper)"
+    label: "Excess employer contributions not included in income on Form W-2"
+    type: Bool
+    expr: {op: test, all: [{op: test, gt: [f8889.h_employer_excess, {const: 0}]}, {op: test, eq: [f8889.employer_in_box1, {const: false}]}]}
 
   - id: f8889.excess_amt
     printed: "(helper)"
-    label: "Excess contributions (yours and your employer's) over the limitation on line 8"
+    label: "Total 2025 excess HSA contributions (yours and your employer's)"
     type: NonNegDollars
-    expr: {op: subtract_floor0, from: f8889.h_contrib_total, take: f8889.line8}
-    refuses: [f8889.excess_withdrawn]
-    note: "Interface meaning inferred. It combines your excess (line 2 less line 13) and the excess employer contributions (line 9 less line 8), the excess Form 5329 line 47 reports. Whether the employer excess is already in W-2 box 1 (employer_in_box1) affects only 'Other income', which is not figured here. The Part III inputs (ira_prior, ira_gap, testing_prior, disabled) are not used by Parts I and II."
-
-  - id: f8889.h_inherited_refuse
-    printed: "(helper)"
-    label: "Interest acquired in an HSA because of the death of an account beneficiary other than an earlier-year spouse case (Death of Account Beneficiary rules)"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [f8889.inherited_any, {const: true}]}
-        - {op: test, eq: [f8889.inherited_case, {const: "other"}]}
+    expr: {op: sum, of: [f8889.h_excess_own, f8889.h_employer_excess]}
+    refuses: [f8889.excess_withdrawn, f8889.h_employer_unreported]
+    note: "Read as the Form 5329 line 47 amount: line 2 over the deduction plus excess employer contributions. Employer excess that is not in Form W-2 box 1 must be reported as Other income, which is not computed here, so it is refused."
 
   - id: f8889.h_rollover_over
     printed: "(helper)"
-    label: "Rollover amount is more than the total distributions on line 14a"
+    label: "Rollover amount is more than total distributions"
     type: Bool
     expr: {op: test, gt: [f8889.rollover, f8889.line14a]}
 
@@ -516,23 +452,26 @@ lines:
         - guard: {op: test, gt: [f8889.line14a, {const: 0}]}
           then: f8889.rollover
     refuses:
-      - f8889.owner_died
-      - f8889.h_inherited_refuse
-      - f8889.dist_code
-      - f8889.mistake_repaid
-      - f8889.loan
       - f8889.excess_withdrawn
       - {when: f8889.h_rollover_over, when_known: true}
+
+  - id: f8889.h_inherited_other
+    printed: "(helper)"
+    label: "Interest in an HSA acquired on the death of an account beneficiary, other than the supported cases"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [f8889.inherited_any, {const: true}]}, {op: test, eq: [f8889.inherited_case, {const: "other"}]}]}
 
   - id: f8889.line14c
     printed: "14c"
     label: "Subtract line 14b from line 14a"
     type: NonNegDollars
     expr: {op: subtract_floor0, from: f8889.line14a, take: f8889.line14b}
+    refuses: [f8889.owner_died, f8889.loan, f8889.mistake_repaid, f8889.dist_code, f8889.h_inherited_other]
+    note: "The form subtracts with no floor. A floor at zero is used so the result is proved nonnegative. Line 14b cannot exceed line 14a because of the consistency refusal on line 14b."
 
   - id: f8889.h_medical_over
     printed: "(helper)"
-    label: "Distributions used for qualified medical expenses are more than line 14c"
+    label: "Medical distributions entered are more than line 14c"
     type: Bool
     expr: {op: test, gt: [f8889.medical, f8889.line14c]}
 
@@ -545,17 +484,9 @@ lines:
       alternatives:
         - guard: {op: test, eq: [f8889.line14c, {const: 0}]}
           then: f8889.h_zero
-        - guard:
-            op: test
-            all:
-              - {op: test, gt: [f8889.line14c, {const: 0}]}
-              - {op: test, eq: [f8889.medical_all, {const: true}]}
+        - guard: {op: test, all: [{op: test, gt: [f8889.line14c, {const: 0}]}, {op: test, eq: [f8889.medical_all, {const: true}]}]}
           then: f8889.line14c
-        - guard:
-            op: test
-            all:
-              - {op: test, gt: [f8889.line14c, {const: 0}]}
-              - {op: test, eq: [f8889.medical_all, {const: false}]}
+        - guard: {op: test, all: [{op: test, gt: [f8889.line14c, {const: 0}]}, {op: test, eq: [f8889.medical_all, {const: false}]}]}
           then: f8889.medical
     refuses:
       - {when: f8889.h_medical_over, when_known: true}
@@ -581,24 +512,17 @@ lines:
       alternatives:
         - guard: {op: test, eq: [f8889.line16, {const: 0}]}
           then: f8889.h_zero
-        - guard:
-            op: test
-            all:
-              - {op: test, gt: [f8889.line16, {const: 0}]}
-              - {op: test, eq: [f8889.line17a, {const: false}]}
+        - guard: {op: test, all: [{op: test, gt: [f8889.line16, {const: 0}]}, {op: test, eq: [f8889.line17a, {const: false}]}]}
           then: f8889.line16
-        - guard:
-            op: test
-            all:
-              - {op: test, gt: [f8889.line16, {const: 0}]}
-              - {op: test, eq: [f8889.line17a, {const: true}]}
+        - guard: {op: test, all: [{op: test, gt: [f8889.line16, {const: 0}]}, {op: test, eq: [f8889.line17a, {const: true}]}]}
           then: f8889.subject_part
+    refuses:
+      - {when: f8889.h_subject_over, when_known: true}
 
   - id: f8889.line17b
     printed: "17b"
     label: "Additional 20% tax (see instructions). Enter 20% (0.20) of the distributions included on line 16 that are subject to the additional 20% tax. Also, include this amount in the total on Schedule 2 (Form 1040), Part II, line 17c"
     type: NonNegDollars
     expr: {op: multiply_rate, amount: f8889.h_subject, rate: {param: hsa.additional_rate}}
-    refuses:
-      - {when: f8889.h_subject_over, when_known: true}
+    note: "Rounded half-up to the cent."
 ```

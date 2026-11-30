@@ -835,6 +835,47 @@
   {
    "printed": "9",
    "project_expr_sha256": "588887578e47193dcd939d3ca85821e16eba2d29f68629665bbbc3fe3073a969",
+   "second_expr_sha256": "25a69acfe7e68773ead53ce1de9dfa9a22bd8648f172e9b362fd9cea0658e30e",
+   "ruling": "Ruling: ambiguity; as ruled on this line on an earlier round (\"ambiguity; p590a p. 7: \"Self-employment loss. If you have a net loss from self-employment, don’t subtract the loss from your salaries or wages when figuring your total compensation.\" The project floors each spouse's self-employment earned income at zero before adding (amb.2025.ira_se_floor, owner decision); the candidate floors the combined total, the other recorded reading. Triage executable-triage-v1 (triage/ira.json; 1,083 fixtures, 500 generated returns seed 20261026, 57 partial records): 671 of 1640 comparisons agree; 921 candidate-unknown, 46 project-refuses, 2 value. The 2 value records are joint returns where one spouse has a Schedule C loss (generated 293: $157,316.78 against $109,209.37; generated 491), both refused for other gates. Of the 921 candidate-unknown records, 792 are returns without a Schedule C where the candidate's unconditional ira.se_capital screen asks a questio...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2746 of 3410 agree; {\"candidate-refuses\": 1, \"candidate-unknown\": 641, \"project-refuses\": 13, \"project-unknown\": 9}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "31a0a66dbfa97001a6a6c6122e42b66cec034588e4b46a9da2c467b57db3aa10",
+   "date": "2026-11-30",
+   "run": "5834f961f434bfb779e3f0d5458359d92bc658b1e37484075d9f71b47f1d5336",
+   "subject_key": "a78a9a955bcefcea6e44b4e5e1d99d9246673028167e6b4ca882fab92eeadb1f",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@ira",
+     "fixture:classm.f2441.2.deepseek@ira",
+     "fixture:classm.f2441.3.deepseek@ira",
+     "fixture:classm.f2441.4.deepseek@ira",
+     "fixture:classm.f2441.5.deepseek@ira",
+     "fixture:classm.f2441.6.deepseek@ira",
+     "fixture:classm.dependent.3.deepseek@ira",
+     "fixture:classm.asset.1@ira",
+     "fixture:classm.s179.3@ira",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@ira",
+     "fixture:stage16.cleanup.refuse.f1040_line16@ira",
+     "fixture:stage16.cleanup.refuse.scope_credits@ira",
+     "fixture:stage16.cleanup.refuse.f2441_line24@ira",
+     "fixture:stage16.cleanup.refuse.f4952_unsupported@ira",
+     "fixture:t264.f4952.unsupported_with_interest@ira",
+     "fixture:stage16.cleanup.f8959_line16_se_refused@ira",
+     "fixture:mutation.t2.qss_s1a_tips_ot_car@ira",
+     "fixture:mutation.t2.asset.bonus_mixed_line14@ira",
+     "fixture:mutation.t2.scveh.bonus_mixed_line16@ira"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "9",
+   "project_expr_sha256": "588887578e47193dcd939d3ca85821e16eba2d29f68629665bbbc3fe3073a969",
    "second_expr_sha256": "f87208b29aa8839f9c7e907667ab3b3ea84b3b6f208ede0b69fc04973cf6e3da",
    "ruling": "Ruling: ambiguity; p590a p. 7: \"Self-employment loss. If you have a net loss from self-employment, don’t subtract the loss from your salaries or wages when figuring your total compensation.\" The project floors each spouse's self-employment earned income at zero before adding (amb.2025.ira_se_floor, owner decision); the candidate floors the combined total, the other recorded reading. Triage executable-triage-v1 (triage/ira.json; 1,083 fixtures, 500 generated returns seed 20261026, 57 partial records): 671 of 1640 comparisons agree; 921 candidate-unknown, 46 project-refuses, 2 value. The 2 value records are joint returns where one spouse has a Schedule C loss (generated 293: $157,316.78 against $109,209.37; generated 491), both refused for other gates. Of the 921 candidate-unknown records, 792 are returns without a Schedule C where the candidate's unconditional ira.se_capital screen asks a question whose answer is necessarily No (representation), and 129 have a Schedule C but no traditional contributions, where the source needs no such answer (model error in the candidate's screen). The 46 project-refuses records are Schedule C returns refused by cited Schedule C and plan screens (person.sc[].screened, s179.multi, person.plan_screened), scope. Project stands.",
    "context": "176d9e42d121db4a7e3216140c5154a5a03d2804125c591c94992fd3e5f123a6",

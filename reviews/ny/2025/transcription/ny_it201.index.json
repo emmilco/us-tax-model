@@ -6,15 +6,15 @@
  "head_rows": {
   "printed lines compared": "168",
   "agree / disagree / missing": "83 / 85 / 0",
-  "line-scoped reviews": "12 (latest 2026-11-30); see Line-scoped reviews"
+  "line-scoped reviews": "11 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
    "key": "C",
-   "record": "7d418ad615aaa4cde2942b75c63fd0a26b06848a847e60b43ed7a17e72598bba",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; the reply always asks New York's item C question; the project takes a federal Yes to sa.dependent and asks the New York question only after a federal No (ny_it201.item_c_if_not_federal). A federal Yes ('Can someone claim you or your spouse as a dependent', which excludes a claimant who need not file) implies New York's broader Yes ('If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box', IT-201-I p. 5, Item C; 'even if the other taxpayer did not claim you'), so the two agree whenever the filer answers consistently. Triage b7f692226401: 2,845/2,883 agree; 6 value differences, all on refused returns, and 32 candidate-unknown, every one because the interview does not ask ny_it201.ask.item_c after a federal Yes. Owner decision B8; amb.ny.2025.item_c.",
-   "subject_key": "147f087729fcc459637c1b521aab9888143d68b10cf60c3843d2959ba4ce163a"
+   "ruling": "Ruling: representation; the reply always asks New York's item C question; the project takes a federal Yes to sa.dependent and asks the New York question only after a federal No (ny_it201.item_c_if_not_federal). A federal Yes ('Can someone claim you or your spouse as a dependent', which excludes a claimant who need not file) implies New York's broader Yes ('If you can be claimed as a dependent on another taxpayer's federal return, you must mark an X in the Yes box', IT-201-I p. 5, Item C; 'even if the other taxpayer did not claim you'), so the two agree whenever the filer answers consistently. Triage b7f692226401: 2,845/2,883 agree; 6 value differences, all on refused returns, and 32 candidate-unknown, every one because the interview does not ask ny_it201.ask.item_c after a federal Yes. Owner decision B8; amb.ny.2025.item_c. This round reruns the line because lane iorder marked the gated inputs (ny_it201.ask.item_c, ny_it201.ask.use_tax_exact) gated_by their existing gate lines; no expression or value changed. The earlier reading stands; project retained.",
+   "subject_key": "4520f9f84edff39d519d005ff4bca7f4340b42f96ffbb8e379027bb7325bb631"
   },
   {
    "key": "H (count)",
@@ -260,9 +260,9 @@
   },
   {
    "key": "34",
-   "record": "5b4b6656d5b9d9a3b6e772d68e427cf2187402f258225f7742a4317dafcf7464",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "AGREE",
-   "subject_key": "da4095c3507571aff18faaf690b7e5376416836cf70c766f5e6f890c45e31745"
+   "subject_key": "2ebc289cb4341066c840b9c10ebd593a8eabdfad2b6c65e5049de13b4fb971da"
   },
   {
    "key": "35",
@@ -833,10 +833,10 @@
   },
   {
    "key": "59",
-   "record": "c393341d06bfe03a7b396f59356ef74addce2f150723285bf852a4d084323911",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (reviews/raw/transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935).",
-   "subject_key": "f6117c34befc5941dd07d8a29be00ca8a303eaaed76072ff4563b8ebaacfbea5"
+   "ruling": "Ruling: representation; ny_it201i p. 18, Line 59. Both give the chart amount when a purchase was made without (or below) New York tax and not every such purchase is a DMV item, and zero otherwise; the project nests the DMV question under its parent gate, the reply tests the two answers side by side. Executable triage (reviews/raw/transcription/triage/ny/2025/ny_it201.json, this pass): 5,266/5,267 agree; differences {\"project-unknown\": 1}; on completed returns none. Rerun for the wording of ny_it201.ask.bought_untaxed (BUG-0935). This round reruns the line because lane iorder marked the gated inputs (ny_it201.ask.item_c, ny_it201.ask.use_tax_exact) gated_by their existing gate lines; no expression or value changed. The earlier reading stands; project retained.",
+   "subject_key": "6c37e6013ceca768d0ed24b7feb42e919cb828445568b130d4fab63232db1f34"
   },
   {
    "key": "60",
@@ -890,9 +890,9 @@
   },
   {
    "key": "68",
-   "record": "49f1f34f0950245b1aef3221480cd91dc59d8894ce810fade0b711b2f89efe03",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "AGREE",
-   "subject_key": "92941825db828a20478fa4cd20a8d68db45ba2b5d23c7b783ada98b2781baa35"
+   "subject_key": "000781bfaa60ac32268e6e0e96f5693363be971a9990ffeca8ef3950e389643d"
   },
   {
    "key": "(69) (ny_it201.stc_income)",
@@ -981,15 +981,15 @@
   },
   {
    "key": "72",
-   "record": "735acace21610a59c99916b4c2dd9ee1b907bf7b75f0b34b5008ef2a883094b1",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "AGREE",
-   "subject_key": "8bfbaa99d098705b14fe24ee85135987afec6ab3c293a1403f394fea7a65c3d8"
+   "subject_key": "f5c4f3d788743325b84506ac4cd99cdd5fa64d043af648cbc9215bdd168c11c3"
   },
   {
    "key": "73",
-   "record": "735acace21610a59c99916b4c2dd9ee1b907bf7b75f0b34b5008ef2a883094b1",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "AGREE",
-   "subject_key": "f91fb77e6ed88f6ad5a9f882862e258f88a2608f59d24c2dad1220a6be900200"
+   "subject_key": "61fa517d73348fe0a42512771ab08b3b4dc8f45629e085ca3acc22c2009d539f"
   },
   {
    "key": "74",
@@ -1051,9 +1051,9 @@
   },
   {
    "key": "82",
-   "record": "5b4b6656d5b9d9a3b6e772d68e427cf2187402f258225f7742a4317dafcf7464",
+   "record": "8bff96fc3f4bb308b7ed26531d0e9a3dfadf3bf7be8bfc33bcf6f25f85857393",
    "status": "AGREE",
-   "subject_key": "8787a554684f022a9e2f701cb2743c26bb2875ea53ea8c623532a94d703c0859"
+   "subject_key": "038d4e171d8ab21b7bb9603e742721285c3b46c7569633e0238ee18f23ae618a"
   },
   {
    "key": "(77)",
@@ -1104,7 +1104,7 @@
   }
  ],
  "subjects": {
-  "C": "6d30a98bb9aa0b6fd436a4a8e490ae176b89a0d1fd2cfc3fd57273b95d1f3357",
+  "C": "3ec603dd41960251635e0ab1e82d85ee221ee0281e5445916f06e0f63978cfdb",
   "H (count)": "c775556cf6baebf885155f3e0e760fff74624401c1c24b030e770258031b62a5",
   "1": "a13920c28973f76b080802da6bc6bf36d6aafdd2ee6e107245e6a2619b536c03",
   "2": "0ab699890c51786638b6f0c1b93f2c9a51e56b9ec03cfab26033df0c734de77c",
@@ -1142,7 +1142,7 @@
   "33": "a0c21f6f0a8e7e815639bafc8edc228d1c12f5a0edb74e134b42188ab7914b5d",
   "(table) (ny_it201.std_deduction)": "3e8b1b4b2e252ed6b695dc85b7a73edab55b2b040929199658937ce7a7fe82b2",
   "(table) (ny_it201.std_deduction_dependent)": "c07f2439085f2c2d07e3a2b0be460af7dae29460bdd55deb9bf61f0415e4681f",
-  "34": "59109b8640a3e299808d94bb2ec76c34bcb5da2d8b89171418e93df92a01a6df",
+  "34": "24bc88c8951b4c258b117daebbf24201edfb75855699b6a9cfad6bd0c37d4013",
   "35": "9d610a8ea56ab1ad19975ad8f2472ecf605a5c0cdbaeb39e77bab3d079bdd86c",
   "36": "e8f5476b99522afe40f29c0a8e17fa58160974e4f7023814e5462af4d12b4a0c",
   "37": "811219783cf3019c714cddd44a54c90c9f0728552d6bb4184d0f5eb659d95cfa",
@@ -1230,7 +1230,7 @@
   "(chart) (ny_it201.sut.cap)": "bc3867caeff5c2ce46a56af458bf69baf597cced77741c5a77da1d6cd50bfe65",
   "(chart) (ny_it201.sut.top)": "3f337836dcc9231409008d5ffa2d8fd4efd0f392d18987ef2eb91f6b587d3fc7",
   "(chart) (ny_it201.sut.chart)": "f490093538fc554603fa13fbad139b3e32a8a2596400e226d1e3bc28d80f8fbc",
-  "59": "3d9772483eac4b1a161645720c368f8b0d731b3afd6ec07dfac2f448d8aaf8bf",
+  "59": "0ea281ef34e976da3024d06d40697eca409205ff4a68e5d1fd609d135c5214ad",
   "60": "178b3aea541212cd6e1b0cd15cbe019527381140b66487bac2fd04adfdd4a50b",
   "61": "0b1b43168dba06f33619b3fe34032977426efaeca1c9b52368dfb6046db94791",
   "62": "6f15d5a82c661c9f283180e613bb2b496ada9cadd3c892cb5f65dcbf5a2ca901",
@@ -1239,7 +1239,7 @@
   "65": "608d5c54b046b0074bcc8348156bd1f8277fe57f0f2e287e2bc232815463d3d4",
   "66": "9184d921bf71f25c0b753169559508fa01f5f34f8035a24e2c258c01cfba3389",
   "67": "b7e4daa5198a4053711cdafce5e38b1fe01f2c6fe6e0e885398856fc6e0dcbf6",
-  "68": "a8c45152cbe777daf7d3de4c02e9bbc9cfbcc9d2fe1fee9bffd408ae867bf05f",
+  "68": "8621cf305e5dbf6d522205d254c3d706a57a3da027cdcedc8e312f8c593267f6",
   "(69) (ny_it201.stc_income)": "62ba7be73352ad33cd177abe32908842d63b53a47c561e73c6aeaea1061c5cae",
   "(69) (ny_it201.stc_fixed_amount)": "465c3ee72cd12b7930ba6e0405cdcd11e4c2584be267c8cdbef3d9a89fa5daef",
   "69": "588066351f475d0705e98077689e393c707abf08fdfa523811de1e844d378172",
@@ -1253,8 +1253,8 @@
   "70": "e3aaff16e76e6a984478fa45884823613b76ac2184a4331fe4f601c9d385b814",
   "70a": "86ebfabea438b8b09e9a1082ab0de9768429259c76f2f63dedc36c21fb09d41d",
   "71": "ad8327098fd580d523c4e65af05619ffcffed9970e993d7abc90bc4efbe6c2b6",
-  "72": "c3a3050b9c74970d8aa2d3cb36c1f5734a1b07e39ad6ec50eb59839e2719574e",
-  "73": "fc3d7cf3a2c3b0bb4942fb606139d5f20f64c2e301e3e9208e2c12c48eb98a04",
+  "72": "b6d7c6c02b18ee9df620346d5e68ea2e30ddabc06c8e013094a3f40dab9654de",
+  "73": "0e0d358714a7726cde5645be2efa1a7c66696d847f550985320ff3fc2aeff21c",
   "74": "408aacfa9a75dc6246b58dbf0fe1a10e8852e1d560574e40c13e633b35d5ba08",
   "75": "b4313a0966cbd8c37323bbe32e2f84ee1295a0f0a6923998baef1b3cc5dfc266",
   "76": "1f2d5edbf9b8bd837b49af39ff261c272840839f78c6fb5ae20379173f8815e6",
@@ -1264,7 +1264,7 @@
   "(81) (ny_it201.safe_harbor_110)": "041a2d1b5e64267e830e1ab4043fb50966eb1ed72e12f0968bc9c14ebb203404",
   "(81) (ny_it201.safe_harbor)": "ca4509b83345181872175ebfee780dd9deb2961fdebdf14cd66e9f9e9562be82",
   "81": "ae1145e9853fbe17d801252d0254b584406505f94474c490086cbfe156a2e144",
-  "82": "2770b65d515e92302f70c93fc335e9946b6af7f605d0655e1e0ca9f0bfe0e068",
+  "82": "6bd3ab039676f838d9e32d111865cba14e93819a8413992a9ec0f6be99655c11",
   "(77)": "4375e1f0e0866c428c3d6d860b0d2ffb70bb1e712f017ae7680d9e995df42049",
   "77": "29fd7542de31bcd9346db1baf2ae8a85089faa1b107e02260b5e7fbe5a35dcea",
   "79": "60626d1440b7a5b5c0a70c457dc7ca4e784855e28c6b1cfdda4cd7e1fc7c13be",

@@ -30,6 +30,7 @@ form:
     printed: (helper)
     label: You (or, on a joint return, your spouse) paid interest on a student loan in 2025
     type: Bool
+    gated_by: sli.any_if_not_mfs
     expr:
       op: input
       source: Did you (or, on a joint return, your spouse) pay interest on a student loan in 2025?

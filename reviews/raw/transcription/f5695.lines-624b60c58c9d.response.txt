@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: f5695.h_two_homes_joint
+    printed: "(helper)"
+    label: "Married filing jointly with separate main homes (lines 17a through 30 completed on a separate Form 5695 for each main home and the combined amount entered on line 30 of one form)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f5695.separate_homes, {const: true}]}
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+    cite: "i5695 (2025) p. 3, Married taxpayers with more than one home"
+  - id: f5695.line30
+    printed: "30"
+    label: "Add lines 28 and 29h"
+    type: NonNegDollars
+    expr: {op: sum, of: [f5695.line28, f5695.line29h]}
+    refuses: [f5695.h_two_homes_joint]
+    cite: "f5695 (2025) p. 4, line 30; i5695 (2025) p. 3, Married taxpayers with more than one home"
+    note: "Line 30 is always shown, so it has no shown_when. The instructions say that on a joint return where each spouse owned and lived apart in a separate main home, you complete lines 17a through 30 on a separate Form 5695 for each home. You then enter the combined line 30 amount on one of the forms. This transcription computes a single form only. That case is therefore refused through a helper built from the existing f5695.separate_homes input and the Form 1040 filing status, rather than added as a new input for the other form's amount. Line 30 is otherwise the plain sum of lines 28 and 29h. Any joint-occupancy allocation is already reflected in lines 28 and 29h."
+```

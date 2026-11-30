@@ -139,6 +139,7 @@ form:
       printed: '(question)'
       label: 'Can you be claimed as a dependent on another taxpayer''s federal return? Answer Yes even if the other taxpayer did not claim you (item C).'
       type: Bool
+      gated_by: ny_it201.item_c_if_not_federal
       expr: { op: input, source: 'Can you be claimed as a dependent on another taxpayer''s federal return? Answer Yes even if the other taxpayer did not claim you (item C).' }
       cite: { doc: ny_it201i, locator: 'p. 5, Item C, "If you can be claimed as a dependent on another taxpayer’s federal return, you must mark an X in the Yes box."' }
     - id: ny_it201.ask.inflation_check
@@ -352,12 +353,14 @@ form:
       printed: '(question)'
       label: 'Did you, your spouse or any dependent pay college tuition expenses during 2025?'
       type: Bool
+      gated_by: ny_it201.gate.college_tuition
       expr: { op: input, source: 'Did you, your spouse or any dependent pay college tuition expenses during 2025?' }
       cite: { doc: ny_it201i, locator: 'p. 19, Line 68, "Did you or your spouse or any dependents pay college tuition expenses during 2025?"' }
     - id: ny_it201.ask.other_withholding
       printed: '(question)'
       label: 'Was any New York State, City or Yonkers tax withheld from a pension, annuity or IRA payment (Form 1099-R), unemployment or other government payment (Form 1099-G) or gambling winnings (Form W-2G)?'
       type: Bool
+      gated_by: ny_it201.gate.other_withholding
       expr: { op: input, source: 'Was any New York State, City or Yonkers tax withheld from a pension, annuity or IRA payment (Form 1099-R), unemployment or other government payment (Form 1099-G) or gambling winnings (Form W-2G)?' }
       cite: { doc: ny_it201i, locator: 'p. 21, Lines 72, 73, and 74, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:"' }
     - id: ny_it201.ask.refund_529
@@ -371,6 +374,7 @@ form:
       printed: '(question)'
       label: 'Are you filing late or paying late, so that you owe a late filing or late payment penalty or interest?'
       type: Bool
+      gated_by: ny_it201.gate.late
       expr: { op: input, source: 'Are you filing late or paying late, so that you owe a late filing or late payment penalty or interest?' }
       cite: { doc: ny_it201i, locator: 'p. 24, Line 82, "If you owe a late filing penalty, late payment penalty, or interest:"' }
     - id: ny_it201.ask.prior_agi_high
@@ -1324,6 +1328,7 @@ form:
       printed: '(question)'
       label: 'Married filing separately, with a spouse who itemizes on their New York return'
       type: Bool
+      gated_by: ny_it201.spouse_itemizes_if_mfs
       expr: { op: input, source: 'Is your husband or wife itemizing deductions on their own New York return?' }
       cite: { doc: ny_it201i, locator: 'p. 11, Notes, "both of you must take the standard deduction unless both of you choose to itemize deductions on your New York returns."' }
     - id: ny_it201.spouse_itemizes_if_mfs
@@ -2342,6 +2347,7 @@ form:
       printed: '(question)'
       label: 'Wants the use tax figured exactly (Form ST-141) rather than from the chart'
       type: Bool
+      gated_by: ny_it201.use_tax_exact_if_small
       expr: { op: input, source: 'Do you want your use tax worked out exactly from your purchases instead of taken from New York''s chart by income?' }
       cite: { doc: ny_it201i, locator: 'p. 18, Line 59: Sales or use tax, "You must use Form ST-141 to calculate your sales and use tax liability to be reported on this return if any of the following apply:"' }
     - id: ny_it201.use_tax_exact_if_small
@@ -2702,6 +2708,7 @@ form:
       printed: '(question)'
       label: 'Paid for work done outside the United States (wages, fees or other pay) with no federal Form W-2 for it'
       type: Bool
+      gated_by: ny_it201.gate.foreign_no_w2
       expr: { op: input, source: 'Were you (or, on a joint return, your spouse) paid for work done outside the United States, such as fees in a business or pay as a household worker, with no federal Form W-2 for it?' }
       cite: { doc: ny_it2, locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements."' }
       ambiguity: amb.ny.2025.foreign_no_w2

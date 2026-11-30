@@ -429,6 +429,7 @@ The data holds **408 refusal gates**: 355 tax situations the tool does not prepa
   - *Share of returns (coverage estimate):* Other nonrefundable credits (general business, adoption, clean vehicle and others), 0.9%
 - **`s3.farmland_deferral_if_sold`**: Did you sell farmland in 2025 and choose to pay the tax on the gain in installments (Form 1062)?
   - *The data asks or tests:* Whether the election to defer the tax on a sale of qualified farmland was made, asked only with a sale of farmland in 2025 (false without one) (`choose`)
+  - *Stops the return as:* Form 1062 (installment payment of the tax on a sale of qualified farmland property)
   - *Not covered:* Form 1062 (Schedule 3 line 13z). The election to pay the tax on a sale of farmland in installments (Form 1062) is reported on Schedule 3 line 13z, which this tool does not prepare.
     *Source:* [i1040gi] p. 117, Line 13z, "Use line 13z to report the credit under section 960(c) with respect to an excess limitation account", "Also use line 13z to report the amount of U.S. tax allocable to the U.S. Virgin Islands" and "If you made the election to defer net income tax attributable to the gain on the sale or exchange of qualified farmland property"
   - *Refused at:* `s3.line14`, `scope.ready_credits`
@@ -1329,7 +1330,7 @@ The data holds **408 refusal gates**: 355 tax situations the tool does not prepa
     *Source:* [i1040gi] p. 98, IRA Deduction Worksheet—Continued, line 12, "Or, if you want, you can deduct a smaller amount and treat the rest as a nondeductible contribution (see Form 8606)"
   - *Refused at:* `ira.line20`
 - **`ira.se_capital_gate`**: Do you have traditional IRA contributions supported by Schedule C income that comes mainly from investments or property rather than your services?
-  - *The data asks or tests:* Traditional IRA contributions with Schedule C income not from personal services (screen) (`test`)
+  - *The data asks or tests:* Traditional IRA contributions with Schedule C income not from personal services (screen) (`choose`)
   - *Not covered:* IRA compensation from self-employment (Pub. 590-A). Self-employment income counts as IRA compensation only where your personal services are a material income-producing factor; Schedule C income mainly from investments or property is outside this tool.
     *Source:* [p590a] pp. 6–7, Self-employment income, "earnings from your trade or business (provided your personal services are a material income-producing factor)"
   - *Refused at:* `ira.line9`
@@ -1614,7 +1615,7 @@ The data holds **408 refusal gates**: 355 tax situations the tool does not prepa
     *Source:* [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)."; p970 p. 11, "If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return."
   - *Refused at:* `person.edu_line31`
 - **`dependent.edu_llc_tin_refused`**: For a dependent who is a lifetime learning credit student: was the ITIN or ATIN only applied for, not issued, by the due date of the return?
-  - *The data asks or tests:* A lifetime learning credit student whose ITIN or ATIN was only applied for by the due date of the return (`test`)
+  - *The data asks or tests:* A lifetime learning credit student whose ITIN or ATIN was only applied for by the due date of the return (`choose`)
   - *Not covered:* Lifetime learning credit for a student whose ITIN or ATIN was only applied for. The lifetime learning credit requires the student to have been issued a TIN by the due date of the return (including extensions); an ITIN or ATIN only applied for by then counts as issued for the American opportunity credit only. This tool does not prepare the return without the lifetime learning credit for this student.
     *Source:* [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)."; p970 p. 11, "If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return."
   - *Refused at:* `dependent.edu_line31`
@@ -2192,7 +2193,7 @@ These refuse a return when entered figures contradict each other, or when an ent
 #### Retirement distributions
 
 - **`retirement.wrong_kind`**
-  - *The data asks or tests:* An exception that does not apply to this kind of account (`test`)
+  - *The data asks or tests:* An exception that does not apply to this kind of account (`choose`)
   - *Not covered:* Form 5329 line 2 exception for another kind of account. Exceptions 01, 06 and 13 to 18 do not apply to IRAs (they are for employer plans, section 457 plans and annuity contracts), and 07, 08 and 09 apply only to IRAs (i5329 p. 5; Pub. 590-B, p. 24). Check the exception number.
     *Source:* [i5329] p. 5, Line 2, "Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service"
   - *Refused at:* `retirement.l2`

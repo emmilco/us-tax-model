@@ -1,0 +1,299 @@
+```yaml
+lines:
+  - id: sa.line1_total
+    printed: "1"
+    label: "Medical and dental expenses (see instructions)"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_line1_if_asked, sa.h_sehi_unused]}
+    note: "The source does not say how the medical expenses entered and the unused self-employed health insurance combine on line 1. They are read as two amounts that add together. The text says to include premiums 'reduced by any self-employed health insurance deduction you claimed on Schedule 1, line 17', and the i7206 text says premiums not deductible on line 17 may be included on Schedule A. The sa.line1 input leaves out health insurance entered for Form 7206. The per-person field person.sehi_unused is read as the part of that insurance not deducted on Schedule 1, line 17, and it is added to line 1 separately."
+
+  - id: sa.line5b_total
+    printed: "5b"
+    label: "State and local real estate taxes (see instructions)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sa.h_5b_gross, take: sa.h_5b_leave_out}
+    note: "The source does not say how the personal-use share of a rental's real estate taxes reaches line 5b. It is read as follows: real estate taxes on real estate you own (asked only of a home owner), plus each rental's taxes for personal-use days (Pub. 527: personal expenses may be deductible on Schedule A), less any part entered that is not deductible. The question about nondeductible amounts is asked only when the gross amount is more than zero."
+
+  - id: sa.line8a
+    printed: "8a"
+    label: "Home mortgage interest and points reported to you on Form 1098. See instructions if limited"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.home_asked, {const: true}]}
+          then: sa.mortgage_interest
+        - guard: {op: test, eq: [sa.home_asked, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.h_limit_flag, sa.h_other_use_flag, sa.h_mcc_flag]
+    note: "The tool computes only the unlimited case. It refuses when a Pub. 936 limit applies: debt over the limit for the filing status, mortgages over fair market value, or proceeds not used to buy, build or improve the home. It also refuses when a mortgage credit certificate requires subtracting Form 8396, line 3. Whether s3.mcc is always asked is open; it is gated by sa.home_asked."
+
+  - id: sa.line6
+    printed: "6"
+    label: "Other taxes. List type and amount"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_foreign_deducted, {const: true}]}
+          then: ftc.taxes
+        - guard: {op: test, eq: [sa.h_foreign_deducted, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.gst_paid, sa.foreign_tax_noncreditable]
+    note: "Line 6 includes foreign income taxes (when chosen as a deduction) and generation-skipping tax on income distributions. No amount is supplied for generation-skipping tax or for noncreditable foreign tax withheld, so those cases refuse. When foreign taxes are deducted, the amount used is the foreign taxes total ftc.taxes. Gating the choice on ftc.has_tax is a chosen reading."
+
+  - id: sa.line8b
+    printed: "8b"
+    label: "Home mortgage interest not reported to you on Form 1098. See instructions if limited. If paid to the person from whom you bought the home, see instructions and show that person's name, identifying no., and address"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.h_unreported_flag]
+    note: "No amount is supplied for interest not reported on Form 1098, so line 8b refuses when there is any; otherwise it is zero."
+
+  - id: sa.line8c
+    printed: "8c"
+    label: "Points not reported to you on Form 1098. See instructions for special rules"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.h_unreported_flag]
+    note: "No amount is supplied for points not reported on Form 1098 (including points deducted over the life of a loan), so line 8c refuses when there are any; otherwise it is zero."
+
+  - id: sa.gift_carryover_amount
+    printed: "13"
+    label: "Carryover from prior year"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    refuses: [sa.h_carryover_flag]
+    note: "The carryover allowed this year must be figured under Pub. 526 limits, and no amount is supplied. Line 13 refuses when a carryover exists; otherwise it is zero."
+
+  - id: sa.casualty_loss
+    printed: "15"
+    label: "Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See instructions"
+    type: NonNegDollars
+    expr: {op: copy, from: sa.h_zero}
+    note: "The closed interface supplies no Form 4684 amount and no screening question for casualty losses. Line 15 is therefore entered as zero. This limitation is recorded here rather than adding an input."
+
+  - id: sa.other_itemized
+    printed: "16"
+    label: "Other—from list in instructions. List type and amount"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s1.has_gambling, {const: true}]}
+          then: sa.h_gambling_capped
+        - guard: {op: test, eq: [s1.has_gambling, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.estate_tax_income, sa.bond_premium, sa.debt_instrument_loss, sa.pension_unrecovered, sa.impairment_work, s3.repaid_income]
+    note: "Only gambling losses are computed, up to the gambling winnings on Schedule 1, line 8b. The other listed items have no supplied amounts and refuse. No input is supplied for these, so they are not encoded: casualty losses of income-producing property (Form 4684 lines 32 and 38b, or Form 4797) and a net qualified disaster loss."
+
+  - id: sa.line12
+    printed: "12"
+    label: "Other than by cash or check. If you made any gift of $250 or more, see instructions. You must attach Form 8283 if over $500"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.gifts, {const: true}]}
+          then: sa.h_noncash_total
+        - guard: {op: test, eq: [sa.gifts, {const: false}]}
+          then: sa.h_zero
+    refuses: [sa.h_limited_flag]
+    note: "Line 12 is the total of the per-group allowed amounts (gift.allowed) from the Form 8283 entries. When the income limits apply, the instructions say to figure line 12 under Pub. 526, so that case refuses."
+
+  - id: sa.total_itemized
+    printed: "17"
+    label: "Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form 1040 or 1040-SR, line 12e"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.line4, sa.line7, sa.line10, sa.gifts_deduction, sa.casualty_loss, sa.other_itemized]}
+
+  - id: sa.home_asked
+    printed: "(helper)"
+    label: "Home mortgage questions apply (owns a home or real estate, or paid interest on a boat, camper or mobile home, or on a home in another person's name)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.home_owner, {const: true}]}
+        - {op: test, eq: [sa.home_other, {const: true}]}
+    note: "The IRS pages do not define this interface. It is read as whether the home mortgage interest questions for line 8 are reached: true when the filer owns a home or real estate, or has the other kinds of home secured by a loan (boat, camper, mobile home, or a home in another's name)."
+
+  - id: sa.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+
+  - id: sa.h_medical_asked
+    printed: "(helper)"
+    label: "Medical expenses or premiums to enter"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sa.medical_any, {const: true}]}
+        - {op: test, eq: [sa.medical_premiums, {const: true}]}
+
+  - id: sa.h_line1_if_asked
+    printed: "(helper)"
+    label: "Medical and dental expenses entered, when asked"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_medical_asked, {const: true}]}
+          then: sa.line1
+        - guard: {op: test, eq: [sa.h_medical_asked, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.h_sehi_unused
+    printed: "(helper)"
+    label: "Health insurance not deducted on Schedule 1, line 17 (all persons)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: person, field: person.sehi_unused}
+
+  - id: sa.h_line5b_if_owner
+    printed: "(helper)"
+    label: "Real estate taxes entered, when you own real estate"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.home_owner, {const: true}]}
+          then: sa.line5b
+        - guard: {op: test, eq: [sa.home_owner, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.h_rental_tax_personal
+    printed: "(helper)"
+    label: "Rental real estate taxes for days of personal use (all rentals)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: rental, field: rental.tax_personal}
+
+  - id: sa.h_5b_gross
+    printed: "(helper)"
+    label: "Real estate taxes before nondeductible amounts"
+    type: NonNegDollars
+    expr: {op: sum, of: [sa.h_line5b_if_owner, sa.h_rental_tax_personal]}
+
+  - id: sa.h_5b_any
+    printed: "(helper)"
+    label: "Any real estate taxes entered"
+    type: Bool
+    expr: {op: test, gt: [sa.h_5b_gross, {const: 0}]}
+
+  - id: sa.h_5b_leave_flag
+    printed: "(helper)"
+    label: "Real estate taxes include nondeductible amounts"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.h_5b_any, {const: true}]}
+        - {op: test, eq: [sa.property_tax_other_any, {const: true}]}
+
+  - id: sa.h_5b_leave_out
+    printed: "(helper)"
+    label: "Nondeductible part of real estate taxes entered"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sa.h_5b_leave_flag, {const: true}]}
+          then: sa.property_tax_leave_out
+        - guard: {op: test, eq: [sa.h_5b_leave_flag, {const: false}]}
+          then: sa.h_zero
+
+  - id: sa.h_is_mfs
+    printed: "(helper)"
+    label: "Married filing separately"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfs"}]}
+
+  - id: sa.h_limit_flag
+    printed: "(helper)"
+    label: "Home mortgage interest limited by debt or fair market value"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - op: test
+          any:
+            - op: test
+              all:
+                - {op: test, eq: [sa.h_is_mfs, {const: false}]}
+                - {op: test, eq: [sa.mortgage_over_limit, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [sa.h_is_mfs, {const: true}]}
+                - {op: test, eq: [sa.mortgage_over_limit_mfs, {const: true}]}
+
+  - id: sa.h_other_use_flag
+    printed: "(helper)"
+    label: "Home loan proceeds used other than to buy, build or improve the home"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - {op: test, eq: [sa.mortgage_other_use, {const: true}]}
+
+  - id: sa.h_mcc_flag
+    printed: "(helper)"
+    label: "Mortgage credit certificate requires reducing line 8a"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - {op: test, eq: [s3.mcc, {const: true}]}
+
+  - id: sa.h_unreported_flag
+    printed: "(helper)"
+    label: "Home mortgage interest or points not reported on Form 1098"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.home_asked, {const: true}]}
+        - {op: test, eq: [sa.mortgage_unreported, {const: true}]}
+
+  - id: sa.h_foreign_deducted
+    printed: "(helper)"
+    label: "Foreign income taxes taken as an itemized deduction"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [ftc.has_tax, {const: true}]}
+        - {op: test, eq: [sa.foreign_tax_deduct, {const: true}]}
+
+  - id: sa.h_carryover_flag
+    printed: "(helper)"
+    label: "Charitable contribution carryover from a prior year"
+    type: Bool
+    expr: {op: test, eq: [sa.gift_carryover, {const: true}]}
+
+  - id: sa.h_gambling_capped
+    printed: "(helper)"
+    label: "Gambling losses, but only to the extent of gambling winnings on Schedule 1, line 8b"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [sa.gambling_losses, s1.line8b]}
+
+  - id: sa.h_noncash_total
+    printed: "(helper)"
+    label: "Total value of contributions of property other than by cash or check"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: gift, field: gift.allowed}
+
+  - id: sa.h_limited_flag
+    printed: "(helper)"
+    label: "Charitable deductions limited by income"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sa.gifts, {const: true}]}
+        - {op: test, eq: [sa.charity_limited, {const: true}]}
+```

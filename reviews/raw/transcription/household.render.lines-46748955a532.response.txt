@@ -1,0 +1,24 @@
+```yaml
+lines:
+  - key: "marriage_possible"
+    status: MATCH
+    reason: "Married filing jointly, married filing separately and qualifying surviving spouse all presuppose a current or past marriage. Pub. 501 treats spouses who are 'considered married' or whose 'spouse died' as married filers. Single or head-of-household filers can be never married, divorced, legally separated or widowed, so deferring to the ever-married answer for them gives the stated label."
+  - key: "ever_married_if_unmarried_status"
+    status: MATCH
+    reason: "The question is asked only for single or head of household, which matches the glossary's 'Asked when your filing status is single or head of household'. Other statuses get false. Those statuses already establish a marriage through marriage_possible, so the false value does not change any result."
+  - key: "married"
+    status: MATCH
+    reason: "A person who was never married cannot have been married at the end of 2025, so false is correct when no marriage is possible. Otherwise the restatement asks the year-end marriage question, which follows Pub. 501's 'Marital Status' rules."
+  - key: "ask_spouse_cp_domicile"
+    status: MATCH
+    reason: "The restatement computes exactly what the label describes: a marriage is possible and the filing status is not qualifying surviving spouse. The IRS text given does not contradict this gating for the community-property domicile question."
+  - key: "spouse_died_this_year_if_ever_married"
+    status: MATCH
+    reason: "A person who was never married has no spouse who could have died in 2025, so false is correct for that case. Otherwise the restatement asks the input question 'Did your spouse die in 2025?', which matches Pub. 501's 'Spouse died during the year'."
+  - key: "cp_married_if_ever_married"
+    status: MATCH
+    reason: "Community-property rules apply to people who are 'married' and 'domiciled' in a community property state (Pub. 555), so a never-married person correctly gets false. Otherwise the restatement asks the input question about being married during 2025 while domiciled in a listed community property state."
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "The restatement asks the community-property-state chain only when a marriage is possible and returns false otherwise. This matches the label's 'the state asked only of a person who is or has been married', and Pub. 555 limits community-property treatment to married persons."
+```

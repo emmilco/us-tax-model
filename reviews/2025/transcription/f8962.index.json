@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "98",
   "agree / disagree / missing": "0 / 98 / 0",
-  "line-scoped reviews": "2 (latest 2026-11-22); see Line-scoped reviews"
+  "line-scoped reviews": "3 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -95,10 +95,10 @@
   },
   {
    "key": "9",
-   "record": "6aed4b18ef13127b2de4b5a407433ece7b264fa9aa1d8259dcbc876f782519aa",
+   "record": "24a6a8c321a3b9f159431fdcdcd0eb96bd4658cf9f8664ac7341741678245635",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i8962 pp. 9-16, Part II. The reply reads inputs the interview does not ask on that path (f8962.married_this_year where no marriage is reported, the monthly Form 1095-A amounts where every month is the same, f8962.no_family, f8962.other_coverage), so it is unknown there (e.g. classm.s2.3, classm.sc.1, classm.f2441.1); where both evaluate the amounts agree. Refusals differ only in placement and only on refused returns: the reply refuses on f8962.shared_policy (stage18.refuse.allocation) where the project refuses at f8962.alloc, and the project refuses on other documents' gates the reply does not read (classm.eic.6.deepseek: sa.excluded_income; classm.asset.2). Project-unknowns are partial records or fixtures that withhold the filing status or a Form 1095-A answer. Triage executable-triage-v2 (reply 29d54994b82a): 3,192/3,310 agree; kinds {\"candidate-refuses\": 3, \"candidate-unknown\": 60, \"project-refuses\": 54, \"project-unknown\": 1}; on completed returns {\"candidate-unknown\": 14}. No change.",
-   "subject_key": "2e3e8232011f4a2c8519e63a0f2855aac90e63a496ea9eb62c2977195d6a32d1"
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-15 (\"representation; i8962 pp. 9-16, Part II. The reply reads inputs the interview does not ask on that path (f8962.married_this_year where no marriage is reported, the monthly Form 1095-A amounts where every month is the same, f8962.no_family, f8962.other_coverage), so it is unknown there (e.g. classm.s2.3, classm.sc.1, classm.f2441.1); where both evaluate the amounts agree. Refusals differ only in placement and only on refused returns: the reply refuses on f8962.shared_policy (stage18.refuse.allocation) where the project refuses at f8962.alloc, and the project refuses on other documents' gates the reply does not read (classm.eic.6.deepseek: sa.excluded_income; classm.asset.2). Project-unknowns are partial records or fixtures that withhold the filing status or a Form 1095-A answer. Triage executable-triage-v2 (reply 29d54994b82a): 3,192/3,310 agree; kinds {\"candidate-refuses\": 3, \"candidate-...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2909 of 3718 agree; {\"candidate-unknown\": 775, \"project-refuses\": 34}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "subject_key": "865032661d28c9b2c63630dfb5bd314dd52f008b48b0525338e2b8a39463a706"
   },
   {
    "key": "10",
@@ -655,17 +655,17 @@
   },
   {
    "key": "24",
-   "record": "6aed4b18ef13127b2de4b5a407433ece7b264fa9aa1d8259dcbc876f782519aa",
+   "record": "24a6a8c321a3b9f159431fdcdcd0eb96bd4658cf9f8664ac7341741678245635",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i8962 pp. 9-16, Part II. The reply reads inputs the interview does not ask on that path (f8962.married_this_year where no marriage is reported, the monthly Form 1095-A amounts where every month is the same, f8962.no_family, f8962.other_coverage), so it is unknown there (e.g. classm.s2.3, classm.sc.1, classm.f2441.1); where both evaluate the amounts agree. Refusals differ only in placement and only on refused returns: the reply refuses on f8962.shared_policy (stage18.refuse.allocation) where the project refuses at f8962.alloc, and the project refuses on other documents' gates the reply does not read (classm.eic.6.deepseek: sa.excluded_income; classm.asset.2). Project-unknowns are partial records or fixtures that withhold the filing status or a Form 1095-A answer. Triage executable-triage-v2 (reply 29d54994b82a): 3,244/3,310 agree; kinds {\"candidate-unknown\": 30, \"project-refuses\": 31, \"project-unknown\": 5}; on completed returns {\"candidate-unknown\": 16}. No change.",
-   "subject_key": "6f7b5d1d95a9e2c36a3e273cc5ac7d9a3f5bdcb359f429d3ee4af693925bfe8b"
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-15 (\"representation; i8962 pp. 9-16, Part II. The reply reads inputs the interview does not ask on that path (f8962.married_this_year where no marriage is reported, the monthly Form 1095-A amounts where every month is the same, f8962.no_family, f8962.other_coverage), so it is unknown there (e.g. classm.s2.3, classm.sc.1, classm.f2441.1); where both evaluate the amounts agree. Refusals differ only in placement and only on refused returns: the reply refuses on f8962.shared_policy (stage18.refuse.allocation) where the project refuses at f8962.alloc, and the project refuses on other documents' gates the reply does not read (classm.eic.6.deepseek: sa.excluded_income; classm.asset.2). Project-unknowns are partial records or fixtures that withhold the filing status or a Form 1095-A answer. Triage executable-triage-v2 (reply 29d54994b82a): 3,244/3,310 agree; kinds {\"candidate-unknown\": 30, \"project-r...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2072 of 3718 agree; {\"candidate-refuses\": 676, \"candidate-unknown\": 939, \"project-refuses\": 31}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "subject_key": "9836ce16c4c753a5ec521032be928b3e751d7bf387a1155edda21eedbc83a8be"
   },
   {
    "key": "25",
-   "record": "6aed4b18ef13127b2de4b5a407433ece7b264fa9aa1d8259dcbc876f782519aa",
+   "record": "24a6a8c321a3b9f159431fdcdcd0eb96bd4658cf9f8664ac7341741678245635",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i8962 pp. 9-16, Part II. On stage18.ftc_limit_with_repayment, a completed fixture whose one Form 1095-A gives $5,000.00 of advance payments (column C) but no enrollment premium (column A $0.00 in every month), the reply's line 10 treats a $0.00 column A as a month without coverage and takes the monthly path (lines 12-23, all $0.00), while the project takes the interview's answer that every month is the same (f8962.line10 yes, line 11). The fixture states no column A amount at all (f1095a.mo_a absent, so $0.00) while answering that every month is the same; the interview's help for f1095a.same_months tells the filer to answer No if any month is blank in column A, so a filer with a blank column A is sent down the monthly path by the interview too. The difference exists only on this fixture; every other return with advance payments agrees. The reply reads inputs the interview does not ask on that path (f8962.married_this_year where no marriage is reported, the monthly Form 1095-A amounts where every month is the same, f8962.no_family, f8962.other_coverage), so it is unknown there (e.g. classm.s2.3, classm.sc.1, classm.f2441.1); where both evaluate the amounts agree. Refusals differ only in placement and only on refused returns: the reply refuses on f8962.shared_policy (stage18.refuse.allocation) where the project refuses at f8962.alloc, and the project refuses on other documents' gates the reply does not read (classm.eic.6.deepseek: sa.excluded_income; classm.asset.2). Project-unknowns are partial records or fixtures that withhold the filing status or a Form 1095-A answer. Triage executable-triage-v2 (reply 29d54994b82a): 3,161/3,310 agree; kinds {\"candidate-unknown\": 27, \"project-refuses\": 80, \"project-unknown\": 41, \"value\": 1}; on completed returns {\"candidate-unknown\": 14, \"value\": 1}. No change.",
-   "subject_key": "f8e72a8f8650e8fe62cb0bc4ae2e53bd7dc81d1e96f86edc7240d9334f676042"
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-15 (\"representation; i8962 pp. 9-16, Part II. On stage18.ftc_limit_with_repayment, a completed fixture whose one Form 1095-A gives $5,000.00 of advance payments (column C) but no enrollment premium (column A $0.00 in every month), the reply's line 10 treats a $0.00 column A as a month without coverage and takes the monthly path (lines 12-23, all $0.00), while the project takes the interview's answer that every month is the same (f8962.line10 yes, line 11). The fixture states no column A amount at all (f1095a.mo_a absent, so $0.00) while answering that every month is the same; the interview's help for f1095a.same_months tells the filer to answer No if any month is blank in column A, so a filer with a blank column A is sent down the monthly path by the interview too. The difference exists only on this fixture; every other return with advance payments agrees. The reply reads inputs the interview...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2892 of 3718 agree; {\"candidate-unknown\": 750, \"project-refuses\": 64, \"project-unknown\": 12}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "subject_key": "7814d838c2c1de2ec23fd0853f07d87d2598e22c2895fdee5838bd9d2a9be273"
   },
   {
    "key": "26",
@@ -709,7 +709,7 @@
   "7": "616696b907bad45c40f2770d760ab2205027d996f14d904e8585846eb2b5aa14",
   "8a": "7ae9f013bb785b8ebfd8af1662914fa73e16e9edcc20b2f82f0e9a1b8eb27302",
   "8b": "8fbd6a1718979b0f85f8df07c4816e175436af1aef6c57dea152750571cb8ec5",
-  "9": "8b5ae6b22eca30874096cdf89957fb68020fe4d38441f97a0f4bb1b579963d47",
+  "9": "603c855ea444fbf0fbd88e7b70d568d1aadc2123bf9f741bba2dae899e03661c",
   "10": "45d0d0e5605e731a29d9fe42930a784889aa65591897ea6552253187b71198bd",
   "11(a)": "95b3fb946bf36c96897a37c203ccbfa97e7c1d0ddf87f71bb4b68959a07a72db",
   "11(b)": "b0c2359236b45817660189e210ae6aa42b100e463dd047dba4e17cae4d591594",
@@ -789,8 +789,8 @@
   "23(d)": "769a8ab61a5e8296ab7651f64949700a818d5cf3048f87b2a0cdd8f748eb1aa3",
   "23(e)": "d05e4b9c124b18b39990b5ed88edc42a1299c2715c5f9acaec54812213c9374c",
   "23(f)": "a32143893809e9ebb7f6a4c97e417d981b4a94e7dd9b3a7cc84dba1365176e99",
-  "24": "d9b695053323b1cdd30516cd427193363f6257ffe37f36478f3a6705808ac2d8",
-  "25": "a28222d1bab162d7a4a222fa5605c67244a551e4c6d2a652fb1dc89c23c7b774",
+  "24": "4dbcafad6378a3a7782aa2724231850ed974f18d5023de937bba551bbecd05ec",
+  "25": "f5685c490f36a1906ad446518b76ee7dd059492042fcad9daf33ef18544b7588",
   "26": "da802d900331e20be0eff6803797b1a48dff0df22be73327b4d5ccee7e7940c0",
   "27": "a77d976324c951ea2ab872b2e8d376a7a906698c56a61a5996393a4177bd546f",
   "28": "8d9ecd2ef49d8b675931d1de2db4f9d5a3b0eb5936816fb4536e793cfed876e1",

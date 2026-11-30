@@ -1,7 +1,7 @@
 [
  {
   "file": "tools/coverage/tree.json",
-  "line": 371,
+  "line": 372,
   "id": "s1a.f4137",
   "strength": "gate",
   "text": "{\"gate\": \"s1a.f4137\", \"topic\": \"schedule_1a\", \"kind\": \"situation\", \"question\": \"Do you claim the deduction for qualified tips and have tips on Form 4137?\", \"stop\": \"The tips deduction with Form 4137 tips\", \"until\": 2025},",
@@ -9,7 +9,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 398,
+  "line": 399,
   "id": "person.edu_llc_tin_refused",
   "strength": "id",
   "text": "{\"gate\": \"person.edu_llc_tin_refused\", \"topic\": \"education\", \"kind\": \"situation\", \"question\": \"For you or your spouse as a lifetime learning credit student: was your ITIN only applied for, not issued, by the due date of the return?\", \"until\": 2025},",
@@ -17,7 +17,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 399,
+  "line": 400,
   "id": "dependent.edu_llc_tin_refused",
   "strength": "id",
   "text": "{\"gate\": \"dependent.edu_llc_tin_refused\", \"topic\": \"education\", \"kind\": \"situation\", \"question\": \"For a dependent who is a lifetime learning credit student: was the ITIN or ATIN only applied for, not issued, by the due date of the return?\", \"until\": 2025},",
@@ -25,7 +25,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 402,
+  "line": 403,
   "id": "f5695.line7a",
   "strength": "id",
   "text": "{\"gate\": \"f5695.line7a\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Did you install qualified fuel cell property?\", \"until\": 2025},",
@@ -33,7 +33,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 403,
+  "line": 404,
   "id": "f5695.business_use",
   "strength": "id",
   "text": "{\"gate\": \"f5695.business_use\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Is energy property used more than 20% for business, rental or another income-producing purpose?\", \"until\": 2025},",
@@ -41,7 +41,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 404,
+  "line": 405,
   "id": "f5695.construction_later",
   "strength": "id",
   "text": "{\"gate\": \"f5695.construction_later\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Is clean energy property part of building or rebuilding a home you first lived in after 2025?\", \"until\": 2025},",
@@ -49,7 +49,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 405,
+  "line": 406,
   "id": "f5695.reconstruct_later_if_part2",
   "strength": "id",
   "text": "{\"gate\": \"f5695.reconstruct_later_if_part2\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Are energy efficiency improvements part of rebuilding a home you did not begin to live in, or live in again, during 2025?\", \"until\": 2025},",
@@ -57,7 +57,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 406,
+  "line": 407,
   "id": "f5695.joint_occupancy",
   "strength": "id",
   "text": "{\"gate\": \"f5695.joint_occupancy\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Did you occupy the home jointly with someone other than your joint-return spouse?\", \"until\": 2025},",
@@ -65,7 +65,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 407,
+  "line": 408,
   "id": "f5695.separate_homes_joint",
   "strength": "id",
   "text": "{\"gate\": \"f5695.separate_homes_joint\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"On a joint return, did you and your spouse live in separate main homes?\", \"until\": 2025},",
@@ -73,7 +73,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 408,
+  "line": 409,
   "id": "f5695.sec_a_new_home",
   "strength": "id",
   "text": "{\"gate\": \"f5695.sec_a_new_home\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Are energy efficiency improvements connected with building the home?\", \"until\": 2025},",
@@ -81,7 +81,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 409,
+  "line": 410,
   "id": "f5695.sec_b_new_home",
   "strength": "id",
   "text": "{\"gate\": \"f5695.sec_b_new_home\", \"topic\": \"energy\", \"kind\": \"situation\", \"question\": \"Is energy property installed in a newly built home?\", \"until\": 2025},",
@@ -89,7 +89,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 410,
+  "line": 411,
   "id": "f5695.ac_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.ac_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -97,7 +97,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 411,
+  "line": 412,
   "id": "f5695.doors_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.doors_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -105,7 +105,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 412,
+  "line": 413,
   "id": "f5695.enabling_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.enabling_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -113,7 +113,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 413,
+  "line": 414,
   "id": "f5695.furnace_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.furnace_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -121,7 +121,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 414,
+  "line": 415,
   "id": "f5695.hp_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.hp_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -129,7 +129,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 415,
+  "line": 416,
   "id": "f5695.wh_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.wh_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -137,7 +137,7 @@
  },
  {
   "file": "tools/coverage/tree.json",
-  "line": 416,
+  "line": 417,
   "id": "f5695.windows_no_qmid",
   "strength": "id",
   "text": "{\"gate\": \"f5695.windows_no_qmid\", \"topic\": \"energy\", \"kind\": \"entry\", \"until\": 2025},",
@@ -1633,131 +1633,131 @@
  },
  {
   "file": "tools/interview_rules_baseline.json",
-  "line": 9,
+  "line": 11,
   "id": "dependent.edu_tin_issued",
   "strength": "id",
   "text": "\"dependent.edu_tin_issued\": \"reached out of bank order, cause not traced in lane T2; listed by the T-276 catalog (section 6.3); held until the T-276 family rewrites (goal-1 lane T3); found by the check widened under BUG-0602\",",
-  "guard": null
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/interview-rules.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/interview_rules_baseline.json",
-  "line": 18,
+  "line": 20,
   "id": "dependent.edu_tin_issued",
   "strength": "id",
   "text": "\"dependent.edu_tin_issued\": \"on generated.405; listed by the T-276 catalog (section 6.3) and already held under order_dependent_reach; seen when the seeded generated sample moved with the inputs added since r2026.11.24.1 (BUG-0602, T-290); held until the T-276 family rewrites\",",
-  "guard": null
- },
- {
-  "file": "tools/spouse_phrase_baseline.json",
-  "line": 13,
-  "id": "f5695.condo",
-  "strength": "id",
-  "text": "\"f5695.condo\": \"a follow-up about the costs already entered\",",
-  "guard": null
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/interview-rules.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 14,
-  "id": "f5695.construction_later",
+  "id": "f5695.condo",
   "strength": "id",
-  "text": "\"f5695.construction_later\": \"the return's one home; its 'you' is the household (Form 5695 is figured per home)\",",
-  "guard": null
+  "text": "\"f5695.condo\": \"a follow-up about the costs already entered\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 15,
-  "id": "f5695.line17a",
+  "id": "f5695.construction_later",
   "strength": "id",
-  "text": "\"f5695.line17a\": \"the return's one home; its 'you' is the household (the main home the improvements were put in)\",",
-  "guard": null
+  "text": "\"f5695.construction_later\": \"the return's one home; its 'you' is the household (Form 5695 is figured per home)\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 16,
-  "id": "f5695.line17b",
+  "id": "f5695.line17a",
   "strength": "id",
-  "text": "\"f5695.line17b\": \"a follow-up about the improvements already entered\",",
-  "guard": null
+  "text": "\"f5695.line17a\": \"the return's one home; its 'you' is the household (the main home the improvements were put in)\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 17,
-  "id": "f5695.line17c",
+  "id": "f5695.line17b",
   "strength": "id",
-  "text": "\"f5695.line17c\": \"a follow-up about the improvements already entered\",",
-  "guard": null
+  "text": "\"f5695.line17b\": \"a follow-up about the improvements already entered\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 18,
-  "id": "f5695.line26a",
+  "id": "f5695.line17c",
   "strength": "id",
-  "text": "\"f5695.line26a\": \"the return's one home; its 'you' is the household (the main home audited)\",",
-  "guard": null
+  "text": "\"f5695.line17c\": \"a follow-up about the improvements already entered\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 19,
-  "id": "f5695.qmid_ac",
+  "id": "f5695.line26a",
   "strength": "id",
-  "text": "\"f5695.qmid_ac\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.line26a\": \"the return's one home; its 'you' is the household (the main home audited)\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 20,
-  "id": "f5695.qmid_doors",
+  "id": "f5695.qmid_ac",
   "strength": "id",
-  "text": "\"f5695.qmid_doors\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_ac\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 21,
-  "id": "f5695.qmid_enabling",
+  "id": "f5695.qmid_doors",
   "strength": "id",
-  "text": "\"f5695.qmid_enabling\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_doors\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 22,
-  "id": "f5695.qmid_furnace",
+  "id": "f5695.qmid_enabling",
   "strength": "id",
-  "text": "\"f5695.qmid_furnace\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_enabling\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 23,
-  "id": "f5695.qmid_hp",
+  "id": "f5695.qmid_furnace",
   "strength": "id",
-  "text": "\"f5695.qmid_hp\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_furnace\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 24,
-  "id": "f5695.qmid_wh",
+  "id": "f5695.qmid_hp",
   "strength": "id",
-  "text": "\"f5695.qmid_wh\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_hp\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 25,
-  "id": "f5695.qmid_windows",
+  "id": "f5695.qmid_wh",
   "strength": "id",
-  "text": "\"f5695.qmid_windows\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
-  "guard": null
+  "text": "\"f5695.qmid_wh\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/spouse_phrase_baseline.json",
   "line": 26,
+  "id": "f5695.qmid_windows",
+  "strength": "id",
+  "text": "\"f5695.qmid_windows\": \"asks whether the return has a document (the manufacturer's number), not about whose item\",",
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
+ },
+ {
+  "file": "tools/spouse_phrase_baseline.json",
+  "line": 27,
   "id": "f5695.reconstruct_later",
   "strength": "id",
   "text": "\"f5695.reconstruct_later\": \"the return's one home; its 'you' is the household (Form 5695 is figured per home)\",",
-  "guard": null
+  "guard": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a year other than the file's `year` a hold of an input the year does not declare is dropped"
  },
  {
   "file": "tools/test_rename_ids.py",
@@ -2913,7 +2913,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2025,
+  "line": 2029,
   "id": "f5695.kinds_answered",
   "strength": "id",
   "text": "\"operand.f5695.f5695.part1_any.no.then1\": pinned(\"f5695.part1_any is a choice on f5695.kinds_answered: true takes f5695.part1_some, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.sec_b_kinds in place of f5695.no. f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. Where kinds_answered is true both routes take part1_some; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3); neither way refuses on either route (f5695.no, part1_some and sec_b_kinds are never refusals), so part1_any is kinds_answered's unknown on both routes. No value of part1_any changes.\",",
@@ -2921,7 +2921,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2025,
+  "line": 2029,
   "id": "f5695.part1_some",
   "strength": "id",
   "text": "\"operand.f5695.f5695.part1_any.no.then1\": pinned(\"f5695.part1_any is a choice on f5695.kinds_answered: true takes f5695.part1_some, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.sec_b_kinds in place of f5695.no. f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. Where kinds_answered is true both routes take part1_some; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3); neither way refuses on either route (f5695.no, part1_some and sec_b_kinds are never refusals), so part1_any is kinds_answered's unknown on both routes. No value of part1_any changes.\",",
@@ -2929,7 +2929,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2025,
+  "line": 2029,
   "id": "f5695.sec_b_kinds",
   "strength": "id",
   "text": "\"operand.f5695.f5695.part1_any.no.then1\": pinned(\"f5695.part1_any is a choice on f5695.kinds_answered: true takes f5695.part1_some, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.sec_b_kinds in place of f5695.no. f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. Where kinds_answered is true both routes take part1_some; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3); neither way refuses on either route (f5695.no, part1_some and sec_b_kinds are never refusals), so part1_any is kinds_answered's unknown on both routes. No value of part1_any changes.\",",
@@ -2937,7 +2937,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2025,
+  "line": 2029,
   "id": "f5695.any",
   "strength": "id",
   "text": "\"operand.f5695.f5695.part1_any.no.then1\": pinned(\"f5695.part1_any is a choice on f5695.kinds_answered: true takes f5695.part1_some, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.sec_b_kinds in place of f5695.no. f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. Where kinds_answered is true both routes take part1_some; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3); neither way refuses on either route (f5695.no, part1_some and sec_b_kinds are never refusals), so part1_any is kinds_answered's unknown on both routes. No value of part1_any changes.\",",
@@ -2945,7 +2945,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.kinds_answered",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2953,7 +2953,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.part1_some",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2961,7 +2961,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.sec_b_kinds",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2969,7 +2969,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2977,7 +2977,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.solar_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2985,7 +2985,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.solar",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -2993,7 +2993,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.solar_water_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3001,7 +3001,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.solar_water",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3009,7 +3009,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.wind_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3017,7 +3017,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.wind",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3025,7 +3025,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.geothermal_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3033,7 +3033,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.geothermal",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3041,7 +3041,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.line5a_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3049,7 +3049,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.line5a",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3057,7 +3057,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.line7a_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3065,7 +3065,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.line7a",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3073,7 +3073,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.insulation_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3081,7 +3081,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.insulation",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3089,7 +3089,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.doors_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3097,7 +3097,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.doors",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3105,7 +3105,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.windows_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3113,7 +3113,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.windows",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3121,7 +3121,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.panel_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3129,7 +3129,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.panel",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3137,7 +3137,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.audit_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3145,7 +3145,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.audit",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3153,7 +3153,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.heat_pump_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3161,7 +3161,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.heat_pump",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3169,7 +3169,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.hp_water_heater_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3177,7 +3177,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.hp_water_heater",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3185,7 +3185,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.central_ac_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3193,7 +3193,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.central_ac",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3201,7 +3201,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.water_heater_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3209,7 +3209,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.water_heater",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3217,7 +3217,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.furnace_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3225,7 +3225,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.furnace",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3233,7 +3233,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.biomass_if_any",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3241,7 +3241,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2026,
+  "line": 2030,
   "id": "f5695.biomass",
   "strength": "id",
   "text": "[\"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"ca841cafae718dde\", \"f5695.sec_b_kinds\"),",
@@ -3249,7 +3249,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.line13_positive",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3257,7 +3257,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.line5a_if_any",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3265,7 +3265,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.kinds_answered",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3273,7 +3273,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.part1_some",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3281,7 +3281,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.any",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3289,7 +3289,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.sec_b_kinds",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3297,7 +3297,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2027,
+  "line": 2031,
   "id": "f5695.line5a",
   "strength": "id",
   "text": "\"operand.f5695.f5695.claiming_part1.no.then1\": pinned(\"f5695.claiming_part1 is a choice on f5695.part1_any: true takes f5695.line13_positive, false takes f5695.no (the parameter household.no, false); the mutant takes f5695.line5a_if_any in place of f5695.no. part1_any is a choice on f5695.kinds_answered (true: f5695.part1_some; false: f5695.no). f5695.kinds_answered is an all-test whose every conjunct is any(K eq true, K eq false) over one kind line K (each a Bool choice on f5695.any between the kind's input and f5695.no, with no refusal gate), so each conjunct is true, unknown or a refusal and the all-test is never a known false (spec 4.7.2); the guard 'kinds_answered eq false' is never true. No line among the kind lines, f5695.carry_if_prior (a choice on the input s3.prior_other_forms between the input f5695.carry and f5695.no), f5695.part1_some and f5695.sec_b_kinds (any-tests of those lines) has a refusal gate, so none of them is ever a refusal. So part1_any is a known false only as part1_some known false, an any-test of which one disjunct is 'line5a_if_any eq true'; that disjunct is then a known false, so the Bool line5a_if_any is false, the value f5695.no gives. Where part1_any is true both routes take line13_positive; where it is a refusal the choice is that refusal on both. Where it is unknown both alternatives are ways (spec 4.7.3), and neither f5695.no nor line5a_if_any (a choice on f5695.any between the input f5695.line5a and f5695.no, no refusal gate) ever refuses, so claiming_part1 is part1_any's unknown on both routes. No value of claiming_part1 changes.\",",
@@ -3305,7 +3305,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.line13_positive",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3313,7 +3313,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.kinds_answered",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3321,7 +3321,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.part1_some",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3329,7 +3329,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.sec_b_kinds",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3337,7 +3337,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3345,7 +3345,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.solar_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3353,7 +3353,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.solar",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3361,7 +3361,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.solar_water_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3369,7 +3369,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.solar_water",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3377,7 +3377,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.wind_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3385,7 +3385,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.wind",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3393,7 +3393,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.geothermal_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3401,7 +3401,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.geothermal",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3409,7 +3409,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.line5a_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3417,7 +3417,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.line5a",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3425,7 +3425,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.line7a_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3433,7 +3433,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.line7a",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3441,7 +3441,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.insulation_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3449,7 +3449,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.insulation",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3457,7 +3457,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.doors_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3465,7 +3465,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.doors",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3473,7 +3473,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.windows_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3481,7 +3481,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.windows",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3489,7 +3489,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.panel_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3497,7 +3497,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.panel",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3505,7 +3505,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.audit_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3513,7 +3513,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.audit",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3521,7 +3521,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.heat_pump_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3529,7 +3529,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.heat_pump",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3537,7 +3537,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.hp_water_heater_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3545,7 +3545,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.hp_water_heater",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3553,7 +3553,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.central_ac_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3561,7 +3561,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.central_ac",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3569,7 +3569,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.water_heater_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3577,7 +3577,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.water_heater",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3585,7 +3585,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.furnace_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3593,7 +3593,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.furnace",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3601,7 +3601,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.biomass_if_any",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",
@@ -3609,7 +3609,7 @@
  },
  {
   "file": "engine/src/mutate.ts",
-  "line": 2028,
+  "line": 2032,
   "id": "f5695.biomass",
   "strength": "id",
   "text": "[\"f5695.claiming_part1\", \"f5695.line13_positive\", \"f5695.part1_any\", \"f5695.kinds_answered\", \"f5695.part1_some\", \"f5695.sec_b_kinds\", \"f5695.carry_if_prior\", \"f5695.carry\", \"s3.prior_other_forms\", \"f5695.any\", \"f5695.no\", \"param:household.no\", \"f5695.solar_if_any\", \"f5695.solar\", \"f5695.solar_water_if_any\", \"f5695.solar_water\", \"f5695.wind_if_any\", \"f5695.wind\", \"f5695.geothermal_if_any\", \"f5695.geothermal\", \"f5695.line5a_if_any\", \"f5695.line5a\", \"f5695.line7a_if_any\", \"f5695.line7a\", \"f5695.insulation_if_any\", \"f5695.insulation\", \"f5695.doors_if_any\", \"f5695.doors\", \"f5695.windows_if_any\", \"f5695.windows\", \"f5695.panel_if_any\", \"f5695.panel\", \"f5695.audit_if_any\", \"f5695.audit\", \"f5695.heat_pump_if_any\", \"f5695.heat_pump\", \"f5695.hp_water_heater_if_any\", \"f5695.hp_water_heater\", \"f5695.central_ac_if_any\", \"f5695.central_ac\", \"f5695.water_heater_if_any\", \"f5695.water_heater\", \"f5695.furnace_if_any\", \"f5695.furnace\", \"f5695.biomass_if_any\", \"f5695.biomass\"], \"198c35b3fa0eb4e2\", \"f5695.line5a_if_any\"),",

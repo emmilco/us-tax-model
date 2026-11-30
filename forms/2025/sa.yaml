@@ -336,6 +336,7 @@ form:
     - id: sa.medical_premiums
       printed: (helper)
       type: Bool
+      gated_by: sa.medical_premiums_if_not_large
       label: 'In 2025, did you (or, on a joint return, your spouse) pay for health insurance with money that had already been taxed, such as Medicare premiums, a Marketplace plan, COBRA or long-term care insurance, rather than through a deduction from pay at a job?'
       expr:
         op: input
@@ -695,6 +696,7 @@ form:
     - id: sa.home_other
       printed: (helper)
       type: Bool
+      gated_by: sa.home_other_if_not_owner
       label: 'In 2025, did you (or, on a joint return, your spouse) pay interest on a loan secured by a boat, a camper or a mobile home that has sleeping, cooking and toilet facilities, or on a mortgage on a home that is in another person''s name?'
       expr:
         op: input

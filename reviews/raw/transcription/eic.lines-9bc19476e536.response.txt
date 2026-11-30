@@ -1,70 +1,56 @@
 ```yaml
 lines:
-  - id: eic.h_zero
+  - id: eic.h_se_screen_count
     printed: "(helper)"
-    label: "Zero (a STOP that leaves no credit, or a line that is blank)"
-    type: NonNegDollars
-    expr: {op: param, ref: ss.zero}
-
-  - id: eic.h_clergy_count
-    printed: "(helper)"
-    label: "Number of people on the return answering yes to the self-employment screen (clergy, church employee income and similar)"
+    label: "Number of people on the return answering yes to the Schedule SE screening question (clergy, church employee income and other special self-employment cases)"
     type: Count
     expr:
       op: sum_over
       collection: person
       field: person.one
       where: {op: test, eq: [person.se_screen, {const: true}]}
-
-  - id: eic.h_clergy_gate
+  - id: eic.h_se_screen
     printed: "(helper)"
-    label: "Step 5, question 1: filing Schedule SE as clergy or with church employee income of $108.28 or more (see Clergy or Church employees)"
+    label: "Someone on the return is in a Schedule SE screening case (clergy or church employee income)"
     type: Bool
-    expr: {op: test, gt: [eic.h_clergy_count, {const: 0, type: Count}]}
-    note: "No EIC-specific clergy or church-employee question is supplied. The person-level self-employment screen, which includes these cases, is aggregated here, and Step 5 line 1 refuses when it is true. The Clergy and Church employees adjustments are not computed."
-
+    expr: {op: test, gt: [eic.h_se_screen_count, {const: 0, type: Count}]}
   - id: eic.step5_line1
     printed: "(Step 5, 1)"
     label: "Enter the amount from Form 1040 or 1040-SR, line 1z"
     type: NonNegDollars
     expr: {op: copy, from: f1040.line1z}
-    refuses: [eic.h_clergy_gate]
-
+    refuses: [eic.h_se_screen]
+    note: "Step 5 question 1 sends clergy and church employees filing Schedule SE to special rules that change this line. The only signal for those cases is the per-person person.se_screen, which also covers other Schedule SE cases. I read it through a return-level count (eic.h_se_screen) and refuse when it is true, so this refusal is broader than the clergy and church employee cases."
   - id: eic.step5_line2
     printed: "(Step 5, 2)"
     label: "Enter the Medicaid waiver payment amounts excluded from income on Schedule 1, line 8s, unless you choose to include these amounts in earned income, in which case enter -0-"
     type: NonNegDollars
     expr: {op: sum_over, collection: person, field: person.mw_not_earned}
-    note: "Each spouse may choose differently. The per-person amount not chosen as earned income (person.mw_not_earned) is summed."
-
+    note: "The text lets each spouse choose separately. I read person.mw_not_earned as each person's excluded amount that was not chosen for earned income, and total it over the people on the return."
   - id: eic.step5_line3
     printed: "(Step 5, 3)"
     label: "Subtract line 2 from line 1"
     type: Dollars
     expr: {op: subtract, from: eic.step5_line1, take: eic.step5_line2}
-
   - id: eic.step5_line4
     printed: "(Step 5, 4)"
     label: "Enter all of your nontaxable combat pay if you elect to include it in earned income"
     type: NonNegDollars
     expr: {op: param, ref: ss.zero}
     refuses: [s8812.combat_pay]
-    note: "No combat pay amount or election input is supplied. The line is zero, and the line refuses when nontaxable combat pay was received."
-
+    note: "There is no input for the combat pay election or its amount. The tool computes only the case with no nontaxable combat pay and refuses when combat pay was received (s8812.combat_pay)."
   - id: eic.earned_income
     printed: "(Step 5, 5)"
     label: "Add lines 3 and 4. This is your earned income"
     type: Dollars
     expr: {op: sum, of: [eic.step5_line3, eic.step5_line4]}
 
-  # ---- filing status, children, limits ----
   - id: eic.h_joint
     printed: "(helper)"
-    label: "Married filing jointly"
+    label: "Filing status is married filing jointly"
     type: Bool
     expr: {op: test, eq: [f1040.status, {const: "mfj"}]}
-
-  - id: eic.h_n
+  - id: eic.h_kids
     printed: "(helper)"
     label: "Number of qualifying children who have valid SSNs"
     type: Count
@@ -72,540 +58,148 @@ lines:
       op: sum_over
       collection: dependent
       field: dependent.one
-      where: {op: test, all: [{op: test, eq: [dependent.eic_child, {const: true}]}, {op: test, eq: [dependent.eic_ssn, {const: true}]}]}
-
-  - id: eic.h_n0
-    printed: "(helper)"
-    label: "No qualifying children with valid SSNs"
-    type: Bool
-    expr: {op: test, eq: [eic.h_n, {const: 0, type: Count}]}
-
-  - id: eic.h_n1
-    printed: "(helper)"
-    label: "One qualifying child with a valid SSN"
-    type: Bool
-    expr: {op: test, eq: [eic.h_n, {const: 1, type: Count}]}
-
-  - id: eic.h_n2
-    printed: "(helper)"
-    label: "Two qualifying children with valid SSNs"
-    type: Bool
-    expr: {op: test, eq: [eic.h_n, {const: 2, type: Count}]}
-
-  - id: eic.h_n3
-    printed: "(helper)"
-    label: "Three or more qualifying children with valid SSNs"
-    type: Bool
-    expr: {op: test, ge: [eic.h_n, {const: 3, type: Count}]}
-
-  - id: eic.h_lim0o
-    printed: "(helper)"
-    label: "$19,104"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit0.other}
-
-  - id: eic.h_lim0j
-    printed: "(helper)"
-    label: "$26,214 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit0.joint}
-
-  - id: eic.h_lim1o
-    printed: "(helper)"
-    label: "$50,434"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit1.other}
-
-  - id: eic.h_lim1j
-    printed: "(helper)"
-    label: "$57,554 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit1.joint}
-
-  - id: eic.h_lim2o
-    printed: "(helper)"
-    label: "$57,310"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit2.other}
-
-  - id: eic.h_lim2j
-    printed: "(helper)"
-    label: "$64,430 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit2.joint}
-
-  - id: eic.h_lim3o
-    printed: "(helper)"
-    label: "$61,555"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit3.other}
-
-  - id: eic.h_lim3j
-    printed: "(helper)"
-    label: "$68,675 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.limit3.joint}
-
-  - id: eic.h_limit
-    printed: "(helper)"
-    label: "Income limit (Step 1, question 1; Step 5, question 3; Worksheet B, line 5) for the number of children with valid SSNs and filing status"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: true}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_lim0j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: true}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_lim0o
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n1, {const: true}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_lim1j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n1, {const: true}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_lim1o
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n2, {const: true}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_lim2j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n2, {const: true}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_lim2o
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n3, {const: true}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_lim3j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n3, {const: true}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_lim3o
-
-  - id: eic.h_thr0o
-    printed: "(helper)"
-    label: "$10,620"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.ws_threshold0.other}
-
-  - id: eic.h_thr0j
-    printed: "(helper)"
-    label: "$17,730 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.ws_threshold0.joint}
-
-  - id: eic.h_thr1o
-    printed: "(helper)"
-    label: "$23,350"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.ws_threshold1.other}
-
-  - id: eic.h_thr1j
-    printed: "(helper)"
-    label: "$30,470 if married filing jointly"
-    type: NonNegDollars
-    expr: {op: param, ref: eic.ws_threshold1.joint}
-
-  - id: eic.h_threshold
-    printed: "(helper)"
-    label: "Worksheet A line 5 / Worksheet B line 10 threshold for the number of children with valid SSNs and filing status"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: true}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_thr0j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: true}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_thr0o
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: false}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
-          then: eic.h_thr1j
-        - guard: {op: test, all: [{op: test, eq: [eic.h_n0, {const: false}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
-          then: eic.h_thr1o
-
-  # ---- Worksheet B selection and Part 1-4 ----
-  - id: eic.h_se_people
-    printed: "(helper)"
-    label: "People on the return with a Schedule C or filing Schedule SE"
-    type: Count
-    expr:
-      op: sum_over
-      collection: person
-      field: person.one
-      where: {op: test, any: [{op: test, eq: [person.has_sc, {const: true}]}, {op: test, eq: [person.files_se, {const: true}]}]}
-
-  - id: eic.h_wsb
-    printed: "(helper)"
-    label: "Step 5, question 2: self-employed at any time in 2025, or filing Schedule SE (use Worksheet B)"
-    type: Bool
-    expr: {op: test, gt: [eic.h_se_people, {const: 0, type: Count}]}
-
-  - id: eic.h_wsa
-    printed: "(helper)"
-    label: "Answered No to Step 5, question 2 (use Worksheet A)"
-    type: Bool
-    expr: {op: test, eq: [eic.h_wsb, {const: false}]}
-
-  - id: eic.h_sc_all
-    printed: "(helper)"
-    label: "Net profit or (loss) from Schedule C, line 31, all businesses of both spouses"
-    type: Dollars
-    expr: {op: sum_over, collection: person, field: person.sc_total}
-
-  - id: eic.h_se13
-    printed: "(helper)"
-    label: "Schedule SE, Part I, line 13, of the people filing Schedule SE"
-    type: NonNegDollars
-    expr:
-      op: sum_over
-      collection: person
-      field: person.se_line13
-      where: {op: test, eq: [person.files_se, {const: true}]}
-
-  - id: eic.h_b1e2c
-    printed: "(helper)"
-    label: "Worksheet B lines 1e and 2c combined"
-    type: Dollars
-    expr: {op: subtract, from: eic.h_sc_all, take: eic.h_se13}
-    note: "With partnership, farm, optional-method and church-employee SE income screened out, Schedule SE line 3 is the Schedule C total, and lines 4b and 5a are zero. Line 1e is therefore Schedule C less Schedule SE line 13 for SE filers, and line 2c is Schedule C for non-filers. Part 3 (statutory employee) is refused."
-
-  - id: eic.wsb_4b
-    printed: "4b"
-    label: "Combine lines 1e, 2c, 3, and 4a. This is your total earned income."
-    type: Dollars
-    expr: {op: sum, of: [eic.h_b1e2c, eic.earned_income]}
-    refuses: [scope.w2_marks]
-    shown_when: eic.h_wsb
-
-  - id: eic.wsb_6
-    printed: "6 (eic.wsb_6)"
-    label: "Enter your total earned income from Part 4, line 4b."
-    type: NonNegDollars
-    expr: {op: subtract_floor0, from: eic.wsb_4b, take: {const: 0}}
-    shown_when: eic.h_wsb
-    note: "If line 4b is zero or less, the worksheet stops with no credit. The floor only keeps this line nonnegative; eic.eligible carries the STOP."
-
-  # ---- Worksheet A ----
-  - id: eic.line1
-    printed: "1"
-    label: "Enter your earned income from Step 5."
-    type: Dollars
-    expr: {op: copy, from: eic.earned_income}
-    shown_when: eic.h_wsa
-
-  - id: eic.h_a2_in
-    printed: "(helper)"
-    label: "Line 1 lies within the EIC Table range for the column"
-    type: Bool
-    expr: {op: test, all: [{op: test, ge: [eic.line1, {param: eic.table_start}]}, {op: test, lt: [eic.line1, eic.h_limit]}]}
-
-  - id: eic.h_a2_t0
-    printed: "(helper)"
-    label: "EIC Table, no qualifying children, amount on line 1"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_0, key: eic.line1, status: f1040.status}
-
-  - id: eic.h_a2_t1
-    printed: "(helper)"
-    label: "EIC Table, one qualifying child, amount on line 1"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_1, key: eic.line1, status: f1040.status}
-
-  - id: eic.h_a2_t2
-    printed: "(helper)"
-    label: "EIC Table, two qualifying children, amount on line 1"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_2, key: eic.line1, status: f1040.status}
-
-  - id: eic.h_a2_t3
-    printed: "(helper)"
-    label: "EIC Table, three or more qualifying children, amount on line 1"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_3, key: eic.line1, status: f1040.status}
-
-  - id: eic.line2
-    printed: "2"
-    label: "Look up the amount on line 1 above in the EIC Table to find the credit. Be sure you use the correct column for your filing status and the number of qualifying children you have who have valid SSNs. Enter the credit here."
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a2_in, {const: true}]}, {op: test, eq: [eic.h_n0, {const: true}]}]}
-          then: eic.h_a2_t0
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a2_in, {const: true}]}, {op: test, eq: [eic.h_n1, {const: true}]}]}
-          then: eic.h_a2_t1
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a2_in, {const: true}]}, {op: test, eq: [eic.h_n2, {const: true}]}]}
-          then: eic.h_a2_t2
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a2_in, {const: true}]}, {op: test, eq: [eic.h_n3, {const: true}]}]}
-          then: eic.h_a2_t3
-        - guard: {op: test, eq: [eic.h_a2_in, {const: false}]}
-          then: eic.h_zero
-    shown_when: eic.h_wsa
-    note: "The table begins at $1 and its footnotes give no credit at or above the column's limit. Amounts outside that range are entered as zero."
-
-  - id: eic.line3
-    printed: "3"
-    label: "Enter the amount from Form 1040 or 1040-SR, line 11b."
-    type: Dollars
-    expr: {op: copy, from: f1040.line11b}
-    shown_when: eic.h_wsa
-
-  - id: eic.line4
-    printed: "4"
-    label: "Are the amounts on lines 3 and 1 the same?"
-    type: Bool
-    expr: {op: test, eq: [eic.line3, eic.line1]}
-    shown_when: eic.h_wsa
-
-  - id: eic.h_a_below
-    printed: "(helper)"
-    label: "Line 3 is less than $10,620 ($17,730 MFJ) with no children with valid SSNs, or $23,350 ($30,470 MFJ) with 1 or more"
-    type: Bool
-    expr: {op: test, lt: [eic.line3, eic.h_threshold]}
-
-  - id: eic.h_a_skip5
-    printed: "(helper)"
-    label: "Line 5 is skipped or left blank (line 4 Yes, or line 5 question Yes)"
-    type: Bool
-    expr: {op: test, any: [{op: test, eq: [eic.line4, {const: true}]}, {op: test, eq: [eic.h_a_below, {const: true}]}]}
-
-  - id: eic.h_a5_shown
-    printed: "(helper)"
-    label: "Worksheet A line 5 is completed"
-    type: Bool
-    expr: {op: test, all: [{op: test, eq: [eic.h_wsa, {const: true}]}, {op: test, eq: [eic.h_a_skip5, {const: false}]}]}
-
-  - id: eic.h_a5_in
-    printed: "(helper)"
-    label: "Line 3 lies within the EIC Table range for the column"
-    type: Bool
-    expr: {op: test, all: [{op: test, ge: [eic.line3, {param: eic.table_start}]}, {op: test, lt: [eic.line3, eic.h_limit]}]}
-
-  - id: eic.h_a5_t0
-    printed: "(helper)"
-    label: "EIC Table, no qualifying children, amount on line 3"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_0, key: eic.line3, status: f1040.status}
-
-  - id: eic.h_a5_t1
-    printed: "(helper)"
-    label: "EIC Table, one qualifying child, amount on line 3"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_1, key: eic.line3, status: f1040.status}
-
-  - id: eic.h_a5_t2
-    printed: "(helper)"
-    label: "EIC Table, two qualifying children, amount on line 3"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_2, key: eic.line3, status: f1040.status}
-
-  - id: eic.h_a5_t3
-    printed: "(helper)"
-    label: "EIC Table, three or more qualifying children, amount on line 3"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_3, key: eic.line3, status: f1040.status}
-
-  - id: eic.line5
-    printed: "5"
-    label: "No. Look up the amount on line 3 in the EIC Table to find the credit. Be sure you use the correct column for your filing status and the number of qualifying children you have who have valid SSNs. Enter the credit here."
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a5_in, {const: true}]}, {op: test, eq: [eic.h_n0, {const: true}]}]}
-          then: eic.h_a5_t0
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a5_in, {const: true}]}, {op: test, eq: [eic.h_n1, {const: true}]}]}
-          then: eic.h_a5_t1
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a5_in, {const: true}]}, {op: test, eq: [eic.h_n2, {const: true}]}]}
-          then: eic.h_a5_t2
-        - guard: {op: test, all: [{op: test, eq: [eic.h_a5_in, {const: true}]}, {op: test, eq: [eic.h_n3, {const: true}]}]}
-          then: eic.h_a5_t3
-        - guard: {op: test, eq: [eic.h_a5_in, {const: false}]}
-          then: eic.h_zero
-    shown_when: eic.h_a5_shown
-
-  - id: eic.h_a_min
-    printed: "(helper)"
-    label: "Look at the amounts on lines 5 and 2. Then, enter the smaller amount on line 6."
-    type: NonNegDollars
-    expr: {op: smaller_of, of: [eic.line5, eic.line2]}
-
-  - id: eic.line6
-    printed: "6 (eic.line6)"
-    label: "This is your earned income credit."
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, eq: [eic.h_a_skip5, {const: true}]}
-          then: eic.line2
-        - guard: {op: test, eq: [eic.h_a_skip5, {const: false}]}
-          then: eic.h_a_min
-    shown_when: eic.h_wsa
-
-  # ---- Worksheet B Parts 5-7 (helpers) ----
-  - id: eic.h_b7_in
-    printed: "(helper)"
-    label: "Worksheet B line 6 lies within the EIC Table range for the column"
-    type: Bool
-    expr: {op: test, all: [{op: test, ge: [eic.wsb_6, {param: eic.table_start}]}, {op: test, lt: [eic.wsb_6, eic.h_limit]}]}
-
-  - id: eic.h_b7_t0
-    printed: "(helper)"
-    label: "EIC Table, no qualifying children, Worksheet B line 6"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_0, key: eic.wsb_6, status: f1040.status}
-
-  - id: eic.h_b7_t1
-    printed: "(helper)"
-    label: "EIC Table, one qualifying child, Worksheet B line 6"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_1, key: eic.wsb_6, status: f1040.status}
-
-  - id: eic.h_b7_t2
-    printed: "(helper)"
-    label: "EIC Table, two qualifying children, Worksheet B line 6"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_2, key: eic.wsb_6, status: f1040.status}
-
-  - id: eic.h_b7_t3
-    printed: "(helper)"
-    label: "EIC Table, three or more qualifying children, Worksheet B line 6"
-    type: NonNegDollars
-    expr: {op: table_lookup, table: eic_3, key: eic.wsb_6, status: f1040.status}
-
-  - id: eic.h_b7
-    printed: "(helper)"
-    label: "Worksheet B line 7: look up the amount on line 6 above in the EIC Table to find the credit"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.h_b7_in, {const: true}]}, {op: test, eq: [eic.h_n0, {const: true}]}]}
-          then: eic.h_b7_t0
-        - guard: {op: test, all: [{op: test, eq: [eic.h_b7_in, {const: true}]}, {op: test, eq: [eic.h_n1, {const: true}]}]}
-          then: eic.h_b7_t1
-        - guard: {op: test, all: [{op: test, eq: [eic.h_b7_in, {const: true}]}, {op: test, eq: [eic.h_n2, {const: true}]}]}
-          then: eic.h_b7_t2
-        - guard: {op: test, all: [{op: test, eq: [eic.h_b7_in, {const: true}]}, {op: test, eq: [eic.h_n3, {const: true}]}]}
-          then: eic.h_b7_t3
-        - guard: {op: test, eq: [eic.h_b7_in, {const: false}]}
-          then: eic.h_zero
-    note: "Worksheet B lines 7 to 11 are reviewed separately. They are computed here as helpers so that eic.credit covers Worksheet B filers. Line 8 is Form 1040 line 11b (eic.line3), and line 10 is the same table lookup as Worksheet A line 5 (eic.line5)."
-
-  - id: eic.h_b9
-    printed: "(helper)"
-    label: "Worksheet B line 9: are the amounts on lines 8 and 6 the same?"
-    type: Bool
-    expr: {op: test, eq: [eic.line3, eic.wsb_6]}
-
-  - id: eic.h_b_skip10
-    printed: "(helper)"
-    label: "Worksheet B line 10 is skipped or left blank"
-    type: Bool
-    expr: {op: test, any: [{op: test, eq: [eic.h_b9, {const: true}]}, {op: test, eq: [eic.h_a_below, {const: true}]}]}
-
-  - id: eic.h_b_min
-    printed: "(helper)"
-    label: "Look at the amounts on lines 10 and 7. Then, enter the smaller amount on line 11."
-    type: NonNegDollars
-    expr: {op: smaller_of, of: [eic.line5, eic.h_b7]}
-
-  - id: eic.h_b11
-    printed: "(helper)"
-    label: "Worksheet B line 11: this is your earned income credit"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, eq: [eic.h_b_skip10, {const: true}]}
-          then: eic.h_b7
-        - guard: {op: test, eq: [eic.h_b_skip10, {const: false}]}
-          then: eic.h_b_min
-
-  # ---- Steps 1 to 5 eligibility ----
-  - id: eic.h_s1_agi
-    printed: "(helper)"
-    label: "Step 1, question 1: Form 1040 line 11b is less than the limit for the number of children with valid SSNs"
-    type: Bool
-    expr: {op: test, lt: [f1040.line11b, eic.h_limit]}
-
-  - id: eic.h_s1_ssn
-    printed: "(helper)"
-    label: "Step 1, question 2: you, and your spouse if filing jointly, have an SSN valid for EIC purposes issued by the due date"
-    type: Bool
-    expr: {op: test, eq: [household.all_eic_ssn, {const: true}]}
-
-  - id: eic.h_7a_pos
-    printed: "(helper)"
-    label: "Form 1040 line 7a; if line 7a is a loss, enter -0-"
-    type: NonNegDollars
-    expr: {op: subtract_floor0, from: f1040.line7a, take: {const: 0}}
-
-  - id: eic.h_inv
-    printed: "(helper)"
-    label: "Step 2, question 1: investment income (lines 2a + 2b + 3b + 7a)"
-    type: Dollars
-    expr: {op: sum, of: [f1040.line2a, f1040.line2b, f1040.line3b, eic.h_7a_pos]}
-
-  - id: eic.h_inv_ok
-    printed: "(helper)"
-    label: "Step 2, question 2: investment income is not more than $11,950"
-    type: Bool
-    expr: {op: test, le: [eic.h_inv, {param: eic.investment_limit}]}
-    note: "When investment income is more than $11,950, Form 4797 (question 3) is outside this tool, so the answer No (STOP) is taken."
-
-  - id: eic.h_ws1_gate
-    printed: "(helper)"
-    label: "Step 2, question 4: Schedule E, rental of personal property, Form 8814 or passive activity (use Worksheet 1 in Pub. 596)"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_inv_ok, {const: true}]}
-        - op: test
-          any:
-            - {op: test, eq: [sche.any, {const: true}]}
-            - {op: test, eq: [scope.rent_personal, {const: true}]}
-            - {op: test, eq: [scope.f8814, {const: true}]}
-            - {op: test, eq: [scope.passive, {const: true}]}
-
-  - id: eic.h_reached3
-    printed: "(helper)"
-    label: "Steps 1 and 2 passed"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_s1_agi, {const: true}]}
-        - {op: test, eq: [eic.h_s1_ssn, {const: true}]}
-        - {op: test, eq: [eic.h_inv_ok, {const: true}]}
-
+      where: {op: test, eq: [dependent.eic_ssn_child, {const: true}]}
+    note: "I read dependent.eic_ssn_child as an EIC qualifying child (after the tiebreaker rules) who has a valid SSN. This count picks the EIC Table column and the income limits."
   - id: eic.h_qc_count
     printed: "(helper)"
-    label: "Children who meet the conditions to be your qualifying child for the EIC"
+    label: "Number of children who meet the conditions to be your qualifying child for the EIC"
     type: Count
     expr:
       op: sum_over
       collection: dependent
       field: dependent.one
       where: {op: test, eq: [dependent.eic_child, {const: true}]}
-
-  - id: eic.h_qc_any
+  - id: eic.h_has_qc
     printed: "(helper)"
-    label: "Step 3, question 1: at least one qualifying child for the EIC"
+    label: "Step 3, question 1: at least one child meets the conditions to be your qualifying child"
     type: Bool
     expr: {op: test, gt: [eic.h_qc_count, {const: 0, type: Count}]}
 
-  - id: eic.h_married_mh
+  - id: eic.h_lim0_o
+    printed: "(helper)"
+    label: "Limit, no children ($19,104)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit0.other}
+  - id: eic.h_lim0_j
+    printed: "(helper)"
+    label: "Limit, no children, married filing jointly ($26,214)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit0.joint}
+  - id: eic.h_lim1_o
+    printed: "(helper)"
+    label: "Limit, 1 child ($50,434)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit1.other}
+  - id: eic.h_lim1_j
+    printed: "(helper)"
+    label: "Limit, 1 child, married filing jointly ($57,554)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit1.joint}
+  - id: eic.h_lim2_o
+    printed: "(helper)"
+    label: "Limit, 2 children ($57,310)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit2.other}
+  - id: eic.h_lim2_j
+    printed: "(helper)"
+    label: "Limit, 2 children, married filing jointly ($64,430)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit2.joint}
+  - id: eic.h_lim3_o
+    printed: "(helper)"
+    label: "Limit, 3 or more children ($61,555)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit3.other}
+  - id: eic.h_lim3_j
+    printed: "(helper)"
+    label: "Limit, 3 or more children, married filing jointly ($68,675)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.limit3.joint}
+  - id: eic.h_limit
+    printed: "(helper)"
+    label: "Applicable income limit for the number of children who have valid SSNs and the filing status"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_lim0_o
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_lim0_j
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 1, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_lim1_o
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 1, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_lim1_j
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 2, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_lim2_o
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 2, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_lim2_j
+        - guard: {op: test, all: [{op: test, ge: [eic.h_kids, {const: 3, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_lim3_o
+        - guard: {op: test, all: [{op: test, ge: [eic.h_kids, {const: 3, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_lim3_j
+
+  - id: eic.h_agi_ok
+    printed: "(helper)"
+    label: "Step 1, question 1: is the amount on Form 1040, line 11b, less than the limit?"
+    type: Bool
+    expr: {op: test, lt: [f1040.line11b, eic.h_limit]}
+  - id: eic.h_ssn_ok
+    printed: "(helper)"
+    label: "Step 1, question 2: you, and your spouse if filing jointly, have an SSN valid for EIC purposes issued by the due date"
+    type: Bool
+    expr: {op: test, eq: [household.all_eic_ssn, {const: true}]}
+  - id: eic.h_step1_ok
+    printed: "(helper)"
+    label: "Step 1 passed (Form 2555 filers refused)"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [eic.h_agi_ok, {const: true}]}, {op: test, eq: [eic.h_ssn_ok, {const: true}]}]}
+    refuses: [sa.excluded_income]
+    note: "Step 1 question 3 (filing Form 2555) is a STOP. The only signal is sa.excluded_income, which also covers Form 4563 and Puerto Rico exclusions, so the tool refuses here. Step 1 question 4 (nonresident alien) is not handled on this line; I assume it is screened out of scope elsewhere (scope.nonresident)."
+
+  - id: eic.h_7a_pos
+    printed: "(helper)"
+    label: "Form 1040, line 7a (if a loss, enter -0-)"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: f1040.line7a, take: {const: 0}}
+  - id: eic.h_invest
+    printed: "(helper)"
+    label: "Step 2, question 1: investment income (lines 2a + 2b + 3b + 7a)"
+    type: Dollars
+    expr: {op: sum, of: [f1040.line2a, f1040.line2b, f1040.line3b, eic.h_7a_pos]}
+  - id: eic.h_step2_ok
+    printed: "(helper)"
+    label: "Step 2: investment income not more than $11,950 (Worksheet 1 cases refused)"
+    type: Bool
+    expr: {op: test, le: [eic.h_invest, {param: eic.investment_limit}]}
+    refuses: [sche.any]
+    note: "Step 2 question 3 (Form 4797 filers, which need Pub. 596 Worksheet 1) is not supported, so investment income over the limit is treated as a STOP. Question 4 also sends Schedule E filers to Worksheet 1; the tool refuses those (sche.any). Personal property rental, Form 8814 and passive activities are assumed screened out of scope (scope.rent_personal, scope.f8814, scope.passive)."
+  - id: eic.h_reach3
+    printed: "(helper)"
+    label: "Steps 1 and 2 passed"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [eic.h_step1_ok, {const: true}]}, {op: test, eq: [eic.h_step2_ok, {const: true}]}]}
+
+  - id: eic.h_married_sep
     printed: "(helper)"
     label: "Married taxpayer whose filing status is married filing separately or head of household"
     type: Bool
     expr:
       op: test
-      any:
-        - {op: test, eq: [f1040.status, {const: "mfs"}]}
-        - {op: test, all: [{op: test, eq: [f1040.status, {const: "hoh"}]}, {op: test, eq: [household.married, {const: true}]}]}
-
-  - id: eic.h_s3_sep_ok
+      all:
+        - {op: test, eq: [household.married, {const: true}]}
+        - {op: test, any: [{op: test, eq: [f1040.status, {const: "mfs"}]}, {op: test, eq: [f1040.status, {const: "hoh"}]}]}
+  - id: eic.h_sep_ok
     printed: "(helper)"
-    label: "Step 3, questions 3 to 5 passed (not married MFS/HOH, or no shared residence for the last 6 months, or legally separated and living apart)"
+    label: "Step 3, questions 3 to 5 do not stop you"
     type: Bool
     expr:
       op: test
       any:
-        - {op: test, eq: [eic.h_married_mh, {const: false}]}
+        - {op: test, eq: [eic.h_married_sep, {const: false}]}
         - {op: test, eq: [eic.same_home, {const: false}]}
         - {op: test, eq: [eic.legally_separated, {const: true}]}
-
-  - id: eic.h_s3_pass
+  - id: eic.h_qc_path_ok
     printed: "(helper)"
     label: "Step 3 passed (filers with a qualifying child)"
     type: Bool
@@ -613,200 +207,431 @@ lines:
       op: test
       any:
         - {op: test, eq: [eic.h_joint, {const: true}]}
-        - {op: test, all: [{op: test, eq: [eic.h_s3_sep_ok, {const: true}]}, {op: test, eq: [eic.qc_of_another, {const: false}]}]}
-
-  - id: eic.h_age_any
+        - {op: test, all: [{op: test, eq: [eic.h_sep_ok, {const: true}]}, {op: test, eq: [eic.qc_of_another, {const: false}]}]}
+  - id: eic.h_age_count
     printed: "(helper)"
-    label: "People on the return at least age 25 but under 65 at the end of 2025"
+    label: "Number of people on the return at least age 25 but under age 65 at the end of 2025"
     type: Count
     expr:
       op: sum_over
       collection: person
       field: person.one
       where: {op: test, all: [{op: test, eq: [person.eic_age25, {const: true}]}, {op: test, eq: [person.eic_under65, {const: true}]}]}
-
-  - id: eic.h_age_tp
-    printed: "(helper)"
-    label: "Taxpayer at least age 25 but under 65 at the end of 2025"
-    type: Count
-    expr:
-      op: sum_over
-      collection: person
-      field: person.one
-      where:
-        op: test
-        all:
-          - {op: test, eq: [person.eic_age25, {const: true}]}
-          - {op: test, eq: [person.eic_under65, {const: true}]}
-          - {op: test, eq: [person.role, {const: "taxpayer"}]}
-
   - id: eic.h_age_ok
     printed: "(helper)"
-    label: "Step 4, question 2: you, or your spouse if filing a joint return, at least age 25 but under 65"
+    label: "Step 4, question 2: were you, or your spouse if filing a joint return, at least age 25 but under age 65 at the end of 2025?"
     type: Bool
-    expr:
-      op: test
-      any:
-        - {op: test, all: [{op: test, eq: [eic.h_joint, {const: true}]}, {op: test, gt: [eic.h_age_any, {const: 0, type: Count}]}]}
-        - {op: test, all: [{op: test, eq: [eic.h_joint, {const: false}]}, {op: test, gt: [eic.h_age_tp, {const: 0, type: Count}]}]}
-
-  - id: eic.h_died_gate
-    printed: "(helper)"
-    label: "Step 4, question 2: spouse died in 2025 or return for someone who died in 2025 (see Pub. 596)"
-    type: Bool
-    expr: {op: test, all: [{op: test, eq: [eic.h_qc_any, {const: false}]}, {op: test, eq: [eic.died_this_year, {const: true}]}]}
-
-  - id: eic.h_s4_pass
+    expr: {op: test, gt: [eic.h_age_count, {const: 0, type: Count}]}
+    refuses: [eic.died_this_year]
+    note: "The text sends returns where a spouse or the taxpayer died in 2025 to Pub. 596 before this question is answered. The tool refuses those cases on this line."
+  - id: eic.h_noqc_ok
     printed: "(helper)"
     label: "Step 4 passed (filers without a qualifying child)"
     type: Bool
     expr:
       op: test
       all:
-        - {op: test, eq: [eic.h_married_mh, {const: false}]}
+        - {op: test, eq: [eic.h_married_sep, {const: false}]}
         - {op: test, eq: [eic.h_age_ok, {const: true}]}
         - {op: test, eq: [eic.us_home, {const: true}]}
         - op: test
           any:
             - {op: test, eq: [eic.h_joint, {const: true}]}
             - {op: test, all: [{op: test, eq: [eic.qc_of_another, {const: false}]}, {op: test, eq: [sa.dependent, {const: false}]}]}
-    note: "Step 4, question 6 (can be claimed as a dependent) is read from sa.dependent, the supplied question about you or your spouse being claimable."
-
-  - id: eic.h_s5_reached
+  - id: eic.h_step34_ok
     printed: "(helper)"
-    label: "Steps 1 to 4 passed"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_reached3, {const: true}]}
-        - op: test
-          any:
-            - {op: test, all: [{op: test, eq: [eic.h_qc_any, {const: true}]}, {op: test, eq: [eic.h_s3_pass, {const: true}]}]}
-            - {op: test, all: [{op: test, eq: [eic.h_qc_any, {const: false}]}, {op: test, eq: [eic.h_s4_pass, {const: true}]}]}
-
-  - id: eic.h_earned_key
-    printed: "(helper)"
-    label: "Earned income tested against the limit (Step 5, question 3, or Worksheet B line 4b)"
-    type: Dollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, eq: [eic.h_wsb, {const: true}]}
-          then: eic.wsb_4b
-        - guard: {op: test, eq: [eic.h_wsb, {const: false}]}
-          then: eic.earned_income
-
-  - id: eic.h_earned_ok
-    printed: "(helper)"
-    label: "Step 5, question 3 (or Worksheet B lines 4b and 5) passed"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, lt: [eic.h_earned_key, eic.h_limit]}
-        - {op: test, any: [{op: test, eq: [eic.h_wsa, {const: true}]}, {op: test, gt: [eic.wsb_4b, {const: 0}]}]}
-
-  - id: eic.eligible
-    printed: "(helper)"
-    label: "You can take the EIC (Steps 1 to 5 and Worksheet B line 5 passed)"
-    type: Bool
-    expr: {op: test, all: [{op: test, eq: [eic.h_s5_reached, {const: true}]}, {op: test, eq: [eic.h_earned_ok, {const: true}]}]}
-    refuses: [sa.excluded_income, scope.nonresident, eic.h_ws1_gate, eic.h_died_gate]
-    note: "Step 1, question 3 (Form 2555) refuses through sa.excluded_income. Step 1, question 4 (nonresident alien; the election to treat a spouse as resident) refuses. The SSN test reads household.all_eic_ssn. A zero credit from the table is not counted as ineligibility here."
-
-  - id: eic.credit
-    printed: "(helper)"
-    label: "Earned income credit (Worksheet A line 6 or Worksheet B line 11); enter on Form 1040 line 27a"
-    type: NonNegDollars
-    expr:
-      op: choose
-      alternatives:
-        - guard: {op: test, all: [{op: test, eq: [eic.eligible, {const: true}]}, {op: test, eq: [eic.h_wsb, {const: true}]}]}
-          then: eic.h_b11
-        - guard: {op: test, all: [{op: test, eq: [eic.eligible, {const: true}]}, {op: test, eq: [eic.h_wsb, {const: false}]}]}
-          then: eic.line6
-        - guard: {op: test, eq: [eic.eligible, {const: false}]}
-          then: eic.h_zero
-    note: "The credit is always figured here. The 'Credit figured by the IRS' option (Step 6) is not offered."
-
-  # ---- line 27c and separated-spouse box ----
-  - id: eic.h_c_ssn
-    printed: "(helper)"
-    label: "Step 1, question 2 No: check the box on line 27c"
-    type: Bool
-    expr: {op: test, all: [{op: test, eq: [eic.h_s1_agi, {const: true}]}, {op: test, eq: [eic.h_s1_ssn, {const: false}]}]}
-
-  - id: eic.h_c_s3
-    printed: "(helper)"
-    label: "Step 3, question 6 Yes: check the box on line 27c"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_reached3, {const: true}]}
-        - {op: test, eq: [eic.h_qc_any, {const: true}]}
-        - {op: test, eq: [eic.h_joint, {const: false}]}
-        - {op: test, eq: [eic.h_s3_sep_ok, {const: true}]}
-        - {op: test, eq: [eic.qc_of_another, {const: true}]}
-
-  - id: eic.h_c_s4
-    printed: "(helper)"
-    label: "Step 4, question 3 No or question 5 Yes: check the box on line 27c"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_reached3, {const: true}]}
-        - {op: test, eq: [eic.h_qc_any, {const: false}]}
-        - {op: test, eq: [eic.h_married_mh, {const: false}]}
-        - {op: test, eq: [eic.h_age_ok, {const: true}]}
-        - op: test
-          any:
-            - {op: test, eq: [eic.us_home, {const: false}]}
-            - {op: test, all: [{op: test, eq: [eic.h_joint, {const: false}]}, {op: test, eq: [eic.qc_of_another, {const: true}]}]}
-
-  - id: eic.h_c_wsa
-    printed: "(helper)"
-    label: "Worksheet A line 2 is zero: check the box on line 27c"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_s5_reached, {const: true}]}
-        - {op: test, eq: [eic.h_wsa, {const: true}]}
-        - {op: test, lt: [eic.earned_income, eic.h_limit]}
-        - {op: test, eq: [eic.line2, {const: 0}]}
-
-  - id: eic.h_c_wsb
-    printed: "(helper)"
-    label: "Worksheet B line 4b zero or less, line 5 No, or line 7 zero: check the box on line 27c"
-    type: Bool
-    expr:
-      op: test
-      all:
-        - {op: test, eq: [eic.h_s5_reached, {const: true}]}
-        - {op: test, eq: [eic.h_wsb, {const: true}]}
-        - op: test
-          any:
-            - {op: test, le: [eic.wsb_4b, {const: 0}]}
-            - {op: test, ge: [eic.wsb_4b, eic.h_limit]}
-            - {op: test, eq: [eic.h_b7, {const: 0}]}
-
-  - id: eic.check_27c
-    printed: "(helper)"
-    label: "Check the box on line 27c if you have been instructed to check the box in the instructions for line 27a"
+    label: "Step 3 or Step 4, whichever applies, passed"
     type: Bool
     expr:
       op: test
       any:
-        - {op: test, eq: [eic.h_c_ssn, {const: true}]}
-        - {op: test, eq: [eic.h_c_s3, {const: true}]}
-        - {op: test, eq: [eic.h_c_s4, {const: true}]}
-        - {op: test, eq: [eic.h_c_wsa, {const: true}]}
-        - {op: test, eq: [eic.h_c_wsb, {const: true}]}
-    note: "Only the STOPs that say to check line 27c are included, each reached in flow order. Line 27c's other case, not wanting to claim the credit, has no supplied input and is not encoded. The nonresident-alien STOP is refused."
+        - {op: test, all: [{op: test, eq: [eic.h_has_qc, {const: true}]}, {op: test, eq: [eic.h_qc_path_ok, {const: true}]}]}
+        - {op: test, all: [{op: test, eq: [eic.h_has_qc, {const: false}]}, {op: test, eq: [eic.h_noqc_ok, {const: true}]}]}
+  - id: eic.h_reach5
+    printed: "(helper)"
+    label: "Steps 1 through 4 passed"
+    type: Bool
+    expr: {op: test, all: [{op: test, eq: [eic.h_reach3, {const: true}]}, {op: test, eq: [eic.h_step34_ok, {const: true}]}]}
 
+  - id: eic.h_se_count
+    printed: "(helper)"
+    label: "Number of Schedules C on the return"
+    type: Count
+    expr: {op: sum_over, collection: person, field: person.sc_count}
+  - id: eic.h_se
+    printed: "(helper)"
+    label: "Step 5, question 2: were you self-employed at any time in 2025? (use Worksheet B)"
+    type: Bool
+    expr: {op: test, gt: [eic.h_se_count, {const: 0, type: Count}]}
+    note: "I read 'self-employed' as having any Schedule C. Clergy, church employee and statutory employee cases are refused or screened out elsewhere."
+  - id: eic.h_use_wsa
+    printed: "(helper)"
+    label: "Worksheet A is used (answered No to Step 5, question 2)"
+    type: Bool
+    expr: {op: test, eq: [eic.h_se, {const: false}]}
+
+  - id: eic.h_wsb_se
+    printed: "(helper)"
+    label: "Worksheet B, lines 1e and 2c combined, for you and your spouse"
+    type: Dollars
+    expr: {op: sum_over, collection: person, field: person.eic_se}
+    note: "I read person.eic_se as each person's self-employment amount for Worksheet B Parts 1 and 2: Schedule SE line 3 plus line 4b, less line 13, or Schedule C line 31 when Schedule SE is not required. Part 3 (statutory employees) is assumed screened out (scope.w2_marks) and enters as zero."
+  - id: eic.wsb_4b
+    printed: "4b"
+    label: "Combine lines 1e, 2c, 3, and 4a. This is your total earned income"
+    type: Dollars
+    expr: {op: sum, of: [eic.h_wsb_se, eic.earned_income]}
+    shown_when: eic.h_se
+  - id: eic.wsb_6
+    printed: "6 (eic.wsb_6)"
+    label: "Enter your total earned income from Part 4, line 4b"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: eic.wsb_4b, take: {const: 0}}
+    shown_when: eic.h_se
+    note: "Line 6 is reached only when line 4b is more than zero (otherwise STOP). Flooring at zero only keeps the table lookup key nonnegative; eligibility is tested separately."
+
+  - id: eic.line1
+    printed: "1"
+    label: "Enter your earned income from Step 5"
+    type: Dollars
+    expr: {op: copy, from: eic.earned_income}
+    shown_when: eic.h_use_wsa
+  - id: eic.h_line1_key
+    printed: "(helper)"
+    label: "Worksheet A, line 1, not less than zero, for the table lookup"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: eic.line1, take: {const: 0}}
+  - id: eic.h_a2_0
+    printed: "(helper)"
+    label: "EIC Table credit for line 1, no children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_0, key: eic.h_line1_key, status: f1040.status}
+  - id: eic.h_a2_1
+    printed: "(helper)"
+    label: "EIC Table credit for line 1, one child"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_1, key: eic.h_line1_key, status: f1040.status}
+  - id: eic.h_a2_2
+    printed: "(helper)"
+    label: "EIC Table credit for line 1, two children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_2, key: eic.h_line1_key, status: f1040.status}
+  - id: eic.h_a2_3
+    printed: "(helper)"
+    label: "EIC Table credit for line 1, three or more children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_3, key: eic.h_line1_key, status: f1040.status}
+  - id: eic.line2
+    printed: "2"
+    label: "Look up the amount on line 1 above in the EIC Table to find the credit. Be sure you use the correct column for your filing status and the number of qualifying children you have who have valid SSNs. Enter the credit here."
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [eic.h_kids, {const: 0, type: Count}]}
+          then: eic.h_a2_0
+        - guard: {op: test, eq: [eic.h_kids, {const: 1, type: Count}]}
+          then: eic.h_a2_1
+        - guard: {op: test, eq: [eic.h_kids, {const: 2, type: Count}]}
+          then: eic.h_a2_2
+        - guard: {op: test, ge: [eic.h_kids, {const: 3, type: Count}]}
+          then: eic.h_a2_3
+    shown_when: eic.h_use_wsa
+  - id: eic.line3
+    printed: "3"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 11b"
+    type: Dollars
+    expr: {op: copy, from: f1040.line11b}
+    shown_when: eic.h_use_wsa
+  - id: eic.line4
+    printed: "4"
+    label: "Are the amounts on lines 3 and 1 the same?"
+    type: Bool
+    expr: {op: test, eq: [eic.line3, eic.line1]}
+    shown_when: eic.h_use_wsa
+
+  - id: eic.h_thr0_o
+    printed: "(helper)"
+    label: "No children threshold ($10,620)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.ws_threshold0.other}
+  - id: eic.h_thr0_j
+    printed: "(helper)"
+    label: "No children threshold, married filing jointly ($17,730)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.ws_threshold0.joint}
+  - id: eic.h_thr1_o
+    printed: "(helper)"
+    label: "1 or more children threshold ($23,350)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.ws_threshold1.other}
+  - id: eic.h_thr1_j
+    printed: "(helper)"
+    label: "1 or more children threshold, married filing jointly ($30,470)"
+    type: NonNegDollars
+    expr: {op: param, ref: eic.ws_threshold1.joint}
+  - id: eic.h_threshold
+    printed: "(helper)"
+    label: "Worksheet A line 5 / Worksheet B line 10 threshold"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_thr0_o
+        - guard: {op: test, all: [{op: test, eq: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_thr0_j
+        - guard: {op: test, all: [{op: test, gt: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: false}]}]}
+          then: eic.h_thr1_o
+        - guard: {op: test, all: [{op: test, gt: [eic.h_kids, {const: 0, type: Count}]}, {op: test, eq: [eic.h_joint, {const: true}]}]}
+          then: eic.h_thr1_j
+  - id: eic.h_agi_key
+    printed: "(helper)"
+    label: "Form 1040, line 11b, not less than zero, for the table lookup"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: eic.line3, take: {const: 0}}
+  - id: eic.h_agi_0
+    printed: "(helper)"
+    label: "EIC Table credit for line 11b, no children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_0, key: eic.h_agi_key, status: f1040.status}
+  - id: eic.h_agi_1
+    printed: "(helper)"
+    label: "EIC Table credit for line 11b, one child"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_1, key: eic.h_agi_key, status: f1040.status}
+  - id: eic.h_agi_2
+    printed: "(helper)"
+    label: "EIC Table credit for line 11b, two children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_2, key: eic.h_agi_key, status: f1040.status}
+  - id: eic.h_agi_3
+    printed: "(helper)"
+    label: "EIC Table credit for line 11b, three or more children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_3, key: eic.h_agi_key, status: f1040.status}
+  - id: eic.h_agi_credit
+    printed: "(helper)"
+    label: "EIC Table credit for the amount on Form 1040, line 11b"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [eic.h_kids, {const: 0, type: Count}]}
+          then: eic.h_agi_0
+        - guard: {op: test, eq: [eic.h_kids, {const: 1, type: Count}]}
+          then: eic.h_agi_1
+        - guard: {op: test, eq: [eic.h_kids, {const: 2, type: Count}]}
+          then: eic.h_agi_2
+        - guard: {op: test, ge: [eic.h_kids, {const: 3, type: Count}]}
+          then: eic.h_agi_3
+  - id: eic.h_line5_blank
+    printed: "(helper)"
+    label: "Line 5 is left blank (lines 3 and 1 the same, or line 3 less than the threshold)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [eic.line4, {const: true}]}
+        - {op: test, lt: [eic.line3, eic.h_threshold]}
+  - id: eic.h_line5_shown
+    printed: "(helper)"
+    label: "Worksheet A line 5 is completed"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [eic.h_use_wsa, {const: true}]}
+        - {op: test, eq: [eic.h_line5_blank, {const: false}]}
+  - id: eic.line5
+    printed: "5"
+    label: "Look up the amount on line 3 in the EIC Table to find the credit. Be sure you use the correct column for your filing status and the number of qualifying children you have who have valid SSNs. Enter the credit here."
+    type: NonNegDollars
+    expr: {op: copy, from: eic.h_agi_credit}
+    shown_when: eic.h_line5_shown
+  - id: eic.h_a_min
+    printed: "(helper)"
+    label: "Smaller of lines 5 and 2"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [eic.line2, eic.line5]}
+  - id: eic.line6
+    printed: "6 (eic.line6)"
+    label: "This is your earned income credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [eic.h_line5_blank, {const: true}]}
+          then: eic.line2
+        - guard: {op: test, eq: [eic.h_line5_blank, {const: false}]}
+          then: eic.h_a_min
+    shown_when: eic.h_use_wsa
+
+  - id: eic.h_b7_0
+    printed: "(helper)"
+    label: "Worksheet B line 7 EIC Table credit, no children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_0, key: eic.wsb_6, status: f1040.status}
+  - id: eic.h_b7_1
+    printed: "(helper)"
+    label: "Worksheet B line 7 EIC Table credit, one child"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_1, key: eic.wsb_6, status: f1040.status}
+  - id: eic.h_b7_2
+    printed: "(helper)"
+    label: "Worksheet B line 7 EIC Table credit, two children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_2, key: eic.wsb_6, status: f1040.status}
+  - id: eic.h_b7_3
+    printed: "(helper)"
+    label: "Worksheet B line 7 EIC Table credit, three or more children"
+    type: NonNegDollars
+    expr: {op: table_lookup, table: eic_3, key: eic.wsb_6, status: f1040.status}
+  - id: eic.h_b7
+    printed: "(helper)"
+    label: "Worksheet B, line 7: look up the amount on line 6 in the EIC Table to find the credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [eic.h_kids, {const: 0, type: Count}]}
+          then: eic.h_b7_0
+        - guard: {op: test, eq: [eic.h_kids, {const: 1, type: Count}]}
+          then: eic.h_b7_1
+        - guard: {op: test, eq: [eic.h_kids, {const: 2, type: Count}]}
+          then: eic.h_b7_2
+        - guard: {op: test, ge: [eic.h_kids, {const: 3, type: Count}]}
+          then: eic.h_b7_3
+  - id: eic.h_b10_blank
+    printed: "(helper)"
+    label: "Worksheet B line 10 is left blank (lines 8 and 6 the same, or line 8 less than the threshold)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [eic.line3, eic.wsb_6]}
+        - {op: test, lt: [eic.line3, eic.h_threshold]}
+    note: "Worksheet B line 8 is Form 1040 line 11b, the same amount as Worksheet A line 3, so I read it from eic.line3."
+  - id: eic.h_b_min
+    printed: "(helper)"
+    label: "Smaller of Worksheet B lines 10 and 7"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [eic.h_b7, eic.h_agi_credit]}
+  - id: eic.h_b11
+    printed: "(helper)"
+    label: "Worksheet B, line 11: this is your earned income credit"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [eic.h_b10_blank, {const: true}]}
+          then: eic.h_b7
+        - guard: {op: test, eq: [eic.h_b10_blank, {const: false}]}
+          then: eic.h_b_min
+
+  - id: eic.h_step5_ok
+    printed: "(helper)"
+    label: "Step 5 question 3 / Worksheet B lines 4b and 5 passed"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_se, {const: false}]}
+            - {op: test, lt: [eic.earned_income, eic.h_limit]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_se, {const: true}]}
+            - {op: test, gt: [eic.wsb_4b, {const: 0}]}
+            - {op: test, lt: [eic.wsb_4b, eic.h_limit]}
+  - id: eic.eligible
+    printed: "(helper)"
+    label: "You pass Steps 1 through 5 and may take the EIC"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [eic.h_reach5, {const: true}]}
+        - {op: test, eq: [eic.h_step5_ok, {const: true}]}
+    note: "I read 'eligible' as passing Steps 1 through 5, including Worksheet B's line 4b STOP and income limit. A zero table credit (the Worksheet A line 2 or Worksheet B line 7 STOP) already gives a zero credit and checks line 27c."
+  - id: eic.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: eic.credit
+    printed: "(helper)"
+    label: "Earned income credit (Form 1040, line 27a)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, all: [{op: test, eq: [eic.eligible, {const: true}]}, {op: test, eq: [eic.h_se, {const: false}]}]}
+          then: eic.line6
+        - guard: {op: test, all: [{op: test, eq: [eic.eligible, {const: true}]}, {op: test, eq: [eic.h_se, {const: true}]}]}
+          then: eic.h_b11
+        - guard: {op: test, eq: [eic.eligible, {const: false}]}
+          then: eic.h_zero
+  - id: eic.check_27c
+    printed: "(helper)"
+    label: "Check the box on line 27c (instructed by the EIC steps or worksheets)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_agi_ok, {const: true}]}
+            - {op: test, eq: [eic.h_ssn_ok, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach3, {const: true}]}
+            - {op: test, eq: [eic.h_has_qc, {const: true}]}
+            - {op: test, eq: [eic.h_joint, {const: false}]}
+            - {op: test, eq: [eic.h_sep_ok, {const: true}]}
+            - {op: test, eq: [eic.qc_of_another, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach3, {const: true}]}
+            - {op: test, eq: [eic.h_has_qc, {const: false}]}
+            - {op: test, eq: [eic.h_married_sep, {const: false}]}
+            - {op: test, eq: [eic.h_age_ok, {const: true}]}
+            - {op: test, eq: [eic.us_home, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach3, {const: true}]}
+            - {op: test, eq: [eic.h_has_qc, {const: false}]}
+            - {op: test, eq: [eic.h_married_sep, {const: false}]}
+            - {op: test, eq: [eic.h_age_ok, {const: true}]}
+            - {op: test, eq: [eic.us_home, {const: true}]}
+            - {op: test, eq: [eic.h_joint, {const: false}]}
+            - {op: test, eq: [eic.qc_of_another, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach5, {const: true}]}
+            - {op: test, eq: [eic.h_se, {const: false}]}
+            - {op: test, lt: [eic.earned_income, eic.h_limit]}
+            - {op: test, eq: [eic.line2, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach5, {const: true}]}
+            - {op: test, eq: [eic.h_se, {const: true}]}
+            - {op: test, le: [eic.wsb_4b, {const: 0}]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach5, {const: true}]}
+            - {op: test, eq: [eic.h_se, {const: true}]}
+            - {op: test, gt: [eic.wsb_4b, {const: 0}]}
+            - {op: test, ge: [eic.wsb_4b, eic.h_limit]}
+        - op: test
+          all:
+            - {op: test, eq: [eic.h_reach5, {const: true}]}
+            - {op: test, eq: [eic.h_se, {const: true}]}
+            - {op: test, gt: [eic.wsb_4b, {const: 0}]}
+            - {op: test, lt: [eic.wsb_4b, eic.h_limit]}
+            - {op: test, eq: [eic.h_b7, {const: 0}]}
+    note: "This covers the instructions reached in order: Step 1 question 2; Step 3 question 6; Step 4 questions 3 and 5; the Worksheet A line 2 STOP; and the Worksheet B line 4b, question 5 and line 7 STOPs. Two cases are not covered. Electing not to claim the EIC has no input. The nonresident alien case is assumed screened out of scope."
   - id: eic.separated_box
     printed: "(helper)"
     label: "Check the box in the Dependents section that discusses the special rule for separated spouses"
@@ -814,10 +639,11 @@ lines:
     expr:
       op: test
       all:
-        - {op: test, eq: [eic.h_qc_any, {const: true}]}
+        - {op: test, eq: [eic.h_reach3, {const: true}]}
+        - {op: test, eq: [eic.h_has_qc, {const: true}]}
         - {op: test, eq: [eic.h_joint, {const: false}]}
-        - {op: test, eq: [eic.h_married_mh, {const: true}]}
-        - {op: test, eq: [eic.h_s3_sep_ok, {const: true}]}
+        - {op: test, eq: [eic.h_married_sep, {const: true}]}
+        - {op: test, eq: [eic.h_sep_ok, {const: true}]}
         - {op: test, eq: [eic.qc_of_another, {const: false}]}
-    note: "The flowchart attaches the box to Step 3, question 6 No. Following 'Special rule for separated spouses' (married, not filing jointly, with a qualifying child, and living apart or legally separated), the box is checked only for a married taxpayer who passed Step 3, questions 3 to 5."
+    note: "The flowchart says to check this box on a No to Step 3 question 6. The 'Special rule for separated spouses' text limits the box to married filers who are not filing jointly and meet the rule. So I require a married filer with MFS or HOH status who reached question 6 through questions 3 to 5."
 ```

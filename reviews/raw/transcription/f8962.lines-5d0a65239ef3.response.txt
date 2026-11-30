@@ -1,0 +1,116 @@
+```yaml
+lines:
+  - id: f8962.line9
+    printed: "9"
+    label: "Are you allocating policy amounts with another taxpayer or do you want to use the alternative calculation for year of marriage? See instructions. Yes. Skip to Part IV, Allocation of Policy Amounts, or Part V, Alternative Calculation for Year of Marriage. No. Continue to line 10."
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f8962.shared_policy, {const: true}]}
+        - {op: test, eq: [f8962.divorced_enrolled, {const: true}]}
+        - {op: test, eq: [f8962.married_this_year, {const: true}]}
+    note: "Policy amounts must be allocated when a policy covered someone in your tax family and someone in another tax family (Line 9, conditions 1 and 2). Allocation Situation 1 (divorce) is one case of that. The alternative calculation for year of marriage is an election. Table 4 also requires a joint return, APTC paid and excess APTC, and the supplied interface cannot check those. I read any of the three screening answers as 'Yes'. Parts IV and V are not computed, so lines 24 and 25 refuse when this line is true."
+
+  - id: f8962.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+
+  - id: f8962.h_mfs
+    printed: "(helper)"
+    label: "Filing status is married filing separately"
+    type: Bool
+    expr: {op: test, eq: [f1040.status, {const: "mfs"}]}
+
+  - id: f8962.h_mfs_not_applicable
+    printed: "(helper)"
+    label: "Not an applicable taxpayer because you are using filing status married filing separately and Exception 2 does not apply to you (line A not checked)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8962.h_mfs, {const: true}]}
+        - {op: test, eq: [f8962.line_a, {const: false}]}
+
+  - id: f8962.h_income_ok
+    printed: "(helper)"
+    label: "Household income at least 100% of the federal poverty line, or the requirements under Estimated household income at least 100% of the federal poverty line (including APTC paid for 1 or more months) or Alien lawfully present in the United States are met"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, ge: [f8962.line5, {const: 100, type: Count}]}
+        - op: test
+          all:
+            - {op: test, eq: [f8962.estimate_100, {const: true}]}
+            - {op: test, gt: [f8962.line25, {const: 0}]}
+        - {op: test, eq: [f8962.alien_below, {const: true}]}
+    note: "The instructions say that with household income below 100% of the poverty line, and neither exception met, 'you are not an applicable taxpayer and you are not eligible to take the PTC'. The 'APTC was paid' requirement of the estimated-income exception is read as line 25 being more than zero."
+
+  - id: f8962.h_ptc_allowed
+    printed: "(helper)"
+    label: "Applicable taxpayer who may take the PTC"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f8962.h_mfs_not_applicable, {const: false}]}
+        - {op: test, eq: [f8962.h_income_ok, {const: true}]}
+
+  - id: f8962.h_monthly_e
+    printed: "(helper)"
+    label: "Add lines 12(e) through 23(e)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f8962.line12e, f8962.line13e, f8962.line14e, f8962.line15e, f8962.line16e, f8962.line17e, f8962.line18e, f8962.line19e, f8962.line20e, f8962.line21e, f8962.line22e, f8962.line23e]
+
+  - id: f8962.h_ptc_computed
+    printed: "(helper)"
+    label: "Enter the amount from line 11(e) or add lines 12(e) through 23(e) and enter the total"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8962.line10, {const: true}]}
+          then: f8962.line11e
+        - guard: {op: test, eq: [f8962.line10, {const: false}]}
+          then: f8962.h_monthly_e
+
+  - id: f8962.line24
+    printed: "24"
+    label: "Total PTC. Enter the amount from line 11, column (e), or add lines 12 through 23, column (e), and enter the total here"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8962.h_ptc_allowed, {const: true}]}
+          then: f8962.h_ptc_computed
+        - guard: {op: test, eq: [f8962.h_ptc_allowed, {const: false}]}
+          then: f8962.h_zero
+    refuses: [f8962.line9]
+    note: "Not an applicable taxpayer (married filing separately without Exception 2): 'enter -0- on line 24'. Income below 100% of the poverty line without an exception also gives no PTC, and I read that as -0- on line 24. Parts IV and V (line 9 Yes) are not computed, so this line refuses."
+
+  - id: f8962.h_monthly_f
+    printed: "(helper)"
+    label: "Add lines 12(f) through 23(f)"
+    type: NonNegDollars
+    expr:
+      op: sum
+      of: [f8962.line12f, f8962.line13f, f8962.line14f, f8962.line15f, f8962.line16f, f8962.line17f, f8962.line18f, f8962.line19f, f8962.line20f, f8962.line21f, f8962.line22f, f8962.line23f]
+
+  - id: f8962.line25
+    printed: "25"
+    label: "Advance payment of PTC. Enter the amount from line 11, column (f), or add lines 12 through 23, column (f), and enter the total here"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [f8962.line10, {const: true}]}
+          then: f8962.line11f
+        - guard: {op: test, eq: [f8962.line10, {const: false}]}
+          then: f8962.h_monthly_f
+    refuses: [f8962.line9]
+```

@@ -144,6 +144,52 @@
    }
   },
   {
+   "printed": "1",
+   "project_expr_sha256": "dc41380d6bbb762dc68fc9b3e51723c375498692af6192f858c0336658792e67",
+   "second_expr_sha256": "f9da7a94bdbc5fae4b6097c055fa49a1827e516d9d3ccc69925125a93a1ac01c",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-23 (\"representation; i1040gi p. 99, Student Loan Interest Deduction Worksheet, line 1, and p970 p. 33, Don't Include as Interest and No Double Benefit Allowed. Both take the interest less the unqualified amount (now including a loan the filer was not legally obligated to pay) and less the assisted amount (now including interest an employer paid under an educational assistance program), floored at zero and capped at $2,500; subtracting the two in turn with a zero floor equals subtracting their sum. The project asks the exclusions only after sli.any on a return not married filing separately (sli.any_if_not_mfs); the reply reads them directly, and the deduction is zero on a separate return under both. Same point as the earlier rulings on this line. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3438 of 3548 agree; {\"candidate-unknown\": 32, \"project-refuses\": 40, \"project-unknown\": 13, \"value\": 25}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "12dd71c77eba33bd719016834647635c87e2bcd16c596b73a3ad5822634d4b89",
+   "date": "2026-11-30",
+   "run": "2d25e2bec9ba3ceec9b635cd93a8c0e3d71ad29ec6809c7adac2ef8afe15a90c",
+   "subject_key": "1549b948f3b814b9601898a11dc82d7414609e4148f504aa6f1d33611442fd63",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.1.deepseek@sli",
+     "fixture:classm.s2.5.deepseek@sli",
+     "fixture:classm.f1040.8.deepseek@sli",
+     "fixture:classm.eic.6.deepseek@sli",
+     "fixture:classm.retirement.4.deepseek@sli",
+     "fixture:classm.f5329.3.deepseek@sli",
+     "fixture:classm.sa.2.deepseek@sli",
+     "fixture:classm.sa.4.deepseek@sli",
+     "fixture:classm.sa.5.deepseek@sli",
+     "fixture:classm.dependent.5.deepseek@sli",
+     "fixture:classm.dcprov.1@sli",
+     "fixture:classm.s179.4@sli",
+     "fixture:classm.tcw.4@sli",
+     "fixture:classm.tcw.9@sli",
+     "fixture:classm.tcw.15@sli",
+     "fixture:classm.f5329.3@sli",
+     "fixture:stage19.mut.classm_f5329_3_dependent_no_ein@sli",
+     "fixture:stage21.choose.eic_limit_status_unanswered@sli",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@sli",
+     "fixture:stage16.cleanup.refuse.f1040_line16@sli",
+     "fixture:stage16.cleanup.refuse.scope_credits@sli",
+     "fixture:stage16.cleanup.refuse.f4952_unsupported@sli",
+     "fixture:mutation.t2.f8962_months_r4@sli",
+     "fixture:mutation.t2.sli.mfs_divisor@sli"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "5",
    "project_expr_sha256": "8483af9700758061844c6df5132a102046e5c18826438dbe534b383021eff469",
    "second_expr_sha256": "b3fad40fe31fbf817e9caa137b93a373229c2b838aab5781605f23a852c1048c",
@@ -206,6 +252,47 @@
      "fixture:stage16.sd.line17_no_skips_19@sli",
      "fixture:stage11.sli.claimed@sli",
      "fixture:stage11.sli.spouse_claimed@sli"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "sli.deduction",
+   "project_expr_sha256": "0cf76ae395c95f9f760baa575dfd0d5a519411143a1112af64dcdc07b1d98140",
+   "second_expr_sha256": "c868e0694a346f1183f3609638e7228a8d97d501dfac77da0ff300a6986834f1",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-10 (\"model error; same point as the earlier rulings on this line. i1040gi p. 98, Line 21, among the conditions for the deduction: \"You, or your spouse if filing jointly, aren't claimed as a dependent on someone else's\" 2025 tax return. The reply gives worksheet line 9 on every return not married filing separately and has no test that the filer or the spouse is claimed as a dependent (its note says it found no input that asks it; the project reads person.sav_claimed). On completed returns where a person on the return is claimed the project enters zero and the reply the worksheet amount: 4 completed value differences, the recorded witnesses mutation.t2.sli.qss_divisor ($2,045.00 against $0.00; person[taxpayer].sav_claimed yes), stage11.sli.claimed, stage11.sli.spouse_claimed and stage16.sd.line17_no_skips_19. Triage executable-triage-v2 (`reviews/raw/transcription/triage/2025/sli.json`, pass e9...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2577 of 3548 agree; {\"candidate-refuses\": 704, \"candidate-unknown\": 258, \"project-refuses\": 1, \"value\": 8}; completed differences sampled: stage16.sd.line17_no_skips_19 (value), stage11.sli.claimed (value), stage11.sli.spouse_claimed (value), dep.sli_claimed_no_deduction (value). The earlier reading stands; project retained.",
+   "context": "12dd71c77eba33bd719016834647635c87e2bcd16c596b73a3ad5822634d4b89",
+   "date": "2026-11-30",
+   "run": "2d25e2bec9ba3ceec9b635cd93a8c0e3d71ad29ec6809c7adac2ef8afe15a90c",
+   "subject_key": "6cb243bf325148bee771f28185c01bf74df3e560b81a9a625194f83005537163",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:stage14.asset.refuse_qip_2017@sli",
+     "fixture:stage14.asset.refuse_ads_past_gds@sli",
+     "fixture:stage14.asset.refuse_listed_low_past_gds@sli",
+     "fixture:stage14.asset.refuse_class@sli",
+     "fixture:stage14.asset.refuse_listed_low@sli",
+     "fixture:stage14.asset.refuse_s179_over@sli",
+     "fixture:stage14.mut.asset_2025_listed_unanswered@sli",
+     "fixture:classm.f8889.1.deepseek@sli",
+     "fixture:classm.f8889.3.deepseek@sli",
+     "fixture:classm.f8889.4.deepseek@sli",
+     "fixture:classm.f8889.5.deepseek@sli",
+     "fixture:classm.clcw_next_year.3.deepseek@sli",
+     "fixture:classm.sli.3@sli",
+     "fixture:mutation.t2.sli.qss_divisor@sli",
+     "fixture:mutation.t2.sli.hoh_divisor@sli",
+     "fixture:mutation.m4.sli.part_unqualified@sli",
+     "fixture:stage11.refuse.sli_pub970@sli",
+     "fixture:stage16.sd.line17_no_skips_19@sli",
+     "fixture:stage11.sli.claimed@sli"
     ],
     "policy": "executable-triage-v2"
    }

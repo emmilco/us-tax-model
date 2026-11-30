@@ -1,0 +1,148 @@
+```yaml
+lines:
+  - id: household.marriage_possible
+    printed: "(helper)"
+    label: "A marriage existed at some time in 2025 (filing jointly or separately, married at the end of 2025, or ever married)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - {op: test, eq: [household.married_dec31, {const: true}]}
+        - {op: test, eq: [household.ever_married, {const: true}]}
+    note: "The IRS text does not define this result. It is read as 'you may have been married at some time during 2025', the condition under which the spouse community-property question is asked. A single or head-of-household filer who answered that they have ever been married counts, because the marriage may have ended during 2025."
+
+  - id: household.spouse_died_this_year_if_ever_married
+    printed: "(helper)"
+    label: "Your spouse died in 2025 (asked only where a marriage is possible)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - op: test
+          any:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, eq: [f1040.status, {const: "mfs"}]}
+            - {op: test, eq: [household.ever_married, {const: true}]}
+        - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+    note: "The ever-married question is asked only for single and head-of-household filers. A joint or separate filer is treated as married, so for those filers only the spouse-died answer is read."
+
+  - id: household.married
+    printed: "(helper)"
+    label: "Considered married for the whole year (married on December 31, 2025, or your spouse died during the year)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [household.married_dec31, {const: true}]}
+        - {op: test, eq: [household.spouse_died_this_year_if_ever_married, {const: true}]}
+    note: "Pub. 501, Marital Status: you are considered married for the whole year if you were married on the last day of the year. Under 'Spouse died during the year', you are also considered married for the whole year for filing status purposes."
+
+  - id: household.widowed_this_year
+    printed: "(helper)"
+    label: "Your spouse died in 2025 and you didn't remarry in 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.spouse_died_this_year_if_ever_married, {const: true}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+    note: "Read as the 1040 instructions' Married Filing Jointly case 'Your spouse died in 2025 and you didn't remarry in 2025'. Not remarrying is taken to be 'not married at the end of 2025'."
+
+  - id: household.h_hoh_persons
+    printed: "(helper)"
+    label: "Number of persons who meet head of household Test 1 or Test 2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where:
+        op: test
+        any:
+          - {op: test, eq: [dependent.hoh_test1, {const: true}]}
+          - {op: test, eq: [dependent.hoh_test2, {const: true}]}
+
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Head of household checked, but you are not unmarried or considered unmarried, didn't pay over half the cost of keeping up a home, or neither Test 1 nor Test 2 applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.home_cost, {const: false}]}
+            - {op: test, eq: [household.spouse_died_this_year_if_ever_married, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [household.married_dec31, {const: true}]}
+                - {op: test, eq: [household.considered_unmarried, {const: false}]}
+            - {op: test, eq: [household.h_hoh_persons, {const: 0, type: Count}]}
+    note: "1040 instructions, Head of Household: 'Check the Head of household box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.' A spouse who died in 2025 makes you considered married for the whole year (Pub. 501), so that case fails. The per-dependent Test 1 and Test 2 results come from the dependent collection."
+
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "Married during 2025 while domiciled in a community property state, with the marriage ended by divorce or legal separation before the end of 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+        - {op: test, eq: [household.cp_married, {const: true}]}
+    note: "Pub. 501 (Considered Unmarried caution): 'If you were considered married for part of the year and lived in a community property state ... special rules may apply' (Pub. 555). The conditions follow the circumstances under which household.cp_married is asked."
+
+  - id: household.mfs_community_property
+    printed: "(helper)"
+    label: "Married filing separately, and you or your spouse lived in a community property state, or received retirement pay earned while married there"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "mfs"}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.community_property, {const: true}]}
+            - {op: test, eq: [household.spouse_cp_domicile, {const: true}]}
+            - {op: test, eq: [household.cp_retirement, {const: true}]}
+    note: "1040 instructions, Married Filing Separately: 'Different rules apply to people in community property states; see Pub. 555.' Pub. 555 says that if you and your spouse have different domiciles, you check the laws of each. Pensions earned while married and domiciled in a community property state may be community income even after a move. Limiting the condition to the married-filing-separately status, as the id says, is a choice; head of household filers who are married but considered unmarried are left to cp_marriage_ended or other gates."
+
+  - id: household.filing_status_conflict
+    printed: "(helper)"
+    label: "The filing status checked is inconsistent with your marital status"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfj"}]}
+            - {op: test, eq: [household.married, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "mfs"}]}
+            - {op: test, eq: [household.married, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "single"}]}
+            - {op: test, eq: [household.married, {const: true}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "hoh"}]}
+            - op: test
+              any:
+                - {op: test, eq: [household.spouse_died_this_year_if_ever_married, {const: true}]}
+                - op: test
+                  all:
+                    - {op: test, eq: [household.married_dec31, {const: true}]}
+                    - {op: test, eq: [household.considered_unmarried, {const: false}]}
+        - op: test
+          all:
+            - {op: test, eq: [f1040.status, {const: "qss"}]}
+            - {op: test, eq: [household.qss_eligible, {const: false}]}
+    note: "Each rule comes from the 1040 instructions and Pub. 501. Joint filing requires being married at the end of 2025 or a spouse who died in 2025. Separate filing requires being married; a widow or widower whose spouse died in 2025 is treated as married for the year (reading chosen). Single requires being unmarried on December 31 with no spouse death in 2025. Head of household requires being unmarried or considered unmarried. Qualifying surviving spouse requires all five tests. The registered domestic partner input is not used: an RDP is simply not married, which married_dec31 already captures."
+```

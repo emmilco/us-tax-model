@@ -65,3 +65,17 @@ export function yearPath(top: string, ...rest: string[]): string {
 export function nyPath(top: string, ...rest: string[]): string {
   return join(ROOT, top, "ny", String(YEAR), ...rest);
 }
+
+/** The holds of a baseline shared by every year, for the year a check works on. A baseline file states the year its
+ * holds were written for (`year`); in another year a hold of an input the year does not declare (`declares`, by the
+ * held key: an input template or line id) is not that year's and is dropped, so an input the year's operations remove
+ * leaves no hold that the check would fail as no longer seen. A file without `year` is held to every year as written. */
+export function holdsOfYear<T>(held: Record<string, T>, writtenFor: number | undefined, declares: (key: string) => boolean, year = YEAR): Record<string, T> {
+  if (writtenFor === undefined || writtenFor === year) return held;
+  return Object.fromEntries(Object.entries(held).filter(([k]) => declares(k)));
+}
+
+/** Whether `data` declares `id` as an input line (of a form or a def). */
+export function declaresInput(data: { forms: { lines: { id: string; expr: { op: string } }[] }[]; defs?: { lines: { id: string; expr: { op: string } }[] }[] }, id: string): boolean {
+  return [...data.forms, ...(data.defs ?? [])].some((d) => d.lines.some((l) => l.id === id && l.expr.op === "input"));
+}

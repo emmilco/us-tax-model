@@ -75,6 +75,12 @@ GUARDED = {
     "tools/engines/ustaxes_adapter.py": "its line maps reach the comparison only through compare.py (year_lines)",
     "tools/engines/test_compare.py": "test data: line ids in synthetic engine records, read by no year's build",
     "tools/test_rename_ids.py": "test data: ids planted in scratch trees, read by no year's build",
+    "tools/spouse_phrase_baseline.json": "holdsOfYear (engine/src/year.ts), read by engine/src/spouse-phrase.ts: in a "
+                                         "year other than the file's `year` a hold of an input the year does not "
+                                         "declare is dropped",
+    "tools/interview_rules_baseline.json": "holdsOfYear (engine/src/year.ts), read by engine/src/interview-rules.ts: "
+                                           "in a year other than the file's `year` a hold of an input the year does not "
+                                           "declare is dropped",
 }
 UNTIL = re.compile(r'"until"\s*:\s*(\d{4})')
 

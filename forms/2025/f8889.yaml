@@ -1814,6 +1814,7 @@ form:
     printed: (helper)
     label: 'The part of the Step 1 family contribution limit allocated to you under the allocation you and your spouse agreed on'
     type: NonNegDollars
+    gated_by: f8889.allocated_if_agreed
     expr:
       op: input
       source: The part of the family contribution limit (Step 1) allocated to you under the allocation you and your spouse agreed on; your spouse's part is the rest
@@ -1838,7 +1839,29 @@ form:
           eq:
           - f8889.allocation
           - const: agreed
+        then: f8889.allocated_if_agreed
+    cite:
+      doc: i8889
+      locator: 'p. 7, Line 6, Step 2, "Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)"; p. 7, Line 6, Step 3, "Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1"'
+  - id: f8889.allocated_if_agreed
+    printed: (gate)
+    type: NonNegDollars
+    label: The part of the Step 1 limit allocated to you under an agreed allocation (asked only for an agreed allocation; otherwise zero)
+    expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - f8889.allocation
+          - const: agreed
         then: f8889.allocated
+      - guard:
+          op: test
+          eq:
+          - f8889.allocation
+          - const: equal
+        then: f8889.zero
     cite:
       doc: i8889
       locator: 'p. 7, Line 6, Step 2, "Divide the refigured contribution limit from Step 1 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse)"; p. 7, Line 6, Step 3, "Subtract the part of the contribution limit allocated to your spouse in Step 2 from the amount determined in Step 1"'

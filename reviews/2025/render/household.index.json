@@ -4,9 +4,9 @@
  "family": "claude",
  "base": "ce620459cc556d041469f29727d04cdc79561880edb04933ff505533e5509a56",
  "head_rows": {
-  "lines judged": "115",
-  "match / mismatch / unclear / missing": "111 / 3 / 1 / 0",
-  "line-scoped reviews": "15 (latest 2026-11-30); see Line-scoped reviews"
+  "lines judged": "116",
+  "match / mismatch / unclear / missing": "112 / 3 / 1 / 0",
+  "line-scoped reviews": "16 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -209,9 +209,15 @@
   },
   {
    "key": "marriage_possible",
-   "record": "e04849ad906a7f3f9f7b6914a6419ab0c57976198a8db369831c824748a72b6a",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "04a53ffa1e6a8f3b650d1a0a994b5f27f57b58b9c08f3b17d7716c35a0b2764f"
+   "subject_key": "dd016f6adcb18227ca3aba7964aec9b81e492f3cb8abcdc77b429f3d7dd0cf21"
+  },
+  {
+   "key": "ever_married_if_unmarried_status",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
+   "status": "MATCH",
+   "subject_key": "c9af4dbf5f72bebc06da6036eab7d235f1514fbf2b5da6f00c6fceb29cd88940"
   },
   {
    "key": "married_dec31",
@@ -221,9 +227,9 @@
   },
   {
    "key": "married",
-   "record": "e04849ad906a7f3f9f7b6914a6419ab0c57976198a8db369831c824748a72b6a",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "d327158ed1f995160ebdf3d55c1a1c0126fb1b5a1ac3e002d7dee5564ed21f8b"
+   "subject_key": "a88a5bc6ca3e51b34fbaf4b921fdc9721b2ad5d9f912f820fa0e95d1a459ba9f"
   },
   {
    "key": "community_property",
@@ -239,9 +245,9 @@
   },
   {
    "key": "ask_spouse_cp_domicile",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "0c54e1cf1f59a60744433f32939bad74496c2531a84820c9587cbd4d3a1f3467"
+   "subject_key": "67c7897abb5b83ecc725c63ecee0f0b51fb50901ffb9c1e2f7787592943c5c36"
   },
   {
    "key": "spouse_cp_domicile_if_asked",
@@ -582,9 +588,9 @@
   },
   {
    "key": "spouse_died_this_year_if_ever_married",
-   "record": "e74eb7ac3fb7070fecd4a9562b4c2e568d97931443113bd3e9de2513cc8648ce",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "12f7a5f16a73f923295bc031c67d521ea6bde33a2bb0b271d59ccfab391d80de"
+   "subject_key": "75be4a3d1e77ff83057cfa9dda3b16c3a5ddbd99b079aecd66baf2c845af6699"
   },
   {
    "key": "widowed_this_year",
@@ -600,15 +606,15 @@
   },
   {
    "key": "cp_married_if_ever_married",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "e47c75e766d567999238606eef2fae79f26d1fce211d476790c611e1a44e43cf"
+   "subject_key": "6a30c151b26bd5b1977183625173e6ef869eb8872839a53f37a82a0d2466cf65"
   },
   {
    "key": "cp_not_joint",
-   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "record": "c244abae039bf7c259ba624832a61fd52b37763fb7ad5765170af5b476e253a1",
    "status": "MATCH",
-   "subject_key": "49c3bf40e1eab286d12b8c6d2df8b8c4a27aa6a04d712b3e3ea2e6790a530dc4"
+   "subject_key": "c24967e640743bc7c3397d1079aa61161d4246a8ac21ea913bd596362c761e41"
   },
   {
    "key": "cp_not_joint_state",
@@ -738,12 +744,13 @@
   "unmarried": "73b0c1f6c63abb4d1d40455c9a54559fc8a9a98d7ecb403a2d70077ea83fc0f8",
   "ever_married": "5ad2e8d2915ffa6df839b1e7c7504d04281d2603cb2de48c4eede242209af1aa",
   "status_states_marriage": "2d165cc170bb878ab06391079d365686c3521ff2ad5c74ecbf84062f79926bd4",
-  "marriage_possible": "cdc283bd57e574e8d4d32aeb47f3466bcf86e056f23fe53fcc66c8d0930935a0",
+  "marriage_possible": "796d583715c81d79ce487181788eefd6ea9c015526650eded5593aaf875d7403",
+  "ever_married_if_unmarried_status": "bf03ef58e677367d0713f8f28d854fed2b575086fbf6ea5d807d4ddea2349e4c",
   "married_dec31": "7fa047707444806820fbf62eada1ba677b1ee603376fee34acf4590fd4b6f71c",
-  "married": "90c1c57a37b24b0b4cf17c2b5a268f9fac881023bfdac937d7d1d6dd82f4317b",
+  "married": "2ed032aa5124431f81dd9c21c1a110b3371f1d146edae3a7fe75f66b810ca658",
   "community_property": "57b83615a38817dadec5bd813fd08e061ac29d34765c9d10f71f8a51bd63eb19",
   "spouse_cp_domicile": "3d727d77e4c6a08f5350aa5a1840cd5a1fcb8b0ef34dfdc04f1e785822197a0e",
-  "ask_spouse_cp_domicile": "a7e32517b19cf65efdc1c83caf7bbaec7a0977b2f72ee22689ad99dfc64735dc",
+  "ask_spouse_cp_domicile": "85a36adbdb5baa096295becb24aabfd2a15b6104b0e8ce821a35d05305a1d10e",
   "spouse_cp_domicile_if_asked": "2a4e984816e3f629dd54f183ef7b411db5aa6099ff289674c41bf3518c74f5fb",
   "cp_retirement": "d29dbd8235cdd1c625f4661c60073b688d8469f1bcd83a850375de942843bdb9",
   "cp_retirement_if_asked": "e2a690239146c3d3290b65774946db888860fb999703925672e22d9dfa10dbb5",
@@ -800,11 +807,11 @@
   "qss_child_not_all_year": "65eb9186e8dfacc23c519310702c77cc66e17d2be45ccc1abfef4bf2a06fd081",
   "rdp": "f5b3282a090b3ea7717369f71c18e431a3f483e60e79e3e3374419283293fa99",
   "spouse_died_this_year": "1f1ca2401528fa22fdf515904368309a8d7c88be5c74f2bbc97393dc1975a763",
-  "spouse_died_this_year_if_ever_married": "a289dc978d1ae5807d669008c117bdf8331a510a270c07b5f51b745f03b02caa",
+  "spouse_died_this_year_if_ever_married": "ef8d9644c2b3f1e94c5d5e8f48e9a63ff4a28142a0b05c5adeb8c1421d2aaccd",
   "widowed_this_year": "8c86797f2a6f9f8e594d7aade038851c681c4ad4fa1c06fec35edc37275e4b8a",
   "cp_married": "5b68dd671033e9c1f6f6369a5e21e1e74fd231dc40e0c614a2ef40b8c569e632",
-  "cp_married_if_ever_married": "61d56e5356e90273470a8f44058368d660e605562a8669dcbced0ad200eaa627",
-  "cp_not_joint": "32a9997021362e12c5142b97f71bb5112b2d627480fe3b9ab0fc063c88f3a0ae",
+  "cp_married_if_ever_married": "b2912f0d1e85df378940317bc0eb6df41b2f1cb0c13ac6b984b6471e1b926bc8",
+  "cp_not_joint": "d01a06dd567d5f0485b85cded648181b6fa583817b4dcefab1c48dad86603a5e",
   "cp_not_joint_state": "5c70cbdd931b99d8e170f7015a23c6c0882eae674c238b10987c35dbd71d8dee",
   "cp_unmarried": "70cfeaede4e640d5a0a89ce8135bb0f5ba6a070e222452e5b8ff7d27261c2f3d",
   "cp_marriage_ended": "97ed43d95319a66aa18482d6bc3d9ab775dfb144e9bd1938736e1acdd9299b64",

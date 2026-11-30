@@ -100,6 +100,7 @@ form:
     - id: dependent.self_support
       printed: (helper)
       type: Bool
+      gated_by: dependent.self_support_if_unsure
       label: Provided over half of their own support?
       expr:
         op: input
@@ -143,6 +144,7 @@ form:
     - id: dependent.citizen
       printed: (helper)
       type: Bool
+      gated_by: dependent.citizen_if_not_ssn
       label: U.S. citizen, U.S. national or U.S. resident alien?
       expr:
         op: input
@@ -154,6 +156,7 @@ form:
     - id: dependent.canada_mexico
       printed: (helper)
       type: Bool
+      gated_by: dependent.canada_mexico_if_not_citizen
       label: Resident of Canada or Mexico (if not a U.S. citizen, national or resident alien)?
       expr:
         op: input
@@ -186,6 +189,7 @@ form:
     - id: dependent.work_ssn
       printed: (helper)
       type: Bool
+      gated_by: dependent.work_ssn_if_not_ssn
       label: SSN valid for employment issued before the due date of your return?
       expr:
         op: input
@@ -213,6 +217,7 @@ form:
     - id: dependent.supported
       printed: (helper)
       type: Bool
+      gated_by: dependent.supported_if_unsure
       label: You provided over half of this person's support?
       expr:
         op: input
@@ -369,6 +374,7 @@ form:
     - id: dependent.placed
       printed: (helper)
       type: Bool
+      gated_by: dependent.placed_if_not_born_died
       label: Adopted, placed for adoption or placed as a foster child in 2025?
       expr:
         op: input
@@ -464,7 +470,32 @@ form:
             eq:
             - dependent.born_died
             - const: false
+          then: dependent.placed_if_not_born_died
+      cite:
+        doc: p501
+        locator: p. 9, Death or birth, "To qualify you for head of household filing status, the qualifying person (as defined
+          in Table 4) must be one of the following"; i1040gi p. 15, "the person is considered to have lived with you for more
+          than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted
+          or placed with you in 2025"
+    - id: dependent.placed_if_not_born_died
+      printed: (gate)
+      type: Bool
+      label: Adopted or placed with you in 2025 (asked only of someone not born and not deceased in 2025; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.born_died
+            - const: false
           then: dependent.placed
+        - guard:
+            op: test
+            eq:
+            - dependent.born_died
+            - const: true
+          then: dependent.no
       cite:
         doc: p501
         locator: p. 9, Death or birth, "To qualify you for head of household filing status, the qualifying person (as defined
@@ -604,6 +635,7 @@ form:
     - id: dependent.eic_ssn
       printed: (helper)
       type: Bool
+      gated_by: dependent.eic_ssn_if_not_ssn
       label: SSN valid for the EIC, issued on or before the due date of your return?
       expr:
         op: input
@@ -928,7 +960,29 @@ form:
             eq:
             - dependent.citizen_known
             - const: false
+          then: dependent.canada_mexico_if_not_citizen
+      cite:
+        doc: i1040gi
+        locator: p. 18, Step 2, question 1
+    - id: dependent.canada_mexico_if_not_citizen
+      printed: (gate)
+      type: Bool
+      label: A resident of Canada or Mexico (asked only of someone who is not a U.S. citizen, national or resident alien; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_known
+            - const: false
           then: dependent.canada_mexico
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_known
+            - const: true
+          then: dependent.no
       cite:
         doc: i1040gi
         locator: p. 18, Step 2, question 1
@@ -1194,6 +1248,7 @@ form:
     - id: dependent.spouse_relative
       printed: (helper)
       type: Bool
+      gated_by: dependent.spouse_relative_joint
       label: On a joint return, related to your spouse in one of the Step 4 ways
       expr:
         op: input
@@ -1217,6 +1272,7 @@ form:
     - id: dependent.qr_all_year
       printed: (helper)
       type: Bool
+      gated_by: dependent.qr_all_year_if_not_lived_all_year
       label: Lived with you all of 2025 as a member of your household (qualifying relative test)
       expr:
         op: input
@@ -1237,6 +1293,7 @@ form:
     - id: dependent.lawful
       printed: (helper)
       type: Bool
+      gated_by: dependent.qr_other_lawful
       label: Your relationship with this person did not violate local law
       expr:
         op: input
@@ -1693,6 +1750,7 @@ form:
     - id: dependent.absence_no_return
       printed: (helper)
       type: Bool
+      gated_by: dependent.hoh_absence
       label: Counted an absence the person was not expected to return from, or during which you did not keep up the home
       expr:
         op: input
@@ -1730,7 +1788,7 @@ form:
                   - const: other
               - op: test
                 eq:
-                  - dependent.hoh_lived_half
+                  - dependent.hoh_lived_half_if_claimed
                   - const: true
           - op: test
             all:
@@ -1744,11 +1802,57 @@ form:
                   - const: false
               - op: test
                 eq:
-                  - dependent.lived_half
+                  - dependent.lived_half_if_qc
                   - const: true
       cite:
         doc: i1040gi
         locator: p. 14, Head of Household, Test 2 (a dependent, other than one who is your dependent only because they lived with you all year, which is any person claimed through the last Step 4 bullet, or your unmarried qualifying child, who lived with you more than half the year)
+    - id: dependent.lived_half_if_qc
+      printed: (helper)
+      type: Bool
+      label: 'For a qualifying child: lived with you for more than half of 2025 (read only once the person is known to be a
+        qualifying child; otherwise no)'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.qualifying_child
+            - const: true
+          then: dependent.lived_half
+        - guard:
+            op: test
+            eq:
+            - dependent.qualifying_child
+            - const: false
+          then: dependent.no
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 2, "2. Your unmarried qualifying child who isn’t your dependent."
+    - id: dependent.hoh_lived_half_if_claimed
+      printed: (helper)
+      type: Bool
+      label: 'For a person you claim: lived with you more than half of 2025, or of the part of 2025 a relative was alive or
+        since their adoption or placement (read only once the person is known to be claimed; otherwise no)'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.claimed
+            - const: true
+          then: dependent.hoh_lived_half
+        - guard:
+            op: test
+            eq:
+            - dependent.claimed
+            - const: false
+          then: dependent.no
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year"
     - id: dependent.hoh_absence
       printed: (helper)
       type: Bool
@@ -1784,7 +1888,7 @@ form:
               - const: true
           - op: test
             eq:
-              - dependent.absence_no_return
+              - dependent.hoh_absence
               - const: false
       cite:
         doc: i1040gi
@@ -3060,16 +3164,33 @@ form:
       label: A lifetime learning credit student whose ITIN or ATIN was only applied for by the due date of the return
       type: Bool
       expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.edu_llc
+            - const: true
+          then: dependent.edu_tin_missing
+        - guard:
+            op: test
+            eq:
+            - dependent.edu_llc
+            - const: false
+          then: dependent.no
+      cite:
+        doc: i8863
+        locator: p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025
+          return (including extensions)."
+    - id: dependent.edu_tin_missing
+      printed: (helper)
+      label: No SSN, ITIN or ATIN issued by the due date of the return (read only for a lifetime learning credit student)
+      type: Bool
+      expr:
         op: test
-        all:
-        - op: test
-          eq:
-          - dependent.edu_llc
-          - const: true
-        - op: test
-          eq:
-          - dependent.edu_tin_issued
-          - const: false
+        eq:
+        - dependent.edu_tin_issued
+        - const: false
       cite:
         doc: i8863
         locator: p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025
@@ -3647,7 +3768,29 @@ form:
             eq:
             - dependent.lived_all_year
             - const: false
+          then: dependent.qr_all_year_if_not_lived_all_year
+      cite:
+        doc: p501
+        locator: "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\""
+    - id: dependent.qr_all_year_if_not_lived_all_year
+      printed: (gate)
+      type: Bool
+      label: Lived with you all of 2025 as a member of your household (asked only of someone who did not live with you for all of 2025; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.lived_all_year
+            - const: false
           then: dependent.qr_all_year
+        - guard:
+            op: test
+            eq:
+            - dependent.lived_all_year
+            - const: true
+          then: dependent.no
       cite:
         doc: p501
         locator: "p. 19, Member of Household or Relationship Test, \"If at any time during the year the person was your spouse, that person can’t be your qualifying relative.\""
@@ -4005,6 +4148,34 @@ form:
             eq:
             - dependent.self_support_view
             - const: unsure
+          then: dependent.self_support_if_unsure
+      cite:
+        doc: i1040gi
+        locator: "p. 17, Step 1, \"Who didn't provide over half of their own support for 2025\""
+    - id: dependent.self_support_if_unsure
+      printed: (gate)
+      type: Bool
+      label: Provided over half of their own support, by the full support test (asked only when the plain answer is unsure; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.self_support_view
+            - const: under_half
+          then: dependent.no
+        - guard:
+            op: test
+            eq:
+            - dependent.self_support_view
+            - const: over_half
+          then: dependent.no
+        - guard:
+            op: test
+            eq:
+            - dependent.self_support_view
+            - const: unsure
           then: dependent.self_support
       cite:
         doc: i1040gi
@@ -4055,6 +4226,34 @@ form:
             eq:
             - dependent.supported_view
             - const: unsure
+          then: dependent.supported_if_unsure
+      cite:
+        doc: i1040gi
+        locator: "p. 19, Step 4, \"For whom you provided over half of the person's support in 2025\""
+    - id: dependent.supported_if_unsure
+      printed: (gate)
+      type: Bool
+      label: You provided over half of this person's support, by the full support test (asked only when the plain answer is unsure; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.supported_view
+            - const: under_half
+          then: dependent.no
+        - guard:
+            op: test
+            eq:
+            - dependent.supported_view
+            - const: over_half
+          then: dependent.no
+        - guard:
+            op: test
+            eq:
+            - dependent.supported_view
+            - const: unsure
           then: dependent.supported
       cite:
         doc: i1040gi
@@ -4087,7 +4286,29 @@ form:
             eq:
             - dependent.citizen_ssn
             - const: false
+          then: dependent.citizen_if_not_ssn
+      cite:
+        doc: i1040gi
+        locator: "p. 18, Step 2, question 1, and Step 3, question 2"
+    - id: dependent.citizen_if_not_ssn
+      printed: (gate)
+      type: Bool
+      label: U.S. citizen, U.S. national or U.S. resident alien (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: false
           then: dependent.citizen
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: true
+          then: dependent.no
       cite:
         doc: i1040gi
         locator: "p. 18, Step 2, question 1, and Step 3, question 2"
@@ -4131,7 +4352,29 @@ form:
             eq:
             - dependent.citizen_ssn
             - const: false
+          then: dependent.work_ssn_if_not_ssn
+      cite:
+        doc: i1040gi
+        locator: "p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\""
+    - id: dependent.work_ssn_if_not_ssn
+      printed: (gate)
+      type: Bool
+      label: SSN valid for employment issued before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: false
           then: dependent.work_ssn
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: true
+          then: dependent.no
       cite:
         doc: i1040gi
         locator: "p. 18, Step 3, question 4; p. 22, \"if “Valid for Work Only With DHS Authorization” is printed on your child’s social security card, your child has the required SSN only as long as the DHS authorization is valid\""
@@ -4153,7 +4396,29 @@ form:
             eq:
             - dependent.citizen_ssn
             - const: false
+          then: dependent.eic_ssn_if_not_ssn
+      cite:
+        doc: i1040gi
+        locator: "pp. 44–45, Social security number (SSN), \"For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card\" and \"your SSN is valid for EIC purposes only as long as the DHS authorization is still valid\""
+    - id: dependent.eic_ssn_if_not_ssn
+      printed: (gate)
+      type: Bool
+      label: SSN valid for the EIC issued on or before the due date of your return (asked only of someone who is not a U.S. citizen with a social security number; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: false
           then: dependent.eic_ssn
+        - guard:
+            op: test
+            eq:
+            - dependent.citizen_ssn
+            - const: true
+          then: dependent.no
       cite:
         doc: i1040gi
         locator: "pp. 44–45, Social security number (SSN), \"For the EIC, a valid SSN is a number issued by the Social Security Administration unless “Not Valid for Employment” is printed on the social security card\" and \"your SSN is valid for EIC purposes only as long as the DHS authorization is still valid\""

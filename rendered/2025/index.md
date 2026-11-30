@@ -10,9 +10,9 @@ Review these renderings line by line against the archived IRS sources in `source
 | clcw.md | worksheet | 33 |
 | clcw_next_year.md | worksheet | 28 |
 | dcprov.md | worksheet | 6 |
-| dependent.md | worksheet | 215 |
+| dependent.md | worksheet | 226 |
 | div.md | form | 38 |
-| eic.md | worksheet | 110 |
+| eic.md | worksheet | 114 |
 | f1040.md | form | 87 |
 | f1095a.md | form | 90 |
 | f1116.md | form | 79 |
@@ -32,7 +32,7 @@ Review these renderings line by line against the archived IRS sources in `source
 | f8853c.md | form | 31 |
 | f8863.md | form | 58 |
 | f8880.md | form | 50 |
-| f8889.md | form | 188 |
+| f8889.md | form | 189 |
 | f8919.md | form | 11 |
 | f8919firm.md | form | 4 |
 | f8959.md | form | 27 |
@@ -43,9 +43,9 @@ Review these renderings line by line against the archived IRS sources in `source
 | ftc.md | form | 25 |
 | g28.md | form | 9 |
 | gift.md | form | 8 |
-| household.md | form | 115 |
+| household.md | form | 116 |
 | interest.md | form | 2 |
-| ira.md | worksheet | 75 |
+| ira.md | worksheet | 76 |
 | k1p.md | form | 186 |
 | k1s.md | form | 185 |
 | ltc.md | form | 4 |
@@ -58,7 +58,7 @@ Review these renderings line by line against the archived IRS sources in `source
 | rec.md | worksheet | 74 |
 | refund.md | form | 60 |
 | rental.md | form | 155 |
-| retirement.md | form | 182 |
+| retirement.md | form | 191 |
 | rf4562.md | form | 5 |
 | royalty.md | form | 22 |
 | rprop.md | form | 27 |

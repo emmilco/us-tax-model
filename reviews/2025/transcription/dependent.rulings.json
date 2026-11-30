@@ -193,6 +193,41 @@
   },
   {
    "printed": "2(c)",
+   "project_expr_sha256": "08f0befac34a3745b48c110db110c78a65d61c5dabe7a04bb9dd128cde228bc6",
+   "second_expr_sha256": "59dd3e7f2fd2f17595bbbcd0f2bebf1e0e0e5c99627e6ad0a6779b4090b46049",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; as ruled on 2026-11-23: the second transcription writes the printed line in terms of the other printed lines and the person tests, the project writes out the gates on the student or qualifying person and the credit choice. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): no completed-return value differs; the differences are unknowns, refusals on generated return 126, and shown-or-hidden display states on classm.f8960.1 where both have no amount.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 5054 of 5238 agree; {\"candidate-unknown\": 161, \"project-refuses\": 2, \"project-unknown\": 21}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "e34ef0439ba29ee9a653889ee6b7014e114aeeec254d1ae6717bb160249b916c",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:stage15.refuse.dependent.dc_no_tin@dependent[a]",
+     "generated:20261026.201@dependent[dep_a]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].age@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].disabled@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].married@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].tin@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].kidnapped@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].other_claimant@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "2(c)",
    "project_expr_sha256": "0ea42b1578143a953643e3ecfc5304b0bfe0d79b1ce574baeaca4a3a43a1a108",
    "second_expr_sha256": "22ce07b92a1e521564997286abcef39b67dd1ce3dd11fca1360fb0106e614b29",
    "ruling": "Ruling: model error; i2441 p. 3, Column (c): \"Check the box in column (c) if the qualifying person listed in column (a) was over age 12 at the time the care was provided and was disabled\"; p503 p. 3, Birth or death of otherwise qualifying person: \"In determining whether a person is a qualifying person, a person who was born or died in 2025 is treated as having lived with you for more than half of 2025 if your home was the person's home more than half the time they were alive in 2025.\"; i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). executable-triage-v2 (`reviews/raw/transcription/triage/2025/dependent.json`, regenerated in this worktree on the 2026-11-09 whole-form reply; 1,702 fixtures, 500 generated returns seed 20261026, 1,859 partial records; 6,123 comparisons): 4,655 of 6,123 agree; 1,173 candidate-unknown, 208 candidate-refuses, 70 project-unknown, 13 candidate-shows-skipped, 2 project-refuses, 2 value; on returns the full interview completes: 137 candidate-unknown, 4 candidate-shows-skipped, 2 value, 1 candidate-refuses. Every completed-return difference was enumerated with the witness cap lifted (triage.triage run with max_witnesses unbounded into scratch, the recorded triage file untouched; the uncapped run reproduces the recorded counts exactly): (a) 2 values, classm.dependent.2 a and stage15.f2441.parent_died_part_year a: project checked, candidate not, from the reply's dc_qp: the 2 project-yes, candidate-no values are classm.dependent.2 a and stage15.f2441.parent_died_part_year a, a disabled parent aged 80 (dc_incapable yes) who died in 2025 with months 0 and part_year_home yes, care yes and $4,000.00 paid: the project's dc_lived_half takes the part-year route, the reply's h_residency tests months of 7 or more only, so its dc_qp is no: model error, p503 p. 3, Birth or death of otherwise qualifying person: \"In determining whether a person is a qualifying person, a person who was born or died in 2025 is treated as having lived with you for more than half of 2025 if your home was the person's home more than half the time they were alive in 2025.\"; (b) 4 candidate-shows-skipped, generated 35, 355, 401 and 437 (a person with dc_incapable yes and f2441.care no): the reply checks the box on a line the project hides because there is no care expense and so no line 2 entry; a box shown on a line the filer does not complete is the reply's defect (the skipped-line rule); (c) 137 candidate-unknown: 135 dc_incapable on care-no returns, generated 348 dep_a dc_over12_care, and classm.dependent.9 a (a qualifying child aged 13, care yes) multiple_support; (d) 1 candidate-refuses, generated 126 dep_b: the reply puts dependent.multiple_support (with married and divorced_rule) as refusal gates on its dependent.claimed for every entry, so it refuses generated 126 dep_b, a qualifying child (a sibling aged 7, 12 months, the project's qc_dependent yes), and needs that answer for qualifying children the interview never asks it of (for example classm.f4952.1.deepseek dep_c, a child aged 9): model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours) (the project refuses multiple support on dependent.qualifying_relative only). The box test itself (dc_qp, dc_incapable, over 12 or 13 with dc_over12_care) is the project's. Gate-wave check (HEAD and current trees, /tmp/adj/evalcase.py): classm.dependent.2 a checked in both trees. Project stands.",
@@ -1575,6 +1610,43 @@
   {
    "printed": "2(d)",
    "project_expr_sha256": "e52f22d72daafb9f22f3d8796576cd2243a582add0f1058738bf5e91b38733e6",
+   "second_expr_sha256": "b9ea42aab0cc24d61ca91c9c60b3e46992641660405dc3a20beb9ae29ef4c3b1",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; as ruled on 2026-11-23: the second transcription writes the printed line in terms of the other printed lines and the person tests, the project writes out the gates on the student or qualifying person and the credit choice. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): no completed-return value differs; the differences are unknowns, refusals on generated return 126, and shown-or-hidden display states on classm.f8960.1 where both have no amount.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 5059 of 5238 agree; {\"candidate-shows-skipped\": 1, \"candidate-unknown\": 154, \"project-refuses\": 2, \"project-unknown\": 22}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "c088f3bf534deb653d1a0b34ab6b3b37534ee3dd93ee50d55afc06f1c263873b",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-shows-skipped",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:stage15.refuse.dependent.dc_no_tin@dependent[a]",
+     "generated:20261026.201@dependent[dep_a]",
+     "generated:20261026.285@dependent[dep_a]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].age@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].disabled@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].married@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].tin@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].kidnapped@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].other_claimant@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "2(d)",
+   "project_expr_sha256": "e52f22d72daafb9f22f3d8796576cd2243a582add0f1058738bf5e91b38733e6",
    "second_expr_sha256": "c1e0e1537ff23a296482eb59c3c8e760aa69c7a6655b9982bd559633494918c3",
    "ruling": "Ruling: representation; project retained. The project copies the person's qualified expenses and applies the qualifying-person test where column (d) is summed (f2441.paid_total, where dependent.dc_qp); the reply zeroes the column for a person who is not a qualifying person (i2441 p. 3, Line 2). The total is the same; the benefits reading is the register's (amb.2025.dc_line30). Re-reviewed whole (dependent has partial-input cases) because the dependent test (dependent.claimed and dependent.claimed_no_tin through dependent.meets_tests, the SSN gate on dependent.tin first) and the kidnapped-child gates (dependent.kidnap_eic with the EIC relationship test first, dependent.kidnap_residency with the months test first, dependent.qr_kidnapped with the age test first) were rewritten as nested choices (BUG-0466/0471 follow-up, T-264), which change no completed value; the reply is of the kind ruled before on this line. Project-unknown records new in this round withhold the first operand of a rewritten choice (the trade-off the owner accepted in BUG-0471). executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 1,747 fixtures, 500 generated returns seed 20261026, 1,541 partial records): 3,440 of 4,815 comparisons agree; differences {\"candidate-refuses\": 70, \"candidate-unknown\": 1288, \"project-refuses\": 2, \"project-unknown\": 13, \"value\": 2}; on completed returns {\"candidate-unknown\": 151, \"value\": 2} (candidate-unknown: classm.f4952.1.deepseek (project hidden, reply unknown (dependent[dep_a].dc_incapable)); value: classm.dependent.2 (project $4,000.00, reply $0.00)).",
    "context": "4c260c5cb93d39e052aba7f3405d04943992a068b093246e1b8577b2ce604200",
@@ -2370,6 +2442,57 @@
   },
   {
    "printed": "27",
+   "project_expr_sha256": "aacf3615b8993d334befe51382a7f291acf36a6d3e53abca34b3c7131d124189",
+   "second_expr_sha256": "d44773c953fa0911174d0d37639b1513e776a7e6efa4ca4b3557aec7b7179db7",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; f8863 p. 2, Part III, line 27, \"Adjusted qualified education expenses (see instructions). Don't enter more than $4,000\"; p970 p. 11: \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113); i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). executable-triage-v2 (`reviews/...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2044 of 5238 agree; {\"candidate-hides-shown\": 2, \"candidate-refuses\": 67, \"candidate-shows-skipped\": 1, \"candidate-unknown\": 2827, \"project-refuses\": 205, \"project-unknown\": 92}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "621e4802e99776e6b7951ed91b0ae2156fe852c210c87dda702c669221641fdf",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-hides-shown",
+     "candidate-refuses",
+     "candidate-shows-skipped",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f1.t113.dep_aoc_applied@dependent[k0]",
+     "fixture:f8863.ban_dependent_aoc_student_llc@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_b]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "27",
    "project_expr_sha256": "c829504bab873ccdf66b1110fa228f52a2fccc4c08009c6bf16875be40b8adca",
    "second_expr_sha256": "84e19c2e3c7b21836c72d8dd6e498caf6cabd3a5e59b8df6012b5b738448deb3",
    "ruling": "Ruling: model error; f8863 p. 2, Part III, line 27, \"Adjusted qualified education expenses (see instructions). Don't enter more than $4,000\"; p970 p. 11: \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113); i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). executable-triage-v2 (`reviews/raw/transcription/triage/2025/dependent.json`, regenerated in this worktree on the 2026-11-09 whole-form reply; 1,702 fixtures, 500 generated returns seed 20261026, 1,859 partial records; 6,123 comparisons): 2,913 of 6,123 agree; 2,998 candidate-unknown, 198 candidate-refuses, 6 project-refuses, 6 value, 2 project-unknown; on returns the full interview completes: 725 candidate-unknown, 6 value, 1 candidate-refuses. Every completed-return difference was enumerated with the witness cap lifted (triage.triage run with max_witnesses unbounded into scratch, the recorded triage file untouched; the uncapped run reproduces the recorded counts exactly): (a) 6 values, project $4,000.00, candidate $0.00: f1.t113.dep_aoc_applied k0 (an ATIN applied for by the due date), stage19.example.jack_kay k0, stage19.example.pell.ex2 and .no_tax k0, stage19.blind.e2 and e4 son, all American opportunity students with dependent.tin yes and edu_tin_issued no (the test-data default; the interview does not ask it of an American opportunity student): the reply requires an issued TIN for every education credit (h_edu_any), against the quoted deeming rule; (b) 720 candidate-unknown dependent.edu: the reply has no f8863.paid test, so it asks every entry where the project hides the line and does not ask (for example classm.f4952.1.deepseek dep_a); (c) 4 candidate-unknown edu_tin_issued on American opportunity students (classm.f8863.2.deepseek, classm.aqee.1 and classm.aqee.1.deepseek dep_a, 1 partial record): the same issued-TIN requirement; (d) 1 candidate-unknown edu_a2025, classm.f8863.4.deepseek dep_b (edu_1098t no): the reply's refusal gate h_edu_over reads the adjustments of a student who is not eligible, an answer the source does not need; (e) 1 candidate-refuses, generated 126 dep_b: the reply puts dependent.multiple_support (with married and divorced_rule) as refusal gates on its dependent.claimed for every entry, so it refuses generated 126 dep_b, a qualifying child (a sibling aged 7, 12 months, the project's qc_dependent yes), and needs that answer for qualifying children the interview never asks it of (for example classm.f4952.1.deepseek dep_c, a child aged 9): model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours) (the project refuses multiple support on dependent.qualifying_relative only). The worksheet arithmetic is the project's aqee definition; the earlier rulings' reasoning (no f8863.paid gate, issued TIN, multiple support) still holds. Gate-wave check (HEAD and current trees, /tmp/adj/evalcase.py): f1.t113.dep_aoc_applied k0 line 27 $4,000.00 in both trees (stage19.blind.e2 and stage19.example.jack_kay also checked). Project stands.",
@@ -2910,6 +3033,57 @@
   },
   {
    "printed": "28",
+   "project_expr_sha256": "cc0c777b45547d5449329adbc15b6973f9200a2c52b98c8e04b45222bc610854",
+   "second_expr_sha256": "f44d88ab3ed06d475d48b748f39eb415f3a55f73a8e5a329587b7e06eca893f5",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; f8863 p. 2, Part III, line 28, \"Subtract $2,000 from line 27. If zero or less, enter -0-\"; p970 p. 11: \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113); i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). executable-triage-v2 (`reviews/raw/transcription/triage/2025/...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2044 of 5238 agree; {\"candidate-hides-shown\": 2, \"candidate-refuses\": 67, \"candidate-shows-skipped\": 1, \"candidate-unknown\": 2827, \"project-refuses\": 205, \"project-unknown\": 92}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "1adef34b7c1201b449ae6ccec7c146b90996002e4d7fccb5f3cde52545e079ec",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-hides-shown",
+     "candidate-refuses",
+     "candidate-shows-skipped",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f1.t113.dep_aoc_applied@dependent[k0]",
+     "fixture:f8863.ban_dependent_aoc_student_llc@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_b]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "28",
    "project_expr_sha256": "f468afdc496b2f626a82d17f73f1044224b78405502b0219b9a43409e0b3a1e7",
    "second_expr_sha256": "f44d88ab3ed06d475d48b748f39eb415f3a55f73a8e5a329587b7e06eca893f5",
    "ruling": "Ruling: model error; f8863 p. 2, line 28; p970 p. 11; i1040gi p. 21. This review was rerun whole (dependent has partial-input cases) because the American opportunity credit test was rewritten as a nested choice in the form's order (BUG-0460); this line's project expression is unchanged unless it reads that test. The reply puts dependent.married, dependent.divorced_rule and dependent.multiple_support as refusal gates on its dependent.claimed for every entry, so it refuses, or needs the answer for, a qualifying child, whose dependency has no support test of the filer: model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\" (the project refuses it on the qualifying-relative line only). On a completed return: generated 126 dep_b, a qualifying child (the project's qc_dependent yes), is refused by the reply at multiple_support. As the person form's ruling: the reply reads dependent.edu_over for every entry (no f8863.paid gate), so it is unknown where the project hides the line (1078 completed records, for example classm.f8889.1.deepseek dep_a), and it requires an issued TIN, against p970 p. 11, \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113): f1.t113.dep_aoc_applied k0 (off completed returns) gives $0.00 where the project gives $2,000.00. The other off-completed differences are the reply's refusals on its dependent.claimed gates (divorced_rule, married, multiple_support) and the project's cited screens. The worksheet arithmetic is the project's aqee definition. executable-triage-v2 (`reviews/2025/transcription/triage/dependent.json`; every witness enumerated by a scratch run of triage.mjs with the witness cap lifted, recorded triage file as written by triage.py; 1,640 fixtures, 500 generated returns seed 20261026, 2,167 partial records; 7,218 comparisons): 3,247 agree; 3,739 candidate-unknown, 189 candidate-refuses, 42 project-refuses, 1 value; on returns the full interview completes: 1,080 candidate-unknown, 1 candidate-refuses. Project stands.",
@@ -3051,6 +3225,57 @@
    "date": "2026-11-11",
    "run": "999ded6ec562a73c4dab600f11f6a0f5b10b0fc2a869ebb61804a36dd2bc6f80",
    "subject_key": "469e18f5e40132926f1f868e37bac2cef2c06dd4c3462202cfedf86d0251cb1f"
+  },
+  {
+   "printed": "29",
+   "project_expr_sha256": "2b169543b33fae068596cf5aca00588c87ed58918f15ce99aa36d40d41343ebc",
+   "second_expr_sha256": "bd7a465eeba8148388921a59e7853bf42f6cfef0d6f4766c0e7e6447a064e8f7",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; f8863 p. 2, Part III, line 29, \"Multiply line 28 by 25% (0.25)\"; p970 p. 11: \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113); i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). executable-triage-v2 (`reviews/raw/transcription/triage/2025/dependent.json`, regenerat...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2044 of 5238 agree; {\"candidate-hides-shown\": 2, \"candidate-refuses\": 67, \"candidate-shows-skipped\": 1, \"candidate-unknown\": 2827, \"project-refuses\": 205, \"project-unknown\": 92}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "331b81cfa48d6239f84af760ee0474f1450b645b620debc5a5552dceb05acd4a",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-hides-shown",
+     "candidate-refuses",
+     "candidate-shows-skipped",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f1.t113.dep_aoc_applied@dependent[k0]",
+     "fixture:f8863.ban_dependent_aoc_student_llc@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_b]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "29",
@@ -3686,6 +3911,57 @@
      "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
      "generated:20261026.59@dependent[dep_a]",
      "generated:20261026.337@dependent[dep_c]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "30",
+   "project_expr_sha256": "bb8e0d337cd1bca51501dd3dafe07b0406fb68df3020a00529fb425ddae4bb7f",
+   "second_expr_sha256": "51d46636b2c2883d2990653d38de324e1fdae6b9fd9eb63193d00f7487244990",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; f8863 p. 2, Part III, line 30, \"If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result\"; p970 p. 11: \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as is- sued on or before the due date of the return.\" (owner decision T-113); i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours)....\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2044 of 5238 agree; {\"candidate-hides-shown\": 2, \"candidate-refuses\": 67, \"candidate-shows-skipped\": 1, \"candidate-unknown\": 2827, \"project-refuses\": 205, \"project-unknown\": 92}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "0a2913ecefccd24cce859b8f958818ecc9fe48d6224ac656d5068e463b28f176",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-hides-shown",
+     "candidate-refuses",
+     "candidate-shows-skipped",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f1.t113.dep_aoc_applied@dependent[k0]",
+     "fixture:f8863.ban_dependent_aoc_student_llc@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_b]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_a]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -4342,6 +4618,55 @@
   },
   {
    "printed": "31",
+   "project_expr_sha256": "6af7ce9234ecd5653b9fa3f77fefd453a121114b6f4d450e828fefaecab7d5ab",
+   "second_expr_sha256": "6ebdb94dcc46679884d10470a2def36599e8d1b6b1ab91082bf7a847a570e36d",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-15 (\"model error. Triage reviews/raw/transcription/triage/2025/dependent.json (log sha matches): 3,233/6,501 agree; 3,049 candidate-unknown, 126 project-unknown, 80 candidate-refuses, 11 project-refuses, 2 candidate-hides-shown; completed: 31 candidate-unknown, 1 project-refuses. No value differs. The completed project refusal on stage19.mut.claimed_filer_llc is the owner's T-113 lifetime-learning refusal for a student whose TIN was only applied for. The reply hides line 31 there. The line's h_edu_base embeds the reply's dependent test (see dependent.claimed). Ruled on the expression, as in the Landing round.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2035 of 5238 agree; {\"candidate-hides-shown\": 2, \"candidate-refuses\": 67, \"candidate-unknown\": 2837, \"project-refuses\": 206, \"project-unknown\": 91}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "66ffa5ab7d7b4f496c783b85935e98bc57fb0dcfede8f809c36b063b554ed812",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-hides-shown",
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f8863.ban_dependent_aoc_student_llc@dependent[k0]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_b]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_a]",
+     "fixture:mutation.m4.qbi.reit_loss_carryforward@dependent[dep_b]",
+     "generated:20261026.436@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "31",
    "project_expr_sha256": "8b99420278a6517e3ffa8fed12d729339d286d168c7ecfa53547fc4ec8c024f9",
    "second_expr_sha256": "3e8a3234680800f5d1887b6e94e8871a9ffab61b30daeaa932c661cd5d1b36d2",
    "ruling": "Ruling: model error; f8863 p. 2, line 31; i8863 p. 3; i1040gi p. 21, Multiple support agreements. As ruled on this line before, the reply puts the married, divorced-parent and multiple-support screens on every entry's dependency. Re-reviewed whole (dependent has partial-input cases); this round changes the wording of dependent.dc_under13 and dependent.lawful only, and no project expression. executable-triage-v2 (whole-form reply; 1,767 fixtures, 500 generated returns seed 20261026, 1,701 partial records; 5,479 comparisons): 3,476 of 5,479 agree; on completed returns 377 candidate-unknown, 2 candidate-refuses, 1 project-refuses; no value difference. No change to the data.",
@@ -4819,6 +5144,55 @@
    "ruling": "Ruling: model error; numeric count literals in the returned h_lived_half (6) and the household-year test (12) omit type:Count. Untyped numbers are money cents in the declared IR, so comparing them with Count months yields unknown; the typed project comparison yields a Boolean. This affects the transitive dependency of this line. The raw response is preserved, not silently repaired. BUG-0129 records that the comparer erases the annotation; reviews/raw/transcription/constant-unit-erasure-witness.json confirms the false-agreement mechanism. This is a model IR error, not a project tax-value finding. The separate transcription qualification hold remains in force.",
    "context": "4a671a97573147a75b1748e7534078bf5781bd7b9bde64c1fcfceda398bff873",
    "subject_key": "2fca72e90b3925c8c328d32dc507e9e537786eb7056cb6300837abb9763449af"
+  },
+  {
+   "printed": "dependent.actc_amount",
+   "project_expr_sha256": "72cafd8c27df4a92fe8a8eb0502001bb2f4055dc79e31da8064772cf32846124",
+   "second_expr_sha256": "bd66c880b0b200c84dfa85773c2a803bf6a96c3df25e657195ff8fea8a79f846",
+   "ruling": "Ruling: model error; as ruled on this line on an earlier round (\"model error; f1040s8812 line 16b, \"Number of qualifying children under age 17 with the required social security number ... x $1,700\"; inherited from ctc_child (same 239 records). i1040gi p. 18, Step 3 asks of a qualifying child \"Does Your Qualifying Child Qualify You for the Child Tax Credit\" (questions 1-4: SSN, ITIN or ATIN; citizen, national or resident alien; under 17; SSN valid for employment). Triage executable-triage-v2 (triage/dependent.json; 1,222 fixtures, 500 generated returns seed 20261026, 2,111 partial records; 6,774 comparisons): 6,535 agree; 101 candidate-refuses (47 completed), 26 candidate-unknown, 111 project-unknown, 1 value. The candidate's Step 3 test is the project's; every difference comes from its dependent.claimed: the candidate refuses dependent.multiple_support on every entry, including a qualifying child, whose dependency has no support test of the filer (cla...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4034 of 5238 agree; {\"candidate-refuses\": 22, \"candidate-unknown\": 601, \"project-refuses\": 131, \"project-unknown\": 448, \"value\": 2}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "79946195600bcbffd98c54658e7ab26969a3bcbbf3e1c9a6bab7fd0c83aad630",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f4952.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_a]",
+     "fixture:classm.s3.1.deepseek@dependent[dep_c]",
+     "fixture:classm.s3.4.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.2.deepseek@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage9.mut.household_child_other_claimant_not_eic@dependent[kid]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:mfsl4.spouse_claims@dependent[kid]",
+     "fixture:mfsl4.not_parent@dependent[kid]",
+     "fixture:mfsl4.other_relative_too@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "fixture:mutation.t2.person.simple_nonelective_excess@dependent[dep_b]",
+     "fixture:mutation.m1.person.no_e05_schedule_a_refused@dependent[dep_b]",
+     "generated:20261026.70@dependent[dep_a]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.285@dependent[dep_a]",
+     "generated:20261026.315@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "dependent.actc_amount",
@@ -5559,6 +5933,45 @@
    }
   },
   {
+   "printed": "dependent.child_all_year",
+   "project_expr_sha256": "496fed8b322575acc7a24be1b62fe7032b8c4f6c8205c25adee360188720fb22",
+   "second_expr_sha256": "f1546187abee7ae11dd6ea2f6eec2e74414022dfd39ef18bcdbe265ace0dcb1e",
+   "ruling": "Ruling: model error; as ruled on this line before: the line is 'listed as your child, and lived with you for all of 2025' (relationship child and dependent.lived_all_year); the son-daughter-stepchild filter is applied where it is read (household.qss_children_all_year). The reply makes it depend on dependent.own_child_if_qss, so it is No on every return other than a qualifying-surviving-spouse one: completed value witnesses classm.f8960.1.deepseek, classm.f1040.1.deepseek and others, project Yes, reply No. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; fixtures, 500 generated returns seed 20261026, partial records; 4,871 compared): 3,418 agree. (carried over from dependent.rulings.json, matched by triage kinds and witnesses, review of 2026-11-24)",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "2bd000c6b5fe8bfb00c75db81af961b69e035581520e0fbd8b9b914f1f76d359",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_b]",
+     "fixture:classm.clcw.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f5695.7.deepseek@dependent[dep_a]",
+     "fixture:classm.aqee.1.deepseek@dependent[dep_a]",
+     "fixture:classm.aqee.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f8995a.2@dependent[dep_a]",
+     "fixture:classm.s179.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_b]",
+     "fixture:classm.tcw.3@dependent[dep_c]",
+     "fixture:classm.tcw.15@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "dependent.claimed",
    "project_expr_sha256": "2b257b7d34a5eaa57eaa7bfdf551958156b9d672af991201b32ff5cd42361524",
    "second_expr_sha256": "f23dfe2b420c0612d1452510c4b58c074166d73b28a04c2da3101d96754bbcba",
@@ -5981,6 +6394,59 @@
    "ruling": "Ruling: finding; i1040gi p. 19, Step 4: \"Any other person (other than your spouse) who lived with you all year as a member of your household if your relationship didn't violate local law\". Triage executable-triage-v2 (triage/dependent.json; 1,222 fixtures, 500 generated returns seed 20261026, 2,111 partial records; 6,774 comparisons): 6,014 agree; 395 value (154 on completed returns), 133 project-refuses, 105 project-unknown, 75 candidate-refuses (47 completed), 52 candidate-unknown. The values have two causes. (1) relationship other with 12 months (classm.u1250.2.deepseek dep_a and dep_b, classm.f5695.5 dep_b, completed; project yes, candidate no): the candidate drops other altogether, but amb.2025.foster_parent_relationship sends a foster parent to other, \"which carries the all-year test\", and a foster parent who lived with you all year is a Step 4 relative under the quoted bullet, so the candidate is wrong (model error). (2) household_member with fewer than 12 months (classm.dependent.4.deepseek dep_a, 10 months; project no, candidate yes): the bullet needs all year; the candidate reads the enum gloss as proof of the months (model error). Then the candidate refuses dependent.multiple_support on every entry, including a qualifying child, whose dependency has no support test of the filer (classm.s3.4 and classm.s3.4.deepseek dep_a, a child aged 2, completed returns; generated 126, 186, 243), and needs that answer for a qualifying child (partial records of classm.f2441.1.deepseek and classm.f2441.5.deepseek): model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\". The project-refuses are dependent.claimed_no_tin, the cited screen of i1040gi p. 22 (\"You must enter each dependent's social security number (SSN)\"; classm.carloan.1, classm.f8959.2), and dependent.income_exception (pp. 19-20, Exception to gross income test; classm.sc.1), all on returns the full interview refuses: scope. The project-unknown are partial records withholding an answer the interview asks of every listed person (tin, months, citizen, married, other_claimant, divorced_rule are read before any relationship branch) and older fixtures: no tax quantity differs. Checking the candidate's own note (\"the 'other' relationship can qualify only if the person lived with you all year and the relationship did not violate local law, which no input establishes\") found a project defect: dependent.qr_relationship counts other with months 12 and never asks the local-law condition, while the enum's household_member value carries it and other's own gloss names it (\"only if they lived with you all year as a member of your household and the relationship did not violate local law\"). A filer whose household relationship violated local law cannot answer household_member, answers other, and is claimed. Finding F2 (dependent.findings.md), low severity. The candidate's line is not adopted.",
    "context": "fbe1cd91bb69e212902af2301db6d5ffa812f16fb0099b9550f338aee2892b81",
    "subject_key": "862cd4b233ed6f7c639e64931bbe455b700e9d236d06ed0802d7c96f417ede6d"
+  },
+  {
+   "printed": "dependent.claimed",
+   "project_expr_sha256": "a23e4485cd4bad6ad74a5f9766f6b9a3e0dd1ff8e84bbcbade0b0e21689b4dc2",
+   "second_expr_sha256": "d5ee8eb90f4628c4b089add141d9f08fcc82c7a9acf79d024f4df2b449fdfea9",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-07 (\"model error; i1040gi p. 21. This review was rerun whole (dependent has partial-input cases) because the American opportunity credit test was rewritten as a nested choice in the form's order (BUG-0460); this line's project expression is unchanged unless it reads that test. The reply puts dependent.married, dependent.divorced_rule and dependent.multiple_support as refusal gates on its dependent.claimed for every entry, so it refuses, or needs the answer for, a qualifying child, whose dependency has no support test of the filer: model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\" (the project refuses it on the qualifying-relative line only...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3343 of 5238 agree; {\"candidate-refuses\": 9, \"candidate-unknown\": 1425, \"project-refuses\": 273, \"project-unknown\": 158, \"value\": 30}; completed differences sampled: classm.f8960.1 (value), classm.ssb.4 (value), classm.f8889.1 (value), classm.clcw_next_year.3 (value), stage21.f1.lower_bound_still_decides (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "13969986e3ae31cd153a4ed8907d721dccdcb2890c0ce9c406e4042c464c70b9",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.sdtw.3@dependent[dep_a]",
+     "fixture:classm.ssb.4@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.f8889.1@dependent[dep_b]",
+     "fixture:classm.clcw_next_year.3@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:xleak.income_exception.disabled_unanswered@dependent[member]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage8.mut.mfj_spouse_relative_all_year_unanswered@dependent[uncle]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "fixture:stage21.f1.lower_bound_still_decides@dependent[dep_b]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.186@dependent[dep_a]",
+     "generated:20261026.197@dependent[dep_c]",
+     "partial:classm.sd.2.deepseek-dependent[dep_a].age@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "dependent.claimed",
@@ -6861,6 +7327,55 @@
   },
   {
    "printed": "dependent.ctc_amount",
+   "project_expr_sha256": "f9802aac175af3bbdbca6436aa664391a0cc4bdcb7f52b3081958547b7549823",
+   "second_expr_sha256": "f726b46df4d1cf572b52e35a063f18680610d8db6c375822bbfafe2a2a89809b",
+   "ruling": "Ruling: model error; as ruled on this line on an earlier round (\"model error; f1040s8812 line 5, \"Multiply line 4 by $2,200\", counts the children of Step 3; inherited from ctc_child (same 239 records). i1040gi p. 18, Step 3 asks of a qualifying child \"Does Your Qualifying Child Qualify You for the Child Tax Credit\" (questions 1-4: SSN, ITIN or ATIN; citizen, national or resident alien; under 17; SSN valid for employment). Triage executable-triage-v2 (triage/dependent.json; 1,222 fixtures, 500 generated returns seed 20261026, 2,111 partial records; 6,774 comparisons): 6,535 agree; 101 candidate-refuses (47 completed), 26 candidate-unknown, 111 project-unknown, 1 value. The candidate's Step 3 test is the project's; every difference comes from its dependent.claimed: the candidate refuses dependent.multiple_support on every entry, including a qualifying child, whose dependency has no support test of the filer (classm.s3.4 and classm.s3.4.deepseek dep_a, a...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4034 of 5238 agree; {\"candidate-refuses\": 22, \"candidate-unknown\": 601, \"project-refuses\": 131, \"project-unknown\": 448, \"value\": 2}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "6458b675ae1b7cf5429c1891e82e23092a67d2f63e148bccd80f936d5a11699c",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f4952.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_a]",
+     "fixture:classm.s3.1.deepseek@dependent[dep_c]",
+     "fixture:classm.s3.4.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.2.deepseek@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage9.mut.household_child_other_claimant_not_eic@dependent[kid]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:mfsl4.spouse_claims@dependent[kid]",
+     "fixture:mfsl4.not_parent@dependent[kid]",
+     "fixture:mfsl4.other_relative_too@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "fixture:mutation.t2.person.simple_nonelective_excess@dependent[dep_b]",
+     "fixture:mutation.m1.person.no_e05_schedule_a_refused@dependent[dep_b]",
+     "generated:20261026.70@dependent[dep_a]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.285@dependent[dep_a]",
+     "generated:20261026.315@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.ctc_amount",
    "project_expr_sha256": "fc3a4c6e3716fab12c556f18c2bab00ca4dc8480f75505fe56657ca423ebc43c",
    "second_expr_sha256": "1dcb8627881817ea2b1fe8363ce509d04606a81fcc028fd66151cf2f6677db09",
    "ruling": "Ruling: model error; triage 5,091/5,836 agree; 418 project-unknown, 260 candidate-unknown, 34 project-refuses, 32 candidate-refuses, 1 value; completed returns: 6 candidate-unknown. Embeds the reply's own dependent test (months-only residency, its screening inputs read ungated: the completed-return unknowns are dependent.multiple_support / months / married / divorced_rule read where the project's gates skip them), as the Goal-1 round ruled (i1040gi pp. 18-19, Steps 2 and 4; p501 p. 9). The reply's spouse tiebreak also omits the filer-parent condition (dependent.filer_parent): with the husband or wife the only other claimant and not claiming, it lets a filer who is not the child's parent claim; p501 p. 15: \"If a parent can claim the child as a qualifying child but no parent does so claim the child, the child is treated as the qualifying child of the person who had the highest AGI for the year, but only if that person's AGI is higher than the highest AGI of any of the child's parents who can claim the child\". The project refuses that case at dependent.qc_tiebreak (amb.2025.mfs_spouse_qc); the reply is wrong there.",
@@ -7325,6 +7840,55 @@
    "ruling": "Ruling: model error; numeric count literals in the returned h_lived_half (6) and the household-year test (12) omit type:Count. Untyped numbers are money cents in the declared IR, so comparing them with Count months yields unknown; the typed project comparison yields a Boolean. This affects the transitive dependency of this line. The raw response is preserved, not silently repaired. BUG-0129 records that the comparer erases the annotation; reviews/raw/transcription/constant-unit-erasure-witness.json confirms the false-agreement mechanism. This is a model IR error, not a project tax-value finding. The separate transcription qualification hold remains in force.",
    "context": "4a671a97573147a75b1748e7534078bf5781bd7b9bde64c1fcfceda398bff873",
    "subject_key": "47ea088c50e6f3e2a08c9b429077ca6bccc55c47fa8abe1d06d12716085a3831"
+  },
+  {
+   "printed": "dependent.ctc_child",
+   "project_expr_sha256": "19aaddf51392ccf94951d8d618de036c27d653c4e099acbad2068876fc41b505",
+   "second_expr_sha256": "df738963125ba693e231199fbc5150d63cf152b3456243edfeceaea07667376e",
+   "ruling": "Ruling: model error; as ruled on this line on an earlier round (\"model error; i1040gi p. 18, Step 3 asks of a qualifying child \"Does Your Qualifying Child Qualify You for the Child Tax Credit\" (questions 1-4: SSN, ITIN or ATIN; citizen, national or resident alien; under 17; SSN valid for employment). Triage executable-triage-v2 (triage/dependent.json; 1,222 fixtures, 500 generated returns seed 20261026, 2,111 partial records; 6,774 comparisons): 6,535 agree; 101 candidate-refuses (47 completed), 26 candidate-unknown, 111 project-unknown, 1 value. The candidate's Step 3 test is the project's; every difference comes from its dependent.claimed: the candidate refuses dependent.multiple_support on every entry, including a qualifying child, whose dependency has no support test of the filer (classm.s3.4 and classm.s3.4.deepseek dep_a, a child aged 2, completed returns; generated 126, 186, 243), and needs that answer for a qualifying child (partial records of...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4034 of 5238 agree; {\"candidate-refuses\": 22, \"candidate-unknown\": 601, \"project-refuses\": 131, \"project-unknown\": 448, \"value\": 2}; completed differences sampled: generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "6530408166b568198edc0d4e70fcb7398564ee2e3ddf79e7b0361fc9e0dad8db",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f4952.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_a]",
+     "fixture:classm.s3.1.deepseek@dependent[dep_c]",
+     "fixture:classm.s3.4.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.2.deepseek@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage9.mut.household_child_other_claimant_not_eic@dependent[kid]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:mfsl4.spouse_claims@dependent[kid]",
+     "fixture:mfsl4.not_parent@dependent[kid]",
+     "fixture:mfsl4.other_relative_too@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "fixture:mutation.t2.person.simple_nonelective_excess@dependent[dep_b]",
+     "fixture:mutation.m1.person.no_e05_schedule_a_refused@dependent[dep_b]",
+     "generated:20261026.70@dependent[dep_a]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.285@dependent[dep_a]",
+     "generated:20261026.315@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "dependent.ctc_child",
@@ -8180,6 +8744,41 @@
   {
    "printed": "dependent.dc_count",
    "project_expr_sha256": "63a9c459afcb64ea1ce4e93df3368655c636b9ed8c3015ad5212f63a1e328dbe",
+   "second_expr_sha256": "18a1379c1376974f9c71ff31c9abd1881003e608a58d0e0ccc6d7232f42bcf47",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-17 (\"model error; i2441 p. 3, Line 2: \"Don't list a person on line 2 unless they are listed as an eligible person under Qualifying Person(s), earlier\". The reply keeps the reading the earlier ruling on this line refused: on completed returns the amounts differ as the triage's witnesses show. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json): 1190 of 5777 comparisons agree, 1190 of 5692 in scope; completed {\"candidate-unknown\": 134, \"value\": 175}. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 138 of 5238 agree; {\"candidate-refuses\": 2, \"candidate-unknown\": 348, \"value\": 4750}; completed differences sampled: classm.f8960.1.deepseek (value), classm.f8960.1.deepseek (value), classm.f8960.2.deepseek (value), classm.s2.2.deepseek (value), classm.s2.3.deepseek (value), classm.s2.4.deepseek (value). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "a10eb4cf313d966e5f641cceb157f94b10b1e50c6be5c33cacb78096989f4010",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_b]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_c]",
+     "fixture:classm.f8889.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f8889.5.deepseek@dependent[dep_b]",
+     "generated:20261026.68@dependent[dep_a]",
+     "generated:20261026.435@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.dc_count",
+   "project_expr_sha256": "63a9c459afcb64ea1ce4e93df3368655c636b9ed8c3015ad5212f63a1e328dbe",
    "second_expr_sha256": "21a89182cb5a0164a649a0d9d46dc8f7a32d423a50de09102f098080bded1da4",
    "ruling": "Ruling: model error; i2441 p. 3, Line 2: \"Complete columns (a) through (d) for each qualifying person\"; i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative’s support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). The reply counts 1 for a qualifying person by its own dc_qp, the project 1 for every entry, summed by f2441.qp_count only where dependent.dc_qp is yes. executable-triage-v2 (`reviews/2025/transcription/triage/dependent.json`; 1,382 fixtures, 500 generated returns seed 20261026, 2,487 partial records; 7,447 comparisons): 1,919 of 7,447 agree; 4,162 value, 854 candidate-unknown, 512 candidate-refuses; on returns the full interview completes: 1,325 value, 84 candidate-unknown, 83 candidate-refuses. Every completed-return difference was enumerated with the witness cap lifted (triage.mjs run directly; scratch /tmp/adj-fixr2-dependent-eic/dependent.full.json, causes assigned by /tmp/adj-fixr2-dependent-eic/classify.py, none unassigned): (a) 83 candidate-refuses: dependent.multiple_support refused on a qualifying child, all classm.s3.4 dep_a (a child aged 2, 12 months, multiple_support yes; the fixtures classm.s3.4 and classm.s3.4.deepseek and 81 partial records of classm.s3.4 withholding an unrelated answer); the project claims the child (multiple support is refused only on dependent.qualifying_relative); (b) 1,325 value, project 1, candidate 0, on entries whose project dc_qp is no (1,324 with f2441.care no, and stage15.regress.f2441.nonqualifying_dependent b with care yes), which f2441.qp_count never sums: representation; (c) 29 candidate-unknown on returns with no care (f2441.care no), asking dc_incapable (27, e.g. classm.aqee.2 and .deepseek k0, classm.scveh.3 dep_a, stage18.blind.p15 k0), dc_under13 (stage18.mut.family_of_20 k12) or born_died (generated 100 dep_a): answers the source does not need without care expenses; (d) 1 lawful fixture; (e) 54 partial records withholding an answer the reply reads and the project does not need (multiple_support 19, dc_incapable 17 with care no, lawful 3 of classm.scveh.1 dep_a, and 15 answers of classm.retirement.3 dep_b and classm.scveh.1 dep_a). Project stands.",
    "context": "5aacd7bec76d988679c60205fcd949d56c7850b30ef7852b1866b4a9afb621f9",
@@ -8748,6 +9347,49 @@
    }
   },
   {
+   "printed": "dependent.dc_lived_half",
+   "project_expr_sha256": "5ef0873e37dcb858e459d690d8b2ec98feee72ca504a531cbef0367030714567",
+   "second_expr_sha256": "dafa75b0719d6baef4f25d6283a402dc8ede2cdcf6f9214eeb740ea9e7e834cc",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; as ruled on this line on 2026-11-15 and 2026-11-23: the reply tests the months only (months >= 7, or the born-or-died part-year answer), while the project's line also holds for a person other than a qualifying child who lived with the filer all year as a member of the household (i1040gi p. 21, Exception to time lived with you). executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): 4,701 of 5,436 agree; completed value witness xleak.spouse_relative.household_member_all_year_unanswered (months 0, lived all year): project Yes, reply No. (carried over from reviews/2025/transcription/dependent.index.json at 6b3a9a03, review of 2026-11-24)\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4763 of 5238 agree; {\"candidate-unknown\": 397, \"project-refuses\": 26, \"project-unknown\": 49, \"value\": 3}; completed differences sampled: t091.kidnapped.age19 (project-refuses), xleak.spouse_relative.household_member_all_year_unanswered (value), xleak.spouse_relative.other_all_year_lawful_unanswered (value). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "58bd77e62f1ad7bacdf4a783cb3d1149b6d67fc679420e52de1dd66803c71e7f",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.s2.3.deepseek@dependent[dep_a]",
+     "fixture:classm.s2.4.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_c]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:xleak.income_exception.disabled_unanswered@dependent[member]",
+     "fixture:t091.kidnapped.age19@dependent[parent]",
+     "fixture:xleak.spouse_relative.household_member_all_year_unanswered@dependent[member]",
+     "fixture:xleak.spouse_relative.other_all_year_lawful_unanswered@dependent[member]",
+     "fixture:mfsl4.settled_not_qc_spouse_taxpayer@dependent[kid]",
+     "fixture:stage21.choose.eic_limit_status_unanswered@dependent[child]",
+     "fixture:t264.eic.show5_agi_open_married_child@dependent[child]",
+     "partial:classm.f2441.1.deepseek-dependent[a].lived_all_year@dependent[a]",
+     "partial:classm.f2441.5.deepseek-dependent[a].lived_all_year@dependent[a]",
+     "partial:classm.f2441.5.deepseek-dependent[b].lived_all_year@dependent[b]",
+     "partial:classm.f8889.5.deepseek-dependent[dep_b].lived_all_year@dependent[dep_b]",
+     "partial:classm.sd.2.deepseek-dependent[dep_a].lived_all_year@dependent[dep_a]",
+     "partial:classm.sd.2.deepseek-dependent[dep_b].lived_all_year@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "dependent.dc_qp",
    "project_expr_sha256": "0506431c0148770d57c748e8b089c21f5a89ce9ee2310dda1445844ae37f87f2",
    "second_expr_sha256": "e484523f410b77d8a3fe76a66b540950406a929fcf420a363afb12ae0179578c",
@@ -9068,6 +9710,43 @@
      "fixture:stage15.refuse.dependent.dc_no_tin@dependent[a]",
      "partial:classm.dependent.4.deepseek-dependent[dep_a].age@dependent[dep_a]",
      "partial:classm.dependent.4.deepseek-dependent[dep_a].tin@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.dc_qp",
+   "project_expr_sha256": "77ddb3c51bbf328309f5d83286c1b2575ffd5311d075b220969cbc1bf3ae72a6",
+   "second_expr_sha256": "0b87312535f7b42556133e7f96d0cc585efdf5e078b1221467a252ca4dc7fca7",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; as ruled on 2026-11-23: the line's condition includes 'you have care expenses' (f2441.care); where the filer reports none (stage8.single.dependent.boundaries) the project is No and the reply, which leaves that condition to Form 2441's own gate, Yes. Form 2441 is not completed there, so no printed value differs. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records).\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 5052 of 5238 agree; {\"candidate-unknown\": 161, \"project-refuses\": 2, \"project-unknown\": 22, \"value\": 1}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "0ce5e2a33a3a612cc0129fd2f101edf597f0d0fa9ab82ecd0a1794294bb8d555",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:stage15.refuse.dependent.dc_no_tin@dependent[a]",
+     "generated:20261026.201@dependent[dep_a]",
+     "generated:20261026.285@dependent[dep_a]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].age@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].disabled@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].married@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].tin@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].kidnapped@dependent[dep_b]",
+     "partial:classm.dependent.1.deepseek-dependent[dep_b].other_claimant@dependent[dep_b]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -9654,6 +10333,101 @@
    }
   },
   {
+   "printed": "dependent.edu_adj_sum",
+   "project_expr_sha256": "9736e8dd989e7bb13e3aea381251395493a4a949f285d029662d04445e7a2d4c",
+   "second_expr_sha256": "6aea5332cdb0afc68179993896de7cbd5552dacdcc30ddc8bc16e614bece641e",
+   "ruling": "Ruling: model error; i8863 p. 9, Adjusted Qualified Education Expenses Worksheet, \"3. Total adjustments (add lines 2a, 2b, and 2c)\": the line is the sum of the three adjustments. The reply wraps the sum in the student's dependency and qualifying child tests and declares a refusal on dependent.multiple_support, which the worksheet does not; whether the student's expenses count is decided by the credit lines (dependent.edu_student and lines 27 to 31). Its completed differences are those refusals (generated returns 126 and 186, seed 20261026: project $0.00, reply refuses); the others are unknowns of inputs the reply reads and the interview does not ask there. Project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "e2b19a0addc7d32af9e7c8038897cc511265be60fc1cb0981eff8877b833c5f8",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.3.deepseek@dependent[dep_a]",
+     "fixture:classm.sd.2.deepseek@dependent[dep_b]",
+     "fixture:classm.sd.3.deepseek@dependent[dep_a]",
+     "fixture:classm.clcw.2.deepseek@dependent[dep_a]",
+     "fixture:classm.clcw.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f8863.2.deepseek@dependent[dep_a]",
+     "fixture:classm.f8863.4.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.sb.1@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.f1040.3@dependent[dep_b]",
+     "fixture:classm.f8889.14@dependent[dep_a]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "generated:20261026.380@dependent[dep_b]",
+     "generated:20261026.472@dependent[dep_a]",
+     "partial:classm.aqee.2.deepseek-dependent[k0].relationship@dependent[k0]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.edu_aoc_rules",
+   "project_expr_sha256": "0f50f332b21c4cd7688ec4c637b51afcee904c1ec67431029d85c57088c9f8db",
+   "second_expr_sha256": "61d3261d28cf1dadb87161350dc4eb1f91a579bbf7df57b29eb3572c6f6101ad",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; follows dependent.edu_student (i8863 p. 1, Form 1098-T requirement): the same completed witness f8863.adj_notice_not_eligible_student, project No, reply Yes; the reply also leaves the filers' TINs and the EIN (i8863 p. 4, Student qualifications 5 and 7) to other lines. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; fixtures, 500 generated returns seed 20261026, partial records; 4,871 compared): 2,098 agree.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2204 of 5238 agree; {\"candidate-refuses\": 67, \"candidate-unknown\": 2802, \"project-refuses\": 7, \"project-unknown\": 150, \"value\": 8}; completed differences sampled: classm.f8960.1 (value), f8863.adj_notice_not_eligible_student (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "07209b90185e495176d05a1cf894a1e261edc0ac29180b0f08f68e09fe73ef41",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f5329.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.s179.3@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.f5329.3@dependent[dep_a]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:stage19.mut.classm_f5329_3_dependent_no_ein@dependent[dep_a]",
+     "fixture:f8863.adj_notice_not_eligible_student@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "generated:20261026.110@dependent[dep_a]",
+     "generated:20261026.118@dependent[dep_b]",
+     "generated:20261026.122@dependent[dep_b]",
+     "generated:20261026.220@dependent[dep_b]",
+     "generated:20261026.282@dependent[dep_a]",
+     "generated:20261026.371@dependent[dep_a]",
+     "generated:20261026.371@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "dependent.edu_aoc_rules",
    "project_expr_sha256": "f711d4b462e1b3f5e043ba81eaf5163950a8ddca8a88fe7c6a480486021b62fe",
    "second_expr_sha256": "d8b9baafa947e0b8a0292df9ce2596945e06cfff4fa9516ed5900b14216ed332",
@@ -9754,6 +10528,58 @@
      "generated:20261026.282@dependent[dep_a]",
      "generated:20261026.371@dependent[dep_a]",
      "generated:20261026.371@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.edu_student",
+   "project_expr_sha256": "5a8fb8282647bc4180eb2878047f97f598dc3cd99e293aa68e73dd00d1d62dc3",
+   "second_expr_sha256": "00dfdaeba82e4972925736185e0d001d3019b3e3d3c7cf6cb23e29cdb8c3ddb0",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; i8863 p. 1, Form 1098-T requirement, \"the law requires a taxpayer (or a dependent) to have received Form 1098-T\" (with its exceptions), and p. 4, Student qualifications, 6. The reply leaves out the Form 1098-T answer (dependent.edu_1098t); completed value witness f8863.adj_notice_not_eligible_student (dependent k0, edu_1098t No): project No, reply Yes. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; fixtures, 500 generated returns seed 20261026, partial records; 4,871 compared): 2,096 agree.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2200 of 5238 agree; {\"candidate-refuses\": 67, \"candidate-unknown\": 2810, \"project-refuses\": 7, \"project-unknown\": 149, \"value\": 5}; completed differences sampled: classm.f8960.1 (value), f8863.adj_notice_not_eligible_student (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "905b3b42595553774505b443fdc021576433c7ae631ac7acdf9f67c3656ec2e4",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f2441.3.deepseek@dependent[a]",
+     "fixture:classm.f2441.4.deepseek@dependent[a]",
+     "fixture:classm.f2441.5.deepseek@dependent[a]",
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_b]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.s179.3@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:f8863.adj_notice_not_eligible_student@dependent[k0]",
+     "fixture:mutation.t3.dependent_edu_1098t_unanswered@dependent[daughter]",
+     "fixture:mutation.t4.dependent_edu_paid_unanswered_no_1098t@dependent[daughter]",
+     "fixture:mutation.m4.scveh.smr_first_year_not_always@dependent[dep_a]",
+     "generated:20261026.110@dependent[dep_a]",
+     "generated:20261026.122@dependent[dep_b]",
+     "generated:20261026.123@dependent[dep_a]",
+     "generated:20261026.210@dependent[dep_a]",
+     "generated:20261026.220@dependent[dep_b]",
+     "generated:20261026.282@dependent[dep_a]",
+     "generated:20261026.371@dependent[dep_a]",
+     "generated:20261026.371@dependent[dep_b]",
+     "generated:20261026.436@dependent[dep_a]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -10144,6 +10970,48 @@
   {
    "printed": "dependent.eic_child",
    "project_expr_sha256": "897f5e75b3a54aac42c089edc65eada9e446d9e1c6fa694f4532812873d037a4",
+   "second_expr_sha256": "285f6e66f37a5a6fdb3186681e8ae38563bb9fa076f2dedbdf76b1e8b451fd57",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; as ruled on this line on 2026-11-23: the reply's EIC tests are the project's (i1040gi p. 41, Step 3); no completed-return value differs. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): 4,386 of 5,436 agree.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4643 of 5238 agree; {\"candidate-refuses\": 2, \"candidate-unknown\": 96, \"project-refuses\": 125, \"project-unknown\": 372}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "af77091f2a693728ad924ab3d918421cf767ccd3a4609c2fbb8021ceb8a40710",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.3.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.4.deepseek@dependent[dep_b]",
+     "fixture:classm.f8962.2.deepseek@dependent[dep_b]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_c]",
+     "fixture:classm.s8812.4.deepseek@dependent[dep_a]",
+     "fixture:classm.sa.1.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8959.1@dependent[dep_c]",
+     "fixture:classm.f8995.1@dependent[dep_c]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:mfsl4.spouse_claims@dependent[kid]",
+     "fixture:mfsl4.not_parent@dependent[kid]",
+     "fixture:mfsl4.other_relative_too@dependent[kid]",
+     "fixture:f1.t153.own_child_nontaxpayer_other@dependent[child]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.eic_child",
+   "project_expr_sha256": "897f5e75b3a54aac42c089edc65eada9e446d9e1c6fa694f4532812873d037a4",
    "second_expr_sha256": "34c3a32a8348ed97e40dd6f1fe36f09b6dca18b7d09018cee0cf5c37a399bfc8",
    "ruling": "Ruling: representation; as ruled on this line on 2026-11-15: the reply's EIC tests (relationship, age, not filing a joint return, lived with you in the United States over half the year, i1040gi p. 41, Step 3) are the project's; the project refuses the tie-breaker, married child and kidnapped child cases (i1040gi p. 44) where the reply reads more answers. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,386 fixtures, 500 generated returns seed 20261026, 1,855 partial records; 5,766 comparisons per line): 4,830 of 5,766 agree; on completed returns 86 candidate-unknown, 1 project-unknown, no value difference.; every difference is an unknown or a refusal. No change to the data. (carried over from dependent.rulings.json, matched by triage kinds and witnesses, review of 2026-11-16)",
    "context": "ac458520a48fe0bffa989e217592e6cee4578f4947ba9737ec117eadc606e775",
@@ -10495,6 +11363,48 @@
      "fixture:f1.t153.own_child_nontaxpayer_other@dependent[child]",
      "fixture:stage9.eic.refuse.child_of_another@dependent[child]",
      "fixture:stage21.d3.kidnapped_child_refused@dependent[child]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.eic_ssn_child",
+   "project_expr_sha256": "567b7b00a10cbe655c46ee234f835f88bad7fadced8a5d80d78dfcb47bd3944a",
+   "second_expr_sha256": "fdfa8829404cc71e90aa97a94e609336da171c0fbafdcecb76febc9c704eff10",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; dependent.eic_child with a valid SSN (i1040gi p. 41); the same differences as eic_child. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,386 fixtures, 500 generated returns seed 20261026, 1,855 partial records; 5,766 comparisons per line): 4,810 of 5,766 agree; on completed returns 85 candidate-unknown, 1 project-unknown, no value difference.; every difference is an unknown or a refusal. No change to the data. (carried over from reviews/2025/transcription/dependent.index.json at deca6831, review of 2026-11-16)\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4625 of 5238 agree; {\"candidate-refuses\": 2, \"candidate-unknown\": 92, \"project-refuses\": 125, \"project-unknown\": 394}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "d0094a0aa81810e42f65963c19ad73825e247c21af36355c30d66296c4d28ebc",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.3.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_b]",
+     "fixture:classm.dependent.4.deepseek@dependent[dep_b]",
+     "fixture:classm.f8962.2.deepseek@dependent[dep_b]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_c]",
+     "fixture:classm.s8812.4.deepseek@dependent[dep_a]",
+     "fixture:classm.sa.1.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8959.1@dependent[dep_c]",
+     "fixture:classm.f8995.1@dependent[dep_c]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:mfsl4.spouse_claims@dependent[kid]",
+     "fixture:mfsl4.not_parent@dependent[kid]",
+     "fixture:mfsl4.other_relative_too@dependent[kid]",
+     "fixture:f1.t153.own_child_nontaxpayer_other@dependent[child]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -11479,6 +12389,52 @@
    }
   },
   {
+   "printed": "dependent.hoh_absence",
+   "project_expr_sha256": "aa8cde76ba4a0e890cc7ff445c91e3f956c1c67112392ca0c8f489601f4ef956",
+   "second_expr_sha256": "1a8cc6583c443a6fb9bf49db139b7ca0472d6afebf4c0e65c954e27da5ffb7a7",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; p501 p. 9, Temporary absences: \"It must be reasonable to assume the absent person will return to the home after the temporary absence. You must continue to keep up the home during the absence.\"; p501 p. 9, Death or birth: \"To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following. • Your qualifying child or qualifying relative who lived with you for more than half the part of the year they were alive.\"; i1040gi p. 15: \"the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025\"; i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household)...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4141 of 5238 agree; {\"candidate-refuses\": 9, \"candidate-unknown\": 61, \"project-refuses\": 291, \"project-unknown\": 736}; completed differences sampled: t091.kidnapped.age19 (project-refuses), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "63e05902474873a3aa91c152bdf1f82db1d1d281de2788bdc4ced5e2a39c094a",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.f8960.2.deepseek@dependent[dep_a]",
+     "fixture:classm.f1095a.1.deepseek@dependent[dep_a]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.2.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.retirement.4.deepseek@dependent[dep_b]",
+     "fixture:classm.sa.1.deepseek@dependent[dep_a]",
+     "fixture:classm.sa.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f1095a.1.gpt@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.f8960.2@dependent[dep_a]",
+     "fixture:classm.f8995a.2@dependent[dep_a]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.s179.3@dependent[dep_b]",
+     "fixture:classm.ssb.4@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.186@dependent[dep_a]",
+     "generated:20261026.197@dependent[dep_c]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "dependent.hoh_test1",
    "project_expr_sha256": "002cf7a2c404e1f983e76d7da256df29ef07b08147dc9c7a8f1a0c98a7eda9d5",
    "second_expr_sha256": "290f27737ce2107931a63bb2e90f38a335973005faaee401e67c004eaf679b40",
@@ -11753,6 +12709,45 @@
      "partial:classm.sa.2.deepseek-dependent[dep_a].kidnapped@dependent[dep_a]",
      "partial:classm.sa.2.deepseek-dependent[dep_a].other_claimant@dependent[dep_a]",
      "partial:classm.sa.2.deepseek-dependent[dep_a].divorced_rule@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.hoh_test1",
+   "project_expr_sha256": "4cbed8884bcfabfd98dcacceb5f86a5c9a2bc47e9c63171f14b5e5fcc073cd20",
+   "second_expr_sha256": "df041042279f1436a572f51d7f7eaa787a7d645ab178db8ee9662c603d241035",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; equivalent on executable triage except where one side is unknown or refuses on a partial state; no completed-return difference. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): 5,125 of 5,436 agree.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4942 of 5238 agree; {\"candidate-refuses\": 2, \"candidate-unknown\": 3, \"project-refuses\": 145, \"project-unknown\": 146}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "6a6068eaa5331886205fcc6400e7822b778bdc5503e00c7830373378ea0c5dae",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.s179.3@dependent[dep_b]",
+     "fixture:classm.se.2@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_b]",
+     "fixture:classm.tcw.3@dependent[dep_c]",
+     "fixture:classm.tcw.15@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.eic.8@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.income_exception@dependent[parent]",
+     "fixture:audit.dependent.claimed_no_tin@dependent[child]",
+     "partial:classm.f2441.1.deepseek-dependent[a].tin@dependent[a]",
+     "partial:classm.f2441.1.deepseek-dependent[a].citizen_ssn@dependent[a]",
+     "partial:classm.f2441.5.deepseek-dependent[a].tin@dependent[a]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -12308,6 +13303,59 @@
    "ruling": "Ruling: model error; i1040gi p. 14, Test 2 (a qualifying person who lived with you more than half the year; your qualifying child or a qualifying relative related as listed; item 2, your unmarried qualifying child who isn't your dependent); p501 p. 9, Death or birth; i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative’s support, special rules may apply\"; i1040gi p. 17, Step 1 (a qualifying child is tested on relationship, age, own support, joint return and residency; no support test of yours). The per-person test (residency, then a dependent qualifying child or listed relative, or an unmarried qualifying child who is not your dependent) is the project's, and its note leaves the cost of the home to household.home_cost, as the project does (BUG-0258 rewords that question only). It inherits its dependent.claimed. executable-triage-v2 (`reviews/2025/transcription/triage/dependent.json`; 1,390 fixtures, 500 generated returns seed 20261026, 2,487 partial records; 7,463 comparisons): 6,861 of 7,463 agree; 317 project-refuses, 117 candidate-refuses, 100 project-unknown, 68 candidate-unknown; on returns the full interview completes: 83 candidate-refuses, 23 candidate-unknown, 3 project-unknown. Every completed-return difference was enumerated with the witness cap lifted (triage.mjs run directly; scratch /tmp/adj-fixr2-dependent-household/dependent.full.json, causes assigned by /tmp/adj-fixr2-dependent-household/classify.py, none unassigned; the uncapped rerun reproduces the recorded counts exactly): (a) 83 candidate-refuses: dependent.multiple_support refused on a qualifying child, all classm.s3.4 dep_a (a child aged 2, 12 months, multiple_support yes; the fixtures classm.s3.4 and classm.s3.4.deepseek and 81 partial records of classm.s3.4); the project claims the child (multiple support is refused only on dependent.qualifying_relative); (b) 3 candidate-unknown dependent.born_died: the reply's dependent.h_residency asks it of every person with months under 7, but dependent.months already folds in the birth, death and placement exception (\"For a person born, died, adopted or placed with you in 2025 who meets the other conditions to be your qualifying child, enter 12 if your home was their home for more than half the time they were alive or with you\"; i1040gi p. 21, Exception to time lived with you), so the interview never asks it there (classm.f8960.2 and .deepseek dep_a, audit.dependent.listed_not_dependent_no_tin child); an answer the source does not need; (c) 20 partial records withholding an answer the reply needs (19 multiple_support, 1 citizen); (d) 3 project-unknown partial records of classm.scveh.1 dep_a withholding divorced_rule, married or other_claimant. Project stands.",
    "context": "b1bf97d1fc9069ccd49812a2369692172ec137605b1b7f7436c667dd2ca4f4b0",
    "subject_key": "8ce477fa3f3eed606c169c0011d5fba3caf6e509e37eca5d8ffd085f1989b52d"
+  },
+  {
+   "printed": "dependent.hoh_test2",
+   "project_expr_sha256": "14331d48d378ae266ce0786a6e226e09553ac6e5f284f896fb07c26d35811451",
+   "second_expr_sha256": "5c829951f873b1d2dee1e7b8a4fe2d9b703f758774161c02bf86d167b5579a69",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-09 (\"model error; p501 p. 9, Death or birth: \"To qualify you for head of household filing status, the qualifying person (as defined in Table 4) must be one of the following. • Your qualifying child or qualifying relative who lived with you for more than half the part of the year they were alive.\"; i1040gi p. 15: \"the person is considered to have lived with you for more than half of 2025 if your main home was this person's main home for more than half the time since the person was adopted or placed with you in 2025\"; p501 p. 9, Temporary absences: \"It must be reasonable to assume the absent person will return to the home after the temporary absence. You must continue to keep up the home during the absence.\"; i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household)...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3890 of 5238 agree; {\"candidate-refuses\": 9, \"candidate-unknown\": 427, \"project-refuses\": 291, \"project-unknown\": 609, \"value\": 12}; completed differences sampled: t091.kidnapped.age19 (project-refuses), t091r.absence.second_child_clean (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "4d1b6e615051c794f974c125455012200fedbfe03d20e5cdf2cad30ac5799c74",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.2.deepseek@dependent[a]",
+     "fixture:classm.f2441.2.deepseek@dependent[b]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f4952.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.1.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.2.deepseek@dependent[dep_c]",
+     "fixture:classm.dependent.3.deepseek@dependent[dep_a]",
+     "fixture:classm.s3.1.deepseek@dependent[dep_a]",
+     "fixture:classm.s3.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f8880.1.deepseek@dependent[dep_a]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:t091.absence.hoh_refused@dependent[child]",
+     "fixture:t091r.absence.second_child_clean@dependent[child]",
+     "fixture:stage8.mut.hoh_married_child_absence@dependent[kid]",
+     "fixture:mutation.t2.f8880.sep_line2@dependent[dep_b]",
+     "fixture:mutation.t2.f8880.no_plan_line2@dependent[dep_b]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.186@dependent[dep_a]",
+     "generated:20261026.197@dependent[dep_c]",
+     "generated:20261026.222@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "dependent.hoh_test2",
@@ -13371,6 +14419,52 @@
   },
   {
    "printed": "dependent.hoh_test2_lived",
+   "project_expr_sha256": "8771a66acb4170ab40af69cf76e9ce7f494f4f28a027b5031266bd63bdc4c24b",
+   "second_expr_sha256": "a6a2fadf5d9edb1cd2760375b8e43389de60ad29b50dcafc7e3a9dcac5c326bc",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-24 (\"model error; as ruled on this line on 2026-11-23: the reply takes the months lived with the filer alone, without the person being the filer's dependent or qualifying child (i1040gi p. 15, Test 2). executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): completed value witness stage8.single.dependent.household_and_ssn (12 months, not a Test 2 person): project No, reply Yes. (carried over from reviews/2025/transcription/dependent.index.json at 6b3a9a03, review of 2026-11-24)\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3221 of 5238 agree; {\"candidate-unknown\": 686, \"project-refuses\": 342, \"project-unknown\": 671, \"value\": 318}; completed differences sampled: stage8.single.dependent.household_and_ssn (value), t091.kidnapped.age19 (project-refuses), stage8.mut.grandniece_household_all_year (value), stage8.mut.mfj_household_unlawful (value), mut.dependent.twin_not_younger (value), b1mutB.household.single_member_not_test2 (value), generated return 28 (value). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "352fd7a6ffeba167957dcf0ea84a9b30de29c9b9151ead390ec7114758dc8a20",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_c]",
+     "fixture:classm.f8889.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.2.deepseek@dependent[dep_a]",
+     "fixture:classm.sd.2.deepseek@dependent[dep_b]",
+     "fixture:classm.sd.3.deepseek@dependent[dep_a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_b]",
+     "fixture:classm.clcw.2.deepseek@dependent[dep_a]",
+     "fixture:classm.dependent.4.deepseek@dependent[dep_a]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_b]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.2.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage15.mut.dc_parent_part_year_born_died_unanswered@dependent[parent]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:mutation.t2.person.simple_nonelective_excess@dependent[dep_b]",
+     "fixture:mutation.m1.person.no_e05_schedule_a_refused@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.hoh_test2_lived",
    "project_expr_sha256": "e86336a28ceca03b7538a1cde7682719da6ca397fec50e349031500c54bba183",
    "second_expr_sha256": "a6a2fadf5d9edb1cd2760375b8e43389de60ad29b50dcafc7e3a9dcac5c326bc",
    "ruling": "Ruling: model error; as ruled on this line on 2026-11-23: the reply takes the months lived with the filer alone, without the person being the filer's dependent or qualifying child (i1040gi p. 15, Test 2). executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; 2,761 fixtures, 500 generated returns seed 20261026, 1,724 partial records): completed value witness stage8.single.dependent.household_and_ssn (12 months, not a Test 2 person): project No, reply Yes. (carried over from reviews/2025/transcription/dependent.index.json at 6b3a9a03, review of 2026-11-24)",
@@ -13990,6 +15084,59 @@
      "partial:classm.f8960.3.deepseek-dependent[dep_b].younger@dependent[dep_b]",
      "partial:classm.sa.2.deepseek-dependent[dep_a].other_claimant@dependent[dep_a]",
      "partial:classm.sa.2.deepseek-dependent[dep_a].divorced_rule@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.odc_amount",
+   "project_expr_sha256": "b6c808f73a708abbe6f6802b3ed94b1720c9cc01958123f74542b196766b79f0",
+   "second_expr_sha256": "8e91f18704f1c37ff9fd6bdeb783a64f1db9e37af8d3f982e4b95759511eed9a",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-07 (\"model error; i1040gi p. 21. This review was rerun whole (dependent has partial-input cases) because the American opportunity credit test was rewritten as a nested choice in the form's order (BUG-0460); this line's project expression is unchanged unless it reads that test. The reply puts dependent.married, dependent.divorced_rule and dependent.multiple_support as refusal gates on its dependent.claimed for every entry, so it refuses, or needs the answer for, a qualifying child, whose dependency has no support test of the filer: model error, i1040gi p. 21, Multiple support agreements: \"If no one person contributed over half of the support of your relative (or a person who lived with you all year as a member of your household) but you and another person(s) provided more than half of your relative's support, special rules may apply\" (the project refuses it on the qualifying-relative line only...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3477 of 5238 agree; {\"candidate-refuses\": 9, \"candidate-unknown\": 1262, \"project-refuses\": 273, \"project-unknown\": 179, \"value\": 38}; completed differences sampled: classm.f8960.1 (value), classm.ssb.4 (value), classm.f8889.1 (value), classm.person.20 (value), classm.clcw_next_year.3 (value), stage8.mut.mfj_spouse_itin_applied_ctc (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "3bc5ba917ed11187b2f7f17279a6c247b9e06233aa987e962a41f081b7f3687d",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.3.deepseek@dependent[dep_b]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_c]",
+     "fixture:classm.f8889.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_c]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.sdtw.3@dependent[dep_a]",
+     "fixture:classm.ssb.4@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.f8889.1@dependent[dep_b]",
+     "fixture:classm.person.20@dependent[child]",
+     "fixture:classm.clcw_next_year.3@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:xleak.income_exception.disabled_unanswered@dependent[member]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage8.mut.mfj_spouse_relative_all_year_unanswered@dependent[uncle]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.186@dependent[dep_a]",
+     "generated:20261026.197@dependent[dep_c]",
+     "partial:classm.f8889.5.deepseek-dependent[dep_b].relationship@dependent[dep_b]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -15226,6 +16373,96 @@
    "subject_key": "07e9dd3edcf253908ad92c1ea324ccde9b10ea2d5580d1c5ab40e0619427e7b2"
   },
   {
+   "printed": "dependent.odc_person",
+   "project_expr_sha256": "f708366860ca3250d2b1c90e88566779f6c6aba892c03778d6b1c6d6b912ba45",
+   "second_expr_sha256": "7b533370f7bc5c121b8c2c73bce0b75e2a0078f975c42ad9d9ca6265a23c1422",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-07 (\"model error; i1040gi p. 19, Steps 4 and 5. The Step 5 tests are the project's; the line inherits the reply's dependent.claimed: 171 completed unknowns on joint_return (project yes, $500 on odc_amount), 120 on multiple_support, 14 on lawful, generated 126 dep_b refused, and 9 values (project yes, candidate no) on the married No and joint_return Yes records the interview cannot produce (for example classm.f8889.1.deepseek dep_b). As the earlier rulings on dependent.claimed. executable-triage-v2 (`reviews/2025/transcription/triage/dependent.json`; 1,638 fixtures, 500 generated returns seed 20261026, 2,358 partial records; 7,537 comparisons): 6,209 of 7,537 agree; 865 candidate-unknown, 316 project-refuses, 72 value, 70 project-unknown, 5 candidate-refuses; on returns the full interview completes: 305 candidate-unknown, 9 value, 1 candidate-refuses. Every completed-return difference was enum...\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 3477 of 5238 agree; {\"candidate-refuses\": 9, \"candidate-unknown\": 1262, \"project-refuses\": 273, \"project-unknown\": 179, \"value\": 38}; completed differences sampled: classm.f8960.1 (value), classm.ssb.4 (value), classm.f8889.1 (value), classm.person.20 (value), classm.clcw_next_year.3 (value), stage8.mut.mfj_spouse_itin_applied_ctc (value), generated return 126 (candidate-refuses), generated return 186 (candidate-refuses). The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "374fd5594802e6c2c544d1c5b790a3b7b586f6c0fe6c56eb3d37b525efb14d83",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.3.deepseek@dependent[dep_b]",
+     "fixture:classm.f8889.3.deepseek@dependent[dep_c]",
+     "fixture:classm.f8889.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_b]",
+     "fixture:classm.f4952.1.deepseek@dependent[dep_c]",
+     "fixture:classm.eic.8.deepseek@dependent[dep_a]",
+     "fixture:classm.retirement.3.deepseek@dependent[dep_b]",
+     "fixture:classm.carloan.1@dependent[dep_a]",
+     "fixture:classm.carloan.1@dependent[dep_b]",
+     "fixture:classm.f8960.1@dependent[dep_a]",
+     "fixture:classm.ltc.2@dependent[dep_c]",
+     "fixture:classm.sdtw.3@dependent[dep_a]",
+     "fixture:classm.ssb.4@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:classm.f8889.1@dependent[dep_b]",
+     "fixture:classm.person.20@dependent[child]",
+     "fixture:classm.clcw_next_year.3@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.other_claimant@dependent[child]",
+     "fixture:xleak.income_exception.disabled_unanswered@dependent[member]",
+     "fixture:stage8.refuse.dependent.married.other_claimant_unanswered@dependent[child]",
+     "fixture:stage8.mut.mfj_spouse_relative_all_year_unanswered@dependent[uncle]",
+     "fixture:stage9.mut.kidnapped_household_child_other_claimant_unanswered@dependent[kid]",
+     "fixture:stage21.f1.where_kidnapped_withheld_eic@dependent[c2]",
+     "fixture:stage21.f1.where_kidnapped_withheld_hoh@dependent[b]",
+     "generated:20261026.126@dependent[dep_b]",
+     "generated:20261026.186@dependent[dep_a]",
+     "generated:20261026.197@dependent[dep_c]",
+     "partial:classm.f8889.5.deepseek-dependent[dep_b].relationship@dependent[dep_b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.own_child_if_qss",
+   "project_expr_sha256": "24938f980213400a62de92d4d865bba06f596ca3e2c3fa19b1728999d93c0974",
+   "second_expr_sha256": "965b20d5c650b41d072ea7807ca071b19d40dd05cdd970a12be6796cdf6b2537",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; i1040gi p. 15, Qualifying Surviving Spouse, test 2. The reply asks dependent.own_child for a child on every qualifying-surviving-spouse return; the project asks it only when the tests were answered Yes (household.qss_claimed). They differ only where the tests were answered No, a return refused by household.qss_fails (9 values, all on refused returns); no completed-return value differs. executable-triage-v2 (reviews/raw/transcription/triage/2025/dependent.json; fixtures, 500 generated returns seed 20261026, partial records; 4,871 compared): 4,704 agree.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 5096 of 5238 agree; {\"candidate-unknown\": 132, \"project-unknown\": 4, \"value\": 6}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
+   "subject_key": "75be748d490a4478fbba0510801da84d623315d4d29f5d28f0518dd4d548c861",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.2.deepseek@dependent[dep_a]",
+     "fixture:classm.sd.3.deepseek@dependent[dep_a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_a]",
+     "fixture:classm.u1250.2.deepseek@dependent[dep_b]",
+     "fixture:classm.clcw.1.deepseek@dependent[dep_a]",
+     "fixture:classm.scveh.3@dependent[dep_a]",
+     "fixture:classm.sdtw.2@dependent[dep_c]",
+     "fixture:stage9.mut.eic_qss_child_married_questions_unasked@dependent[child]",
+     "fixture:stage21.choose.eic_limit_status_unanswered@dependent[child]",
+     "fixture:hh.household.qss_child_part_year_refused@dependent[kid]",
+     "fixture:mut.household.qss_children_all_year.only_child_counts@dependent[kid]",
+     "fixture:hh.household.qss_foster_all_year_step_not@dependent[step]",
+     "generated:20261026.111@dependent[dep_b]",
+     "generated:20261026.335@dependent[dep_a]",
+     "generated:20261026.471@dependent[dep_a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
    "printed": "dependent.own_child_if_qss",
    "project_expr_sha256": "24938f980213400a62de92d4d865bba06f596ca3e2c3fa19b1728999d93c0974",
    "second_expr_sha256": "ef2b9b20ac8f47785ac8a9ba0248a00e06dbc36cbd72514789cb8c072a7caad4",
@@ -15352,6 +16589,47 @@
    "context": "ba9ba3b0115c750a9899ff025123c6242887b50eb439464b8fab748eabbb3092",
    "date": "2026-11-24",
    "run": "e31bf2d929334c6dd84e1f0d7f7ecda457a6e3455fd27a5a3cabf270cdb572f5",
+   "subject_key": "68539416a7cd4c3c99ee719ccd8743b648f53c56b95d6cfd267e322aa7ee7e74",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8889.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f4952.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.1.deepseek@dependent[dep_a]",
+     "fixture:classm.f8960.2.deepseek@dependent[dep_a]",
+     "fixture:classm.sd.2.deepseek@dependent[dep_b]",
+     "fixture:classm.sd.3.deepseek@dependent[dep_a]",
+     "fixture:classm.clcw.2.deepseek@dependent[dep_a]",
+     "fixture:classm.clcw.3.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.1.deepseek@dependent[dep_c]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_a]",
+     "fixture:classm.f1040.5.deepseek@dependent[dep_c]",
+     "fixture:classm.retirement.1.deepseek@dependent[dep_a]",
+     "fixture:classm.sa.7.deepseek@dependent[dep_a]",
+     "fixture:classm.tcw.3@dependent[dep_a]",
+     "fixture:classm.tcw.15@dependent[dep_b]",
+     "fixture:stage8.refuse.dependent.divorced_rule@dependent[child]",
+     "fixture:stage8.refuse.dependent.married@dependent[child]",
+     "fixture:stage8.refuse.dependent.multiple_support@dependent[parent]",
+     "fixture:stage18.mut.unclaimed_relative@dependent[k1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "dependent.ptc_magi_counted",
+   "project_expr_sha256": "bd3c9cb51b413d49445baa3fa21a05037a41bf6c84e503c720e7e28ab1069c78",
+   "second_expr_sha256": "40130f54cff66d1b12651ca1341e9f78c13e2a66720db1a6c6580cf7a4271ece",
+   "ruling": "Ruling: model error; the candidate leaves out a dependent who had to file: stage18.mut.unclaimed_relative (dependent.ptc_files Yes, MAGI $30,000) gives the project $30,000 and the candidate $0 (i8962 household income counts the modified AGI of dependents required to file a return). One value witness; the rest are unknowns on partial input states. (carried over from dependent.rulings.json, matched by triage kinds and witnesses, review of 2026-11-23)",
+   "context": "ecb23a483972bb147b497270eb53bcfd48bab8ac00f0546adc59ca8e90ce36af",
+   "date": "2026-11-30",
+   "run": "ec70db28bb3b1e3d5e5579b9a4e6c39fce24466d85febd0b1f1b5a866d0b6c3d",
    "subject_key": "68539416a7cd4c3c99ee719ccd8743b648f53c56b95d6cfd267e322aa7ee7e74",
    "triage": {
     "verdict": "differs",

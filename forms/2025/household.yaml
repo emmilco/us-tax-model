@@ -558,6 +558,7 @@ form:
     - id: household.ever_married
       printed: (helper)
       type: Bool
+      gated_by: household.ever_married_if_unmarried_status
       label: Have you ever been married?
       expr:
         op: input
@@ -599,7 +600,7 @@ form:
             eq:
             - f1040.status
             - const: single
-          then: household.ever_married
+          then: household.ever_married_if_unmarried_status
         - guard:
             op: test
             eq:
@@ -617,13 +618,53 @@ form:
             eq:
             - f1040.status
             - const: hoh
-          then: household.ever_married
+          then: household.ever_married_if_unmarried_status
         - guard:
             op: test
             eq:
             - f1040.status
             - const: qss
           then: household.status_states_marriage
+      cite:
+        doc: i1040gi
+        locator: p. 13, Filing Status, Single, "You were never married"
+    - id: household.ever_married_if_unmarried_status
+      printed: (gate)
+      type: Bool
+      label: Married at some time (asked only when the filing status is single or head of household; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - f1040.status
+            - const: single
+          then: household.ever_married
+        - guard:
+            op: test
+            eq:
+            - f1040.status
+            - const: hoh
+          then: household.ever_married
+        - guard:
+            op: test
+            eq:
+            - f1040.status
+            - const: mfj
+          then: household.no
+        - guard:
+            op: test
+            eq:
+            - f1040.status
+            - const: mfs
+          then: household.no
+        - guard:
+            op: test
+            eq:
+            - f1040.status
+            - const: qss
+          then: household.no
       cite:
         doc: i1040gi
         locator: p. 13, Filing Status, Single, "You were never married"

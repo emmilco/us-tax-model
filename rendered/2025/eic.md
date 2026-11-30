@@ -268,8 +268,15 @@
 ## (helper) — `eic.same_principal_home`
 
 - **Authored helper label:** Step 3, question 4: you and your spouse had the same principal residence for the last 6 months of 2025 (on a separate return, from when you lived together; otherwise asked)
-- **Encoded (Bool):** Choose — [household helper "Filing status married filing separately" = true → helper "Married filing separately: your spouse lived with you at some time in the last 6 months of 2025 (the answer to Step 3, question 4, from when you lived together)"] [household helper "Filing status married filing separately" = false → helper "Did you and your spouse have the same principal residence for the last 6 months of 2025?"]
-- Expr: `{"alternatives":[{"guard":{"eq":["household.mfs",{"const":true}],"op":"test"},"then":"eic.mfs_same_home"},{"guard":{"eq":["household.mfs",{"const":false}],"op":"test"},"then":"eic.same_home"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [household helper "Filing status married filing separately" = true → helper "Married filing separately: your spouse lived with you at some time in the last 6 months of 2025 (the answer to Step 3, question 4, from when you lived together)"] [household helper "Filing status married filing separately" = false → helper "You and your spouse had the same principal residence for the last 6 months of 2025 (asked only on a return that is not married filing separately; otherwise no)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.mfs",{"const":true}],"op":"test"},"then":"eic.mfs_same_home"},{"guard":{"eq":["household.mfs",{"const":false}],"op":"test"},"then":"eic.same_home_if_not_mfs"}],"op":"choose"}`
+- Cite: [i1040gi] p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `eic.same_home_if_not_mfs`
+
+- **Authored helper label:** You and your spouse had the same principal residence for the last 6 months of 2025 (asked only on a return that is not married filing separately; otherwise no)
+- **Encoded (Bool):** Choose — [household helper "Filing status married filing separately" = false → helper "Did you and your spouse have the same principal residence for the last 6 months of 2025?"] [household helper "Filing status married filing separately" = true → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.mfs",{"const":false}],"op":"test"},"then":"eic.same_home"},{"guard":{"eq":["household.mfs",{"const":true}],"op":"test"},"then":"eic.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `eic.legally_separated`
@@ -282,9 +289,30 @@
 ## (helper) — `eic.step3_married`
 
 - **Authored helper label:** Step 3, questions 3 to 5: not a married filer filing separately or as head of household, or one who lived apart from the spouse for the last 6 months of 2025 or is legally separated and lived apart at the end of 2025
-- **Encoded (Bool):** (helper "A married filer whose filing status is married filing separately or head of household" = false or helper "Step 3, question 4: you and your spouse had the same principal residence for the last 6 months of 2025 (on a separate return, from when you lived together; otherwise asked)" = false or helper "Are you legally separated under a written separation agreement or a decree of separate maintenance, and did you live apart from your spouse at the end of 2025?" = true)
-- Expr: `{"any":[{"eq":["eic.married_rules",{"const":false}],"op":"test"},{"eq":["eic.same_principal_home",{"const":false}],"op":"test"},{"eq":["eic.legally_separated",{"const":true}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** (helper "A married filer whose filing status is married filing separately or head of household" = false or helper "Step 3, questions 4 and 5, reached by a Yes to question 3: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025" = true)
+- Expr: `{"any":[{"eq":["eic.married_rules",{"const":false}],"op":"test"},{"eq":["eic.step3_q4",{"const":true}],"op":"test"}],"op":"test"}`
 - Cite: [i1040gi] p. 41, Step 3, question 3 ("No. Skip questions 4 and 5"), question 4 ("No. Skip question 5"), question 5 ("No. STOP") (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `eic.step3_q4`
+
+- **Authored helper label:** Step 3, questions 4 and 5, reached by a Yes to question 3: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025
+- **Encoded (Bool):** Choose — [helper "A married filer whose filing status is married filing separately or head of household" = true → helper "Step 3, questions 4 and 5: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025"] [helper "A married filer whose filing status is married filing separately or head of household" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["eic.married_rules",{"const":true}],"op":"test"},"then":"eic.step3_from_q4"},{"guard":{"eq":["eic.married_rules",{"const":false}],"op":"test"},"then":"eic.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 41, Step 3, question 3 ("Yes. Continue"; "No. Skip questions 4 and 5; go to question 6") (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `eic.step3_from_q4`
+
+- **Authored helper label:** Step 3, questions 4 and 5: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025
+- **Encoded (Bool):** (helper "Step 3, question 4: you and your spouse had the same principal residence for the last 6 months of 2025 (on a separate return, from when you lived together; otherwise asked)" = false or helper "Step 3, question 5, reached by a Yes to question 4: legally separated and living apart from the spouse at the end of 2025" = true)
+- Expr: `{"any":[{"eq":["eic.same_principal_home",{"const":false}],"op":"test"},{"eq":["eic.step3_q5",{"const":true}],"op":"test"}],"op":"test"}`
+- Cite: [i1040gi] p. 41, Step 3, question 4 ("No. Skip question 5; go to question 6"), question 5 ("No. STOP") (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `eic.step3_q5`
+
+- **Authored helper label:** Step 3, question 5, reached by a Yes to question 4: legally separated and living apart from the spouse at the end of 2025
+- **Encoded (Bool):** Choose — [helper "Step 3, question 4: you and your spouse had the same principal residence for the last 6 months of 2025 (on a separate return, from when you lived together; otherwise asked)" = true → helper "Are you legally separated under a written separation agreement or a decree of separate maintenance, and did you live apart from your spouse at the end of 2025?"] [helper "Step 3, question 4: you and your spouse had the same principal residence for the last 6 months of 2025 (on a separate return, from when you lived together; otherwise asked)" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["eic.same_principal_home",{"const":true}],"op":"test"},"then":"eic.legally_separated"},{"guard":{"eq":["eic.same_principal_home",{"const":false}],"op":"test"},"then":"eic.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 41, Step 3, question 4 ("Yes. Continue"; "No. Skip question 5; go to question 6"), question 5 (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `eic.status_mfj`
 

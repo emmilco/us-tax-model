@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "9"
+    status: MATCH
+    reason: "The worksheet line 9 asks for self-employment earned income, 'generally ... net earnings from self-employment if your personal services were a material income-producing factor, minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-.' The program matches this: each person's Schedule C net profit or loss, less that person's Schedule SE line 13 and Schedule 1 line 16 amounts, floored at zero and summed over the spouses. Schedule C income where personal services are not a material factor is refused, and partnership and other self-employment income are screened out through Schedule SE line 2. The program floors each spouse at zero before summing, where the text floors the joint total. The text does not settle this, and a spouse with a loss has no earned income to report, so the per-person floor is consistent with the text and with the recorded readings amb.2025.ira_se_floor and amb.2025.ira_se_earned."
+```

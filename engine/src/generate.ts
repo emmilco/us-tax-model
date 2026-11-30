@@ -385,7 +385,30 @@ function putBusinesses(data: CanonicalData, inputs: Inputs, P: string, list: Bus
   }
 }
 
-export function returnArbitrary(data: CanonicalData): fc.Arbitrary<Inputs> {
+/** How a generated return's answers to the declared inputs are drawn. `stream` (the default, which the shared corpora
+ * use): each from fast-check's random stream, in the order of the declared inputs, so an input added or removed moves
+ * every draw after it and the whole return changes. `keyed`: each from the return's own seed and the input's id
+ * (keyedUnit), so adding, removing or renaming an input changes that input's answer alone and every other answer of
+ * every return stays as it was. */
+export type Draws = "stream" | "keyed";
+
+/** A number in [0, 1) fixed by a return's seed and a key: the `n`th of the key's own stream. */
+function keyedUnit(stream: number, key: string, n = 0): number {
+  const next = derivedStream(stream, `key:${key}`);
+  for (let i = 0; i < n; i++) next();
+  return next();
+}
+/** rareTrue's chance and rareMoney's amounts, keyed: true (or a nonzero amount from 1 to max) `percent` times in 100. */
+const keyedTrue = (stream: number, key: string, percent: number): boolean => keyedUnit(stream, key) * 100 < percent;
+const keyedRareMoney = (stream: number, key: string, max: number, percent: number): number =>
+  keyedTrue(stream, key, percent) ? 1 + Math.floor(keyedUnit(stream, key, 1) * max) : 0;
+/** money's amounts, keyed: zero, up to the smaller of max and $50,000, or up to max, in the weights 2, 3, 3. */
+const keyedMoney = (stream: number, key: string, max: number): number => {
+  const w = keyedUnit(stream, key) * 8;
+  return w < 2 ? 0 : Math.floor(keyedUnit(stream, key, 1) * ((w < 5 ? Math.min(max, 5_000_000) : max) + 1));
+};
+
+export function returnArbitrary(data: CanonicalData, draws: Draws = "stream"): fc.Arbitrary<Inputs> {
   const { roots } = declaredInputs(data);
   const boolKeys = [...roots].filter(([k, l]) => l.type === "Bool" && !NOT_DRAWN.has(k) && !FIXED.has(k) && !UNDRAWN.has(k)).map(([k]) => k);
   boolKeys.push(...BIRTH_DRAWN);
@@ -491,8 +514,9 @@ export function returnArbitrary(data: CanonicalData): fc.Arbitrary<Inputs> {
         refiWhole: fc.oneof({ weight: 19, arbitrary: fc.constant(true) }, { weight: 1, arbitrary: fc.constant(false) }) }), { maxLength: 2 }),
     }),
     roth: rareMoney(700_000, 20),
-    flags: fc.record(Object.fromEntries(boolKeys.map((k) => [k, rareTrue(BOOL_TRUE_PERCENT[k] ?? DEFAULT_TRUE_PERCENT)]))),
-    extras: fc.record(Object.fromEntries(extraKeys.map((k) => [k, rareMoney(500_000, EXTRA_NONZERO_PERCENT[k] ?? 2)]))),
+    // Keyed draws: filled from the return's seed below, after every other draw.
+    flags: draws === "keyed" ? fc.constant({}) : fc.record(Object.fromEntries(boolKeys.map((k) => [k, rareTrue(BOOL_TRUE_PERCENT[k] ?? DEFAULT_TRUE_PERCENT)]))),
+    extras: draws === "keyed" ? fc.constant({}) : fc.record(Object.fromEntries(extraKeys.map((k) => [k, rareMoney(500_000, EXTRA_NONZERO_PERCENT[k] ?? 2)]))),
     // About a third of returns have a business; a joint return's spouse sometimes has one as well.
     businesses: fc.oneof({ weight: 6, arbitrary: fc.constant<Business[]>([]) }, { weight: 3, arbitrary: fc.array(businessArbitrary(), { minLength: 1, maxLength: 1 }) },
       { weight: 1, arbitrary: fc.array(businessArbitrary(), { minLength: 2, maxLength: 2 }) }),
@@ -506,7 +530,12 @@ export function returnArbitrary(data: CanonicalData): fc.Arbitrary<Inputs> {
         amount: money(1_500_000) }), { minLength: 1, maxLength: 2 }) }),
     stream: fc.noBias(fc.nat({ max: 0x7fffffff })),
   });
-  return spec.map((s) => capGifts(data, dropUndeclared(data, buildInputs(data, s))));
+  const keyed = (s: Spec): Spec => draws === "stream" ? s : {
+    ...s,
+    flags: Object.fromEntries(boolKeys.map((k) => [k, keyedTrue(s.stream, k, BOOL_TRUE_PERCENT[k] ?? DEFAULT_TRUE_PERCENT)])),
+    extras: Object.fromEntries(extraKeys.map((k) => [k, keyedRareMoney(s.stream, k, 500_000, EXTRA_NONZERO_PERCENT[k] ?? 2)])),
+  };
+  return spec.map((s) => capGifts(data, dropUndeclared(data, buildInputs(data, keyed(s)))));
 }
 
 /** The tax year whose definitions this generator is written for: every input it sets must be declared there, and an
@@ -1247,8 +1276,8 @@ function putCarryovers(inputs: Inputs, stream: number): void {
 }
 
 /** A deterministic corpus of n generated returns. */
-export function sampleReturns(data: CanonicalData, n: number, seed: number): Inputs[] {
-  return fc.sample(returnArbitrary(data), { seed, numRuns: n });
+export function sampleReturns(data: CanonicalData, n: number, seed: number, draws: Draws = "stream"): Inputs[] {
+  return fc.sample(returnArbitrary(data, draws), { seed, numRuns: n });
 }
 
 // The answer to each New York screening question under which Form IT-201 is computed (a full-year New York State and
@@ -1276,7 +1305,7 @@ const NY_IN_SCOPE: Record<string, boolean> = {
  * other New York root input is drawn (the overpayment applied to next year's estimated tax rarely nonzero), and each
  * top-level New York collection has one entry per federal Form W-2, up to four, its amounts drawn, Yonkers
  * withholding rarely nonzero. */
-export function nyReturnArbitrary(all: CanonicalData): fc.Arbitrary<Inputs> {
+export function nyReturnArbitrary(all: CanonicalData, draws: Draws = "stream"): fc.Arbitrary<Inputs> {
   const isNy = (id: string) => id.startsWith("ny_");
   const federal = { ...all, forms: all.forms.filter((d) => !isNy(d.id)), defs: all.defs.filter((d) => !isNy(d.id)) };
   const nyForms = all.forms.filter((d) => isNy(d.id));
@@ -1300,7 +1329,20 @@ export function nyReturnArbitrary(all: CanonicalData): fc.Arbitrary<Inputs> {
     roots: fc.record(Object.fromEntries(roots.map((l) => [l.id, draw(l)]))),
     entries: fc.array(entry, { minLength: 4, maxLength: 4 }),
   });
-  return fc.tuple(returnArbitrary(federal), answers).map(([inputs, ny]) => {
+  // Keyed (Draws): each New York answer from the return's own seed and the input's id (the entry's position in the key),
+  // with the chances and amounts drawn above.
+  const keyedDraw = (stream: number, l: Line, key: string): number | boolean | string => {
+    if (l.type === "Bool") return NY_IN_SCOPE[l.id.slice(l.id.lastIndexOf(".") + 1)]!; // checked by draw, above
+    if (l.type.startsWith("Enum(")) { const v = all.params.enums[l.type.slice(5, -1)]!.values; return v[Math.floor(keyedUnit(stream, key) * v.length)]!; }
+    return /yonkers|line79/.test(l.id) ? keyedRareMoney(stream, key, 500_000, 4) : keyedMoney(stream, key, 2_000_000);
+  };
+  const keyedAnswers = fc.record({ clean: rareTrue(60), stream: fc.noBias(fc.nat({ max: 0x7fffffff })) }).map(({ clean, stream }) => ({
+    clean,
+    flips: Object.fromEntries(roots.filter((l) => l.type === "Bool").map((l) => [l.id, keyedTrue(stream, `ny.flip:${l.id}`, 4)])),
+    roots: Object.fromEntries(roots.map((l) => [l.id, keyedDraw(stream, l, `ny:${l.id}`)])),
+    entries: Array.from({ length: 4 }, (_, i) => Object.fromEntries(collections.flatMap(inputLines).map((l) => [l.id, keyedDraw(stream, l, `ny:${l.id}#${i}`)]))),
+  }));
+  return fc.tuple(returnArbitrary(federal, draws), draws === "keyed" ? keyedAnswers : answers).map(([inputs, ny]) => {
     const out: Inputs = { ...inputs };
     for (const [id, v] of Object.entries(ny.roots)) out[id] = typeof v === "boolean" && !ny.clean && ny.flips[id] ? !v : v;
     const w2s = Object.entries(inputs).filter(([k, v]) => k.startsWith("$w2@") && Array.isArray(v)).reduce((n, [, v]) => n + (v as string[]).length, 0);

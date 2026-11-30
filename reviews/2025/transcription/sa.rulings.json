@@ -86,17 +86,19 @@
    "printed": "1",
    "project_expr_sha256": "ce4462ee0ed57e880897dfb6f31d81575b7aea52843b8b68ec9c323f44c7de7d",
    "second_expr_sha256": "5acb694371f4f39e5deb5c199f0ccf1b4d098bb8484fdf3b03698e5ff0c9b540",
-   "ruling": "Ruling: model error; the reply opens sa.line1 only on sa.medical_any or after-tax premiums and leaves out the third condition, an exception 05 claimed on Form 5329 (person.x_e05 above zero, sa.e05_claimed), which needs the medical amount whether or not the floor is reached (i5329, exception 05: medical expenses above 7.5% of AGI). Values differ only on such returns; project right.",
-   "context": "e211869c61c37d41410430f6c6bcd53de6ff6bd1dc1eae771739e7730c8f60eb",
-   "date": "2026-11-24",
-   "run": "0bee1600411d362cb1b28173c12ba4f7442a5a83aa9dc2634cdcdbb4ca13af3a",
-   "subject_key": "202d903d259ea4b6aee1f351d1894860d0c15b8e794d9fa06420fbb08614b1f5",
+   "ruling": "Ruling: model error; as ruled on this line on 2026-11-23 (\"model error; i5329 p. 5, exception 05, \"Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses during the year minus 7.5% of your adjusted gross income (AGI) for the year\", which applies whether or not the filer itemizes. The reply asks line 1 only on the medical ticks; the one completed difference is advland.retirement.e05_medical_asked (exception 05 claimed, medical tick not ticked: project $15,000, reply $0), hand-predicted from that text (BUG-1195). Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sa.json, pass a2bc9f183177): 4409 of 4410 agree; {\"value\": 1}; completed {\"value\": 1}. Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4650 of 4652 agree; {\"project-unknown\": 1, \"value\": 1}; completed differences sampled: advland.retirement.e05_medical_asked (value). The earlier reading stands; project retained.",
+   "context": "c61ae02ac51e87b976cec514eb169c27727686ec83bb15c11ae97883cd47c6b6",
+   "date": "2026-11-30",
+   "run": "0f4fdf5b72743d004aa458d7033ae177be06ae2230cf111966885c4b9bd6e77a",
+   "subject_key": "57f654ef6e5c7a494ed33646da787a17383fb14e4c80777b379820e2fd9b76e3",
    "triage": {
     "verdict": "differs",
     "kinds": [
+     "project-unknown",
      "value"
     ],
     "witnesses": [
+     "fixture:stage10.ira.roth_code_unanswered@sa",
      "fixture:advland.retirement.e05_medical_asked@sa"
     ],
     "policy": "executable-triage-v2"
@@ -554,6 +556,40 @@
   {
    "printed": "5b",
    "project_expr_sha256": "017a516381b55b24d0ea01556b5efb3e3be4cfad48c3bc4f711199ec166cf6b4",
+   "second_expr_sha256": "b1d11d7d8b107b68eab8580fd73d884a20eee4d976d55884a665aff6a2dc8e26",
+   "ruling": "Ruling: model error; i1040sca p. 6, Line 5b, 'Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business'; p527 p. 25, Personal Use of Dwelling Unit. As the ruling of 2026-11-24: the reply sums every rental entry's personal-use tax, where the project adds only rentals reported on Schedule E; a property not reported there (rented under 15 days, or a home excluded from rental treatment) has its whole tax in the filer's own line 5b answer, so the reply counts it twice. The one completed value difference, mrental.rental.excluded_home_with_costs (project $0.00 from the rental, reply $9,523.81), is that case. This round's change (gated_by marks on sa.home_other and sa.medical_premiums) does not touch it. Project retained.",
+   "context": "c61ae02ac51e87b976cec514eb169c27727686ec83bb15c11ae97883cd47c6b6",
+   "date": "2026-11-30",
+   "run": "0f4fdf5b72743d004aa458d7033ae177be06ae2230cf111966885c4b9bd6e77a",
+   "subject_key": "424bd6ef0274b44600431da76f35e119372db572519619755895e5f407cd77ab",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f2441.1.deepseek@sa",
+     "fixture:classm.f2441.2.deepseek@sa",
+     "fixture:classm.f2441.3.deepseek@sa",
+     "fixture:classm.f2441.4.deepseek@sa",
+     "fixture:classm.f2441.5.deepseek@sa",
+     "fixture:classm.f2441.6.deepseek@sa",
+     "fixture:stage9.eic.refuse.other_income.schedule1_unanswered@sa",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@sa",
+     "fixture:stage16.cleanup.refuse.f1040_line16@sa",
+     "fixture:stage16.cleanup.refuse.scope_credits@sa",
+     "fixture:mexist.f8960.line5d.no_gains@sa",
+     "fixture:mrental.rental.excluded_home_with_costs@sa",
+     "fixture:ss.single.over@sa"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "5b",
+   "project_expr_sha256": "017a516381b55b24d0ea01556b5efb3e3be4cfad48c3bc4f711199ec166cf6b4",
    "second_expr_sha256": "bf118449f7f0ceca0782a873789c300502e8a86bf8f4144c59aed4909b5f3741",
    "ruling": "Ruling: representation; both take the home's tax plus the rentals' personal-use tax shares less the part left out, floored at zero. The reply sums rental.tax_personal over every rental entry where the project sums only rentals reported on Schedule E (scope.rental, rental.reported: a rental used as a home is refused at rental.ws51 and one rented under 15 days is not reported), and opens the home's amount on sa.home_owner alone where the project also opens it after a boat or camper loan (sa.home_other), an amount of real estate tax that is zero for a filer who owns no real estate. No value differs on a computed return; project right (i1040sca p. 6, Line 5b; p527 p. 25).",
    "context": "e211869c61c37d41410430f6c6bcd53de6ff6bd1dc1eae771739e7730c8f60eb",
@@ -677,11 +713,11 @@
    "printed": "6",
    "project_expr_sha256": "09f8f57b07ff12e63ecb997ebb356bdbe8069505c11b4080b91079d0a1eb2f36",
    "second_expr_sha256": "85104d74ef9dcb0699cb4fa9beef42fca6bcb65757cdedf33e1d976f94fb8049",
-   "ruling": "Ruling: representation; the project refuses a foreign tax deduction (sa.foreign_tax_deduct, through sa.unsupported) instead of computing line 6; the reply computes it from ftc.taxes, which holds only creditable tax and so is not the whole deductible amount (p514 p. 3: tax not allowed as a credit is deductible too). Wherever the reply's line 6 is above zero the project refuses, and both refuse generation-skipping tax and non-creditable foreign tax. No value differs on a computed return; project right (i1040sca p. 7, Line 6).",
-   "context": "e211869c61c37d41410430f6c6bcd53de6ff6bd1dc1eae771739e7730c8f60eb",
-   "date": "2026-11-24",
-   "run": "0bee1600411d362cb1b28173c12ba4f7442a5a83aa9dc2634cdcdbb4ca13af3a",
-   "subject_key": "d1f05aafe51e6fab19d47196b11e82e4f5aa51997d2750507a8f43cd035b0e3b",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-24 (\"representation; the project refuses a foreign tax deduction (sa.foreign_tax_deduct, through sa.unsupported) instead of computing line 6; the reply computes it from ftc.taxes, which holds only creditable tax and so is not the whole deductible amount (p514 p. 3: tax not allowed as a credit is deductible too). Wherever the reply's line 6 is above zero the project refuses, and both refuse generation-skipping tax and non-creditable foreign tax. No value differs on a computed return; project right (i1040sca p. 7, Line 6).\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4081 of 4652 agree; {\"project-refuses\": 76, \"project-unknown\": 495}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "c61ae02ac51e87b976cec514eb169c27727686ec83bb15c11ae97883cd47c6b6",
+   "date": "2026-11-30",
+   "run": "0f4fdf5b72743d004aa458d7033ae177be06ae2230cf111966885c4b9bd6e77a",
+   "subject_key": "909b055a0b4df399418301321db261113b20412f96bba362c6978918f040c2f8",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -709,11 +745,11 @@
    "printed": "8a",
    "project_expr_sha256": "d287da70a51dbb00b82c2b3a1034a719855a670b7918ffc3a80241d3d714b266",
    "second_expr_sha256": "7ee9ed01297f6fb6efecf7f5cd22e8e0f7a1ab01455d0709bcf19501681379a6",
-   "ruling": "Ruling: representation; equivalent: i1040sca p. 8, Line 8a. The reply reads sa.home_other and sa.home_owner together; the project asks sa.home_other only when sa.home_owner is No (the parent question) and reads sa.mortgage_interest when either is Yes, the same condition. Triage executable-triage-v2 (pass a9e1a8c8fc0e): 3,572 of 3,757 agree and no value differs; 184 candidate-unknown are the reply's mortgage credit screen reading s3.mcc where the interview has not asked it (e.g. classm.sd.3.deepseek, project $0); 1 candidate-refuses (redesign.credits.refuse.mcc: the reply refuses on line 8a, the project at Schedule 3 line 7 through s3.mcc_if_interest; the return refuses in both). Project stands.",
-   "context": "df686d99b6e8fd081fb890e99db2dc53a65996dcdf9328bbc3326a4f41796b0c",
-   "date": "2026-11-15",
-   "run": "1db3146fda146b0781d0dc528019c80030786e90586ee0f2744112c1c50a306b",
-   "subject_key": "f379271f887b7ef2483c48d520f9a2bfa91dcd098c05252c21f90001d9aa8daf",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-15 (\"representation; equivalent: i1040sca p. 8, Line 8a. The reply reads sa.home_other and sa.home_owner together; the project asks sa.home_other only when sa.home_owner is No (the parent question) and reads sa.mortgage_interest when either is Yes, the same condition. Triage executable-triage-v2 (pass a9e1a8c8fc0e): 3,572 of 3,757 agree and no value differs; 184 candidate-unknown are the reply's mortgage credit screen reading s3.mcc where the interview has not asked it (e.g. classm.sd.3.deepseek, project $0); 1 candidate-refuses (redesign.credits.refuse.mcc: the reply refuses on line 8a, the project at Schedule 3 line 7 through s3.mcc_if_interest; the return refuses in both). Project stands.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 4390 of 4652 agree; {\"candidate-refuses\": 7, \"candidate-unknown\": 255}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "c61ae02ac51e87b976cec514eb169c27727686ec83bb15c11ae97883cd47c6b6",
+   "date": "2026-11-30",
+   "run": "0f4fdf5b72743d004aa458d7033ae177be06ae2230cf111966885c4b9bd6e77a",
+   "subject_key": "2999ad068ca54524326517715bb17c04c000832d976fddc5f31415e1e477b7bc",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -726,8 +762,13 @@
      "fixture:classm.sd.3.deepseek@sa",
      "fixture:classm.u1250.2.deepseek@sa",
      "fixture:classm.clcw.4.deepseek@sa",
-     "fixture:classm.clcw_next_year.2.deepseek@sa",
-     "fixture:redesign.credits.refuse.mcc@sa"
+     "fixture:classm.clcw_next_year.3.deepseek@sa",
+     "fixture:redesign.credits.refuse.mcc@sa",
+     "fixture:mfs.sa.mortgage_over_mfs_limit@sa",
+     "fixture:mint.sa.mortgage_limit.over_limit_1098_only@sa",
+     "generated:20261026.74@sa",
+     "generated:20261026.258@sa",
+     "generated:20261026.306@sa"
     ],
     "policy": "executable-triage-v2"
    }
@@ -1128,11 +1169,11 @@
    "printed": "sa.home_asked",
    "project_expr_sha256": "36bce3e00fa4c1e8ebf17ef9a01949a5400881a3e087a2f7a54ffdd22ef69917",
    "second_expr_sha256": "ad33627230b419f1acffcefd6f66623ef9824349e32ec055fea077e2158cedde",
-   "ruling": "Ruling: representation; equivalent on executable triage, ruled mechanically: the project's line and the reply's agree on every input triage ran (3757 values compared, none different or missing: 2028 on 2028 fixture cases, 500 on 500 generated returns seed 20261026, 1229 on 1229 partial records; policy executable-triage-v2). No agent read the source; one in 10 such disagreements is held for adjudication instead.",
-   "context": "df686d99b6e8fd081fb890e99db2dc53a65996dcdf9328bbc3326a4f41796b0c",
-   "date": "2026-11-15",
-   "run": "1db3146fda146b0781d0dc528019c80030786e90586ee0f2744112c1c50a306b",
-   "subject_key": "83bfa9acdb78ac37519c9aff944b057371c572efe012f71aca1af16ab21e1594",
+   "ruling": "Ruling: representation; equivalent on executable triage, ruled mechanically: the project's line and the reply's agree on every input triage ran (4652 values compared, none different or missing: 2833 on 2833 fixture cases, 500 on 500 generated returns seed 20261026, 1319 on 1319 partial records; every alternative of the 0 differing choose line(s) reached taken; policy executable-triage-v2). No agent read the source; one in 10 such disagreements is held for adjudication instead.",
+   "context": "c61ae02ac51e87b976cec514eb169c27727686ec83bb15c11ae97883cd47c6b6",
+   "date": "2026-11-30",
+   "run": "0f4fdf5b72743d004aa458d7033ae177be06ae2230cf111966885c4b9bd6e77a",
+   "subject_key": "5e488a02e958727f11237fd1ef679b29e6896a06bc56b82c15192d4507aa91d4",
    "triage": {
     "verdict": "agrees on sample",
     "kinds": [],

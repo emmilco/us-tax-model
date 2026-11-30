@@ -684,6 +684,7 @@ form:
     - id: eic.same_home
       printed: (helper)
       type: Bool
+      gated_by: eic.same_home_if_not_mfs
       label: Did you and your spouse have the same principal residence for the last 6 months of 2025?
       expr:
         op: input
@@ -724,7 +725,29 @@ form:
             eq:
             - household.mfs
             - const: false
+          then: eic.same_home_if_not_mfs
+      cite:
+        doc: i1040gi
+        locator: 'p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?"'
+    - id: eic.same_home_if_not_mfs
+      printed: (gate)
+      type: Bool
+      label: You and your spouse had the same principal residence for the last 6 months of 2025 (asked only on a return that is not married filing separately; otherwise no)
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - household.mfs
+            - const: false
           then: eic.same_home
+        - guard:
+            op: test
+            eq:
+            - household.mfs
+            - const: true
+          then: eic.no
       cite:
         doc: i1040gi
         locator: 'p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?"'
@@ -752,16 +775,77 @@ form:
           - const: false
         - op: test
           eq:
-          - eic.same_principal_home
-          - const: false
-        - op: test
-          eq:
-          - eic.legally_separated
+          - eic.step3_q4
           - const: true
       cite:
         doc: i1040gi
         locator: p. 41, Step 3, question 3 ("No. Skip questions 4 and 5"), question 4 ("No. Skip question 5"), question 5
           ("No. STOP")
+    - id: eic.step3_q4
+      printed: (helper)
+      type: Bool
+      label: 'Step 3, questions 4 and 5, reached by a Yes to question 3: lived apart from the spouse for the last 6 months of
+        2025, or legally separated and living apart at the end of 2025'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - eic.married_rules
+            - const: true
+          then: eic.step3_from_q4
+        - guard:
+            op: test
+            eq:
+            - eic.married_rules
+            - const: false
+          then: eic.no
+      cite:
+        doc: i1040gi
+        locator: p. 41, Step 3, question 3 ("Yes. Continue"; "No. Skip questions 4 and 5; go to question 6")
+    - id: eic.step3_from_q4
+      printed: (helper)
+      type: Bool
+      label: 'Step 3, questions 4 and 5: lived apart from the spouse for the last 6 months of 2025, or legally separated and
+        living apart at the end of 2025'
+      expr:
+        op: test
+        any:
+        - op: test
+          eq:
+          - eic.same_principal_home
+          - const: false
+        - op: test
+          eq:
+          - eic.step3_q5
+          - const: true
+      cite:
+        doc: i1040gi
+        locator: p. 41, Step 3, question 4 ("No. Skip question 5; go to question 6"), question 5 ("No. STOP")
+    - id: eic.step3_q5
+      printed: (helper)
+      type: Bool
+      label: 'Step 3, question 5, reached by a Yes to question 4: legally separated and living apart from the spouse at the
+        end of 2025'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - eic.same_principal_home
+            - const: true
+          then: eic.legally_separated
+        - guard:
+            op: test
+            eq:
+            - eic.same_principal_home
+            - const: false
+          then: eic.no
+      cite:
+        doc: i1040gi
+        locator: p. 41, Step 3, question 4 ("Yes. Continue"; "No. Skip question 5; go to question 6"), question 5
     - id: eic.status_mfj
       printed: (helper)
       label: Filing status married filing jointly

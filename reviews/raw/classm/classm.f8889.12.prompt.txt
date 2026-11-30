@@ -48,6 +48,18 @@ line takes a whole number.
 - "person[taxpayer].f8889[hsa].line16" (NonNegDollars): Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter -0-. Also, include this amount in the total on Schedule 1 (Form 1040), Part I, line 8f
 - "person[taxpayer].f8889[hsa].line17b" (NonNegDollars): Additional 20% tax (see instructions). Enter 20% (0.20) of the distributions included on line 16 that are subject to the additional 20% tax. Also, include this amount in the total on Schedule 2 (Form 1040), Part II, line 17c
 
+# Readings the program has recorded
+
+Where the text leaves a point open, the program follows a recorded reading; the pages each rests on are among the IRS text below. Work those points by the chosen reading.
+
+- amb.2025.hsa_last_month_all_year: Form 8889 instructions p. 2, Last-month rule, "You may consider yourself an 'eligible individual' for the entire year if you are an eligible individual on the 1st day of the last month", and p. 4, Line 3, rule 2, "You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month"; rules 3 and 4 name a filer who "were, or were considered," eligible for the entire year; Pub. 969 p. 5 adds "if you didn't otherwise have coverage". Whether a filer eligible in all twelve months can use the rule's coverage treatment for the line 6 spouse rules (Step 1's "months you were treated as having family coverage") and line 7. Chosen reading: The first (f8889.use_last_month, read by f8889.step1_total, f8889.married_family, f8889.self_in_family and line 7).
+- amb.2025.hsa_last_month_change: Form 8889 line 3 instructions, rule 2, "If the last-month rule ... applies, you are considered an eligible individual for the entire year. You are treated as having the same HDHP coverage for the entire year as you had on the first day of the last month", and rule 4, "If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 ... the greater of" the Line 3 Limitation Chart and Worksheet or the maximum for the December 1 coverage. Chosen reading: The greater of the chart and the December 1 maximum when the coverage type changed among the eligible months; the December 1 maximum otherwise (f8889.line3_last_month).
+- amb.2025.hsa_step4_other_limits: Form 8889 instructions p. 7, Line 6, Step 4, "Determine any other contribution limits that apply for the tax year and add that amount to the result in Step 3", for spouses with separate HSAs and family coverage, when line 3 is raised by rule 4 (p. 4, the greater of the Line 3 Limitation Chart and the December 1 maximum) above the chart total. Chosen reading: The first (f8889.step4_total, f8889.step4).
+- amb.2025.hsa_split_spouse_eligible: Form 8889 instructions p. 7, Line 6, Step 1, "Refigure the contribution limit ... only for the months you were treated as having family coverage", for spouses with separate HSAs when one spouse was not an eligible individual in some of those months (for example, enrolled in Medicare), against Pub. 969 p. 6, Rules for married people, "Caution: The rules for married people apply only if both spouses are eligible individuals." Chosen reading: The second (f8889.step1_shared, f8889.alone, f8889.split). Because the tool records month counts, not the months themselves, the two spouses' months are matched only when the counts are equal, when one spouse was treated as having family coverage all year and the other had no eligible month of self-only coverage, or when one spouse had no eligible month; other patterns are refused (f8889.family_months_bad).
+- amb.2025.hsa_line7_months: The Additional Contribution Amount Worksheet for Form 8889 line 7 says "$1,000 × number of months eligible", for a married filer age 55 or older when "You or your spouse had family coverage under an HDHP and were, or were considered to be, an eligible individual on the first day of the month" and "You were not enrolled in Medicare for the month". It does not say whether a month of self-only coverage, in a year with family coverage in other months, counts. Chosen reading: Count every month treated as eligible (f8889.elig_months, all twelve under the last-month rule).
+- amb.2025.hsa_partial_exception: Form 8889 instructions, Lines 17a and 17b: "If any of the exceptions apply to any of the distributions included on line 16, check the box on line 17a. Enter on line 17b only 20% (0.20) of any amount included on line 16 that does not meet any of the exceptions." When only part of line 16 is excepted (for example, the account beneficiary turned 65 during the year), the part subject to the tax depends on when each distribution was made. Chosen reading: The first (f8889.line17a, f8889.subject_part).
+- amb.2025.multiplication_subcent: Percentage calculations can produce fractional cents when exact-cents mode is used. The form instructions do not specify subcent handling. Chosen reading: Round the product half-up to the nearest cent at the multiplication.
+
 # Output
 
 Return ONLY a YAML document of the form
@@ -749,6 +761,39 @@ An incorrect or missing SSN can increase your tax, reduce your refund, or delay 
 Check that both the name and SSN on your Forms 1040 or 1040-SR, W-2, and 1099 agree with your social security card. If they don’t, certain deductions and credits on Form 1040 or 1040-SR may be reduced or disallowed and you may not receive credit for your social security earnings. If your Form W-2 shows an incorrect SSN or name, notify your employer or the form-issuing agent as soon as possible to make sure your earnings are credited to your social security record. If the name or SSN on your social security card is incorrect, call the SSA.
 Once you are issued an SSN, use it to file your tax return. Use your SSN to file your tax return even if your SSN does not authorize employment or if you have been issued an SSN that authorizes employment and you lose your employ-
 12
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
 Need more information or forms? Visit IRS.gov.
 
 

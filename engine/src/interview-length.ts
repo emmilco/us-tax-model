@@ -15,7 +15,7 @@
 //              interview/<year>/gate_frequencies.yaml (the share answering yes, by input template; DEFAULT_SHARE
 //              where the file has none), ties in bank order. It probes; it never answers for the filer
 //
-// Returns: the Stage 5 whole returns and the generated returns (sampleReturns, as interview-rules) on the full
+// Returns: the Stage 5 whole returns and the generated returns (sampleReturns with keyed draws, as interview-rules) on the full
 // profile, and the minimal returns of interview-rules (every existence gate closed, then each opened alone). A refused return is counted under static only. An answer is "closed" when it is
 // false, zero or an empty roster.
 //
@@ -234,7 +234,7 @@ export function casesOf(ctx: Ctx): Case[] {
   const out: Case[] = [];
   const fromInputs = (inputs: Inputs): Answers => (k) => (k in inputs ? { value: inputs[k] } : undefined);
   for (const c of fixtureCases("full", data)) out.push({ group: "Stage 5 whole returns", profile: "full", id: c.id, answers: fromInputs(c.inputs) });
-  sampleReturns(data, GENERATED, SEED).forEach((inputs, i) => out.push({ group: "generated returns", profile: "full", id: `generated.${i}`, answers: fromInputs(inputs) }));
+  sampleReturns(data, GENERATED, SEED, "keyed").forEach((inputs, i) => out.push({ group: "generated returns", profile: "full", id: `generated.${i}`, answers: fromInputs(inputs) }));
   out.push({ group: "minimal returns", profile: "full", id: "every gate closed", answers: minimalAnswers(data, configs["full"]!, "full", null), open: null });
   for (const g of [...existenceGates(data).keys()].sort()) {
     const meta = inputMeta(data, g);

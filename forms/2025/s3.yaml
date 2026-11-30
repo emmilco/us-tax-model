@@ -410,6 +410,7 @@ form:
     - id: s3.disability_retired
       printed: (helper)
       type: Bool
+      gated_by: s3.disability_if_under65
       label: Did you (or, on a joint return, your spouse), if under age 65 at the end of 2025, retire on permanent and total disability?
       expr:
         op: input

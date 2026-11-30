@@ -413,8 +413,15 @@
 ## (gate) — `ira.se_capital_gate`
 
 - **Authored helper label:** Traditional IRA contributions with Schedule C income not from personal services (screen)
-- **Encoded (Bool):** helper "Anyone on the return made traditional IRA contributions for 2025" = true and s1 helper "The return has a Schedule C" = true and helper "Is any Schedule C income on this return from a business in which your (or your spouse's) personal services are not a material income-producing factor (for example, income mainly from investments or from property)?" = true
-- Expr: `{"all":[{"eq":["ira.any_trad",{"const":true}],"op":"test"},{"eq":["s1.has_sc",{"const":true}],"op":"test"},{"eq":["ira.se_capital",{"const":true}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "Anyone on the return made traditional IRA contributions for 2025" = true → helper "Schedule C income not from personal services (asked only when the return has Schedule C income; otherwise no)"] [helper "Anyone on the return made traditional IRA contributions for 2025" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["ira.any_trad",{"const":true}],"op":"test"},"then":"ira.se_capital_if_sc"},{"guard":{"eq":["ira.any_trad",{"const":false}],"op":"test"},"then":"ira.no"}],"op":"choose"}`
+- Cite: [p590a] pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor" (2025; sha256 ca0e4287)
+
+## (helper) — `ira.se_capital_if_sc`
+
+- **Authored helper label:** Schedule C income not from personal services (asked only when the return has Schedule C income; otherwise no)
+- **Encoded (Bool):** Choose — [s1 helper "The return has a Schedule C" = true → helper "Is any Schedule C income on this return from a business in which your (or your spouse's) personal services are not a material income-producing factor (for example, income mainly from investments or from property)?"] [s1 helper "The return has a Schedule C" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["s1.has_sc",{"const":true}],"op":"test"},"then":"ira.se_capital"},{"guard":{"eq":["s1.has_sc",{"const":false}],"op":"test"},"then":"ira.no"}],"op":"choose"}`
 - Cite: [p590a] pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor" (2025; sha256 ca0e4287)
 
 ## (gate) — `ira.special_gate`

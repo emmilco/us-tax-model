@@ -37,7 +37,7 @@ changes:
       own, i8863 Tip) and tests the dependent student''s own valid SSN (dependent.work_ssn_known). The American opportunity
       credit''s fifth requirement now says one spouse suffices, which settles amb.2025.edu_filer_tin; its register entry is
       to be retired with the register operations (plan D4, lane R3). Both sides are changed in step: reviews/2026/twins.json
-      must drop the differences of the removed lines (person.edu_student_itin, the edu_llc_tin_refused pair, edu_line31''s
+      must drop the differences of the removed lines (person.edu_student_itin, the edu_llc_tin_refused pair and the edu_tin_missing pair, edu_line31''s
       first refusal, dependent.edu_tin_issued) and restate the label differences with these values.'
     operations:
     - set:
@@ -266,6 +266,8 @@ changes:
               as having paid) qualified education expenses in 2026."
     - remove_line:
         line: dependent.edu_llc_tin_refused
+    - remove_line:
+        line: dependent.edu_tin_missing
     - remove_line:
         line: dependent.edu_tin_issued
     - remove_question:

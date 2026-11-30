@@ -1599,6 +1599,7 @@ form:
     printed: (helper)
     label: Line 4 of last year's Simplified Method Worksheet
     type: NonNegDollars
+    gated_by: retirement.last_line4_if_used
     expr:
       op: input
       source: The amount on line 4 of last year's Simplified Method Worksheet for this annuity (yours, or the retiree's
@@ -2197,13 +2198,35 @@ form:
           eq:
           - retirement.used_last_year
           - const: true
-        then: retirement.last_line4
+        then: retirement.last_line4_if_used
       - guard:
           op: test
           eq:
           - retirement.used_last_year
           - const: false
         then: retirement.smw4_new
+    cite:
+      doc: i1040gi
+      locator: p. 29, Simplified Method Worksheet, line 4, and the note under line 2
+  - id: retirement.last_line4_if_used
+    printed: (gate)
+    type: NonNegDollars
+    label: Line 4 of last year's Simplified Method Worksheet (asked only if you completed this worksheet last year; otherwise zero)
+    expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.used_last_year
+          - const: true
+        then: retirement.last_line4
+      - guard:
+          op: test
+          eq:
+          - retirement.used_last_year
+          - const: false
+        then: retirement.zero
     cite:
       doc: i1040gi
       locator: p. 29, Simplified Method Worksheet, line 4, and the note under line 2
@@ -3158,20 +3181,56 @@ form:
     label: An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.early
+          - const: true
+        then: retirement.exception_if_early
+      - guard:
+          op: test
+          eq:
+          - retirement.early
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        exception number (01–23). If more than one exception applies, enter 99."
+  - id: retirement.exception_if_early
+    printed: (helper)
+    label: 'For an early distribution: an exception applies, other than exception 12 on the whole distribution'
+    type: Bool
+    expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.miscoded
+          - const: false
+        then: retirement.exception_named
+      - guard:
+          op: test
+          eq:
+          - retirement.miscoded
+          - const: true
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        exception number (01–23). If more than one exception applies, enter 99."
+  - id: retirement.exception_named
+    printed: (helper)
+    label: An exception is named for this distribution (asked only for an early distribution not received wholly at age 59½ or older)
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.early
-        - const: true
-      - op: test
-        eq:
-        - retirement.miscoded
-        - const: false
-      - op: test
-        ne:
-        - retirement.exception
-        - const: none
+      ne:
+      - retirement.exception
+      - const: none
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
@@ -3205,74 +3264,94 @@ form:
     label: An exception that does not apply to this kind of account
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.wrong_kind_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation
+        from service", "Distributions from a section 457 plan", "Distributions from a plan maintained by an employer if",
+        "Distributions from annuity contracts", "phased retirement annuity payments made to federal employees", "Permissible
+        withdrawals under section 414(w)"; p590b p. 24, Exceptions, "There are several exceptions to the age" (the
+        IRA exceptions listed there include none of 13 to 18)
+  - id: retirement.wrong_kind_named
+    printed: (helper)
+    label: The exception named does not apply to this kind of account (an IRA, or a plan that is not an IRA)
+    type: Bool
+    expr:
       op: test
-      all:
+      any:
       - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        any:
+        all:
         - op: test
-          all:
+          eq:
+          - retirement.is_ira
+          - const: true
+        - op: test
+          any:
           - op: test
             eq:
-            - retirement.is_ira
-            - const: true
-          - op: test
-            any:
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e01
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e06
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e13
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e14
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e15
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e16
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e17
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e18
-        - op: test
-          all:
+            - retirement.exception
+            - const: e01
           - op: test
             eq:
-            - retirement.is_ira
-            - const: false
+            - retirement.exception
+            - const: e06
           - op: test
-            any:
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e07
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e08
-            - op: test
-              eq:
-              - retirement.exception
-              - const: e09
+            eq:
+            - retirement.exception
+            - const: e13
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e14
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e15
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e16
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e17
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e18
+      - op: test
+        all:
+        - op: test
+          eq:
+          - retirement.is_ira
+          - const: false
+        - op: test
+          any:
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e07
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e08
+          - op: test
+            eq:
+            - retirement.exception
+            - const: e09
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation
@@ -3376,16 +3455,33 @@ form:
     label: Exception 05
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.is_e05_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses
+        during the year minus 7.5% of your adjusted gross income (AGI) for the year."
+  - id: retirement.is_e05_named
+    printed: (helper)
+    label: 'The exception named is 05 (read only when an exception applies)'
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        eq:
-        - retirement.exception
-        - const: e05
+      eq:
+      - retirement.exception
+      - const: e05
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses
@@ -3418,16 +3514,32 @@ form:
     label: Exception 09
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.is_e09_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "IRA distributions made for the purchase of a first home, up to $10,000."
+  - id: retirement.is_e09_named
+    printed: (helper)
+    label: 'The exception named is 09 (read only when an exception applies)'
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        eq:
-        - retirement.exception
-        - const: e09
+      eq:
+      - retirement.exception
+      - const: e09
     cite:
       doc: i5329
       locator: p. 5, Line 2, "IRA distributions made for the purchase of a first home, up to $10,000."
@@ -3458,16 +3570,33 @@ form:
     label: Exception 19
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.is_e19_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution
+        of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted."
+  - id: retirement.is_e19_named
+    printed: (helper)
+    label: 'The exception named is 19 (read only when an exception applies)'
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        eq:
-        - retirement.exception
-        - const: e19
+      eq:
+      - retirement.exception
+      - const: e19
     cite:
       doc: i5329
       locator: p. 5, Line 2, "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution
@@ -3500,16 +3629,32 @@ form:
     label: Exception 22
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.is_e22_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "Qualified distributions to victims of domestic abuse."
+  - id: retirement.is_e22_named
+    printed: (helper)
+    label: 'The exception named is 22 (read only when an exception applies)'
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        eq:
-        - retirement.exception
-        - const: e22
+      eq:
+      - retirement.exception
+      - const: e22
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Qualified distributions to victims of domestic abuse."
@@ -3540,16 +3685,33 @@ form:
     label: Exception 23
     type: Bool
     expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: true
+        then: retirement.is_e23_named
+      - guard:
+          op: test
+          eq:
+          - retirement.has_exception
+          - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: p. 5, Line 2, "meeting the unforeseeable or immediate financial needs relating to necessary personal or family
+        emergency expenses"
+  - id: retirement.is_e23_named
+    printed: (helper)
+    label: 'The exception named is 23 (read only when an exception applies)'
+    type: Bool
+    expr:
       op: test
-      all:
-      - op: test
-        eq:
-        - retirement.has_exception
-        - const: true
-      - op: test
-        eq:
-        - retirement.exception
-        - const: e23
+      eq:
+      - retirement.exception
+      - const: e23
     cite:
       doc: i5329
       locator: p. 5, Line 2, "meeting the unforeseeable or immediate financial needs relating to necessary personal or family

@@ -440,7 +440,7 @@ export async function interviewOrder(args: string[] = []): Promise<number> {
   } else {
     const fromInputs = (inputs: Inputs): Answers => (k) => (k in inputs ? { value: inputs[k] } : undefined);
     cases = fixtureCases("full", data).map((c) => ({ group: "whole-return fixtures", id: c.id, answers: fromInputs(c.inputs) }));
-    sampleReturns(data, Number(arg("--generated") ?? 12), SEED).forEach((inputs, i) => cases.push({ group: "generated returns", id: `generated.${i}`, answers: fromInputs(inputs) }));
+    sampleReturns(data, Number(arg("--generated") ?? 12), SEED, "keyed").forEach((inputs, i) => cases.push({ group: "generated returns", id: `generated.${i}`, answers: fromInputs(inputs) }));
     cases.push({ group: "minimal returns", id: "every gate closed", answers: minimalAnswers(data, config, "full", null) });
     for (const g of [...existenceGates(data).keys()].sort()) {
       const meta = inputMeta(data, g);

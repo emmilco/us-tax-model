@@ -139,11 +139,11 @@
    "printed": "qbi.eligible",
    "project_expr_sha256": "cf6ef81da51e57f972ea5d89200516dbcd25bb1a79d076b1b226901d074f92a6",
    "second_expr_sha256": "8e43bd4b72d2ddc02364a776e8d0809aab64b5047b195f8fb5b1ceb43db3ae28",
-   "ruling": "Ruling: representation; f1099div p. 5, Box 5, \"Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A\". As ruled on 2026-11-14, 2026-11-15 and 2026-11-22: the project copies qbi.dividends_if_ordinary, asked only when box 1a is above zero, while the reply copies qbi.dividends directly; box 5 is a portion of box 1a, so the two agree wherever the interview asks the amount. The review was occasioned by the new refusal entry on this line (qbi.unreported_loss_if_business, BUG-1061, i8995a p. 6), which the reply's expression does not carry and the refusal comparison covers; the value expression is unchanged.",
-   "context": "bfa3c2401c4eef6cf207a76826fc8f308a32d064906352ae68b1c1c95bbfbdd1",
-   "date": "2026-11-23",
-   "run": "486347e4bba12aa632ba4d714ae2bb8176240aa2c0a913a5ef4418bccb58f0a3",
-   "subject_key": "d5527e57850132257ff13e39ada283db3c73e7fc90cd8a4b42ff7d0fca177947",
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-23 (\"representation; f1099div p. 5, Box 5, \"Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A\". As ruled on 2026-11-14, 2026-11-15 and 2026-11-22: the project copies qbi.dividends_if_ordinary, asked only when box 1a is above zero, while the reply copies qbi.dividends directly; box 5 is a portion of box 1a, so the two agree wherever the interview asks the amount. The review was occasioned by the new refusal entry on this line (qbi.unreported_loss_if_business, BUG-1061, i8995a p. 6), which the reply's expression does not carry and the refusal comparison covers; the value expression is unchanged.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2961 of 3511 agree; {\"candidate-unknown\": 361, \"project-refuses\": 23, \"project-unknown\": 166}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "context": "c23d8538b10d78be97ace18080020375d307750e7446e2a1f3f757664168d94c",
+   "date": "2026-11-30",
+   "run": "c5c21108c73b6dfa1edf7ed3cb6a310c5ad21d967ae4ba1b7923a82f4ad5e813",
+   "subject_key": "43a3d462241d9357bb32eeccb41b27e329ba4da14c539ad34340f85f61eaaa62",
    "triage": {
     "verdict": "differs",
     "kinds": [

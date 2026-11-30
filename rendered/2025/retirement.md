@@ -832,9 +832,16 @@
 ## (SMW 4) — `retirement.smw4`
 
 - **Authored helper label:** Divide line 2 by the number on line 3 (or, if you completed this worksheet last year, line 4 of last year's worksheet)
-- **Encoded (NonNegDollars):** Choose — [helper "Did you complete this worksheet for this annuity last year?" = true → helper "Line 4 of last year's Simplified Method Worksheet"] [helper "Did you complete this worksheet for this annuity last year?" = false → helper "Line 2 divided by the number on line 3 (Table 2 for a joint and survivor annuity starting after 1997, Table 1 otherwise)"]
+- **Encoded (NonNegDollars):** Choose — [helper "Did you complete this worksheet for this annuity last year?" = true → helper "Line 4 of last year's Simplified Method Worksheet (asked only if you completed this worksheet last year; otherwise zero)"] [helper "Did you complete this worksheet for this annuity last year?" = false → helper "Line 2 divided by the number on line 3 (Table 2 for a joint and survivor annuity starting after 1997, Table 1 otherwise)"]
 - **Shown on the values sheet only when:** The Simplified Method Worksheet is completed (a pension or annuity, not an IRA, with some cost left to recover) (`retirement.smw_shown`)
-- Expr: `{"alternatives":[{"guard":{"eq":["retirement.used_last_year",{"const":true}],"op":"test"},"then":"retirement.last_line4"},{"guard":{"eq":["retirement.used_last_year",{"const":false}],"op":"test"},"then":"retirement.smw4_new"}],"op":"choose"}`
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.used_last_year",{"const":true}],"op":"test"},"then":"retirement.last_line4_if_used"},{"guard":{"eq":["retirement.used_last_year",{"const":false}],"op":"test"},"then":"retirement.smw4_new"}],"op":"choose"}`
+- Cite: [i1040gi] p. 29, Simplified Method Worksheet, line 4, and the note under line 2 (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (gate) — `retirement.last_line4_if_used`
+
+- **Authored helper label:** Line 4 of last year's Simplified Method Worksheet (asked only if you completed this worksheet last year; otherwise zero)
+- **Encoded (NonNegDollars):** Choose — [helper "Did you complete this worksheet for this annuity last year?" = true → helper "Line 4 of last year's Simplified Method Worksheet"] [helper "Did you complete this worksheet for this annuity last year?" = false → helper "No amount"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.used_last_year",{"const":true}],"op":"test"},"then":"retirement.last_line4"},{"guard":{"eq":["retirement.used_last_year",{"const":false}],"op":"test"},"then":"retirement.zero"}],"op":"choose"}`
 - Cite: [i1040gi] p. 29, Simplified Method Worksheet, line 4, and the note under line 2 (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (SMW 5) — `retirement.smw5`
@@ -1209,8 +1216,22 @@
 ## (helper) — `retirement.has_exception`
 
 - **Authored helper label:** An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)
-- **Encoded (Bool):** helper "An early distribution with no known exception (code 1, or code S from a SIMPLE IRA in the first 2 years)" = true and helper "Exception 12: an early distribution (code 1 or S) received wholly at age 59½ or older, so all of it goes on Form 5329 line 2" = false and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" ≠ 'none'
-- Expr: `{"all":[{"eq":["retirement.early",{"const":true}],"op":"test"},{"eq":["retirement.miscoded",{"const":false}],"op":"test"},{"ne":["retirement.exception",{"const":"none"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An early distribution with no known exception (code 1, or code S from a SIMPLE IRA in the first 2 years)" = true → helper "For an early distribution: an exception applies, other than exception 12 on the whole distribution"] [helper "An early distribution with no known exception (code 1, or code S from a SIMPLE IRA in the first 2 years)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.early",{"const":true}],"op":"test"},"then":"retirement.exception_if_early"},{"guard":{"eq":["retirement.early",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.exception_if_early`
+
+- **Authored helper label:** For an early distribution: an exception applies, other than exception 12 on the whole distribution
+- **Encoded (Bool):** Choose — [helper "Exception 12: an early distribution (code 1 or S) received wholly at age 59½ or older, so all of it goes on Form 5329 line 2" = false → helper "An exception is named for this distribution (asked only for an early distribution not received wholly at age 59½ or older)"] [helper "Exception 12: an early distribution (code 1 or S) received wholly at age 59½ or older, so all of it goes on Form 5329 line 2" = true → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.miscoded",{"const":false}],"op":"test"},"then":"retirement.exception_named"},{"guard":{"eq":["retirement.miscoded",{"const":true}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.exception_named`
+
+- **Authored helper label:** An exception is named for this distribution (asked only for an early distribution not received wholly at age 59½ or older)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" ≠ 'none'
+- Expr: `{"ne":["retirement.exception",{"const":"none"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99." (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.exc_amount`
@@ -1231,8 +1252,15 @@
 ## (gate) — `retirement.wrong_kind`
 
 - **Authored helper label:** An exception that does not apply to this kind of account
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and (helper "IRA distribution (lines 4a and 4b)" = true and (helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e01' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e06' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e13' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e14' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e15' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e16' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e17' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e18') or helper "IRA distribution (lines 4a and 4b)" = false and (helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e07' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e08' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e09'))
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"any":[{"all":[{"eq":["retirement.is_ira",{"const":true}],"op":"test"},{"any":[{"eq":["retirement.exception",{"const":"e01"}],"op":"test"},{"eq":["retirement.exception",{"const":"e06"}],"op":"test"},{"eq":["retirement.exception",{"const":"e13"}],"op":"test"},{"eq":["retirement.exception",{"const":"e14"}],"op":"test"},{"eq":["retirement.exception",{"const":"e15"}],"op":"test"},{"eq":["retirement.exception",{"const":"e16"}],"op":"test"},{"eq":["retirement.exception",{"const":"e17"}],"op":"test"},{"eq":["retirement.exception",{"const":"e18"}],"op":"test"}],"op":"test"}],"op":"test"},{"all":[{"eq":["retirement.is_ira",{"const":false}],"op":"test"},{"any":[{"eq":["retirement.exception",{"const":"e07"}],"op":"test"},{"eq":["retirement.exception",{"const":"e08"}],"op":"test"},{"eq":["retirement.exception",{"const":"e09"}],"op":"test"}],"op":"test"}],"op":"test"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named does not apply to this kind of account (an IRA, or a plan that is not an IRA)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.wrong_kind_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service", "Distributions from a section 457 plan", "Distributions from a plan maintained by an employer if", "Distributions from annuity contracts", "phased retirement annuity payments made to federal employees", "Permissible withdrawals under section 414(w)"; p590b p. 24, Exceptions, "There are several exceptions to the age" (the IRA exceptions listed there include none of 13 to 18) (2025; sha256 aec3d325)
+
+## (helper) — `retirement.wrong_kind_named`
+
+- **Authored helper label:** The exception named does not apply to this kind of account (an IRA, or a plan that is not an IRA)
+- **Encoded (Bool):** (helper "IRA distribution (lines 4a and 4b)" = true and (helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e01' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e06' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e13' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e14' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e15' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e16' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e17' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e18') or helper "IRA distribution (lines 4a and 4b)" = false and (helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e07' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e08' or helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e09'))
+- Expr: `{"any":[{"all":[{"eq":["retirement.is_ira",{"const":true}],"op":"test"},{"any":[{"eq":["retirement.exception",{"const":"e01"}],"op":"test"},{"eq":["retirement.exception",{"const":"e06"}],"op":"test"},{"eq":["retirement.exception",{"const":"e13"}],"op":"test"},{"eq":["retirement.exception",{"const":"e14"}],"op":"test"},{"eq":["retirement.exception",{"const":"e15"}],"op":"test"},{"eq":["retirement.exception",{"const":"e16"}],"op":"test"},{"eq":["retirement.exception",{"const":"e17"}],"op":"test"},{"eq":["retirement.exception",{"const":"e18"}],"op":"test"}],"op":"test"}],"op":"test"},{"all":[{"eq":["retirement.is_ira",{"const":false}],"op":"test"},{"any":[{"eq":["retirement.exception",{"const":"e07"}],"op":"test"},{"eq":["retirement.exception",{"const":"e08"}],"op":"test"},{"eq":["retirement.exception",{"const":"e09"}],"op":"test"}],"op":"test"}],"op":"test"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service", "Distributions from a section 457 plan", "Distributions from a plan maintained by an employer if", "Distributions from annuity contracts", "phased retirement annuity payments made to federal employees", "Permissible withdrawals under section 414(w)"; p590b p. 24, Exceptions, "There are several exceptions to the age" (the IRA exceptions listed there include none of 13 to 18) (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l1`
@@ -1267,8 +1295,15 @@
 ## (helper) — `retirement.is_e05`
 
 - **Authored helper label:** Exception 05
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e05'
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"eq":["retirement.exception",{"const":"e05"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named is 05 (read only when an exception applies)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.is_e05_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses during the year minus 7.5% of your adjusted gross income (AGI) for the year." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.is_e05_named`
+
+- **Authored helper label:** The exception named is 05 (read only when an exception applies)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e05'
+- Expr: `{"eq":["retirement.exception",{"const":"e05"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "Qualified retirement plan distributions up to the amount you paid for unreimbursed medical expenses during the year minus 7.5% of your adjusted gross income (AGI) for the year." (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l2_e05`
@@ -1281,8 +1316,15 @@
 ## (helper) — `retirement.is_e09`
 
 - **Authored helper label:** Exception 09
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e09'
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"eq":["retirement.exception",{"const":"e09"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named is 09 (read only when an exception applies)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.is_e09_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "IRA distributions made for the purchase of a first home, up to $10,000." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.is_e09_named`
+
+- **Authored helper label:** The exception named is 09 (read only when an exception applies)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e09'
+- Expr: `{"eq":["retirement.exception",{"const":"e09"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "IRA distributions made for the purchase of a first home, up to $10,000." (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l2_e09`
@@ -1295,8 +1337,15 @@
 ## (helper) — `retirement.is_e19`
 
 - **Authored helper label:** Exception 19
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e19'
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"eq":["retirement.exception",{"const":"e19"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named is 19 (read only when an exception applies)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.is_e19_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.is_e19_named`
+
+- **Authored helper label:** The exception named is 19 (read only when an exception applies)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e19'
+- Expr: `{"eq":["retirement.exception",{"const":"e19"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted." (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l2_e19`
@@ -1309,8 +1358,15 @@
 ## (helper) — `retirement.is_e22`
 
 - **Authored helper label:** Exception 22
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e22'
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"eq":["retirement.exception",{"const":"e22"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named is 22 (read only when an exception applies)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.is_e22_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "Qualified distributions to victims of domestic abuse." (2025; sha256 aec3d325)
+
+## (helper) — `retirement.is_e22_named`
+
+- **Authored helper label:** The exception named is 22 (read only when an exception applies)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e22'
+- Expr: `{"eq":["retirement.exception",{"const":"e22"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "Qualified distributions to victims of domestic abuse." (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l2_e22`
@@ -1323,8 +1379,15 @@
 ## (helper) — `retirement.is_e23`
 
 - **Authored helper label:** Exception 23
-- **Encoded (Bool):** helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true and helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e23'
-- Expr: `{"all":[{"eq":["retirement.has_exception",{"const":true}],"op":"test"},{"eq":["retirement.exception",{"const":"e23"}],"op":"test"}],"op":"test"}`
+- **Encoded (Bool):** Choose — [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = true → helper "The exception named is 23 (read only when an exception applies)"] [helper "An exception applies, other than exception 12 on the whole distribution (an early code received wholly at age 59½ or older)" = false → helper "Year parameter s3.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["retirement.has_exception",{"const":true}],"op":"test"},"then":"retirement.is_e23_named"},{"guard":{"eq":["retirement.has_exception",{"const":false}],"op":"test"},"then":"retirement.no"}],"op":"choose"}`
+- Cite: [i5329] p. 5, Line 2, "meeting the unforeseeable or immediate financial needs relating to necessary personal or family emergency expenses" (2025; sha256 aec3d325)
+
+## (helper) — `retirement.is_e23_named`
+
+- **Authored helper label:** The exception named is 23 (read only when an exception applies)
+- **Encoded (Bool):** helper "Exception to the additional tax that applies to this distribution (i5329 p. 5 table), or none" = 'e23'
+- Expr: `{"eq":["retirement.exception",{"const":"e23"}],"op":"test"}`
 - Cite: [i5329] p. 5, Line 2, "meeting the unforeseeable or immediate financial needs relating to necessary personal or family emergency expenses" (2025; sha256 aec3d325)
 
 ## (helper) — `retirement.l2_e23`

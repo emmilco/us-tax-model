@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "7",
   "agree / disagree / missing": "3 / 4 / 0",
-  "line-scoped reviews": "4 (latest 2026-11-23); see Line-scoped reviews"
+  "line-scoped reviews": "5 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -17,10 +17,10 @@
   },
   {
    "key": "qbi.eligible",
-   "record": "a0ccf34664be4e77ccd69add40ad453c08310a6fba0d6c81b4c5f3b47a093b19",
+   "record": "c5719adde27b21e720d02944b8d3390ec4d94ea075bc45af1dcfb31442751177",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; f1099div p. 5, Box 5, \"Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A\". As ruled on 2026-11-14, 2026-11-15 and 2026-11-22: the project copies qbi.dividends_if_ordinary, asked only when box 1a is above zero, while the reply copies qbi.dividends directly; box 5 is a portion of box 1a, so the two agree wherever the interview asks the amount. The review was occasioned by the new refusal entry on this line (qbi.unreported_loss_if_business, BUG-1061, i8995a p. 6), which the reply's expression does not carry and the refusal comparison covers; the value expression is unchanged.",
-   "subject_key": "e8071951429ff32f348a875ccba07f588de52e6db423c3fe6ad631e6c9180350"
+   "ruling": "Ruling: representation; as ruled on this line on 2026-11-23 (\"representation; f1099div p. 5, Box 5, \"Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A\". As ruled on 2026-11-14, 2026-11-15 and 2026-11-22: the project copies qbi.dividends_if_ordinary, asked only when box 1a is above zero, while the reply copies qbi.dividends directly; box 5 is a portion of box 1a, so the two agree wherever the interview asks the amount. The review was occasioned by the new refusal entry on this line (qbi.unreported_loss_if_business, BUG-1061, i8995a p. 6), which the reply's expression does not carry and the refusal comparison covers; the value expression is unchanged.\"). This round's reply was taken after lane iorder changed only how this line, or lines it reads, reach their answers (gate lines passing the same answer under the same condition, gated_by marks, and conjunctions rewritten as nested choices in the form's order; T-276, T-301), which changes no value on a completed return (federal fixtures 2,833 of 2,833 and New York 407 of 407 unchanged). Triage of this reply: 2961 of 3511 agree; {\"candidate-unknown\": 361, \"project-refuses\": 23, \"project-unknown\": 166}; completed differences sampled: none. The earlier reading stands; project retained.",
+   "subject_key": "7b7ea44e7346d3970fe6a33c1db98dc7d1d7186f40bf916e1cf4a35b5e9a8fe4"
   },
   {
    "key": "qbi.carryforward_if_prior_form",
@@ -74,7 +74,7 @@
  ],
  "subjects": {
   "qbi.zero": "d351e905679017dd4f47fae49b296df613ed439c812435776e137e37960346b9",
-  "qbi.eligible": "195e47dd8941efb50a636d22ac9d686c9f61540ac229d53fe898e8704f8d4b60",
+  "qbi.eligible": "e57bb33d7e37c8dc151b873813a775bffebe5a55bc3005e7441c84ee92c8df7e",
   "qbi.carryforward_if_prior_form": "d207269547c5c636ab0d88aa1a3c50341adddc51820a559e5806ab65df4fc078",
   "qbi.taxable_before": "0542dc890ac475e4b8ec07f378489334e260d0b5da7e7cbc7120027b22a2991f",
   "qbi.net_capital_gain": "7a116174b72815c5db82b7c6151c282b32fc369ff97504259084e21f7e00f4e4",

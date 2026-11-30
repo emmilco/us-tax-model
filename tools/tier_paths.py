@@ -109,7 +109,6 @@ READERS = {
     ("engine/src/fixtures.ts", "BUG_INVENTORY.md"): ("none", "text of a fixture note"),
     ("tools/transcription/compare_families.py", "BUG_INVENTORY.md"): ("none", "text of the report it writes"),
     ("tools/coverage/tree.json", "docs/*"): ("none", "the description field names the page tree.py writes"),
-    ("tools/interview_rules_baseline.json", "docs/*"): ("none", "the reasons of baselined entries name lane notes in prose; interview-rules reads the baseline, not the notes"),
     ("tools/transcription/prices.json", "docs/*"): ("none", "a vendor URL"),
     ("tools/hooks/test_green.sh", "docs/*"): ("none", "writes the path in a temporary repository"),
     ("tools/hooks/test_green.sh", "BUG_INVENTORY.md"): ("none", "writes the path in a temporary repository"),

@@ -1,0 +1,131 @@
+```yaml
+lines:
+  - id: s3.h_age65_count
+    printed: "(helper)"
+    label: "Number of people on the return age 65 or older at the end of 2025 (Schedule R, Qualified Individual, item 1)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: person
+      field: person.one
+      where: {op: test, eq: [person.age65, {const: true}]}
+  - id: s3.h_elderly_asked
+    printed: "(helper)"
+    label: "Whether the credit for the elderly or the disabled question applies: someone was age 65 or older at the end of 2025, or retired on permanent and total disability while under age 65"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [s3.h_age65_count, {const: 0, type: Count}]}
+        - {op: test, eq: [s3.disability_retired, {const: true}]}
+  - id: s3.elderly_credit_if_asked
+    printed: "(helper)"
+    label: "Line 6d. Enter any credit for the elderly or the disabled. See Schedule R."
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.h_elderly_asked, {const: true}]}
+        - {op: test, eq: [s3.elderly_credit, {const: true}]}
+    note: "Schedule R allows the credit to a qualified individual: age 65 or older at the end of 2025, or under 65 and retired on permanent and total disability. Read as true only when the elderly-credit question is reached under that test and answered yes. Otherwise false."
+  - id: s3.h_prior_amt_credit
+    printed: "(helper)"
+    label: "Line 6b. Credit for prior year minimum tax (Form 8801): a 2024 AMT liability with adjustments or preferences other than exclusion items"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.prior_amt, {const: true}]}
+        - {op: test, eq: [s3.prior_amt_deferral, {const: true}]}
+  - id: s3.h_prior_year_credit
+    printed: "(helper)"
+    label: "A 2024 return with a form that gives a 2025 credit or carryforward on lines 6a to 6k (Forms 3800, 8396, 8801, 8582-CR, 8839, 8859, 8912), or a 2024 AMT deferral-item liability"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.prior_other_forms, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s3.h_prior_amt_credit, {const: true}]}
+            - {op: test, eq: [s3.prior_forms, {const: true}]}
+  - id: s3.h_adoption_final
+    printed: "(helper)"
+    label: "Line 6c. Adoption credit (Form 8839): expenses paid in 2025 with the adoption final in or before 2025, or a child with special needs whose adoption became final in 2025, other than a spouse's child"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption, {const: true}]}
+        - {op: test, eq: [s3.adoption_final, {const: true}]}
+        - {op: test, eq: [s3.adoption_stepchild, {const: false}]}
+  - id: s3.h_adoption_earlier
+    printed: "(helper)"
+    label: "Line 6c. Adoption credit (Form 8839): expenses for an eligible U.S. child paid in 2024 where the adoption wasn't final at the end of 2024"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_earlier, {const: true}]}
+        - {op: test, eq: [s3.adoption_us, {const: true}]}
+  - id: s3.h_adoption_credit
+    printed: "(helper)"
+    label: "Line 6c. Adoption credit may be allowable for 2025 (Form 8839)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.adoption_any, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s3.h_adoption_final, {const: true}]}
+            - {op: test, eq: [s3.h_adoption_earlier, {const: true}]}
+  - id: s3.h_vehicle_credit
+    printed: "(helper)"
+    label: "Lines 6f and 6m. New or previously owned clean vehicle credit (Form 8936), or a credit transferred to a dealer, for a vehicle acquired before October 1, 2025"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [s3.ev_dealer, {const: true}]}
+            - op: test
+              all:
+                - {op: test, eq: [s3.ev_bought, {const: true}]}
+                - {op: test, eq: [s3.ev_credit, {const: true}]}
+    note: "A credit transferred to a dealer is not entered on line 6f, but Form 8936 and Schedule A must still be filed. The tool does not produce those forms, so the transfer is treated as needing Form 8936."
+  - id: s3.h_refueling_credit
+    printed: "(helper)"
+    label: "Line 6j. Alternative fuel vehicle refueling property credit (Form 8911)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [s3.ev, {const: true}]}
+        - {op: test, eq: [s3.ev_equipment, {const: true}]}
+  - id: s3.other_credit
+    printed: "(helper)"
+    label: "Any credit on Schedule 3, lines 6a through 6z (other nonrefundable credits) may apply"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [s3.h_prior_year_credit, {const: true}]}
+        - {op: test, eq: [s3.h_adoption_credit, {const: true}]}
+        - {op: test, eq: [s3.elderly_credit_if_asked, {const: true}]}
+        - {op: test, eq: [s3.h_vehicle_credit, {const: true}]}
+        - {op: test, eq: [s3.mcc, {const: true}]}
+        - {op: test, eq: [s3.h_refueling_credit, {const: true}]}
+        - {op: test, eq: [s3.credit_bond, {const: true}]}
+        - {op: test, eq: [scope.f8978_if_business_before, {const: true}]}
+    note: "Lines 6a–6z are covered as follows. 6b, 6h, 6i and carryforwards on 6a, 6c, 6g and 6k come through the 2024-forms questions. 6c, 6d, 6f/6m, 6g, 6j and 6k come through their own questions. 6l (Form 8978) comes through the catalog's scope.f8978 gate. A current-year general business credit (6a) is asked per Schedule C and per rental (sc.business_credit, rental.business_credit). No return-level aggregate of those fields is supplied, so they are not read here; they are left to those forms' own refusals. The tool computes none of these credits."
+  - id: s3.line7
+    printed: "7"
+    label: "Total other nonrefundable credits. Add lines 6a through 6z"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+    refuses: [s3.other_credit, s3.credit_bond]
+    note: "The tool computes none of the credits on lines 6a–6z. So line 7 is encoded only for the case where none applies, giving the sum of empty lines, zero. The catalog supplies no Schedule 3 zero parameter, so the zero-valued NonNegDollars parameter ss.zero is used. Any situation in which a line 6 credit may apply refuses here."
+```

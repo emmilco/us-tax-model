@@ -4,7 +4,7 @@
  "family": "claude",
  "base": "6567afaee18d96fd41ee69f38a7a48bff4f4e116bb7e30bc2bcf736071a80a2b",
  "head_rows": {
-  "line-scoped reviews": "1 (latest 2026-11-10); see Line-scoped reviews"
+  "line-scoped reviews": "1 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -22,16 +22,16 @@
   },
   {
    "key": "(SMW 4)",
-   "record": "6567afaee18d96fd41ee69f38a7a48bff4f4e116bb7e30bc2bcf736071a80a2b",
+   "record": "fcda1ab1143a2c8de247ceaf7ca56f3d3a3306ab070aed03fe1bdb6aaa6dabcd",
    "status": "MISMATCH",
-   "ruling": "Ruling: scope; i1040gi p. 29, Simplified Method Worksheet, Table 1 for Line 3, which has \"before November 19, 1996\" (300, 260, 240, 170, 120) and \"after November 18, 1996\" (360, 310, 260, 210, 160) columns. retirement.special still refuses \"a pension or annuity in which you have after-tax cost whose annuity starting date was before November 19, 1996\", and retirement.annuity requires a starting date after November 18, 1996, so only the after-November-18-1996 column is reached. Re-checked against the current forms/2025/retirement.yaml this round: BUG-0393 added the qualified disaster recovery distribution (Form 8915-F) to retirement.special and reworded retirement.rollover and retirement.exception; retirement.special still names \"a death benefit exclusion\" and \"a pension or annuity in which you have after-tax cost whose annuity starting date ... was before November 19, 1996\", and the worksheet expressions are unchanged. Same model reading as earlier rounds. Project stands on the English.",
-   "subject_key": "7c0c05301d6d161808d69dfb89eaed1d935b390e53485bba42538c50f72eb6fb"
+   "ruling": "Ruling: scope; i1040gi p. 29, Simplified Method Worksheet, Table 1 for Line 3, \"before November 19, 1996\" (300, 260, 240, 170, 120) and \"after November 18, 1996\" (360, 310, 260, 210, 160). As the earlier rulings on this line: an annuity with after-tax cost that started before November 19, 1996 is refused (the question of retirement.yaml, 'Did the regular payments from this pension or annuity start before November 19, 1996?', asked with after-tax cost), so only the after-November-18-1996 column is reached; the restatement, which does not show refusals on other lines, cannot see that. This round's change gave retirement.last_line4 a gate line (retirement.last_line4_if_used), which changes no value and not the Table 1 column. Project stands.",
+   "subject_key": "be627c900d41acf1673534941fde3d44caefb7bc75e8c7979f739cb3030fb0da"
   },
   {
    "key": "(SMW 5)",
-   "record": "9722f84a3c4c5556e464278026f3d66b36253246014061bd6dce1032c16cf4d8",
+   "record": "fcda1ab1143a2c8de247ceaf7ca56f3d3a3306ab070aed03fe1bdb6aaa6dabcd",
    "status": "MATCH",
-   "subject_key": "543f596807dd03f7dab166d2a42b71b094ec2bb1250b9119f1e358db6b7c7721"
+   "subject_key": "c5dfcd0281c6a3daf45a91c02e95ecb9f43c4952e7d0b839dc5a1d59cf1b91ac"
   },
   {
    "key": "(SMW 6)",
@@ -76,8 +76,8 @@
  "subjects": {
   "(SMW 1)": "ad87260361bfb295a11bb9e2bfc483b0a1fe062286ab2bc8254ee0b919dc3a44",
   "(SMW 2)": "c78a1d6263be1b778d5f1def78a0ced131c2ff5ae07cfa65abd87cd115c011db",
-  "(SMW 4)": "1f109d32140745bf81f3a038ac561f6354aae2fd1988978b8448dad9411f081e",
-  "(SMW 5)": "de6b3565e17e5d1718b690d31b0b2e1990f1e2264f0872e112dcbe1df43f68a5",
+  "(SMW 4)": "e8ecfaf5c13b58862e4b72a9cb1b85f86c91e5fa72f24ce3e88d72ed7a865591",
+  "(SMW 5)": "76db66a38884381962cc5ca541d5afe667ee6c2b7619cad2f6daee32c96094bd",
   "(SMW 6)": "68aba9ecbd1a084a843adad94467c55267f75d5ae74be3750ff9cec72e05faeb",
   "(SMW 7)": "3704eb0af67c1b531972d00771e6a875dfcce5f2a8271ad5f14ddf279a678d86",
   "(SMW 8)": "253f26399e33f6afc971a9544c2bf14bf4ba5b5e563ed05a7243512587b5d1e4",
