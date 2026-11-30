@@ -529,6 +529,19 @@
     }
    ],
    "bugs": []
+  },
+  "unruled:ny_it201.ask.foreign_no_w2#1": {
+   "reason": "No defect: the territory point is the registered reading amb.ny.2025.foreign_no_w2, which counts work in a U.S. territory as outside the United States so that a needed W-2 record is refused rather than omitted.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted (over-refusal)",
+     "evidence": "ny_it2 p. 2 requires a W-2 record for \"foreign earned income\" without defining it. amb.ny.2025.foreign_no_w2 (decided under the owner's delegation of 2026-11-24) takes territory work in; a Yes refuses only lines 72 and 73 (ny_it201.gate.foreign_no_w2) and changes no amount. The previous wording's sample (UNCLEAR, the same point) led to the help sentence."
+    }
+   ],
+   "bugs": [],
+   "subject_sha": "2f2670077d338ccb63a3e649ac7a043a4cae6e77d89ca5d6a634ef44f5c80e8e"
   }
  },
  "baseline": {}

@@ -14,13 +14,13 @@ Measured, below 0.5% of returns, and not in the table:
 - Foreign earned income exclusion (Form 2555): 0.3%
 - Alternative minimum tax: 0.1%
 
-Not named in the table: 337 of the 354 situations the tool refuses. Most are rare, and most are not measured; the coverage estimate has an IRS count for only a handful of situations, so the table's choice of unmeasured ones is a judgment.
+Not named in the table: 338 of the 355 situations the tool refuses. Most are rare, and most are not measured; the coverage estimate has an IRS count for only a handful of situations, so the table's choice of unmeasured ones is a judgment.
 
 The estimate puts coverage at 85.9% of returns (`reports/2025/filer_coverage.json`). It does not count the unmeasured situations, so the true figure is lower.
 
 ## Every refusal
 
-The data holds **407 refusal gates**: 354 tax situations the tool does not prepare, grouped by topic below, and 53 entry checks, refusals that fire when the figures entered contradict each other or an entry cannot stand under the instructions as given. Entry checks are not limits on coverage; they are listed at the end.
+The data holds **408 refusal gates**: 355 tax situations the tool does not prepare, grouped by topic below, and 53 entry checks, refusals that fire when the figures entered contradict each other or an entry cannot stand under the instructions as given. Entry checks are not limits on coverage; they are listed at the end.
 
 - [Filing status, residency, wages, accounts and other taxes](#filing-status-residency-wages-accounts-and-other-taxes) (72)
 - [Household and dependents](#household-and-dependents) (20)
@@ -28,7 +28,7 @@ The data holds **407 refusal gates**: 354 tax situations the tool does not prepa
 - [Sales and capital gains](#sales-and-capital-gains) (6)
 - [Retirement distributions](#retirement-distributions) (7)
 - [Social Security](#social-security) (3)
-- [Self-employment](#self-employment) (31)
+- [Self-employment](#self-employment) (32)
 - [State and local tax refunds](#state-and-local-tax-refunds) (9)
 - [Other income and alimony](#other-income-and-alimony) (52)
 - [IRA contributions](#ira-contributions) (14)
@@ -111,9 +111,9 @@ The data holds **407 refusal gates**: 354 tax situations the tool does not prepa
   - *Stops the return as:* Schedule 1 items outside the tool, among them Schedules E and F, Form 4797 and the net operating loss
   - *Not covered:* Pub. 596, Worksheet 1 (EIC, Step 2, question 4). Schedule E, rental of personal property and passive activity income are outside this tool.
     *Source:* [i1040gi] p. 40, Step 2, question 4, "Yes. Use Worksheet 1 ... in Pub. 596"
-  - *Not covered:* Clergy, church employees and statutory employees (EIC, Step 5, questions 1 and 2; Worksheet B). Clergy, church employee and statutory employee income are outside this tool.
+  - *Not covered:* Schedule 1 items outside this tool, among them clergy, church employees and statutory employees (EIC, Step 5, questions 1 and 2; Worksheet B). An income or adjustment item on the Schedule 1 screens is outside this tool, and so is the earned income of clergy, church employees and statutory employees.
     *Source:* [i1040gi] p. 42, Step 5, questions 1 and 2; p. 43, Clergy and Church employees; p. 47, Worksheet B
-  - *Not covered:* Clergy filing Schedule SE (Form 1040, line 27b). Schedule SE is outside this tool.
+  - *Not covered:* Schedule 1 items outside this tool, among them clergy filing Schedule SE (Form 1040, line 27b). An income or adjustment item on the Schedule 1 screens is outside this tool, and so is Schedule SE for a member of the clergy.
     *Source:* [i1040gi] p. 43, Line 27b, and Clergy
   - *Not covered:* Schedule 1. Schedule 1 income and adjustments other than the ones this tool computes (Schedule C business income, a taxable state or local income tax refund, alimony under an agreement made before 2019, unemployment compensation, the supported line 8 items, educator expenses, the HSA deduction, the deductible part of self-employment tax, self-employed SEP and SIMPLE contributions, the self-employed health insurance deduction, the early withdrawal penalty, the IRA deduction, student loan interest and jury duty pay given to your employer) are outside this tool.
     *Source:* [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31
@@ -670,7 +670,7 @@ The data holds **407 refusal gates**: 354 tax situations the tool does not prepa
 
 - **`sales.special`**: Did you sell collectibles (including an NFT of a collectible), qualified small business stock (section 1202), or depreciable real property?
   - *The data asks or tests:* This sale may be one of the special kinds: the answer to the special-sale question, asked once for all the sales (any sale of those kinds refuses the return, whichever sale it is) (`test`)
-  - *Not covered:* Schedule D special gains worksheets. Sales of collectibles, section 1202 stock or section 1250 property, and sales of an interest in a partnership, S corporation or trust that holds collectibles or section 1250 property, are unsupported.
+  - *Not covered:* Schedule D special gains worksheets. Sales of collectibles, section 1202 stock or section 1250 property, of an interest in a partnership, S corporation or trust that holds collectibles or section 1250 property, and the other special sales asked about (an NFT of a collectible, a loss after an extraordinary dividend, a constructive ownership or conversion transaction, a carried interest held 3 years or less, a qualified opportunity fund investment) are unsupported.
     *Source:* [i1040sd] pp. 11–12, lines 18 and 19
   - *Refused at:* `sales.one`
 - **`sales.bad_code`**: Does a sale need an adjustment code other than W (wash sale) or B (basis correction on a basis-reported sale)?
@@ -797,7 +797,14 @@ The data holds **407 refusal gates**: 354 tax situations the tool does not prepa
   - *The data asks or tests:* Some investment is not at risk (box 32b) (`test`)
   - *Not covered:* Form 6198 (At-Risk Limitations). A loss with amounts not at risk is outside this tool.
     *Source:* [i1040sc] p. 15, Line 32, Some investment is not at risk, "Be sure to attach Form 6198"
-  - *Refused at:* `sc.loss_allowed`
+  - *Not covered:* Form 6198 (At-Risk Limitations). A business with an amount not at risk is outside this tool in a year with a profit too (when the amount at risk falls below zero, losses deducted earlier are recaptured).
+    *Source:* [p925] p. 19, At-Risk Limits, "If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero"
+  - *Refused at:* `sc.loss_allowed`, `sc.profit_allowed`
+- **`sc.at_risk_prior`**: Was Form 6198 (at-risk limits) filed for your business on an earlier return, or a loss from it held back because amounts were not at risk?
+  - *The data asks or tests:* At-risk history (Form 6198 filed for this business, or a loss from it held back as not at risk, on an earlier return) (`input`)
+  - *Not covered:* Form 6198 (at-risk limits, earlier year). A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198.
+    *Source:* [p925] p. 19, At-Risk Limits, "You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year"
+  - *Refused at:* `sc.line1`
 - **`qbi.unreported_loss_if_business`**: Did your businesses lose money overall in a year from 2018 to 2024 whose return had no Form 8995 or 8995-A (an unreported qualified business loss carried forward)?
   - *The data asks or tests:* Whether a qualified business net loss of 2018 to 2024 was never reported on Form 8995 or 8995-A, asked only when the return has a Schedule C (false without one) (`choose`)
   - *Not covered:* Form 8995, line 3, a qualified business loss of 2018 to 2024 never reported on Form 8995 or 8995-A. A business loss of an earlier year that no Form 8995 or 8995-A carried forward is outside this tool.
@@ -2126,7 +2133,7 @@ These refuse a return when entered figures contradict each other, or when an ent
     *Source:* [i1040gi] p. 15, Qualifying Surviving Spouse, "3. This child lived in your home for all of 2025"
   - *Refused at:* `household.qss_fails`
 - **`household.hoh_missed`**
-  - *The data asks or tests:* Single checked, though you were unmarried and Test 2 of head of household is met (Test 1, a parent's separate home, is not checked) (`test`)
+  - *The data asks or tests:* Single checked, though you were unmarried and Test 1 (a parent's separate home) or Test 2 of head of household is met (`test`)
   - *Not covered:* Head of household filing status fits you. You chose single, but your answers meet the head of household tests (you were unmarried, and you paid over half the cost of keeping up a home for a person who qualifies you). Head of household gives a lower tax than single on the same income. Go back and choose head of household. If your spouse died in 2023 or 2024 and you did not remarry, look first at the line about being widowed (qualifying surviving spouse), which may give a lower tax.
     *Source:* [i1040gi] p. 13, Filing Status, "The ones that will usually give you the lowest tax are listed last"; p. 13, Single, "You were widowed before January 1, 2025, and didn’t remarry before the end of 2025. But if you have a child, you may be able to use the qualifying surviving spouse filing status"; p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies"
   - *Refused at:* `household.hoh_fails`

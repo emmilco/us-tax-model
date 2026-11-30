@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid a self-employed gardener or a babysitter only a few hundred dollars in 2025, so the gate is answered yes even though no household employment tax arises."
+    irs_text: "f1040s2 (2025) p.1, line 9: \"Household employment taxes. Attach Schedule H\""
+    why: "Line 9 has an amount only when Schedule H tax is owed, and that depends on wage thresholds and employee status that the gate does not test. A wider yes costs only the follow-up question, and that question applies the thresholds."
+```

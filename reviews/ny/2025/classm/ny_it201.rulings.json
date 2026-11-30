@@ -1437,6 +1437,18 @@
   },
   {
    "case": "classm.ny_it201.4",
+   "printed": "(table) (ny_it201.std_deduction)",
+   "project": "$8,000.00",
+   "model": "$3,100.00",
+   "ruling": "Ruling: model error; the line is the standard deduction table's figure for the filing status (single, $8,000, ny.std_deduction); the item C figure is its own line, ny_it201.std_deduction_dependent ($3,100, agreed), and line 34 takes it ($3,100, agreed). The model put the item C amount on the filing-status line.",
+   "drop": true,
+   "context": "74b23a6d6228b777df14ac5c4d0848e7506da206d88d37fae3a5021707ee69ca",
+   "date": "2026-11-30",
+   "run": "01531959370fbfb6d673a8a2d3a6d56c37866d4a49e4dd1e5a56e7982f79eae5",
+   "subject_key": "47af3ca1fa78ae1d7b02512624a9ac52168068371e0e087b1663e1fc41079fd3"
+  },
+  {
+   "case": "classm.ny_it201.4",
    "printed": "39",
    "project": "$2,037.00",
    "model": "$2,036.00",

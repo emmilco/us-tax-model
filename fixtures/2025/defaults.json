@@ -5098,6 +5098,11 @@
       "reason": "true: all investment in a business is ordinarily at risk; false refuses the return (the at-risk rules are out of scope)."
     },
     {
+      "input": "sc.at_risk_prior",
+      "value": false,
+      "reason": "Closed: the circumstance this question asks about does not apply unless the scenario says so."
+    },
+    {
       "input": "sc.business_credit",
       "value": false,
       "reason": "Closed: the circumstance this question asks about does not apply unless the scenario says so."

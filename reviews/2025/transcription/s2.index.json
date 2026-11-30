@@ -6,15 +6,15 @@
  "head_rows": {
   "printed lines compared": "17",
   "agree / disagree / missing": "14 / 3 / 0",
-  "line-scoped reviews": "4 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "4 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
    "key": "s2.other",
-   "record": "1015c0c4a3e41068e5268c3ec2a8e9b41db3c052dd41ed2460956bc9e4ed72fa",
+   "record": "7399dbf901bed1e2f105e886e2785be2d8e77f60d6692d8323a55b1c067765cf",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; as the earlier rulings of this line: s2.other is the project's screen ('Any amount on Schedule 2 other than the following?', the lines this tool figures), which the IRS pages do not define, as the reply says; its reading 'line 21 above zero' would refuse or flag every return with self-employment tax, Additional Medicare Tax or net investment income tax, which the tool computes. The line changed only through s2.lookback_ask's royalty leg, now read through s2.lookback_royalty (a choice on scope.rental) with the same value for every known answer (BUG-1448). Project stands.",
-   "subject_key": "dbc2d8c6314620c43a453ebf4020c251c10bfb9a44f6ce9fc464bf492788a133"
+   "ruling": "Ruling: model error; as the earlier rulings of this line: s2.other is the project's screen ('Any amount on Schedule 2 other than the following?', the lines this tool figures), which the IRS pages do not define, as the reply says; its reading 'line 21 above zero' would refuse every return with self-employment tax, Additional Medicare Tax or net investment income tax, which the tool computes. The line changed only through the label of s2.lookback_ask (scope.business_before now names a share in a trust or estate), no expression change. Project stands.",
+   "subject_key": "128adc123d2a3d5815e7791227332caafe0582a68c2ac41bdb568c798cfc4fa5"
   },
   {
    "key": "s2.tax_favored_accounts_file",
@@ -44,9 +44,9 @@
   },
   {
    "key": "1z",
-   "record": "1015c0c4a3e41068e5268c3ec2a8e9b41db3c052dd41ed2460956bc9e4ed72fa",
+   "record": "7399dbf901bed1e2f105e886e2785be2d8e77f60d6692d8323a55b1c067765cf",
    "status": "AGREE",
-   "subject_key": "89a3750b7b9fb50bf3eaa480b7c1a739b9571d113770448bd94d746f437590c9"
+   "subject_key": "1134d22857200814468ae81012102bbc82b327b2d6c33ac46a155ba4fe982b32"
   },
   {
    "key": "2",
@@ -200,9 +200,9 @@
   },
   {
    "key": "21",
-   "record": "1015c0c4a3e41068e5268c3ec2a8e9b41db3c052dd41ed2460956bc9e4ed72fa",
+   "record": "7399dbf901bed1e2f105e886e2785be2d8e77f60d6692d8323a55b1c067765cf",
    "status": "AGREE",
-   "subject_key": "b8fda032aea6ab7554c808e2dad92994a8b3e48049879e293f4d54bd8bdde1df"
+   "subject_key": "b3df1e4c6b5f615b42e715c76cff6e49db4041b9f4f7842d26f18791b1506d24"
   }
  ],
  "subjects": {
@@ -226,13 +226,13 @@
  },
  "__rest__": "afebc9cd3ed3e50a0f1f9e9d83cb49dd824e77c8da32f20b0c141d045a8c0355",
  "foreign": {
-  "s2.other": "e383f530043c3cbc4964541c047a7f9a07af9bf4e9ae7f5a236eef350e638f8a",
-  "1z": "e383f530043c3cbc4964541c047a7f9a07af9bf4e9ae7f5a236eef350e638f8a",
+  "s2.other": "bd99271a7b614af9438d9603f94f74eec2d94663f717a0091e3f555fe3c91741",
+  "1z": "bd99271a7b614af9438d9603f94f74eec2d94663f717a0091e3f555fe3c91741",
   "2": "e38f99ece4985ad2c609d4a6d934daaebcc02a0035093d746a76b398e13e46ee",
   "3": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "5": "cd35aebd2a8b869daeb60aaf1dec8855c88d4feae9e81366508b9f396e5e9d42",
   "6": "e6901d0a1d64fd79f936339dd644932cafe3d09f2213f4d3b5d604b809e5949e",
   "7": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "21": "e383f530043c3cbc4964541c047a7f9a07af9bf4e9ae7f5a236eef350e638f8a"
+  "21": "bd99271a7b614af9438d9603f94f74eec2d94663f717a0091e3f555fe3c91741"
  }
 }

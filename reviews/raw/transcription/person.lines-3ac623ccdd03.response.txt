@@ -1,0 +1,164 @@
+```yaml
+lines:
+  - id: person.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: ss.zero}
+  - id: person.h_cap
+    printed: "(helper)"
+    label: "$4,000 limit on line 27"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.expense_cap}
+  - id: person.h_band
+    printed: "(helper)"
+    label: "$2,000"
+    type: NonNegDollars
+    expr: {op: param, ref: aoc.full_band}
+  - id: person.edu_student
+    printed: "(helper)"
+    label: "Student for whom a Part III is completed: qualified education expenses were paid for this person at an eligible educational institution, the Form 1098-T requirement is met, and the person was issued a TIN by the due date of the return (including extensions)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["person.edu", {const: true}]}
+        - {op: test, eq: ["person.edu_1098t", {const: true}]}
+        - {op: test, eq: ["person.tin", {const: true}]}
+    note: "Open: whether this flag should also carry the return-level bar on a filer claimed as a dependent on another person's return (i8863 'Who cannot claim a credit', item 1). That bar applies to the whole return rather than to the student, so it is left to Form 8863. The MFS, nonresident and MAGI bars are also return-level and are not encoded here."
+  - id: person.edu_aoc_rules
+    printed: "(helper)"
+    label: "Part III lines 23 through 26 lead to lines 27 through 30: line 23 No, line 24 Yes, line 25 No, line 26 No"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["person.edu_line23", {const: false}]}
+        - {op: test, eq: ["person.edu_line24", {const: true}]}
+        - {op: test, eq: ["person.edu_line25", {const: false}]}
+        - {op: test, eq: ["person.edu_line26", {const: false}]}
+  - id: person.h_aoc
+    printed: "(helper)"
+    label: "American opportunity credit figured for this student (requirements met, including the institution's EIN provided on line 22(4))"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["person.edu_student", {const: true}]}
+        - {op: test, eq: ["person.edu_aoc_rules", {const: true}]}
+        - {op: test, eq: ["person.edu_ein", {const: true}]}
+    note: "Reading: without the EIN the AOC requirements (item 7) are not met, so the student goes to line 31 (lifetime learning credit), per the i8863 tip that the LLC may be claimed instead."
+  - id: person.h_llc
+    printed: "(helper)"
+    label: "Lifetime learning credit expenses entered on line 31 for this student"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["person.edu_student", {const: true}]}
+        - {op: test, eq: ["person.h_aoc", {const: false}]}
+  - id: person.h_adj_sum
+    printed: "(helper)"
+    label: "AQEE Worksheet line 3: total adjustments (add lines 2a, 2b and 2c)"
+    type: NonNegDollars
+    expr: {op: sum, of: ["person.edu_a_this_year", "person.edu_a_next_year", "person.edu_refunds"]}
+  - id: person.h_has_adj
+    printed: "(helper)"
+    label: "Any adjustment on the AQEE Worksheet"
+    type: Bool
+    expr: {op: test, gt: ["person.h_adj_sum", {const: 0}]}
+  - id: person.h_over_refused
+    printed: "(helper)"
+    label: "Adjustments for some academic period exceed that period's expenses (the per-period worksheet cannot be combined)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: ["person.h_has_adj", {const: true}]}
+        - {op: test, eq: ["person.edu_over", {const: true}]}
+    note: "The worksheet is completed separately for each academic period, with each period floored at zero. The tool combines the periods, which is exact only when no period's adjustments exceed its expenses. Otherwise it refuses."
+  - id: person.h_aoc_expenses
+    printed: "(helper)"
+    label: "AQEE Worksheet line 1 (AOC): tuition, required fees and course materials needed for a course of study"
+    type: NonNegDollars
+    expr: {op: sum, of: ["person.edu_inst", "person.edu_mat"]}
+  - id: person.h_aoc_adjusted
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (AOC): subtract line 3 from line 1; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: "person.h_aoc_expenses", take: "person.h_adj_sum"}
+  - id: person.h_llc_adjusted
+    printed: "(helper)"
+    label: "AQEE Worksheet line 4 (LLC): subtract line 3 from line 1; if zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: "person.edu_inst", take: "person.h_adj_sum"}
+    note: "For the LLC, line 1 counts only expenses that had to be paid to the institution (person.edu_inst). Other course materials qualify for the AOC only."
+  - id: person.h_aoc_capped
+    printed: "(helper)"
+    label: "Adjusted qualified education expenses, not more than $4,000"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: ["person.h_aoc_adjusted", "person.h_cap"]}
+  - id: person.edu_line27
+    printed: "27"
+    label: "Adjusted qualified education expenses (see instructions). Don't enter more than $4,000"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["person.h_aoc", {const: true}]}
+          then: "person.h_aoc_capped"
+        - guard: {op: test, eq: ["person.h_aoc", {const: false}]}
+          then: "person.h_zero"
+    refuses: [person.h_over_refused]
+    shown_when: person.h_aoc
+    note: "Lines 27 through 30 are completed only when line 26 is No (and the other AOC requirements are met). Otherwise they are skipped, so this line carries zero and the Part I line 1 total is unaffected."
+  - id: person.edu_line28
+    printed: "28"
+    label: "Subtract $2,000 from line 27. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: "person.edu_line27", take: {param: aoc.full_band}}
+    shown_when: person.h_aoc
+  - id: person.edu_line29
+    printed: "29"
+    label: "Multiply line 28 by 25% (0.25)"
+    type: NonNegDollars
+    expr: {op: multiply_rate, amount: "person.edu_line28", rate: {param: aoc.second_rate}}
+    shown_when: person.h_aoc
+    note: "The form states no rounding unit. The product is rounded half-up to the cent."
+  - id: person.h_line28_zero
+    printed: "(helper)"
+    label: "Line 28 is zero"
+    type: Bool
+    expr: {op: test, eq: ["person.edu_line28", {const: 0}]}
+  - id: person.h_line29_plus
+    printed: "(helper)"
+    label: "Add $2,000 to the amount on line 29"
+    type: NonNegDollars
+    expr: {op: sum, of: ["person.edu_line29", "person.h_band"]}
+  - id: person.edu_line30
+    printed: "30"
+    label: "If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30, on Part I, line 1"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["person.h_line28_zero", {const: true}]}
+          then: "person.edu_line27"
+        - guard: {op: test, eq: ["person.h_line28_zero", {const: false}]}
+          then: "person.h_line29_plus"
+    shown_when: person.h_aoc
+  - id: person.edu_line31
+    printed: "31"
+    label: "Adjusted qualified education expenses (see instructions). Include the total of all amounts from all Parts III, line 31, on Part II, line 10"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: ["person.h_llc", {const: true}]}
+          then: "person.h_llc_adjusted"
+        - guard: {op: test, eq: ["person.h_llc", {const: false}]}
+          then: "person.h_zero"
+    refuses: [person.h_over_refused]
+    shown_when: person.h_llc
+    note: "Line 31 is completed only when lines 27 through 30 are not ('If you complete lines 27 through 30 for this student, don't complete line 31'). Otherwise it carries zero."
+```

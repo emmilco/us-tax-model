@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer paid 2025 real estate tax in 2025 and received a refund of it in early 2026, before filing, so they truthfully answer yes to '2025 tax that was refunded to you'."
+    source_text: "Question: 'tax a buyer was charged when you sold, or 2025 tax that was refunded to you'; i1040sca p. 6: 'If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate.'"
+    why: "Only a refund received in 2025 reduces the 2025 deduction. The question has no time frame for when the refund was received, so a refund received in 2026 is wrongly treated as making the entered amount non-deductible."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer paid 2024-year real estate tax in 2025 and got part of it refunded in 2025, or paid 2025-year tax in 2024 and got a refund in 2025, and is unsure whether this counts as '2025 tax'."
+    source_text: "Question: '2025 tax that was refunded to you'; i1040sca p. 6: 'refund or rebate in 2025 of real estate taxes you paid in 2025 ... If you received a refund or rebate in 2025 of real estate taxes you paid in an earlier year, don't reduce your deduction'"
+    why: "'2025 tax' can mean tax for the 2025 period or tax paid in 2025. The text turns on when the tax was paid and when the refund was received, so the two readings give opposite answers."
+    bound: ""
+```

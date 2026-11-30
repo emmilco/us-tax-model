@@ -255,6 +255,31 @@
   },
   {
    "printed": "(g)",
+   "project_expr_sha256": "56390671764bfa213a881bb275066884aacf9eea2049186571bff607bd74127b",
+   "second_expr_sha256": "f861d249509b3a742fa63ecf20e7b06b86debe2dd4e4b8950d7827082ba2cd03",
+   "ruling": "Ruling: representation and scope; as the earlier rulings of this line: i8949 p. 8, code B, \"Correct the error by entering an adjustment in column (g)\"; i8949 p. 10, code W. Values on the supported case are the project's (reported less correct basis for code B or BW on boxes A and D, plus the wash-sale loss for W or BW); codes other than B and W are refused by the project at sales.bad_code, as the reply refuses them, and its hiding the column with no code shows the project's $0. The line was rerun only because sales.correct_basis's source gained the 2010 Form 8939 carryover-basis sentence (BUG-1457), no expression change. Project stands.",
+   "context": "78cece8e30c122c760ecf756cfaa3cb20fe6ca99a99dbbe556c3ee36de824f9e",
+   "date": "2026-11-30",
+   "run": "d47c7c546ea95031b5bef976d5b0209d7eb9a99f5e2e7277b27e3e360609107d",
+   "subject_key": "7e5f566913e18684d2ee621efa1f824b8a5534a94206be241fa6720bb25b676a",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses"
+    ],
+    "witnesses": [
+     "fixture:sales.adjust.A.W@sales[a]",
+     "fixture:sales.adjust.D.W@sales[a]",
+     "fixture:sales.adjust.A.W.equal_loss@sales[a]",
+     "fixture:bug0476.sales.market_discount_code_d@sales[a]",
+     "fixture:sales.adjust.G.W@sales[a]",
+     "fixture:sales.adjust.J.W@sales[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "(g)",
    "project_expr_sha256": "8b31f2e28cccf9b95479f868170f38c6a0794c044644b0c1a08872ebf962e5df",
    "second_expr_sha256": "400639e193506a52e503db59b6639002a75ac5e7348d23f4f669b42c77c183c4",
    "ruling": "Ruling: model error; as in the goal-1 ruling, the reply's own refusal sales[a].h_wash_excess (a code W loss figured from the correct basis) refuses entries the project computes: i8949 p. 10, code W, the nondeductible wash-sale loss is entered as a positive adjustment in column (g) from the broker's or the filer's figure, which the project reads (sales.wash_loss). Its zero on the aggregate route equals the project's (aggregated entries have no adjustments: sales.aggregate_eligible). Triage (pass 60bd5eac256b): 2,065/2,223 agree; no value difference; 8 candidate-refuses (6 completed, all h_wash_excess, project $200 to $600); 139 candidate-unknown (sales.route read where unasked); 11 project-unknown on incomplete partial records.",

@@ -2698,6 +2698,26 @@ form:
           form: 'Form IT-201-ATT, Section D'
           remedy: 'Other refundable credits are not computed by this tool.'
           cite: { doc: ny_it201i, locator: 'p. 21, Line 71, "Enter the total amount of other refundable credits from Form IT-201-ATT, Part 1, Section D, line 18."' }
+    - id: ny_it201.ask.foreign_no_w2
+      printed: '(question)'
+      label: 'Paid for work done outside the United States (wages, fees or other pay) with no federal Form W-2 for it'
+      type: Bool
+      expr: { op: input, source: 'Were you (or, on a joint return, your spouse) paid for work done outside the United States, such as fees in a business or pay as a household worker, with no federal Form W-2 for it?' }
+      cite: { doc: ny_it2, locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements."' }
+      ambiguity: amb.ny.2025.foreign_no_w2
+    - id: ny_it201.has_pay_no_w2
+      printed: '(helper)'
+      label: 'Pay for work that this tool accepts without a Form W-2: household employee wages (federal line 1b) or a Schedule C business (Schedule 1 line 3)'
+      type: Bool
+      expr: { op: test, any: [{ op: test, gt: ["f1040.line1b", { const: 0 }] }, { op: test, ne: ["s1.line3", { const: 0 }] }] }
+      cite: { doc: ny_it2, locator: 'p. 2, General instructions, "Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements."' }
+      ambiguity: amb.ny.2025.foreign_no_w2
+    - id: ny_it201.gate.foreign_no_w2
+      printed: '(gate)'
+      label: 'Foreign earned income received without a federal Form W-2, which needs a Form IT-2 record this tool does not build'
+      type: Bool
+      expr: { op: choose, alternatives: [{ guard: { op: test, eq: ["ny_it201.has_pay_no_w2", { const: true }] }, then: "ny_it201.ask.foreign_no_w2" }, { guard: { op: test, eq: ["ny_it201.has_pay_no_w2", { const: false }] }, then: "ny_it201.no" }] }
+      cite: { doc: ny_it2, locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2."' }
     - id: ny_it201.has_other_payments
       printed: '(helper)'
       label: 'IRA, pension, unemployment or other income that can carry withholding outside a Form W-2, including a disability pension reported as wages from a Form 1099-R'
@@ -2722,6 +2742,10 @@ form:
           form: 'Form IT-1099-R (and New York withholding on Forms 1099-G and W-2G)'
           remedy: 'New York withholding on forms other than Form W-2 is outside this tool (decision B2).'
           cite: { doc: ny_it201i, locator: 'p. 21, Lines 72, 73, and 74, "If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R"' }
+        - when: ny_it201.gate.foreign_no_w2
+          form: 'Form IT-2 W-2 record for foreign earned income received without a federal Form W-2'
+          remedy: 'Pay for work done outside the United States with no federal Form W-2 needs its own W-2 record on Form IT-2, which this tool does not build.'
+          cite: { doc: ny_it2, locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2."' }
     - id: ny_it201.line73
       printed: '73'
       label: 'Total New York City tax withheld'
@@ -2733,6 +2757,10 @@ form:
           form: 'Form IT-1099-R (and New York withholding on Forms 1099-G and W-2G)'
           remedy: 'New York withholding on forms other than Form W-2 is outside this tool (decision B2).'
           cite: { doc: ny_it201i, locator: 'p. 21, Lines 72, 73, and 74, "you must complete Form IT-1099-R, Summary of Federal Form 1099-R Statements"' }
+        - when: ny_it201.gate.foreign_no_w2
+          form: 'Form IT-2 W-2 record for foreign earned income received without a federal Form W-2'
+          remedy: 'Pay for work done outside the United States with no federal Form W-2 needs its own W-2 record on Form IT-2, which this tool does not build.'
+          cite: { doc: ny_it2, locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2."' }
     - id: ny_it201.line74
       printed: '74'
       label: 'Total Yonkers tax withheld'

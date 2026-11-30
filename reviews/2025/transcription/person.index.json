@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "146",
   "agree / disagree / missing": "57 / 89 / 0",
-  "line-scoped reviews": "16 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "17 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -400,16 +400,16 @@
   },
   {
    "key": "person.sc_credit_count",
-   "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
    "subject_key": "f4a6ae42745634d77e62f1fbdf08e736d5500755c8579bcc9afa6c08a4c3fd8c"
   },
   {
    "key": "person.sc_fuel_count",
-   "record": "d24f2856523c2787016d76c2a89d66a2e0ea64dd7abb1e6286bada24b4b19a1a",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 5,013/5,015 agree; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: 2 project-refuses; completed: none. The project counts the Schedules C that answer the credit question, adding sc.line1 >= sales.zero, which always holds for a computed line 1 and exists so that the Schedule C's own refusal reaches this helper (label: \"a refusal of that Schedule C (its line 1) is carried\"; lane g1-f9). The only differences are 2 project refusals on returns whose Schedule C is refused. No value differs.",
    "subject_key": "4e27d0eed8915447bca74a522c52e0a338d3ae81eb9e537507f9bcd0f3985003"
   },
   {
@@ -452,37 +452,37 @@
   },
   {
    "key": "person.sc_total",
-   "record": "f650c274e9a59581218a368689c8fc8d566bbb4c7c54fd760afa487094080574",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: scope; i1040sc p. 15, Line 32, Some investment is not at risk: \"Be sure to attach Form 6198\". New to the open list (the line agreed in fix round 2): the reply sums sc.line31, the project sc.result, which differ only for a loss with amounts not at risk, refused at sc.not_at_risk (stage14.refuse.at_risk, refused). No value differs. Fix round 3 re-check: the only project change since fix round 2 is BUG-0256 (person.tin: an expired ITIN counts only if renewed by the due date), which this line does not read. Reused from the prior ruling (`.transcription/archive/before-catalog-refresh-2026-11-03/`), re-checked: project line unchanged; counts below supersede any in the reused text. executable-triage-v2 (`reviews/2025/transcription/triage/person.json`; 1,565 fixtures, 500 generated returns seed 20261026, 1,859 partial records; 5,033 comparisons): 5,031 of 5,033 agree; 1 project-refuses, 1 project-unknown; on returns the full interview completes: none. Project stands. (carried over from reviews/2025/transcription/person.md at 5d8c6fd8, review of 2026-11-03)",
+   "ruling": "Ruling: scope; i1040sc p. 15, Line 32, \"Be sure to attach Form 6198\"; p925 p. 19, recapture when the amount at risk falls below zero. As the earlier ruling: the reply sums sc.line31, the project sc.result, which differ only for a business with an amount not at risk, now refused in a year with a profit (sc.profit_allowed, fixture sc.not_at_risk.profit_year) as in a year with a loss (stage14.refuse.at_risk). No value differs on a return the project completes. Project stands.",
    "subject_key": "36846dce733f5b2fef30a41bb7dc089d41b84a005141e8a8f132e0cf8899385f"
   },
   {
    "key": "person.se_line6",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,744/5,728 agree; 954 candidate-unknown, 13 candidate-refuses, 4 project-refuses, 13 project-unknown (completed: 285 candidate-unknown). No value differs on any return the project completes; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040sse lines 4 to 6.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,744/5,728 agree; 954 candidate-unknown, 13 candidate-refuses, 4 project-refuses, 13 project-unknown (completed: 285 candidate-unknown). No value differs on any return the project completes; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040sse lines 4 to 6.",
    "subject_key": "c30aa5f9d88f1020c58418f07c45fd9978e5332ed367798e4f0397559e933288"
   },
   {
    "key": "person.se_line12",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,639/5,728 agree; 977 candidate-unknown, 110 candidate-refuses, 2 project-refuses (completed: 285 candidate-unknown). No value differs on any return the project completes; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040sse line 12.",
+   "ruling": "Ruling: equivalent; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: project retained. Statutory employee income and notary fees are refused on each Schedule C (sc.statutory), so every Schedule C that reaches this line is one whose net profit Schedule SE line 2 takes; the second's filter excludes nothing the tool admits. Railroad retirement compensation with a Schedule C is refused (person.se_rrta), so line 8a is the W-2 boxes 3 and 7 for every person who reaches it.",
    "subject_key": "ad24e080d04f902b59eda74583550aa9b0c340ee0b3950e7827e192119bdf059"
   },
   {
    "key": "person.se_line13",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,639/5,728 agree; 977 candidate-unknown, 110 candidate-refuses, 2 project-refuses (completed: 285 candidate-unknown). No value differs on any return the project completes; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040sse line 13.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: executable triage 2,803/5,490 agree; 2,579 candidate-unknown, 106 candidate-refuses, 2 project-refuses (completed: 358 candidate-unknown). No value differs on any return; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its extra refusals fall on returns the project refuses too. x2-paynow2's Schedule SE rows are read the same way once asked; i1040sse line 13.",
    "subject_key": "1323edbedd9bea21e9ca18c22e512374193fdc4fb47a1ff8fdbaa0fbf751aff8"
   },
   {
    "key": "person.s16",
-   "record": "2c6bd0553bc41aa25ebc7e3aba02f686b314689ebfa549c8e413154d1e449e9f",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage 4,006/5,490 agree; 1,280 candidate-unknown, 98 candidate-refuses, 56 value, 45 project-refuses, 5 project-unknown (completed: 1 candidate-refuses, 242 candidate-unknown, 8 value). Every value witness is a person with no Schedule C answering person.plan = simple (classm.clcw.3, classm.f1040.5, classm.se.1 spouse instance with $sc empty); the interview asks person.plan only of the self-employed. Same pattern as the Goal-1 round ruling. i1040s1 line 16; p560 p. 39.",
+   "ruling": "Ruling: representation. Triage reviews/raw/transcription/triage/2025/person.json (log sha matches): 3,669/5,015 agree; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: 1,141 candidate-unknown, 92 candidate-refuses, 59 value, 49 project-refuses, 5 project-unknown; completed: 52 candidate-unknown, 15 value. All value witnesses (15 on completed returns, e.g. generated 28 taxpayer $5,875.85, generated 73 spouse $4,637.72, classm.f1040.5.deepseek $2,053.00) have person.has_sc false and person.plan = simple: the reply deducts a SIMPLE contribution on Schedule 1 line 16 for someone with no Schedule C. person.plan asks \"Did you put money into a SEP IRA or a SIMPLE IRA for yourself for 2025, as a self-employed person?\" (interview order 260, in the business block), so it is not asked without a Schedule C; the reply reads it without that parent. Where a Schedule C exists no value differs. Completed candidate-unknowns are person.plan_screen read unasked. The earlier catch-up difference (Landing round) no longer appears.",
    "subject_key": "ccff1c6ee27a5cf8dd0ea9791b5704f7eb9bfdc8de1ef5956ded744643c8f35e"
   },
   {
@@ -518,9 +518,9 @@
   },
   {
    "key": "person.eic_se",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,638/5,728 agree; 977 candidate-unknown, 106 candidate-refuses, 7 project-refuses (completed: 285 candidate-unknown). No value differs on any return the project completes; the reply sums or reads the Schedule SE and Schedule C inputs without the parent question that opens them (person.se_screen), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040gi EIC Worksheet B, Parts 1 and 2.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: executable triage 2,796/5,490 agree; 2,581 candidate-unknown, 106 candidate-refuses, 7 project-refuses (completed: 358 candidate-unknown). No value differs on any return; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen and the pay gates), so it is unknown where the interview never asks them, and its extra refusals fall on returns the project refuses too. x2-paynow2's EIC Worksheet B rows are read the same way once asked; i1040gi EIC Worksheet B, Parts 1 and 2.",
    "subject_key": "d217a0c55becaee46d1613446a344bcec2f49d32f5afc2558ed27702c9d693ca"
   },
   {
@@ -544,16 +544,16 @@
   },
   {
    "key": "person.dc_earned",
-   "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i2441 p. 4, Earned income: 'Earned income for figuring the credit generally includes the following amounts. 1. The amount shown on Form 1040, 1040-SR, or 1040-NR, line 1z', and line 1z includes line 1e (taxable dependent care benefits). The reply's own line 1z helper leaves out line 1e: on stage9.eic.line5_skipped (box 1 $3,000, line 1e $2,000) the project gives $5,000 and the reply $3,000. executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,492/5,596 agree; differences {\"candidate-refuses\": 23, \"candidate-unknown\": 1957, \"project-refuses\": 23, \"project-unknown\": 76, \"value\": 25}; on completed returns {\"candidate-unknown\": 233, \"value\": 11}.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: project retained (as the prior ruling). Box 1 is the same on both sides. Line 1e goes to the only person whose Forms W-2 show box 10, or to the taxpayer when nobody's do, on both sides; when both spouses' do, the second now gives it to neither (and refuses, its h_dc_1e_split), where the project follows the binding reading amb.2025.dc_line1e_attribution (owner decision 6): shown in the taxpayer's line 4 and refused when a credit remains (f2441.attrib_gate). The self-employment part is the same on returns the tool completes: the second subtracts the Schedule SE deduction without a Schedule C guard (zero below the $400 floor, so the Schedule C result is used, as the project does when no Schedule SE is filed) and leaves out statutory employee income, which is refused on each Schedule C (sc.statutory). i2441 p. 4, Lines 4 and 5, \"If filing jointly, figure your and your spouse's earned income ",
    "subject_key": "f3c51c7a0cca48356cf939a10ef705d48525a2fc6e06b098820e995dd56ce35b"
   },
   {
    "key": "person.dc_earned_b",
-   "record": "5676e013abeb0d78639db325fcc9520727711e73f9f2b19826da5edc0c9bdee3",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; as the ruling of 2026-11-15 on this line; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,518/5,596 agree; differences {\"candidate-refuses\": 26, \"candidate-unknown\": 1964, \"project-refuses\": 7, \"project-unknown\": 71, \"value\": 10}; on completed returns {\"candidate-unknown\": 233, \"value\": 1}. The single completed value difference is the line 1e attribution the dc_earned ruling of this pass describes (the reply's line 1z helper without line 1e).",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: as the ruling of 2026-11-15 on this line; executable triage (reviews/raw/transcription/triage/2025/person.json, this pass): 3,518/5,596 agree; differences {\"candidate-refuses\": 26, \"candidate-unknown\": 1964, \"project-refuses\": 7, \"project-unknown\": 71, \"value\": 10}; on completed returns {\"candidate-unknown\": 233, \"value\": 1}. The single completed value difference is the line 1e attribution the dc_earned ruling of this pass describes (the reply's line 1z helper without line 1e).",
    "subject_key": "e1cea55836a1932cdee5fe031926604d0a631217a2f1c9fb310c7e5926898f85"
   },
   {
@@ -683,17 +683,17 @@
   },
   {
    "key": "person.ira_se",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,471/5,728 agree; 1,093 candidate-unknown, 122 candidate-refuses, 42 project-refuses (completed: 320 candidate-unknown, 1 candidate-refuses: a generated return the reply refuses on person.plan_screen, which the interview asks only of the self-employed). No value differs on any return the project completes; the reply sums or reads the Schedule C inputs without the parent question that opens them (person.se_screen), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040gi p. 98, line 9; p560 p. 16.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 4,471/5,728 agree; 1,093 candidate-unknown, 122 candidate-refuses, 42 project-refuses (completed: 320 candidate-unknown, 1 candidate-refuses: a generated return the reply refuses on person.plan_screen, which the interview asks only of the self-employed). No value differs on any return the project completes; the reply sums or reads the Schedule C inputs without the parent question that opens them (person.se_screen), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040gi p. 98, line 9; p560 p. 16.",
    "subject_key": "833061893ab89c06600c757a7fa395978a0583f1e602388ed7f49ad80dbac5e8"
   },
   {
    "key": "person.edu_student",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; the line is 'an eligible student of this return: expenses paid, a TIN by the due date and a Form 1098-T' (i8863 p. 3, Who cannot claim a credit, 5, \"The student has not been issued a TIN by the due date\"; p. 1, Form 1098-T requirement). As the prior rulings on this line: the reply leaves the student's TIN (person.tin, or an ITIN applied for by the due date and issued, p970 p. 11) and the return-level screen f8863.paid to other lines that do not test them, so it is Yes for a student the project excludes for want of a TIN.",
-   "subject_key": "c9ba2898ef2e4e80655253be9214fd309bcf9440a598653c1d3b60ca910c9093"
+   "ruling": "Ruling: model error; i8863 p. 3, Who cannot claim a credit, 5, \"The student has not been issued a TIN by the due date\". As the prior rulings on this line: the reply leaves the student's TIN (person.tin, or an ITIN applied for by the due date and issued, p970 p. 11) and the return-level screen f8863.paid to other lines that do not test them. Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "62a798cd8071c8a09177ccc40dd343fa80e448160ae013f796fa8a6393d84012"
   },
   {
    "key": "person.edu_adj_sum",
@@ -703,10 +703,10 @@
   },
   {
    "key": "person.edu_aoc_rules",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; the line is 'lines 23 to 26 allow the American opportunity credit for this student, the filers have TINs, and the institution's EIN is available' (i8863 p. 3, Student qualifications 5, and p. 4, 7, \"You must provide the educational institution's employer identification number (EIN)\"). The reply tests lines 23 to 26 only and leaves the TINs and the EIN to Form 8863 lines that do not test them.",
-   "subject_key": "6f57fefa4553ed10036be90c0bad70028fdc9f9c549ff2a7984d4251ea68d334"
+   "ruling": "Ruling: model error; i8863 p. 3, Student qualifications, and p. 4, 7, \"You must provide the educational institution's employer identification number (EIN)\". As the prior ruling on this line: the reply tests lines 23 to 26 only and leaves the TINs and the EIN to Form 8863 lines that do not test them. Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "54187bbca3c395a442cf27c085e3cc78b445f42445fafc2fa13622db8ef52e13"
   },
   {
    "key": "person.edu_kid",
@@ -748,7 +748,7 @@
   },
   {
    "key": "person.x_tax",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "AGREE",
    "subject_key": "b4853f93e4127e4bab534773a11b195cb5f10cdcbf903d1e3e41c70ca215027d"
   },
@@ -876,16 +876,16 @@
   },
   {
    "key": "Step 1",
-   "record": "2c6bd0553bc41aa25ebc7e3aba02f686b314689ebfa549c8e413154d1e449e9f",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage 5,490/5,490 agree (completed: none): the project's line and the reply agree on every input run (fixture, partial and generated returns). i1040sse; Schedule C line 31.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: executable triage 5,490/5,490 agree (completed: none): the project's line and the reply agree on every input run (fixture, partial and generated returns). i1040sse; Schedule C line 31.",
    "subject_key": "47f3d21a16d9e17c5e4866ce314a74b5acb7d833e0234542ff025a46959d5c84"
   },
   {
    "key": "Step 2",
-   "record": "af4be8616de0139066dc07ddc71b8397261517d96ed4cff31ce359101346e45c",
+   "record": "2494ddc63bd4d50f422097592b454c2013143baaa3b0c0eb5667d21ee0212d11",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line-scoped rerun after the line 8u revert and the d-01 fix (pass 238b2e0eecf5, its foreign interfaces changed). Executable triage 5,719/5,728 agree; 6 candidate-unknown, 3 candidate-refuses (none on a completed return). No value differs on any return the project completes; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen), so it is unknown where the interview never asks them, and its one-sided refusals fall on returns the project refuses too. Same ruling as the earlier rounds (lane xadj-e); i1040sse; Schedule 1 line 15.",
+   "ruling": "Ruling: representation; as the earlier ruling of this line. Rerun as a sibling refresh of BUG-1426/1458 (sc.result's profit branch now reads sc.profit_allowed, the same value; sc.line1 gained the sc.at_risk_prior refusal); the reply reads this line as before. Earlier ruling: executable triage 5,417/5,490 agree; 73 candidate-unknown (completed: 11 candidate-unknown). No value differs on any return; the reply sums or reads the Schedule SE inputs without the parent question that opens them (person.se_screen), so it is unknown where the interview never asks them, and its extra refusals fall on returns the project refuses too. x2-paynow2's Schedule SE rows are read the same way once asked; i1040sse; Schedule 1 line 15.",
    "subject_key": "57f8ac15094a5bd3e3572b4e8f3bd23b250767b08a930f54952bd452af8f0c46"
   },
   {
@@ -941,38 +941,38 @@
   },
   {
    "key": "27",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, \"Caution: Don't claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud.\" The reply completes lines 27 to 30 whenever lines 23 to 26 permit, leaving out the ban (and a Form 8862 case the filer does not claim) that the project applies through person.edu_aoc (f8863.ban_if_aoc). On stage19.refuse.ban (a ban answered Yes; tuition $3,100, other course materials $450) the project's lines 27 to 30 are not completed ($0) and the student goes to line 31, while the reply's line 27 would be $3,550 and line 30 $2,387.50. As the prior rulings, the reply's AOC test also differs on a student whose ITIN was applied for by the due date (p970 p. 11; T-113).",
-   "subject_key": "e46df30d7809a18b69a4c3a09d40dc39e1e3ba55abea557eac9ee59964a26167"
+   "ruling": "Ruling: model error; p970 p. 11, \"If an ATIN or ITIN is applied for on or before the due date of a 2025 return (including extensions) and the IRS issues an ATIN or ITIN as a result of the application, the IRS will consider the ATIN or ITIN as issued on or before the due date of the return\" (owner decision T-113). As the prior rulings on this line: the reply requires an issued TIN, so a student whose ITIN was applied for by the due date gets no American opportunity credit. Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "0a867f9072026c8ea80af39d0450d82e6d9473e90f57ce6bf8d34e51fdee42ef"
   },
   {
    "key": "28",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, \"Caution: Don't claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud.\" The reply completes lines 27 to 30 whenever lines 23 to 26 permit, leaving out the ban (and a Form 8862 case the filer does not claim) that the project applies through person.edu_aoc (f8863.ban_if_aoc). On stage19.refuse.ban (a ban answered Yes; tuition $3,100, other course materials $450) the project's lines 27 to 30 are not completed ($0) and the student goes to line 31, while the reply's line 27 would be $3,550 and line 30 $2,387.50. As the prior rulings, the reply's AOC test also differs on a student whose ITIN was applied for by the due date (p970 p. 11; T-113).",
-   "subject_key": "3d13a5d47f596bd6263ec6233c899a675d6ac362697062eca3e3d944c879c7ac"
+   "ruling": "Ruling: model error; f8863 p. 2, line 28; p970 p. 11. As the prior rulings on this line: the reply has no f8863.paid gate and requires an issued TIN, against the ITIN deeming of p970 p. 11 (T-113). Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "9b90deb2280441eee909083de7011b4dce6fb5d2e152453b78be072a12a29ad9"
   },
   {
    "key": "29",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, \"Caution: Don't claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud.\" The reply completes lines 27 to 30 whenever lines 23 to 26 permit, leaving out the ban (and a Form 8862 case the filer does not claim) that the project applies through person.edu_aoc (f8863.ban_if_aoc). On stage19.refuse.ban (a ban answered Yes; tuition $3,100, other course materials $450) the project's lines 27 to 30 are not completed ($0) and the student goes to line 31, while the reply's line 27 would be $3,550 and line 30 $2,387.50. As the prior rulings, the reply's AOC test also differs on a student whose ITIN was applied for by the due date (p970 p. 11; T-113).",
-   "subject_key": "883cf02c087d7eb87e16b5f6a6c0255687ea618df4e75266da8720bdf05badce"
+   "ruling": "Ruling: model error; p970 p. 11 (T-113). As the prior rulings on this line: the reply hides lines 27 to 30 for a student whose ITIN was applied for by the due date (f1.t113.person_aoc_itin_applied, classm.person.1), where the project completes them. Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "1336de4b9fccb8fbd1f19c72b97416dfa27d7cfb4b23157e671558508719010a"
   },
   {
    "key": "30",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, \"Caution: Don't claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud.\" The reply completes lines 27 to 30 whenever lines 23 to 26 permit, leaving out the ban (and a Form 8862 case the filer does not claim) that the project applies through person.edu_aoc (f8863.ban_if_aoc). On stage19.refuse.ban (a ban answered Yes; tuition $3,100, other course materials $450) the project's lines 27 to 30 are not completed ($0) and the student goes to line 31, while the reply's line 27 would be $3,550 and line 30 $2,387.50. As the prior rulings, the reply's AOC test also differs on a student whose ITIN was applied for by the due date (p970 p. 11; T-113).",
-   "subject_key": "703fb5d76a5246fcdd3cea1a12b3fbd58609d12bfeec03bd6550eb1396e47dcc"
+   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, \"Caution: Don't claim the American opportunity credit for 2 years after there was a final determination that your claim was due to reckless or intentional disregard of the rules or 10 years after there was a final determination that your claim was due to fraud.\" As the prior rulings on this line: the reply leaves out the ban the project applies through person.edu_aoc (stage19.refuse.ban). Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "1fb1cd365336942991f86d1a7123f5358877193bc390d55a52face9a29b99178"
   },
   {
    "key": "31",
-   "record": "90745e7104f217d621ea7a6ce0becd0709d8b1124c80af71a9984be83c693ded",
+   "record": "b24f90369bc67326135b48b2e241dc2222a3d2295d2bbb41e0eab61cb0fff422",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8863 p. 3, American Opportunity Credit, Caution (the ban), and p. 4, Tip, \"If the requirements above aren't met for any student, you cannot claim the American opportunity credit for that student. You may be able to claim the lifetime learning credit\". The reply completes line 31 only for a student sent there by lines 23 to 26, so a student under a ban gets neither credit; the project's person.edu_llc sends that student to line 31 (stage19.refuse.ban: project line 31 $3,100, reply $0). Elsewhere both give line 31 only for a lifetime learning credit student, as ruled before.",
-   "subject_key": "b73c8867be2c9be45456e0d3d1072a69f6b4c59122a0cf1cab86dfe260ad6ea2"
+   "ruling": "Ruling: model error; i8863 p. 3, Who cannot claim a credit, 5; p970 p. 11; i8863 p. 2, \"you, your spouse, or a dependent you claim\". As the prior rulings on this line: the reply's student gate differs from the project's on the TIN deeming and the f8863.paid screen. Re-reviewed because person.edu_student_edu now reads person.edu_paid_for: on a return with one person and no dependent listed the expenses paid for the return (f8863.paid) settle that they were paid for this person, and person.edu is asked otherwise (person.edu_only_student, gate person.edu_if_shared; T-308, lane lows-gr). The reply reads person.edu directly; on such a return it reads an input the project does not ask there, whose only truthful answer is the f8863.paid answer already given, so no value differs (coverage row l8b.edu_alone_not_asked_who; fixtures 2,826 of 2,826 pass). Triage could not be rerun on this form (earlier line-scoped passes name lines the form no longer compares: person.hsa_split, person.edu_adj); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "e32de17d4fd5f6e4b9138fd72976c85cb13f340adc8864523ee344870bbcd24b"
   }
  ],
  "subjects": {
@@ -1078,9 +1078,9 @@
   "person.ira_8606_line14": "47c89972f50bf49fc1746168b164510319590ea9e1dcc1d1c82092b28218a51a",
   "person.ira_ssb": "4f5749ac769fffeb9a2181aa6739d2ff5ee7e9571e3b5c913701e6411d43625b",
   "person.ira_se": "c86b9bc4ff77167b9c15f74a482bcef8097e16aad2314b7293c00b84141f7605",
-  "person.edu_student": "6b4b1cf73d67cd05c94556b91ddbbe02a8472f8b3da969d1cb16db32baef456b",
+  "person.edu_student": "12629d3d9a959ad4c0420c1f7a958dabca10651141a55e58f7df74b3d472aabd",
   "person.edu_adj_sum": "4c277a7bd0130a904a4d12044c336f5563a45eb0d5e03e77fc6ae55cd92a506e",
-  "person.edu_aoc_rules": "fc03c214ce8ba4a1f7ed53ae8f064b076e5c479d6ab9778c01ae32c19b803e21",
+  "person.edu_aoc_rules": "6a3cae96015084899f60af893117e6b3f2c194c2d8ba77c634b35b9afd6b2e00",
   "person.edu_kid": "dda6d091300fdcd05ec49fcbb1708ff62619bcb6635115e6dd5d252f33f9bc49",
   "person.x_l1": "8918e95355b7587c0094978375825c55dd25c581cfa70928c887960e7353036a",
   "person.x_l2_all": "72a762c9f410531c028cda2c2c18402a79833e8ff9528c6ee38688017e1890cb",
@@ -1117,11 +1117,11 @@
   "Step 21": "9ffcf25cdd3c05e804f113dc4829fe6830c892c9f27958844f9fcb077134c932",
   "(screen) (person.sav_excess)": "7161524684defde8e4ac1110fb75cd9faf970fb4cbda658f6a7055601ecded15",
   "(screen) (person.ira_excess)": "025cc95bf70008f85fc4bbabab9dbe99e449f91f34ddc832aa093b2ff262b5b9",
-  "27": "8642916dd5cef8bffcfe2416522f3c8d060a0be9d293ac24eee8de9d4424410a",
-  "28": "5eec6fd4f2da7c82f48c38cdc9bcff0411ac5aa55aac51fc25ef4756c8afbe19",
-  "29": "775fb8d330dd2fb2c0a0c2232bb3a052b88f2ddbde41e3399b686e26b94d283b",
-  "30": "b6b46188f01988d9fbd8e4dbbf7e9615c0ed6895011b95bdd73ffab5e61975da",
-  "31": "62557117fe3f74d5e8320138d887ecd11494415088dc14db36b2666b98f05e1e"
+  "27": "c1aa59ef7c99b96c64908d9fc263ee7f7c1184ad11050d780b180c95fa2a8905",
+  "28": "bc4f4f535a6b8902d411c9036b94729cd2bbdb3fe5f6a26bf0f4d148cfb55bc4",
+  "29": "27ea640cff534118334c7d0a7582cbf81972a07541322e98745592dbe0e069f4",
+  "30": "58b1e59566bf1e6477cdcd8913fda3bad99744d7af22060ece388b241fe0d66a",
+  "31": "68ee7af02f4bf9532388457a9b7a66273a2e1e69c2366d805321b6900f9c5a6e"
  },
  "__rest__": "d28e22d3400268c696f00ac5cb2cb4acf80222dd6ee55c48f68bb684d57f0110",
  "foreign": {
@@ -1227,9 +1227,9 @@
   "person.ira_8606_line14": "6e2ce5ce3a4d7488f1072f6e52b16e7c4487402bffff8f75af0f51dbcb2894c6",
   "person.ira_ssb": "89cc2dbadcdaf1cbaea6b7b46f724f5776e52364ca6b2e2524491de067f1cd69",
   "person.ira_se": "a17d60654b9587f3bd0fd46cb2e975e716e65e8b97b4565afc804e649cb90f77",
-  "person.edu_student": "b076d8c0a2ba0bed10bc3bc20be48154cc34568a6fdf6227a3e455e3e09999ec",
+  "person.edu_student": "eb9b42fc2bd8bffb09286e7b7edc4df8dd7e94ed4aa41a78c9a816ac8a7a7b40",
   "person.edu_adj_sum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "person.edu_aoc_rules": "ea74812d33a3b87216a4d01e4d0b2633d2b809d84675568538489010a3057313",
+  "person.edu_aoc_rules": "8372f85b15d7aa19d2901db7606116429077de705ab4eb23b3f0ae62600ea11f",
   "person.edu_kid": "2fc0552361d594c319941e9c2cf899ab31969a61a9ceee40ed239ff6887498f0",
   "person.x_l1": "13ac39d5ad3ecc7f0161ea320bdf8c0a5471b6438ea0ac203a4e9b895534e72b",
   "person.x_l2_all": "72e265fbc505d3f4560c064945578f14f548cba5a15f41ed1a2b3b5e276ce237",
@@ -1266,10 +1266,10 @@
   "Step 21": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "(screen) (person.sav_excess)": "ab5d2dcbc6fea16793195d16840e90afe343ad4eb8d3ef7b4aee96352657a559",
   "(screen) (person.ira_excess)": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "27": "d92c691695573b5c761bb15b9cfc21a209f89c541309b14f02f4d6084c914669",
-  "28": "4b186d99568ac1b20c1a3b13081e49336344557d014039f2aee58cd1b349771a",
-  "29": "f188d16b858d77397a29160fef17b80cd2161436dda9e32195162f548371c1da",
-  "30": "95b49345133e7665002a4f9d93ab77e75b1ee2f1ebd2c0ae33f3f05b84258942",
-  "31": "5f1e041f827c9bfc4eeffb0df38c4d041754100099b0692a243a98868fa4d6fc"
+  "27": "485d3ff93cad1ae4990f5657e530a568848ab90a0d251f8db6b2d77ddd2841df",
+  "28": "845c6ff8b4216268869970427cadc8d5752d673b73a054d8a9038d2552c04869",
+  "29": "a2319adc565950664c363406ac37d8a99ed8223a0cd1e9019990b481d3848dc3",
+  "30": "0324aa6c854c64c6d027815a19cba42fcff1ec7022d82e4a0e2070c3da2b1b22",
+  "31": "189d6449e229ee1fa8e79fbd2992cba11d8e3454e56973913870372bbc16fbea"
  }
 }

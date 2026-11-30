@@ -81,6 +81,18 @@
   "person.edu_tin_missing": {
    "reason": "The person's lifetime learning credit number test, the true branch of person.edu_llc_tin_refused (a choice, so person.tin is read only for a lifetime learning credit student); the dependent's gate tests dependent.edu_tin_issued directly in an all-test and needs no helper.",
    "source": "i8863 p. 3, Who cannot claim a credit, \"5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions).\""
+  },
+  "person.edu_only_student": {
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
+  },
+  "person.edu_if_shared": {
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
+  },
+  "person.edu_paid_for": {
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
   }
  },
  "differences": [
@@ -515,6 +527,30 @@
    "dependent": "How much was spent in 2025 on books, supplies and equipment needed for this person's courses, bought anywhere but from the school?",
    "reason": "The same words on both sides; the person side begins with the per-person frame, which the interview shows by the entry's role (interview/README.md, \"The per-person frame as shown\").",
    "source": "interview/README.md, \"The per-person frame as shown\""
+  },
+  {
+   "pair": "edu",
+   "field": "gated_by",
+   "person": "person.edu_if_shared",
+   "dependent": null,
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
+  },
+  {
+   "pair": "edu_student_edu",
+   "field": "expr.alternatives[0].guard.eq[0]",
+   "person": "person.edu_paid_for",
+   "dependent": "dependent.edu",
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
+  },
+  {
+   "pair": "edu_student_edu",
+   "field": "expr.alternatives[1].guard.eq[0]",
+   "person": "person.edu_paid_for",
+   "dependent": "dependent.edu",
+   "reason": "On a return with one person and no dependent listed, the expenses paid for the return (f8863.paid, asked of 'you, your spouse ... or a dependent you claim') can only have been paid for that person, so the person's own question is settled by it and not asked; a dependent is listed by definition, so the dependent's chain always asks dependent.edu.",
+   "source": "i8863 p. 2, Who Can Claim an Education Credit, \"You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution.\""
   }
  ]
 }

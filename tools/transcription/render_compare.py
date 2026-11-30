@@ -235,6 +235,9 @@ def source_context(form_doc, scope=None):
         if fid != form_doc["id"]:
             source = next(l for l in load_form(fid)["lines"] if l["id"] == entry["id"])
             lines.append(source)
+    # The page each linked ambiguity's recorded reading rests on (the whole-dollar rule, say), which the lines' own
+    # citations need not give.
+    lines += T.ambiguity_cite_lines(T.linked_ambiguities(lines))
     return {**form_doc, "lines": lines}
 
 
@@ -346,7 +349,7 @@ A gate named in a refusal ("when X is true") is listed by its id with its label 
 Within a glossary entry, an unqualified line name belongs to the form named on that entry.
 
 {chr(10).join(gl) if gl else '(none)'}
-
+{T.ambiguity_section(T.linked_ambiguities(source_context(form_doc, scope)["lines"]), "A restatement that follows the chosen reading matches on that point.")}
 # What to decide
 
 For each printed line, compare the restatement with what the IRS text says for that line: the line's

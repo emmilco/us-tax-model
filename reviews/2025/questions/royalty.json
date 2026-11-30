@@ -1,6 +1,67 @@
 {
  "form": "royalty",
  "reviews": {
+  "royalty.amt19": {
+   "subject_sha": "d83b6da69ce6e915adc846b27f1c903f636325ac342cd9c76757b07936b682ef",
+   "samples": [
+    {
+     "verdict": "NARROW",
+     "findings": [
+      {
+       "kind": "NARROW",
+       "situation": "A filer who placed energy efficient commercial building property or retrofit property in service in 2025 would leave the section 179D deduction out, because the help says to exclude improvements and anything lasting more than a year.",
+       "source_text": "i1040se p. 7, Line 19: \"You may be able to deduct, on line 19, part or all of the cost of energy efficient commercial building property and energy efficient building retrofit property placed in service during the tax year.\"",
+       "why": "Line 19 expressly includes this deductible cost. The help \"Not ... something that lasts more than a year, such as equipment or an improvement\" leads a truthful filer to omit it.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer with royalty-related mortgage interest, phone calls, tax-prep fees, insurance, repairs, depreciation or severance taxes withheld by the producer would include them, because the question asks for all \"Other costs of it (not depletion)\" and the help even explains how to count interest and phone costs.",
+       "source_text": "i1040se p. 7, Line 19: \"Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18.\" Also i1040se p. 6, Line 4: \"Include taxes withheld by the producer on line 16.\"",
+       "why": "Line 19 takes only expenses not reported on lines 5–18. The question excludes only depletion, and its help (\"Interest only for 2025; points are spread over the loan\", \"Not the basic charge for the first phone line\") pulls in line 12/13 interest, line 17 telephone and line 16 withheld taxes. Those amounts are reported on other lines and would be counted twice.",
+       "bound": ""
+      },
+      {
+       "kind": "UNCLEAR",
+       "situation": "A filer reading \"Other costs of it\" could take it to mean every cost of the royalty or only costs not asked about elsewhere, and the two readings give different amounts.",
+       "source_text": "Question: \"Other costs of it (not depletion)\"; i1040se p. 7, Line 19: \"any ordinary and necessary expenses not listed on lines 5 through 18\"",
+       "why": "The question never says what \"other\" is measured against. The only exclusion it names is depletion, so the filer cannot tell which categories to leave out.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "be0b129720f166e5b16264e0b79ce13b6c7ca28e1b3807ea18232a2a00bd2135",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.052108,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/royalty.amt19.d83b6da69ce6.1.response.txt"
+    }
+   ],
+   "type": "NonNegDollars",
+   "readers": 1,
+   "brief": false,
+   "used": [
+    {
+     "doc": "i1040se",
+     "revision": "2025",
+     "text_sha256": "3dc51debb6cc8744c7e7f3296b8d6e1d9e8aad4538aac12f85ad0f532defe705",
+     "pages": [
+      6,
+      7
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 6, Line 19",
+      "p. 7, Line 19, \"Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18\""
+     ],
+     "cols_pages": [
+      6,
+      7
+     ],
+     "cols_sha256": "26a1350f359a7001f1bfdcd3e9d5f4c6721f46208e81d8645149bc972cf9e78a"
+    }
+   ]
+  },
   "royalty.at_risk_prior": {
    "subject_sha": "b6c3efa7ee69459c48b59e1c6f130c75a0da56b98c21dbaeb9600a08160463ef",
    "samples": [

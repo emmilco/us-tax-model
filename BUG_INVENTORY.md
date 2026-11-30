@@ -17086,3 +17086,367 @@ Note on `ss.hoh` (`fixtures/2025/s3.json`): the T-269 draft said a truthful `hou
 - **Proposed fix:** Help: add "Work a property manager, employee or contractor does for you counts." (a wording change reruns the screen and false-no reviews of sche.qbi_business).
 - **Severity:** low
 - **Tags:** sche, screen review, release review, wording, open
+
+## BUG-1465 — Closure: BUG-1123 is fixed (items 1 to 5 folded by BUG-1349; items 6 and 7 not defects by BUG-1361)
+
+- **Closes:** BUG-1123
+- **Closure:** fixed
+- **Caught by:** lane lows-af of the 2026-11-25 wave (claude-opus-5-5, judgment), 2026-11-25, from reports/bug_status.md, which listed BUG-1123 open although every item had a closure.
+- **Evidence:** Two partial closures between them cover all seven items: BUG-1349 closes items 1 to 5 (the four s1a mfs alternatives and f8889.ask_spouse_family's unreachable alternative, folded onto s1a.joint and f8889.year_self_answered), BUG-1361 closes items 6 and 7 (the two k1s alternatives are reached; not defects). Checked on the tree: the four Schedule 1-A choices, since renamed s1a.tips_threshold_calc, s1a.ot_max, s1a.ot_threshold_calc and s1a.senior_threshold_calc, are two-way choices on s1a.joint with no mfs alternative; forms/2025/f8889.yaml f8889.ask_spouse_family is a two-way choice on f8889.year_self_answered (true takes f8889.sf_eligible, false f8889.no), with no alternative behind f8889.clear_if_uniform; reports/2025/mutation.md names no ask_spouse_family mutant. Each closure was partial by its own words, so bug_status.py kept the entry open; this entry records that nothing is left. Nothing changed.
+- **Tags:** f8889, s1a, k1s, dead code, closure record
+
+## BUG-1466 — Closure: BUG-1452 is fixed: the car loan questions read the add-ons as examples and leave out only what is not related to the vehicle
+
+- **Closes:** BUG-1452
+- **Closure:** fixed
+- **Caught by:** lane lows-af of the 2026-11-25 wave (claude-opus-5-5, judgment), 2026-11-25, at the questions' next change.
+- **Source:** fr-2026-18219 p. 24, § 1.163-16(b)(6) (items customarily financed and directly related to the purchase, 'as determined on an industry-wide basis'), (d)(2)(i) and (ii) ('to purchase any property or services unrelated to an APV (for example, a trailer or a boat)'); p. 25, (d)(6) Example 1 (an extended warranty, sales tax, title and registration fees and a dealer document fee all qualify).
+- **Reproduced:** Read on the tree before the change: carloan.mixed's help began 'The usual add-ons are' (a closed list) and sent 'a trailer or other goods or services' to Yes; carloan.nonqualifying's prompt counted 'other goods or services' as not qualifying and its help named 'vehicle fees' with no document fee; carloan.refi_whole's help sent 'other goods or services' to No. Wording; no walk needed, the amounts are the filer's.
+- **Wording fix:** interview/2025/questions.yaml. carloan.mixed help: 'The usual add-ons include ...' now lists 'other products that protect the vehicle', and Yes covers 'goods or services other than those add-ons (such as a trailer, a boat or an accessory not built into the vehicle)'. carloan.nonqualifying help now names 'other products that protect the vehicle' and 'vehicle fees such as a dealer document fee'. Its prompt counts 'goods or services other than the usual add-ons, such as a trailer or an accessory not built into the vehicle'. carloan.refi_whole help: the same phrase, and its prompt's examples add 'a protection product' and 'including a dealer document fee'. The first wording ('not related to the vehicle') drew a NARROW question-review finding on carloan.nonqualifying: an accessory related to the vehicle but not a component of it (§ 1.163-16(d)(2)(i)) does not qualify. The final wording answers it, and the reruns of the three questions were MATCH. The form lines' sources already say 'such as' and 'unrelated property or services' and are unchanged. No value changes.
+- **Fix lines:** carloan.mixed, carloan.nonqualifying, carloan.refi_whole
+- **Siblings checked:** carloan.mixed_interest, carloan.sc_mixed (readers; no wording), carloan.vehicle, carloan.kind, carloan.eligible, carloan.requirements, s1a.carloan (no add-on list in their questions; grep of the bank for 'add-on', 'other goods or services' and 'unrelated property' finds only the three changed questions and the three form sources)
+- **Tags:** carloan, wording, fixed
+
+## BUG-1467 — Closure: BUG-1453 and BUG-1454 are fixed (early-distribution exception conditions; exception 08 costs)
+
+- **Closes:** BUG-1453 and BUG-1454
+- **Closure:** fixed
+- **Caught by:** lane lows-gr of wave 2026-11-25 (claude-opus-5-5, judgment), at the form's next change
+- **Evidence:** Reproduced in the YAML: retirement.exception's source listed conditions for 01, 02, 03, 04, 08, 09, 11 and 19 only, and retirement.exc_amount's 08 bullet named only Pub. 970 chapter 8. Sources: p590b p. 25 (12 consecutive weeks of unemployment compensation, the year or the next, no later than 60 days after reemployment; a physician cannot certify their own terminal illness), i5329 p. 5 (20: certified illness expected to end in death in 84 months or less; 22: the 1-year period after a date of domestic abuse by a spouse or domestic partner), p590b p. 27 (elementary and secondary school costs; tutor requirements).
+- **Fix:** retirement.exception: the source adds the conditions of 07, 20 and 22 with their quotes; the bank gives the question a short prompt ("Which exception ... applies to this money? Each choice says when it applies.") and one value label per exception stating its conditions (all 23 and None of these), so the list is read once, as choices (also T-309's retirement.exception item). retirement.exc_amount's 08 bullet counts K-12 tuition, curriculum, books and online materials and an unrelated, qualified outside tutor, cited to p590b p. 27 (amb.2025.f5329_education_k12 unchanged). Wording only; no value changes.
+- **Fix lines:** retirement.exception, retirement.exc_amount
+- **Siblings checked:** `retirement.has_exception`, `retirement.is_e05`, `retirement.is_e09`, `retirement.is_e19`, `retirement.is_e22`, `retirement.is_e23`, `retirement.wrong_kind`, `f5329.l2`, `person.x_c05`, `person.x_c05_min`, `person.x_capped_sum`, `person.x_e05`, `person.x_has05`, `person.x_l2_all`, `person.x_limited_sum`, `person.x_other_exc`, `retirement.after59`, `retirement.after59_if_open`, `retirement.age_open`, `retirement.amount_a`, `retirement.ask_after59`, `retirement.code2_partial`, `retirement.code2_partial_if_code2`, `retirement.code7_wrong`, `retirement.code_screen`, `retirement.early_screen`, `retirement.exc_capped`, `retirement.is_code2`, `retirement.is_code7`, `retirement.l2`, `retirement.l2_e05`, `retirement.l2_e09`, `retirement.l2_e19`, `retirement.l2_e22`, `retirement.l2_e23`, `retirement.l2_exc`, `retirement.miscoded`, `retirement.not_beneficiary`, `retirement.not_beneficiary_if_death`, `retirement.over59_all_year`, `retirement.screen_refused`, `retirement.sec457`, `retirement.sec457_if_under59`, `retirement.taxable`, `retirement.under59`, `retirement.under59_if_code7`, `retirement.under59_if_young`, `s2.e05_over`, `s2.e05_total`, `s2.tax_favored_accounts`, `sa.e05_amounts`, `sa.e05_claimed`
+- **Tags:** retirement, wording, fixed
+
+## BUG-1468 — Closure: BUG-1455 is fixed (royalty other costs: first phone line, prepaid interest and points)
+
+- **Closes:** BUG-1455
+- **Closure:** fixed
+- **Caught by:** lane lows-gr of wave 2026-11-25 (claude-opus-5-5, judgment)
+- **Evidence:** Reproduced: royalty.amt19's help left out only own work and lasting items; i1040se p. 7 'Do not deduct prepaid interest when you paid it' and 'Points, including loan origination fees, charged only for the use of money must be deducted over the life of the loan', and the first telephone line's base rate is a personal expense.
+- **Fix:** royalty.amt19 help adds 'Not the basic charge for the first phone line into your home. Interest only for 2025; points are spread over the loan.' Wording only.
+- **Fix lines:** royalty.amt19
+- **Siblings checked:** `royalty.line19`
+- **Tags:** royalty, wording, fixed
+
+## BUG-1469 — Closure: BUG-1461 is fixed (earlier-year HSA excess: months a person could not have an HSA)
+
+- **Closes:** BUG-1461
+- **Closure:** fixed
+- **Caught by:** lane lows-gr of wave 2026-11-25 (claude-opus-5-5, judgment)
+- **Evidence:** Reproduced: person.x_hsa_prior_excess's help named only a 2024 Form 5329 line 48 amount or an unreported excess; i8889 p. 2 (an eligible individual has an HDHP and no other coverage and is not enrolled in Medicare).
+- **Fix:** Help adds 'The limit leaves out months you could not have an HSA (on Medicare, say, or without a high-deductible plan), so money under the dollar limit can still be extra.' Worded 'can', not 'all', because of the last-month rule. Wording only; the gate's false-no review falls due.
+- **Fix lines:** person.x_hsa_prior_excess
+- **Siblings checked:** `person.x_hsa_prior_excess_if_hsa`, `f5329.has_excess`, `f5329.l48`, `f5329.l49`, `f5329.l49_base`, `f5329.l49_tax`, `f5329.rate6`, `f5329.zero`, `person.has_hsa`, `person.x_hsa_value`, `person.x_other`
+- **Tags:** person, wording, fixed
+
+## BUG-1470 — Question review lows of retirement.exception, retirement.exc_amount and person.x_hsa_prior_excess (fixed in the same lane)
+
+- **Caught by:** question reviews retirement.exception#1, retirement.exc_amount#1 and person.x_hsa_prior_excess#1 (claude-opus-5-5), run on the lane's rewording, adjudicated in lane lows-gr (claude-opus-5-5, judgment, RUBRIC2)
+- **Source:** i5329 p. 5 (02: 'if from an employer plan, payments must begin after separation from service'); p590b p. 25 (a surviving spouse who treats an inherited IRA as their own: a later distribution before 59½ may be subject to the 10% additional tax); p590b p. 27 (the education must be for you, your spouse, or the children or grandchildren of you or your spouse; K-12 test fees, dual enrollment fees and therapies from a licensed or accredited provider); f5329 p. 2, line 42 (the excess carried from line 48 of the 2024 Form 5329).
+- **Symptom:** retirement.exception's 02 label read the job-plan condition as applying to an IRA; its 04 label let a surviving spouse who treated the IRA as their own take the death exception. retirement.exc_amount did not say whose education counts, listed only part of the K-12 costs, and did not say to count costs once across several Forms 1099-R. person.x_hsa_prior_excess read Yes for an excess withdrawn by the 2024 return's due date and No for a 2024 contribution made in early 2025.
+- **Fix:** Bank wording only: retirement.exception labels 02 ('if from a job's plan') and 04 ('not from an IRA you, as the surviving spouse, treated as your own'); retirement.exc_amount gets a bank prompt (the form's source with the fixes: count costs once, whose education, the full K-12 list); person.x_hsa_prior_excess's prompt asks of excess for 2024 or earlier not taken out by that year's due date and not used up, and its help counts money put in for 2024 by April 15, 2025. Lows start no further round: the questions' subjects are due at the next sampling.
+- **Fix lines:** retirement.exception, retirement.exc_amount, person.x_hsa_prior_excess
+- **Siblings checked:** `retirement.has_exception`, `retirement.is_e05`, `retirement.is_e09`, `retirement.is_e19`, `retirement.is_e22`, `retirement.is_e23`, `retirement.wrong_kind`, `f5329.l2`, `person.x_c05`, `person.x_c05_min`, `person.x_capped_sum`, `person.x_e05`, `person.x_has05`, `person.x_l2_all`, `person.x_limited_sum`, `person.x_other_exc`, `retirement.after59`, `retirement.after59_if_open`, `retirement.age_open`, `retirement.amount_a`, `retirement.ask_after59`, `retirement.code2_partial`, `retirement.code2_partial_if_code2`, `retirement.code7_wrong`, `retirement.code_screen`, `retirement.early_screen`, `retirement.exc_capped`, `retirement.is_code2`, `retirement.is_code7`, `retirement.l2`, `retirement.l2_e05`, `retirement.l2_e09`, `retirement.l2_e19`, `retirement.l2_e22`, `retirement.l2_e23`, `retirement.l2_exc`, `retirement.miscoded`, `retirement.not_beneficiary`, `retirement.not_beneficiary_if_death`, `retirement.over59_all_year`, `retirement.screen_refused`, `retirement.sec457`, `retirement.sec457_if_under59`, `retirement.taxable`, `retirement.under59`, `retirement.under59_if_code7`, `retirement.under59_if_young`, `s2.e05_over`, `s2.e05_total`, `s2.tax_favored_accounts`, `sa.e05_amounts`, `sa.e05_claimed`, `person.x_hsa_prior_excess_if_hsa`, `f5329.has_excess`, `f5329.l48`, `f5329.l49`, `f5329.l49_base`, `f5329.l49_tax`, `f5329.rate6`, `f5329.zero`, `person.has_hsa`, `person.x_hsa_value`, `person.x_other`
+- **Severity:** low
+- **Tags:** retirement, person, question review, wording, fixed
+
+## BUG-1471 — Royalty costs that belong on Schedule E lines 9, 12 to 15 or 17 are entered on line 19 (the royalty form has only lines 10, 16 and 19)
+
+- **Caught by:** question review royalty.amt19#1 (claude-opus-5-5), finding 2, adjudicated in lane lows-gr (claude-opus-5-5, judgment, RUBRIC2)
+- **Source:** i1040se p. 7, Line 19, 'Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18'
+- **Symptom:** The royalty entry asks legal and professional fees (line 10), taxes (line 16) and other costs (line 19). Insurance, mortgage or other interest, repairs, supplies and telephone or utilities for a royalty property have their own Schedule E lines (9, 12, 13, 14, 15, 17) but are entered with the other costs on line 19. Lines 20 and 21 and every amount after them are unchanged; only the line on which a cost is printed differs.
+- **Where:** forms/2025/royalty.yaml (royalty.amt19, royalty.line19); interview/2025/questions.yaml royalty.amt19
+- **Proposed fix:** Ask the royalty's interest, insurance, repairs, supplies and utilities as amounts of their own beneath royalty.expenses_any (lines 9, 12 to 15, 17), or keep line 19 and print a statement naming each kind; a model change, at the royalty form's next substantive change.
+- **Severity:** low
+- **Tags:** royalty, line placement, question review, open
+
+## BUG-1472 — Gate review low of person.x_hsa_prior_excess (fixed in the same lane)
+
+- **Caught by:** false-no review gate:person.has_hsa#1 (claude-opus-5-5), run on the lane's gate changes, adjudicated in lane lows-gr (claude-opus-5-5, judgment, RUBRIC2)
+- **Source:** f5329 p. 2, lines 42 and 44 (the 2024 excess less 2025 distributions).
+- **Symptom:** person.x_hsa_prior_excess's 'not used up since' could read a 2025 withdrawal as using the excess up.
+- **Fix:** Bank wording only. person.x_hsa_prior_excess help: money taken out in 2025 does not count as used up. Lows start no further round: the questions' subjects are due at the next sampling.
+- **Fix lines:** person.x_hsa_prior_excess
+- **Siblings checked:** `person.x_hsa_prior_excess_if_hsa`, `f5329.has_excess`, `f5329.l48`, `f5329.l49`, `f5329.l49_base`, `f5329.l49_tax`, `f5329.rate6`, `f5329.zero`, `person.has_hsa`, `person.x_hsa_value`, `person.x_other`
+- **Severity:** low
+- **Tags:** person, false_no review, wording, fixed
+
+## BUG-1473 — person.edu and dependent.edu: a December 2025 payment for a term starting in early 2026, a single course, and tuition a relative or a loan paid may be answered No
+
+- **Caught by:** false-no review gate:person.edu_only_student#1 (claude-opus-5-5), findings 0 to 2, adjudicated in lane lows-gr (claude-opus-5-5, judgment, RUBRIC2)
+- **Source:** i8863 p. 2: expenses paid in 2025 for academic periods beginning in 2025 or the first 3 months of 2026; 'Qualified education expenses paid on behalf of the student by someone other than the student (such as a relative) are treated as paid by the student'; Table 1, the lifetime learning credit is 'Available for one or more courses'.
+- **Symptom:** person.edu ('In 2025, was tuition or a required fee paid for this person as a student at a college, university or trade school?') and its twin dependent.edu name none of the three cases in their help, so a filer whose December 2025 payment was for a January 2026 term, who took one course for work, or whose tuition a relative or a loan paid may answer No and lose the credit.
+- **Where:** interview/2025/questions.yaml person.edu and dependent.edu (help); twins (tools/check_twins.py)
+- **Proposed fix:** Help of both twins: 'Whoever paid counts, a relative or a loan included, and so does 2025 tuition for a term starting by March 2026. One course is enough.' Made together, since the two are twins; dependent.edu belongs to another lane this wave (hand-off from lane lows-gr).
+- **Severity:** low
+- **Tags:** person, dependent, false_no review, wording, open
+
+## BUG-1474 — Review lows of the royalty questions royalty.amt19 and royalty.expenses_any (fixed in the same lane)
+
+- **Caught by:** question review royalty.amt19#1 (finding 2) and false-no review gate:royalty.expenses_any#1 (findings 0, 3 and 4) (claude-opus-5-5), adjudicated in lane lows-gr (claude-opus-5-5, judgment, RUBRIC2)
+- **Source:** i1040se p. 7, Line 19, 'any ordinary and necessary expenses not listed on lines 5 through 18'; p. 6, Line 10, fees for tax advice and the preparation of tax forms related to royalty properties; p. 6, Lines 5 Through 21, 'all ordinary and necessary expenses, such as taxes'.
+- **Symptom:** royalty.amt19 asked for 'Other costs' without saying other than what. royalty.expenses_any asked 'Did you pay costs for it' with no spouse phrase, though the royalty entry is per return, and its examples named only oil and gas costs, so a spouse's payment, a property tax billed on the interest, or a copyright's or patent's agent commission might be answered No.
+- **Fix:** Bank wording only. royalty.amt19: prompt 'Other costs of it, apart from the fees and taxes above and depletion, ...'. royalty.expenses_any: prompt with the spouse phrase; help names a fee for tax advice or return preparation, a property tax billed on the interest, and a copyright's or patent's agent commission or maintenance fee. Lows start no further round: the questions' subjects are due at the next sampling.
+- **Fix lines:** royalty.amt19, royalty.expenses_any
+- **Siblings checked:** `royalty.line19`, `royalty.line10`, `royalty.line16`, `rental.amt11`, `rental.amt11_if_any`, `rental.amt15`, `rental.amt15_if_any`, `rental.amt5`, `rental.amt5_if_any`, `rental.amt7`, `rental.amt7_if_any`, `rental.amt8`, `rental.amt8_if_any`, `rental.amt9_if_any`, `rental.has_advertising`, `rental.has_cleaning`, `rental.has_commissions`, `rental.has_insurance`, `rental.has_management`, `rental.has_supplies`
+- **Severity:** low
+- **Tags:** royalty, question review, false_no review, wording, fixed
+
+## BUG-1475 — New York class M worked definition instances no return reaches, and routed New York cases by the federal profile's targets
+
+- **Date:** 2026-11-30
+- **Caught by:** lane lows-ny of the 2026-11-25 wave (claude-opus-5-5, judgment), reproducing the class M item of BUG-0424 (research/audits/ny/BUG-0424_lows.md).
+- **Source:** ny_it201i-html, Tax computation worksheet 1 (a joint-filer worksheet, rate 5.5%) and worksheet 2 ("your taxable income (line 38) is more than $161,550", joint amounts); ny_it201i p. 33, the worksheets apply only to New York AGI of more than $107,650.
+- **Symptom:** Reproduced on 2b13aba5: classm-jobs --ny --docs ny_tcw,ny_tcw_first --include-fixtures built classm.ny_tcw.2 (a single filer with worksheet 2's joint Recapture Base, start $161,550) and classm.ny_tcw_first.2 (a single filer with worksheet 1's 5.5%), and classm.ny_tcw.1 and ny_tcw_first.1 on a joint return with New York AGI of $54,325, below the $107,650 the worksheets need: pairings no return files. Second defect found doing so: classm-jobs took the federal full profile's targets in New York mode, so a New York return the New York profile refuses could be sampled and a case kept only the federal route's answers.
+- **Root cause:** evaluateAll works every line, so every caller's definition instance is present on every return; the instance selection took any computed one. The targets line read loadInterview("full") whatever the jurisdiction.
+- **Tool change:** engine/src/classm.ts: a definition instance is a candidate only when the evaluation of the return's interview targets reaches it; in New York mode the targets are the New York profile's (which include the federal full profile's), as mutate.ts already does. Prospective: class M jobs are built at each review run; no fixture or log changes.
+- **Validation:** the same command after the change: classm.ny_tcw.1 and .2 are single filers with worksheet 8's single amounts (start $215,400) at New York AGI $223,401 and $308,000; classm.ny_tcw_first.1 is a joint return with worksheet 1's 5.5% at New York AGI $111,050. ny_tcw covers 3 of 4 branches on the route, ny_tcw_first 4 of 8 (before: 4/4 and 6/8, partly from unreachable pairings).
+- **Tags:** new-york; review-tools; class M; tool change; low; fixed
+
+## BUG-1476 — Closure: BUG-0424 is fixed: the IT-2 record for foreign income without a Form W-2 is refused, and the render and class M prompts carry each linked reading
+
+- **Closes:** BUG-0424 (the items BUG-1365 left open: the foreign-income IT-2 record and the three review-tool items)
+- **Closure:** fixed
+- **Caught by:** lane lows-ny of the 2026-11-25 wave (claude-opus-5-5, judgment), T-244.
+- **Fix:** (1) Foreign earned income without a Form W-2 (ny_it2 p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2"). Reproduced: employer wages with no W-2 already refuse federally (scope.wages_no_form; a probe with it Yes refused ny_it201.line33 and line46 by scope.other_income), but household employee wages (federal line 1b), Schedule C fees, which the list names ("professional fees") reached lines 72 and 73 with no question. New question ny_it201.ask.foreign_no_w2 (order 1050 seq 15, beside the W-2 list), asked when ny_it201.has_pay_no_w2 (federal line 1b more than zero, Schedule 1 line 3 not zero); a Yes refuses lines 72 and 73 (ny_it201.gate.foreign_no_w2). Reading registered as amb.ny.2025.foreign_no_w2 (decided under the owner's delegation of 2026-11-24). Default false in fixtures/ny/2025/defaults.json. (2) Render and class M prompts: tools/transcription/transcribe.py linked_ambiguities, ambiguity_cite_lines, ambiguity_section; render_compare.py gives the page each linked register entry cites (source_context) and a section stating each entry's question and chosen reading; classm.py does the same for every entry the document's lines link. Dry run of ny_rs render: the prompt now carries amb.ny.2025.whole_dollars and ny_it201i p. 2 ("Increase amounts that are 50 cents or more to the next dollar"), which the schedule's own citations did not give (test_ny_review.py test_render_and_classm_prompts_carry_each_linked_reading_and_its_page). Prospective for every form, federal included (inference-cost rule). (3) Class M case binding: BUG-1475.
+- **Fix lines:** ny_it201.ask.foreign_no_w2, ny_it201.has_pay_no_w2, ny_it201.gate.foreign_no_w2, ny_it201.line72, ny_it201.line73
+- **Siblings checked:** `ny_it201.ask.other_withholding`, `ny_it201.gate.other_withholding`, `ny_it201.has_other_payments` (the other refusal of lines 72 and 73; unchanged, listed first so its refusal still comes first), `ny_it201.line74` (Yonkers, zero and refused elsewhere), the `$ny_it2` records (unchanged; the W-2 record is still asked of every W-2), `scope.wages_no_form` (employer wages with no W-2, refused federally before New York), `person.se_screen` (a partner's net earnings from self-employment, K-1 box 14 code A, refused federally, so not tested by the gate)
+- **Regression predictions:** fixtures ny.refuse.foreign_no_w2.business, .household, .business_loss (lines 72 and 73 refused) and ny.foreign_no_w2.not_asked (W-2 only: gate false, line 72 $1,200, line 73 $500), predicted by hand before evaluating.
+- **Tags:** new-york; closure; lane-lows-ny
+
+## BUG-1477 — Closure: BUG-1432 is fixed: the FBAR question names cash-value policies, fund shares and a U.S. bank's branch abroad
+
+- **Closes:** BUG-1432
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** fincen114 p. 4, Financial Account, 'an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund'; 'an account maintained with a branch of a United States bank that is physically located outside of the United States is a foreign financial account'.
+- **Fix:** interview/2025/questions.yaml sb.fbar_required help opens: 'A cash-value insurance or annuity policy, fund shares and an account at a U.S. bank's branch abroad count as accounts.' Wording only.
+- **Fix lines:** sb.fbar_required
+- **Siblings checked:** sb.line7a (its help already names these accounts, unchanged); sb.form8938 (Form 8938's own asset rules, unchanged); sb.fbar_required_if_foreign (its gate line, unchanged).
+- **Regression predictions:** wording only; no value or refusal changes.
+- **Tags:** sb, FBAR, wording, fixed
+
+## BUG-1478 — Closure: BUG-1433 is fixed: the foreign-trust tick counts free use of the trust's property
+
+- **Closes:** BUG-1433
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i3520 p. 1, Who Must File, item 3, '(2) the uncompensated use of trust property'; i3520 p. 4, Distribution.
+- **Symptom:** Reproduced in part: the tick sb.trust_any (the question beneath gate sb.foreign_trust_any) already counted 'a loan from it'; free use of its property was not named.
+- **Fix:** sb.trust_any help: 'Count selling or lending to it, a loan from it, free use of its property, anything it paid for you, ...'. The foreign pension or savings arrangement set up as a trust (finding 5) is left to the existing 'If unsure, answer Yes' and the Stiftung/Anstalt/waqf sentence.
+- **Fix lines:** sb.trust_any
+- **Siblings checked:** sb.line8 (its prompt names a loan and free or cheap use), sb.trust_owner, sb.territory_any (unchanged); sb.foreign_any and sb.foreign_trust_any (the gates reading the tick, unchanged).
+- **Regression predictions:** wording only; no value or refusal changes.
+- **Tags:** sb, Form 3520, wording, fixed
+
+## BUG-1479 — Closure: BUG-1406 is fixed: Schedule B line 8 counts a relative's loan or free use and a loan still owed
+
+- **Closes:** BUG-1406
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i3520 p. 1, Who Must File, item 3, 'you or a U.S. person related to you received (1) a loan of cash or marketable securities ... or (2) the uncompensated use of trust property', 'such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you'; p. 6, Reportable Event.
+- **Symptom:** Of the three duties, two already reach sb.line8's prompt: an outstanding qualified obligation is a loan the filer 'at any time ... lent' or received, and a domestic trust that became foreign is one the filer 'set up' that 'still existed in 2025'. The related person's loan or free use did not.
+- **Fix:** sb.line8 help adds: 'If you are one of its beneficiaries, count also a loan from it that you or a relative still owed in 2025, and a relative's free use of its property.'; its citation adds the two i3520 quotes. A Yes refuses as before (Form 3520).
+- **Fix lines:** sb.line8
+- **Siblings checked:** sb.trust_any (parent; free use added, BUG-1433), sb.trust_owner (owners refused there), sb.line8_if_foreign (unchanged).
+- **Regression predictions:** wording; every fixture states sb.line8; no value changes.
+- **Tags:** sb, Form 3520, wording, fixed
+
+## BUG-1480 — Closure: BUG-1434 is fixed: the property-tax questions leave out tax paid in 2025 that was owed only from 2026
+
+- **Closes:** BUG-1434
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i1040sca p. 6, Line 5b, 'Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025. State or local law determines whether and when a property tax is assessed, which is generally when the taxpayer becomes liable for the property tax imposed.'
+- **Fix:** sa.property_tax_other_any's list item '2026 tax paid before it was billed' becomes 'tax paid in 2025 that you did not owe until 2026, such as a 2026 bill paid early'; sa.property_tax_leave_out's help sentence 'Tax is billed when it is assessed under state or local law.' becomes 'You owe a tax from the date local law makes you liable for it (it is assessed), which can come after the bill; leave out tax paid in 2025 that you owed only from 2026.'
+- **Fix lines:** sa.property_tax_other_any, sa.property_tax_leave_out
+- **Siblings checked:** sa.line5b (its source already says 'assessed'), sa.property_tax_leave_out_if_any (unchanged); sa.property_tax_other_if_home (its gate line, unchanged).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** sa, property tax, wording, fixed
+
+## BUG-1481 — Closure: BUG-1436 is fixed: the household-help question counts a second home, a relative's carer and a program-paid worker
+
+- **Closes:** BUG-1436
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** p926 p. 3, Household work, 'Household work is work done in or around your home', 'unless the services are performed in or around your private home'; pp. 3-4, 'If an agency provides the worker and controls what work is done and how it is done, the worker isn't your employee'.
+- **Fix:** s2.household_help help: 'Count a worker you choose and direct even if a payroll service, registry or care program's agent handles the pay, work at a second home, a carer you direct for a relative in the relative's home, a private driver, and pay in 2025 for 2024 work. Do not count a company that sends and directs its own staff.' The relative's-home case is a reading registered as amb.2025.household_carer_relative_home (decided under the owner's delegation of 2026-11-24): the wider Yes leads to s2.household_employee, whose Yes refuses (Schedule H).
+- **Fix lines:** s2.household_help
+- **Siblings checked:** s2.household_employee (the pay tests, unchanged), s2.household_employee_if_help (the child's gate line, unchanged).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** s2, Schedule H, wording, ambiguity, fixed
+
+## BUG-1482 — Closure: BUG-1456 is fixed: the line 11 help states the hosted student's conditions
+
+- **Closes:** BUG-1456
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** p526 p. 6, Expenses Paid for Student Living With You: '1. Lives in your home under a written agreement between you and a qualified organization', '2. Isn't your relative ... or dependent', '3. Is a full-time student in the 12th or any lower grade'; p. 6, Tip, up to $50 a month; p. 25, Student living with you, the 30% limit.
+- **Fix:** sa.line11 help: 'up to $50 a month for a student in grade 12 or below, not your relative or dependent, living with you under a written agreement with a charity'. The 30% limit is not a separate fix: sa.charity_limited (asked of every filer who gave, before line 11) refuses when the income limits reduce any gift, and its help names the 30% class.
+- **Fix lines:** sa.line11
+- **Siblings checked:** sa.charity_limited, sa.charity_limited_if_gifts (unchanged); sa.line11_if_gifts (its gate line, unchanged).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** sa, charity, wording, fixed
+
+## BUG-1483 — Closure: BUG-1457 is fixed: the basis question gives the 2010 Form 8939 carryover basis
+
+- **Closes:** BUG-1457
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i8939 p. 1, 'the modified carryover basis rules of section 1022', 'Generally, the recipient's basis is the lesser of the decedent's adjusted basis or the fair market value (FMV) at the date of the decedent's death'; p. 2, Statement to Recipients.
+- **Fix:** sales.correct_basis: the source's inherited-property list adds the modified carryover basis for a 2010 decedent whose executor filed Form 8939 (as shown on the executor's statement, with any Basis Increase), with the i8939 citation; the interview help adds 'For property of someone who died in 2010 whose executor filed Form 8939, use the basis the executor reported to you.' Prepared, not refused: the statement gives the basis.
+- **Fix lines:** sales.correct_basis
+- **Siblings checked:** sales.box (holding period, already names the case), sales.special (unchanged); sales.b_difference and sales.e (read the basis; values unchanged, wording only).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** sales, basis, wording, fixed
+
+## BUG-1484 — Closure: BUG-1459 and BUG-1460 are fixed: the special-sale question refuses a carried interest held 3 years or less and a conversion transaction
+
+- **Closes:** BUG-1459 and BUG-1460
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i8949 p. 3, Section 1061 Reporting, 'Section 1061 recharacterizes certain long-term capital gains of a partner that holds one or more applicable partnership interests as short-term capital gains'; p550 p. 78, Conversion Transactions, 'Generally, all or part of a gain on a conversion transaction is treated as ordinary income', 'Substantially all of your expected return from the transaction is due to the time value of your net investment'.
+- **Fix:** sd.special_any (source, label and interview prompt) adds two items: an applicable partnership interest (carried interest) held 3 years or less, and a position held as part of a conversion transaction (for example buying property while agreeing at the same time to sell it later at a set price); the citation adds both passages. The conversion case goes in this list, not in sd.sec1256, because its Form 6781 refusal would name the wrong form. The refusal of sales.special (Schedule D special gains worksheets) now names every kind the list asks about; its remedy text changes in the 36 expected refusals of fixtures/2025/sd.json (text only).
+- **Fix lines:** sd.special_any, sales.special
+- **Siblings checked:** sd.sec1256 (straddles and section 1256 contracts, unchanged), sales.special (its one reader; remedy reworded), scope.k1 (K-1 gains, refused there); sales.one (reads sales.special; unchanged).
+- **Regression predictions:** a Yes refuses as before; no value changes; sd.json remedy text only.
+- **Tags:** sd, sales, carried interest, conversion transaction, missed refusal, fixed
+
+## BUG-1485 — Closure: BUG-1462 is fixed: scope.f8978 asks about any Form 8986, from an audit or an AAR, passed on through any entity
+
+- **Closes:** BUG-1462
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** i8978 p. 1, Purpose of This Form, 'originating from a BBA partnership because of a BBA examination or a BBA partnership AAR filing', 'An entity such as a trust or an estate can be both a taxable partner and pass-through partner'; p. 2, Who Must File, 'Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978'; p. 2, Example 1 (the reporting year is the year including the audited partnership's furnishing date, even for a statement passed on later); p. 2, Pass-through partner (partnerships, S corporations, trusts).
+- **Fix:** scope.f8978 (label, source, citation now i8978): 'Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?'; help: one passed on in early 2026 can still belong here; if unsure, Yes. The gate scope.business_before (label, source, tick) now also names a share in a trust or an estate; the gate labels that describe it (s2.lookback's gate, s179.prior_form_if_before) say so.
+- **Fix lines:** scope.f8978, scope.business_before, s179.prior_form_if_before, s2.lookback_ask
+- **Siblings checked:** scope.passive and s2.lookback and s179.prior_form (the other children of scope.business_before: a trust or estate beneficiary is now asked them too; over-asking only, no value changes), scope.other_line16 (the refusal, unchanged); s179.carryover_if_prior_form, s2.lookback_if_business, scope.f8978_if_business_before, scope.passive_if_business_before (the gate lines on the widened parent; expressions unchanged).
+- **Regression predictions:** wording and a wider parent; every fixture states scope.business_before or takes its default; no value changes.
+- **Tags:** scope, Form 8978, wording, gate, fixed
+
+## BUG-1486 — Closure: BUG-1463 is fixed: the alimony gate names a decree's written instrument and cash property-settlement installments
+
+- **Closes:** BUG-1463
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** p504 p. 12, Divorce or separation instrument ('A decree of divorce or separate maintenance or a written instrument incident to that decree', 'A written separation agreement'); p. 13, Payments not alimony, 'Noncash property settlements'.
+- **Fix:** s1.alimony_any prompt: 'under a divorce or separation decree, a court order, or a written agreement (including one signed as part of the divorce)'; help: 'Child support, and property other than cash handed over in a division of property, are not alimony; cash paid in installments under the decree can be.'. A gate: the wider Yes changes no value.
+- **Fix lines:** s1.alimony_any
+- **Siblings checked:** s1.alimony (the pre-2019 question beneath, unchanged), ny_it201.ask.alimony_later (reads the gate; unchanged); ny_it201.alimony_later_if_any and s1.alimony_if_any (the gate lines on it, unchanged).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** s1, alimony, wording, fixed
+
+## BUG-1487 — Closure: BUG-1464 is fixed: the QBI rental question counts work done by a manager, employee or contractor
+
+- **Closes:** BUG-1464
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment), reproduced by reading the question bank and the archived source.
+- **Source:** rp-2019-38 p. 7, 'Rental services may be performed by owners, including owners of an RPE, or by employees, agents, and/or independent contractors of the owners'.
+- **Fix:** sche.qbi_business help opens 'Work a property manager, employee or contractor does for you counts.'; the line's citation adds the Rev. Proc. 2019-38 passage. A Yes refuses as before.
+- **Fix lines:** sche.qbi_business
+- **Siblings checked:** sche.line26 (the line that refuses on it; unchanged).
+- **Regression predictions:** wording only; no value changes.
+- **Tags:** sche, QBI, wording, fixed
+
+## BUG-1488 — Closure: BUG-1458 is fixed and BUG-1426 is fixed for Schedule C: the at-risk history is asked of every business, and an amount not at risk refuses in a year with a profit
+
+- **Closes:** BUG-1458 and BUG-1426, in part: the Schedule C part; the k1p and k1s part stays open for the K-1 wiring (T-355)
+- **Closure:** fixed
+- **Caught by:** lane lows-sz of the 2026-11-25 wave (claude-opus-5-5, judgment); reproduced by reading forms/2025/sc.yaml: sc.at_risk was read only through sc.loss_allowed (a loss year), and no question asked for an earlier Form 6198.
+- **Source:** p925 p. 19, At-Risk Limits, 'You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year. If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero.'
+- **Fix:** forms/2025/sc.yaml: new input sc.at_risk_prior (a box of the biz_refused screen, 'An earlier return limited its loss under the at-risk rules', as for rentals and royalties), refused on sc.line1 (Form 6198, earlier year). New helper sc.profit_allowed (a copy of line 31) refuses on sc.not_at_risk, and sc.result's profit alternative reads it, so sc.at_risk is asked of every business and a No refuses in a year with a profit too; the loss year keeps its refusal on sc.loss_allowed. sc.at_risk (line 32) is shown only with a loss (shown_when sc.loss); its prompt no longer opens 'This business shows a loss.' Over-refusal accepted as for rentals (BUG-1429): an amount not at risk with no loss ever deducted is refused. New default sc.at_risk_prior false; the no-default files (classm.json, classm.deepseek.json, classm.gpt.json, mutation.json) state sc.at_risk_prior false for every listed business and sc.at_risk true where it was not stated (the default's value).
+- **Fix lines:** sc.at_risk_prior, sc.line1, sc.at_risk, sc.profit_allowed, sc.result
+- **Siblings checked:** sc.not_at_risk and sc.loss_allowed (unchanged, the loss year); person.sc_total, sc.profit_pos, sc.qbi (read sc.result; a refusal now reaches them in a profit year with an amount not at risk); person.sc_employer_profit and person.sc_employer_count (read sc.line31 directly; the return still refuses at s1.line3); rental.at_risk_prior, royalty.at_risk_prior (the model, unchanged); k1p.not_at_risk_if_loss, k1s.not_at_risk_if_loss (the K-1 part, left); person.sc_credit_count, person.sc_fuel_count and sc.line3 (read sc.line1; values unchanged, the new refusal propagates).
+- **Regression predictions:** fixtures sc.not_at_risk.profit_year (refused at sc.profit_allowed and s1.line3) and sc.at_risk_prior.refused (refused at sc.line1 and s1.line3), predicted before running; stage14.refuse.at_risk unchanged; no value of any other fixture changes.
+- **Tags:** sc, Form 6198, at-risk, missed refusal, fixed
+
+## BUG-1489 — sa.line11: the cash-gift question does not name treaty-country charities, whaling captains' costs, or the travel, seating-rights, acknowledgment, reimbursement, local-credit and mileage-rate rules
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: question review sa.line11#1, findings 0 to 6 and 8.
+- **Source:** i1040sca pp. 9-10 (certain Canadian, Israeli and Mexican charities; whaling captains; travel with a significant element of personal pleasure; college athletic seating rights; a contemporaneous written acknowledgment for a gift of $250 or more; amounts repaid; 14 cents a mile); p526 p. 5 (a state or local tax credit).
+- **Symptom:** A filer who follows the prompt and help leaves out a treaty-country charity or a whaling captain's costs (deduction understated) or counts pleasure travel, seating-rights payments, a $250 gift without acknowledgment, reimbursed costs or a gift earning a local credit (overstated); the mileage rate is not given. Not walked.
+- **Proposed fix:** Add to the help: the three treaty countries, '14 cents a mile', 'leave out ... a payment for the right to buy college athletic tickets, travel that was partly a vacation, costs paid back to you, a gift of $250 or more without a written acknowledgment', and 'state or local' for the tax credit. Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sa.line11
+- **Severity:** low
+- **Tags:** sa, charity, question review, wording, open
+
+## BUG-1490 — sales.correct_basis: the prompt and help omit basis rules its source states (compensation income on option stock, trades, a spouse's basis, the gift loss rule and gift tax, alternate valuation, Schedule A (Form 8971), bond and short-sale adjustments)
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: question review sales.correct_basis#1, findings 0 to 6.
+- **Source:** i8949 pp. 6-7 (option stock, Schedule A (Form 8971), OID and bond premium); p550 pp. 59-61 (property received for services, trades, spouse, gifts, alternate and special-use valuation), p. 86 (short sales).
+- **Symptom:** The line's source lists these rules; the interview shows a three-sentence prompt and a short help, so a filer selling option stock, property from a trade or a spouse, a gift below the donor's basis, or a bond with premium amortized can enter a basis the rules do not give. Most cases understate basis (tax overstated); a basis above the Form 8971 value or a gift loss figured from the donor's cost understates tax. Not walked; existed before this lane's one-sentence 2010 addition.
+- **Proposed fix:** A child question beneath the basis for 'how did you get it' (bought, option or work, gift, inheritance, trade, from a spouse) giving each rule where it applies, per T-309's per-sale basis children. Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sales.correct_basis
+- **Severity:** low
+- **Tags:** sales, basis, question review, wording, open
+
+## BUG-1491 — Federal QBI rental question and screen do not name a self-rental to a commonly controlled business
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: question review sche.qbi_business#1 finding 0, screen review sche.qbi_business#1 finding 0.
+- **Source:** i8995 p. 2, 'The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A.'
+- **Symptom:** A filer renting a building to a business they control, with little landlord work, answers No; the rental is left out of QBI (deduction understated, tax overstated). The Yes refuses, so the fix only widens the refusal.
+- **Proposed fix:** Help: 'Yes also for a rental to a business you or your family control.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sche.qbi_business
+- **Severity:** low
+- **Tags:** sche, QBI, question review, screen review, wording, open
+
+## BUG-1492 — sd.special_any: the carried-interest item names only an interest the filer got for the filer's own work
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: question review sd.special_any#1, finding 0.
+- **Source:** i8949 p. 3, Section 1061 Reporting, 'held by a taxpayer, directly or indirectly, in connection with the performance of substantial services by the taxpayer or any other related person'.
+- **Symptom:** A filer holding a partnership interest issued for a relative's services, or held through another entity, answers No, and a gain that is short-term under section 1061 is taxed as long-term. Rare.
+- **Proposed fix:** Item: 'a share of a partnership you (or a relative) got for work for an investment business, held directly or through another entity (a carried interest), held 3 years or less'. Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sd.special_any
+- **Severity:** low
+- **Tags:** sd, carried interest, question review, wording, open
+
+## BUG-1493 — Foreign trust tick (sb.trust_any): a past transferor with no 2025 dealings, an owner whose trust had no income, a trust-guaranteed loan, a foreign investment trust, a foreign court's supervision and a nonresident trustee in the U.S. may be answered No
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: false-no review gate:sb.foreign_trust_any#1 findings 0 to 5; screen review gate:sb.foreign_trust_any#1 findings 0 and 1.
+- **Source:** i1040sb p. 3, Line 8, 'a foreign trust that existed during 2025'; i3520 p. 1, Who Must File, item 2 ('even if there have been no transactions'); p. 4, Distribution (credit guaranteed or secured by trust assets; payments above fair market value); cfr-26-301-7701-7 pp. 1-2 (court test; a nonresident alien is not a United States person).
+- **Symptom:** The tick asks about a tie 'abroad' in 2025; the help names most roles but a filer who funded a trust years ago, one taxed as owner of a trust with no income, a beneficiary whose bank loan the trust guaranteed, a holder of a foreign investment trust, or a beneficiary of a U.S.-administered trust a foreign court supervises (or with a nonresident trustee in the U.S.) can answer No, and sb.line8 or sb.trust_owner (Form 3520 refusals) are not asked. Information-return duties; no amount on lines 1 to 37 changes. Not walked.
+- **Proposed fix:** Help: 'Count a trust you gave to in any earlier year if it still existed in 2025, a loan or credit card the trust guarantees, units of a foreign investment trust, and a trust a court abroad supervises.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sb.trust_any
+- **Severity:** low
+- **Tags:** sb, Form 3520, false-no review, screen review, wording, open
+
+## BUG-1494 — scope.business_before: a self-employed filer may not count as having 'a business', and an interest held through a revocable trust or single-member LLC may be answered No
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: false-no review gate:scope.business_before#1 findings 3 and 4.
+- **Source:** i4562 p. 5, Line 10 (section 179 carryover from 2024); i8978 p. 2, Pass-through partner.
+- **Symptom:** A freelancer with a 2024 section 179 carryover, or an owner holding a partnership share through a revocable trust or single-member LLC, answers No; s179.prior_form, scope.passive or scope.f8978 are not asked. A current K-1 is refused by scope.k1, so the gap is the carryover and a Form 8986 for an interest since sold. Not walked.
+- **Proposed fix:** Tick help: 'Count freelance or gig work you did for yourself, and what you held through your own trust or LLC.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** scope.business_before
+- **Severity:** low
+- **Tags:** scope, false-no review, wording, open
+
+## BUG-1495 — Federal alimony gate: payments to third parties (premiums, a co-owned home's costs, bills paid for the recipient) may be answered No
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: false-no review gate:s1.alimony_any#1 findings 0 to 2.
+- **Source:** p504 p. 13, Payments to a third party, 'Cash payments, checks, or money orders to a third party on behalf of your spouse under the terms of your divorce or separation instrument can be alimony'; payments for a home owned by both, 'some of your payments may be alimony'; life insurance premiums when the former spouse owns the policy.
+- **Symptom:** A payer under a pre-2019 instrument who pays premiums on a policy the former spouse owns, or a jointly owned home's mortgage, or a recipient whose bills are paid for her, answers No; the pre-2019 alimony questions (Schedule 1 lines 2a and 19a) are not asked. Not walked.
+- **Proposed fix:** Help: 'Count payments to others under the decree: her or his rent, mortgage, medical bills or tuition, and premiums on a life insurance policy the other person owns. If you received, count what was paid for you.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** s1.alimony_any
+- **Severity:** low
+- **Tags:** s1, alimony, false-no review, wording, open
+
+## BUG-1496 — s2.household_help: a student babysitter, a relative paid to care, a nanny paid by the filer's parent, and back pay for years before 2024 may be answered No
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: false-no review gate:s2.household_help#1 findings 0 to 3.
+- **Source:** p926 p. 3, Household work ('Babysitters'), the exceptions for a spouse, a child under 21 and a parent (which make other relatives count); household wages counted in the year paid.
+- **Symptom:** Parents paying a student babysitter, a filer paying a sibling to care for a child, a filer whose parent pays the nanny the filer directs, or one paying 2023 back wages in 2025 may answer No; s2.household_employee (Schedule H refusal) is not reached. Not walked.
+- **Proposed fix:** Prompt examples add 'a babysitter'; help: 'Count a relative you pay, a worker you direct even if someone else pays them for you, and pay in 2025 for work in any earlier year.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** s2.household_help
+- **Severity:** low
+- **Tags:** s2, Schedule H, false-no review, wording, open
+
+## BUG-1497 — sc.at_risk_prior: a spouse's earlier separate return, and a Form 6198 that was due but never filed, may be answered No
+
+- **Caught by:** the sampled reviews of lane lows-sz (wave 2026-11-25), claude-opus-5-5, adjudicated in the lane (claude-opus-5-5, judgment), 2026-11-30: screen review sc.at_risk_prior#1 findings 1 and 2.
+- **Source:** p925 p. 19, Form 6198, 'File Form 6198 with your tax return if: a. You have a loss ... and b. You aren't at risk for some of your investment'; 'You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year'.
+- **Symptom:** A business whose at-risk history sits on the spouse's earlier separate return, or whose owner should have filed Form 6198 and did not, is answered No; the carryover is not refused. Where the amount at risk is now below zero, sc.at_risk (asked of every business) still refuses. Not walked.
+- **Proposed fix:** Help: 'Count your spouse's earlier returns, and a year a loss came with money not at risk even if Form 6198 was not filed.' Wording; left for the question's next change under the one-review-per-round rule (the round found only lows).
+- **Proposed fix lines:** sc.at_risk_prior
+- **Severity:** low
+- **Tags:** sc, Form 6198, screen review, wording, open

@@ -1,14 +1,14 @@
 {
  "bank": {
   "evaluation_failures": 0,
-  "fixtures": 2813,
+  "fixtures": 2824,
   "generated": 500,
   "partial_bases": 40,
   "partial_records": 0,
   "return_states": {
-   "completed": 1624,
-   "incomplete": 389,
-   "refused": 1300
+   "completed": 1625,
+   "incomplete": 392,
+   "refused": 1307
   },
   "seed": 20261026
  },
@@ -273,7 +273,7 @@
  "lines": [
   {
    "absent": 0,
-   "agree": 3262,
+   "agree": 3273,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -281,7 +281,7 @@
    },
    "candidate": "ny_it201.item_c",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -550,8 +550,8 @@
    ],
    "differ": 51,
    "handle": "C",
-   "in_scope": 3313,
-   "in_scope_agree": 3262,
+   "in_scope": 3324,
+   "in_scope_agree": 3273,
    "invalid": 0,
    "kinds": {
     "candidate-unknown": 34,
@@ -574,7 +574,7 @@
    "project": "ny_it201.item_c",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -1106,7 +1106,7 @@
   },
   {
    "absent": 0,
-   "agree": 2428,
+   "agree": 2439,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -1114,7 +1114,7 @@
    },
    "candidate": "ny_it201.item_h_count",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -1602,33 +1602,33 @@
    ],
    "differ": 885,
    "handle": "H (count)",
-   "in_scope": 3179,
-   "in_scope_agree": 2428,
+   "in_scope": 3190,
+   "in_scope_agree": 2439,
    "invalid": 0,
    "kinds": {
     "project-refuses": 134,
-    "project-unknown": 17,
-    "value": 734
+    "project-unknown": 19,
+    "value": 732
    },
    "kinds_by_return": {
     "completed": {
-     "value": 300
+     "value": 297
     },
     "incomplete": {
-     "project-unknown": 14,
-     "value": 143
+     "project-unknown": 16,
+     "value": 147
     },
     "refused": {
      "project-refuses": 134,
      "project-unknown": 3,
-     "value": 291
+     "value": 288
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.item_h_count",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -2803,7 +2803,7 @@
   },
   {
    "absent": 0,
-   "agree": 85,
+   "agree": 83,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -2811,7 +2811,7 @@
    },
    "candidate": "ny_it201.line1",
    "candidate_shown_when": null,
-   "compared": 3727,
+   "compared": 3744,
    "completed_witnesses": [
     {
      "candidate": {
@@ -3121,14 +3121,14 @@
     },
     {
      "candidate": {
-      "cents": 3440802,
+      "cents": 3810333,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "f1040.line1z",
        "value": {
-        "cents": 3440802,
+        "cents": 3810333,
         "kind": "money"
        }
       }
@@ -3156,7 +3156,49 @@
      ],
      "project_return": "completed",
      "source": {
-      "index": 41,
+      "index": 45,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 2777243,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.line1z",
+       "value": {
+        "cents": 2777243,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "ny_it201i",
+       "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
+      },
+      "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
+      "gate": "ny_it201.gate.part_year_state",
+      "kind": "refusal",
+      "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.gate.part_year_state",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 65,
       "kind": "generated",
       "seed": 20261026
      }
@@ -3205,48 +3247,6 @@
     },
     {
      "candidate": {
-      "cents": 948260,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "f1040.line1z",
-       "value": {
-        "cents": 948260,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-refuses",
-     "project": {
-      "cite": {
-       "doc": "ny_it201i",
-       "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
-      },
-      "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
-      "gate": "ny_it201.gate.part_year_state",
-      "kind": "refusal",
-      "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.gate.part_year_state",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "index": 81,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
       "cents": 11105869,
       "kind": "money"
      },
@@ -3288,31 +3288,31 @@
      }
     }
    ],
-   "differ": 3642,
+   "differ": 3661,
    "handle": "1",
-   "in_scope": 2863,
-   "in_scope_agree": 74,
+   "in_scope": 2873,
+   "in_scope_agree": 70,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 27,
-    "project-refuses": 826,
-    "project-unknown": 2735,
-    "value": 54
+    "project-refuses": 831,
+    "project-unknown": 2748,
+    "value": 55
    },
    "kinds_by_return": {
     "completed": {
-     "project-refuses": 53,
-     "project-unknown": 1572
+     "project-refuses": 50,
+     "project-unknown": 1575
     },
     "incomplete": {
-     "project-refuses": 58,
-     "project-unknown": 300
+     "project-refuses": 61,
+     "project-unknown": 303
     },
     "refused": {
      "candidate-refuses": 27,
-     "project-refuses": 715,
-     "project-unknown": 863,
-     "value": 54
+     "project-refuses": 720,
+     "project-unknown": 870,
+     "value": 55
     }
    },
    "open_at_triage": false,
@@ -3320,9 +3320,9 @@
    "project": "ny_it201.line1",
    "shown_when": null,
    "sources": {
-    "fixture": 2814,
+    "fixture": 2824,
     "generated": 500,
-    "partial": 413
+    "partial": 420
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -4653,7 +4653,7 @@
   },
   {
    "absent": 0,
-   "agree": 3091,
+   "agree": 3102,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -4661,7 +4661,7 @@
    },
    "candidate": "ny_it201.line2",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -4737,14 +4737,14 @@
     },
     {
      "candidate": {
-      "cents": 39269,
+      "cents": 12196,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "f1040.line2b",
        "value": {
-        "cents": 39269,
+        "cents": 12196,
         "kind": "money"
        }
       }
@@ -4752,35 +4752,35 @@
      "instance": "ny_it201",
      "kind": "value",
      "project": {
-      "cents": 39300,
+      "cents": 12200,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "f1040.line2b",
        "value": {
-        "cents": 39269,
+        "cents": 12196,
         "kind": "money"
        }
       }
      ],
      "project_return": "completed",
      "source": {
-      "index": 107,
+      "index": 45,
       "kind": "generated",
       "seed": 20261026
      }
     },
     {
      "candidate": {
-      "cents": 4999981,
+      "cents": 25210,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "f1040.line2b",
        "value": {
-        "cents": 4999981,
+        "cents": 25210,
         "kind": "money"
        }
       }
@@ -4788,21 +4788,21 @@
      "instance": "ny_it201",
      "kind": "value",
      "project": {
-      "cents": 5000000,
+      "cents": 25200,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "f1040.line2b",
        "value": {
-        "cents": 4999981,
+        "cents": 25210,
         "kind": "money"
        }
       }
      ],
      "project_return": "completed",
      "source": {
-      "index": 117,
+      "index": 65,
       "kind": "generated",
       "seed": 20261026
      }
@@ -4882,28 +4882,28 @@
    ],
    "differ": 222,
    "handle": "2",
-   "in_scope": 3225,
-   "in_scope_agree": 3003,
+   "in_scope": 3236,
+   "in_scope_agree": 3014,
    "invalid": 0,
    "kinds": {
     "value": 222
    },
    "kinds_by_return": {
     "completed": {
-     "value": 24
+     "value": 27
     },
     "incomplete": {
-     "value": 29
+     "value": 27
     },
     "refused": {
-     "value": 169
+     "value": 168
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line2",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -5127,7 +5127,7 @@
   },
   {
    "absent": 0,
-   "agree": 3055,
+   "agree": 3066,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -5135,7 +5135,7 @@
    },
    "candidate": "ny_it201.line3",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -5247,42 +5247,6 @@
     },
     {
      "candidate": {
-      "cents": 6,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "f1040.line3b",
-       "value": {
-        "cents": 6,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "value",
-     "project": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "f1040.line3b",
-       "value": {
-        "cents": 6,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "index": 117,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
       "cents": 1,
       "kind": "money"
      },
@@ -5352,12 +5316,48 @@
       "kind": "generated",
       "seed": 20261026
      }
+    },
+    {
+     "candidate": {
+      "cents": 2392905,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "f1040.line3b",
+       "value": {
+        "cents": 2392905,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 2392900,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "f1040.line3b",
+       "value": {
+        "cents": 2392905,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 126,
+      "kind": "generated",
+      "seed": 20261026
+     }
     }
    ],
    "differ": 258,
    "handle": "3",
-   "in_scope": 3225,
-   "in_scope_agree": 2967,
+   "in_scope": 3236,
+   "in_scope_agree": 2978,
    "invalid": 0,
    "kinds": {
     "value": 258
@@ -5367,17 +5367,17 @@
      "value": 23
     },
     "incomplete": {
-     "value": 35
+     "value": 36
     },
     "refused": {
-     "value": 200
+     "value": 199
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line3",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -5600,7 +5600,7 @@
   },
   {
    "absent": 0,
-   "agree": 3311,
+   "agree": 3322,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -5608,7 +5608,7 @@
    },
    "candidate": "ny_it201.line4",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -5683,8 +5683,8 @@
    ],
    "differ": 2,
    "handle": "4",
-   "in_scope": 3306,
-   "in_scope_agree": 3304,
+   "in_scope": 3317,
+   "in_scope_agree": 3315,
    "invalid": 0,
    "kinds": {
     "value": 2
@@ -5698,7 +5698,7 @@
    "project": "ny_it201.line4",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -5778,7 +5778,7 @@
   },
   {
    "absent": 0,
-   "agree": 3313,
+   "agree": 3324,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -5786,12 +5786,12 @@
    },
    "candidate": "ny_it201.line5",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [],
    "differ": 0,
    "handle": "5",
-   "in_scope": 3311,
-   "in_scope_agree": 3311,
+   "in_scope": 3322,
+   "in_scope_agree": 3322,
    "invalid": 0,
    "kinds": {},
    "kinds_by_return": {},
@@ -5799,7 +5799,7 @@
    "project": "ny_it201.line5",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -5808,7 +5808,7 @@
   },
   {
    "absent": 0,
-   "agree": 3206,
+   "agree": 3219,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -5816,7 +5816,7 @@
    },
    "candidate": "ny_it201.line6",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -6029,20 +6029,20 @@
      }
     }
    ],
-   "differ": 107,
+   "differ": 105,
    "handle": "6",
-   "in_scope": 3200,
-   "in_scope_agree": 3093,
+   "in_scope": 3205,
+   "in_scope_agree": 3100,
    "invalid": 0,
    "kinds": {
-    "value": 107
+    "value": 105
    },
    "kinds_by_return": {
     "completed": {
-     "value": 32
+     "value": 28
     },
     "incomplete": {
-     "value": 28
+     "value": 30
     },
     "refused": {
      "value": 47
@@ -6052,7 +6052,7 @@
    "project": "ny_it201.line6",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -6272,7 +6272,7 @@
   },
   {
    "absent": 0,
-   "agree": 3124,
+   "agree": 3134,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -6280,7 +6280,7 @@
    },
    "candidate": "ny_it201.line7",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -6493,30 +6493,30 @@
      }
     }
    ],
-   "differ": 189,
+   "differ": 190,
    "handle": "7",
-   "in_scope": 3159,
-   "in_scope_agree": 2970,
+   "in_scope": 3172,
+   "in_scope_agree": 2982,
    "invalid": 0,
    "kinds": {
-    "value": 189
+    "value": 190
    },
    "kinds_by_return": {
     "completed": {
-     "value": 25
+     "value": 24
     },
     "incomplete": {
-     "value": 36
+     "value": 35
     },
     "refused": {
-     "value": 128
+     "value": 131
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line7",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -6736,7 +6736,7 @@
   },
   {
    "absent": 0,
-   "agree": 3312,
+   "agree": 3323,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -6744,7 +6744,7 @@
    },
    "candidate": "ny_it201.line9",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -6784,8 +6784,8 @@
    ],
    "differ": 1,
    "handle": "9",
-   "in_scope": 3288,
-   "in_scope_agree": 3287,
+   "in_scope": 3299,
+   "in_scope_agree": 3298,
    "invalid": 0,
    "kinds": {
     "value": 1
@@ -6799,7 +6799,7 @@
    "project": "ny_it201.line9",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -6844,7 +6844,7 @@
   },
   {
    "absent": 0,
-   "agree": 3304,
+   "agree": 3315,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -6852,7 +6852,7 @@
    },
    "candidate": "ny_it201.line10",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -6962,8 +6962,8 @@
    ],
    "differ": 9,
    "handle": "10",
-   "in_scope": 3305,
-   "in_scope_agree": 3296,
+   "in_scope": 3316,
+   "in_scope_agree": 3307,
    "invalid": 0,
    "kinds": {
     "value": 9
@@ -6983,7 +6983,7 @@
    "project": "ny_it201.line10",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -7203,7 +7203,7 @@
   },
   {
    "absent": 0,
-   "agree": 3175,
+   "agree": 3183,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -7211,7 +7211,7 @@
    },
    "candidate": "ny_it201.line11",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -7245,41 +7245,6 @@
      "project_return": "completed",
      "source": {
       "id": "classm.f8582.1.deepseek",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "#ny.zero",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "value",
-     "project": {
-      "cents": 382500,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s1.line5",
-       "value": {
-        "cents": 382500,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "classm.royalty.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -7422,17 +7387,52 @@
       "id": "classm.s1.14.deepseek",
       "kind": "fixture"
      }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 178200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s1.line5",
+       "value": {
+        "cents": 178240,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s1.14",
+      "kind": "fixture"
+     }
     }
    ],
-   "differ": 138,
+   "differ": 141,
    "handle": "11",
-   "in_scope": 3264,
-   "in_scope_agree": 3175,
+   "in_scope": 3273,
+   "in_scope_agree": 3183,
    "invalid": 0,
    "kinds": {
-    "project-refuses": 49,
+    "project-refuses": 51,
     "project-unknown": 28,
-    "value": 61
+    "value": 62
    },
    "kinds_by_return": {
     "completed": {
@@ -7443,9 +7443,9 @@
      "value": 1
     },
     "refused": {
-     "project-refuses": 49,
+     "project-refuses": 51,
      "project-unknown": 21,
-     "value": 4
+     "value": 5
     }
    },
    "open_at_triage": false,
@@ -7453,7 +7453,7 @@
    "project": "ny_it201.line11",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -7620,21 +7620,23 @@
       }
      ],
      "instance": "ny_it201",
-     "kind": "value",
+     "kind": "project-unknown",
      "project": {
-      "cents": 382500,
-      "kind": "money"
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
      },
      "project_operands": [
       {
        "ref": "s1.line5",
        "value": {
-        "cents": 382500,
-        "kind": "money"
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
        }
       }
      ],
-     "project_return": "completed",
+     "project_return": "incomplete",
      "source": {
       "id": "classm.royalty.1.deepseek",
       "kind": "fixture"
@@ -7832,25 +7834,23 @@
       }
      ],
      "instance": "ny_it201",
-     "kind": "project-unknown",
+     "kind": "value",
      "project": {
-      "input": "rental[a].mortgage_excess",
-      "kind": "unknown",
-      "reason": "no input supplied for rental[a].mortgage_excess"
+      "cents": 178200,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s1.line5",
        "value": {
-        "input": "rental[a].mortgage_excess",
-        "kind": "unknown",
-        "reason": "no input supplied for rental[a].mortgage_excess"
+        "cents": 178240,
+        "kind": "money"
        }
       }
      ],
-     "project_return": "incomplete",
+     "project_return": "completed",
      "source": {
-      "id": "classm.f8582.2",
+      "id": "classm.s1.14",
       "kind": "fixture"
      }
     },
@@ -7871,23 +7871,23 @@
      "instance": "ny_it201",
      "kind": "project-unknown",
      "project": {
-      "input": "household.rdp",
+      "input": "rental[a].mortgage_excess",
       "kind": "unknown",
-      "reason": "no input supplied for household.rdp"
+      "reason": "no input supplied for rental[a].mortgage_excess"
      },
      "project_operands": [
       {
        "ref": "s1.line5",
        "value": {
-        "input": "household.rdp",
+        "input": "rental[a].mortgage_excess",
         "kind": "unknown",
-        "reason": "no input supplied for household.rdp"
+        "reason": "no input supplied for rental[a].mortgage_excess"
        }
       }
      ],
      "project_return": "incomplete",
      "source": {
-      "id": "classm.royalty.2",
+      "id": "classm.f8582.2",
       "kind": "fixture"
      }
     },
@@ -8177,7 +8177,7 @@
   },
   {
    "absent": 0,
-   "agree": 3181,
+   "agree": 3189,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -8185,7 +8185,7 @@
    },
    "candidate": "ny_it201.line12",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -8398,26 +8398,26 @@
      }
     }
    ],
-   "differ": 132,
+   "differ": 135,
    "handle": "12",
-   "in_scope": 3264,
-   "in_scope_agree": 3181,
+   "in_scope": 3273,
+   "in_scope_agree": 3189,
    "invalid": 0,
    "kinds": {
-    "project-refuses": 49,
+    "project-refuses": 51,
     "project-unknown": 28,
-    "value": 55
+    "value": 56
    },
    "kinds_by_return": {
     "completed": {
-     "value": 52
+     "value": 53
     },
     "incomplete": {
      "project-unknown": 7,
      "value": 1
     },
     "refused": {
-     "project-refuses": 49,
+     "project-refuses": 51,
      "project-unknown": 21,
      "value": 2
     }
@@ -8427,7 +8427,7 @@
    "project": "ny_it201.line12",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -8576,6 +8576,43 @@
      "project_return": "incomplete",
      "source": {
       "id": "classm.f8582.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-unknown",
+     "project": {
+      "input": "royalty[r].not_at_risk",
+      "kind": "unknown",
+      "reason": "no input supplied for royalty[r].not_at_risk"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.rental_re",
+       "value": {
+        "input": "royalty[r].not_at_risk",
+        "kind": "unknown",
+        "reason": "no input supplied for royalty[r].not_at_risk"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.royalty.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -8825,43 +8862,6 @@
      "project_return": "incomplete",
      "source": {
       "id": "classm.f8582.2",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "#ny.zero",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-unknown",
-     "project": {
-      "input": "household.rdp",
-      "kind": "unknown",
-      "reason": "no input supplied for household.rdp"
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.rental_re",
-       "value": {
-        "input": "household.rdp",
-        "kind": "unknown",
-        "reason": "no input supplied for household.rdp"
-       }
-      }
-     ],
-     "project_return": "incomplete",
-     "source": {
-      "id": "classm.royalty.2",
       "kind": "fixture"
      }
     },
@@ -9151,7 +9151,7 @@
   },
   {
    "absent": 0,
-   "agree": 3232,
+   "agree": 3243,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -9159,80 +9159,8 @@
    },
    "candidate": "ny_it201.line14",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
-    {
-     "candidate": {
-      "cents": 1720425,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "s1.line7",
-       "value": {
-        "cents": 1720425,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "value",
-     "project": {
-      "cents": 1720400,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s1.line7",
-       "value": {
-        "cents": 1720425,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "index": 41,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "cents": 1688755,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "s1.line7",
-       "value": {
-        "cents": 1688755,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "value",
-     "project": {
-      "cents": 1688800,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s1.line7",
-       "value": {
-        "cents": 1688755,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "index": 81,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
     {
      "candidate": {
       "cents": 1214413,
@@ -9307,14 +9235,14 @@
     },
     {
      "candidate": {
-      "cents": 416322,
+      "cents": 15,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "s1.line7",
        "value": {
-        "cents": 416322,
+        "cents": 15,
         "kind": "money"
        }
       }
@@ -9322,21 +9250,93 @@
      "instance": "ny_it201",
      "kind": "value",
      "project": {
-      "cents": 416300,
+      "cents": 0,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s1.line7",
        "value": {
-        "cents": 416322,
+        "cents": 15,
         "kind": "money"
        }
       }
      ],
      "project_return": "completed",
      "source": {
-      "index": 442,
+      "index": 366,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 1700587,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s1.line7",
+       "value": {
+        "cents": 1700587,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 1700600,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s1.line7",
+       "value": {
+        "cents": 1700587,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 399,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 16,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s1.line7",
+       "value": {
+        "cents": 16,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s1.line7",
+       "value": {
+        "cents": 16,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 402,
       "kind": "generated",
       "seed": 20261026
      }
@@ -9344,8 +9344,8 @@
    ],
    "differ": 81,
    "handle": "14",
-   "in_scope": 3308,
-   "in_scope_agree": 3227,
+   "in_scope": 3319,
+   "in_scope_agree": 3238,
    "invalid": 0,
    "kinds": {
     "value": 81
@@ -9355,17 +9355,17 @@
      "value": 5
     },
     "incomplete": {
-     "value": 10
+     "value": 11
     },
     "refused": {
-     "value": 66
+     "value": 65
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line14",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -9472,7 +9472,7 @@
        }
       }
      ],
-     "project_return": "completed",
+     "project_return": "refused",
      "source": {
       "index": 41,
       "kind": "generated",
@@ -9591,7 +9591,7 @@
   },
   {
    "absent": 0,
-   "agree": 3301,
+   "agree": 3312,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -9599,7 +9599,7 @@
    },
    "candidate": "ny_it201.line15",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -9639,8 +9639,8 @@
    ],
    "differ": 12,
    "handle": "15",
-   "in_scope": 3260,
-   "in_scope_agree": 3248,
+   "in_scope": 3274,
+   "in_scope_agree": 3262,
    "invalid": 0,
    "kinds": {
     "value": 12
@@ -9660,7 +9660,7 @@
    "project": "ny_it201.line15",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -9880,7 +9880,7 @@
   },
   {
    "absent": 0,
-   "agree": 3176,
+   "agree": 3180,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -9888,7 +9888,7 @@
    },
    "candidate": "ny_it201.line16",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -10101,28 +10101,28 @@
      }
     }
    ],
-   "differ": 137,
+   "differ": 144,
    "handle": "16",
-   "in_scope": 3248,
-   "in_scope_agree": 3140,
+   "in_scope": 3251,
+   "in_scope_agree": 3138,
    "invalid": 0,
    "kinds": {
-    "project-refuses": 29,
-    "project-unknown": 18,
-    "value": 90
+    "project-refuses": 31,
+    "project-unknown": 19,
+    "value": 94
    },
    "kinds_by_return": {
     "completed": {
-     "value": 74
+     "value": 75
     },
     "incomplete": {
-     "project-unknown": 4,
-     "value": 3
+     "project-unknown": 5,
+     "value": 4
     },
     "refused": {
-     "project-refuses": 29,
+     "project-refuses": 31,
      "project-unknown": 14,
-     "value": 13
+     "value": 15
     }
    },
    "open_at_triage": false,
@@ -10130,7 +10130,7 @@
    "project": "ny_it201.line16",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -10854,7 +10854,7 @@
   },
   {
    "absent": 0,
-   "agree": 3080,
+   "agree": 3091,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -10862,7 +10862,7 @@
    },
    "candidate": "ny_it201.line18",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -11077,28 +11077,28 @@
    ],
    "differ": 233,
    "handle": "18",
-   "in_scope": 3105,
-   "in_scope_agree": 2872,
+   "in_scope": 3110,
+   "in_scope_agree": 2877,
    "invalid": 0,
    "kinds": {
     "value": 233
    },
    "kinds_by_return": {
     "completed": {
-     "value": 123
+     "value": 124
     },
     "incomplete": {
-     "value": 39
+     "value": 40
     },
     "refused": {
-     "value": 71
+     "value": 69
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line18",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -11423,19 +11423,19 @@
    "handle": "(check)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -11638,19 +11638,19 @@
    "handle": "27",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -11863,19 +11863,19 @@
    "handle": "32",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -12104,19 +12104,19 @@
    "handle": "33",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -12345,19 +12345,19 @@
    "handle": "35",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -12586,19 +12586,19 @@
    "handle": "37",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -12827,19 +12827,19 @@
    "handle": "38",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -13068,19 +13068,19 @@
    "handle": "(39) (ny_it201.tax_table)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -13309,19 +13309,19 @@
    "handle": "(39) (ny_it201.tax_schedule)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -13550,19 +13550,19 @@
    "handle": "(39) (ny_it201.tax_low)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -13791,19 +13791,19 @@
    "handle": "(39) (ny_it201.tcw.w1)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -14032,19 +14032,19 @@
    "handle": "(39) (ny_it201.tcw.w7)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -14273,19 +14273,19 @@
    "handle": "(39) (ny_it201.tcw.w12)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -14514,19 +14514,19 @@
    "handle": "(39) (ny_it201.tcw.w2)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -14755,19 +14755,19 @@
    "handle": "(39) (ny_it201.tcw.w3)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -14996,19 +14996,19 @@
    "handle": "(39) (ny_it201.tcw.w4)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -15237,19 +15237,19 @@
    "handle": "(39) (ny_it201.tcw.w5)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -15478,19 +15478,19 @@
    "handle": "(39) (ny_it201.tcw.w8)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -15719,19 +15719,19 @@
    "handle": "(39) (ny_it201.tcw.w9)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -15960,19 +15960,19 @@
    "handle": "(39) (ny_it201.tcw.w10)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -16201,19 +16201,19 @@
    "handle": "(39) (ny_it201.tcw.w13)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -16442,19 +16442,19 @@
    "handle": "(39) (ny_it201.tcw.w14)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -16683,19 +16683,19 @@
    "handle": "(39) (ny_it201.tcw.w15)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -16924,19 +16924,19 @@
    "handle": "(39) (ny_it201.tcw.top)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -17165,19 +17165,19 @@
    "handle": "(39) (ny_it201.tcw.mfj)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -17406,19 +17406,19 @@
    "handle": "(39) (ny_it201.tcw.single)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -17647,19 +17647,19 @@
    "handle": "(39) (ny_it201.tcw.hoh)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -17888,19 +17888,19 @@
    "handle": "(39) (ny_it201.tcw.by_status)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -18129,19 +18129,19 @@
    "handle": "(39) (ny_it201.tax_high)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -18370,19 +18370,19 @@
    "handle": "39",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -18601,19 +18601,19 @@
    "handle": "(table 2)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -18822,19 +18822,19 @@
    "handle": "(table 5)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -19053,19 +19053,19 @@
    "handle": "44",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -19294,19 +19294,19 @@
    "handle": "46",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -19535,19 +19535,19 @@
    "handle": "47",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -19776,19 +19776,19 @@
    "handle": "(47a) (ny_it201.city_tax_table)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -20017,19 +20017,19 @@
    "handle": "(47a) (ny_it201.city_tax_schedule)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -20258,19 +20258,19 @@
    "handle": "47a",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -20384,7 +20384,7 @@
   },
   {
    "absent": 0,
-   "agree": 3246,
+   "agree": 3263,
    "branches": {
     "differing_choose_lines": 2,
     "untaken": 0,
@@ -20392,7 +20392,7 @@
    },
    "candidate": "ny_it201.line48",
    "candidate_shown_when": null,
-   "compared": 3727,
+   "compared": 3744,
    "completed_witnesses": [
     {
      "candidate": {
@@ -20743,7 +20743,125 @@
      ],
      "project_return": "completed",
      "source": {
-      "index": 41,
+      "index": 45,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.h_city_hh_eligible",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "ny_it201.h_city_hh_eligible",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "ny_it201.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "ny_it201i",
+       "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
+      },
+      "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
+      "gate": "ny_it201.gate.part_year_state",
+      "kind": "refusal",
+      "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.gate.hh_city_mfs",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "ny_it201.gate.hh_city_over7",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "ny_it201.item_c",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "ny_it201.item_c",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "ny_it201.hh_city_by_status",
+       "value": {
+        "cite": {
+         "doc": "ny_it201i",
+         "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
+        },
+        "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
+        "gate": "ny_it201.gate.part_year_state",
+        "kind": "refusal",
+        "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "index": 65,
       "kind": "generated",
       "seed": 20261026
      }
@@ -20979,124 +21097,6 @@
      ],
      "project_return": "completed",
      "source": {
-      "index": 81,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "ny_it201.h_city_hh_eligible",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "ny_it201.h_city_hh_eligible",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "false",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "ny_it201.h_zero",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-refuses",
-     "project": {
-      "cite": {
-       "doc": "ny_it201i",
-       "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
-      },
-      "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
-      "gate": "ny_it201.gate.part_year_state",
-      "kind": "refusal",
-      "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.gate.hh_city_mfs",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "ny_it201.gate.hh_city_over7",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "ny_it201.item_c",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "ny_it201.item_c",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "false",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "ny_it201.hh_city_by_status",
-       "value": {
-        "cite": {
-         "doc": "ny_it201i",
-         "locator": "p. 3, New York nonresidents and part-year residents, \"you must file Form IT-203, Nonresident and Part-Year Resident Income Tax Return\""
-        },
-        "form": "Form IT-203, Nonresident and Part-Year Resident Income Tax Return",
-        "gate": "ny_it201.gate.part_year_state",
-        "kind": "refusal",
-        "remedy": "This tool prepares Form IT-201 for a full-year New York State and New York City resident only; a nonresident or part-year resident files Form IT-203."
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
       "index": 89,
       "kind": "generated",
       "seed": 20261026
@@ -21105,8 +21105,8 @@
    ],
    "differ": 481,
    "handle": "48",
-   "in_scope": 3242,
-   "in_scope_agree": 3237,
+   "in_scope": 3259,
+   "in_scope_agree": 3254,
    "invalid": 0,
    "kinds": {
     "project-refuses": 476,
@@ -21114,10 +21114,10 @@
    },
    "kinds_by_return": {
     "completed": {
-     "project-refuses": 53
+     "project-refuses": 50
     },
     "incomplete": {
-     "project-refuses": 58
+     "project-refuses": 61
     },
     "refused": {
      "project-refuses": 365,
@@ -21129,9 +21129,9 @@
    "project": "ny_it201.line48",
    "shown_when": null,
    "sources": {
-    "fixture": 2814,
+    "fixture": 2824,
     "generated": 500,
-    "partial": 413
+    "partial": 420
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -22453,19 +22453,19 @@
    "handle": "49",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -22694,19 +22694,19 @@
    "handle": "52",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -22935,19 +22935,19 @@
    "handle": "54",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -23061,7 +23061,7 @@
   },
   {
    "absent": 0,
-   "agree": 572,
+   "agree": 566,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -23069,7 +23069,7 @@
    },
    "candidate": "ny_it201.line54a",
    "candidate_shown_when": "ny_it201.ask.mctmt",
-   "compared": 3314,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -23324,30 +23324,30 @@
      }
     }
    ],
-   "differ": 2742,
+   "differ": 2758,
    "handle": "54a",
-   "in_scope": 3242,
-   "in_scope_agree": 572,
+   "in_scope": 3244,
+   "in_scope_agree": 566,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 7,
-    "candidate-unknown": 2621,
-    "project-refuses": 65,
-    "project-unknown": 49
+    "candidate-unknown": 2632,
+    "project-refuses": 73,
+    "project-unknown": 46
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 1529
+     "candidate-unknown": 1533
     },
     "incomplete": {
      "candidate-unknown": 297,
-     "project-unknown": 15
+     "project-unknown": 13
     },
     "refused": {
      "candidate-refuses": 7,
-     "candidate-unknown": 795,
-     "project-refuses": 65,
-     "project-unknown": 34
+     "candidate-unknown": 802,
+     "project-refuses": 73,
+     "project-unknown": 33
     }
    },
    "open_at_triage": false,
@@ -23355,7 +23355,7 @@
    "project": "ny_it201.line54a",
    "shown_when": null,
    "sources": {
-    "fixture": 2814,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -23934,50 +23934,6 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 3,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "kind": "hidden"
-     },
-     "candidate_operands": [
-      {
-       "ref": "ny_it201.ask.mctmt",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "#ny.zero",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-unknown",
-     "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.gate.mctmt",
-       "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
       "index": 14,
       "kind": "generated",
       "seed": 20261026
@@ -24022,7 +23978,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 34,
+      "index": 18,
       "kind": "generated",
       "seed": 20261026
      }
@@ -24091,17 +24047,22 @@
      "instance": "ny_it201",
      "kind": "candidate-refuses",
      "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+      "cents": 0,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.gate.mctmt",
        "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
        }
       }
      ],
@@ -24149,9 +24110,53 @@
        }
       }
      ],
-     "project_return": "incomplete",
+     "project_return": "refused",
      "source": {
-      "index": 45,
+      "index": 52,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.ask.mctmt",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.gate.mctmt",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 55,
       "kind": "generated",
       "seed": 20261026
      }
@@ -24195,7 +24200,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 52,
+      "index": 56,
       "kind": "generated",
       "seed": 20261026
      }
@@ -24434,7 +24439,7 @@
   },
   {
    "absent": 0,
-   "agree": 572,
+   "agree": 566,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -24442,7 +24447,7 @@
    },
    "candidate": "ny_it201.line54b",
    "candidate_shown_when": "ny_it201.ask.mctmt",
-   "compared": 3314,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -24697,30 +24702,30 @@
      }
     }
    ],
-   "differ": 2742,
+   "differ": 2758,
    "handle": "54b",
-   "in_scope": 3242,
-   "in_scope_agree": 572,
+   "in_scope": 3244,
+   "in_scope_agree": 566,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 7,
-    "candidate-unknown": 2621,
-    "project-refuses": 65,
-    "project-unknown": 49
+    "candidate-unknown": 2632,
+    "project-refuses": 73,
+    "project-unknown": 46
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 1529
+     "candidate-unknown": 1533
     },
     "incomplete": {
      "candidate-unknown": 297,
-     "project-unknown": 15
+     "project-unknown": 13
     },
     "refused": {
      "candidate-refuses": 7,
-     "candidate-unknown": 795,
-     "project-refuses": 65,
-     "project-unknown": 34
+     "candidate-unknown": 802,
+     "project-refuses": 73,
+     "project-unknown": 33
     }
    },
    "open_at_triage": false,
@@ -24728,7 +24733,7 @@
    "project": "ny_it201.line54b",
    "shown_when": null,
    "sources": {
-    "fixture": 2814,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -25307,50 +25312,6 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 3,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "kind": "hidden"
-     },
-     "candidate_operands": [
-      {
-       "ref": "ny_it201.ask.mctmt",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "#ny.zero",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-unknown",
-     "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.gate.mctmt",
-       "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
       "index": 14,
       "kind": "generated",
       "seed": 20261026
@@ -25395,7 +25356,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 34,
+      "index": 18,
       "kind": "generated",
       "seed": 20261026
      }
@@ -25464,17 +25425,22 @@
      "instance": "ny_it201",
      "kind": "candidate-refuses",
      "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+      "cents": 0,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.gate.mctmt",
        "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
        }
       }
      ],
@@ -25522,9 +25488,53 @@
        }
       }
      ],
-     "project_return": "incomplete",
+     "project_return": "refused",
      "source": {
-      "index": 45,
+      "index": 52,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.ask.mctmt",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "#ny.zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.gate.mctmt",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 55,
       "kind": "generated",
       "seed": 20261026
      }
@@ -25568,7 +25578,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 52,
+      "index": 56,
       "kind": "generated",
       "seed": 20261026
      }
@@ -25807,7 +25817,7 @@
   },
   {
    "absent": 0,
-   "agree": 572,
+   "agree": 566,
    "branches": {
     "differing_choose_lines": 1,
     "untaken": 0,
@@ -25815,7 +25825,7 @@
    },
    "candidate": "ny_it201.line54c",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -26136,37 +26146,37 @@
      }
     }
    ],
-   "differ": 2741,
+   "differ": 2758,
    "handle": "54c",
-   "in_scope": 3241,
-   "in_scope_agree": 572,
+   "in_scope": 3244,
+   "in_scope_agree": 566,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 7,
-    "candidate-unknown": 2620,
-    "project-refuses": 65,
-    "project-unknown": 49
+    "candidate-unknown": 2632,
+    "project-refuses": 73,
+    "project-unknown": 46
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 1528
+     "candidate-unknown": 1533
     },
     "incomplete": {
      "candidate-unknown": 297,
-     "project-unknown": 15
+     "project-unknown": 13
     },
     "refused": {
      "candidate-refuses": 7,
-     "candidate-unknown": 795,
-     "project-refuses": 65,
-     "project-unknown": 34
+     "candidate-unknown": 802,
+     "project-refuses": 73,
+     "project-unknown": 33
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line54c",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -26929,60 +26939,6 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 3,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "ny_it201.line54a",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      },
-      {
-       "ref": "#ny.mctmt.zone1",
-       "value": {
-        "den": 10000,
-        "kind": "rate",
-        "num": 60
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-unknown",
-     "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.line54a",
-       "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-       }
-      },
-      {
-       "ref": "#ny.mctmt.zone1",
-       "value": {
-        "den": 10000,
-        "kind": "rate",
-        "num": 60
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
       "index": 14,
       "kind": "generated",
       "seed": 20261026
@@ -27037,7 +26993,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 34,
+      "index": 18,
       "kind": "generated",
       "seed": 20261026
      }
@@ -27127,17 +27083,15 @@
      "instance": "ny_it201",
      "kind": "candidate-refuses",
      "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+      "cents": 0,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.line54a",
        "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+        "cents": 0,
+        "kind": "money"
        }
       },
       {
@@ -27203,9 +27157,63 @@
        }
       }
      ],
-     "project_return": "incomplete",
+     "project_return": "refused",
      "source": {
-      "index": 45,
+      "index": 52,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.line54a",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.mctmt.zone1",
+       "value": {
+        "den": 10000,
+        "kind": "rate",
+        "num": 60
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.line54a",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+       }
+      },
+      {
+       "ref": "#ny.mctmt.zone1",
+       "value": {
+        "den": 10000,
+        "kind": "rate",
+        "num": 60
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 55,
       "kind": "generated",
       "seed": 20261026
      }
@@ -27259,7 +27267,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 52,
+      "index": 56,
       "kind": "generated",
       "seed": 20261026
      }
@@ -27558,7 +27566,7 @@
   },
   {
    "absent": 0,
-   "agree": 572,
+   "agree": 566,
    "branches": {
     "differing_choose_lines": 1,
     "untaken": 0,
@@ -27566,7 +27574,7 @@
    },
    "candidate": "ny_it201.line54d",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -27887,37 +27895,37 @@
      }
     }
    ],
-   "differ": 2741,
+   "differ": 2758,
    "handle": "54d",
-   "in_scope": 3241,
-   "in_scope_agree": 572,
+   "in_scope": 3244,
+   "in_scope_agree": 566,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 7,
-    "candidate-unknown": 2620,
-    "project-refuses": 65,
-    "project-unknown": 49
+    "candidate-unknown": 2632,
+    "project-refuses": 73,
+    "project-unknown": 46
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 1528
+     "candidate-unknown": 1533
     },
     "incomplete": {
      "candidate-unknown": 297,
-     "project-unknown": 15
+     "project-unknown": 13
     },
     "refused": {
      "candidate-refuses": 7,
-     "candidate-unknown": 795,
-     "project-refuses": 65,
-     "project-unknown": 34
+     "candidate-unknown": 802,
+     "project-refuses": 73,
+     "project-unknown": 33
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line54d",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -28680,60 +28688,6 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 3,
-      "kind": "generated",
-      "seed": 20261026
-     }
-    },
-    {
-     "candidate": {
-      "cents": 0,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "ny_it201.line54b",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      },
-      {
-       "ref": "#ny.mctmt.zone2",
-       "value": {
-        "den": 10000,
-        "kind": "rate",
-        "num": 34
-       }
-      }
-     ],
-     "instance": "ny_it201",
-     "kind": "project-unknown",
-     "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-     },
-     "project_operands": [
-      {
-       "ref": "ny_it201.line54b",
-       "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
-       }
-      },
-      {
-       "ref": "#ny.mctmt.zone2",
-       "value": {
-        "den": 10000,
-        "kind": "rate",
-        "num": 34
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
       "index": 14,
       "kind": "generated",
       "seed": 20261026
@@ -28788,7 +28742,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 34,
+      "index": 18,
       "kind": "generated",
       "seed": 20261026
      }
@@ -28878,17 +28832,15 @@
      "instance": "ny_it201",
      "kind": "candidate-refuses",
      "project": {
-      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+      "cents": 0,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.line54b",
        "value": {
-        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+        "cents": 0,
+        "kind": "money"
        }
       },
       {
@@ -28954,9 +28906,63 @@
        }
       }
      ],
-     "project_return": "incomplete",
+     "project_return": "refused",
      "source": {
-      "index": 45,
+      "index": 52,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.line54b",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.mctmt.zone2",
+       "value": {
+        "den": 10000,
+        "kind": "rate",
+        "num": 34
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "project-unknown",
+     "project": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.line54b",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+       }
+      },
+      {
+       "ref": "#ny.mctmt.zone2",
+       "value": {
+        "den": 10000,
+        "kind": "rate",
+        "num": 34
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 55,
       "kind": "generated",
       "seed": 20261026
      }
@@ -29010,7 +29016,7 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 52,
+      "index": 56,
       "kind": "generated",
       "seed": 20261026
      }
@@ -29424,19 +29430,19 @@
    "handle": "58",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -29655,19 +29661,19 @@
    "handle": "(chart) (ny_it201.sut.top_product)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -29876,19 +29882,19 @@
    "handle": "(chart) (ny_it201.sut.chart)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -29992,7 +29998,7 @@
   },
   {
    "absent": 0,
-   "agree": 5672,
+   "agree": 5722,
    "branches": {
     "differing_choose_lines": 2,
     "untaken": 0,
@@ -30000,12 +30006,12 @@
    },
    "candidate": "ny_it201.line59",
    "candidate_shown_when": null,
-   "compared": 5674,
+   "compared": 5724,
    "completed_witnesses": [],
    "differ": 2,
    "handle": "59",
-   "in_scope": 5670,
-   "in_scope_agree": 5668,
+   "in_scope": 5720,
+   "in_scope_agree": 5718,
    "invalid": 0,
    "kinds": {
     "project-unknown": 2
@@ -30020,9 +30026,9 @@
    "project": "ny_it201.line59",
    "shown_when": null,
    "sources": {
-    "fixture": 2814,
+    "fixture": 2824,
     "generated": 500,
-    "partial": 2360
+    "partial": 2400
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -30306,19 +30312,19 @@
    "handle": "61",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -30547,19 +30553,19 @@
    "handle": "62",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -30778,19 +30784,19 @@
    "handle": "69",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -31009,19 +31015,19 @@
    "handle": "(69a) (ny_it201.stc_rr_low)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -31250,19 +31256,19 @@
    "handle": "(69a) (ny_it201.stc_rr_excess)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -31491,19 +31497,19 @@
    "handle": "(69a) (ny_it201.stc_rr_excess_product)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -31732,19 +31738,19 @@
    "handle": "(69a) (ny_it201.stc_rr_high)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -31973,19 +31979,19 @@
    "handle": "(69a) (ny_it201.stc_rr)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -32214,19 +32220,19 @@
    "handle": "69a",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -32348,7 +32354,7 @@
    },
    "candidate": "ny_it201.line74",
    "candidate_shown_when": null,
-   "compared": 3313,
+   "compared": 3324,
    "completed_witnesses": [
     {
      "candidate": {
@@ -32573,32 +32579,32 @@
      }
     }
    ],
-   "differ": 3313,
+   "differ": 3324,
    "handle": "74",
-   "in_scope": 3300,
+   "in_scope": 3311,
    "in_scope_agree": 0,
    "invalid": 0,
    "kinds": {
     "candidate-refuses": 13,
-    "candidate-unknown": 3300
+    "candidate-unknown": 3311
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 1624
+     "candidate-unknown": 1625
     },
     "incomplete": {
-     "candidate-unknown": 389
+     "candidate-unknown": 392
     },
     "refused": {
      "candidate-refuses": 13,
-     "candidate-unknown": 1287
+     "candidate-unknown": 1294
     }
    },
    "open_at_triage": false,
    "project": "ny_it201.line74",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500
    },
    "status": "DISAGREE",
@@ -33179,19 +33185,19 @@
    "handle": "(80)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -33305,7 +33311,7 @@
   },
   {
    "absent": 0,
-   "agree": 5672,
+   "agree": 5722,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -33313,19 +33319,19 @@
    },
    "candidate": "ny_it201.safe_harbor_100",
    "candidate_shown_when": null,
-   "compared": 5673,
+   "compared": 5724,
    "completed_witnesses": [],
-   "differ": 1,
+   "differ": 2,
    "handle": "(81) (ny_it201.safe_harbor_100)",
-   "in_scope": 5673,
-   "in_scope_agree": 5672,
+   "in_scope": 5724,
+   "in_scope_agree": 5722,
    "invalid": 0,
    "kinds": {
-    "value": 1
+    "value": 2
    },
    "kinds_by_return": {
     "refused": {
-     "value": 1
+     "value": 2
     }
    },
    "open_at_triage": false,
@@ -33333,23 +33339,23 @@
    "project": "ny_it201.safe_harbor_100",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500,
-    "partial": 2360
+    "partial": 2400
    },
    "status": "DISAGREE",
    "triage": "differs",
    "witnesses": [
     {
      "candidate": {
-      "cents": 55279,
+      "cents": 227389,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "ny_it201.ask.prior_year_tax",
        "value": {
-        "cents": 55279,
+        "cents": 227389,
         "kind": "money"
        }
       },
@@ -33365,14 +33371,14 @@
      "instance": "ny_it201",
      "kind": "value",
      "project": {
-      "cents": 55300,
+      "cents": 227400,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.ask.prior_year_tax",
        "value": {
-        "cents": 55279,
+        "cents": 227389,
         "kind": "money"
        }
       },
@@ -33387,7 +33393,59 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 475,
+      "index": 262,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 63227,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.ask.prior_year_tax",
+       "value": {
+        "cents": 63227,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.est.prior_rate",
+       "value": {
+        "den": 1,
+        "kind": "rate",
+        "num": 1
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 63200,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.ask.prior_year_tax",
+       "value": {
+        "cents": 63227,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.est.prior_rate",
+       "value": {
+        "den": 1,
+        "kind": "rate",
+        "num": 1
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 471,
       "kind": "generated",
       "seed": 20261026
      }
@@ -33396,7 +33454,7 @@
   },
   {
    "absent": 0,
-   "agree": 5672,
+   "agree": 5722,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -33404,19 +33462,19 @@
    },
    "candidate": "ny_it201.safe_harbor_110",
    "candidate_shown_when": null,
-   "compared": 5673,
+   "compared": 5724,
    "completed_witnesses": [],
-   "differ": 1,
+   "differ": 2,
    "handle": "(81) (ny_it201.safe_harbor_110)",
-   "in_scope": 5673,
-   "in_scope_agree": 5672,
+   "in_scope": 5724,
+   "in_scope_agree": 5722,
    "invalid": 0,
    "kinds": {
-    "value": 1
+    "value": 2
    },
    "kinds_by_return": {
     "refused": {
-     "value": 1
+     "value": 2
     }
    },
    "open_at_triage": false,
@@ -33424,23 +33482,23 @@
    "project": "ny_it201.safe_harbor_110",
    "shown_when": null,
    "sources": {
-    "fixture": 2813,
+    "fixture": 2824,
     "generated": 500,
-    "partial": 2360
+    "partial": 2400
    },
    "status": "DISAGREE",
    "triage": "differs",
    "witnesses": [
     {
      "candidate": {
-      "cents": 60807,
+      "cents": 250128,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "ny_it201.ask.prior_year_tax",
        "value": {
-        "cents": 55279,
+        "cents": 227389,
         "kind": "money"
        }
       },
@@ -33456,14 +33514,14 @@
      "instance": "ny_it201",
      "kind": "value",
      "project": {
-      "cents": 60800,
+      "cents": 250100,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "ny_it201.ask.prior_year_tax",
        "value": {
-        "cents": 55279,
+        "cents": 227389,
         "kind": "money"
        }
       },
@@ -33478,7 +33536,59 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 475,
+      "index": 262,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 69550,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "ny_it201.ask.prior_year_tax",
+       "value": {
+        "cents": 63227,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.est.prior_rate_high",
+       "value": {
+        "den": 100,
+        "kind": "rate",
+        "num": 110
+       }
+      }
+     ],
+     "instance": "ny_it201",
+     "kind": "value",
+     "project": {
+      "cents": 69500,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "ny_it201.ask.prior_year_tax",
+       "value": {
+        "cents": 63227,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "#ny.est.prior_rate_high",
+       "value": {
+        "den": 100,
+        "kind": "rate",
+        "num": 110
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 471,
       "kind": "generated",
       "seed": 20261026
      }
@@ -33602,19 +33712,19 @@
    "handle": "(77)",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -33843,19 +33953,19 @@
    "handle": "77",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -34084,19 +34194,19 @@
    "handle": "79",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -34326,19 +34436,19 @@
    "handle": "78b",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -34567,19 +34677,19 @@
    "handle": "80",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3313,
+   "invalid": 3324,
    "kinds": {
-    "candidate-invalid": 3313
+    "candidate-invalid": 3324
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1624
+     "candidate-invalid": 1625
     },
     "incomplete": {
-     "candidate-invalid": 389
+     "candidate-invalid": 392
     },
     "refused": {
-     "candidate-invalid": 1300
+     "candidate-invalid": 1307
     }
    },
    "open_at_triage": false,
@@ -34692,19 +34802,19 @@
    ]
   }
  ],
- "log_sha256_at_triage": "1b8dfa791307dc4e3965d0b169725e892df750527dc5b455e980c591968e8941",
+ "log_sha256_at_triage": "d7ae175d46095dd0d14da8abfb26b30b40be1dda501684dbae538328f23005ed",
  "passes": {
   "0ace7121cd19": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2813,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
-     "completed": 1624,
-     "incomplete": 389,
-     "refused": 1300
+     "completed": 1625,
+     "incomplete": 392,
+     "refused": 1307
     },
     "seed": 20261026
    },
@@ -34724,14 +34834,14 @@
   "0d1ff4c91631": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2813,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
-    "partial_records": 2360,
+    "partial_records": 2400,
     "return_states": {
-     "completed": 1801,
-     "incomplete": 625,
-     "refused": 3247
+     "completed": 1805,
+     "incomplete": 632,
+     "refused": 3287
     },
     "seed": 20261026
    },
@@ -34784,14 +34894,14 @@
   "101cb03ad6e4": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2813,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
-     "completed": 1624,
-     "incomplete": 389,
-     "refused": 1300
+     "completed": 1625,
+     "incomplete": 392,
+     "refused": 1307
     },
     "seed": 20261026
    },
@@ -34860,14 +34970,14 @@
   "8904f7fa984b": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2813,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
-     "completed": 1624,
-     "incomplete": 389,
-     "refused": 1300
+     "completed": 1625,
+     "incomplete": 392,
+     "refused": 1307
     },
     "seed": 20261026
    },
@@ -34890,14 +35000,14 @@
   "b7f692226401": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2813,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
-     "completed": 1624,
-     "incomplete": 389,
-     "refused": 1300
+     "completed": 1625,
+     "incomplete": 392,
+     "refused": 1307
     },
     "seed": 20261026
    },
@@ -34918,14 +35028,14 @@
   "c8cc698069df": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2814,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
-    "partial_records": 413,
+    "partial_records": 420,
     "return_states": {
      "completed": 1625,
-     "incomplete": 389,
-     "refused": 1713
+     "incomplete": 392,
+     "refused": 1727
     },
     "seed": 20261026
    },
@@ -34948,14 +35058,14 @@
   "eb1ce5a46b94": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2814,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
      "completed": 1625,
-     "incomplete": 389,
-     "refused": 1300
+     "incomplete": 392,
+     "refused": 1307
     },
     "seed": 20261026
    },
@@ -34980,14 +35090,14 @@
   "f41402bc1c14": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2814,
+    "fixtures": 2824,
     "generated": 500,
     "partial_bases": 40,
-    "partial_records": 2360,
+    "partial_records": 2400,
     "return_states": {
-     "completed": 1802,
-     "incomplete": 507,
-     "refused": 3365
+     "completed": 1805,
+     "incomplete": 512,
+     "refused": 3407
     },
     "seed": 20261026
    },
@@ -35006,5 +35116,5 @@
  "response_sha256": "176175cec16c2f18e46cba63d86caf553a78b332cb12d6ff476637e8e81161bb",
  "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
  "state": "evaluated",
- "subject_sha256": "dcf1b18d7e86ca2e7e91c6a29ad397fb40a82a3dbaf9cda3c0436ab8a965c0fb"
+ "subject_sha256": "277b733efd490123503def3dcc714667902aefda2ed9395c03f62ffc9f5911fb"
 }

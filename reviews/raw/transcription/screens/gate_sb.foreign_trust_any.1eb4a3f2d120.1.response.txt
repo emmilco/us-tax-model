@@ -1,0 +1,16 @@
+```yaml
+verdict: "UNCLEAR"
+findings:
+  - kind: "UNCLEAR"
+    situation: "A filer gave property to a foreign trust years before 2025, has had no dealings with it since, and the trust still existed during 2025."
+    irs_text: "i1040sb p. 3, Line 8: \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.\""
+    why: "The gate asks whether the filer has, or had at any time in 2025, 'anything to do with' such a trust. A past transferor with no dealings in 2025 could truthfully answer no, even though 'the person who ... gave' could be read as a lasting role. The gated question itself says 'at any time gave ... to one that still existed in 2025', but the gate does not say this."
+  - kind: "UNCLEAR"
+    situation: "A filer is treated as owner of part of a foreign trust under sections 671-679, but the trust had no income in 2025 or nobody reported its income."
+    irs_text: "i3520 p. 1, Who Must File, item 2: \"treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679\"; \"Note: You are required to complete Part II even if there have been no transactions involving the trust during the tax year\""
+    why: "The gate's owner branch says 'is taxed on its income as its owner'. A filer could read that as requiring income that was actually taxed and answer no. Most such owners also meet another branch (set it up, gave to it, holds a power, may receive), but the gate does not say 'whether or not it had income' the way the gated question does."
+  - kind: "WIDE"
+    situation: "A filer whose only connection is a bank account, investment or company in Puerto Rico or Guam, with no trust involved."
+    irs_text: "f1040sb Part III, line 8: \"did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?\""
+    why: "The second helper makes the condition true for territory accounts and companies. Both gated lines concern only foreign trusts, so neither line has an amount in that situation."
+```

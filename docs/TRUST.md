@@ -18,7 +18,7 @@ page; the build adds the tax year, revision and content hash of the archived sou
 `sources/<year>/` from its manifest (`spec/spec.md` section 5, `engine/src/build.ts`). **Guarantees:**
 the build fails if any line, parameter, gate or question lacks a complete citation or cites a document
 absent from the manifest, and `tools/citations.py` verifies every quote and locator
-against the archived text; `reports/2025/citations.md` reports <!-- figures:trust-citations -->7,902 anchors and 8,757 quotes<!-- /figures:trust-citations --> with 0
+against the archived text; `reports/2025/citations.md` reports <!-- figures:trust-citations -->7,917 anchors and 8,780 quotes<!-- /figures:trust-citations --> with 0
 findings without a recorded ruling, and no computed-line locator too coarse to verify (the check runs
 with `--strict`). **Does not guarantee:** that the expression says what the cited page says. A
 citation proves a line points at a page, not that it was read correctly.
@@ -143,7 +143,7 @@ anyone but one model family.
 ## 10. Mutation testing, properties, interview checks
 
 The mutation tool applies single-atom mutations to the data (swap `smaller_of` for `larger_of`, drop a
-floor, change an operand) and asks whether the checker or a fixture notices; <!-- figures:trust-mutation -->`reports/2025/mutation.md` reports 10,536 mutants, 468 surviving (460 with a written argument of equivalence, 8 explained by an open defect), so 95.6% raw and 99.8% with the mutants provably equivalent on every input excluded; `reports/ny/2025/mutation.md` reports 970 mutants, 54 surviving (54 with a written argument of equivalence), so 94.4% raw and 100.0% with the mutants provably equivalent on every input excluded<!-- /figures:trust-mutation -->. A
+floor, change an operand) and asks whether the checker or a fixture notices; <!-- figures:trust-mutation -->`reports/2025/mutation.md` reports 10,569 mutants, 472 surviving (464 with a written argument of equivalence, 8 explained by an open defect), so 95.5% raw and 99.8% with the mutants provably equivalent on every input excluded; `reports/ny/2025/mutation.md` reports 976 mutants, 54 surviving (54 with a written argument of equivalence), so 94.5% raw and 100.0% with the mutants provably equivalent on every input excluded<!-- /figures:trust-mutation -->. A
 survivor explained by an open defect stays until that defect is fixed. Property tests check the data-level properties
 of spec 6.3 over generated returns; `reports/2025/properties.md` reports <!-- figures:trust-properties -->9 properties, all holding<!-- /figures:trust-properties -->. The interview checks
 (`engine/src/interview-check.ts`, `spec/spec.md` section 6.4) enumerate every finite answer for the
@@ -225,5 +225,5 @@ The IRS forms and instructions are not the law. They embed judgments about the I
 that are not announced, and this project encodes the published procedure, judgments included; where the
 text is ambiguous or silent, the reading chosen is recorded in `ambiguities/<year>.yaml` and shown to
 the user when the entry is linked to a line that affects their return
-(<!-- figures:trust-ambiguities -->165 of the 170 entries for 2025 are linked that way; each of the others says why it stands unlinked<!-- /figures:trust-ambiguities -->). No lawyer has reviewed the legal position the project operates
+(<!-- figures:trust-ambiguities -->165 of the 171 entries for 2025 are linked that way; each of the others says why it stands unlinked<!-- /figures:trust-ambiguities -->). No lawyer has reviewed the legal position the project operates
 under (`spec/spec.md` section 9).

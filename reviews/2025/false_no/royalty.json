@@ -2,7 +2,7 @@
  "form": "royalty",
  "reviews": {
   "gate:royalty.expenses_any": {
-   "subject_sha": "dc70a46234f42cfffd0fafbbe10fa12807b6444a53b567a3ac404cc946c33b31",
+   "subject_sha": "62004121fadfc38010cca45d37083d5c433509cbedf1d4d41edf8d67bb432c5c",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -10,60 +10,70 @@
       {
        "kind": "FALSE_NO",
        "pattern": "3",
-       "who": "Married filing jointly; the spouse owns the royalty and had production taxes withheld from the spouse's royalty payments, while the taxpayer did not personally receive that royalty or have any tax taken out of the taxpayer's own payments.",
-       "why_no": "The gate says 'Did you pay' and 'your payments'; the taxpayer reads those words as limited to the taxpayer's own payments, not the spouse's.",
-       "line": "royalty.line16",
-       "irs_text": "i1040se p. 6, Line 4: 'Include taxes withheld by the producer on line 16.'",
+       "who": "A joint filer whose spouse holds the royalty interest, or co-owns it with them. The spouse personally paid the professional fees or ad valorem taxes for it in 2025.",
+       "why_no": "The question asks 'Did you pay costs for it'. The filer completing the interview did not pay them, so they truthfully answer no, although the spouse did.",
+       "line": "royalty.line10, royalty.line16, royalty.line19",
+       "irs_text": "i1040se p. 6, General Instructions for Lines 5 Through 21: 'Enter your rental and royalty expenses for each property in the appropriate column. You can deduct all ordinary and necessary expenses, such as taxes, ...'",
        "severity": "high",
-       "fix": "Ask 'Did you or your spouse pay costs for this royalty, or were any taken out of either spouse's payments?'"
+       "fix": "Ask 'Did you or your spouse pay any costs for this royalty, or were any taken out of its payments?'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A copyright, patent, or NIL royalty owner paid an accountant in 2025 for tax advice or return preparation allocable to the royalty, but paid no oil/gas production costs.",
-       "why_no": "The examples in the gate are production fees, severance/production taxes, and production costs; the filer does not read a general tax-preparation fee as a cost 'for this royalty' and answers no.",
+       "who": "A royalty owner whose only expense was a tax preparer's or tax adviser's fee paid in 2025. Part of the fee relates to the royalty, for example for preparing last year's Schedule E.",
+       "why_no": "They read 'costs for it' as costs of the property or its production, not the cost of doing their taxes. The examples given (severance or production taxes, production costs) support that reading.",
        "line": "royalty.line10",
        "irs_text": "i1040se p. 6, Line 10: 'Include on line 10 fees for tax advice and the preparation of tax forms related to your rental real estate or royalty properties.'",
        "severity": "medium",
-       "fix": "Mention allocable tax advice and tax-preparation fees in the gate, or ask broadly about any expenses including professional and tax-preparation fees."
+       "fix": "Add to the gate: 'including the part of any tax preparation or tax advice fee that relates to this royalty'."
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "other",
-       "who": "A royalty owner paid an attorney in 2025 to defend title to the royalty or recover the royalty property; the fees are capitalizable rather than currently deductible.",
-       "why_no": "The filer reads 'costs' as deductible expenses; because the legal fees are capital, the filer answers no and never sees the help saying to capitalize them.",
-       "line": "royalty.line10",
-       "irs_text": "i1040se p. 6, Line 10: 'Do not deduct legal fees paid or incurred to defend or protect title to property, to recover property, or to develop or improve property. Instead, you must capitalize these fees and add them to the property’s basis.'",
-       "severity": "medium",
-       "fix": "Ask whether any royalty-related legal or professional fees were paid or incurred, including capitalizable title/protection fees, and show the capitalization warning even when the gate is answered no."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A mineral royalty owner paid state or local property (ad valorem) tax on the royalty interest, or had state income tax withheld from oil/gas royalties, but no severance or production tax.",
-       "why_no": "The gate lists only 'severance or production taxes'; the filer treats those as the only taxes asked about and answers no.",
+       "pattern": "8",
+       "who": "A nonresident oil or gas royalty owner. The producer withheld state income tax from the payments, and the amount is shown on the Form 1099-MISC state boxes. No severance tax appears on the check stub.",
+       "why_no": "They see state withholding as a prepayment of their own tax, like federal withholding, not as a 'cost' taken out. The examples name only severance or production taxes.",
        "line": "royalty.line16",
-       "irs_text": "i1040se p. 6, General Instructions for Lines 5 Through 21: 'You can deduct all ordinary and necessary expenses, such as taxes'; and Line 4: 'even if state or local taxes were withheld from oil or gas payments you received. Include taxes withheld by the producer on line 16.'",
+       "irs_text": "i1040se p. 6, Line 4: 'Enter on line 4 the gross amount of royalty income, even if state or local taxes were withheld from oil or gas payments you received. Include taxes withheld by the producer on line 16.'",
        "severity": "medium",
-       "fix": "Say 'taxes paid or withheld, including property, severance, production, or state/local taxes' rather than only severance or production taxes."
+       "fix": "Add to the gate: 'or any state or local tax withheld by the producer, even if shown on your Form 1099'."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A royalty owner paid an ordinary and necessary expense for the royalty in 2025, such as postage or office supplies used to manage the royalty, that is not a production cost or professional fee.",
-       "why_no": "The gate's parenthetical examples read as the whole category; the filer does not see an 'other' nonproduction expense as within 'costs for it' and answers no.",
+       "who": "A mineral interest owner who pays a county ad valorem or property tax bill directly on the mineral interest. Nothing is deducted from their royalty checks.",
+       "why_no": "The examples tie taxes to 'severance or production taxes' taken out of payments. A separately billed property tax does not look like a cost 'for' the royalty under those examples.",
+       "line": "royalty.line16",
+       "irs_text": "i1040se p. 6, General Instructions for Lines 5 Through 21: 'You can deduct all ordinary and necessary expenses, such as taxes, ...'",
+       "severity": "medium",
+       "fix": "Name property or ad valorem taxes on the interest, paid directly, among the gate's examples."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "6",
+       "who": "A copyright, patent, or NIL royalty holder who paid ordinary expenses for the property in 2025. Examples are patent maintenance fees, a licensing agent's commission billed separately, or a safe deposit box or bank fee.",
+       "why_no": "All the examples are oil and gas items (severance or production taxes, production costs). The filer concludes the question is not meant for intellectual property royalties.",
        "line": "royalty.line19",
        "irs_text": "i1040se p. 7, Line 19: 'Enter on line 19 any ordinary and necessary expenses not listed on lines 5 through 18.'",
        "severity": "medium",
-       "fix": "Ask broadly about any ordinary and necessary expenses for the royalty, not only production fees/costs, and mention the line 19 catch-all."
+       "fix": "Add non-mineral examples: 'such as agent or licensing commissions, patent maintenance fees, or other costs of earning this royalty'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "5",
+       "who": "An owner of a royalty interest that paid nothing in 2025, for example a shut-in well or an unlicensed copyright. They still paid property taxes or professional fees on it in 2025.",
+       "why_no": "If this per-royalty interview is reached only by entering royalty income, they never create the royalty entry, so they never see the expense gate.",
+       "line": "royalty.line10, royalty.line16, royalty.line19",
+       "irs_text": "i1040se p. 6, General Instructions for Lines 5 Through 21: 'Enter your rental and royalty expenses for each property in the appropriate column.'",
+       "severity": "low",
+       "fix": "Let a royalty property be entered when it has 2025 expenses but no 2025 income."
       }
      ],
-     "prompt_sha": "c3a1d6e73da4f020d6d72c39361e23a53f8ec06ddb69e33d70082b317db686e6",
+     "prompt_sha": "a3ec9c8bb5aa4e4cedabecddb0d7a2e8952f45a3603c54ef75db7c2ae3e5c2e7",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
-     "model": "deepseek-flash",
-     "cost": 0,
-     "date": "2026-11-18",
-     "response": "reviews/raw/transcription/false_no/gate_royalty.expenses_any.dc70a46234f4.1.response.txt"
+     "model": "claude-opus-5-5",
+     "cost": 0.10399599999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_royalty.expenses_any.62004121fadf.1.response.txt"
     }
    ],
    "condition": "royalty.expenses_any",

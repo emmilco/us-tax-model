@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - id: s179.h_zero
+    printed: "(helper)"
+    label: "Zero (no carryover of disallowed deduction)"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    note: "A zero-valued money parameter used as the no-carryover branch of line 10. The catalog has no s179 zero parameter, so sales.zero (0) is used."
+  - id: s179.line10
+    printed: "10"
+    label: "Carryover of disallowed deduction from line 13 of your 2024 Form 4562"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [s179.prior_form, {const: true}]}
+          then: s179.carryover
+        - guard: {op: test, eq: [s179.prior_form, {const: false}]}
+          then: s179.h_zero
+    note: "i4562 line 10 defines the carryover as the section 179 amount elected in earlier years and disallowed by the business income limit. If Form 4562 was filed for 2024, it is the amount on its line 13. The supplied input s179.carryover also allows line 13 of the last Form 4562 filed when none was filed for 2024; that reading is taken from the input's wording, not from the archived text. Line 10 is entered as the carryover when one exists and as zero otherwise. The rule that the line 5 = 0 case moves the carryover to line 13 belongs to lines 12 and 13, which are not transcribed here. The special rules for qualified section 179 real property are not encoded, because the supplied text only cross-references them."
+```

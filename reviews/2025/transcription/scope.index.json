@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "11",
   "agree / disagree / missing": "1 / 10 / 0",
-  "line-scoped reviews": "5 (latest 2026-11-25); see Line-scoped reviews"
+  "line-scoped reviews": "5 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -59,10 +59,10 @@
   },
   {
    "key": "scope.f8978_if_business_before",
-   "record": "c26ba206d13c5478dd1aaf2488681b9ee10adc165fadd6a0224c7c73a45cc44c",
+   "record": "51026ad33f9cd794bfd96f3826a98f54d8035a669fb7769eb93f2f6e26c59e53",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi line 16, \"Tax from Form 8978, line 14\". The reply's conjunction of the two answers is the project's choose: when scope.business_before is false the project gives household.no (false) without asking scope.f8978, and the reply's all is false on the same known first operand; when it is true both give scope.f8978. Same value on every input that answers the gate; held for adjudication as the one-in-ten audit sample.",
-   "subject_key": "bd3267ba0bffe1804bb0e4fc1ee627193b63b5a1c755d76f620b10ea5ce7ed44"
+   "ruling": "Ruling: representation; as the earlier ruling of this line: i8978 p. 2, Who Must File, \"Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978\"; i1040gi line 16, \"Tax from Form 8978, line 14\". The reply's conjunction of the two answers is the project's choose: with scope.business_before false the project gives household.no (false) without asking scope.f8978 and the reply's all is false on the same known first operand; with it true both give scope.f8978. Rerun because scope.f8978 and scope.business_before were reworded (BUG-1462); same value on every input that answers the gate. Project stands.",
+   "subject_key": "ee3b612b9bfff9d61a59642de55ee43762352da29a5d2166d158b766fff7e005"
   },
   {
    "key": "scope.schedule1",
@@ -73,17 +73,17 @@
   },
   {
    "key": "scope.other_income",
-   "record": "2ffaedd122290c3749d2d04103bff1497715ef3cdb8afde525802300bf46e1e2",
+   "record": "51026ad33f9cd794bfd96f3826a98f54d8035a669fb7769eb93f2f6e26c59e53",
    "status": "DISAGREE",
-   "ruling": "Ruling: interface gap; the pages do not define this helper, the union of the other-income and return-treatment screens that refuse. The reply moved farm, REMIC and rental of personal property here (the project refuses them through scope.schedule1) and left out the nonresident, chapter 11, treaty, reservist repayment, wages without a form, care and adoption benefits, passive and fiscal-year screens, which the project gathers here (cite: i1040gi pp. 8, 12, 23, 24, 25, 95). Every screen refuses through one of the two helpers, so no return differs in whether it is refused. Re-reviewed because scope.fiscal_year was added (i1040gi p. 12, Fiscal-year filers). Project stands.",
-   "subject_key": "aefdfb381bb66ae91e34596fdd1d78cfdda427a7781b4f2af667c8fdcc547ef9"
+   "ruling": "Ruling: model error; i1040gi p. 8, \"Most nonresident aliens and dual-status aliens have different filing requirements and may have to file Form 1040-NR\". The reply builds its own catalog of 'income kinds' and leaves out screens the project's line names: nonresident and noncitizen status (scope.nonresident, scope.noncitizen), wages with no form and pay not on a W-2 (scope.wages_no_form, scope.pay_no_w2), treaty benefits, a fiscal year, a Chapter 11 estate, armed forces and reservist items, disaster distributions, care benefits beyond Form 2441 and the passive screen under scope.business_before; it adds cfc, rental and REMIC answers that the project refuses through scope.other_line16 and scope.schedule1. So it would let through returns the project refuses at this line. Rerun because scope.business_before's wording changed (BUG-1462), no expression change. Project stands.",
+   "subject_key": "44dc068bac7d0ce7a40a276a23360521c4ba8a67011b7cc3f92a229724d9a73b"
   },
   {
    "key": "scope.other_line16",
-   "record": "5bd778951b0f8b2e63f1ece4bb6e4b64b945879bc9c9cb3b6669c7608bd53df0",
+   "record": "51026ad33f9cd794bfd96f3826a98f54d8035a669fb7769eb93f2f6e26c59e53",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 36, Form 8615, \"You must file Form 8615 if you meet all of the following conditions\". The candidate reads unearned_2700 directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/scope.json): 4194 of 4732 comparisons agree, 4194 of 4732 in scope; completed {\"candidate-unknown\": 278}. Project stands.",
-   "subject_key": "03cde0f1640cea7d89ce2cde1eec8c227274e64b42adef55353b4f246a872924"
+   "ruling": "Ruling: representation; i1040gi p. 34, Line 16. The reply names the same screens with their gates (scope.f8978 under scope.business_before, scope.cfc under scope.foreign_shares, scope.f8615 under scope.unearned_2700, scope.pfic under scope.foreign_shares); the project's extra operands (f1040.status, person.birth_year, person.born_jan1, person.role) only decide whether scope.unearned_2700 and the Form 8615 question can apply (the child's age), so where they are answered the two agree. Rerun because scope.f8978 and scope.business_before were reworded (BUG-1462). Project stands.",
+   "subject_key": "5fba53c0367a12685f54fb9b3c39c9c764ffbd398f5663af5b8deb47ff4ec1a4"
   }
  ],
  "subjects": {
@@ -94,10 +94,10 @@
   "scope.tips_unreported_if_pay": "00259428488f6304ddf62dca19ec13880901e9f2c5c10623d4f07a2606369326",
   "scope.strike_pay_if_pay": "c33b66de5acc1cdb893e0b32a73da4b75367b865b8495bdf79935e01e81129c6",
   "scope.excess_deferral_if_w2": "f62b1921e36df83067fa2da62cd47f106dfc9fe5cb829ed703143c124679ee03",
-  "scope.f8978_if_business_before": "3abac6197b8018da9452cb132583850ed3062cac981f9c724f900031d1b4d6ae",
+  "scope.f8978_if_business_before": "523504999493e46b1040fadd4c119d13f3e9be4e2abf78d20969c49fb1d99e80",
   "scope.schedule1": "339e363e2b869ee325e8d858a489c550cfcb0d35b07ef90b433887cac11e18fb",
-  "scope.other_income": "1ca968c7c420edaa59c7f649ff812a8039ab0de6a10d02c3bf120ea3b14eb2d3",
-  "scope.other_line16": "1b2fe692e217c68a900d353c42f9594839c291a77f532e65a009239b670e2a3f"
+  "scope.other_income": "2a351be82c726c4ec20290473f16f4469666f2f3c2f92e9f1cef4858d97158fa",
+  "scope.other_line16": "9f29156199d63db4ad5d035855b4370c111745800dd5299e54e9f942c6546a28"
  },
  "__rest__": "c0448cd138abd167fdf478a533908ab7d7dbffd5aa5e7a74d1e438f35e949699",
  "foreign": {

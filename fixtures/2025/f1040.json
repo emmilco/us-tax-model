@@ -784,8 +784,8 @@
         "f1040.line27b": {
           "kind": "refusal",
           "gate": "scope.schedule1",
-          "form": "Clergy filing Schedule SE (Form 1040, line 27b)",
-          "remedy": "Schedule SE is outside this tool.",
+          "form": "Schedule 1 items outside this tool, among them clergy filing Schedule SE (Form 1040, line 27b)",
+          "remedy": "An income or adjustment item on the Schedule 1 screens is outside this tool, and so is Schedule SE for a member of the clergy.",
           "cite": {
             "doc": "i1040gi",
             "locator": "p. 43, Line 27b, and Clergy",
@@ -1705,7 +1705,8 @@
         "person[taxpayer].retirement[r].account": "roth_ira",
         "s179.prior_form": null,
         "s179.carryover": null,
-        "person[taxpayer].retirement[r].disaster": true
+        "person[taxpayer].retirement[r].disaster": true,
+        "person[taxpayer].retirement[r].code": "qualified_roth_Q"
       },
       "expect": {
         "f1040.line4b": {

@@ -184,7 +184,7 @@
    ]
   },
   "gate:scope.business_before": {
-   "subject_sha": "53419bdca82ec08665e348d9d23ced5747f9bb1e565fe09eb772dacc2c3c5555",
+   "subject_sha": "15737fc9f8a600004de48b847d512ef22dc9e3ad1e24903c0b85add9c11db55b",
    "samples": [
     {
      "verdict": "FALSE_NO",
@@ -192,60 +192,60 @@
       {
        "kind": "FALSE_NO",
        "pattern": "1",
-       "who": "A filer, or their spouse on a joint return, who first bought a limited-partnership or LLC interest, or a stake in a business they do not help run, during 2025. The activity produced a loss or income in 2025, or the interest was bought and sold within 2025.",
-       "why_no": "The gate asks only about 'any year before 2025'. Someone whose first ownership began in 2025 truthfully answers no, so the passive-activity question, and the refusal it leads to, is never reached.",
+       "who": "A filer who first bought an interest in 2025 in a business they do not help run, such as a limited partnership, an LLC taxed as a partnership, an S corporation or publicly traded partnership units. They have a 2025 Schedule K-1 showing a loss or income from it. The same applies to a beneficiary of an estate that began in 2025 and passes out a passive business loss.",
+       "why_no": "The gate asks only about 'any year before 2025'. Everything this filer owns was acquired in 2025, so no is the true answer. The passive question then never appears, although it asks about 2025 activity.",
        "line": "scope.passive_if_business_before",
-       "irs_text": "i8582 p. 1: \"Form 8582 is filed by individuals, estates, and trusts who have passive activity deductions\" and \"passive activities include … Trade or business activities in which you did not materially participate for the tax year.\"",
+       "irs_text": "i8582 p. 1, Purpose of Form: 'Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL) for the current tax year'; 'passive activities include ... Trade or business activities in which you did not materially participate for the tax year'",
        "severity": "high",
-       "fix": "Ask the passive question regardless of the before-2025 gate. Alternatively, widen the gate to 'In 2025 or any earlier year, did you (or your spouse) own or have an interest in …'."
+       "fix": "Do not gate scope.passive on pre-2025 ownership. Either ask it unconditionally, or gate it on 'In 2025 or any earlier year, did you (or your spouse) own ...'. The 2025 Schedule K-1 question can serve as an additional trigger."
+      },
+      {
+       "kind": "FALSE_NO",
+       "pattern": "1",
+       "who": "A filer who joined a fiscal-year BBA partnership in January 2025, for a partnership year ending January 31, 2025. The partnership filed its return and then an administrative adjustment request later in 2025, and sent out Forms 8986 in 2025.",
+       "why_no": "The filer held no partnership interest in any year before 2025, so no is truthful. But the reviewed year falls in 2025, and the Form 8986 was first sent out in 2025.",
+       "line": "scope.f8978_if_business_before",
+       "irs_text": "i8978 p. 2, Who Must File: 'Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978'; i1040gi p. 34, Line 16: 'Tax from Form 8978, line 14'",
+       "severity": "high",
+       "fix": "Gate scope.f8978 on ownership 'in 2025 or any earlier year', or ask it unconditionally. A Yes is a refusal, so asking it costs little."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A filer who holds units of a publicly traded partnership (MLP) in a brokerage account, or who is a member of a multi-member LLC taxed as a partnership. They receive a Schedule K-1 (Form 1065).",
-       "why_no": "They read 'a share of a partnership' as a law-firm-style partnership. They think of their holding as stock-like 'units' or as an 'LLC', not a partnership, so they answer no. The Form 8986 question and the passive question are then skipped.",
-       "line": "scope.f8978_if_business_before; scope.passive_if_business_before",
-       "irs_text": "i1040gi p. 34, Line 16: \"Tax from Form 8978, line 14 (relating to partner’s audit liability under section 6226)\"; i8582 p. 1: \"passive activities include … Trade or business activities in which you did not materially participate.\"",
+       "who": "An investor who holds publicly traded partnership (MLP) units in a brokerage account, or a member of an LLC taxed as a partnership, such as a real estate syndication or a private fund LP. They have held it since before 2025 and receive a Schedule K-1 each year.",
+       "why_no": "They think of it as stock or 'units' in an investment, or as 'an LLC membership', and not as 'a share of a partnership'. They also do not see themselves as having 'owned a business'.",
+       "line": "scope.passive_if_business_before; scope.f8978_if_business_before",
+       "irs_text": "i8582 p. 1: 'PALs not allowed in the current year are carried forward until they're allowed'; i8978 p. 1, Purpose: 'Partners ... use Form 8978 ... to report adjustments shown on Forms 8986 received from partnerships'",
        "severity": "medium",
-       "fix": "Ask 'Did you or your spouse ever receive a Schedule K-1 (Form 1065 or 1120-S), or own an interest in an LLC, a publicly traded partnership (MLP units), a partnership or an S corporation?'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A beneficiary of a trust or estate that holds a partnership interest or runs a business. The beneficiary receives a Schedule K-1 (Form 1041) carrying passive income, or a pushed-out Form 8986 through the trust or estate as a pass-through partner.",
-       "why_no": "A beneficiary does not 'own' a business or 'a share of a partnership', so they truthfully answer the gate no.",
-       "line": "scope.f8978_if_business_before; scope.passive_if_business_before",
-       "irs_text": "i1040gi p. 34, Line 16: \"Tax from Form 8978, line 14 (relating to partner’s audit liability under section 6226)\"; i8582 p. 1: \"Form 8582 is filed by individuals, estates, and trusts who have passive activity deductions.\"",
-       "severity": "medium",
-       "fix": "Add to the gate: 'or were you a beneficiary of a trust or estate that sent you a Schedule K-1 (Form 1041) or a Form 8986?'"
+       "fix": "Add to the gate: 'including units of a publicly traded partnership (MLP), membership in an LLC, or any investment for which you received a Schedule K-1'. Better, ask 'Have you ever received a Schedule K-1 (Form 1065, 1120-S or 1041)?'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A former freelancer, independent contractor, gig worker or rideshare driver who filed Schedule C before 2025. They elected section 179 on equipment such as a vehicle, computer or camera, and part of the deduction was disallowed by the business income limit.",
-       "why_no": "They do not think of side work as 'owning a business', so they answer the gate no. The section 179 carryover question is never asked.",
+       "who": "A freelancer, independent contractor, gig driver or other sole proprietor who filed Schedule C or F in 2023 or 2024. They elected section 179 on equipment or a vehicle that their business income could not absorb, so their 2024 Form 4562 shows an amount on line 13.",
+       "why_no": "They do not consider themselves to have 'owned a business'. They see themselves as self-employed or as doing contract work, with no company.",
        "line": "s179.prior_form_if_before",
-       "irs_text": "i4562 p. 5, Line 10: \"The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation.\"",
+       "irs_text": "i4562 p. 5, Line 10: 'The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation. If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562'",
        "severity": "medium",
-       "fix": "Reword the gate as 'own or run a business (including self-employment, freelance or gig work reported on Schedule C or F) …'. Alternatively, gate the carryover on 'Did you file Form 4562 for 2024 or any earlier year?'"
+       "fix": "Reword the gate as 'own or run a business (including self-employment or freelance work reported on Schedule C or F), ...'. Alternatively, also ask 'Did you file Form 4562 for any year before 2025?'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A filer whose before-2025 business interest was held through a single-member LLC or another entity whose name does not match the listed words. Section 179 or passive items flowed to them through that entity.",
-       "why_no": "They read 'a business, a farm, a rental property, or a share of a partnership or an S corporation' as a complete list of entity types. They think 'I had an LLC', which is none of these, and answer no.",
-       "line": "s179.prior_form_if_before; scope.passive_if_business_before",
-       "irs_text": "i4562 p. 5, Line 6(c): \"To report your share of a section 179 expense deduction from a partnership or an S corporation, enter 'from Schedule K-1 (Form 1065)' or 'from Schedule K-1 (Form 1120-S)'.\"",
-       "severity": "low",
-       "fix": "Add help text: 'Count an interest held through an LLC, whether single- or multi-member, and any interest for which you received a Schedule K-1.'"
+       "who": "A filer whose partnership or S corporation interest, or a rental, was held before 2025 through their revocable living trust or a single-member LLC. Another case is a filer who has inherited and receives distributions from an estate that holds a partnership interest.",
+       "why_no": "They read the question as asking what they own directly: 'the trust owns it' or 'my LLC owns it'. An heir may not think of themselves as having 'a share in' the estate.",
+       "line": "scope.f8978_if_business_before; scope.passive_if_business_before; s179.prior_form_if_before",
+       "irs_text": "i8978 p. 2, Pass-through partner: 'Pass-through entities include partnerships ..., S corporations, trusts (other than wholly owned trusts disregarded as separate from their owners ...), and decedents' estates'; Affected partner: 'a partner that held an interest in a pass-through partner'",
+       "severity": "medium",
+       "fix": "Add help text: 'Count interests held through your own revocable trust or a single-owner LLC, and count being a beneficiary or heir of a trust or estate.'"
       }
      ],
-     "prompt_sha": "f8cfdd318c7882175b088c06ebffac2efb3ff8eb995b867c99405a0dfa98d478",
+     "prompt_sha": "018488cfa7d5eacfe450d4220ba70801a26408a53efa3518052586d87bbe70b3",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.13316,
-     "date": "2026-11-15",
-     "response": "reviews/raw/transcription/false_no/gate_scope.business_before.53419bdca82e.1.response.txt"
+     "cost": 0.228772,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_scope.business_before.15737fc9f8a6.1.response.txt"
     }
    ],
    "condition": "scope.business_before",
@@ -307,6 +307,32 @@
       34
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "i8978",
+     "revision": "December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)",
+     "text_sha256": "a9456f3e1bc501835fd77546b222244be22efac4296249f07d42496903c03c28",
+     "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 1, Purpose of This Form, \"Partners (other than pass-through partners such as partnerships or S corporations) use Form 8978 and Schedule A (Form 8978) to report adjustments shown on Forms 8986 received from partnerships\", \"originating from a BBA partnership because of a BBA examination or a BBA partnership AAR filing\", \"An entity such as a trust or an estate can be both a taxable partner and pass-through partner\"; p. 2, Who Must File, \"Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978\"; p. 2, Example 1, \"The reporting year for all three individuals is the tax year that includes March 1, 2024\"; p. 2, Pass-through partner, \"Pass-through entities include partnerships required to file a return under section 6031(a), S corporations, trusts\""
+     ],
+     "cols_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "cols_sha256": "a3edf1c9e8fe76a4a57b31f0d779677a41df7558277ee3b62c5947a60e9aa8d5"
     },
     {
      "doc": "i8582",

@@ -109,6 +109,13 @@
 - Expr: `{"op":"input","source":"Does this business claim a general business credit for 2025 (Form 3800), other than the employment credits asked about with the special items of this Schedule C?"}`
 - Cite: [i1040gi] p. 116, Lines 6a Through 6z, "The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property" (2025; printed date 2026-02-25; sha256 482e9c48)
 
+## (helper) — `sc.at_risk_prior`
+
+- **Authored helper label:** At-risk history (Form 6198 filed for this business, or a loss from it held back as not at risk, on an earlier return)
+- **Encoded (Bool):** Input — Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it held back on one because amounts were not at risk?
+- Expr: `{"op":"input","source":"Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it held back on one because amounts were not at risk?"}`
+- Cite: [p925] p. 19, At-Risk Limits, "You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year. If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero." (2025; sha256 dda751f0)
+
 ## (helper) — `sc.fuel_credit`
 
 - **Authored helper label:** Does this business claim a credit for federal excise tax paid on fuel used for a nontaxable purpose, such as an off-highway business use (Form 4136)?
@@ -129,6 +136,7 @@
 - **Encoded (NonNegDollars):** Input — Gross receipts or sales of this business for 2025, including amounts properly shown on Forms 1099-NEC and any other gross receipts of this business reported to you on a Form 1099 (such as Form 1099-K), and state and local sales tax imposed on you as the seller that you collected from buyers; not the other business income asked about separately, such as prizes and awards, and not royalties or other name, image and likeness (NIL) income that is not self-employment income, which is reported on Schedule E (zero if none)
 - **Refusal:** when sc.business_credit is true, cannot complete Form 3800 (general business credit). Business credits (Form 3800) are outside this tool. Cite: [i1040gi] p. 116, Lines 6a Through 6z, "See Form 3800 or Pub. 334" (2025; printed date 2026-02-25; sha256 482e9c48)
 - **Refusal:** when sc.fuel_credit is true, cannot complete Form 4136 (credit for federal tax paid on fuels). The credit for federal tax paid on fuels (Form 4136) is outside this tool. Cite: [i1040gi] p. 117, Line 12, "Attach Form 4136" (2025; printed date 2026-02-25; sha256 482e9c48)
+- **Refusal:** when sc.at_risk_prior is true, cannot complete Form 6198 (at-risk limits, earlier year). A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198. Cite: [p925] p. 19, At-Risk Limits, "You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year" (2025; sha256 dda751f0)
 - **Refusal:** when sc.screened is true, cannot complete Schedule C items outside this tool. Statutory employee and notary income, passive and rental activities, businesses owned with your spouse, accounting method changes and the special items in the screen are outside this tool. Cite: [i1040sc] pp. 2-15, the items named in the screens of this Schedule C (2025; sha256 b5536db9)
 - Expr: `{"op":"input","source":"Gross receipts or sales of this business for 2025, including amounts properly shown on Forms 1099-NEC and any other gross receipts of this business reported to you on a Form 1099 (such as Form 1099-K), and state and local sales tax imposed on you as the seller that you collected from buyers; not the other business income asked about separately, such as prizes and awards, and not royalties or other name, image and likeness (NIL) income that is not self-employment income, which is reported on Schedule E (zero if none)"}`
 - Cite: [i1040sc] p. 5, Line 1, "Enter gross receipts from your trade or business. Be sure to check any Forms 1099 you received"; p. 9, Line 23, "If you collected this tax from the buyer, you must also include the amount collected in gross receipts or sales on line 1"; p. 6, Name, image, likeness (NIL) income, "However, report royalties and other NIL income that is not self-employment income on Schedule E instead" (2025; sha256 b5536db9)
@@ -683,6 +691,7 @@
 
 - **IRS:** If you have a loss, is all your investment in this business at risk (box 32a)?
 - **Encoded (Bool):** Input — Is all your investment in this business at risk (box 32a)? Answer no if any of these is invested in it: a nonrecourse loan used to finance the business, buy property used in it, or buy the business, that is not secured by your own property other than property used in the business and that you are not personally responsible to repay (qualified nonrecourse financing secured by real property used in the activity of holding real property is at risk); cash, property or borrowed money protected against loss by a guarantee, stop-loss agreement or similar arrangement (casualty and tort-liability insurance do not count); money borrowed for use in the business from someone who has an interest in it other than as a creditor, or from a person related (under section 465(b)(3)(C)) to someone other than you who has such an interest
+- **Shown on the values sheet only when:** Line 31 is a loss (`sc.loss`)
 - Expr: `{"op":"input","source":"Is all your investment in this business at risk (box 32a)? Answer no if any of these is invested in it: a nonrecourse loan used to finance the business, buy property used in it, or buy the business, that is not secured by your own property other than property used in the business and that you are not personally responsible to repay (qualified nonrecourse financing secured by real property used in the activity of holding real property is at risk); cash, property or borrowed money protected against loss by a guarantee, stop-loss agreement or similar arrangement (casualty and tort-liability insurance do not count); money borrowed for use in the business from someone who has an interest in it other than as a creditor, or from a person related (under section 465(b)(3)(C)) to someone other than you who has such an interest"}`
 - Cite: [i1040sc] pp. 14-15, Line 32, At-risk rules ("there is an exception for certain nonrecourse") and Figuring your loss; p925 p. 23, "you’re considered at risk for qualified nonrecourse financing secured by real property used in an activity of holding real property" (2025; sha256 b5536db9)
 
@@ -701,11 +710,19 @@
 - Expr: `{"from":"sc.line31","op":"copy"}`
 - Cite: [i1040sc] p. 15, Line 32, All investment is at risk, "your loss will not be reduced by the at-risk rules or the passive activity loss rules" (2025; sha256 b5536db9)
 
+## (helper) — `sc.profit_allowed`
+
+- **Authored helper label:** The profit on line 31 when all investment is at risk (an amount not at risk is refused in a year with a profit too)
+- **Encoded (Dollars):** Enter the amount from line 31.
+- **Refusal:** when sc.not_at_risk is true, cannot complete Form 6198 (At-Risk Limitations). A business with an amount not at risk is outside this tool in a year with a profit too (when the amount at risk falls below zero, losses deducted earlier are recaptured). Cite: [p925] p. 19, At-Risk Limits, "If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero" (2025; sha256 dda751f0)
+- Expr: `{"from":"sc.line31","op":"copy"}`
+- Cite: [p925] p. 19, At-Risk Limits, "If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero" (2025; sha256 dda751f0)
+
 ## (helper) — `sc.result`
 
 - **Authored helper label:** The amount for Schedule 1, line 3 and Schedule SE, line 2
-- **Encoded (Dollars):** Choose — [helper "Line 31 is a loss" = false → line 31] [helper "Line 31 is a loss" = true → helper "The loss on line 31 when all investment is at risk"]
-- Expr: `{"alternatives":[{"guard":{"eq":["sc.loss",{"const":false}],"op":"test"},"then":"sc.line31"},{"guard":{"eq":["sc.loss",{"const":true}],"op":"test"},"then":"sc.loss_allowed"}],"op":"choose"}`
+- **Encoded (Dollars):** Choose — [helper "Line 31 is a loss" = false → helper "The profit on line 31 when all investment is at risk (an amount not at risk is refused in a year with a profit too)"] [helper "Line 31 is a loss" = true → helper "The loss on line 31 when all investment is at risk"]
+- Expr: `{"alternatives":[{"guard":{"eq":["sc.loss",{"const":false}],"op":"test"},"then":"sc.profit_allowed"},{"guard":{"eq":["sc.loss",{"const":true}],"op":"test"},"then":"sc.loss_allowed"}],"op":"choose"}`
 - Cite: [i1040sc] p. 14, Line 31, Individuals, "Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3. Also, include your net profit or loss on Schedule SE (Form 1040), line 2" (2025; sha256 b5536db9)
 
 ## 33 — `sc.inventory_other`

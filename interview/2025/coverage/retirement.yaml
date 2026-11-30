@@ -530,15 +530,8 @@ rows:
     answers:
       $retirement@person[taxpayer]: [r]
       person[taxpayer].retirement[r].account: plan
-      person[taxpayer].retirement[r].box6: false
       person[taxpayer].retirement[r].code: other
-      person[taxpayer].retirement[r].rollover_any: false
-      person[taxpayer].retirement[r].disaster: false
-      person[taxpayer].retirement[r].loan_offset: false
       person[taxpayer].retirement[r].disability: false
-      person[taxpayer].retirement[r].pso_exclusion: false
-      person[taxpayer].retirement[r].born_before_averaging_date: false
-      person[taxpayer].retirement[r].cost_any: false
     expect:
       refused: person[taxpayer].retirement[r].bad_code
   - id: retirement.code_loan_offset
@@ -547,15 +540,8 @@ rows:
     answers:
       $retirement@person[taxpayer]: [r]
       person[taxpayer].retirement[r].account: plan
-      person[taxpayer].retirement[r].box6: false
       person[taxpayer].retirement[r].code: other
-      person[taxpayer].retirement[r].rollover_any: false
-      person[taxpayer].retirement[r].disaster: false
-      person[taxpayer].retirement[r].loan_offset: false
       person[taxpayer].retirement[r].disability: false
-      person[taxpayer].retirement[r].pso_exclusion: false
-      person[taxpayer].retirement[r].born_before_averaging_date: false
-      person[taxpayer].retirement[r].cost_any: false
     expect:
       refused: person[taxpayer].retirement[r].bad_code
   - id: retirement.code_nonqualified
@@ -564,15 +550,8 @@ rows:
     answers:
       $retirement@person[taxpayer]: [r]
       person[taxpayer].retirement[r].account: plan
-      person[taxpayer].retirement[r].box6: false
       person[taxpayer].retirement[r].code: other
-      person[taxpayer].retirement[r].rollover_any: false
-      person[taxpayer].retirement[r].disaster: false
-      person[taxpayer].retirement[r].loan_offset: false
       person[taxpayer].retirement[r].disability: false
-      person[taxpayer].retirement[r].pso_exclusion: false
-      person[taxpayer].retirement[r].born_before_averaging_date: false
-      person[taxpayer].retirement[r].cost_any: false
     expect:
       refused: person[taxpayer].retirement[r].bad_code
   - id: retirement.code_rrb
@@ -581,15 +560,8 @@ rows:
     answers:
       $retirement@person[taxpayer]: [r]
       person[taxpayer].retirement[r].account: plan
-      person[taxpayer].retirement[r].box6: false
       person[taxpayer].retirement[r].code: other
-      person[taxpayer].retirement[r].rollover_any: false
-      person[taxpayer].retirement[r].disaster: false
-      person[taxpayer].retirement[r].loan_offset: false
       person[taxpayer].retirement[r].disability: false
-      person[taxpayer].retirement[r].pso_exclusion: false
-      person[taxpayer].retirement[r].born_before_averaging_date: false
-      person[taxpayer].retirement[r].cost_any: false
     expect:
       refused: person[taxpayer].retirement[r].bad_code
   - id: retirement.code_recharacterized
@@ -599,11 +571,6 @@ rows:
       $retirement@person[taxpayer]: [r]
       person[taxpayer].retirement[r].account: traditional_ira
       person[taxpayer].retirement[r].code: other
-      person[taxpayer].retirement[r].rollover_any: false
-      person[taxpayer].retirement[r].charity_hsa: false
-      person[taxpayer].retirement[r].ira_returned: false
-      person[taxpayer].retirement[r].ira_basis: false
-      person[taxpayer].retirement[r].disaster: false
       person[taxpayer].retirement[r].box1: 900000
     expect:
       refused: person[taxpayer].retirement[r].bad_code
@@ -817,3 +784,27 @@ rows:
     expect:
       proceeds: {ssb.any: true}
       not_asked: [ssb.lump_elect]
+  - id: retirement.code7_born_before_1965_not_asked_age
+    design: "N8: retirement.under59 is settled by a birth year of 1964 or earlier (59½ or older all through 2025)"
+    situation: "A retiree born in 1954 receives a pension with code 7 and is not asked whether they were under 59½."
+    answers:
+      person[taxpayer].birth_year: 1954
+      person[taxpayer].work_ssn: true
+      $retirement@person[taxpayer]: [r]
+      person[taxpayer].retirement[r].account: plan
+      person[taxpayer].retirement[r].disability: false
+      person[taxpayer].retirement[r].code: normal_7
+    expect:
+      asks: person[taxpayer].retirement[r].rollover_any
+      not_asked: ['person[taxpayer].retirement[r].under59']
+  - id: retirement.other_code_told_at_once
+    design: "T-302: the refusal for a code the tool does not compute is told before the Form 1099-R situation questions"
+    situation: "A person's Form 1099-R shows two codes together (7D)."
+    answers:
+      $retirement@person[taxpayer]: [r]
+      person[taxpayer].retirement[r].account: plan
+      person[taxpayer].retirement[r].disability: false
+      person[taxpayer].retirement[r].code: other
+    expect:
+      refused: person[taxpayer].retirement[r].bad_code
+      not_asked: ['person[taxpayer].retirement[r].rollover_any', 'person[taxpayer].retirement[r].disaster']

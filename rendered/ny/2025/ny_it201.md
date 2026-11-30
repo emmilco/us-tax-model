@@ -2412,6 +2412,29 @@
 - Expr: `{"op":"param","ref":"ny.zero"}`
 - Cite: [ny_it201] p. 4, Payments and refundable credits, "Other refundable credits (Form IT-201-ATT, line 18)" (Form IT-201 (2025), Resident Income Tax Return; final 2025 edition (page footers 'IT-201 (2025)', scan lines 201001250094 to 201004250094); PDF modified 2025-11-12; sha256 cfe63039)
 
+## (question) — `ny_it201.ask.foreign_no_w2`
+
+- **Authored helper label:** Paid for work done outside the United States (wages, fees or other pay) with no federal Form W-2 for it
+- **Encoded (Bool):** Input — Were you (or, on a joint return, your spouse) paid for work done outside the United States, such as fees in a business or pay as a household worker, with no federal Form W-2 for it?
+- Interpretation: amb.ny.2025.foreign_no_w2
+- Expr: `{"op":"input","source":"Were you (or, on a joint return, your spouse) paid for work done outside the United States, such as fees in a business or pay as a household worker, with no federal Form W-2 for it?"}`
+- Cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
+
+## (helper) — `ny_it201.has_pay_no_w2`
+
+- **Authored helper label:** Pay for work that this tool accepts without a Form W-2: household employee wages (federal line 1b) or a Schedule C business (Schedule 1 line 3)
+- **Encoded (Bool):** (f1040 line 1b > $0 or s1 line 3 ≠ $0)
+- Interpretation: amb.ny.2025.foreign_no_w2
+- Expr: `{"any":[{"gt":["f1040.line1b",{"const":0}],"op":"test"},{"ne":["s1.line3",{"const":0}],"op":"test"}],"op":"test"}`
+- Cite: [ny_it2] p. 2, General instructions, "Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
+
+## (gate) — `ny_it201.gate.foreign_no_w2`
+
+- **Authored helper label:** Foreign earned income received without a federal Form W-2, which needs a Form IT-2 record this tool does not build
+- **Encoded (Bool):** Choose — [helper "Pay for work that this tool accepts without a Form W-2: household employee wages (federal line 1b) or a Schedule C business (Schedule 1 line 3)" = true → helper "Paid for work done outside the United States (wages, fees or other pay) with no federal Form W-2 for it"] [helper "Pay for work that this tool accepts without a Form W-2: household employee wages (federal line 1b) or a Schedule C business (Schedule 1 line 3)" = false → helper "No"]
+- Expr: `{"alternatives":[{"guard":{"eq":["ny_it201.has_pay_no_w2",{"const":true}],"op":"test"},"then":"ny_it201.ask.foreign_no_w2"},{"guard":{"eq":["ny_it201.has_pay_no_w2",{"const":false}],"op":"test"},"then":"ny_it201.no"}],"op":"choose"}`
+- Cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
+
 ## (helper) — `ny_it201.has_other_payments`
 
 - **Authored helper label:** IRA, pension, unemployment or other income that can carry withholding outside a Form W-2, including a disability pension reported as wages from a Form 1099-R
@@ -2432,6 +2455,7 @@
 - **IRS:** Total New York State tax withheld
 - **Encoded (NonNegDollars):** Add ny_it2.state_whole over every confirmed ny_it2 entry, within the current person when parent-bound. An unanswered roster is unknown.
 - **Refusal:** when ny_it201.gate.other_withholding is true, cannot complete Form IT-1099-R (and New York withholding on Forms 1099-G and W-2G). New York withholding on forms other than Form W-2 is outside this tool (decision B2). Cite: [ny_it201i] p. 21, Lines 72, 73, and 74, "If you had New York State, New York City, or Yonkers tax withheld from annuities, pensions, retirement pay, or IRA payments, you must complete Form IT-1099-R" (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; sha256 29489d6e)
+- **Refusal:** when ny_it201.gate.foreign_no_w2 is true, cannot complete Form IT-2 W-2 record for foreign earned income received without a federal Form W-2. Pay for work done outside the United States with no federal Form W-2 needs its own W-2 record on Form IT-2, which this tool does not build. Cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
 - Expr: `{"collection":"ny_it2","field":"ny_it2.state_whole","op":"sum_over"}`
 - Cite: [ny_it201i] p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, "Complete Form IT-2, Summary of W-2 Statements, for all federal Forms W-2 (or W-2c) you received." (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; sha256 29489d6e)
 
@@ -2440,6 +2464,7 @@
 - **IRS:** Total New York City tax withheld
 - **Encoded (NonNegDollars):** Add ny_it2.city_whole over every confirmed ny_it2 entry, within the current person when parent-bound. An unanswered roster is unknown.
 - **Refusal:** when ny_it201.gate.other_withholding is true, cannot complete Form IT-1099-R (and New York withholding on Forms 1099-G and W-2G). New York withholding on forms other than Form W-2 is outside this tool (decision B2). Cite: [ny_it201i] p. 21, Lines 72, 73, and 74, "you must complete Form IT-1099-R, Summary of Federal Form 1099-R Statements" (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; sha256 29489d6e)
+- **Refusal:** when ny_it201.gate.foreign_no_w2 is true, cannot complete Form IT-2 W-2 record for foreign earned income received without a federal Form W-2. Pay for work done outside the United States with no federal Form W-2 needs its own W-2 record on Form IT-2, which this tool does not build. Cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
 - Expr: `{"collection":"ny_it2","field":"ny_it2.city_whole","op":"sum_over"}`
 - Cite: [ny_it201i] p. 21, Lines 72, 73, and 74: Total New York State, New York City, and Yonkers tax withheld, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:" (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; sha256 29489d6e)
 

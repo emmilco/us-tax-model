@@ -176,7 +176,7 @@
    ]
   },
   "gate:s2.household_help": {
-   "subject_sha": "2afec66f3e7d5120448164b253c3cda8b5c49e5dfa466ee85993be640bcb07c2",
+   "subject_sha": "0ff20a649c6de7a36e9e80fad025e57372cc85d53b45ba8772168be60ce96922",
    "samples": [
     {
      "verdict": "UNCLEAR",
@@ -184,50 +184,50 @@
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A couple paid a caretaker or housekeeper $4,000 in 2025 to look after their vacation cabin or second home. They paid no one at their main residence.",
-       "why_no": "\"Work in or around your home\" reads as the main residence. The examples (nanny, carer, housekeeper, gardener) and the help never say that a second home, vacation home or other private residence counts.",
-       "line": "s2.household_employee_if_help",
-       "irs_text": "f1040s2 (2025) p.1, line 9: \"Household employment taxes. Attach Schedule H\". Schedule H covers household work done in or around your private home, and that includes any residence you keep.",
+       "who": "Parents on a joint return pay a teenage neighbour or a college student about $90 a week, all year, to babysit after school and on date nights. Payments in at least one 2025 quarter reach $1,000.",
+       "why_no": "The gate's examples are 'a nanny, a carer, a housekeeper or a gardener'. The parents read occasional babysitting by a student as pocket money, not paying someone 'to work in or around your home', so they answer no. The child question's own example list names 'a babysitter', but they never reach it.",
+       "line": "s2.household_employee_if_help (Schedule 2, line 9)",
+       "irs_text": "f1040s2 Schedule 2 (2025), p.1, line 9: \"Household employment taxes. Attach Schedule H\". The gated question states the trigger: 'all of them together $1,000 or more in any calendar quarter of 2024 or 2025'. The student exclusion applies to the $2,800 test only.",
        "severity": "medium",
-       "fix": "Add to the help: \"Count work at any home you or your spouse own or rent, including a vacation home or second home.\""
+       "fix": "Add babysitters (including teenagers and students), tutors, cooks, cleaners and pool or yard workers to the gate's examples. Add to the help: 'Count casual, part-time or occasional help, however young the worker.'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A filer paid an adult sister, or a niece aged 22, $300 a week through 2025 to care for the filer's children or an ill spouse in the filer's home.",
-       "why_no": "The filer thinks of money given to a relative for helping out as family support, not as paying \"anyone to work\". The examples are all job titles (nanny, housekeeper), so a relative does not seem to fit.",
-       "line": "s2.household_employee_if_help",
-       "irs_text": "f1040s2 (2025) p.1, line 9: \"Household employment taxes. Attach Schedule H\". Under Schedule H, a relative other than your spouse, your child under 21 or (generally) your parent is a household employee like anyone else.",
+       "who": "A filer pays their own mother, or an adult sibling, a regular weekly amount to look after the filer's children or a disabled spouse in the filer's home. Pay totals well over $2,800 in 2025.",
+       "why_no": "The filer sees the money as family help, not as paying 'anyone' to work as a nanny or carer, so answers no. Neither the gate nor its help says that relatives count.",
+       "line": "s2.household_employee_if_help (Schedule 2, line 9)",
+       "irs_text": "f1040s2 Schedule 2 (2025), p.1, line 9: \"Household employment taxes. Attach Schedule H\". Wages paid to a parent or other relative can be household wages. Only the spouse and a child under 21 are excluded, per the gated question's help: 'Leave out your spouse and your child under 21.'",
        "severity": "medium",
-       "fix": "Add to the help: \"Count relatives you paid, such as a sibling, grandchild, niece or adult child. The next question sets aside your spouse, your child under 21, and in most cases your parent.\""
+       "fix": "Add to the gate help: 'Count relatives you pay, such as a parent, grandparent, sibling or adult child, for childcare, care or housework.' Leave the spouse, child and parent exclusions to the gated question."
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A filer paid a full-time private chef, personal assistant, tutor, or caretaker of the filer's animals who worked at the filer's home in 2025.",
-       "why_no": "The examples (nanny, carer, housekeeper, gardener, plus a driver in the help) read as the complete list of household roles, so a cook, a tutor or an animal caretaker seems not to count.",
-       "line": "s2.household_employee_if_help",
-       "irs_text": "f1040s2 (2025) p.1, line 9: \"Household employment taxes. Attach Schedule H\". The Schedule H list of household workers includes cooks, caretakers and private nurses, and it is not limited to those roles.",
-       "severity": "low",
-       "fix": "Change \"such as\" to \"anyone who works under your direction in or around your home, for example a nanny, babysitter, carer, cook, housekeeper, gardener, caretaker, tutor or driver\"."
+       "pattern": "2",
+       "who": "A filer chooses and directs a full-time nanny, but the filer's parent writes the nanny's paychecks out of the parent's own account as a gift to the family.",
+       "why_no": "The gate asks 'did you ... pay anyone'. The filer did not hand over the money, and the help covers only payroll services, registries and care-program agents acting as the filer's agent. The filer answers no.",
+       "line": "s2.household_employee_if_help (Schedule 2, line 9)",
+       "irs_text": "f1040s2 Schedule 2 (2025), p.1, line 9: \"Household employment taxes. Attach Schedule H\". The employer is the person who directs the worker, as reflected in the help: 'Count a worker you choose and direct even if a payroll service ... handles the pay.'",
+       "severity": "medium",
+       "fix": "Ask 'did anyone work in or around your home under your direction and get paid for it (by you or by someone else for you)?' Add to the help: 'Count pay a relative or anyone else provides on your behalf.'"
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A 17-year-old who is not in school worked full-time as the filer's live-in nanny in 2025 and was paid $15,000.",
-       "why_no": "This is a misreading of the gated question's help, not of the gate. The help's \"leave out a student under 18\" may be read as \"leave out anyone under 18\". The help also omits the rule that a minor whose principal occupation is household work still counts toward the $2,800 test.",
-       "line": "s2.household_employee_if_help",
-       "irs_text": "f1040s2 (2025) p.1, line 9: \"Household employment taxes. Attach Schedule H\". Schedule H leaves out wages paid to an employee under 18 only if household work is not that employee's principal occupation.",
+       "pattern": "1",
+       "who": "In 2025 a filer pays a former housekeeper back wages owed for work done in 2023.",
+       "why_no": "The help names only 'pay in 2025 for 2024 work'. The filer reads that as the only earlier-year pay that counts and answers no.",
+       "line": "s2.household_employee_if_help (Schedule 2, line 9)",
+       "irs_text": "f1040s2 Schedule 2 (2025), p.1, line 9: \"Household employment taxes. Attach Schedule H\". Household wages are counted in the year they are paid.",
        "severity": "low",
-       "fix": "Reword: \"For the $2,800 test only, leave out a worker under 18 for whom household work is not their main occupation (for example a student). Count a minor for whom it is.\""
+       "fix": "Change the help to 'pay made in 2025 for work done in any earlier year'."
       }
      ],
-     "prompt_sha": "de9d44222bb4fbb8f7bf6cbeda09addb45fc08519c551aa30c723f857c1553d4",
+     "prompt_sha": "60cbc77bec1bd24ccde35d5d06a65b29d3f8eaec750f6b0c1fc50485db901cc4",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.088392,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/false_no/gate_s2.household_help.2afec66f3e7d.1.response.txt"
+     "cost": 0.109908,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s2.household_help.0ff20a649c6d.1.response.txt"
     }
    ],
    "condition": "s2.household_help",

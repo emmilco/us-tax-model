@@ -1,0 +1,6 @@
+```yaml
+lines:
+  - key: "10"
+    status: MATCH
+    reason: "The i4562 text says to enter the carryover of disallowed deduction from 2024, and that 'If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562'; the restatement enters that line 13 amount, and zero when no earlier-year carryover exists. Gating it on line 5 being more than zero is consistent with 'If line 5 is zero... skip lines 6 through 11'; falling back to the last Form 4562 filed when none was filed for 2024 is consistent with the text's definition of the carryover as amounts 'elected to expense in previous years that was not allowed'."
+```

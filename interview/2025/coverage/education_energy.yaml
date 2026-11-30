@@ -9,7 +9,6 @@ sets:
       f8863.paid: true
       person[taxpayer].sav_claimed: false
       person[taxpayer].tin: true
-      person[taxpayer].edu: true
       person[taxpayer].edu_1098t: true
   loan:
     says: A person who paid $1,200 of interest on student loans in 2025.
@@ -96,6 +95,13 @@ rows:
     proceeds:
       person[taxpayer].edu_1098t: false
     not_asked: ['person[taxpayer].edu_inst', 'person[taxpayer].edu_line23']
+- id: l8b.edu_alone_not_asked_who
+  design: T-308 (N8), a filer alone with no dependent listed is the only person the education costs can be for
+  situation: A single student with no dependents says tuition was paid; the interview does not ask again whether it was paid for them.
+  uses: [student]
+  expect:
+    asks: person[taxpayer].edu_line23
+    not_asked: ['person[taxpayer].edu']
 - id: l8b.edu_four_years_asked
   design: lane 8b notes, education (the student with a Form 1098-T goes on to the conditions of the credit)
   situation: A student with a Form 1098-T is asked next whether the credit was already claimed in four earlier years.

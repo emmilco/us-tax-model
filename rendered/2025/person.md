@@ -2505,11 +2505,32 @@
 - Expr: `{"alternatives":[{"guard":{"eq":["f8863.paid",{"const":true}],"op":"test"},"then":"person.edu_student_edu"},{"guard":{"eq":["f8863.paid",{"const":false}],"op":"test"},"then":"person.edu_no"}],"op":"choose"}`
 - Cite: [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)." (2025; sha256 195cfd5e)
 
+## (helper) — `person.edu_only_student`
+
+- **Authored helper label:** This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed
+- **Encoded (Bool):** household helper "Number of people on the return (you, and your spouse if filing jointly)" = 1 (a count) and household helper "Number of people listed as dependents" = 0 (a count)
+- Expr: `{"all":[{"eq":["household.persons",{"const":1,"type":"Count"}],"op":"test"},{"eq":["household.dependents_listed",{"const":0,"type":"Count"}],"op":"test"}],"op":"test"}`
+- Cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; sha256 195cfd5e)
+
+## (gate) — `person.edu_if_shared`
+
+- **Authored helper label:** Qualified education expenses paid in 2025 for this person, asked only when someone else on the return (a spouse or a listed dependent) could be the student (false otherwise: the expenses paid for the return settle it)
+- **Encoded (Bool):** Choose — [helper "This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed" = false → helper "Qualified education expenses paid in 2025 for this person"] [helper "This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed" = true → helper "Year parameter edu.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["person.edu_only_student",{"const":false}],"op":"test"},"then":"person.edu"},{"guard":{"eq":["person.edu_only_student",{"const":true}],"op":"test"},"then":"person.edu_no"}],"op":"choose"}`
+- Cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; sha256 195cfd5e)
+
+## (helper) — `person.edu_paid_for`
+
+- **Authored helper label:** Qualified education expenses paid in 2025 for this person: settled by the expenses paid for the return when this person is its only possible student, asked otherwise
+- **Encoded (Bool):** Choose — [helper "This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed" = true → f8863 helper "Qualified education expenses paid in 2025 for you, your spouse or a dependent you claim"] [helper "This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed" = false → helper "Qualified education expenses paid in 2025 for this person, asked only when someone else on the return (a spouse or a listed dependent) could be the student (false otherwise: the expenses paid for the return settle it)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["person.edu_only_student",{"const":true}],"op":"test"},"then":"f8863.paid"},{"guard":{"eq":["person.edu_only_student",{"const":false}],"op":"test"},"then":"person.edu_if_shared"}],"op":"choose"}`
+- Cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; sha256 195cfd5e)
+
 ## (helper) — `person.edu_student_edu`
 
 - **Authored helper label:** With education expenses paid: this person was a student with qualified expenses, has a TIN by the due date and a Form 1098-T (or an exception)
-- **Encoded (Bool):** Choose — [helper "Qualified education expenses paid in 2025 for this person" = true → helper "A student with qualified expenses: an SSN or ITIN (or an ITIN applied for by the due date), and a Form 1098-T (or an exception)"] [helper "Qualified education expenses paid in 2025 for this person" = false → helper "Year parameter edu.no (false)"]
-- Expr: `{"alternatives":[{"guard":{"eq":["person.edu",{"const":true}],"op":"test"},"then":"person.edu_student_tin"},{"guard":{"eq":["person.edu",{"const":false}],"op":"test"},"then":"person.edu_no"}],"op":"choose"}`
+- **Encoded (Bool):** Choose — [helper "Qualified education expenses paid in 2025 for this person: settled by the expenses paid for the return when this person is its only possible student, asked otherwise" = true → helper "A student with qualified expenses: an SSN or ITIN (or an ITIN applied for by the due date), and a Form 1098-T (or an exception)"] [helper "Qualified education expenses paid in 2025 for this person: settled by the expenses paid for the return when this person is its only possible student, asked otherwise" = false → helper "Year parameter edu.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["person.edu_paid_for",{"const":true}],"op":"test"},"then":"person.edu_student_tin"},{"guard":{"eq":["person.edu_paid_for",{"const":false}],"op":"test"},"then":"person.edu_no"}],"op":"choose"}`
 - Cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; sha256 195cfd5e)
 
 ## (helper) — `person.edu_student_tin`

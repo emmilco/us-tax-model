@@ -1,0 +1,7 @@
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only link to a foreign trust began in 2026, before the return is filed (for example, they set it up or first gave or lent to it in early 2026), truthfully answers Yes because the question asks whether they 'have' a connection now."
+    source_text: "Question: 'Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust...'; f1040sb line 8: 'During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?'; i1040sb p. 3, Line 8: 'a foreign trust that existed during 2025'"
+    why: "Both gate lines need a connection that existed during 2025. The present-tense 'Do you ... have' also captures a connection that exists only at filing time in 2026, which turns on the 2025 foreign-trust gate for a filer with no 2025 connection."
+    bound: ""

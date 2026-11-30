@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "hoh_fails"
+    status: MATCH
+    reason: "This matches the instruction \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies.\" The refusals attached here concern missed head-of-household elections and do not change this test."
+  - key: "hoh_missed_single_tests"
+    status: MATCH
+    reason: "Test 1 requires a parent \"whom you can claim as a dependent,\" and most Test 2 persons are dependents, so reading the tests only when a dependent is listed is a stated, conservative narrowing of a refusal trigger. It does miss the Test 2 case of a qualifying child \"who isn't your dependent,\" but that only suppresses a prompt and computes nothing wrong."
+  - key: "hoh_missed_either"
+    status: MATCH
+    reason: "Test 1 requires that \"You paid over half the cost of keeping up a home that was the main home ... of your parent.\" If no listed parent's home was paid for, only Test 2 can apply, and the restatement routes to Test 2."
+  - key: "parent_home_paid_persons"
+    status: MATCH
+    reason: "This counts listed parents whose main home you paid over half the cost of for all of 2025 or the part of 2025 they were alive. That matches Test 1 (\"main home for all of 2025 of your parent\") and Pub. 501 (\"for the entire part of the year your parent was alive\")."
+  - key: "parent_home_paid_any"
+    status: MATCH
+    reason: "A count greater than zero correctly expresses that at least one listed parent's home was paid for."
+  - key: "hoh_missed_test1_or_2"
+    status: MATCH
+    reason: "This computes Test 1, or Test 2 when Test 1 fails, which is the instruction's \"either Test 1 or Test 2 applies.\""
+  - key: "hoh_missed"
+    status: MATCH
+    reason: "Single is checked while the filer is unmarried and Test 1 or Test 2 is met, which are the head-of-household conditions. The instructions also say \"You can choose the one for which you qualify that will give you the lowest tax.\""
+  - key: "cp_not_joint"
+    status: MATCH
+    reason: "Gating on a possible marriage is sound because a person never married cannot have been married for part of 2025. The rest of the chain is delegated to the state and marital-status helpers."
+  - key: "cp_not_joint_state"
+    status: MATCH
+    reason: "Living in, or having a domicile in, a community property state is a precondition, and the restatement returns false otherwise. The listed states match \"Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin.\""
+  - key: "cp_marriage_ended"
+    status: MISMATCH
+    reason: "The label says \"married for part of 2025 while living in a community property state,\" matching Pub. 501's \"If you were considered married for part of the year and lived in a community property state.\" The computation adds \"not married at the end of 2025,\" so a married-filing-separately filer married all year in such a state, who under Pub. 555 \"must report half of all community income,\" always gets false."
+```

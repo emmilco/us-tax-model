@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer over-contributed for 2024 and withdrew the excess, with its earnings, in early 2025 before the 2024 return due date, so the excess was still in the account on January 1, 2025, but nothing carries to 2025."
+    source_text: "f5329 (2025) p. 2, line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329. If zero, go to line 47\""
+    why: "The question asks whether 'some of the extra [was] still in the account at the start of 2025', so this filer truthfully answers Yes. A timely corrective withdrawal leaves nothing on 2024 line 48 and nothing for line 42, so the line needs No, and the tool wrongly ends the interview."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer made an excess 2024 HSA contribution between January 1 and April 15, 2025, which counts toward the 2024 limit and appears on 2024 Form 5329 line 48."
+    source_text: "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\"; line 42: \"line 48 of your 2024 Form 5329\""
+    why: "The main wording 'Before 2025, was more put into your HSA ... still in the account at the start of 2025' points this filer to No, because the money went in during 2025. The help says Yes if 2024 line 48 has an amount, so the two readings give different answers and the outcome depends on which one the filer follows."
+    bound: ""
+```

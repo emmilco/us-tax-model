@@ -1457,10 +1457,119 @@ form:
         doc: i1040gi
         locator: p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in
           which one of the following also lived for more than half of the year"
+    - id: household.hoh_missed_single_tests
+      printed: (helper)
+      type: Bool
+      label: 'Test 1 or Test 2 met on a single return: asked only when a dependent is listed (false with none); a parent whose
+        separate home you paid for is read first, then your own home'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - household.dependents_any
+            - const: true
+          then: household.hoh_missed_either
+        - guard:
+            op: test
+            eq:
+            - household.dependents_any
+            - const: false
+          then: household.no
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried)
+          and either Test 1 or Test 2 applies"
+    - id: household.hoh_missed_either
+      printed: (helper)
+      type: Bool
+      label: 'With a dependent listed: Test 1 met through a parent, or (when it is not) Test 2 met; whether a parent is claimed
+        is read only when you paid over half the cost of a listed parent''s home'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - household.parent_home_paid_any
+            - const: true
+          then: household.hoh_missed_test1_or_2
+        - guard:
+            op: test
+            eq:
+            - household.parent_home_paid_any
+            - const: false
+          then: household.hoh_missed_cost
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for
+          all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home
+          in which you lived and in which one of the following also lived for more than half of the year"
+    - id: household.parent_home_paid_persons
+      printed: (helper)
+      type: Count
+      label: Number of listed parents whose separate home you paid over half the cost of keeping up
+      expr:
+        op: sum_over
+        collection: dependent
+        field: dependent.one
+        where:
+          op: test
+          all:
+          - op: test
+            eq:
+            - dependent.relationship
+            - const: parent
+          - op: test
+            eq:
+            - dependent.parent_home_paid
+            - const: true
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 1
+    - id: household.parent_home_paid_any
+      printed: (helper)
+      type: Bool
+      label: You paid over half the cost of keeping up the home of at least one listed parent
+      expr:
+        op: test
+        gt:
+        - household.parent_home_paid_persons
+        - const: 0
+          type: Count
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 1
+    - id: household.hoh_missed_test1_or_2
+      printed: (helper)
+      type: Bool
+      label: 'With a listed parent whose home you paid for: Test 1 met through a parent you can claim, or (when it is not) Test
+        2 met'
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - household.test1_met
+            - const: true
+          then: household.test1_met
+        - guard:
+            op: test
+            eq:
+            - household.test1_met
+            - const: false
+          then: household.hoh_missed_cost
+      cite:
+        doc: i1040gi
+        locator: p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for
+          all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home
+          in which you lived and in which one of the following also lived for more than half of the year"
     - id: household.hoh_missed
       printed: (gate)
       type: Bool
-      label: Single checked, though you were unmarried and Test 2 of head of household is met (Test 1, a parent's separate home, is not checked)
+      label: Single checked, though you were unmarried and Test 1 (a parent's separate home) or Test 2 of head of household is met
       expr:
         op: test
         all:
@@ -1474,7 +1583,7 @@ form:
               - const: true
           - op: test
             eq:
-              - household.hoh_missed_test2
+              - household.hoh_missed_single_tests
               - const: true
       cite:
         doc: i1040gi
@@ -1884,8 +1993,34 @@ form:
         locator: 'p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555."'
     - id: household.cp_not_joint
       printed: (helper)
-      label: 'Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of
-        2025 while living there'
+      label: 'Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end
+        of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been
+        married)'
+      type: Bool
+      expr:
+        op: choose
+        alternatives:
+        - guard:
+            op: test
+            eq:
+            - household.marriage_possible
+            - const: true
+          then: household.cp_not_joint_state
+        - guard:
+            op: test
+            eq:
+            - household.marriage_possible
+            - const: false
+          then: household.no
+      cite:
+        doc: i1040gi
+        locator: p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually
+          follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub.
+          555."
+    - id: household.cp_not_joint_state
+      printed: (helper)
+      label: 'Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and
+        married for part of 2025 while living there'
       type: Bool
       expr:
         op: choose

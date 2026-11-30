@@ -45,6 +45,8 @@ sets:
       person[taxpayer].sc[design_studio].statutory: false
       person[taxpayer].sc[design_studio].business_credit: false
       person[taxpayer].sc[design_studio].fuel_credit: false
+      person[taxpayer].sc[design_studio].at_risk_prior: false
+      person[taxpayer].sc[design_studio].at_risk: true
       person[taxpayer].sc[design_studio].line1: 8800000
       person[taxpayer].sc[design_studio].tips_ot: false
       person[taxpayer].se_screen: false

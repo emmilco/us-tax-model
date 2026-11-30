@@ -1,0 +1,323 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: s179
+Title: Form 4562, Part I — Election To Expense Certain Property Under Section 179 (Summary for the return)
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "10" (NonNegDollars): Enter the amount from helper "The carryover of disallowed deduction, asked only when a deduction of an earlier year is left over (zero otherwise)".
+    reported on this line only for an entry where: Line 5 is more than zero (lines 6 through 11 are completed) (otherwise the line is left out for that entry)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- s179.carryover_if_prior_form "The carryover of disallowed deduction, asked only when a deduction of an earlier year is left over (zero otherwise)" (NonNegDollars): Choose — [helper "Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a business, a farm, a rental property or a share of a partnership or an S corporation, or had a share in a trust or an estate, in a year before 2025 (false otherwise)" = true → helper "The carryover of disallowed deduction from line 13 of the 2024 Form 4562, as entered"] [helper "Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a business, a farm, a rental property or a share of a partnership or an S corporation, or had a share in a trust or an estate, in a year before 2025 (false otherwise)" = false → helper "Year parameter sales.zero"]
+- s179.prior_form_if_before "Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a business, a farm, a rental property or a share of a partnership or an S corporation, or had a share in a trust or an estate, in a year before 2025 (false otherwise)" (Bool): Choose — [scope helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = true → helper "A section 179 deduction of an earlier year is still carried over (an amount on line 13 of the last Form 4562)"] [scope helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = false → helper "Year parameter household.no (false)"]
+- s179.carryover "The carryover of disallowed deduction from line 13 of the 2024 Form 4562, as entered" (NonNegDollars): Input — How much is left over? It is on line 13 of your (or, on a joint return, your spouse's) 2024 Form 4562, or of the last Form 4562 you filed if you filed none for 2024.
+- s179.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- line 13 "Carryover of disallowed deduction to 2026. Add lines 9 and 10, less line 12" (a line of this form judged separately) (NonNegDollars): Subtract line 12 from helper "Add lines 9 and 10". If zero or less, enter -0-.
+    refusal: when s179.orphan is true, cannot complete A section 179 carryover from 2024 with no business on the return. Deducting a section 179 carryover without a Schedule C business is outside this tool.
+- scope.business_before "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" (on scope) (Bool): Input — In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
+- s179.prior_form "A section 179 deduction of an earlier year is still carried over (an amount on line 13 of the last Form 4562)" (Bool): Input — Do you (or, on a joint return, your spouse) have a deduction for business equipment left over from an earlier year?
+- s179.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i4562 (2025) page 5 of 24, in reading order =====
+Line 5
+If line 5 is zero, you cannot elect to expense any section 179 property. In this case, skip lines 6 through 11, enter zero on line 12, and enter the carryover of any disallowed deduction from 2024 (which does not include amounts attributable to qualified section 179 real property) on line 13.
+See Special rules for qualified section 179 real property, earlier.
+If you are married filing separately, you and your spouse must allocate the dollar limitation for the tax year. To do so, multiply the total limitation that you would otherwise enter on line 5 by 50% (0.50), unless you both elect a different allocation. If you both elect a different allocation, multiply the total limitation by the percentage elected. The sum of the percentages you and your spouse elect must equal 100%.
+Do not enter on line 5 more than your share of the total dollar limitation.
+Line 6
+Do not include any listed property on line 6. Enter the elected section 179 cost of listed property in column (i) of line 26.
+Column (a)—Description of property. Enter a brief description of the property you elect to expense (for example, truck, office furniture, qualified improvement property, roof, etc.).
+Column (b)—Cost (business use only). Enter the cost of the property. If you acquired the property through a trade-in, do not include any carryover basis of the property traded in. Include only the excess of the cost of the property over the value of the property traded in.
+Column (c)—Elected cost. Enter the amount you elect to expense. You can depreciate the amount you do not expense. See the line 19 and line 20 instructions. To report your share of a section 179 expense deduction from a partnership or an S corporation, enter “from Schedule K-1 (Form 1065)” or “from Schedule K-1 (Form 1120-S)” across columns (a) and (b).
+Line 7
+Enter the amount that you elected to expense for listed property (defined earlier) on line 29 here. For more information, see Part V—Listed Property, later.
+Line 10
+The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation. If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562.
+Line 11
+The total cost you can deduct is limited to your taxable income from the active conduct of a trade or business during the year. You are considered to actively conduct a trade or business only if you meaningfully participate in its management or operations. A mere passive investor is not considered to actively conduct a trade or business.
+Note: If you have to apply another Code section that has a limitation based on taxable income, see Pub. 946 for rules on how to apply the business income limitation for the section 179 expense deduction.
+Individuals. Enter the smaller of line 5 or the total taxable income from any trade or business you actively conducted, computed without regard to any section 179 expense deduction, the deduction for one-half of self-employment taxes under section 164(f), or any net operating loss deduction. Also, include all wages, salaries, tips, and other compensation you earned as an employee (from Form 1040, line 1a). Do not reduce this amount by unreimbursed employee business expenses. If you are married filing a joint return, combine the total taxable incomes for you and your spouse.
+Partnerships. Enter the smaller of line 5 or the partnership’s total items of income and expense, described in section 702(a), from any trade or business the partnership actively conducted (other than credits, tax-exempt income, the section 179 expense deduction, and guaranteed payments under section 707(c)).
+S corporations. Enter the smaller of line 5 or the corporation’s total items of income and expense described in section 1366(a) from any trade or business the corporation actively conducted (other than credits, tax-exempt income, the section 179 expense deduction, and the deduction for compensation paid to the corporation’s shareholder-employees).
+Corporations other than S corporations. Enter the smaller of line 5 or the corporation’s taxable income before the section 179 expense deduction, net operating loss deduction, and special deductions (excluding items not derived from a trade or business actively conducted by the corporation).
+Line 12
+The limitations on lines 5 and 11 apply to the taxpayer, and not to each separate business or activity. Therefore, if you have more than one business or activity, you may allocate your allowable section 179 expense deduction among them.
+To do so, enter “Summary” at the top of Part I of the separate Form 4562 you are completing for the total amounts from all businesses or activities. Do not complete the rest of that form. On line 12 of the Form 4562 you prepare for each separate business or activity, enter the amount allocated to the business or activity from the “Summary.” No other entry is required in Part I of the separate Form 4562 prepared for each business or activity.
+Part II. Special Depreciation Allowance and Other Depreciation
+Line 14
+For qualified property (defined later) placed in service during the tax year, you may be able to take an additional special depreciation allowance. The special depreciation allowance applies only for the first year the property is placed in service. The allowance is an additional deduction you can take after any section 179 expense deduction and before you figure regular depreciation under MACRS.
+Qualified property. You can take the special depreciation allowance for certain qualified property acquired after January 19, 2025; certain qualified property acquired after September 27, 2017, and before January 20, 2025; certain plants bearing fruits and nuts planted or grafted after January 19, 2025; certain plants bearing fruits and nuts planted or
+5
+Instructions for Form 4562 (2025)
+
+
+===== p946 (For use in preparing 2025 returns) page 19 of 113, in reading order =====
+a joint return after the due date for filing your return, the dollar limit on the joint return is the lesser of the following amounts.
+• The dollar limit (after reduction for any cost of section
+179 property over $4,000,000).
+• The total cost of section 179 property you and your
+spouse elected to expense on your separate returns.
+Example. The facts are the same as in the previous example, except that you elected to deduct $900,000 of the cost of section 179 property on your separate return and your spouse elected to deduct $100,000. After the due date of your returns, you and your spouse file a joint return. The dollar limit for the section 179 deduction is $1,000,000. This is the lesser of the following amounts.
+• $2,200,000—The dollar limit less the cost of section
+179 property over $4,000,000.
+• $1,000,000—The total you and your spouse elected to
+expense on your separate returns.
+Business Income Limit
+The total cost you can deduct each year after you apply the dollar limit is limited to the taxable income from the active conduct of any trade or business during the year. Generally, you are considered to actively conduct a trade or business if you meaningfully participate in the management or operations of the trade or business.
+Any cost not deductible in 1 year under section 179 because of this limit can be carried to the next year. Special rules apply to a deduction of qualified section 179 real property that is placed in service by you in tax years beginning before 2016 and disallowed because of the business income limit. See Special rules for qualified section 179 real property under Carryover of disallowed deduction, later.
+Taxable income. In general, figure taxable income for this purpose by totaling the net income and losses from all trades and businesses you actively conducted during the year. Net income or loss from a trade or business includes the following items.
+• Section 1231 gains (or losses). • Interest from working capital of your trade or business. • Wages, salaries, tips, or other pay earned as an em-
+ployee.
+For information about section 1231 gains and losses, see chapter 3 of Pub. 544. In addition, figure taxable income without regard to any of the following.
+• The section 179 deduction. • The self-employment tax deduction. • Any net operating loss carryback or carryforward. • Any unreimbursed employee business expenses.
+Two different taxable income limits. In addition to the business income limit for your section 179 deduction, you
+may have a taxable income limit for some other deduction. You may have to figure the limit for this other deduction taking into account the section 179 deduction. If so, complete the following steps.
+Step
+Action
+1
+Figure taxable income without the section 179 deduction or the other deduction.
+2
+Figure a hypothetical section 179 deduction using the taxable income figured in Step 1.
+3
+Subtract the hypothetical section 179 deduction figured in Step 2 from the taxable income figured in Step 1.
+4
+Figure a hypothetical amount for the other deduction using the amount figured in Step 3 as taxable income.
+5
+Subtract the hypothetical other deduction figured in Step 4 from the taxable income figured in Step 1.
+6
+Figure your actual section 179 deduction using the taxable income figured in Step 5.
+7
+Subtract your actual section 179 deduction figured in Step 6 from the taxable income figured in Step 1.
+8
+Figure your actual other deduction using the taxable income figured in Step 7.
+Example. On February 1, 2025, the XYZ Corporation purchased and placed in service qualifying section 179 property that cost $2,500,000. It elects to expense the entire $2,500,000 cost under section 179. In June, the corporation gave a charitable contribution of $10,000. A corporation’s limit on charitable contributions is figured after subtracting any section 179 deduction. The business income limit for the section 179 deduction is figured after subtracting any allowable charitable contributions. XYZ’s taxable income figured without the section 179 deduction or the deduction for charitable contributions is $2,520,000. XYZ figures its section 179 deduction and its deduction for charitable contributions as follows.
+Step 1—Taxable income figured without either deduction is $2,500,000.
+Step 2—Using $2,520,000 as taxable income, XYZ’s hypothetical section 179 deduction is $2,500,000.
+Step 3—$20,000 ($2,520,000 − $2,500,000).
+Step 4—Using $20,000 (from Step 3) as taxable income, XYZ’s hypothetical charitable contribution (limited to 10% of taxable income) is $2,000.
+Step 5—$2,518,000 ($2,520,000 − $2,000).
+Step 6—Using $2,518,000 (from Step 5) as taxable income, XYZ figures the actual section 179 deduction. Because the taxable income is at least $2,500,000, XYZ can take a $2,500,000 section 179 deduction.
+Step 7—$20,000 ($2,520,000 − $2,500,000).
+Publication 946 (2025)
+Chapter 2
+Electing the Section 179 Deduction
+19
+
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+

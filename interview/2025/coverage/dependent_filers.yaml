@@ -47,6 +47,7 @@ rows:
     situation: A widowed parent whom someone else can claim as a dependent files as qualifying surviving spouse, for which
       the worksheet gives no standard deduction.
     answers:
+      household.community_property: false
       $person: [taxpayer]
       f1040.status: qss
       household.qss_eligible: true

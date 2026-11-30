@@ -1,0 +1,14 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who is not a grantor, transferor or beneficiary was paid $20 by a foreign trust for services worth $20; that is not a distribution, but the question's 'receive anything from a foreign trust (money, ...)' leads them to answer Yes."
+    source_text: "i3520 p. 4, Distribution: \"any gratuitous transfer of money or other property from a foreign trust\"; \"if you receive a payment from a foreign trust in exchange for ... services rendered to the trust, and the FMV of the payment you received exceeds the FMV of the ... services rendered, the excess will be treated as a distribution\""
+    why: "Line 8 needs a distribution, which is a gratuitous transfer or the excess over fair market value. The question counts any receipt, including fair-value payments, so it turns a No into a Yes and wrongly ends the interview."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A beneficiary whose loan from a foreign trust was made in an earlier year and is still owed in 2025, with no new loan, distribution or transfer in 2025, answers Yes because the help says to count it."
+    source_text: "Question help: \"count also a loan from it that you or a relative still owed in 2025\"; i1040sb p. 3, Line 8: \"If you received a distribution from a foreign trust ... a loan of cash or marketable securities is generally considered to be a distribution\""
+    why: "For line 8, a loan counts as a distribution when it is received. A loan received in an earlier year is not a 2025 distribution, and the filer is not a grantor or transferor. Counting a balance merely outstanding in 2025 brings in a Yes that the line does not need."
+    bound: ""
+```

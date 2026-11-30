@@ -1,0 +1,33 @@
+```yaml
+lines:
+  - key: "1 (sc.line1)"
+    status: MATCH
+    reason: "The restatement follows the line 1 instructions. It includes gross receipts and amounts properly shown on Forms 1099-NEC, plus sales tax collected from buyers (line 23: 'you must also include the amount collected in gross receipts or sales on line 1'). It excludes prizes and awards, which go on line 6, and NIL income that is not self-employment income ('report royalties and other NIL income that is not self-employment income on Schedule E'); statutory employee income and other out-of-scope items are refused by the screen."
+  - key: "3 (sc.line3)"
+    status: MATCH
+    reason: "The form says 'Subtract line 2 from line 1', which is what the restatement computes."
+  - key: "5 (sc.ho_line5)"
+    status: MATCH
+    reason: "The worksheet says 'Enter the smaller of line 1 or line 4'. When line 4 is not more than line 29 less the most section 179 the business could take, line 4 is necessarily the smaller. With no section 179 possible, the restatement takes the smaller of line 4 and line 29 floored at zero. The case where both income limits interact is refused under Pub. 946's two-limit rule."
+  - key: "32"
+    status: MATCH
+    reason: "The box 32a/32b question follows the instructions' list of amounts not at risk: nonrecourse loans, amounts protected by guarantees or stop-loss arrangements (excluding casualty and tort insurance), and amounts borrowed from interested or related persons. It notes the qualified nonrecourse real property financing exception from Pub. 925 and is asked only when there is a loss ('If you have a loss, check the box')."
+  - key: "3 (sc.f7206_line3)"
+    status: MATCH
+    reason: "Form 7206 line 3 says 'Add lines 1 and 2', which is what the restatement computes."
+  - key: "4 (sc.f7206_line4)"
+    status: MATCH
+    reason: "Line 4 asks for 'your net profit ... from the trade or business under which the insurance plan is established'. The restatement uses this business's net profit, zero for a loss. The optional-method footnote case is refused by the health insurance screen."
+  - key: "5 (sc.f7206_line5)"
+    status: MATCH
+    reason: "Line 5 asks for 'the total of all net profits from Schedule C (Form 1040), line 31 ... Don't include any net losses'. The restatement totals the person's positive Schedule C profits. Schedule F and partnership self-employment income are refused by the self-employment screen."
+  - key: "7 (sc.f7206_line7)"
+    status: MATCH
+    reason: "Line 7 says 'Multiply Schedule 1 (Form 1040), line 15 ... by the percentage on line 6', where line 6 is line 4 divided by line 5. The restatement uses Schedule SE line 13, which is the Schedule 1 line 15 amount, times line 4 over line 5. It gives zero when line 4 is zero, which yields the same result."
+  - key: "9 (sc.f7206_line9)"
+    status: MATCH
+    reason: "Line 9 asks for the Schedule 1 line 16 amount 'attributable to the same trade or business'. The restatement prorates by share of net profits. A SEP or SIMPLE plan with more than one Schedule C is refused, so in supported cases the whole deduction is attributed to the one business when it has a profit."
+  - key: "1(c)"
+    status: MATCH
+    reason: "Form 8995 line 1(c) is qualified business income, which per the Form 8995 instructions must account for 'deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans'. The restatement subtracts those amounts, attributed to this business, from the Schedule C net profit or loss. At-risk-limited and passive losses are refused upstream."
+```

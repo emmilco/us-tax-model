@@ -1,6 +1,74 @@
 {
  "form": "sb",
  "reviews": {
+  "sb.fbar_required": {
+   "subject_sha": "5f18a990495dc33557445a65d0f28fdb29653cd7be8b2f70d2abf579c49b91a3",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "situation": "On a joint return, each spouse has separate foreign accounts worth $6,000 at their highest, so neither spouse alone goes over $10,000.",
+       "source_text": "fincen114 p. 4: \"A United States person that has a financial interest in or signature authority over foreign financial accounts must file an FBAR if the aggregate value of the foreign financial accounts exceeds $10,000 at any time during the calendar year\"",
+       "why": "The test is applied to each United States person separately. The question asks about \"you (or, on a joint return, your spouse)\" and then says it is due when \"your accounts ... together held more than $10,000,\" so a couple could reasonably add both spouses' accounts and answer Yes when neither has to file.",
+       "bound": ""
+      },
+      {
+       "kind": "UNCLEAR",
+       "situation": "A filer whose only non-mainland account is at a bank in Puerto Rico or Guam reads \"accounts outside the United States\" as covering that account.",
+       "source_text": "i1040sb p. 3: \"For definitions of 'financial interest,' 'United States,' and other relevant terms, see the instructions for FinCEN Form 114.\"; fincen114 p. 4: \"A foreign financial account is a financial account located outside of the United States.\"",
+       "why": "The gate asks separately about accounts in U.S. territories, which suggests to the filer that those accounts are relevant here. The question never says whether \"outside the United States\" includes territories, so filers could answer differently for the same territory account, and the FBAR result depends on the FinCEN definition of United States.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "2f633e484ab47989d967aff6ace764543a89047fabe92cc3c358916da15aa290",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.061284,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sb.fbar_required.5f18a990495d.1.response.txt"
+    }
+   ],
+   "type": "Bool",
+   "readers": 1,
+   "brief": false,
+   "used": [
+    {
+     "doc": "i1040sb",
+     "revision": "TY2025; printed April 23, 2025",
+     "text_sha256": "2bf62267574473b36fd9a69b6e0837ef74d72ac7d5dcbf1d26e7047d099f1e05",
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 3, Line 7a—Question 2, \"See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form\"; , Who Must File an FBAR, \"A United States person that has a financial interest in or signature authority over foreign financial accounts must file an FBAR if the aggregate value of the foreign financial accounts exceeds $10,000 at any time during the calendar year\"",
+      "pp. 1–3, interest, dividends and foreign accounts/trusts"
+     ],
+     "cols_pages": [
+      1,
+      2,
+      3
+     ],
+     "cols_sha256": "0d38b25d416cb650ef264faf8c1f118dfa4666f3949fbba7120f8c04d4e6914e"
+    },
+    {
+     "doc": "fincen114",
+     "revision": "Release Date January 2017 (v1.4), the version FinCEN links as the FBAR line item filing instructions (no later printed edition on the FinCEN FBAR page)",
+     "text_sha256": "d02d203fae0233099e880f329a2cb62e2d9e421e05b9684d4ff57ee487aeae79",
+     "pages": [
+      4
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [],
+     "cols_sha256": "9dae16399f902265194e429707a89bdd56f6d073c3b2e8a20406adb270fa2621"
+    }
+   ]
+  },
   "sb.form5471": {
    "subject_sha": "08483c5408c3703e93420d858d55ed2c324838b2d9bd17be08e66bc2c90b00df",
    "samples": [
@@ -118,6 +186,98 @@
     }
    ]
   },
+  "sb.line8": {
+   "subject_sha": "ec2d03c4471933d56c976af4e5c05918542e529280c7dea98b2b0db1134fca0c",
+   "samples": [
+    {
+     "verdict": "WIDE",
+     "findings": [
+      {
+       "kind": "WIDE",
+       "situation": "A filer who is not a grantor, transferor or beneficiary was paid $20 by a foreign trust for services worth $20; that is not a distribution, but the question's 'receive anything from a foreign trust (money, ...)' leads them to answer Yes.",
+       "source_text": "i3520 p. 4, Distribution: \"any gratuitous transfer of money or other property from a foreign trust\"; \"if you receive a payment from a foreign trust in exchange for ... services rendered to the trust, and the FMV of the payment you received exceeds the FMV of the ... services rendered, the excess will be treated as a distribution\"",
+       "why": "Line 8 needs a distribution, which is a gratuitous transfer or the excess over fair market value. The question counts any receipt, including fair-value payments, so it turns a No into a Yes and wrongly ends the interview.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A beneficiary whose loan from a foreign trust was made in an earlier year and is still owed in 2025, with no new loan, distribution or transfer in 2025, answers Yes because the help says to count it.",
+       "source_text": "Question help: \"count also a loan from it that you or a relative still owed in 2025\"; i1040sb p. 3, Line 8: \"If you received a distribution from a foreign trust ... a loan of cash or marketable securities is generally considered to be a distribution\"",
+       "why": "For line 8, a loan counts as a distribution when it is received. A loan received in an earlier year is not a 2025 distribution, and the filer is not a grantor or transferor. Counting a balance merely outstanding in 2025 brings in a Yes that the line does not need.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "4cf6551051bafc73969e34430ea555fa26f20d13cb41908856ff58e95334d410",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.11676399999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sb.line8.ec2d03c44719.1.response.txt"
+    }
+   ],
+   "type": "Bool",
+   "readers": 1,
+   "brief": false,
+   "used": [
+    {
+     "doc": "i1040sb",
+     "revision": "TY2025; printed April 23, 2025",
+     "text_sha256": "2bf62267574473b36fd9a69b6e0837ef74d72ac7d5dcbf1d26e7047d099f1e05",
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 3, Line 8, \"If you received a distribution from a foreign trust, you must provide additional information\", \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520\"",
+      "pp. 1–3, interest, dividends and foreign accounts/trusts; p. 3, Line 8, \"a loan of cash or marketable securities is generally considered to be a distribution\"; \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.\"; , In general, \"A trust is a United States person if\", \"The term foreign trust means any trust other than a domestic trust\"; , The court test, \"a court within a territory or possession of the United States or within a foreign country is not a court within the United States\"; , Control test, \"with no other person having the power to veto any of the substantial decisions\"; , Who Must File, item 3, \"received, directly or indirectly, a distribution from a foreign trust\", \"(1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property\", \"you or a U.S. person related to you\", \"such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you\"; , Distribution, \"A distribution also includes constructive transfers from a foreign trust\", \"used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution\"; , Reportable Event, \"The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person\""
+     ],
+     "cols_pages": [
+      1,
+      2,
+      3
+     ],
+     "cols_sha256": "0d38b25d416cb650ef264faf8c1f118dfa4666f3949fbba7120f8c04d4e6914e"
+    },
+    {
+     "doc": "cfr-26-301-7701-7",
+     "revision": "26 CFR Ch. I (4-1-25 Edition), section 301.7701-7 (GovInfo, GPO)",
+     "text_sha256": "b44b441bfab4fc5197e265e0af590284a7ab68494713ae7027c9785b133fdc95",
+     "pages": [
+      1,
+      2,
+      4
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      1,
+      2,
+      4
+     ],
+     "cols_sha256": "9724bb458d4ff3a28fc240e1c9b34cb4561e54c580dd1067e95ae4e08d9179d6"
+    },
+    {
+     "doc": "i3520",
+     "revision": "Rev. December 2025 (continuous-use: \"Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued\"; used with the December 2023 revision of Form 3520)",
+     "text_sha256": "d57ee5316a05205f628ff51f12123446424912a2b7bcccaf4defde7f0eadf44d",
+     "pages": [
+      1,
+      4,
+      6
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      1,
+      4,
+      6
+     ],
+     "cols_sha256": "a9bce76174bcfc9b75d47f2cf73661eb4724382a09cd7cdccf154522342f739f"
+    }
+   ]
+  },
   "sb.ordinary_dividends": {
    "subject_sha": "0b009ed23adc2448ce16259e949c406cd1b408f906a6e9d913cda556b58216a1",
    "samples": [
@@ -171,6 +331,114 @@
       3
      ],
      "cols_sha256": "0d38b25d416cb650ef264faf8c1f118dfa4666f3949fbba7120f8c04d4e6914e"
+    }
+   ]
+  },
+  "sb.trust_any": {
+   "subject_sha": "2354cb5f663b129839766c5b0911869992ff8fdf3a5817f5fc769dc3be242a98",
+   "samples": [
+    {
+     "verdict": "WIDE",
+     "findings": [
+      {
+       "kind": "WIDE",
+       "situation": "A filer whose only link to a foreign trust began in 2026, before the return is filed (for example, they set it up or first gave or lent to it in early 2026), truthfully answers Yes because the question asks whether they 'have' a connection now.",
+       "source_text": "Question: 'Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust...'; f1040sb line 8: 'During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?'; i1040sb p. 3, Line 8: 'a foreign trust that existed during 2025'",
+       "why": "Both gate lines need a connection that existed during 2025. The present-tense 'Do you ... have' also captures a connection that exists only at filing time in 2026, which turns on the 2025 foreign-trust gate for a filer with no 2025 connection.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "9ff9ae6f6841eefd187cee5e2651aaf2534a66311b634d1d8f88c4433d7d7199",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.12312000000000001,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sb.trust_any.2354cb5f663b.1.response.txt"
+    }
+   ],
+   "type": "Bool",
+   "readers": 2,
+   "brief": false,
+   "used": [
+    {
+     "doc": "f1040sb",
+     "revision": "2025; created 2025-04-23",
+     "text_sha256": "8186516d0d5e8418307b784e80f53618eb16a45b8a123a7058e358fcca68ebb6",
+     "pages": [
+      1
+     ],
+     "how": "whole document",
+     "locators": [
+      "Part III, Foreign Accounts and Trusts, \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from, or were a grantor of, or a transferor to, a foreign trust\"; , Part III, lines 7a and 8; , Who Must File an FBAR, Financial Account, Foreign Financial Account, Financial Interest, Signature Authority; , Specified Foreign Financial Assets, Interests in Foreign Estates and Foreign Trusts, Interests in Foreign Pension Plans and Foreign Deferred Compensation Plans",
+      "Part III, Foreign Accounts and Trusts, \"You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign account; or (c) received a distribution from, or were a grantor of, or a transferor to, a foreign trust\"; , Part III, lines 7a and 8; , Who Must File an FBAR, Financial Account, Foreign Financial Account, Financial Interest, Signature Authority; , Specified Foreign Financial Assets, Interests in Foreign Estates and Foreign Trusts, Interests in Foreign Pension Plans and Foreign Deferred Compensation Plans; , Who Must File, items 2 and 3, \"treated as the owner of any part of the assets of a foreign trust\", \"received, directly or indirectly, a distribution from a foreign trust\"; , Distribution, \"without regard to whether the recipient is designated as a beneficiary\"; , Reportable Event, \"The transfer of any money or property, directly or indirectly, to a foreign trust\""
+     ],
+     "cols_pages": [],
+     "cols_sha256": "df11693629afb7112b9883e2927694d80b0373e3dc65cfb1631fe3229a99650f"
+    },
+    {
+     "doc": "i1040sb",
+     "revision": "TY2025; printed April 23, 2025",
+     "text_sha256": "2bf62267574473b36fd9a69b6e0837ef74d72ac7d5dcbf1d26e7047d099f1e05",
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "how": "whole document",
+     "locators": [],
+     "cols_pages": [
+      1,
+      2,
+      3
+     ],
+     "cols_sha256": "0d38b25d416cb650ef264faf8c1f118dfa4666f3949fbba7120f8c04d4e6914e"
+    },
+    {
+     "doc": "fincen114",
+     "revision": "Release Date January 2017 (v1.4), the version FinCEN links as the FBAR line item filing instructions (no later printed edition on the FinCEN FBAR page)",
+     "text_sha256": "d02d203fae0233099e880f329a2cb62e2d9e421e05b9684d4ff57ee487aeae79",
+     "pages": [
+      4,
+      5
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [],
+     "cols_sha256": "9dae16399f902265194e429707a89bdd56f6d073c3b2e8a20406adb270fa2621"
+    },
+    {
+     "doc": "i8938",
+     "revision": "November 2021 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)",
+     "text_sha256": "a8e2b7faaddaed66219b50201f6973c6a43930fd6684ff318546e714398767a7",
+     "pages": [
+      7,
+      8
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      7,
+      8
+     ],
+     "cols_sha256": "34ce0e00d160350c359f8a06e1075ab0d2a0e3768c8897b767c87e69198873cf"
+    },
+    {
+     "doc": "i3520",
+     "revision": "Rev. December 2025 (continuous-use: \"Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued\"; used with the December 2023 revision of Form 3520)",
+     "text_sha256": "d57ee5316a05205f628ff51f12123446424912a2b7bcccaf4defde7f0eadf44d",
+     "pages": [
+      1,
+      4,
+      6
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      1,
+      4,
+      6
+     ],
+     "cols_sha256": "a9bce76174bcfc9b75d47f2cf73661eb4724382a09cd7cdccf154522342f739f"
     }
    ]
   }

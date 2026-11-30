@@ -3,6 +3,16 @@
  "form": "ny_it201",
  "rulings": [
   {
+   "printed": "(81) (ny_it201.prepayments)",
+   "restated": "Add line 72, line 73, line 74, and line 75.",
+   "model": "The line 81 instructions define prepayments as 'the amount of withholding and estimated tax payments you have already made or which were paid on your behalf by a partnership or S corporation'. Line 75 also includes the 'amount paid with Form IT-370', and the text given does not say whether an extension payment counts as a prepayment; Form IT-2105.9, which would settle it, is not provided.",
+   "ruling": "Ruling: scope; no defect. Line 75 holds an amount paid with Form IT-370 (ny_it201i p. 22, Line 75), which is neither withholding nor an estimated payment (p. 23, Line 81, \"withholding and estimated tax payments\"), so prepayments can overstate them by that amount. The overstatement cannot clear the penalty refusal wrongly: line 75 more than zero asks ny_it201.ask.est_late (ny_it201.est_penalty_late, through estimated_payments_positive), whose Yes refuses line 81, and a filer whose withholding and estimated payments without the extension payment fall short of the safe harbor and of the year's required payment answers it Yes truthfully, since some quarter's installment was then smaller than a quarter of what was due. Unchanged by this lane (the line is reviewed as a reader of line 72).",
+   "context": "c6eddbfd4e4f398f9b50ad64c4e37bede8348f61829417a35afb369aedd9aa35",
+   "date": "2026-11-30",
+   "run": "2871b496f8418c3c5f68586ae78c244daf79b332499e03226dda6fd02f094bc8",
+   "subject_key": "1fcde8d1ca0a6e7c7914f301ca4be9646cea168f74bc4c89d4dbcf0bcae4452a"
+  },
+  {
    "printed": "(Note 1)",
    "restated": "Subtract $0 from line 19. If zero or less, enter -0-.",
    "model": "Note 1 says that if 'you entered special condition code A6 (for Build America Bond interest), your federal adjusted gross income is the line 19 amount minus any Build America Bond interest'. The restatement subtracts $0 and names no refusal for A6. Flooring at zero is harmless, because Note 2 places 0 and negative amounts in the first row.",

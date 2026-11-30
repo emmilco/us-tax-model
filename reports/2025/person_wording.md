@@ -33,7 +33,7 @@ The closed lists the rule works from (a framed question with a subject before a 
 - verbs after "this person" or "your spouse" that change for "you": "is" to "are", "was" to "were", "has" to "have", "does" to "do", "isn't" to "aren't", "wasn't" to "weren't", "doesn't" to "don't"
 - words after a subject or an object that need no change: "a", "acquired", "age", "agreed", "an", "and", "applied", "applying", "as", "at", "back", "became", "because", "blind", "born", "bought", "by", "can", "can't", "cannot", "claimed", "completed", "contributed", "could", "covered", "deducted", "deferred", "did", "died", "enrolled", "entered", "filed", "for", "fully", "got", "had", "have", "if", "in", "inherited", "its", "made", "more", "never", "of", "on", "opened", "or", "overtime", "paid", "put", "reached", "received", "recharacterized", "repaid", "retired", "returned", "rolled", "separated", "served", "to", "took", "turned", "under", "with"
 
-170 questions carry the frame.
+168 questions carry the frame.
 
 ## `$k1p`
 
@@ -1295,35 +1295,35 @@ Shown for your spouse:
 
 **Question, as stored**
 
-> For this person (you, or your spouse on a joint return) — Before 2025, was more put into your HSA than the limit for the year, with some of the extra still in the account at the start of 2025?
+> For this person (you, or your spouse on a joint return) — Was more put into your HSA for 2024 or an earlier year than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?
 
 Shown on a one-person return:
 
-> Before 2025, was more put into your HSA than the limit for the year, with some of the extra still in the account at the start of 2025?
+> Was more put into your HSA for 2024 or an earlier year than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?
 
 Shown for you on a couple's return:
 
-> About you — Before 2025, was more put into your HSA than the limit for the year, with some of the extra still in the account at the start of 2025?
+> About you — Was more put into your HSA for 2024 or an earlier year than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?
 
 Shown for your spouse:
 
-> About your spouse — Before 2025, was more put into your spouse's HSA than the limit for the year, with some of the extra still in the account at the start of 2025?
+> About your spouse — Was more put into your spouse's HSA for 2024 or an earlier year than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?
 
 **Help, as stored**
 
-> Answer Yes if your 2024 Form 5329 has an amount on line 48, or if you never reported the excess. A return with this is outside what this tool prepares; a Yes ends the interview here.
+> Yes if your 2024 Form 5329 has an amount on line 48, or you never reported the excess. Money put in for 2024 by April 15, 2025 counts. Months on Medicare or without a high-deductible plan add nothing to the limit. Money taken out in 2025 does not count as used up. A Yes ends the interview here.
 
 Shown on a one-person return:
 
-> Answer Yes if your 2024 Form 5329 has an amount on line 48, or if you never reported the excess. A return with this is outside what this tool prepares; a Yes ends the interview here.
+> Yes if your 2024 Form 5329 has an amount on line 48, or you never reported the excess. Money put in for 2024 by April 15, 2025 counts. Months on Medicare or without a high-deductible plan add nothing to the limit. Money taken out in 2025 does not count as used up. A Yes ends the interview here.
 
 Shown for you on a couple's return:
 
-> Answer Yes if your 2024 Form 5329 has an amount on line 48, or if you never reported the excess. A return with this is outside what this tool prepares; a Yes ends the interview here.
+> Yes if your 2024 Form 5329 has an amount on line 48, or you never reported the excess. Money put in for 2024 by April 15, 2025 counts. Months on Medicare or without a high-deductible plan add nothing to the limit. Money taken out in 2025 does not count as used up. A Yes ends the interview here.
 
 Shown for your spouse:
 
-> Answer Yes if your spouse's 2024 Form 5329 has an amount on line 48, or if your spouse never reported the excess. A return with this is outside what this tool prepares; a Yes ends the interview here.
+> Yes if your spouse's 2024 Form 5329 has an amount on line 48, or your spouse never reported the excess. Money put in for 2024 by April 15, 2025 counts. Months on Medicare or without a high-deductible plan add nothing to the limit. Money taken out in 2025 does not count as used up. A Yes ends the interview here.
 
 ## `person.x_archer_excess`
 
@@ -1460,118 +1460,6 @@ Shown for you on a couple's return:
 Shown for your spouse:
 
 > This includes an excess from an earlier year. A return with this is outside what this tool prepares; a Yes ends the interview here.
-
-## `retirement.exception`
-
-**Question, as stored**
-
-> For this person (you, or your spouse on a joint return) — Which exception to the 10% additional tax applies to this distribution?
->
-> Enter the number from the table in the Form 5329 instructions (for example 02 substantially equal periodic payments, 03 disability, 05 medical expenses, 08 higher education expenses, 09 first home, 12 incorrectly coded as early, 19 birth or adoption, 20 terminal illness), or none.
->
-> An exception applies only if its conditions are met, for example:
-> - 01, a qualified retirement plan distribution (not an IRA) received after you separated from service in or after the year you reached age 55 (age 50 for qualified public safety employees and private sector firefighters) or after 25 years of service under the plan, whichever is earlier
-> - 02, payments made at least annually for your life (or life expectancy) or the joint lives (or joint life expectancies) of you and your designated beneficiary, which from an employer plan must begin after separation from service
-> - 03, total and permanent disability, if you can furnish proof that you can't do any substantial gainful activity because of your physical or mental condition and a medical determination has been made that the condition can be expected to result in death or to be of long, continued, and indefinite duration
-> - 04, a distribution due to death (not from a modified endowment contract)
-> - 08, an IRA distribution for qualified higher education expenses, only for the education of you, your spouse, or your or your spouse's children or grandchildren
-> - 09, an IRA distribution for a first home, only if used before the close of the 120th day after you received it to pay qualified acquisition costs (the costs of buying, building or rebuilding the home, and any usual or reasonable settlement, financing or other closing costs) of the main home of a first-time homebuyer who is you, your spouse, or your or your spouse's child, grandchild, parent or other ancestor; a first-time homebuyer had no present interest in a main home during the 2-year period ending on the date of acquisition (the date of a binding contract to buy it, or the date building or rebuilding began) and, if married, neither did their spouse
-> - 11, a qualified reservist distribution, only if you were ordered or called to active duty after September 11, 2001, for more than 179 days or for an indefinite period because you are a member of a reserve component, the distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement, and it was made no earlier than the date of the order or call and no later than the close of the active duty period
-> - 19, a qualified birth or adoption distribution, only if made during the 1-year period beginning on the date your child was born or the legal adoption was finalized, an adopted child being an eligible adoptee (not the child of your spouse, and under age 18 or physically or mentally incapable of self-support)
-
-Shown on a one-person return:
-
-> Which exception to the 10% additional tax applies to this distribution?
->
-> Enter the number from the table in the Form 5329 instructions (for example 02 substantially equal periodic payments, 03 disability, 05 medical expenses, 08 higher education expenses, 09 first home, 12 incorrectly coded as early, 19 birth or adoption, 20 terminal illness), or none.
->
-> An exception applies only if its conditions are met, for example:
-> - 01, a qualified retirement plan distribution (not an IRA) received after you separated from service in or after the year you reached age 55 (age 50 for qualified public safety employees and private sector firefighters) or after 25 years of service under the plan, whichever is earlier
-> - 02, payments made at least annually for your life (or life expectancy) or the joint lives (or joint life expectancies) of you and your designated beneficiary, which from an employer plan must begin after separation from service
-> - 03, total and permanent disability, if you can furnish proof that you can't do any substantial gainful activity because of your physical or mental condition and a medical determination has been made that the condition can be expected to result in death or to be of long, continued, and indefinite duration
-> - 04, a distribution due to death (not from a modified endowment contract)
-> - 08, an IRA distribution for qualified higher education expenses, only for the education of you, your spouse, or your or your spouse's children or grandchildren
-> - 09, an IRA distribution for a first home, only if used before the close of the 120th day after you received it to pay qualified acquisition costs (the costs of buying, building or rebuilding the home, and any usual or reasonable settlement, financing or other closing costs) of the main home of a first-time homebuyer who is you, your spouse, or your or your spouse's child, grandchild, parent or other ancestor; a first-time homebuyer had no present interest in a main home during the 2-year period ending on the date of acquisition (the date of a binding contract to buy it, or the date building or rebuilding began) and, if married, neither did their spouse
-> - 11, a qualified reservist distribution, only if you were ordered or called to active duty after September 11, 2001, for more than 179 days or for an indefinite period because you are a member of a reserve component, the distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement, and it was made no earlier than the date of the order or call and no later than the close of the active duty period
-> - 19, a qualified birth or adoption distribution, only if made during the 1-year period beginning on the date your child was born or the legal adoption was finalized, an adopted child being an eligible adoptee (not the child of your spouse, and under age 18 or physically or mentally incapable of self-support)
-
-Shown for you on a couple's return:
-
-> About you — Which exception to the 10% additional tax applies to this distribution?
->
-> Enter the number from the table in the Form 5329 instructions (for example 02 substantially equal periodic payments, 03 disability, 05 medical expenses, 08 higher education expenses, 09 first home, 12 incorrectly coded as early, 19 birth or adoption, 20 terminal illness), or none.
->
-> An exception applies only if its conditions are met, for example:
-> - 01, a qualified retirement plan distribution (not an IRA) received after you separated from service in or after the year you reached age 55 (age 50 for qualified public safety employees and private sector firefighters) or after 25 years of service under the plan, whichever is earlier
-> - 02, payments made at least annually for your life (or life expectancy) or the joint lives (or joint life expectancies) of you and your designated beneficiary, which from an employer plan must begin after separation from service
-> - 03, total and permanent disability, if you can furnish proof that you can't do any substantial gainful activity because of your physical or mental condition and a medical determination has been made that the condition can be expected to result in death or to be of long, continued, and indefinite duration
-> - 04, a distribution due to death (not from a modified endowment contract)
-> - 08, an IRA distribution for qualified higher education expenses, only for the education of you, your spouse, or your or your spouse's children or grandchildren
-> - 09, an IRA distribution for a first home, only if used before the close of the 120th day after you received it to pay qualified acquisition costs (the costs of buying, building or rebuilding the home, and any usual or reasonable settlement, financing or other closing costs) of the main home of a first-time homebuyer who is you, your spouse, or your or your spouse's child, grandchild, parent or other ancestor; a first-time homebuyer had no present interest in a main home during the 2-year period ending on the date of acquisition (the date of a binding contract to buy it, or the date building or rebuilding began) and, if married, neither did their spouse
-> - 11, a qualified reservist distribution, only if you were ordered or called to active duty after September 11, 2001, for more than 179 days or for an indefinite period because you are a member of a reserve component, the distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement, and it was made no earlier than the date of the order or call and no later than the close of the active duty period
-> - 19, a qualified birth or adoption distribution, only if made during the 1-year period beginning on the date your child was born or the legal adoption was finalized, an adopted child being an eligible adoptee (not the child of your spouse, and under age 18 or physically or mentally incapable of self-support)
-
-Shown for your spouse:
-
-> About your spouse — Which exception to the 10% additional tax applies to this distribution?
->
-> Enter the number from the table in the Form 5329 instructions (for example 02 substantially equal periodic payments, 03 disability, 05 medical expenses, 08 higher education expenses, 09 first home, 12 incorrectly coded as early, 19 birth or adoption, 20 terminal illness), or none.
->
-> An exception applies only if its conditions are met, for example:
-> - 01, a qualified retirement plan distribution (not an IRA) received after your spouse separated from service in or after the year your spouse reached age 55 (age 50 for qualified public safety employees and private sector firefighters) or after 25 years of service under the plan, whichever is earlier
-> - 02, payments made at least annually for your spouse's life (or life expectancy) or the joint lives (or joint life expectancies) of your spouse and your spouse's designated beneficiary, which from an employer plan must begin after separation from service
-> - 03, total and permanent disability, if your spouse can furnish proof that your spouse can't do any substantial gainful activity because of your spouse's physical or mental condition and a medical determination has been made that the condition can be expected to result in death or to be of long, continued, and indefinite duration
-> - 04, a distribution due to death (not from a modified endowment contract)
-> - 08, an IRA distribution for qualified higher education expenses, only for the education of your spouse, you, or your or your spouse's children or grandchildren
-> - 09, an IRA distribution for a first home, only if used before the close of the 120th day after your spouse received it to pay qualified acquisition costs (the costs of buying, building or rebuilding the home, and any usual or reasonable settlement, financing or other closing costs) of the main home of a first-time homebuyer who is your spouse, you, or your or your spouse's child, grandchild, parent or other ancestor; a first-time homebuyer had no present interest in a main home during the 2-year period ending on the date of acquisition (the date of a binding contract to buy it, or the date building or rebuilding began) and, if married, neither did their spouse
-> - 11, a qualified reservist distribution, only if your spouse was ordered or called to active duty after September 11, 2001, for more than 179 days or for an indefinite period because your spouse is a member of a reserve component, the distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement, and it was made no earlier than the date of the order or call and no later than the close of the active duty period
-> - 19, a qualified birth or adoption distribution, only if made during the 1-year period beginning on the date your spouse's child was born or the legal adoption was finalized, an adopted child being an eligible adoptee (not the child of you, and under age 18 or physically or mentally incapable of self-support)
-
-## `retirement.exc_amount`
-
-**Question, as stored**
-
-> For this person (you, or your spouse on a joint return) — Amount of this distribution that the exception covers (the tool applies the dollar limits per person).
->
-> - Medical expenses (05), birth or adoption (19) and domestic abuse (22): the amount of the distribution that qualifies, whatever it was spent on; for 05 the tool limits it to the medical expenses above 7.5% of AGI, and for 22 enter no more than 50% of the present value of the IRA or plan account
-> - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day you received it
-> - Emergency expenses (23): no more than your total interest in the IRA or plan account minus $1,000
-> - Health insurance premiums while unemployed (07): the premiums you paid
-> - Higher education (08): your adjusted qualified education expenses (Pub. 970, chapter 8)
-> - Other exceptions: the amount the exception covers
-
-Shown on a one-person return:
-
-> Amount of this distribution that the exception covers (the tool applies the dollar limits per person).
->
-> - Medical expenses (05), birth or adoption (19) and domestic abuse (22): the amount of the distribution that qualifies, whatever it was spent on; for 05 the tool limits it to the medical expenses above 7.5% of AGI, and for 22 enter no more than 50% of the present value of the IRA or plan account
-> - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day you received it
-> - Emergency expenses (23): no more than your total interest in the IRA or plan account minus $1,000
-> - Health insurance premiums while unemployed (07): the premiums you paid
-> - Higher education (08): your adjusted qualified education expenses (Pub. 970, chapter 8)
-> - Other exceptions: the amount the exception covers
-
-Shown for you on a couple's return:
-
-> About you — Amount of this distribution that the exception covers (the tool applies the dollar limits per person).
->
-> - Medical expenses (05), birth or adoption (19) and domestic abuse (22): the amount of the distribution that qualifies, whatever it was spent on; for 05 the tool limits it to the medical expenses above 7.5% of AGI, and for 22 enter no more than 50% of the present value of the IRA or plan account
-> - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day you received it
-> - Emergency expenses (23): no more than your total interest in the IRA or plan account minus $1,000
-> - Health insurance premiums while unemployed (07): the premiums you paid
-> - Higher education (08): your adjusted qualified education expenses (Pub. 970, chapter 8)
-> - Other exceptions: the amount the exception covers
-
-Shown for your spouse:
-
-> About your spouse — Amount of this distribution that the exception covers (the tool applies the dollar limits per person).
->
-> - Medical expenses (05), birth or adoption (19) and domestic abuse (22): the amount of the distribution that qualifies, whatever it was spent on; for 05 the tool limits it to the medical expenses above 7.5% of AGI, and for 22 enter no more than 50% of the present value of the IRA or plan account
-> - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day your spouse received it
-> - Emergency expenses (23): no more than your spouse's total interest in the IRA or plan account minus $1,000
-> - Health insurance premiums while unemployed (07): the premiums your spouse paid
-> - Higher education (08): your spouse's adjusted qualified education expenses (Pub. 970, chapter 8)
-> - Other exceptions: the amount the exception covers
 
 ## `retirement.rollover_any`
 

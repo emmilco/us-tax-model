@@ -182,6 +182,7 @@
   {"gate": "s3.business_fuel_any", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Does a business on the return claim the credit for federal tax paid on fuels (Form 4136)? On Schedule 3 it goes on line 12."},
   {"gate": "sc.inventory_other", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Is inventory valued other than at cost or lower of cost or market, or did its valuation change during the year?"},
   {"gate": "sc.not_at_risk", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Is any of your investment in the business not at risk (Form 6198)?"},
+  {"gate": "sc.at_risk_prior", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Was Form 6198 (at-risk limits) filed for your business on an earlier return, or a loss from it held back because amounts were not at risk?"},
   {"gate": "qbi.unreported_loss_if_business", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Did your businesses lose money overall in a year from 2018 to 2024 whose return had no Form 8995 or 8995-A (an unreported qualified business loss carried forward)?"},
   {"gate": "s1.ebl", "topic": "self_employment", "part": "business", "kind": "situation", "question": "Are your Schedule C losses above the excess business loss threshold (Form 461)?"},
 

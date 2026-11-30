@@ -1,0 +1,93 @@
+```yaml
+lines:
+  - id: household.h_married
+    printed: "(helper)"
+    label: "Considered married for the whole year: married at the end of 2025 (an interlocutory decree still means married), or your spouse died in 2025 (considered married for the whole year for filing status purposes)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [household.ever_married, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [household.married_dec31, {const: true}]}
+            - {op: test, eq: [household.spouse_died_this_year, {const: true}]}
+    note: "Pub. 501 says a filer whose spouse died during the year is considered married for the whole year. The married_dec31 question leaves the case of a spouse who died during 2025 to be handled separately, so spouse_died_this_year is added here as a separate way of being married. A filer who was never married is unmarried."
+  - id: household.h_unmarried_ok
+    printed: "(helper)"
+    label: "You are unmarried, or considered unmarried, for head of household on the last day of the year"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [household.h_married, {const: false}]}
+        - {op: test, eq: [household.considered_unmarried, {const: true}]}
+  - id: household.h_test1_count
+    printed: "(helper)"
+    label: "Number of listed persons for whom Test 1 applies (a dependent parent whose main home for all of 2025 you paid over half the cost of keeping up)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test1, {const: true}]}
+  - id: household.h_test2_count
+    printed: "(helper)"
+    label: "Number of listed persons who lived with you for more than half the year and are a qualifying person under Test 2"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.hoh_test2, {const: true}]}
+    note: "Assumed: dependent.hoh_test2 already applies the Test 2 rules for each person. These rules are the exclusions for dependents claimed only through the divorced-parents rule, only through living with you all year, or under a multiple support agreement, together with the unmarried, married or custodial qualifying-child cases and the exception to time lived with you."
+  - id: household.h_qualifying_person
+    printed: "(helper)"
+    label: "Either Test 1 or Test 2 applies (Test 2 requires that you paid over half the cost of keeping up a home in which you and the qualifying person lived)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, gt: [household.h_test1_count, {const: 0, type: Count}]}
+        - op: test
+          all:
+            - {op: test, eq: [household.home_cost, {const: true}]}
+            - {op: test, gt: [household.h_test2_count, {const: 0, type: Count}]}
+  - id: household.hoh_fails
+    printed: "(helper)"
+    label: "Head of household checked, but you are not unmarried (or considered unmarried), or neither Test 1 nor Test 2 applies"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [f1040.status, {const: "hoh"}]}
+        - op: test
+          not:
+            op: test
+            all:
+              - {op: test, eq: [household.h_unmarried_ok, {const: true}]}
+              - {op: test, eq: [household.h_qualifying_person, {const: true}]}
+    note: "Read as true only when the filing status is head of household and the i1040gi requirements are not met. The requirements are being unmarried or considered unmarried, and either Test 1 or Test 2. False for any other filing status."
+  - id: household.dependents_listed
+    printed: "(helper)"
+    label: "Number of dependents you claim (those you list by name and SSN in the Dependents section on Form 1040 or 1040-SR)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: dependent
+      field: dependent.one
+      where: {op: test, eq: [dependent.claimed, {const: true}]}
+    note: "The instructions say 'The dependents you claim are those you list by name and SSN in the Dependents section'. Entries in the collection that are not claimed are not counted. An example is a qualifying child entered only for head of household or the EIC."
+  - id: household.cp_marriage_ended
+    printed: "(helper)"
+    label: "Not filing jointly, not married at the end of 2025, and married at some time during 2025, before a divorce or legal separation, while domiciled in a community property state (Pub. 555 community income rules may apply for that part of the year)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, ne: [f1040.status, {const: "mfj"}]}
+        - {op: test, eq: [household.community_property, {const: true}]}
+        - {op: test, eq: [household.married_dec31, {const: false}]}
+        - {op: test, eq: [household.cp_married, {const: true}]}
+    note: "The supplied pages do not define this interface. It is read from the cp_married question and the conditions under which that question is asked. It covers a marriage ended by divorce or legal separation during 2025 while domiciled in a community property state. A marriage ended by the spouse's death is not covered, because the question itself names divorce or legal separation."
+```

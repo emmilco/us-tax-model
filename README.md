@@ -152,9 +152,9 @@ forms are wrong about the law, so is this.
 The instructions are sometimes silent, ambiguous, or in tension with themselves. Does "wages" for the
 excess Social Security credit mean W-2 box 1, or boxes 3 and 7? When multiplying by a rate yields a
 fraction of a cent, which way does it round? Every such question is an entry in
-[`ambiguities/2025.yaml`](ambiguities/2025.yaml), <!-- figures:readme-ambiguities -->170 so far<!-- /figures:readme-ambiguities -->, recording the text at issue, the
+[`ambiguities/2025.yaml`](ambiguities/2025.yaml), <!-- figures:readme-ambiguities -->171 so far<!-- /figures:readme-ambiguities -->, recording the text at issue, the
 candidate readings, the reading chosen and the reason. When an entry is linked to a line that touches
-your return, the values sheet shows the reading chosen; <!-- figures:readme-ambiguities-linked -->165 of the 170 entries are linked that way; each of the others says why it stands unlinked<!-- /figures:readme-ambiguities-linked -->.
+your return, the values sheet shows the reading chosen; <!-- figures:readme-ambiguities-linked -->165 of the 171 entries are linked that way; each of the others says why it stands unlinked<!-- /figures:readme-ambiguities-linked -->.
 
 ### Where the scope runs out
 
@@ -179,7 +179,7 @@ the instruction that requires it.
 | **Credits** | ✓ The child tax credit, the earned income credit, and the child and dependent care, education, saver's, home energy and premium tax credits | ✗ Other credits, such as the adoption, clean vehicle, elderly or disabled, or business credits: 0.9% of returns |
 | **Foreign** | ✓ Foreign tax on investment income, within the small-amount election | ✗ Foreign accounts or assets that require an FBAR or Form 8938: not measured |
 
-Rare exceptions within the left-hand column are left to the interview, which stops with a citation if one applies. [`docs/COVERAGE.md`](docs/COVERAGE.md) lists all 354 situations the tool refuses, and says exactly what this table leaves out.
+Rare exceptions within the left-hand column are left to the interview, which stops with a citation if one applies. [`docs/COVERAGE.md`](docs/COVERAGE.md) lists all 355 situations the tool refuses, and says exactly what this table leaves out.
 <!-- coverage-tree:end -->
 
 ### Exact arithmetic
@@ -239,7 +239,7 @@ in an append-only log, and the whole return is recomputed from it on every chang
 **What it earns.** The build walks the interview. For the full return it walks the <!-- figures:readme-walk-returns -->11<!-- /figures:readme-walk-returns -->
 whole-return test cases, which is representative, not exhaustive. Each walk must end in a complete set of forms or a
 cited refusal, and must give the same values with the answers given in reverse order. Beyond the build, check-all
-walks <!-- figures:readme-coverage-rows -->731<!-- /figures:readme-coverage-rows --> coverage rows, each a situation stated as the answers a filer gives and the end the
+walks <!-- figures:readme-coverage-rows -->736<!-- /figures:readme-coverage-rows --> coverage rows, each a situation stated as the answers a filer gives and the end the
 interview must come to.
 
 **Where it stops.** At the wording. A question that asks for the wrong figure gets correct arithmetic
@@ -262,7 +262,7 @@ prepared, and the instruction behind it.
 
 **What it earns.** Every number traces to a cited place on an archived IRS page, pinned by content hash,
 usually with the governing sentence quoted. A
-citation checker verifies every quote and locator against the archived text: <!-- figures:readme-citations -->7,902 anchors and 8,757 quotes<!-- /figures:readme-citations -->,
+citation checker verifies every quote and locator against the archived text: <!-- figures:readme-citations -->7,917 anchors and 8,780 quotes<!-- /figures:readme-citations -->,
 with no finding left unruled.
 
 **Where it stops.** A citation proves that a line points at a page. It does not prove that the line
@@ -382,7 +382,7 @@ and their recorded disagreements provide the broader verification."*
 Around the stack sit tests of whether the tests are any good.
 
 - **Mutation testing.** The data is mutated one atom at a time (swap `smaller_of` for `larger_of`, drop
-  a floor, change an operand) to see whether the suite notices. <!-- figures:readme-mutation -->Of 10,536 federal mutants, 468 survive: 460 with a written argument that the mutant computes the same thing as the original, and 8 explained by an open defect; of New York's 970, 54 survive, each with a written argument that the mutant computes the same thing as the original.<!-- /figures:readme-mutation -->
+  a floor, change an operand) to see whether the suite notices. <!-- figures:readme-mutation -->Of 10,569 federal mutants, 472 survive: 464 with a written argument that the mutant computes the same thing as the original, and 8 explained by an open defect; of New York's 976, 54 survive, each with a written argument that the mutant computes the same thing as the original.<!-- /figures:readme-mutation -->
 - **Properties.** <!-- figures:readme-properties -->9 stated invariants hold over 400 generated returns<!-- /figures:readme-properties -->, among them that tax is never
   negative, never above the top rate (plus one Tax Table band) and never falls as wages rise, and that a
   refusal never turns into a number.
@@ -390,7 +390,7 @@ Around the stack sit tests of whether the tests are any good.
   arithmetic ("Add lines 1 through 3") must match the line's operands, a limit sentence ("can't be more
   than") must be tied to the line that enforces it, and four more of the kind. Findings that predate a
   check are held in a baseline and come due when the line they concern changes.
-- **The bug inventory.** [`BUG_INVENTORY.md`](BUG_INVENTORY.md) records every defect caught (<!-- figures:readme-bugs -->1,464 so far<!-- /figures:readme-bugs -->)
+- **The bug inventory.** [`BUG_INVENTORY.md`](BUG_INVENTORY.md) records every defect caught (<!-- figures:readme-bugs -->1,497 so far<!-- /figures:readme-bugs -->)
   with how it was caught, its root cause, and *why the existing checks missed it*. It is
   append-only; the suite fails if its committed history changes.
 - **The commit guard.** A git hook, enabled per clone, refuses any commit whose tree is not exactly a
@@ -437,7 +437,7 @@ independent verification is still climbing.
 ([`reports/2025/filer_coverage.md`](reports/2025/filer_coverage.md)). The estimate starts from IRS Statistics of
 Income counts and uses household microdata, reweighted to those counts, for the overlaps between situations. Treat
 it as an ordering and a rough measure, not a certified share: most refusal gates have no IRS count to measure them
-by (<!-- figures:readme-gates -->390 of the 407 refusal gates in the forms; 354 of the 407 gates are situations the tool refuses, the rest checks of the figures entered<!-- /figures:readme-gates -->), so the true figure is lower by their share. Every gate,
+by (<!-- figures:readme-gates -->391 of the 408 refusal gates in the forms; 355 of the 408 gates are situations the tool refuses, the rest checks of the figures entered<!-- /figures:readme-gates -->), so the true figure is lower by their share. Every gate,
 measured or not, is in the [coverage decision tree](docs/COVERAGE.md).
 
 **Now: consolidation, the interview and the open defects.** Coverage expansion is paused; a fix

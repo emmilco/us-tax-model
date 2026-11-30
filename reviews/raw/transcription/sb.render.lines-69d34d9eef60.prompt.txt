@@ -1,0 +1,871 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: sb
+Title: Schedule B — supported interest and ordinary dividends
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- printed "8" (Bool): Input — During 2025, did you (or, on a joint return, your spouse) receive a distribution from a foreign trust, including money or property that reached you through another person or company (a loan of cash or marketable securities counts, and so does free or below-market use of a home, car or other property the trust owns), or were you (or, on a joint return, your spouse) the grantor of, or a transferor to, a foreign trust that existed at any time during 2025, even one created or funded in an earlier year (a transferor is anyone who gave, sold, lent or otherwise transferred money or property to the trust, directly or through another person, in 2025 or any earlier year)? A trust counts as foreign unless a court in one of the 50 states or the District of Columbia (not one in Puerto Rico, Guam or another US territory) can supervise its administration and US persons (US citizens or residents, or US companies such as a US bank) control all of its substantial decisions, so it is foreign if anyone else can make or veto any of them, even if the trust was set up under US law or has a US address; if you are not sure whether an arrangement is a trust or whether a trust is foreign, answer Yes.
+- printed "2" (NonNegDollars): Add interest.amount over every confirmed interest entry, within the current person when parent-bound. An unanswered roster is unknown.
+    refusal: when sb.unsupported_if_income is true, cannot complete Schedule B special treatment / Form 8815. Prepare the applicable adjustment or exclusion; this tool supports unadjusted taxable interest and ordinary dividends.
+    refusal: when sb.fbar_required_if_foreign is true, cannot complete FinCEN Form 114 (FBAR). Foreign-account reporting and the required country list are outside this tool. Prepare the separate FBAR and Schedule B disclosures.
+    refusal: when sb.form8938_if_foreign is true, cannot complete Form 8938. Prepare the required foreign financial asset disclosure; this tool does not prepare Form 8938.
+    refusal: when sb.line8_if_foreign is true, cannot complete Form 3520 / Form 3520-A. Review and prepare the required foreign-trust information returns; this path is outside scope.
+    refusal: when sb.trust_owner_if_foreign is true, cannot complete Form 3520 / Form 3520-A. An owner of a foreign trust under the grantor trust rules files Form 3520 even with no transaction in the year; this tool does not prepare it.
+    refusal: when sb.form5471_if_foreign is true, cannot complete Form 5471. You may have to file Form 5471 for a foreign corporation; this tool does not prepare it.
+- printed "3" (NonNegDollars): Enter the amount from helper "Year parameter sales.zero".
+    refusal: when sb.unsupported_if_income is true, cannot complete Schedule B special treatment / Form 8815. Prepare the applicable adjustment or exclusion; this tool supports unadjusted taxable interest and ordinary dividends.
+    refusal: when sb.fbar_required_if_foreign is true, cannot complete FinCEN Form 114 (FBAR). Foreign-account reporting and the required country list are outside this tool. Prepare the separate FBAR and Schedule B disclosures.
+    refusal: when sb.form8938_if_foreign is true, cannot complete Form 8938. Prepare the required foreign financial asset disclosure; this tool does not prepare Form 8938.
+    refusal: when sb.line8_if_foreign is true, cannot complete Form 3520 / Form 3520-A. Review and prepare the required foreign-trust information returns; this path is outside scope.
+    refusal: when sb.trust_owner_if_foreign is true, cannot complete Form 3520 / Form 3520-A. An owner of a foreign trust under the grantor trust rules files Form 3520 even with no transaction in the year; this tool does not prepare it.
+    refusal: when sb.form5471_if_foreign is true, cannot complete Form 5471. You may have to file Form 5471 for a foreign corporation; this tool does not prepare it.
+- printed "6" (NonNegDollars): Enter the amount from helper "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise".
+    refusal: when sb.unsupported_if_income is true, cannot complete Schedule B special treatment / Form 8815. Prepare the applicable adjustment or exclusion; this tool supports unadjusted taxable interest and ordinary dividends.
+    refusal: when sb.fbar_required_if_foreign is true, cannot complete FinCEN Form 114 (FBAR). Foreign-account reporting and the required country list are outside this tool. Prepare the separate FBAR and Schedule B disclosures.
+    refusal: when sb.form8938_if_foreign is true, cannot complete Form 8938. Prepare the required foreign financial asset disclosure; this tool does not prepare Form 8938.
+    refusal: when sb.line8_if_foreign is true, cannot complete Form 3520 / Form 3520-A. Review and prepare the required foreign-trust information returns; this path is outside scope.
+    refusal: when sb.trust_owner_if_foreign is true, cannot complete Form 3520 / Form 3520-A. An owner of a foreign trust under the grantor trust rules files Form 3520 even with no transaction in the year; this tool does not prepare it.
+    refusal: when sb.form5471_if_foreign is true, cannot complete Form 5471. You may have to file Form 5471 for a foreign corporation; this tool does not prepare it.
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- sb.unsupported_if_income "Schedule B special treatment (any nominee income or special treatment of bond or loan interest, each asked only when taxable interest, ordinary dividends or capital gain distributions are above zero, so false otherwise)" (Bool): Enter the amount from helper "Any nominee income, original issue discount reported in an amount other than on Form 1099-OID, accrued interest paid on a bond purchase, bond premium adjustment, accrued market discount, a contingent payment debt instrument, seller-financed mortgage interest, a savings bond interest exclusion, or other special treatment".
+- sb.fbar_required_if_foreign "FinCEN Form 114 (FBAR) required, when you or your spouse had a foreign account, other foreign financial asset, foreign trust or foreign corporation; false otherwise" (Bool): Choose — [helper "A foreign account, another foreign financial asset, a connection to a foreign trust or a role in a foreign corporation, or any of these in a U.S. territory, at any time in 2025" = true → helper "Are you (or, on a joint return, your spouse) required to file FinCEN Form 114 (FBAR)? Determine under its instructions; this tool does not determine foreign account values or exceptions."] [helper "A foreign account, another foreign financial asset, a connection to a foreign trust or a role in a foreign corporation, or any of these in a U.S. territory, at any time in 2025" = false → helper "No foreign account, asset, trust or corporation question without a foreign connection"]
+- sb.form8938_if_foreign "Form 8938 required, when you or your spouse had a foreign account, other foreign financial asset, foreign trust or foreign corporation; false otherwise" (Bool): Choose — [helper "A foreign account, another foreign financial asset, a connection to a foreign trust or a role in a foreign corporation, or any of these in a U.S. territory, at any time in 2025" = true → helper "Are you (or, on a joint return, your spouse) required to file Form 8938 for specified foreign financial assets?"] [helper "A foreign account, another foreign financial asset, a connection to a foreign trust or a role in a foreign corporation, or any of these in a U.S. territory, at any time in 2025" = false → helper "No foreign account, asset, trust or corporation question without a foreign connection"]
+- sb.line8_if_foreign "Schedule B line 8 (a foreign trust distribution, or the grantor of or a transferor to a foreign trust), when you or your spouse had a foreign account, other foreign financial asset, foreign trust or foreign corporation; false otherwise" (Bool): Choose — [helper "A connection to a foreign trust, or an account, investment, company or trust in a U.S. territory" = true → line 8] [helper "A connection to a foreign trust, or an account, investment, company or trust in a U.S. territory" = false → helper "No foreign account, asset, trust or corporation question without a foreign connection"]
+- sb.trust_owner_if_foreign "The owner of a foreign trust under the grantor trust rules, when you or your spouse had a connection to a foreign trust or a trust in a U.S. territory; false otherwise" (Bool): Choose — [helper "A connection to a foreign trust, or an account, investment, company or trust in a U.S. territory" = true → helper "During 2025, were you (or, on a joint return, your spouse) treated as the owner of any part of a foreign trust under the grantor trust rules (sections 671 through 679), whether or not the trust had income in 2025 or its income was reported, even if you did not set it up, give anything to it or receive anything from it? If you are not sure, answer Yes."] [helper "A connection to a foreign trust, or an account, investment, company or trust in a U.S. territory" = false → helper "No foreign account, asset, trust or corporation question without a foreign connection"]
+- sb.form5471_if_foreign "Form 5471 officer, director or 10% shareholder of a foreign corporation, when you or your spouse had a foreign account, other foreign financial asset, foreign trust or foreign corporation; false otherwise" (Bool): Choose — [helper "A role in or 10% of a foreign company, or an account, investment, company or trust in a U.S. territory" = true → helper "In 2025, were you (or, on a joint return, your spouse) an officer, director, managing director or manager of a foreign corporation or other company, whatever it is called, that is organized outside the 50 states and the District of Columbia, including in Puerto Rico, Guam or another US territory, or did you (or, on a joint return, your spouse) own 10% or more of the total value of a foreign corporation's stock, or of the combined voting power of all classes of a foreign corporation's stock with voting rights, counting shares owned by your spouse, children, grandchildren or parents and by partnerships, corporations, trusts or estates you have an interest in, and shares any of you could acquire through options or warrants?"] [helper "A role in or 10% of a foreign company, or an account, investment, company or trust in a U.S. territory" = false → helper "No foreign account, asset, trust or corporation question without a foreign connection"]
+- interest.amount "Taxable interest from this payer, including Treasury interest; exclude tax-exempt interest" (on interest) (NonNegDollars): Input — Taxable interest from this payer, including Treasury interest and original issue discount (Form 1099-INT boxes 1 and 3; Form 1099-OID boxes 1, 2 and 8, box 2 only when box 11 is blank); exclude tax-exempt interest
+- sb.zero "Year parameter sales.zero" (NonNegDollars): Enter $0 (sales.zero).
+- sb.ordinary_dividends_if_dividends "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" (NonNegDollars): Choose — [div helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = true → helper "Total ordinary dividends, Form 1099-DIV box 1a"] [div helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = false → helper "Year parameter sales.zero"]
+- sb.unsupported "Any nominee income, original issue discount reported in an amount other than on Form 1099-OID, accrued interest paid on a bond purchase, bond premium adjustment, accrued market discount, a contingent payment debt instrument, seller-financed mortgage interest, a savings bond interest exclusion, or other special treatment" (Bool): (helper "Interest or ordinary dividends received as a nominee, when taxable interest, ordinary dividends or capital gain distributions are above zero; false otherwise" = true or helper "Special treatment of bond or loan interest, when bonds or notes were owned directly, savings bonds cashed, or interest received on a loan or a sale; false otherwise" = true)
+- sb.foreign_any "A foreign account, another foreign financial asset, a connection to a foreign trust or a role in a foreign corporation, or any of these in a U.S. territory, at any time in 2025" (Bool): (helper "At any time in 2025, did you (or, on a joint return, your spouse) have an account in another country (a bank, investment, pension, payment or crypto account), or the power to sign for one?" = true or helper "At any time in 2025, did you (or, on a joint return, your spouse) own anything else of value outside the United States, or were you owed money by someone abroad?" = true or helper "Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust or family foundation that is outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen, U.S. resident or U.S. company can make or veto a decision: as the person who set it up, gave, sold or lent anything to it (directly or through another person or company), received or may receive anything from it in any way, holds a power over it, or is taxed on its income as its owner?" = true or helper "In 2025, were you (or, on a joint return, your spouse) a director, officer or manager of a company set up outside the United States, or an owner, alone or with your family, of 10% or more of one?" = true or helper "At any time in 2025, did you (or, on a joint return, your spouse) have an account, an investment, a company or a trust in Puerto Rico, Guam or another U.S. territory?" = true)
+- sb.fbar_required "Are you (or, on a joint return, your spouse) required to file FinCEN Form 114 (FBAR)? Determine under its instructions; this tool does not determine foreign account values or exceptions." (Bool): Input — Are you (or, on a joint return, your spouse) required to file FinCEN Form 114 (FBAR)? Determine under its instructions; this tool does not determine foreign account values or exceptions.
+- sb.foreign_no "No foreign account, asset, trust or corporation question without a foreign connection" (Bool): Enter false (sb.foreign_no).
+- sb.form8938 "Are you (or, on a joint return, your spouse) required to file Form 8938 for specified foreign financial assets?" (Bool): Input — Are you (or, on a joint return, your spouse) required to file Form 8938 for specified foreign financial assets?
+- sb.foreign_trust_any "A connection to a foreign trust, or an account, investment, company or trust in a U.S. territory" (Bool): (helper "Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust or family foundation that is outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen, U.S. resident or U.S. company can make or veto a decision: as the person who set it up, gave, sold or lent anything to it (directly or through another person or company), received or may receive anything from it in any way, holds a power over it, or is taxed on its income as its owner?" = true or helper "At any time in 2025, did you (or, on a joint return, your spouse) have an account, an investment, a company or a trust in Puerto Rico, Guam or another U.S. territory?" = true)
+- sb.trust_owner "During 2025, were you (or, on a joint return, your spouse) treated as the owner of any part of a foreign trust under the grantor trust rules (sections 671 through 679), whether or not the trust had income in 2025 or its income was reported, even if you did not set it up, give anything to it or receive anything from it? If you are not sure, answer Yes." (Bool): Input — During 2025, were you (or, on a joint return, your spouse) treated as the owner of any part of a foreign trust under the grantor trust rules (sections 671 through 679), whether or not the trust had income in 2025 or its income was reported, even if you did not set it up, give anything to it or receive anything from it? If you are not sure, answer Yes.
+- sb.foreign_company_any "A role in or 10% of a foreign company, or an account, investment, company or trust in a U.S. territory" (Bool): (helper "In 2025, were you (or, on a joint return, your spouse) a director, officer or manager of a company set up outside the United States, or an owner, alone or with your family, of 10% or more of one?" = true or helper "At any time in 2025, did you (or, on a joint return, your spouse) have an account, an investment, a company or a trust in Puerto Rico, Guam or another U.S. territory?" = true)
+- sb.form5471 "In 2025, were you (or, on a joint return, your spouse) an officer, director, managing director or manager of a foreign corporation or other company, whatever it is called, that is organized outside the 50 states and the District of Columbia, including in Puerto Rico, Guam or another US territory, or did you (or, on a joint return, your spouse) own 10% or more of the total value of a foreign corporation's stock, or of the combined voting power of all classes of a foreign corporation's stock with voting rights, counting shares owned by your spouse, children, grandchildren or parents and by partnerships, corporations, trusts or estates you have an interest in, and shares any of you could acquire through options or warrants?" (Bool): Input — In 2025, were you (or, on a joint return, your spouse) an officer, director, managing director or manager of a foreign corporation or other company, whatever it is called, that is organized outside the 50 states and the District of Columbia, including in Puerto Rico, Guam or another US territory, or did you (or, on a joint return, your spouse) own 10% or more of the total value of a foreign corporation's stock, or of the combined voting power of all classes of a foreign corporation's stock with voting rights, counting shares owned by your spouse, children, grandchildren or parents and by partnerships, corporations, trusts or estates you have an interest in, and shares any of you could acquire through options or warrants?
+- div.any "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" (on div) (Bool): Input — In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?
+- sb.ordinary_dividends "Total ordinary dividends, Form 1099-DIV box 1a" (NonNegDollars): Input — Total ordinary dividends, Form 1099-DIV box 1a
+- sb.nominee_if_income "Interest or ordinary dividends received as a nominee, when taxable interest, ordinary dividends or capital gain distributions are above zero; false otherwise" (Bool): Choose — [helper "Taxable interest, ordinary dividends or capital gain distributions are above zero" = true → helper "Interest or ordinary dividends received as a nominee"] [helper "Taxable interest, ordinary dividends or capital gain distributions are above zero" = false → helper "No special treatment without interest, ordinary dividends or capital gain distributions"]
+- sb.bond_special_if_bonds "Special treatment of bond or loan interest, when bonds or notes were owned directly, savings bonds cashed, or interest received on a loan or a sale; false otherwise" (Bool): Choose — [helper "Bonds or notes owned directly, savings bonds cashed, or interest on a loan or a sale, when taxable interest, ordinary dividends or capital gain distributions are above zero; false otherwise" = true → helper "Original issue discount reported in an amount other than on Form 1099-OID, accrued interest paid on a bond purchase, bond premium adjustment, accrued market discount, a contingent payment debt instrument, seller-financed mortgage interest, a savings bond interest exclusion, or other special treatment"] [helper "Bonds or notes owned directly, savings bonds cashed, or interest on a loan or a sale, when taxable interest, ordinary dividends or capital gain distributions are above zero; false otherwise" = false → helper "No special treatment without interest, ordinary dividends or capital gain distributions"]
+- sb.account_any "At any time in 2025, did you (or, on a joint return, your spouse) have an account in another country (a bank, investment, pension, payment or crypto account), or the power to sign for one?" (Bool): Input — At any time in 2025, did you (or, on a joint return, your spouse) have an account in another country (a bank, investment, pension, payment or crypto account), or the power to sign for one?
+- sb.asset_any "At any time in 2025, did you (or, on a joint return, your spouse) own anything else of value outside the United States, or were you owed money by someone abroad?" (Bool): Input — At any time in 2025, did you (or, on a joint return, your spouse) own anything else of value outside the United States, or were you owed money by someone abroad?
+- sb.trust_any "Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust or family foundation that is outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen, U.S. resident or U.S. company can make or veto a decision: as the person who set it up, gave, sold or lent anything to it (directly or through another person or company), received or may receive anything from it in any way, holds a power over it, or is taxed on its income as its owner?" (Bool): Input — Do you (or, on a joint return, your spouse) have, or did you have at any time in 2025, anything to do with a trust or family foundation that is outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen, U.S. resident or U.S. company can make or veto a decision: as the person who set it up, gave, sold or lent anything to it (directly or through another person or company), received or may receive anything from it in any way, holds a power over it, or is taxed on its income as its owner?
+- sb.company_any "In 2025, were you (or, on a joint return, your spouse) a director, officer or manager of a company set up outside the United States, or an owner, alone or with your family, of 10% or more of one?" (Bool): Input — In 2025, were you (or, on a joint return, your spouse) a director, officer or manager of a company set up outside the United States, or an owner, alone or with your family, of 10% or more of one?
+- sb.territory_any "At any time in 2025, did you (or, on a joint return, your spouse) have an account, an investment, a company or a trust in Puerto Rico, Guam or another U.S. territory?" (Bool): Input — At any time in 2025, did you (or, on a joint return, your spouse) have an account, an investment, a company or a trust in Puerto Rico, Guam or another U.S. territory?
+- sb.has_income "Taxable interest, ordinary dividends or capital gain distributions are above zero" (Bool): (helper "Taxable interest from all payers, before any Schedule B adjustment" > $0 or helper "Total ordinary dividends, Form 1099-DIV box 1a, when you or your spouse received dividends or other distributions; zero otherwise" > $0 or sd helper "Capital gain distributions, generally Form 1099-DIV box 2a, when you or your spouse received dividends or other distributions; zero otherwise" > $0)
+- sb.nominee "Interest or ordinary dividends received as a nominee" (Bool): Input — Does any of the interest or dividends you (or, on a joint return, your spouse) received in 2025 belong to someone else, for example to the other owner of a joint account who is not your spouse?
+- sb.no "No special treatment without interest, ordinary dividends or capital gain distributions" (Bool): Enter false (sb.no).
+- sb.bonds_any_if_income "Bonds or notes owned directly, savings bonds cashed, or interest on a loan or a sale, when taxable interest, ordinary dividends or capital gain distributions are above zero; false otherwise" (Bool): Choose — [helper "Taxable interest, ordinary dividends or capital gain distributions are above zero" = true → helper "Bonds or notes owned directly, U.S. savings bonds cashed, or interest on a loan made or a property sold"] [helper "Taxable interest, ordinary dividends or capital gain distributions are above zero" = false → helper "No special treatment without interest, ordinary dividends or capital gain distributions"]
+- sb.bond_special "Original issue discount reported in an amount other than on Form 1099-OID, accrued interest paid on a bond purchase, bond premium adjustment, accrued market discount, a contingent payment debt instrument, seller-financed mortgage interest, a savings bond interest exclusion, or other special treatment" (Bool): Input — Does any of these apply to that interest?
+
+    - you bought a bond between interest dates and paid the seller the interest earned up to then
+    - you paid more than face value for a bond (bond premium), or a Form 1099-INT shows an amount in box 10, 11, 12 or 13, or a Form 1099-OID in box 6 or 10
+    - you report a different amount of original issue discount than a Form 1099-OID shows, or have market discount to report
+    - a bond whose payments depend on something uncertain (a contingent payment debt instrument)
+    - the buyer of your home or other property pays you interest on the price (a seller-financed mortgage)
+    - you want to leave out U.S. savings bond interest because you paid for higher education (Form 8815)
+    - any other adjustment to the interest or dividends shown on your forms
+- sb.interest_total "Taxable interest from all payers, before any Schedule B adjustment" (NonNegDollars): Add interest.amount over every confirmed interest entry, within the current person when parent-bound. An unanswered roster is unknown.
+- sd.distributions_if_dividends "Capital gain distributions, generally Form 1099-DIV box 2a, when you or your spouse received dividends or other distributions; zero otherwise" (on sd) (NonNegDollars): Choose — [div helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = true → helper "Capital gain distributions, generally Form 1099-DIV box 2a"] [div helper "In 2025, did you (or, on a joint return, your spouse) own shares of a company or a fund outside a retirement account, or get a Form 1099-DIV?" = false → div helper "No amount in a box whose condition does not hold"]
+- sb.bonds_any "Bonds or notes owned directly, U.S. savings bonds cashed, or interest on a loan made or a property sold" (Bool): Input — In 2025, did you (or, on a joint return, your spouse) own bonds or notes directly (not through a fund), cash in U.S. savings bonds, or receive interest on money you lent or on a property you sold?
+- sd.distributions "Capital gain distributions, generally Form 1099-DIV box 2a" (on sd) (NonNegDollars): Input — Capital gain distributions, generally Form 1099-DIV box 2a
+- div.zero "No amount in a box whose condition does not hold" (on div) (NonNegDollars): Enter $0 (sales.zero).
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== i1040sb (TY2025; printed April 23, 2025) page 1 of 3, in reading order =====
+2025
+Instructions for Schedule B (Form 1040)
+Interest and Ordinary Dividends
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule B (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleB.
+General Instructions
+Use Schedule B (Form 1040) if any of the following applies. • You had over $1,500 of taxable interest or ordinary dividends. • You received interest from a seller-financed mortgage and the buyer used the property as a personal residence. • You have accrued interest from a bond. • You are reporting original issue discount (OID) of less than the amount shown on Form 1099-OID. • You are reporting interest income of less than the amount shown on a Form 1099 due to amortizable bond premium. • You are claiming the exclusion of interest from series EE or I U.S. savings bonds issued after 1989. • You received interest or ordinary dividends as a nominee. • You had a financial interest in, or signature authority over, a financial account in a foreign country or you received a distribution from, or were a grantor of, or transferor to, a foreign trust.
+You can list more than one payer on each entry
+space for lines 1 and 5, but be sure to clearly
+TIP
+show the amount paid next to each payer’s name. Add the separate amounts paid by the payers listed on an entry space and enter the total in the “Amount” column. If you still need more space, attach separate statements using the same format as lines 1 and 5, but show your totals on Schedule B. Put your name and social security number (SSN) on the statements and attach them at the end of your return.
+Specific Instructions
+Interest and Ordinary Dividends
+Part I. Interest
+Line 1. Report on line 1 all of your taxable interest. Taxable interest generally should be shown on your Forms 1099-INT, Forms 1099-OID, or substitute statements. Include interest from series EE, H, HH, and I U.S. savings bonds. Also include any accrued market discount that is includible in income and any gain on a contingent payment debt instrument that is includible in income as interest income. List each payer’s name and the amount. Don't report on line 1 any tax-exempt interest. See Tax-exempt interest, later, for more information. For more information on stated interest, original issue discount (OID), market discount, contingent payment debt instruments, and premium, see Pub. 550 and Pub. 1212.
+The market discount on a tax-exempt bond is taxable interest income and not tax-exempt interest.
+!
+CAUTION
+Seller-financed mortgages. If you sold your home or other property and the buyer used the property as a personal residence, list first any interest the buyer paid you on a mortgage or other form of seller financing. Be sure to show the buyer’s name, address, and SSN. You must also let the buyer know your SSN. If you don't show the buyer’s name, address, and SSN, or let the buyer know your SSN, you may have to pay a $50 penalty. If you or the buyer do not have an SSN, use the appropriate TIN for the filer or recipient of Form 1098. For more information, see General Instructions for Certain Information Returns (2025). Nominees. If you received a Form 1099-INT that includes interest you received as a nominee (that is, in your name, but the interest actually belongs to someone else), report the total on line 1. Do this even if you later distributed some or all of this income to others. Under your last entry on line 1, put a subtotal of all interest listed on line 1. Below this subtotal, enter “Nominee Distribution” and show the total interest you received as a nominee. Subtract this amount from the subtotal and enter the result on line 2.
+Instructions for Schedule B (Form 1040) (2025) Catalog Number 70541Y
+Apr 23, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 2 of 3, in reading order =====
+If you received interest as a nominee, you must
+give the actual owner a Form 1099-INT (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-INT with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Forms 1099-INT and 1099-OID.
+Accrued interest. When you buy bonds between interest payment dates and pay accrued interest to the seller, this interest is taxable to the seller. If you received a Form 1099 for interest as a purchaser of a bond with accrued interest, follow the rules earlier under Nominees to see how to report the accrued interest. But identify the amount to be subtracted as “Accrued Interest.” Original issue discount (OID). If you are reporting OID in an amount less than the amount shown in box 1 or box 8 of Form 1099-OID, follow the rules earlier under Nominees to see how to report the OID. But identify the amount to be subtracted as “OID Adjustment.” However, if the payer reported to you a net amount of OID on the bond reflecting the offset of the gross amount of OID by any acquisition premium, no reduction of the amount of OID income reported to you by the payer is permitted on Schedule B for the bond. Amortizable bond premium. If you elect to reduce your interest income on a taxable bond by the amount of taxable amortizable bond premium, follow the rules earlier under Nominees to see how to report the interest. But identify the amount to be subtracted as “ABP Adjustment.” However, if the payer reported to you a net amount of interest income on the bond reflecting the offset of the gross amount of interest income by the amortizable bond premium, no reduction of the amount of interest income reported to you by the payer is permitted on Schedule B for the bond. Tax-exempt interest. If you received any tax-exempt interest (including any tax-exempt OID), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a of your Form 1040 or 1040-SR. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a of your Form 1040 or 1040-SR (that is, the excess of the tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium. Also include on line 2a of your Form 1040 or 1040-SR any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV. If an amount is shown in box 9 of Form 1099-INT, you must generally report it on line 2g of Form 6251. See the Instructions for Form 6251 at IRS.gov/Form6251 for details.
+Line 3. If, during 2025, you cashed series EE or I U.S. savings bonds issued after 1989 and you paid qualified higher education expenses for yourself, your spouse, or your dependents, you may be able to exclude part or all of the interest on those bonds. See Form 8815 at IRS.gov/ Form8815 for details.
+Part II. Ordinary Dividends
+You may have to file Form 5471 if, in 2025, you
+were an officer or director of a foreign corporation.
+TIP
+You may also have to file Form 5471 if, in 2025, you owned 10% or more of the total (a) value of a foreign corporation’s stock, or (b) combined voting power of all classes of a foreign corporation’s stock with voting rights. For details, see Form 5471 and its instructions at IRS.gov/ Form5471.
+Line 5. Report on line 5 all of your ordinary dividends. This amount should be shown in box 1a of your Forms 1099-DIV or substitute statements. Nominees. If you received a Form 1099-DIV that includes ordinary dividends you received as a nominee (that is, in your name, but the ordinary dividends actually belong to someone else), report the total on line 5. Do this even if you later distributed some or all of this income to others. Under your last entry on line 5, put a subtotal of all ordinary dividends listed on line 5. Below this subtotal, enter “Nominee Distribution” and show the total ordinary dividends you received as a nominee. Subtract this amount from the subtotal and enter the result on line 6.
+If you received dividends as a nominee, you must
+give the actual owner a Form 1099-DIV (unless
+TIP
+the owner is your spouse) and file Forms 1096 and 1099-DIV with the IRS. For more details, see the General Instructions for Certain Information Returns and the Instructions for Form 1099-DIV.
+Part III. Foreign Accounts and Trusts
+Regardless of whether you are required to file
+FinCEN Form 114 (FBAR), you may be required to
+TIP
+file Form 8938, Statement of Specified Foreign Financial Assets, with your income tax return. Failure to file Form 8938 may result in penalties and extension of the statute of limitations. See IRS.gov/Form8938 for more information.
+Line 7a—Question 1. Check the “Yes” box if at any time during 2025 you had a financial interest in or signature authority over a financial account located in a foreign country. See the definitions that follow. Check the “Yes” box even if you aren't required to file FinCEN Form 114. Financial account. A financial account includes, but isn't limited to, a securities, brokerage, savings, demand, checking, deposit, time deposit, or other account maintained with a financial institution (or other person performing the services of a financial institution). A financial account also includes a commodity futures or options account, an insurance policy with a cash value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in a mutual fund or similar pooled fund (that is, a fund that is available to the general
+2
+
+
+===== i1040sb (TY2025; printed April 23, 2025) page 3 of 3, in reading order =====
+public with a regular net asset value determination and regular redemptions). Financial account located in a foreign country. A financial account is located in a foreign country if the account is physically located outside of the United States. For example, an account maintained with a branch of a U.S. bank that is physically located outside of the United States is a foreign financial account. An account maintained with a branch of a foreign bank that is physically located in the United States isn't a foreign financial account. Signature authority. “Signature authority” is the authority of an individual (alone or in conjunction with another individual) to control the disposition of assets held in a foreign financial account by direct communication (whether in writing or otherwise) to the bank or other financial institution that maintains the financial account. See the FinCEN Form 114 instructions for exceptions. Don't consider the exceptions relating to signature authority in answering Question 1 on line 7a. Other definitions. For definitions of “financial interest,” “United States,” and other relevant terms, see the instructions for FinCEN Form 114.
+Line 7a—Question 2. See FinCEN Form 114 and its instructions at FINCEN.gov to determine whether you must file the form. Check the “Yes” box if you are required to file the form. Check the “No” box if you aren't required to file the form. If you checked the “Yes” box to Question 2 on line 7a, you must electronically file FinCEN Form 114 with Treasury's Financial Crimes Enforcement Network. A U.S. person that has a financial interest in or signature authority over foreign financial accounts must file the form if the aggregate value of foreign financial accounts exceeds
+$10,000 at any time during 2025. Do not attach FinCEN Form 114 to your tax return. For the due date and more information about FinCEN Form 114, see FINCEN.gov.
+If you are required to file FinCEN Form 114 but don't properly do so, you may have to pay a civil penalty up to $10,000. A person who willfully fails to report an account or provide account identifying information may be subject to a civil penalty equal to the greater of $100,000 or 50% of the balance in the account at the time of the violation. Willful violations may also be subject to criminal penalties.
+!
+CAUTION
+Line 7b. If you are required to file FinCEN Form 114, list the name(s) of the foreign country or countries in the space provided on line 7b. Attach a separate statement if you need more space.
+Line 8. If you received a distribution from a foreign trust, you must provide additional information. For this purpose, a loan of cash or marketable securities is generally considered to be a distribution. See the Instructions for Form 3520 at IRS.gov/Form3520 for details. If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520. Don't attach Form 3520 to Form 1040 or Form 1040-SR. Instead, file it at the address shown in its instructions. If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A. Form 3520-A is due on March 16, 2026, for a calendar year trust. See the Instructions for Form 3520-A at IRS.gov/ Form3520A for details.
+3
+
+
+===== f1040sb (2025; created 2025-04-23) page 1 of 1, as laid out =====
+SCHEDULE B                                                                                                                      OMB No. 1545-0074
+(Form 1040)                                       Interest and Ordinary Dividends
+Department of the Treasury                                 Attach to Form 1040 or 1040-SR.                                        2025
+                                                                                                                                Attachment
+Internal Revenue Service                Go to www.irs.gov/ScheduleB for instructions and the latest information.                Sequence No. 08
+Name(s) shown on return                                                                                                 Your social security number
+
+
+                                                                                                                                    Amount
+Part I                   1    List name of payer. If any interest is from a seller-financed mortgage and the
+                              buyer used the property as a personal residence, see the instructions and list this
+Interest                      interest first. Also, show that buyer’s social security number and address:
+(See instructions
+and the
+Instructions for
+Form 1040,
+line 2b.)
+Note: If you
+received a
+Form 1099-INT,                                                                                                           1
+Form 1099-OID,
+or substitute
+statement from
+a brokerage firm,
+list the firm’s
+name as the
+payer and enter
+the total interest
+shown on that
+form.
+                         2    Add the amounts on line 1 . . . . . . . . . . . . . . . . . . .                            2
+                         3    Excludable interest on series EE and I U.S. savings bonds issued after 1989.
+                              Attach Form 8815 . . . . . . . . . . . . . . . . . . . . . .                               3
+                        4     Subtract line 3 from line 2. Enter the result here and on Form 1040 or 1040-SR, line 2b    4
+                       Note: If line 4 is over $1,500, you must complete Part III.                                                  Amount
+Part II                 5     List name of payer:
+
+Ordinary
+Dividends
+(See instructions
+and the
+Instructions for
+Form 1040,
+line 3b.)                                                                                                                5
+Note: If you
+received a
+Form 1099-DIV
+or substitute
+statement from
+a brokerage firm,
+list the firm’s
+name as the
+payer and enter
+the ordinary
+dividends shown    6     Add the amounts on line 5. Enter the total here and on Form 1040 or 1040-SR, line 3b            6
+on that form.     Note: If line 6 is over $1,500, you must complete Part III.
+Part III  You must complete this part if you (a) had over $1,500 of taxable interest or ordinary dividends; (b) had a foreign
+          account; or (c) received a distribution from, or were a grantor of, or a transferor to, a foreign trust.
+Foreign
+Accounts                                                                                                            Yes No
+and Trusts 7a At any time during 2025, did you have a financial interest in or signature authority over a financial
+Caution: If                   account (such as a bank account, securities account, or brokerage account) located in a foreign
+required, failure to          country? See instructions . . . . . . . . . . . . . . . . . . . . . . . .
+file FinCEN Form
+114 may result in             If “Yes,” are you required to file FinCEN Form 114, Report of Foreign Bank and Financial
+substantial                   Accounts (FBAR), to report that financial interest or signature authority? See FinCEN Form 114
+penalties.                    and its instructions for filing requirements and exceptions to those requirements . . . . . .
+Additionally, you
+may be required           b If you are required to file FinCEN Form 114, list the name(s) of the foreign country(-ies) where the
+to file Form 8938,          financial account(s) is (are) located:
+Statement of
+Specified Foreign
+Financial Assets.        8    During 2025, did you receive a distribution from, or were you the grantor of, or transferor to, a
+See instructions.             foreign trust? If “Yes,” you may have to file Form 3520. See instructions . . . . . . . . .
+For Paperwork Reduction Act Notice, see your tax return instructions.         Cat. No. 17146N         Schedule B (Form 1040) 2025 Created 4/23/25
+
+
+===== i3520 (Rev. December 2025 (continuous-use: "Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued"; used with the December 2023 revision of Form 3520)) page 1 of 15, in reading order =====
+Instructions for Form 3520
+(Rev. December 2025)
+(Use with December 2023 revision of Form 3520.)
+Annual Return To Report Transactions With Foreign Trusts and Receipt of Certain Foreign Gifts
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 3520 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form3520.
+What’s New
+New guidance regarding the section 2801 tax. Section 2801 imposes a tax on U.S. citizens and residents who receive gifts or bequests from covered expatriates. For more information, see IRS.gov/Businesses/Gifts- From-Foreign-Person.
+Reminders
+Due dates. Form 3520 is due by the 15th day of the 4th month following the end of the taxpayer’s tax year. However, taxpayers who live and work outside the United States have until the 15th day of the 6th month to file the form. If an extension has been requested, check box 1k and include the form number of the tax return for which the extension applies. See When and Where To File, later. Form 3520-A is due by the 15th day of the 3rd month after the end of the foreign trust’s tax year. However, a substitute Form 3520-A attached to a U.S. owner’s Form 3520 is due the same day as Form 3520. The U.S. owner must check the “Substitute Form 3520-A” checkbox on the top of Form 3520-A that is attached to Form 3520. See Instructions for Form 3520-A.
+Assessment period. If a complete Form 3520 is not filed by the due date, including extensions, the time for assessment of any tax imposed with respect to any event or period to which the information required to be reported in Parts I through III of such Form 3520 relates will not expire before the date that is 3 years after the date on which the required information is reported. See section 6501(c)(8).
+Continuous-use revision. Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued.
+General Instructions
+Purpose of Form
+U.S. persons (and executors of estates of U.S. decedents) file Form 3520 with the IRS to report:
+• Certain transactions with foreign trusts, • Ownership of foreign trusts under the rules of sections
+671 through 679, and • Receipt of certain large gifts or bequests from certain foreign persons.
+A separate Form 3520 must be filed for transactions with each foreign trust.
+Who Must File
+File Form 3520 if any one or more of the following apply. 1. You are the responsible party for reporting a reportable event that occurred during the current tax year, or you are a U.S. person who transferred property (including cash) to a related foreign trust (or a person related to the trust) in exchange for an obligation or you hold a qualified obligation from that trust that is currently outstanding. For definitions, see Responsible Party, Reportable Event, Qualified Obligation, and Person related to a foreign trust, later. Complete the identifying information on page 1 of the form and the relevant portions of Part I. See the instructions for Part I. 2. You are a U.S. person who, during the current tax year, is treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679. U.S. person and owner are defined later. Complete the identifying information on page 1 of the form and Part II. See the instructions for Part II. Note: You are required to complete Part II even if there have been no transactions involving the trust during the tax year. You may also be required to complete a substitute Form 3520-A, Annual Information Return of Foreign Trust With a U.S. Owner, and attach it to your Form 3520. See Penalties, later. 3. You are a U.S. person (including a U.S. owner) or an executor of the estate of a U.S. person who received, directly or indirectly, a distribution from a foreign trust during the current tax year; or you are a U.S. person who is a U.S. owner or beneficiary of a foreign trust and in the current tax year you or a U.S. person related to you received (1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property; or you are a U.S. person who is a U.S. owner or beneficiary of a foreign trust and in the current tax year such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you. For definitions, see U.S. Person, Owner, Distribution, U.S. Beneficiary, and Related Person, later.
+Instructions for Form 3520 (Rev. 12-2025) Catalog Number 23068I
+Oct 7, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i3520 (Rev. December 2025 (continuous-use: "Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued"; used with the December 2023 revision of Form 3520)) page 4 of 15, in reading order =====
+the initial penalty is equal to the greater of $10,000 or the following (as applicable). • 35% of the gross value of any property transferred to a foreign trust for failure by a U.S. transferor to report the creation of or transfer to a foreign trust in Part I. • 35% of the gross value of the distributions received from a foreign trust for failure by a U.S. person to report receipt of the distribution in Part III. • 5% of the gross value of the portion of the foreign trust’s assets treated as owned by a U.S. person under the grantor trust rules (sections 671 through 679), if the foreign trust (a) fails to file a timely Form 3520-A and furnish the required annual statements to its U.S. owners and U.S. beneficiaries; or (b) does not furnish all of the information required by section 6048(b) or includes incorrect information. See section 6677(a) through (c) and the instructions for Part II of this form and Form 3520-A. If a foreign trust fails to file Form 3520-A, the U.S. owner must complete and attach a substitute Form 3520-A to the U.S. owner’s Form 3520 by the due date of the U.S. owner’s Form 3520 (and not the due date for the Form 3520-A, which is otherwise due by the 15th day of the 3rd month after the end of the trust’s tax year) in order to avoid being subject to the penalty for the foreign trust’s failure to timely file Form 3520-A. For example, a substitute Form 3520-A that, to the best of the U.S. owner’s ability, is completed and attached to the U.S. owner’s Form 3520 by the due date for the Form 3520 (such as April 15 for U.S. owners who are individuals), is considered to be timely filed. Additional penalties will be imposed if the noncompliance continues for more than 90 days after the IRS mails a notice of failure to comply with the required reporting. If the IRS can determine the gross reportable amount (defined later), then the penalties will be reduced as necessary to assure that the aggregate amount of such penalties does not exceed the gross reportable amount. For more information, see section 6677. Reasonable cause. No penalties will be imposed if the taxpayer can demonstrate that the failure to comply was due to reasonable cause and not willful neglect.
+Note: The fact that a foreign country would impose penalties for disclosing the required information is not reasonable cause. See section 6677(d). Similarly, reluctance on the part of a foreign fiduciary or provisions in the trust instrument that prevent the disclosure of required information is not reasonable cause.
+Section 6039F. In the case of a failure to timely report foreign gifts described in section 6039F, the IRS may determine the income tax consequences of the receipt of such gift, and a penalty equal to 5% of the amount of such foreign gifts applies for each month for which the failure to report continues (not to exceed a total of 25%). See section 6039F for additional information. Reasonable cause. No penalty will be imposed if the taxpayer can demonstrate that the failure to comply was due to reasonable cause and not willful neglect.
+Section 6662(j). If a U.S. owner of a foreign trust is subject to a 20% penalty imposed under section 6662 for an underpayment of tax required to be shown on a return, then such penalty may be increased to 40% under section
+6662(j) for any portion of an underpayment that is attributable to any transaction involving any asset with respect to which information was required to be provided on Form 3520-A. For more information about undisclosed foreign financial asset understatements, see section 6662(j). Reasonable cause. No penalty will be imposed with respect to any portion of an underpayment if the taxpayer can demonstrate that the failure to comply was due to reasonable cause with respect to such portion of the underpayment and the taxpayer acted in good faith with respect to such portion of the underpayment. See section 6664(c) for additional information.
+Definitions
+Distribution
+A distribution received directly or indirectly from a foreign trust for section 6048(c) reporting purposes is any gratuitous transfer of money or other property from a foreign trust, whether or not a portion of such trust is treated as a grantor trust under the grantor trust rules of sections 671 through 679, and without regard to whether the recipient is designated as a beneficiary by the terms of the trust. A distribution includes the receipt of a trust corpus and the receipt of a gift or bequest described in section 663(a).
+A distribution also includes constructive transfers from a foreign trust. For example, if charges you make on a credit card are paid by a foreign trust or guaranteed or secured by the assets of a foreign trust, the amount charged will be treated as a distribution to you by the foreign trust. Similarly, if you write checks on a foreign trust’s bank account, the amount will be treated as a distribution. Also, if you receive a payment from a foreign trust in exchange for property transferred to the trust or services rendered to the trust, and the FMV of the payment you received exceeds the FMV of the property transferred or services rendered, the excess will be treated as a distribution to you. See section V of Notice 97-34.
+Examples. 1. If you sell stock with an FMV of $100 to a foreign trust and receive $150 in exchange, you have received a distribution of $50. 2. If you receive $100 from a foreign trust for performing services for the trust, and the services have an FMV of $20, you have received a distribution of $80.
+If you are a grantor or beneficiary of a foreign trust and you (or a U.S. person related to you) directly or indirectly received a loan of cash or marketable securities from a foreign trust, or you (or a U.S. person related to you) used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution for reporting purposes. For this purpose, a loan by an unrelated third party that is guaranteed by a foreign trust is generally treated as a loan from the trust. See section V.A of Notice 97-34.
+Foreign Trust and Domestic Trust
+A foreign trust is any trust other than a domestic trust.
+4
+Instructions for Form 3520 (Rev. 12-2025)
+
+
+===== i3520 (Rev. December 2025 (continuous-use: "Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued"; used with the December 2023 revision of Form 3520)) page 5 of 15, in reading order =====
+A domestic trust is any trust if: 1. A court within the United States is able to exercise primary supervision over the administration of the trust, and 2. One or more U.S. persons have the authority to control all substantial decisions of the trust.
+Grantor
+A grantor includes any person who creates a trust or directly or indirectly makes a gratuitous transfer of cash or other property to a trust. A grantor includes any person treated as the owner of any part of a foreign trust’s assets under sections 671 through 679, excluding section 678.
+Note: If a partnership or corporation makes a gratuitous transfer to a trust, the partners or shareholders are generally treated as the grantors of the trust, unless the partnership or corporation made the transfer for a business purpose of the partnership or corporation. If a trust makes a gratuitous transfer to another trust, the grantor of the transferor trust is treated as the grantor of the transferee trust, except that if a person with a general power of appointment over the transferor trust exercises that power in favor of another trust, such person is treated as the grantor of the transferee trust, even if the grantor of the transferor trust is treated as the owner of the transferor trust.
+Grantor Trust
+A grantor trust is any trust to the extent that the assets of the trust are treated as owned by a person other than the trust. See the grantor trust rules in sections 671 through 679. A part of the trust may be treated as a grantor trust to the extent that only a portion of the trust assets are owned by a person other than the trust.
+Note: Under the HIRE Act, effective after March 18, 2010, if a foreign trust directly or indirectly loans cash or marketable securities to a U.S. person who does not repay the loan at a market rate of interest, or allows a U.S. person to use trust property without paying FMV within a reasonable period of time, the trust will be treated as having a U.S. beneficiary and therefore is treated as a grantor trust under the grantor trust rules. See section 679.
+Reporting by U.S. owners receiving distributions from foreign grantor trust. If a U.S. owner (defined later) of a foreign trust receives, directly or indirectly, a distribution from the foreign trust, the U.S. owner must only complete lines 24 and 27 in Part III.
+Gratuitous Transfer
+A gratuitous transfer to a foreign trust is any transfer to the trust other than (a) a transfer for FMV; or (b) a distribution to the trust with respect to an interest held by the trust (i) in an entity other than a trust (for example, a corporation or a partnership), or (ii) in an investment trust described in Regulations section 301.7701-4(c), a liquidating trust described in Regulations section 301.7701-4(d), or an environmental remediation trust described in Regulations section 301.7701-4(e). A gratuitous transfer includes any
+indirect transfer that is structured with a principal purpose of avoiding the application of section 679 or 6048.
+A transfer of property to a trust may be considered a gratuitous transfer without regard to whether the transfer is a gift for gift tax purposes. See chapter 12 of subtitle B of the Code (that is, sections 2501 through 2524).
+For purposes of this determination, if a U.S. person contributes property to a trust in exchange for any type of interest in the trust, such interest in the trust will be disregarded in determining whether FMV has been received. In addition, a U.S. person will not be treated as making a transfer for FMV merely because the transferor is deemed to recognize gain on the transaction.
+If you transfer property to a related foreign trust in exchange for an obligation of the trust (or an obligation of a person related to the trust), it will be a gratuitous transfer unless the obligation is a qualified obligation. Any transfer in exchange for an obligation (whether or not a qualified obligation) must be reported under section 6048(a). For definitions, see Obligation and Qualified Obligation, later. See section III.B of Notice 97-34, and the regulations under sections 679 and 684 for additional information.
+Gross Reportable Amount
+Gross reportable amount is: • The gross value of property involved in the creation of a foreign trust or the transfer of property to a foreign trust (including a transfer by reason of death); • The gross value of any portion of a foreign trust treated as owned by a U.S. person under the rules of sections 671 through 679 or any part of a foreign trust that is included in the gross estate of a U.S. citizen or resident; • The gross value of the assets in a trust at the time the trust becomes a foreign trust, if the trust was a domestic trust to which a U.S. citizen or resident had previously transferred property, and provided that such U.S. citizen or resident is alive at the time the trust becomes a foreign trust (see section 679(a)(5)); or • The gross amount of distributions received from a foreign trust.
+Gross Value or Amount
+For purposes of determining the gross reportable amount, the gross value or gross amount of property is the value of property as determined under section 2512 and its regulations, without regard to any prohibitions or restrictions on a person’s interest in the property. Although formal appraisals are not generally required, you should keep contemporaneous records of how you arrived at your good faith estimate.
+Guarantee
+A guarantee: • Includes any arrangement under which a person, directly or indirectly, assures, on a conditional or unconditional basis, the payment of another’s obligation; • Encompasses any form of credit support, and includes a commitment to make a capital contribution to the debtor or otherwise maintain its financial viability; or • Includes an arrangement reflected in a “comfort letter,” regardless of whether the arrangement gives rise to a legally enforceable obligation. If an arrangement is
+5
+Instructions for Form 3520 (Rev. 12-2025)
+
+
+===== i3520 (Rev. December 2025 (continuous-use: "Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued"; used with the December 2023 revision of Form 3520)) page 6 of 15, in reading order =====
+contingent upon the occurrence of an event, in determining whether the arrangement is a guarantee, you must assume that the event has occurred.
+Nongrantor Trust
+A nongrantor trust is any trust to the extent that the assets of the trust are not treated as owned by a person other than the trust under the grantor trust rules in sections 671 through 679. Thus, a nongrantor trust is treated as a taxable entity. A trust may be treated as a nongrantor trust with respect to only a portion of the trust assets. See Grantor Trust, earlier.
+Obligation
+An obligation includes any bond, note, debenture, certificate, bill receivable, account receivable, note receivable, open account, or other evidence of indebtedness, and, to the extent not previously described, any annuity contract.
+Owner
+An owner of a foreign trust is the person that is treated as owning any of the assets of a foreign trust under the rules of sections 671 through 679.
+Property
+Property means any property, whether tangible or intangible, including cash.
+Qualified Obligation
+A qualified obligation, for purposes of this form, is any obligation only if: 1. The obligation is reduced to writing by an express written agreement; 2. The term of the obligation does not exceed 5 years (including options to renew and rollovers); 3. All payments on the obligation are denominated in U.S. dollars; 4. The yield to maturity of the obligation is not less than 100% of the applicable federal rate under section 1274(d) for the day on which the obligation is issued and not greater than 130% of the applicable federal rate; 5. The U.S. person agrees to extend the period for assessment of any income or transfer tax attributable to the transfer and any consequential income tax changes for each year that the obligation is outstanding to a date not earlier than 3 years after the maturity date of the obligation, unless the maturity date of the obligation does not extend beyond the end of the U.S. person’s tax year and is paid within such period (this is done on Part I, Schedule A, line 12, and Part III, line 26, as applicable); and 6. The U.S. person reports the status of the obligation, including principal and interest payments, on Part I, Schedule C, line 19, and Part III, line 28, as applicable, for each year that the obligation is outstanding.
+Related Person
+A related person generally includes any person who is related to you for purposes of sections 267 and 707(b). This includes, but is not limited to:
+• A member of your family—your brothers and sisters, half-brothers and half-sisters, spouse, ancestors (parents, grandparents, etc.), lineal descendants (children, grandchildren, etc.), and the spouses of any of these persons; or • A corporation in which you, directly or indirectly, own more than 50% in value of the outstanding stock.
+See section 643(i)(2)(B) and the regulations under sections 267 and 707(b).
+Person related to a foreign trust. A person is related to a foreign trust if such person, without regard to the transfer at issue, is a grantor of the trust, a beneficiary of the trust, or is related to any grantor or beneficiary of the trust. See the definition of Related Person above.
+Reportable Event
+A reportable event includes the following. 1. The creation of a foreign trust by a U.S. person. 2. The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person, including a transfer by reason of death. This includes transfers that are deemed to have occurred under sections 679(a)(4) and (5). 3. The death of a U.S. citizen or resident if: • The decedent was treated as the owner of any portion of a foreign trust under the rules of sections 671 through 679, or • Any portion of a foreign trust was included in the gross estate of the decedent.
+Responsible Party
+Responsible party means: • The grantor in the case of the creation of an inter vivos trust; • The transferor, in the case of a reportable event (defined above) other than a transfer by reason of death; or • The executor of the decedent’s estate in any other case (whether or not the executor is a U.S. person).
+U.S. Agent
+A U.S. agent is a U.S. person (defined later) that has a binding contract with a foreign trust that allows the U.S. person to act as the trust’s authorized U.S. agent in applying sections 7602, 7603, and 7604 with respect to: • Any request by the IRS to examine records or produce testimony related to the proper U.S. tax treatment of amounts distributed, or required to be taken into account under the grantor trust rules, with respect to a foreign trust; or • Any summons by the IRS for such records or testimony.
+A U.S. grantor, a U.S. beneficiary, or a domestic corporation controlled by the grantor or beneficiary may act as a U.S. agent. However, a foreign trust will not be treated as having a U.S. agent unless the U.S. agent’s name, address, and TIN are entered on lines 3a through 3g on page 1 of Form 3520. See Taxpayer identification numbers (TINs), later.
+If a foreign trust with a U.S. owner does not have a U.S. agent, the IRS may redetermine the amounts required to be taken into account with respect to the foreign trust by
+6
+Instructions for Form 3520 (Rev. 12-2025)
+
+
+===== f1099div (January 2024 (continuous-use form)) page 1 of 6, as laid out =====
+                                         Attention:
+Copy A of this form is provided for informational purposes only. Copy A appears in red,
+similar to the official IRS form. The official printed version of Copy A of this IRS form is
+scannable, but the online version of it, printed from this website, is not. Do not print and file
+copy A downloaded from this website; a penalty may be imposed for filing with the IRS
+information return forms that can’t be scanned. See part O in the current General
+Instructions for Certain Information Returns, available at IRS.gov/Form1099, for more
+information about penalties.
+Please note that Copy B and other copies of this form, which appear in black, may be
+downloaded and printed and used to satisfy the requirement to provide the information to
+the recipient.
+If you have 10 or more information returns to file, you may be required to file e-file. Go to
+IRS.gov/InfoReturn for e-file options.
+If you have fewer than 10 information returns to file, we strongly encourage you to e-file. If
+you want to file them on paper, you can place an order for the official IRS information
+returns, which include a scannable Copy A for filing with the IRS and all other applicable
+copies of the form, at IRS.gov/EmployerForms. We’ll mail you the forms you request and
+their instructions, as well as any publications you may order.
+See Publications 1141, 1167, and 1179 for more information about printing these forms.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 2 of 6, as laid out =====
+                     9191                       VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                 Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)              Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                    Copy A
+                                                                               $                                   $                                                For
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain          Internal Revenue
+                                                                               $                                   $                                     Service Center
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                                                                                                       File with Form 1096.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3    Nondividend distributions      4     Federal income tax withheld
+                                                                               $                                   $                                  For Privacy Act
+                                                                               5    Section 199A dividends         6     Investment expenses
+                                                                                                                                                      and Paperwork
+                                                                                                                                                       Reduction Act
+ Street address (including apt. no.)                                           $                                $
+                                                                                                                                                      Notice, see the
+                                                                               7 Foreign tax paid               8 Foreign country or U.S. possession
+                                                                                                                                                     current General
+                                                                                                                                                     Instructions for
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                              Certain
+                                                                               9 Cash liquidation distributions 10 Noncash liquidation distributions     Information
+                                                                               $                                $                                           Returns.
+                                                             11 FATCA filing   12 Exempt-interest dividends        13 Specified private activity
+                                                                requirement                                           bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                             2nd TIN not.    14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                      Cat. No. 14415N                   www.irs.gov/Form1099DIV             Department of the Treasury - Internal Revenue Service
+Do Not Cut or Separate Forms on This Page                                          —      Do Not Cut or Separate Forms on This Page
+
+
+===== f1099div (January 2024 (continuous-use form)) page 3 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                       Copy 1
+                                                                               $                                   $                                          For State Tax
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain                  Department
+                                                                               $                                   $
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 4 of 6, as laid out =====
+                                                                   CORRECTED (if checked)
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends          OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form    1099-DIV                        Dividends and
+                                                                               1b Qualified dividends               (Rev. January 2024)                     Distributions
+                                                                                                                        For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.         2b Unrecap. Sec. 1250 gain
+                                                                                                                                                                           Copy B
+                                                                               $                                    $
+                                                                                                                                                                  For Recipient
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                 2d Collectibles (28%) gain
+                                                                               $                                    $
+                                                                               2e Section 897 ordinary dividends    2f Section 897 capital gain
+                                                                               $                                    $
+ RECIPIENT’S name                                                              3    Nondividend distributions       4     Federal income tax withheld
+                                                                                                                                                                 This is important tax
+                                                                               $                                    $                                               information and is
+                                                                               5    Section 199A dividends          6     Investment expenses                      being furnished to
+                                                                                                                                                                    the IRS. If you are
+ Street address (including apt. no.)                                           $                                    $                                                 required to file a
+                                                                               7    Foreign tax paid                8     Foreign country or U.S. possession     return, a negligence
+                                                                                                                                                                       penalty or other
+                                                                                                                                                                      sanction may be
+ City or town, state or province, country, and ZIP or foreign postal code      $                                                                                    imposed on you if
+                                                                                                                                                               this income is taxable
+                                                                               9    Cash liquidation distributions 10 Noncash liquidation distributions                    and the IRS
+                                                                               $                                    $                                          determines that it has
+                                                                                                                                                                   not been reported.
+                                                              11 FATCA filing 12 Exempt-interest dividends          13 Specified private activity
+                                                                 requirement                                           bond interest dividends
+
+                                                                               $                                    $
+ Account number (see instructions)                                             14 State     15 State identification no. 16 State tax withheld
+                                                                                                                    $
+                                                                                                                    $
+Form 1099-DIV (Rev. 1-2024)               (keep for your records)                  www.irs.gov/Form1099DIV              Department of the Treasury - Internal Revenue Service
+
+
+===== f1099div (January 2024 (continuous-use form)) page 5 of 6, in reading order =====
+Instructions for Recipient
+Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (SSN, ITIN, ATIN, or EIN). However, the issuer has reported your complete TIN to the IRS. Account number. May show an account or other unique number the payer assigned to distinguish your account. Box 1a. Shows total ordinary dividends that are taxable. Include this amount on the “Ordinary dividends” line of Form 1040 or 1040-SR. Also report it on Schedule B (Form 1040), if required. Box 1b. Shows the portion of the amount in box 1a that may be eligible for reduced capital gains rates. See the Instructions for Form 1040 for how to determine this amount and where to report. The amount shown may be dividends a corporation paid directly to you as a participant (or beneficiary of a participant) in an employee stock ownership plan (ESOP). Report it as a dividend on your Form 1040 or 1040-SR but treat it as a plan distribution, not as investment income, for any other purpose. Box 2a. Shows total capital gain distributions from a regulated investment company (RIC) or real estate investment trust (REIT). See How To Report in the Instructions for Schedule D (Form 1040). But, if no amount is shown in boxes 2b, 2c, 2d, and 2f and your only capital gains and losses are capital gain distributions, you may be able to report the amounts shown in box 2a on your Form 1040 or 1040-SR rather than Schedule D. See the Instructions for Form 1040. Box 2b. Shows the portion of the amount in box 2a that is unrecaptured section 1250 gain from certain depreciable real property. See the Unrecaptured Section 1250 Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2c. Shows the portion of the amount in box 2a that is section 1202 gain from certain small business stock that may be subject to an exclusion. See the Schedule D (Form 1040) instructions. Box 2d. Shows the portion of the amount in box 2a that is 28% rate gain from sales or exchanges of collectibles. If required, use this amount when completing the 28% Rate Gain Worksheet in the Instructions for Schedule D (Form 1040). Box 2e. Shows the portion of the amount in box 1a that is section 897 gain attributable to disposition of U.S. real property interests (USRPI). Box 2f. Shows the portion of the amount in box 2a that is section 897 gain attributable to disposition of USRPI. Note: Boxes 2e and 2f apply only to foreign persons and entities whose income maintains its character when passed through or distributed to its direct or
+indirect foreign owners or beneficiaries. It is generally treated as effectively connected to a trade or business within the United States. See the instructions for your tax return. Box 3. Shows a return of capital. To the extent of your cost (or other basis) in the stock, the distribution reduces your basis and is not taxable. Any amount received in excess of your basis is taxable to you as capital gain. See Pub. 550. Box 4. Shows backup withholding. A payer must backup withhold on certain payments if you did not give your TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. Shows the portion of the amount in box 1a that may be eligible for the 20% qualified business income deduction under section 199A. See the instructions for Form 8995 and Form 8995-A. Box 6. Shows your share of expenses of a nonpublicly offered RIC, generally a nonpublicly offered mutual fund. This amount is included in box 1a. Box 7. Shows the foreign tax that you may be able to claim as a deduction or a credit on Form 1040 or 1040-SR. See the Instructions for Form 1040. Box 8. This box should be left blank if a RIC reported the foreign tax shown in box 7. Boxes 9 and 10. Show cash and noncash liquidation distributions. Box 11. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its account reporting requirement under chapter 4 of the Internal Revenue Code. You may also have a filing requirement. See the Instructions for Form 8938. Box 12. Shows exempt-interest dividends from a mutual fund or other RIC paid to you during the calendar year. See the Instructions for Form 1040 for where to report. This amount may be subject to backup withholding. See Box 4 above. Box 13. Shows exempt-interest dividends subject to the alternative minimum tax. This amount is included in box 12. See the Instructions for Form 6251. Boxes 14–16. State income tax withheld reporting boxes. Nominees. If this form includes amounts belonging to another person, you are considered a nominee recipient. You must file Form 1099-DIV (with a Form 1096) with the IRS for each of the other owners to show their share of the income, and you must furnish a Form 1099-DIV to each. A spouse is not required to file a nominee return to show amounts owned by the other spouse. See the current General Instructions for Certain Information Returns.
+
+
+===== f1099div (January 2024 (continuous-use form)) page 6 of 6, as laid out =====
+                                                VOID               CORRECTED
+ PAYER’S name, street address, city or town, state or province, country, ZIP   1a Total ordinary dividends         OMB No. 1545-0110
+ or foreign postal code, and telephone no.
+
+                                                                               $
+                                                                                                                   Form   1099-DIV                        Dividends and
+                                                                               1b Qualified dividends              (Rev. January 2024)                     Distributions
+                                                                                                                       For calendar year
+                                                                               $
+                                                                               2a Total capital gain distr.        2b Unrecap. Sec. 1250 gain                            Copy 2
+                                                                               $                                   $
+ PAYER’S TIN                            RECIPIENT’S TIN                        2c Section 1202 gain                2d Collectibles (28%) gain
+                                                                                                                                                                 To be filed with
+                                                                                                                                                                recipient’s state
+                                                                               $                                   $                                          income tax return,
+                                                                               2e Section 897 ordinary dividends   2f Section 897 capital gain                   when required.
+                                                                               $                                   $
+ RECIPIENT’S name                                                              3   Nondividend distributions       4     Federal income tax withheld
+                                                                               $                                   $
+                                                                               5   Section 199A dividends          6     Investment expenses
+ Street address (including apt. no.)                                           $                                   $
+                                                                               7   Foreign tax paid                8     Foreign country or U.S. possession
+
+
+ City or town, state or province, country, and ZIP or foreign postal code      $
+                                                                               9   Cash liquidation distributions 10 Noncash liquidation distributions
+                                                                               $                                   $
+                                                              11 FATCA filing 12 Exempt-interest dividends         13 Specified private activity
+                                                                 requirement                                          bond interest dividends
+
+                                                                               $                                   $
+ Account number (see instructions)                                             14 State    15 State identification no. 16 State tax withheld
+                                                                                                                   $
+                                                                                                                   $
+Form 1099-DIV (Rev. 1-2024)                                   www.irs.gov/Form1099DIV                                  Department of the Treasury - Internal Revenue Service
+
+
+===== i1040sd (2025; printed date 2025-12-11) page 11 of 16, in reading order =====
+If you had a second transaction that was the same except that the proceeds were $5,000 and the basis was $3,000, combine the two transactions. Enter $11,000 ($6,000 + $5,000) on Schedule D, line 8a, column (d); $5,000 ($2,000 + $3,000) in column (e); and $6,000 ($11,000 − $5,000) in column (h).
+Example 2—Basis Not Reported to the IRS
+You received a Form 1099-B or Form 1099-DA. It shows proceeds (in box 1d on Form 1099-B or box 1f on Form 1099-DA) of $6,000 and cost or other basis (in box 1e on Form 1099-B or box 1g on Form 1099-DA) of $2,000. Box 12 on Form 1099-B or box 2 on Form 1099-DA isn’t checked, meaning that basis wasn’t reported to the IRS. Don’t report this transaction on line 1a or line 8a. Instead, report the transaction on Form 8949. Complete all necessary pages of Form 8949 before completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+Example 3—Adjustment
+You received a Form 1099-B or Form 1099-DA. It shows proceeds (in box 1d on Form 1099-B or box 1f on Form 1099-DA) of $6,000 and cost or other basis (in box 1e on Form 1099-B or box 1g on Form 1099-DA) of $2,000. Box 12 on Form 1099-B or box 2 on Form 1099-DA is checked, meaning that basis was reported
+to the IRS. However, the basis shown (in box 1e on Form 1099-B or box 1g on Form 1099-DA) is incorrect. Don’t report this transaction on line 1a or line 8a. Instead, report the transaction on Form 8949. See the Instructions for Form 8949, columns (f), (g), and (h). Complete all necessary pages of Form 8949 before completing line 1b, 2, 3, 8b, 9, or 10 of Schedule D.
+Lines 1b, 2, 3, 8b, 9, and 10, Column (h)—Transactions Reported on Form 8949
+Figure gain or loss on each line. First, subtract the cost or other basis in column (e) from the proceeds (sales price) in column (d). Then combine the result with any adjustments in column (g). Enter the gain or loss in column (h). Enter negative amounts in parentheses.
+Example 1—gain. Column (d) is $6,000 and column (e) is $2,000. Enter $4,000 in column (h).
+Example 2—loss. Column (d) is $6,000 and column (e) is $8,000. Enter ($2,000) in column (h).
+Example 3—adjustment. Column (d) is $6,000, column (e) is $2,000, and column (g) is ($1,000). Enter $3,000 ($6,000 − $2,000 − $1,000) in column (h).
+Line 13
+See Capital Gain Distributions, earlier.
+Line 18
+If you checked “Yes” on line 17, complete the 28% Rate Gain Worksheet in these instructions if either of the following applies for 2025. • You reported in Part II of Form 8949 a section 1202 exclusion from the eligible gain on QSB stock (see Exclusion of Gain on Qualified Small Business (QSB) Stock, earlier). • You reported in Part II of Form 8949 a collectibles gain or (loss). A collectibles gain or (loss) is any long-term gain or deductible long-term loss from the sale or exchange of a collectible that is a capital asset.
+Collectibles include works of art, rugs, antiques, metals (such as gold, silver, and platinum bullion), gems, stamps, coins, alcoholic beverages, and certain other tangible property.
+Include on the worksheet any gain (but not loss) from the sale or exchange of an interest in a partnership, S corporation, or trust held for more than 1 year and attributable to unrealized appreciation of collectibles. For details, see Regulations section 1.1(h)-1. Also, attach the statement required under Regulations section 1.1(h)-1(e).
+28% Rate Gain Worksheet—Line 18
+Keep for Your Records
+1. Enter the total of all collectibles gain or (loss) from items you reported on Form 8949, Part II . . . . . . . . . . . . . . . . . . .
+1.
+2. Enter as a positive number the total of: • Any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 50% of the gain; • 2 / 3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 60% of the gain; and • 1 / 3 of any section 1202 exclusion you reported in column (g) of Form 8949, Part II, with code “Q” in column (f), that is 75% of the gain. Don’t make an entry for any section 1202 exclusion that is 100% of the gain.
+......................
+2.
+3. Enter the total of all collectibles gain or (loss) from Form 4684, line 4 (but only if Form 4684, line 15, is more than zero); Form 6252; Form 6781, Part II; and Form 8824 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.
+4. Enter the total of any collectibles gain reported to you on: • Form 1099-DIV, box 2d; • Form 2439, box 1d; and • Schedule K-1 from a partnership, S corporation, estate, or trust.
+....................
+4.
+5. Enter your long-term capital loss carryovers from Schedule D, line 14; and Schedule K-1 (Form 1041), box 11, code D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5. (
+)
+6. If Schedule D, line 7, is a (loss), enter that (loss) here. Otherwise, enter -0- . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6. (
+)
+7. Combine lines 1 through 6. If zero or less, enter -0-. If more than zero, also enter this amount on Schedule D, line 18 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.
+Line 19
+If you checked “Yes” on line 17, complete the Unrecaptured Section 1250 Gain Worksheet in these instructions if any of the following apply for 2025.
+• You sold or otherwise disposed of section 1250 property (generally, real property that you depreciated) held more than 1 year. • You received installment payments for section 1250 property held more than 1
+year for which you are reporting gain on the installment method. • You received a Schedule K-1 from an estate or trust, a partnership, or an S corporation that shows “unrecaptured section 1250 gain.”
+11
+
+
+===== f1099oid (January 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 5 of 7, in reading order =====
+Instructions for Recipient
+Original issue discount (OID) is the excess of an obligation’s stated redemption price at maturity over its issue price (acquisition price for a stripped bond or coupon). OID on a taxable obligation is taxable as interest over the life of the obligation. If you are the holder of a taxable OID obligation, you must generally include an amount of OID in your gross income each year you hold the obligation. Obligations that may have OID include a bond, debenture, note, certificate, or other evidence of indebtedness having a term of more than 1 year. For example, the OID rules may apply to certificates of deposit (CDs), time deposits, bonus savings plans, and other deposit arrangements, especially if the payment of interest is deferred until maturity. In addition, the OID rules apply to Treasury inflation-protected securities. See Pub. 550 for more information. If, as the record holder, you receive Form 1099-OID showing amounts belonging to another person, you are considered a nominee recipient. Complete a Form 1099-OID for each of the other owners showing the amounts allocable to each. File Copy A of the form with the IRS. Furnish Copy B to each owner. List yourself as the “payer” and the other owner as the “recipient.” File Form(s) 1099-OID with Form 1096 with the Internal Revenue Service Center for your area. On Form 1096, list yourself as the “filer.” A spouse is not required to file a nominee return to show amounts owned by the other spouse. If you bought or sold an obligation during the year and you are not a nominee, you are not required to issue or file Form 1099-OID showing the OID or stated interest allocable to the seller/buyer of the obligation. The information provided may be different for covered and noncovered securities. For a description of covered securities, see the Instructions for Form 8949. For a covered security acquired with acquisition premium, your payer must generally report either (1) a net amount of OID that reflects the offset of OID by the amount of acquisition premium amortization for the year, or (2) a gross amount for both the OID and the acquisition premium amortization for the year. For a noncovered security acquired with acquisition premium, your payer is only required to report the gross amount of OID. Recipient’s taxpayer identification number (TIN). For your protection, this form may show only the last four digits of your TIN (social security number (SSN), individual taxpayer identification number (ITIN), adoption taxpayer identification number (ATIN), or employer identification number (EIN)). However, the issuer has reported your complete TIN to the IRS. FATCA filing requirement. If the FATCA filing requirement box is checked, the payer is reporting on this Form 1099 to satisfy its chapter 4 account reporting requirement. You may also have a filing requirement. See the Instructions for Form 8938. Account number. May show an account or other unique number the payer assigned to distinguish your account.
+Box 1. Shows the OID on a taxable obligation for the part of the year you owned it. Report the amount in box 1 as interest income on your income tax return. However, depending on the type of debt instrument, the issue or acquisition date, and other factors (for example, if you paid acquisition or bond premium, or the obligation is a stripped bond or coupon), you may have to figure the correct amount of OID to report on your return. See Pub. 1212 for details on how to figure the correct OID. See the instructions above for a covered security acquired with acquisition premium. Box 2. Shows qualified stated interest on this obligation for the year, which is an amount separate from the OID. If you held the obligation the entire year, report this amount as interest income on your tax return. If you disposed of the obligation or acquired it from another holder during the year, see Pub. 550 for reporting instructions. If there is an amount in both boxes 2 and 8, the amount in box 2 is interest on a U.S. Treasury obligation and is exempt from state and local income taxes. If there is an amount in both boxes 2 and 11, the amount in box 2 is tax-exempt interest and is not included in interest income on your tax return. In general, see how to report tax-exempt interest in the Instructions for Form 1040. Box 3. Shows interest or principal forfeited if you withdrew the money before the maturity date of the obligation, such as from a CD. You may deduct this amount to figure your adjusted gross income on your income tax return. See the Instructions for Form 1040 to see where to take the deduction. Box 4. Shows backup withholding. Generally, a payer must backup withhold if you did not furnish your TIN or you did not furnish the correct TIN to the payer. See Form W-9 for information on backup withholding. Include this amount on your income tax return as tax withheld. Box 5. For a covered security acquired with OID, if you made an election under section 1278(b) to include market discount in income as it accrues and you notified your payer of the election in writing in accordance with Regulations section 1.6045-1(n)(5), shows the market discount that accrued on the debt instrument during the year while held by you. For a tax-exempt obligation that is a covered security acquired on or after January 1, 2017, and issued with OID, shows the market discount that accrued on the obligation during the year while held by you. For a covered security acquired on or after January 1, 2015, market discount will be calculated on a constant yield basis unless you notified your payer in writing in accordance with Regulations section 1.6045-1(n)(5) that you did not want to make a constant yield election for market discount under section 1276(b). The payer may, but is not required to, report the market discount for a tax-exempt obligation that is a covered security acquired before January 1, 2017. Report the accrued market discount on your income tax return as directed in the Instructions for Form 1040. Market discount on a tax-exempt security is includible in taxable income as interest income. (Continued on the back of Copy 2)
+
+
+===== f1099oid (January 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 7 of 7, in reading order =====
+Instructions for Recipient (continued)
+Box 6. For a taxable covered security, shows the amount of acquisition premium amortization for the year that reduces the amount of OID that is included as interest on your income tax return. If an amount is reported in this box, see the Instructions for Schedule B (Form 1040). If an amount is not reported in this box for a covered security acquired with acquisition premium, the payer has reported a net amount of OID that reflects the offset of OID that is included in income. If the payer has reported a net amount of OID in box 1 or box 8, you must report the net amount of OID on Schedule B (Form 1040) and you must not make an adjustment to this amount for acquisition premium on Schedule B (Form 1040). If there is an amount in both boxes 6 and 11, for a tax-exempt obligation that is a covered security acquired on or after January 1, 2017, and is issued with OID, the amount in box 6 shows the amount of acquisition premium amortization for the year that reduces the amount of your tax-exempt OID for the year. The payer may, but is not required to, report the acquisition premium for a tax-exempt obligation that is a covered security acquired before January 1, 2017, and issued with OID. See the instructions above for a covered security acquired with acquisition premium. Box 7. Shows the identification (CUSIP) number or description of the obligation (may include the stock exchange, issuer, coupon rate, and year of maturity). Box 8. Shows OID on a U.S. Treasury obligation for the part of the year you owned it. Report this amount as interest income on your federal income tax return and see Pub. 1212 to figure any appropriate adjustments to this amount. This OID is exempt from state and local income taxes and is not included in box 1. See the instructions above for a covered security acquired with acquisition premium. If the number in this box is negative, it represents a deflation adjustment. See Pub. 550 for further information on accounting for this adjustment. Box 9. Any amount shown is your share of investment expenses of a singleclass REMIC. This amount is included in box 2. Note: This amount is not deductible.
+Box 10. For a taxable covered security, including a Treasury inflation-protected security, shows the amount of premium amortization allocable to the interest payment(s), unless you notified the payer in writing in accordance with Regulations section 1.6045-1(n)(5) that you did not want to amortize bond premium under section 171. If an amount is reported in this box, see the Instructions for Schedule B (Form 1040). If an amount is not reported in this box for a taxable covered security acquired at a premium and the payer is reporting premium amortization, the payer has reported a net amount of interest in box 2. If the amount in this box is greater than the amount of interest paid on the covered security, see Regulations section 1.171-2(a)(4). If there is an amount in both boxes 10 and 11, for a tax-exempt obligation that is a covered security acquired on or after January 1, 2017, and issued with OID, the amount in box 10 shows the amount of premium amortization for the year that reduces the amount of your tax-exempt interest for the year. The payer may, but is not required to, report the premium amortization for a tax-exempt obligation that is a covered security acquired before January 1, 2017, and issued with OID. Box 11. For a tax-exempt obligation that is a covered security acquired on or after January 1, 2017, shows the tax-exempt OID on the obligation for the part of the year you owned it. The payer may, but is not required to, report the OID for a tax-exempt obligation that is a covered security acquired before January 1, 2017. In general, report the amount of tax-exempt OID on Form 1040 or 1040-SR. See the instructions above for a covered security acquired with acquisition premium. Boxes 12–14. State income tax withheld reporting. Future developments. For the latest information about developments related to Form 1099-OID and its instructions, such as legislation enacted after they were published, go to www.irs.gov/Form1099OID. Free File Program. Go to www.irs.gov/FreeFile to see if you qualify for no-cost online federal tax preparation, e-filing, and direct deposit or payment options.
+
+
+===== fincen114 (Release Date January 2017 (v1.4), the version FinCEN links as the FBAR line item filing instructions (no later printed edition on the FinCEN FBAR page)) page 4 of 22, as laid out =====
+           FBAR - Electronic Filing Instructions
+The following instructions apply only to the electronic filing of the Report of Foreign Bank and
+Financial Accounts (FBAR), FinCEN Form 114, through the Financial Crimes Enforcement
+Network’s (FinCEN’s) BSA E-Filing System. Unless specifically mentioned in the text, these
+instructions do not apply to any other current or prior Bank Secrecy Act (BSA) reports. Also, the
+instructions or requirements for any prior or current BSA reports, including paper versions of
+the FBAR, do not apply to FBARs filed electronically under these filing requirements and
+instructions.
+
+General Instructions
+
+Purpose. FinCEN Form 114, Report of Foreign Bank and Financial Accounts, is used to report a
+financial interest in or signature authority over a foreign financial account. The FBAR must be
+received by the Department of the Treasury on or before April 15th of the year immediately
+following the calendar year being reported. FinCEN will grant filers failing to meet the FBAR
+annual due date of April 15th an automatic extension to October 15th each year. Accordingly,
+specific requests for this extension are not required.
+Who Must File an FBAR. A United States person that has a financial interest in or signature
+authority over foreign financial accounts must file an FBAR if the aggregate value of the foreign
+financial accounts exceeds $10,000 at any time during the calendar year. See General
+Definitions, to determine who is a United States person.
+
+General Definitions:
+
+Financial Account. A financial account includes, but is not limited to, a securities, brokerage,
+savings, demand, checking, deposit, time deposit, or other account maintained with a financial
+institution (or other person performing the services of a financial institution). A financial
+account also includes a commodity futures or options account, an insurance policy with a cash
+value (such as a whole life insurance policy), an annuity policy with a cash value, and shares in
+a mutual fund or similar pooled fund (i.e., a fund that is available to the general public with a
+regular net asset value determination and regular redemptions).
+Joint Account. A financial account type listed above owned jointly by two or more persons.
+Foreign Financial Account. A foreign financial account is a financial account located outside of
+the United States. For example, an account maintained with a branch of a United States bank
+that is physically located outside of the United States is a foreign financial account. An account
+maintained with a branch of a foreign bank that is physically located in the United States is not
+a foreign financial account.
+
+
+
+
+                                                 4
+
+
+===== fincen114 (Release Date January 2017 (v1.4), the version FinCEN links as the FBAR line item filing instructions (no later printed edition on the FinCEN FBAR page)) page 5 of 22, as laid out =====
+Financial Interest. A United States person has a financial interest in a foreign financial account
+for which:
+   1. the United States person is the owner of record or holder of legal title, regardless of
+      whether the account is maintained for the benefit of the United States person or for the
+      benefit of another person; or
+   2. the owner of record or holder of legal title is one of the following:
+          a. An agent, nominee, attorney, or a person acting in some other capacity on behalf
+              of the United States person with respect to the account;
+          b. A corporation in which the United States person owns directly or indirectly: (i)
+              more than 50 percent of the total value of shares of stock or (ii) more than 50
+              percent of the voting power of all shares of stock;
+          c. A partnership in which the United States person owns directly or indirectly: (i)
+              an interest in more than 50 percent of the partnership's profits (e.g., distributive
+              share of partnership income taking into account any special allocation
+              agreement) or (ii) an interest in more than 50 percent of the partnership capital;
+          d. A trust of which the United States person: (i) is the trust grantor and (ii) has an
+              ownership interest in the trust for United States federal tax purposes. See 26
+              U.S.C. sections 671-679 to determine if a grantor has an ownership interest in a
+              trust;
+           e. A trust in which the United States person has a greater than 50 percent present
+              beneficial interest in the assets or income of the trust for the calendar year; or
+          f. Any other entity in which the United States person owns directly or indirectly
+              more than 50 percent of the voting power, total value of equity interest or assets,
+              or interest in profits.
+Person. A person means an individual (including a minor child) and legal entities including,
+but not limited to, a limited liability company, corporation, partnership, trust, and estate.
+Signature Authority. Signature authority is the authority of an individual (alone or in
+conjunction with another individual) to control the disposition of assets held in a foreign
+financial account by direct communication (whether in writing or otherwise) to the bank or
+other financial institution that maintains the financial account. See Exceptions, Signature
+Authority.
+United States. For FBAR purposes, the United States includes the States, the District of
+Columbia, all United States territories and possessions (e.g., American Samoa, the
+Commonwealth of the Northern Mariana Islands, the Commonwealth of Puerto Rico, Guam,
+and the United States Virgin Islands), and the Indian lands as defined in the Indian Gaming
+Regulatory Act. References to the laws of the United States include the laws of the United States
+federal government and the laws of all places listed in this definition.
+United States Person. United States person means United States citizens (including minor
+children); United States residents; entities, including but not limited to, corporations,
+partnerships, or limited liability
+
+
+                                                 5
+
+
+===== i8938 (November 2021 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 7 of 16, in reading order =====
+married individual living abroad and filing a separate return of more than $200,000 on the last day of the tax year.
+Specified Foreign Financial Assets
+Types of Specified Foreign Financial Assets
+Specified foreign financial assets include the following assets.
+1. Financial accounts maintained by a foreign financial institution.
+2. The following foreign financial assets if they are held for investment and not held in an account maintained by a financial institution.
+a. Stock or securities issued by someone that is not a U.S. person (including stock or securities issued by a person organized under the laws of a U.S. possession).
+b. Any interest in a foreign entity.
+c. Any financial instrument or contract that has an issuer or counterparty that is not a U.S. person (including a financial contract issued by, or with a counterparty that is, a person organized under the laws of a U.S. possession).
+For foreign financial assets excepted from reporting, see Assets Not Required To Be Reported, later.
+Financial Account
+A financial account is any depository or custodial account (under Regulations section 1.1471-5(b)(1)(i) or (ii)) maintained by a foreign financial institution as well as any equity or debt interest in a foreign financial institution (other than interests that are regularly traded on an established securities market) or any cash value life insurance or annuity contract maintained by an insurance company or other foreign financial institution. A specified foreign financial asset includes a financial account maintained by a financial institution that is organized under the laws of a U.S. possession (American Samoa, Guam, the Commonwealth of
+the Northern Mariana Islands, Puerto Rico, or the U.S. Virgin Islands).
+Foreign financial institution. In most cases, a foreign financial institution is any financial institution that is not a U.S. entity and satisfies one or more of the following. • It accepts deposits in the ordinary course of a banking or similar business. • It holds financial assets for the account of others as a substantial part of its business. • It is engaged (or holds itself out as being engaged) primarily in the business of investing, reinvesting, or trading in securities, partnership interests, commodities, or any interest (including a futures or forward contract or option) in such securities, partnership interests, or commodities.
+Other Specified Foreign Financial Assets
+Examples of other specified foreign financial assets include the following, if they are held for investment and not held in a financial account. • Stock issued by a foreign corporation. • A capital or profits interest in a foreign partnership. • A note, bond, debenture, or other form of indebtedness issued by a foreign person. • An interest in a foreign trust or foreign estate. • An interest rate swap, currency swap, basis swap, interest rate cap, interest rate floor, commodity swap, equity swap, equity index swap, credit default swap, or similar agreement with a foreign counterparty. • An option or other derivative instrument with respect to any of these examples or with respect to any currency or commodity that is entered into with a foreign counterparty or issuer.
+Assets held for investment. You hold an asset, including a partnership interest, for investment if you do not use it in, or hold it for use in, the conduct of any trade or business.
+Stock is not considered used or held for use in the conduct of a trade or business.
+If you are required to file Form 8938, in addition to reporting retirement and pension accounts and nonretirement savings accounts described in Regulations section 1.1471-5(b)(2)(i), you must report retirement and pension accounts, nonretirement savings accounts, and accounts satisfying conditions similar to those described in Regulations section 1.1471-5(b)(2)(i) that are otherwise excluded from the definition of a financial account by an applicable Model 1 IGA or Model 2 IGA. Thus, such accounts are subject to uniform reporting rules and must be reported without regard to whether the account is maintained in a jurisdiction with an IGA.
+!
+CAUTION
+Interests in Specified Foreign Financial Assets
+You have an interest in a specified foreign financial asset if any income, gains, losses, deductions, credits, gross proceeds, or distributions from holding or disposing of the asset are or would be required to be reported, included, or otherwise reflected on your income tax return.
+You have an interest in a specified foreign financial asset even if no income, gains, losses, deductions, credits, gross proceeds, or distributions from holding or disposing of the asset are included or reflected on your income tax return for this tax year.
+Interests in Property Transferred in Connection With the Performance of Services
+You are first considered to have an interest in property transferred in connection with the performance of services on the first date that the property is substantially vested (within the meaning of Regulations section 1.83-3(b)) or, if you have made a valid section 83(b) election with respect to the property, on the date of transfer of the property.
+Instructions for Form 8938 (Rev. 11-2021)
+-7-
+
+
+===== i8938 (November 2021 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 8 of 16, in reading order =====
+Interests in Assets Held by Disregarded Entities
+If you are the owner of a disregarded entity, you have an interest in any specified foreign financial assets owned by the disregarded entity.
+Interests in Jointly Owned Assets
+A joint owner of an asset has an interest in the entire asset. For special rules for interests in assets jointly owned by spouses, see Joint Interest Valuation, earlier, and Reporting the Value of Jointly Owned Assets, later.
+Interests in Assets Held in Financial Accounts
+If you have an interest in a financial account that holds specified foreign financial assets, you do not have to report the assets held in the account.
+Interests in Assets Generating Certain Unearned Income of Children
+If you file Form 8814, Parents' Election To Report Child's Interest and Dividends, with your income tax return to elect to include in your gross income certain unearned income of your child (the “kiddie tax” election), you have an interest in any specified foreign financial asset held by the child.
+Interests in Assets Held by Entities That Are Not Disregarded Entities
+In most cases, you do not own an interest in any specified foreign financial asset held by a partnership, corporation, trust, or estate solely as a result of your status as a partner, shareholder, or beneficiary.
+Interests in Assets Held by Grantor Trust
+If you are considered the owner under the grantor trust rules (sections 671 through 679) of any part of a trust, you have an interest in any specified foreign financial asset held by that part of the trust you are considered to own. For exceptions from reporting for owners of certain domestic
+investment or bankruptcy trusts, see Domestic Investment Trusts and Domestic Bankruptcy Trusts, later.
+Interests in Foreign Estates and Foreign Trusts
+An interest in a foreign trust or a foreign estate is not a specified foreign financial asset unless you know or have reason to know based on readily accessible information of the interest. If you receive a distribution from the foreign trust or foreign estate, you are considered to know of the interest.
+Interests in Foreign Pension Plans and Foreign Deferred Compensation Plans
+Report in Part VI your interest in the foreign pension plan or foreign deferred compensation plan. Do not separately report the assets held by the plan. See Valuing Interests in Foreign Estates, Foreign Pension Plans, and Foreign Deferred Compensation Plans, later.
+Reporting Period
+Unless an exception applies, the reporting period for Form 8938 is your tax year.
+Exception for Partial Tax Years of Specified Individuals
+If you are a specified individual for less than the entire tax year, the reporting period is the part of the year that you are a specified individual.
+Example 12. John is a calendar year taxpayer. The Form 8938 reporting period begins on January 1 and ends on December 31.
+Example 13. Agnes was a single calendar year taxpayer who died on March 6. The Form 8938 reporting period begins on January 1 and ends on March 6.
+Example 14. George, a calendar year taxpayer, is not a U.S. citizen or married. George arrived in the United States on February 1 and satisfied the substantial presence test for the tax year. The Form 8938 reporting period begins on George's U.S. residency
+starting date, February 1, and ends on December 31.
+Reporting Maximum Value
+You must report the maximum value during the tax year of each specified foreign financial asset reported on Form 8938. In most cases, the value of a specified foreign financial asset is its fair market value. An appraisal by a third party is not necessary to estimate the maximum fair market value during the year. See Valuing Financial Accounts and Valuing Other Specified Foreign Financial Assets, later.
+Assets With No Positive Value
+If the maximum value of a specified foreign financial asset is less than zero, use a value of zero as the maximum value of the asset.
+Foreign Currency Conversion
+If your specified foreign financial asset is denominated in a foreign currency during the tax year, the maximum value of the asset must be determined in the foreign currency and then converted to U.S. dollars.
+In most cases, you must use the U.S. Treasury Bureau of the Fiscal Service foreign currency exchange rate for purchasing U.S. dollars. You can find this rate on fiscal.treasury.gov/fsreports/rpt/ treasRptRateExch/ treasRptRateExch_home.htm. If no U.S. Treasury Bureau of the Fiscal Service exchange rate is available, you must use another publicly available foreign currency exchange rate for purchasing U.S. dollars and disclose the rate on Form 8938.
+Currency Determination Date
+Use the currency exchange rate on the last day of the tax year to figure the maximum value of a specified foreign financial asset or the value of a specified foreign financial asset for the purpose of determining the total value of your specified foreign financial assets to see whether you have met the reporting threshold. Use this rate even if you sold or otherwise disposed of the specified foreign
+Instructions for Form 8938 (Rev. 11-2021)
+-8-
+
+
+===== cfr-26-301-7701-7 (26 CFR Ch. I (4-1-25 Edition), section 301.7701-7 (GovInfo, GPO)) page 1 of 9, in reading order =====
+§ 301.7701–6
+liability company) in the United States, or under the law of the United States or of any State. Accordingly, a business entity that is created or organized both in the United States and in a foreign jurisdiction is a domestic entity. A business entity (including an entity that is disregarded as separate from its owner under § 301.7701–2(c)) is foreign if it is not domestic. The determination of whether an entity is domestic or foreign is made independently from the determination of its corporate or non-corporate classification. See §§ 301.7701–2 and 301.7701–3 for the rules governing the classification of entities. (b) Examples. The following examples illustrate the rules of this section:
+Example 1. (i) Facts. Y is an entity that is created or organized under the laws of Country A as a public limited company. It is also an entity that is organized as a limited liability company (LLC) under the laws of State B. Y is classified as a corporation for Federal tax purposes under the rules of §§ 301.7701–2, and 301.7701–3. (ii) Result. Y is a domestic corporation because it is an entity that is classified as a corporation and it is organized as an entity under the laws of State B. Example 2. (i) Facts. P is an entity with more than one owner organized under the laws of Country A as an unlimited company. It is also an entity that is organized as a general partnership under the laws of State B. P is classified as a partnership for Federal tax purposes under the rules of §§ 301.7701–2, and 301.7701–3. (ii) Result. P is a domestic partnership because it is an entity that is classified as a partnership and it is organized as an entity under the laws of State B.
+(c) Effective date—(1) General rule. Except as provided in paragraph (c)(2) of this section, the rules of this section apply as of August 12, 2004, to all business entities existing on or after that date. (2) Transition rule. For business entities created or organized under the laws of more than one jurisdiction as of August 12, 2004, the rules of this section apply as of May 1, 2006. These entities, however, may rely on the rules of this section as of August 12, 2004.
+lacevedo-velez on LAPC608KZ3PROD with CFR
+[T.D. 9246, 71 FR 4817, Jan. 30, 2006]
+26 CFR Ch. I (4–1–25 Edition)
+§ 301.7701–6 ciary.
+Definitions; person, fidu-
+(a) Person. The term person includes an individual, a corporation, a partnership, a trust or estate, a joint-stock company, an association, or a syndicate, group, pool, joint venture, or other unincorporated organization or group. The term also includes a guardian, committee, trustee, executor, administrator, trustee in bankruptcy, receiver, assignee for the benefit of creditors, conservator, or any person acting in a fiduciary capacity. (b) Fiduciary—(1) In general. Fiduciary is a term that applies to persons who occupy positions of peculiar confidence toward others, such as trustees, executors, and administrators. A fiduciary is a person who holds in trust an estate to which another has a beneficial interest, or receives and controls income of another, as in the case of receivers. A committee or guardian of the property of an incompetent person is a fiduciary. (2) Fiduciary distinguished from agent. There may be a fiduciary relationship between an agent and a principal, but the word agent does not denote a fiduciary. An agent having entire charge of property, with authority to effect and execute leases with tenants entirely on his own responsibility and without consulting his principal, merely turning over the net profits from the property periodically to his principal by virtue of authority conferred upon him by a power of attorney, is not a fiduciary within the meaning of the Internal Revenue Code. In cases when no legal trust has been created in the estate controlled by the agent and attorney, the liability to make a return rests with the principal. (c) Effective date. The rules of this section are effective as of January 1, 1997.
+[T.D. 8697, 61 FR 66593, Dec. 18, 1996]
+§ 301.7701–7 eign.
+Trusts—domestic and for-
+(a) In general. (1) A trust is a United States person if— (i) A court within the United States is able to exercise primary supervision over the administration of the trust (court test); and
+866
+VerDate Sep<11>2014
+11:07 Jun 25, 2025
+Jkt 265111
+PO 00000
+Frm 00876
+Fmt 8010
+Sfmt 8010
+Y:\SGML\265111.XXX
+265111
+
+
+===== cfr-26-301-7701-7 (26 CFR Ch. I (4-1-25 Edition), section 301.7701-7 (GovInfo, GPO)) page 2 of 9, in reading order =====
+Internal Revenue Service, Treasury
+(ii) One or more United States persons have the authority to control all substantial decisions of the trust (control test). (2) A trust is a United States person for purposes of the Internal Revenue Code (Code) on any day that the trust meets both the court test and the control test. For purposes of the regulations in this chapter, the term domestic trust means a trust that is a United States person. The term foreign trust means any trust other than a domestic trust. (3) Except as otherwise provided in part I, subchapter J, chapter 1 of the Code, the taxable income of a foreign trust is computed in the same manner as the taxable income of a nonresident alien individual who is not present in the United States at any time. Section 641(b). Section 7701(b) is not applicable to trusts because it only applies to individuals. In addition, a foreign trust is not considered to be present in the United States at any time for purposes of section 871(a)(2), which deals with capital gains of nonresident aliens present in the United States for 183 days or more. (b) Applicable law. The terms of the trust instrument and applicable law must be applied to determine whether the court test and the control test are met. (c) The court test—(1) Safe harbor. A trust satisfies the court test if— (i) The trust instrument does not direct that the trust be administered outside of the United States; (ii) The trust in fact is administered exclusively in the United States; and (iii) The trust is not subject to an automatic migration provision described in paragraph (c)(4)(ii) of this section. (2) Example. The following example illustrates the rule of paragraph (c)(1) of this section:
+Example. A creates a trust for the equal benefit of A’s two children, B and C. The trust instrument provides that DC, a State Y corporation, is the trustee of the trust. State Y is a state within the United States. DC administers the trust exclusively in State Y and the trust instrument is silent as to where the trust is to be administered. The trust is not subject to an automatic migration provision described in paragraph (c)(4)(ii) of this section. The trust satisfies
+lacevedo-velez on LAPC608KZ3PROD with CFR
+§ 301.7701–7
+the safe harbor of paragraph (c)(1) of this section and the court test.
+(3) Definitions. The following definitions apply for purposes of this section: (i) Court. The term court includes any federal, state, or local court. (ii) The United States. The term the United States is used in this section in a geographical sense. Thus, for purposes of the court test, the United States includes only the States and the District of Columbia. See section 7701(a)(9). Accordingly, a court within a territory or possession of the United States or within a foreign country is not a court within the United States. (iii) Is able to exercise. The term is able to exercise means that a court has or would have the authority under applicable law to render orders or judgments resolving issues concerning administration of the trust. (iv) Primary supervision. The term primary supervision means that a court has or would have the authority to determine substantially all issues regarding the administration of the entire trust. A court may have primary supervision under this paragraph (c)(3)(iv) notwithstanding the fact that another court has jurisdiction over a trustee, a beneficiary, or trust property. (v) Administration. The term administration of the trust means the carrying out of the duties imposed by the terms of the trust instrument and applicable law, including maintaining the books and records of the trust, filing tax returns, managing and investing the assets of the trust, defending the trust from suits by creditors, and determining the amount and timing of distributions. (4) Situations that cause a trust to satisfy or fail to satisfy the court test. (i) Except as provided in paragraph (c)(4)(ii) of this section, paragraphs (c)(4)(i) (A) through (D) of this section set forth some specific situations in which a trust satisfies the court test. The four situations described are not intended to be an exclusive list. (A) Uniform Probate Code. A trust meets the court test if the trust is registered by an authorized fiduciary or fiduciaries of the trust in a court within the United States pursuant to a state
+867
+VerDate Sep<11>2014
+11:07 Jun 25, 2025
+Jkt 265111
+PO 00000
+Frm 00877
+Fmt 8010
+Sfmt 8010
+Y:\SGML\265111.XXX
+265111
+
+
+===== cfr-26-301-7701-7 (26 CFR Ch. I (4-1-25 Edition), section 301.7701-7 (GovInfo, GPO)) page 4 of 9, in reading order =====
+Internal Revenue Service, Treasury
+(A) Whether and when to distribute income or corpus; (B) The amount of any distributions; (C) The selection of a beneficiary; (D) Whether a receipt is allocable to income or principal; (E) Whether to terminate the trust; (F) Whether to compromise, arbitrate, or abandon claims of the trust; (G) Whether to sue on behalf of the trust or to defend suits against the trust; (H) Whether to remove, add, or replace a trustee; (I) Whether to appoint a successor trustee to succeed a trustee who has died, resigned, or otherwise ceased to act as a trustee, even if the power to make such a decision is not accompanied by an unrestricted power to remove a trustee, unless the power to make such a decision is limited such that it cannot be exercised in a manner that would change the trust’s residency from foreign to domestic, or vice versa; and (J) Investment decisions; however, if a United States person under section 7701(a)(30) hires an investment advisor for the trust, investment decisions made by the investment advisor will be considered substantial decisions controlled by the United States person if the United States person can terminate the investment advisor’s power to make investment decisions at will. (iii) Control. The term control means having the power, by vote or otherwise, to make all of the substantial decisions of the trust, with no other person having the power to veto any of the substantial decisions. To determine whether United States persons have control, it is necessary to consider all persons who have authority to make a substantial decision of the trust, not only the trust fiduciaries. (iv) Safe harbor for certain employee benefit trusts and investment trusts. Notwithstanding the provisions of this paragraph (d), the trusts listed in this paragraph (d)(1)(iv) are deemed to satisfy the control test set forth in paragraph (a)(1)(ii) of this section, provided that United States trustees control all of the substantial decisions made by the trustees of the trust— (A) A qualified trust described in section 401(a);
+lacevedo-velez on LAPC608KZ3PROD with CFR
+§ 301.7701–7
+(B) A trust described in section 457(g); (C) A trust that is an individual retirement account described in section 408(a); (D) A trust that is an individual retirement account described in section 408(k) or 408(p); (E) A trust that is a Roth IRA described in section 408A; (F) A trust that is an education individual retirement account described in section 530; (G) A trust that is a voluntary employees’ beneficiary association described in section 501(c)(9); (H) A group trust described in Rev. Rul. 81–100 (1981–1 C.B. 326) (See § 601.601(d)(2) of this chapter); (I) An investment trust classified as a trust under § 301.7701–4(c), provided that the following conditions are satisfied— (1) All trustees are United States persons and at least one of the trustees is a bank, as defined in section 581, or a United States Government-owned agency or United States Governmentsponsored enterprise; (2) All sponsors (persons who exchange investment assets for beneficial interests with a view to selling the beneficial interests) are United States persons; and (3) The beneficial interests are widely offered for sale primarily in the United States to United States persons; (J) Such additional categories of trusts as the Commissioner may designate in revenue procedures, notices, or other guidance published in the Internal Revenue Bulletin (see § 601.601(d)(2)(ii)(b)). (v) Examples. The following examples illustrate the rules of paragraph (d)(1) of this section:
+Example 1. Trust is a testamentary trust with three fiduciaries, A, B, and C. A and B are United States citizens, and C is a nonresident alien. No persons except the fiduciaries have authority to make any decisions of the trust. The trust instrument provides that no substantial decisions of the trust can be made unless there is unanimity among the fiduciaries. The control test is not satisfied because United States persons do not control all the substantial decisions of the trust. No substantial decisions can be made without C’s agreement.
+869
+VerDate Sep<11>2014
+11:07 Jun 25, 2025
+Jkt 265111
+PO 00000
+Frm 00879
+Fmt 8010
+Sfmt 8010
+Y:\SGML\265111.XXX
+265111
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 25 of 126, in reading order =====
+• A higher limit of $17,600 may apply to participants in certain SIMPLE plans. A higher limit may also apply to participants in section 457(b) deferred compensation plans for the 3 years before retirement age. Contact your plan administrator for more information. • If you were age 50 or older at the end of 2025, your employer may have allowed an additional deferral (catch-up contributions) of up to $7,500 (generally, $3,500 for section 401(k)(11) and SIMPLE plans). If you were age 60 to 63 at the end of 2025, your employer may have allowed a catch-up contribution of up to $11,250 ($5,250 for section 401(k)(11) and SIMPLE plans). This additional deferral amount isn’t subject to the overall limit on elective deferrals. • A catch-up contribution limit of $3,850 may apply to certain participants in certain SIMPLE plans. Contact your plan administrator for more information.
+You can’t deduct the amount deferred. It isn’t included as income in box 1 of your Form W-2.
+!
+CAUTION
+• Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer. But see Insurance Premiums for Retired Public Safety Officers in the instructions for lines 5a and 5b. Disability pensions received after you reach minimum retirement age and other payments shown on Form 1099-R (other than payments from an IRA) are reported on lines 5a and 5b. Payments from an IRA are reported on lines 4a and 4b. • Corrective distributions from a retirement plan shown on Form 1099-R of excess elective deferrals and excess contributions (plus earnings). But don’t include distributions from an IRA on line 1h. Instead, report distributions from an IRA on lines 4a and 4b.
+Line 1i
+Nontaxable Combat Pay Election
+If you elect to include your nontaxable combat pay in your earned income when figuring the EIC, enter the amount on line 1i. See the instructions for line 27a.
+Were You a Statutory Employee?
+If you were a statutory employee, the “Statutory employee” box in box 13 of your Form W-2 should be checked. Statutory employees include full-time life insurance salespeople and certain agent or commission drivers, certain traveling salespeople, and certain homeworkers. Statutory employees report the amount shown in box 1 of Form W-2 on a Schedule C along with any related business expenses.
+Missing or Incorrect Form W-2?
+Your employer is required to provide or send Form W-2 to you no later than February 2, 2026. If you don’t receive it by early February, use Tax Topic 154 to find out what to do. Even if you don’t get a Form W-2, you must still report your earnings. If you lose your Form W-2 or it is incorrect, ask your employer for a new one.
+Line 2a
+Tax-Exempt Interest
+If you received any tax-exempt interest (including any tax-exempt original issue discount (OID)), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a (that is, the excess of tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium.
+Also include on line 2a any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV.
+Don’t include interest earned on your IRA, health savings account, Archer or Medicare Advantage MSA, or Coverdell education savings account.
+Don’t include any amounts related to the forgiveness of PPP Loans on this line.
+!
+CAUTION
+Line 2b
+Taxable Interest
+Each payer should send you a Form 1099-INT or Form 1099-OID. Enter your total taxable interest income on line 2b. But you must fill in and attach Schedule B if the total is over $1,500 or any of the other conditions listed at the beginning of the Schedule B instructions applies to you.
+For more details about reporting taxable interest, including original issue discount or market discount on debt instruments and adjustments for amortizable bond premium or acquisition premium, see Pub. 550.
+Interest credited in 2025 on deposits that you couldn’t withdraw because of the bankruptcy or insolvency of the financial institution may not have to be included in your 2025 income. For details, see Pub. 550.
+If you get a 2025 Form
+1099-INT for U.S. savings bond
+TIP
+interest that includes amounts you reported before 2025, see Pub. 550.
+Line 3a
+Qualified Dividends
+Enter your total qualified dividends on line 3a. Qualified dividends are also included in the ordinary dividend total required to be shown on line 3b. Qualified dividends are eligible for a lower tax rate than other ordinary income. Generally, these dividends are shown in box 1b of Form(s) 1099-DIV. If you are including your child’s qualified dividends in the total on line 3a, check box 1 on line 3c. For more information, see the
+25
+Need more information or forms? Visit IRS.gov.
+

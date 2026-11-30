@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "(e)"
+    status: MATCH
+    reason: "For box A, D, G or J the instructions say to enter the basis shown on the 1099-B or 1099-DA in column (e), 'even though that basis is incorrect.' For boxes B, C, E, F, H, I, K and L they say to 'enter the correct basis in column (e)', adjusted as described under Adjustments to basis and the Schedule A (Form 8971) rules. The restatement makes the same choice using the covered (A/D/G/J) gate."
+  - key: "(g)"
+    status: MATCH
+    reason: "Code B on box A/D/G/J follows the Worksheet for Basis Adjustments: reported minus correct, positive when line 1 is larger and negative when line 2 is larger. B on other boxes gives -0-. Code W enters 'the amount of the nondeductible loss as a positive number', and with more than one code the instructions say to 'enter the net adjustment in column (g)', which is the sum used here. This assumes the 'other' code choice is refused or handled where the code input is judged, since this restatement adds no code E, D, O, N or L adjustment."
+```

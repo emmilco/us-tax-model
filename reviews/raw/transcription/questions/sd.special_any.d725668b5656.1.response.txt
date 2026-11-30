@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer sells a partnership interest held 3 years or less that was issued because a related person (for example, a family member) performed substantial services for an investment business, not the filer, so the filer answers No."
+    source_text: "i8949 p. 3, Section 1061 Reporting: \"held by a taxpayer, directly or indirectly, in connection with the performance of substantial services by the taxpayer or any other related person, in an applicable trade or business\""
+    why: "The question asks only about \"a share of a partnership you got for work.\" It leaves out interests held indirectly or held for services by a related person, which the label's \"applicable partnership interest\" includes and which sales.special must catch."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer sells shares of an ordinary mutual fund that holds some gold or silver among its assets and answers Yes, so the return is refused."
+    source_text: "Question: \"shares of a fund or trust that holds gold, silver or other metals\"; label: \"shares of an exchange-traded fund or trust that holds gold, silver, platinum or other metals\"; i1040sd p. 11, line 18 worksheet line 4 treats fund collectibles gain as reported \"on: • Form 1099-DIV, box 2d\""
+    why: "The question drops \"exchange-traded\" and covers any fund holding metals. A sale of regular mutual fund shares is not a collectibles sale under the text, and the label does not cover it."
+    bound: ""
+  - kind: "UNCLEAR"
+    situation: "A filer sells shares of a publicly traded REIT (a \"real estate investment trust\") and reads it as \"a trust that owns ... depreciated real estate,\" so the filer answers Yes."
+    source_text: "Question: \"your share of a partnership, an S corporation or a trust that owns collectibles or depreciated real estate\"; i1040sd p. 12, line 19: \"sale or exchange of an interest in a partnership that owned section 1250 property\"; REIT 1250 gain comes through \"Form 1099-DIV or Form 2439 from a real estate investment trust\""
+    why: "An ordinary filer could reasonably read REIT shares as a trust owning depreciated real estate, or as ordinary stock. The two readings give different answers, and the text does not treat a sale of REIT shares as a look-through sale."
+    bound: ""
+```

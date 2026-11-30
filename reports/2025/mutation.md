@@ -7,12 +7,12 @@ the fixture test compares).
 
 | Metric | Value |
 | --- | --- |
-| Mutants | 10536 |
-| Killed by the checker | 3952 |
-| Killed by fixtures | 6116 (77 only by class M cases) |
-| Surviving | 468 (450 provably equivalent on every input; 10 equivalent on answered inputs only) |
+| Mutants | 10569 |
+| Killed by the checker | 3971 |
+| Killed by fixtures | 6126 (78 only by class M cases) |
+| Surviving | 472 (454 provably equivalent on every input; 10 equivalent on answered inputs only) |
 | Surviving on unobserved lines (among the provably equivalent) | 0 |
-| Mutation score (raw) | 95.6% |
+| Mutation score (raw) | 95.5% |
 | Mutation score (mutants provably equivalent on every input excluded) | 99.8% |
 | Mutation score (also excluding those equivalent on answered inputs only) | 99.9% |
 
@@ -52,6 +52,7 @@ keep it (or a stage fixture with the same facts and source-predicted values) amo
 | boundary.f8960.f8960.allocation_over_5e | replace strict greater-than with inclusive | f8960.f8960.allocation_over_5e | classm.f8960.1.deepseek |
 | operand.f8962.f8962.show_applicable.applicable.all.1.eq.0 | replace an operand | f8962.f8962.show_applicable | classm.s2.5.deepseek |
 | boundary.household.household.dependents_any | replace strict greater-than with inclusive | household.household.dependents_any | classm.s2.1.deepseek |
+| operand.household.household.hoh_missed_test2.hoh_missed_cost.then0 | replace an operand | household.household.hoh_missed_test2 | classm.f2441.2 |
 | operand.household.household.cp_marriage_ended.cp_not_joint.then3 | replace an operand | household.household.cp_marriage_ended | classm.f2441.4.deepseek |
 | operand.household.household.cp_marriage_ended.cp_not_joint.then4 | replace an operand | household.household.cp_marriage_ended | classm.f8960.2.deepseek |
 | operand.ira.ira.roth_reduced.roth_start_joint.any.0.all.1.ge.1 | replace an operand | ira.ira.roth_reduced | classm.f1040.7.deepseek |
@@ -86,7 +87,7 @@ keep it (or a stage fixture with the same facts and source-predicted values) amo
 | operand.sales.sales.wash_bad.wash_loss.all.1.gt.0 | replace an operand | sales.sales.wash_bad | classm.g28.2.deepseek |
 | operand.sc.sc.line20a.rent_equipment | replace an operand | sc.sc.line20a | classm.clcw_next_year.1.deepseek |
 | operand.sc.sc.f7206_line7.zero.then1 | replace an operand | sc.sc.f7206_line7 | classm.sc.1 |
-| operand.sc.sc.qbi_has.zero.gt.1 | replace an operand | sc.sc.qbi_has | classm.sc.2 |
+| operand.sc.sc.qbi_has.zero.gt.1 | replace an operand | sc.sc.qbi_has | classm.sc.5 |
 | filter.sche.sche.line23c | remove collection filter | sche.sche.line23c | classm.sche.2.deepseek |
 | filter.sche.sche.rent_exp | remove collection filter | sche.sche.rent_exp | classm.sche.2.deepseek |
 | operand.sche.sche.line23e.rent_exp | replace an operand | sche.sche.line23e | classm.sche.1.deepseek |
@@ -1030,18 +1031,19 @@ partial return can tell the mutant apart (spec 4.7.3). They are not counted as p
 - `operand.household.household.hoh_community_property.no.then1` (replace an operand, household.household.hoh_community_property): hoh_community_property is a choice on the filing status: hoh takes hoh_cp_married and every other status takes household.no (the parameter household.no, false); the mutant reads household.cp_any in place of household.no for mfj. hoh_community_property is read only by hoh_eligible, as its second refusal gate, and hoh_eligible only by hoh_fails, all[status hoh, hoh_eligible false], whose first conjunct is false wherever the status is mfj (an all-test stops at a false conjunct), so hoh_eligible is not read there and the mutated alternative changes no line that reads it. Where the status is unknown every alternative is a way (spec 4.7.3): the other alternatives that take household.no never refuse, so hoh_community_property is the status's unknown on both routes whatever household.cp_any is; where the status is hoh both routes take hoh_cp_married. The status is an input with no refusal gates. (Premises pinned: household.hoh_community_property, household.hoh_eligible, household.hoh_fails, household.hoh_cp_married, household.cp_any, household.no, f1040.status, param:household.no; the mutant reads household.cp_any.) (structural conditions re-checked this run.)
 - `operand.household.household.hoh_community_property.no.then2` (replace an operand, household.household.hoh_community_property): hoh_community_property is a choice on the filing status: hoh takes hoh_cp_married and every other status takes household.no (the parameter household.no, false); the mutant reads household.cp_any in place of household.no for mfs. hoh_community_property is read only by hoh_eligible, as its second refusal gate, and hoh_eligible only by hoh_fails, all[status hoh, hoh_eligible false], whose first conjunct is false wherever the status is mfs (an all-test stops at a false conjunct), so hoh_eligible is not read there and the mutated alternative changes no line that reads it. Where the status is unknown every alternative is a way (spec 4.7.3): the other alternatives that take household.no never refuse, so hoh_community_property is the status's unknown on both routes whatever household.cp_any is; where the status is hoh both routes take hoh_cp_married. The status is an input with no refusal gates. (Premises pinned: household.hoh_community_property, household.hoh_eligible, household.hoh_fails, household.hoh_cp_married, household.cp_any, household.no, f1040.status, param:household.no; the mutant reads household.cp_any.) (structural conditions re-checked this run.)
 - `operand.household.household.hoh_community_property.no.then4` (replace an operand, household.household.hoh_community_property): hoh_community_property is a choice on the filing status: hoh takes hoh_cp_married and every other status takes household.no (the parameter household.no, false); the mutant reads household.cp_any in place of household.no for qss. hoh_community_property is read only by hoh_eligible, as its second refusal gate, and hoh_eligible only by hoh_fails, all[status hoh, hoh_eligible false], whose first conjunct is false wherever the status is qss (an all-test stops at a false conjunct), so hoh_eligible is not read there and the mutated alternative changes no line that reads it. Where the status is unknown every alternative is a way (spec 4.7.3): the other alternatives that take household.no never refuse, so hoh_community_property is the status's unknown on both routes whatever household.cp_any is; where the status is hoh both routes take hoh_cp_married. The status is an input with no refusal gates. (Premises pinned: household.hoh_community_property, household.hoh_eligible, household.hoh_fails, household.hoh_cp_married, household.cp_any, household.no, f1040.status, param:household.no; the mutant reads household.cp_any.) (structural conditions re-checked this run.)
-- `operand.household.household.hoh_missed_test2.no.then1` (replace an operand, household.household.hoh_missed_test2): hoh_missed_test2 is a choice on household.dependents_any: true takes hoh_missed_cost, false takes household.no (the parameter household.no, false); the mutant reads hoh_missed_person in place of household.no. dependents_any is dependents_listed more than 0, and dependents_listed sums dependent.one (the parameter dependent.one, 1) over the dependent roster with no filter, so dependents_any is a known false only where the roster is known to be empty. There test2_lived_persons and test2_absence_persons, sums of dependent.one over the same empty roster, are both 0, and hoh_missed_person (test2_lived_persons more than test2_absence_persons) is false, household.no's value. dependents_listed reads only the roster and a parameter and has no refusal gate, so dependents_any is never a refusal. Where it is unknown (the roster not given) both alternatives are ways (spec 4.7.3), and a choose is a refusal only when every way is: household.no never refuses, and hoh_missed_person, two sums over a roster not given, is an unknown and no refusal, so on both routes hoh_missed_test2 is dependents_any's unknown, unchanged. So hoh_missed_test2 has the same value on both routes wherever it is evaluated, and its readers, the gate hoh_missed and hoh_missed_mfs_test2 (a choice on it), receive that value on both. (Premises pinned: household.hoh_missed_test2, household.hoh_missed, household.hoh_missed_mfs_test2, household.dependents_any, household.dependents_listed, dependent.one, param:dependent.one, household.hoh_missed_cost, household.hoh_missed_person, household.test2_lived_persons, household.test2_absence_persons, household.no, param:household.no; the mutant reads household.hoh_missed_person.) (structural conditions re-checked this run.)
-- `operand.household.household.hoh_missed_mfs.no.then1` (replace an operand, household.household.hoh_missed_mfs): hoh_missed_mfs is a choice on household.mfs (the filing status equal to mfs; the status is an input with no refusal gates, so mfs is never a refusal): true takes hoh_missed_mfs_listed, false takes household.no (the parameter household.no, false); the mutant reads household.hoh_missed in place of household.no. hoh_missed_mfs is read only by household.hoh_fails, as the second of its two refusal gates; the first is hoh_missed. A line's gates are evaluated at entry in order, and a gate that is true, a refusal or unknown ends them (spec 4.7.1), so hoh_missed_mfs is evaluated only where hoh_missed is a known false, memoized in the same frame (spec 4.7.6): with mfs false the mutant's alternative is false, the value of household.no. A refused guard ends the choose with its refusal on both routes. Where mfs is unknown both alternatives are ways (spec 4.7.3); neither household.no nor hoh_missed (a known false) refuses, so hoh_missed_mfs is that unknown on both routes. The interview's reach pass also evaluates the gates after an unanswered first gate, but only a later gate that is true or a refusal changes what it does; there hoh_missed is unknown, so the base's false and the mutant's alternative (hoh_missed's unknown, or with mfs unknown hoh_missed_mfs's unknown on both routes) are neither, and no new input is read (hoh_missed is memoized). (Premises pinned: household.hoh_missed_mfs, household.hoh_fails, household.hoh_missed, household.mfs, f1040.status, household.no, param:household.no; the mutant reads household.hoh_missed.) (structural conditions re-checked this run.)
-- `operand.household.household.qss_no_child_notice.qss_no_child.then0` (replace an operand, household.household.qss_no_child_notice): Unreachable alternative: household.qss_no_child_notice is a helper that every printed line reads only through choices whose guards make household.ask_spouse_cp_domicile true, and household.ask_spouse_cp_domicile true makes the guard of alternative 0 ({
+- `operand.household.household.hoh_missed_test2.no.then1` (replace an operand, household.household.hoh_missed_test2): hoh_missed_test2 is a choice on household.dependents_any: true takes hoh_missed_cost, false takes household.no (the parameter household.no, false); the mutant reads hoh_missed_person in place of household.no. dependents_any is dependents_listed more than 0, and dependents_listed sums dependent.one (the parameter dependent.one, 1) over the dependent roster with no filter, so dependents_any is a known false only where the roster is known to be empty. There test2_lived_persons and test2_absence_persons, sums of dependent.one over the same empty roster, are both 0, and hoh_missed_person (test2_lived_persons more than test2_absence_persons) is false, household.no's value. dependents_listed reads only the roster and a parameter and has no refusal gate, so dependents_any is never a refusal. Where it is unknown (the roster not given) both alternatives are ways (spec 4.7.3), and a choose is a refusal only when every way is: household.no never refuses, and hoh_missed_person, two sums over a roster not given, is an unknown and no refusal, so on both routes hoh_missed_test2 is dependents_any's unknown, unchanged. So hoh_missed_test2 has the same value on both routes wherever it is evaluated, and its one reader, hoh_missed_mfs_test2 (a choice on it), receives that value on both. (Premises pinned: household.hoh_missed_test2, household.hoh_missed_mfs_test2, household.dependents_any, household.dependents_listed, dependent.one, param:dependent.one, household.hoh_missed_cost, household.hoh_missed_person, household.test2_lived_persons, household.test2_absence_persons, household.no, param:household.no; the mutant reads household.hoh_missed_person.) (structural conditions re-checked this run.)
+- `operand.household.household.hoh_missed_single_tests.no.then1` (replace an operand, household.household.hoh_missed_single_tests): Branch settled by its guard: where household.hoh_missed_single_tests takes alternative 1 (guard {
   "eq": [
-    "household.qss_claimed",
+    "household.dependents_any",
     {
-      "const": true
+      "const": false
     }
   ],
   "op": "test"
 }
-) false; where household.qss_no_child_notice's guards or its readers' are unknown, the choice is that unknown whatever the alternative's value (neither household.qss_no_child nor household.qss ever refuses; spec 4.7.3); so wherever a printed value depends on household.qss_no_child_notice that alternative is not taken, and replacing its value changes no printed value.
+), the lines that guard compares are complete and fix the choices that household.no and household.hoh_missed_test2 make, and both reduce to the same value (through settled choices, copies, with refusal gates only among the line's own, already false); where its guards are unknown the line is that unknown on both routes, since the values compared, or another alternative still possible, cannot refuse while the guard is unknown (spec 4.7.3); so the mutated line is unchanged at every input.
+- `operand.household.household.hoh_missed_test1_or_2.test1_met.then0` (replace an operand, household.household.hoh_missed_test1_or_2): hoh_missed_test1_or_2 is a choice on household.test1_met: true takes test1_met (true), false takes hoh_missed_cost; the mutant reads parent_home_paid_any in place of test1_met in the true alternative. hoh_missed_test1_or_2's one reader is hoh_missed_either, in its parent_home_paid_any-true alternative, so it is evaluated only where parent_home_paid_any is a known true, memoized in the same frame (spec 4.7.6): there the mutant's alternative is true, test1_met's value where its guard takes it. (test1_met counts listed persons whose dependent.hoh_test1 holds, which requires relationship parent and parent_home_paid true, the facts parent_home_paid_persons counts, so test1_met true implies parent_home_paid_any true on every input as well.) Where test1_met is a refusal the choose is that refusal on both routes. Where it is unknown both alternatives are ways (spec 4.7.3); the base's way test1_met is that unknown and the mutant's way is the known true, neither a refusal, so the choose is test1_met's unknown on both routes. parent_home_paid_any is a helper over inputs already read by the guard of hoh_missed_either, so no new input is read. (Premises pinned: household.hoh_missed_test1_or_2, household.hoh_missed_either, household.parent_home_paid_any, household.parent_home_paid_persons, household.test1_met, household.test1_persons, dependent.hoh_test1, household.hoh_missed_cost, dependent.one, param:dependent.one; the mutant reads household.parent_home_paid_any.) (structural conditions re-checked this run.)
+- `operand.household.household.hoh_missed_mfs.no.then1` (replace an operand, household.household.hoh_missed_mfs): hoh_missed_mfs is a choice on household.mfs (the filing status equal to mfs; the status is an input with no refusal gates, so mfs is never a refusal): true takes hoh_missed_mfs_listed, false takes household.no (the parameter household.no, false); the mutant reads household.hoh_missed in place of household.no. hoh_missed_mfs is read only by household.hoh_fails, as the second of its two refusal gates; the first is hoh_missed. A line's gates are evaluated at entry in order, and a gate that is true, a refusal or unknown ends them (spec 4.7.1), so hoh_missed_mfs is evaluated only where hoh_missed is a known false, memoized in the same frame (spec 4.7.6): with mfs false the mutant's alternative is false, the value of household.no. A refused guard ends the choose with its refusal on both routes. Where mfs is unknown both alternatives are ways (spec 4.7.3); neither household.no nor hoh_missed (a known false) refuses, so hoh_missed_mfs is that unknown on both routes. The interview's reach pass also evaluates the gates after an unanswered first gate, but only a later gate that is true or a refusal changes what it does; there hoh_missed is unknown, so the base's false and the mutant's alternative (hoh_missed's unknown, or with mfs unknown hoh_missed_mfs's unknown on both routes) are neither, and no new input is read (hoh_missed is memoized). (Premises pinned: household.hoh_missed_mfs, household.hoh_fails, household.hoh_missed, household.mfs, f1040.status, household.no, param:household.no; the mutant reads household.hoh_missed.) (structural conditions re-checked this run.)
 - `operand.household.household.qss_no_child_notice.no.then1` (replace an operand, household.household.qss_no_child_notice): Unreachable alternative: household.qss_no_child_notice is a helper that every printed line reads only through choices whose guards make household.qss_claimed true, and household.qss_claimed true makes the guard of alternative 1 ({
   "eq": [
     "household.qss_claimed",
@@ -1052,6 +1054,16 @@ partial return can tell the mutant apart (spec 4.7.3). They are not counted as p
   "op": "test"
 }
 ) false; where household.qss_no_child_notice's guards or its readers' are unknown, the choice is that unknown whatever the alternative's value (neither household.no nor household.qss ever refuses; spec 4.7.3); so wherever a printed value depends on household.qss_no_child_notice that alternative is not taken, and replacing its value changes no printed value.
+- `operand.household.household.cp_not_joint.no.then1` (replace an operand, household.household.cp_not_joint): Branch settled by its guard: where household.cp_not_joint takes alternative 1 (guard {
+  "eq": [
+    "household.marriage_possible",
+    {
+      "const": false
+    }
+  ],
+  "op": "test"
+}
+), the lines that guard compares are complete and fix the choices that household.no and household.cp_married_if_ever_married make, and both reduce to the same value (through settled choices, copies, with refusal gates only among the line's own, already false); where its guards are unknown the line is that unknown on both routes, since neither household.no nor household.cp_married_if_ever_married ever refuses (spec 4.7.3); so the mutated line is unchanged at every input.
 - `operand.household.household.mfs_community_property.no.then0` (replace an operand, household.household.mfs_community_property): Branch equal under a case split: where household.mfs_community_property takes alternative 0 (guard {
   "eq": [
     "f1040.status",
@@ -1585,6 +1597,7 @@ partial return can tell the mutant apart (spec 4.7.3). They are not counted as p
 ), the lines that guard compares are complete and fix the choices that person.no and person.ira_roth_over make, and both reduce to the same value (through settled choices, copies, with refusal gates only among the line's own, already false); where its guards are unknown the line is that unknown on both routes, since the values compared, or another alternative still possible, cannot refuse while the guard is unknown (spec 4.7.3); so the mutated line is unchanged at every input.
 - `operand.person.person.ira_dist_gate.no.then1` (replace an operand, person.person.ira_dist_gate): ira_dist_gate is a choice on ira_has (ira_contrib more than $0): true takes ira_dist_if_files, false takes person.no (the parameter household.no, false); the mutant reads ira_basis_gate, all[ira_files_8606, ira_basis_adjusted], in place of person.no. ira_contrib reads inputs with no refusal gates (ira_trad, and sav_trad through the gate sav_trad_if_ira_owner, a choice on the input ira_owner whose other alternative is person.no), so ira_has is never a refusal. With ira_has a known false (memoized, spec 4.7.6), ira_nondeductible, a choice on ira_has whose false alternative is person.zero, is $0, ira_files_8606 (ira_nondeductible more than $0) is false, and ira_basis_gate, an all-test whose first conjunct is ira_files_8606 true, is false, the value of person.no. Where ira_has is unknown both alternatives are ways (spec 4.7.3): ira_nondeductible is then unknown (its person.zero way never refuses), ira_files_8606 is unknown, and ira_basis_gate is false or unknown (ira_basis_adjusted is an input with no refusal gates), never a refusal, so ira_dist_gate is that unknown on both routes. (Premises pinned: person.ira_dist_gate, person.ira_has, person.ira_contrib, person.ira_dist_if_files, person.ira_basis_gate, person.ira_files_8606, person.ira_nondeductible, person.ira_basis_adjusted, person.zero, person.no, param:household.no, person.sav_trad_if_ira_owner, person.ira_owner, person.sav_trad, person.ira_trad; the mutant reads person.ira_basis_gate.) (structural conditions re-checked this run.)
 - `operand.person.person.ira_se.zero.then1` (replace an operand, person.person.ira_se): person.ira_se's has_sc-false alternative is person.zero; the mutant reads person.ira_se_take, the sum of se_line13 and s16. With has_sc known false both take person.zero, so the sum is $0. Where has_sc is unknown: has_sc is sc_count more than 0, sc_count a sum of sc.one (a parameter) over the person's Schedule C entries with no filter, so it is complete wherever that roster is confirmed and unknown, without a lower bound, only where it is not; person.se_rrta sums sc.one over the same roster (where sc.rrta), so it is unknown there too; se_line13's gate se_rrta is unknown, so se_line13 is unknown at line entry, and s16 is a choice on has_sc with a person.zero alternative, so it is unknown (spec 4.7.3); ira_se_take is then unknown, never a refusal, and ira_se is has_sc's unknown on both routes. (Premises pinned: person.ira_se, person.ira_se_take, person.se_line13, person.s16, person.has_sc, person.sc_count, person.se_rrta, person.sc_rrta_count, person.zero, sc.one, param:sc.one; the mutant reads person.ira_se_take.) (structural conditions re-checked this run.)
+- `operand.person.person.edu_student_edu.edu_no.then1` (replace an operand, person.person.edu_student_edu): edu_student_edu is a choice on person.edu_paid_for: true takes edu_student_tin, false takes person.edu_no (the parameter edu.no, false); the mutant reads edu_if_shared in place of edu_no. edu_paid_for is a choice on edu_only_student: true takes f8863.paid, false takes edu_if_shared; edu_if_shared is a choice on the same edu_only_student: false takes the input person.edu, true takes edu_no. So where edu_paid_for is a known false, edu_only_student is known: if true, edu_if_shared is edu_no, false; if false, edu_paid_for is edu_if_shared, memoized (spec 4.7.6), so edu_if_shared is that known false. Either way the mutant's alternative is false, edu_no's value, on every input. Where edu_paid_for is a refusal the choose is that refusal on both routes. Where it is unknown both alternatives are ways (spec 4.7.3); neither edu_no nor edu_if_shared (a choice between an input without refusal gates and edu_no) refuses, so the choose is edu_paid_for's unknown on both routes. edu_if_shared is read in the mutant only where edu_paid_for already read it or where edu_only_student is true (no input read), so no new input is asked. (Premises pinned: person.edu_student_edu, person.edu_student, person.edu_paid_for, person.edu_only_student, person.edu_if_shared, person.edu, person.edu_no, param:edu.no, person.edu_student_tin, f8863.paid; the mutant reads person.edu_if_shared.) (structural conditions re-checked this run.)
 - `operand.person.person.edu_adj.zero.then1` (replace an operand, person.person.edu_adj): edu_adj's edu_student-false alternative: edu_student is then known false (memoized). edu_adj's other reader, edu_has_adj (edu_adj more than $0), is read only by edu_over_if_adj, which only edu_over_refused reads, in its edu_student-true alternative; edu_over_refused is a choice on edu_student whose false alternative is edu_no, the year parameter edu.no (false), so it is false without reading edu_adj. Lines 27 to 30 read edu_adj only in the alternative guarded by edu_aoc true; edu_aoc is all[edu_aoc_rules true, f8863.ban_if_aoc false] and edu_aoc_rules is a choice on edu_student whose false alternative is edu_no, so edu_aoc is false (an all-test stops at a known false conjunct). Line 31 reads it only in the alternative guarded by edu_llc true, an all-test whose first conjunct is edu_student true, so edu_llc is false. Those alternatives (and their bindings) are not evaluated (spec 4.7.3, 4.7.4). Where edu_student is unknown, edu_adj's other alternative, edu_adj_sum (a sum of three inputs with no refusal gates, edu_a_this_year, edu_a_next_year and edu_refunds), never refuses, so edu_adj is that unknown on both routes (spec 4.7.3). edu_adj, edu_has_adj and edu_over_if_adj are helpers. (Premises pinned: person.edu_adj, person.edu_adj_sum, person.edu_student, person.edu_has_adj, person.edu_over_if_adj, person.edu_over_refused, person.edu_aoc, person.edu_aoc_rules, person.edu_no, person.edu_llc, person.edu_line27, person.edu_line28, person.edu_line29, person.edu_line30, person.edu_line31, person.zero, param:edu.no, person.edu_a_this_year, person.edu_a_next_year, person.edu_refunds; the mutant reads person.ira_se.) (structural conditions re-checked this run.)
 - `operand.person.person.edu_has_adj.edu_adj.gt.0` (replace an operand, person.person.edu_has_adj): Guarded figure: person.edu_adj is person.edu_adj_sum wherever person.edu_student holds, and every printed line reads person.edu_has_adj (a helper) only through choices whose guards make person.edu_student true, which, where a guard is unknown, are that unknown whatever person.edu_has_adj is (another alternative still possible never refuses, or neither operand ever refuses; spec 4.7.3), so the replacement changes no printed value; where person.edu_student does not hold only person.edu_has_adj's own, unprinted value can differ.
 - `operand.person.person.edu_over_refused.edu_no.then1` (replace an operand, person.person.edu_over_refused): Branch equal under a case split: where person.edu_over_refused takes alternative 1 (guard {
@@ -2078,6 +2091,7 @@ partial return can tell the mutant apart (spec 4.7.3). They are not counted as p
 - `operand.sa.sa.deduction.standard.then1` (replace an operand, sa.sa.deduction): sa.deduction's itemizes-false alternative: the mutant changes only deduction's own expression, so its refusal gates, mfs_joint_paid_if_itemizing and charity_over_if_itemizing, evaluated before its alternatives, are the same on both routes. An any-test is known false only when every disjunct was evaluated and false with no unknown remembered (spec 4.7.2), so mfs_spouse_itemizes is known false and the comparison of total_itemized (line 17) with sa.standard read standard as a known value; a known standard passed its gates and took its mfs_spouse_itemizes-false alternative, whose value is standard_amount, the same memoized value. Where itemizes is unknown both alternatives are ways (spec 4.7.3): every disjunct was then evaluated with no true one and no refusal, so total_itemized, the itemized alternative and the comparison's operand, is not a refusal, and deduction is that unknown on both routes. (Premises pinned: sa.standard, sa.deduction, sa.itemizes, sa.standard_amount, sa.mfs_spouse_itemizes, sa.elect_itemize, sa.total_itemized; the mutant reads sa.standard_amount.) (structural conditions re-checked this run.)
 - `operand.sales.sales.bad_aggregate.no.then1` (replace an operand, sales.sales.bad_aggregate): bad_aggregate is a choice on the route gate line route_if_chosen (an Enum(sales_route)): aggregate takes aggregate_fails, detail takes sales.no (the parameter household.no, false); the mutant reads bad_code in place of sales.no. bad_aggregate is read only by sales.one, as its third refusal gate, after bad_code (the second); gates are evaluated in order and a gate that is not a known false ends the list (spec 4.7.1), so bad_aggregate is read only where bad_code is a memoized false in the sale's frame (spec 4.7.6), the value of sales.no. Where route_if_chosen is a refusal, the first guard refuses and bad_aggregate is that refusal on both routes. Where it is unknown both alternatives are ways (spec 4.7.3), and aggregate_fails's way is not the only one: sales.no and the memoized bad_code are not refusals, so bad_aggregate is the route's unknown on both routes. (Premises pinned: sales.bad_aggregate, sales.one, sales.bad_code, sales.route_if_chosen, sales.aggregate_fails, sales.digital, sales.special, sales.no, param:household.no, enum:sales_route; the mutant reads sales.bad_code.) (structural conditions re-checked this run.)
 - `boundary.sc.sc.ho_over` (replace strict greater-than with inclusive, sc.sc.ho_over): The home office test 'square feet more than the cap' made inclusive adds only square feet equal to the cap, where the rate times the square feet and the rate times the cap are the same amount. The test is read only by line 4. (structural conditions re-checked this run.)
+- `operand.sc.sc.profit_allowed.line31` (replace an operand, sc.sc.profit_allowed): Copy-chain identity: sc.line31 and sc.loss_allowed expand to the same value, including remaining refusal gates. Identical gates already checked by the containing line are redundant within its expression.
 - `operand.sc.sc.f7206_line9.zero.then1` (replace an operand, sc.sc.f7206_line9): sc.f7206_line9's f7206_has-false alternative is sc.zero; the mutant reads sc.f7206_line8, line 4 less line 7, floored at zero. f7206_has is line 4 (profit_pos, sc.result floored at zero) more than sc.zero. With it known false line 4 is $0 and line 7 takes sc.zero, so line 8 is $0. Where f7206_has is unknown, line 4 is unknown (a refused line 4 refuses the guard and both routes alike), and line 7, a choice on f7206_has with an sc.zero alternative, is unknown (spec 4.7.3); line 8 is then unknown, never a refusal, and line 9 is f7206_has's unknown on both routes. (Premises pinned: sc.f7206_line9, sc.f7206_line8, sc.f7206_line4, sc.f7206_line7, sc.f7206_has, sc.profit_pos, sc.zero; the mutant reads sc.f7206_line8.) (structural conditions re-checked this run.)
 - `operand.sc.sc.f7206_min.f7206_line13` (replace an operand, sc.sc.f7206_min): Copy-chain identity: sc.f7206_line13 and sc.f7206_line10 expand to the same value, including remaining refusal gates. Identical gates already checked by the containing line are redundant within its expression.
 - `operand.sc.sc.f7206_unused.f7206_line14` (replace an operand, sc.sc.f7206_unused): Guarded figure: sc.f7206_line14 is sc.f7206_min wherever sc.hi_uses holds, and every printed line reads sc.f7206_unused (a helper) only through choices whose guards make sc.hi_uses true, which, where a guard is unknown, are that unknown whatever sc.f7206_unused is (another alternative still possible never refuses, or neither operand ever refuses; spec 4.7.3), so the replacement changes no printed value; where sc.hi_uses does not hold only sc.f7206_unused's own, unprinted value can differ.
@@ -2394,154 +2408,156 @@ returns and the inputs of every fixture case, each as given and with answers wit
 every line on a value sheet that reads the mutated line must agree. A set reaches the mutant where the line it changes reads other
 operands or has another value than under the data, and exercises it where a value it can change differs.
 An argument over answered inputs only is held to the sets as given.
-Known-killed controls (one fixture-killed mutant per line): 90 of 101 rejected by the same check.
+Known-killed controls (one fixture-killed mutant per line): 92 of 103 rejected by the same check.
 
 | Argument | Held to | Sets | Reaching it | Exercising it | Result |
 | --- | --- | --- | --- | --- | --- |
-| operand.asset.asset.s179_bad_test2_test2.over_half.eq.0 | all sets | 661 | 661 | 661 | holds |
-| operand.dependent.dependent.qc_age_younger.younger.then0 | all sets | 3135 | 3043 | 2324 | holds |
-| operand.dependent.dependent.spouse_relative_joint.no.then0 | all sets | 3135 | 1370 | 643 | holds |
-| operand.dependent.dependent.spouse_relative_joint.no.then2 | all sets | 3135 | 1039 | 312 | holds |
-| operand.dependent.dependent.spouse_relative_joint.no.then3 | all sets | 3135 | 1603 | 876 | holds |
-| operand.dependent.dependent.spouse_relative_joint.no.then4 | all sets | 3135 | 917 | 190 | holds |
-| operand.dependent.dependent.qualifying_relative.no.then1 | all sets | 3135 | 208 | 0 | holds |
-| operand.dependent.dependent.qr_dependent.no.then1 | all sets | 3135 | 2881 | 0 | holds |
-| operand.dependent.dependent.odc_person.no.then1 | all sets | 3135 | 2420 | 218 | holds |
-| operand.dependent.dependent.eic_ssn_child.no.then1 | all sets | 3135 | 2605 | 0 | holds |
-| operand.dependent.dependent.dc_line2c.dc_incapable.all.1.eq.0 | answered returns | 485 | 95 | 86 | holds |
-| operand.dependent.dependent.edu_adj.zero.then1 | all sets | 3135 | 3098 | 2152 | holds |
-| operand.dependent.dependent.edu_over_refused.edu_no.then1 | all sets | 3135 | 3098 | 2152 | holds |
-| operand.dependent.dependent.odc_from_tin.no.then1 | all sets | 3135 | 1365 | 88 | holds |
-| operand.dependent.dependent.married_screen_qr.no | all sets | 3135 | 2448 | 2448 | holds |
-| operand.dependent.dependent.married_screen_eic.no | all sets | 3135 | 2448 | 2448 | holds |
-| operand.eic.eic.show_wsb6.self_employed.all.1.eq.0 | all sets | 12496 | 9465 | 9465 | holds |
-| operand.eic.eic.step5_income.earned_for_limit.lt.0 | answered returns | 2383 | 2383 | 2130 | holds |
-| operand.eic.eic.line1.earned_income.then0 | all sets | 12496 | 11027 | 9491 | holds |
-| operand.eic.eic.line1_in_table.line1.ge.0 | all sets | 12496 | 12496 | 12496 | holds |
-| operand.eic.eic.line1_table0.line1.key | all sets | 12496 | 12496 | 12496 | holds |
-| operand.eic.eic.line1_table1.line1.key | all sets | 12496 | 12496 | 12496 | holds |
-| operand.eic.eic.line1_table2.line1.key | all sets | 12496 | 12496 | 12496 | holds |
-| operand.eic.eic.line1_table3.line1.key | all sets | 12496 | 12496 | 12496 | holds |
-| operand.eic.eic.credit.line6.then0 | all sets | 12496 | 518 | 333 | holds |
-| operand.eic.eic.check_27c.has_qc.any.3.all.1.eq.0 | answered returns | 2383 | 504 | 504 | holds; on a partial return: generated return 156 (seed 20261115), answers withheld at rate 0.6: f1040.line27c is unknown with the data and { "cite": { "doc": "i1040gi", "locator": "p. 42, Step 5, worksheet line 4; p. 43, Combat pay, nontaxable", "revision": "2025; printed date 2026-02-25", "snapsho... with the mutant |
-| boundary.eic.eic.wsb_4b_positive | all sets | 12496 | 360 | 360 | holds |
-| operand.eic.eic.from_step1_income.no.then1 | all sets | 12496 | 10586 | 1636 | holds |
-| operand.f1116.f1116.line18_shown.line17.gt.0 | all sets | 12496 | 12496 | 0 | holds |
-| operand.f1116.f1116.line24.line23 | all sets | 12496 | 12496 | 0 | holds |
-| operand.f2441.f2441.line13_earned.line20.all.3.gt.1 | all sets | 12496 | 5032 | 5032 | holds |
-| operand.f5695.f5695.part1_any.no.then1 | all sets | 12496 | 3431 | 0 | holds |
-| operand.f5695.f5695.claiming_part1.no.then1 | all sets | 12496 | 12424 | 0 | holds |
-| operand.f7203.f7203.line14.line11 | all sets | 277 | 277 | 9 | holds |
-| operand.f8880.f8880.line3a_counted.zero.then1 | answered returns | 2383 | 308 | 16 | holds |
-| operand.f8880.f8880.line3b_counted.zero.then1 | all sets | 12496 | 3451 | 17 | holds |
-| operand.f8889.f8889.bad_months.counts_hold.then0 | all sets | 2645 | 1045 | 103 | holds |
-| operand.f8889.f8889.bad_months.counts_hold.then1 | all sets | 2645 | 977 | 40 | holds |
-| operand.f8889.f8889.age55_unmarried.age55.all.0.eq.0 | all sets | 2645 | 2645 | 2645 | holds |
-| operand.f8889.f8889.family_dec_year.zero.then2 | all sets | 2645 | 2262 | 1023 | holds |
-| operand.f8889.f8889.self_dec_year.zero.then2 | all sets | 2645 | 2262 | 1023 | holds |
-| operand.f8889.f8889.testing_failed_figured.no.then1 | all sets | 2645 | 2631 | 0 | holds |
-| operand.f8889.f8889.subject.line16.then0 | all sets | 2645 | 2623 | 1518 | holds |
-| operand.f8959.f8959.total_tax.rrta_tax | all sets | 12496 | 12270 | 0 | holds |
-| operand.f8962.f8962.marriage.no.then1 | all sets | 12496 | 9258 | 6138 | holds |
-| operand.f8962.f8962.marriage.no.then2 | all sets | 12496 | 3860 | 740 | holds |
-| operand.f8962.f8962.marriage.no.then3 | all sets | 12496 | 4064 | 944 | holds |
-| operand.f8962.f8962.marriage.no.then4 | all sets | 12496 | 3466 | 346 | holds |
-| operand.f8962.f8962.filing.applicable.all.1.any.0.eq.0 | all sets | 12496 | 1487 | 1487 | holds |
-| operand.f8962.f8962.alien_branch.no.then1 | all sets | 12496 | 11794 | 11028 | holds |
-| operand.household.household.hoh_community_property.no.then1 | all sets | 12496 | 4328 | 1208 | holds |
-| operand.household.household.hoh_community_property.no.then2 | all sets | 12496 | 3860 | 740 | holds |
-| operand.household.household.hoh_community_property.no.then4 | all sets | 12496 | 3466 | 346 | holds |
-| operand.household.household.hoh_missed_test2.no.then1 | all sets | 12496 | 9361 | 8577 | holds |
-| operand.household.household.hoh_missed_mfs.no.then1 | all sets | 12496 | 11756 | 8636 | holds |
-| operand.ira.ira.mfs_cov_matters_trad.cov_you.all.1.eq.0 | answered returns | 2383 | 135 | 135 | holds |
-| operand.k1p.k1p.active.decisions_if_asked.all.0.eq.0 | all sets | 349 | 349 | 0 | holds |
-| operand.k1p.k1p.b1_neg.zero | all sets | 349 | 349 | 349 | holds |
-| operand.k1p.k1p.b2_neg.zero | all sets | 349 | 349 | 349 | holds |
-| operand.k1p.k1p.b3_neg.zero | all sets | 349 | 349 | 349 | holds |
-| operand.k1s.k1s.ask_prior_active.tenth_if_active.all.1.eq.0 | all sets | 277 | 83 | 83 | holds |
-| operand.k1s.k1s.loss1.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.loss2.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.loss3.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.loss7.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.loss8.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.np_loss.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.p1_income.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.p1_loss.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.p2_loss.zero | all sets | 277 | 277 | 277 | holds |
-| operand.k1s.k1s.p3_loss.zero | all sets | 277 | 277 | 277 | holds |
-| boundary.person.person.has_educator_expenses | all sets | 11665 | 9087 | 9087 | holds |
-| operand.person.person.has_educator_expenses.educator_expenses_if_educator.gt.0 | all sets | 11665 | 11665 | 11665 | holds |
-| operand.person.person.educator_eligible_amount.zero.then1 | all sets | 11665 | 11592 | 9028 | holds |
-| operand.person.person.f4137_line6.zero.then1 | answered returns | 2383 | 2366 | 2366 | holds |
-| operand.person.person.se_line6.zero.then1 | all sets | 11665 | 9711 | 9642 | holds |
-| operand.person.person.eic_se.zero.then1 | all sets | 11665 | 10330 | 9711 | holds |
-| operand.person.person.dc_earned.eic_se | all sets | 11665 | 11631 | 10296 | holds |
-| operand.person.person.ira_dist_gate.no.then1 | all sets | 11665 | 11548 | 8810 | holds |
-| operand.person.person.ira_se.zero.then1 | all sets | 11665 | 10330 | 9711 | holds |
-| operand.person.person.edu_adj.zero.then1 | all sets | 11665 | 11530 | 8553 | holds |
-| operand.qdcg.qdcg.line8.line7 | all sets | 12496 | 10987 | 0 | holds |
-| boundary.rec.rec.w2a_line5_more | all sets | 12496 | 4678 | 4678 | holds |
-| operand.rec.rec.w2a_line5_more.w2a_line3.gt.0 | all sets | 12496 | 12496 | 4 | holds |
-| operand.rec.rec.w2a_line7_capped.zero.then1 | all sets | 12496 | 12490 | 4685 | holds |
-| operand.rec.rec.w2a_line8_capped.zero.then1 | all sets | 12496 | 12490 | 4685 | holds |
-| operand.rec.rec.to_line1.zero.then1 | answered returns | 2383 | 2358 | 2358 | holds |
-| operand.rental.rental.home_pers10_if_any.zero.then1 | all sets | 410 | 359 | 276 | holds |
+| operand.asset.asset.s179_bad_test2_test2.over_half.eq.0 | all sets | 667 | 667 | 667 | holds |
+| operand.dependent.dependent.qc_age_younger.younger.then0 | all sets | 3150 | 3071 | 2346 | holds |
+| operand.dependent.dependent.spouse_relative_joint.no.then0 | all sets | 3150 | 1420 | 674 | holds |
+| operand.dependent.dependent.spouse_relative_joint.no.then2 | all sets | 3150 | 1044 | 298 | holds |
+| operand.dependent.dependent.spouse_relative_joint.no.then3 | all sets | 3150 | 1602 | 856 | holds |
+| operand.dependent.dependent.spouse_relative_joint.no.then4 | all sets | 3150 | 943 | 197 | holds |
+| operand.dependent.dependent.qualifying_relative.no.then1 | all sets | 3150 | 215 | 0 | holds |
+| operand.dependent.dependent.qr_dependent.no.then1 | all sets | 3150 | 2891 | 0 | holds |
+| operand.dependent.dependent.odc_person.no.then1 | all sets | 3150 | 2428 | 220 | holds |
+| operand.dependent.dependent.eic_ssn_child.no.then1 | all sets | 3150 | 2631 | 0 | holds |
+| operand.dependent.dependent.dc_line2c.dc_incapable.all.1.eq.0 | answered returns | 477 | 95 | 86 | holds |
+| operand.dependent.dependent.edu_adj.zero.then1 | all sets | 3150 | 3111 | 2159 | holds |
+| operand.dependent.dependent.edu_over_refused.edu_no.then1 | all sets | 3150 | 3111 | 2159 | holds |
+| operand.dependent.dependent.odc_from_tin.no.then1 | all sets | 3150 | 1372 | 88 | holds |
+| operand.dependent.dependent.married_screen_qr.no | all sets | 3150 | 2459 | 2459 | holds |
+| operand.dependent.dependent.married_screen_eic.no | all sets | 3150 | 2459 | 2459 | holds |
+| operand.eic.eic.show_wsb6.self_employed.all.1.eq.0 | all sets | 12532 | 9497 | 9497 | holds |
+| operand.eic.eic.step5_income.earned_for_limit.lt.0 | answered returns | 2375 | 2375 | 2137 | holds |
+| operand.eic.eic.line1.earned_income.then0 | all sets | 12532 | 11036 | 9542 | holds |
+| operand.eic.eic.line1_in_table.line1.ge.0 | all sets | 12532 | 12532 | 12532 | holds |
+| operand.eic.eic.line1_table0.line1.key | all sets | 12532 | 12532 | 12532 | holds |
+| operand.eic.eic.line1_table1.line1.key | all sets | 12532 | 12532 | 12532 | holds |
+| operand.eic.eic.line1_table2.line1.key | all sets | 12532 | 12532 | 12532 | holds |
+| operand.eic.eic.line1_table3.line1.key | all sets | 12532 | 12532 | 12532 | holds |
+| operand.eic.eic.credit.line6.then0 | all sets | 12532 | 519 | 335 | holds |
+| operand.eic.eic.check_27c.has_qc.any.3.all.1.eq.0 | answered returns | 2375 | 504 | 504 | holds; on a partial return: generated return 156 (seed 20261115), answers withheld at rate 0.6: f1040.line27c is unknown with the data and { "cite": { "doc": "i1040gi", "locator": "p. 42, Step 5, worksheet line 4; p. 43, Combat pay, nontaxable", "revision": "2025; printed date 2026-02-25", "snapsho... with the mutant |
+| boundary.eic.eic.wsb_4b_positive | all sets | 12532 | 365 | 365 | holds |
+| operand.eic.eic.from_step1_income.no.then1 | all sets | 12532 | 10616 | 1634 | holds |
+| operand.f1116.f1116.line18_shown.line17.gt.0 | all sets | 12532 | 12532 | 0 | holds |
+| operand.f1116.f1116.line24.line23 | all sets | 12532 | 12532 | 0 | holds |
+| operand.f2441.f2441.line13_earned.line20.all.3.gt.1 | all sets | 12532 | 5078 | 5078 | holds |
+| operand.f5695.f5695.part1_any.no.then1 | all sets | 12532 | 3458 | 0 | holds |
+| operand.f5695.f5695.claiming_part1.no.then1 | all sets | 12532 | 12455 | 0 | holds |
+| operand.f7203.f7203.line14.line11 | all sets | 283 | 283 | 12 | holds |
+| operand.f8880.f8880.line3a_counted.zero.then1 | answered returns | 2375 | 307 | 16 | holds |
+| operand.f8880.f8880.line3b_counted.zero.then1 | all sets | 12532 | 3436 | 20 | holds |
+| operand.f8889.f8889.bad_months.counts_hold.then0 | all sets | 2656 | 1030 | 101 | holds |
+| operand.f8889.f8889.bad_months.counts_hold.then1 | all sets | 2656 | 962 | 40 | holds |
+| operand.f8889.f8889.age55_unmarried.age55.all.0.eq.0 | all sets | 2656 | 2656 | 2656 | holds |
+| operand.f8889.f8889.family_dec_year.zero.then2 | all sets | 2656 | 2278 | 1056 | holds |
+| operand.f8889.f8889.self_dec_year.zero.then2 | all sets | 2656 | 2278 | 1056 | holds |
+| operand.f8889.f8889.testing_failed_figured.no.then1 | all sets | 2656 | 2641 | 0 | holds |
+| operand.f8889.f8889.subject.line16.then0 | all sets | 2656 | 2630 | 1509 | holds |
+| operand.f8959.f8959.total_tax.rrta_tax | all sets | 12532 | 12312 | 0 | holds |
+| operand.f8962.f8962.marriage.no.then1 | all sets | 12532 | 9318 | 6169 | holds |
+| operand.f8962.f8962.marriage.no.then2 | all sets | 12532 | 3879 | 730 | holds |
+| operand.f8962.f8962.marriage.no.then3 | all sets | 12532 | 4077 | 928 | holds |
+| operand.f8962.f8962.marriage.no.then4 | all sets | 12532 | 3506 | 357 | holds |
+| operand.f8962.f8962.filing.applicable.all.1.any.0.eq.0 | all sets | 12532 | 1482 | 1482 | holds |
+| operand.f8962.f8962.alien_branch.no.then1 | all sets | 12532 | 11833 | 11072 | holds |
+| operand.household.household.hoh_community_property.no.then1 | all sets | 12532 | 4348 | 1199 | holds |
+| operand.household.household.hoh_community_property.no.then2 | all sets | 12532 | 3879 | 730 | holds |
+| operand.household.household.hoh_community_property.no.then4 | all sets | 12532 | 3506 | 357 | holds |
+| operand.household.household.hoh_missed_test2.no.then1 | all sets | 12532 | 9382 | 8592 | holds |
+| operand.household.household.hoh_missed_test1_or_2.test1_met.then0 | all sets | 12532 | 2306 | 28 | holds |
+| operand.household.household.hoh_missed_mfs.no.then1 | all sets | 12532 | 11802 | 8653 | holds |
+| operand.ira.ira.mfs_cov_matters_trad.cov_you.all.1.eq.0 | answered returns | 2375 | 134 | 134 | holds; on a partial return: fixture case stage16.ira.i2, answers withheld at rate 0.3: ira.mfs_spouse_covered_if_asked is unknown with the data and bool:false with the mutant |
+| operand.k1p.k1p.active.decisions_if_asked.all.0.eq.0 | all sets | 347 | 347 | 0 | holds |
+| operand.k1p.k1p.b1_neg.zero | all sets | 347 | 347 | 347 | holds |
+| operand.k1p.k1p.b2_neg.zero | all sets | 347 | 347 | 347 | holds |
+| operand.k1p.k1p.b3_neg.zero | all sets | 347 | 347 | 347 | holds |
+| operand.k1s.k1s.ask_prior_active.tenth_if_active.all.1.eq.0 | all sets | 283 | 76 | 76 | holds |
+| operand.k1s.k1s.loss1.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.loss2.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.loss3.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.loss7.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.loss8.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.np_loss.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.p1_income.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.p1_loss.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.p2_loss.zero | all sets | 283 | 283 | 283 | holds |
+| operand.k1s.k1s.p3_loss.zero | all sets | 283 | 283 | 283 | holds |
+| boundary.person.person.has_educator_expenses | all sets | 11734 | 9105 | 9105 | holds |
+| operand.person.person.has_educator_expenses.educator_expenses_if_educator.gt.0 | all sets | 11734 | 11734 | 11734 | holds |
+| operand.person.person.educator_eligible_amount.zero.then1 | all sets | 11734 | 11659 | 9047 | holds |
+| operand.person.person.f4137_line6.zero.then1 | answered returns | 2375 | 2358 | 2358 | holds |
+| operand.person.person.se_line6.zero.then1 | all sets | 11734 | 9755 | 9685 | holds |
+| operand.person.person.eic_se.zero.then1 | all sets | 11734 | 10374 | 9755 | holds |
+| operand.person.person.dc_earned.eic_se | all sets | 11734 | 11700 | 10340 | holds |
+| operand.person.person.ira_dist_gate.no.then1 | all sets | 11734 | 11614 | 8860 | holds |
+| operand.person.person.ira_se.zero.then1 | all sets | 11734 | 10374 | 9755 | holds |
+| operand.person.person.edu_student_edu.edu_no.then1 | all sets | 11734 | 11524 | 5308 | holds |
+| operand.person.person.edu_adj.zero.then1 | all sets | 11734 | 11595 | 8566 | holds |
+| operand.qdcg.qdcg.line8.line7 | all sets | 12532 | 11006 | 0 | holds |
+| boundary.rec.rec.w2a_line5_more | all sets | 12532 | 4741 | 4741 | holds |
+| operand.rec.rec.w2a_line5_more.w2a_line3.gt.0 | all sets | 12532 | 12532 | 3 | holds |
+| operand.rec.rec.w2a_line7_capped.zero.then1 | all sets | 12532 | 12527 | 4748 | holds |
+| operand.rec.rec.w2a_line8_capped.zero.then1 | all sets | 12532 | 12527 | 4748 | holds |
+| operand.rec.rec.to_line1.zero.then1 | answered returns | 2375 | 2350 | 2350 | holds; on a partial return: fixture case stage16.refuse.refund.exc_who, answers withheld at rate 0.1: s1.line1 is unknown with the data and { "cite": { "doc": "p525", "locator": "p. 25, Itemized Deduction Recoveries, \"You could be claimed as a dependent by someone else in 2024\" and \"You received ... with the mutant |
+| operand.rental.rental.home_pers10_if_any.zero.then1 | all sets | 405 | 361 | 273 | holds |
 | operand.rental.rental.home.home_pers10_if_any.all.1.gt.0 | answered returns | 101 | 11 | 0 | holds |
-| operand.rental.rental.net_loss.zero | all sets | 410 | 410 | 410 | holds |
-| operand.royalty.royalty.loss_abs.zero | all sets | 64 | 43 | 43 | holds |
-| boundary.s1a.s1a.tips_magi_over | all sets | 12496 | 9010 | 9010 | holds |
-| operand.s1a.s1a.tips_magi_over.tips_threshold.gt.1 | all sets | 12496 | 12496 | 12381 | holds |
-| operand.s1a.s1a.tips_deduction_figured.tips_reduction | all sets | 12496 | 12496 | 12381 | holds |
-| operand.s1a.s1a.tips_deduction_ssn.zero.then0 | all sets | 12496 | 7543 | 902 | holds |
-| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then0 | all sets | 12496 | 9258 | 2447 | holds |
-| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then1 | all sets | 12496 | 4328 | 1180 | holds |
-| operand.s1a.s1a.tips_deduction_claim.zero.then2 | all sets | 12496 | 3860 | 740 | holds |
-| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then3 | all sets | 12496 | 4064 | 303 | holds |
-| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then4 | all sets | 12496 | 3466 | 151 | holds |
-| boundary.s1a.s1a.ot_magi_over | all sets | 12496 | 9062 | 9062 | holds |
-| operand.s1a.s1a.ot_magi_over.ot_threshold.gt.1 | all sets | 12496 | 12496 | 12385 | holds |
-| operand.s1a.s1a.ot_deduction_figured.ot_reduction | all sets | 12496 | 12496 | 12385 | holds |
-| operand.s1a.s1a.ot_deduction_ssn.zero.then0 | all sets | 12496 | 7555 | 901 | holds |
-| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then0 | all sets | 12496 | 9258 | 2447 | holds |
-| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then1 | all sets | 12496 | 4328 | 1192 | holds |
-| operand.s1a.s1a.ot_deduction_claim.zero.then2 | all sets | 12496 | 3860 | 740 | holds |
-| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then3 | all sets | 12496 | 4064 | 303 | holds |
-| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then4 | all sets | 12496 | 3466 | 151 | holds |
-| boundary.s1a.s1a.vli_magi_over | all sets | 12496 | 8989 | 8989 | holds |
-| operand.s1a.s1a.vli_deduction.zero.then0 | all sets | 12496 | 12349 | 8989 | holds |
-| boundary.s1a.s1a.senior_magi_over | all sets | 12496 | 8572 | 8572 | holds |
-| operand.s1a.s1a.senior_you_claim.zero.then2 | all sets | 12496 | 3860 | 740 | holds |
-| operand.s2.s2.amt_rel.zero.then1 | all sets | 12496 | 12314 | 0 | holds |
-| operand.s2.s2.amt_l15.amt_l13.then1 | all sets | 12496 | 10921 | 3126 | holds |
-| operand.s8812.s8812.line18a.chart_eic.then0 | answered returns | 2383 | 226 | 226 | holds; on a partial return: generated return 99 (seed 20261115), answers withheld at rate 0.1: s8812.line19 is { "cite": { "doc": "i4562", "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)", "revision": "2025", "snapshot": "5c1c95b78d557130f2afa0bd192bef352ef65e42ae6... with the data and unknown with the mutant |
-| operand.sa.sa.medical_premiums_if_not_large.no.then1 | all sets | 12496 | 4467 | 1316 | holds |
-| operand.sa.sa.home_other_if_not_owner.no.then1 | all sets | 12496 | 4863 | 1711 | holds |
-| operand.sa.sa.deduction.standard.then1 | all sets | 12496 | 1971 | 0 | holds |
-| operand.sales.sales.bad_aggregate.no.then1 | all sets | 1677 | 1645 | 1153 | holds |
-| boundary.sc.sc.ho_over | all sets | 1469 | 9 | 9 | holds |
-| operand.sc.sc.f7206_line9.zero.then1 | all sets | 1469 | 1148 | 89 | holds |
-| filter.sche.sche.rents | all sets | 12496 | 410 | 81 | holds |
-| filter.sche.sche.rent_income | all sets | 12496 | 410 | 81 | holds |
-| filter.sche.sche.rent_netloss | all sets | 12496 | 410 | 81 | holds |
-| operand.scveh.scveh.claims_bonus_this_year.no.then1 | all sets | 586 | 492 | 0 | holds |
-| operand.scveh.scveh.l5.k5 | all sets | 586 | 550 | 550 | holds |
-| operand.scveh.scveh.d5.l5 | all sets | 586 | 586 | 586 | holds |
-| operand.scveh.scveh.l6.k6 | all sets | 586 | 550 | 550 | holds |
-| operand.scveh.scveh.d6.l6 | all sets | 586 | 586 | 586 | holds |
-| operand.sd.sd.to1040.line21.then0 | all sets | 12496 | 8416 | 0 | holds |
-| operand.sdtw.sdtw.line4.zero.then1 | answered returns | 2383 | 2260 | 2260 | holds |
-| operand.sdtw.sdtw.line17.line16 | all sets | 12496 | 10964 | 0 | holds |
-| operand.sdtw.sdtw.line45.line43 | all sets | 12496 | 10986 | 10365 | holds |
-| boundary.sli.sli.over | all sets | 12496 | 7 | 7 | holds |
-| operand.sli.sli.line9.line8 | all sets | 12496 | 12496 | 11771 | holds |
-| operand.ssb.ssb.show16_18.mfs_together.all.1.any.0.eq.0 | all sets | 12496 | 11087 | 11087 | holds |
-| operand.ssb.ssb.show16_18.past9.all.1.any.1.eq.0 | all sets | 12496 | 10650 | 10650 | holds |
-| operand.ssb.ssb.line16.line16_together.then0 | all sets | 12496 | 3826 | 668 | holds |
-| operand.ssb.ssb.line18.zero.then1 | all sets | 12496 | 12254 | 9012 | holds |
-| boundary.se.positive | all sets | 11665 | 3 | 3 | holds |
-| param.eic.ws_threshold0.joint.$1 | all sets | 12496 | 12496 | 12496 | holds |
-| param.eic.ws_threshold0.other.$1 | all sets | 12496 | 12496 | 12496 | holds |
-| param.eic.ws_threshold1.joint.$1 | all sets | 12496 | 12496 | 12496 | holds |
+| operand.rental.rental.net_loss.zero | all sets | 405 | 405 | 405 | holds |
+| operand.royalty.royalty.loss_abs.zero | all sets | 67 | 42 | 42 | holds |
+| boundary.s1a.s1a.tips_magi_over | all sets | 12532 | 9138 | 9138 | holds |
+| operand.s1a.s1a.tips_magi_over.tips_threshold.gt.1 | all sets | 12532 | 12532 | 12412 | holds |
+| operand.s1a.s1a.tips_deduction_figured.tips_reduction | all sets | 12532 | 12532 | 12412 | holds |
+| operand.s1a.s1a.tips_deduction_ssn.zero.then0 | all sets | 12532 | 7606 | 899 | holds |
+| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then0 | all sets | 12532 | 9318 | 2482 | holds |
+| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then1 | all sets | 12532 | 4348 | 1171 | holds |
+| operand.s1a.s1a.tips_deduction_claim.zero.then2 | all sets | 12532 | 3879 | 730 | holds |
+| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then3 | all sets | 12532 | 4077 | 309 | holds |
+| operand.s1a.s1a.tips_deduction_claim.tips_deduction_ssn.then4 | all sets | 12532 | 3506 | 163 | holds |
+| boundary.s1a.s1a.ot_magi_over | all sets | 12532 | 9107 | 9107 | holds |
+| operand.s1a.s1a.ot_magi_over.ot_threshold.gt.1 | all sets | 12532 | 12532 | 12427 | holds |
+| operand.s1a.s1a.ot_deduction_figured.ot_reduction | all sets | 12532 | 12532 | 12427 | holds |
+| operand.s1a.s1a.ot_deduction_ssn.zero.then0 | all sets | 12532 | 7619 | 905 | holds |
+| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then0 | all sets | 12532 | 9318 | 2482 | holds |
+| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then1 | all sets | 12532 | 4348 | 1184 | holds |
+| operand.s1a.s1a.ot_deduction_claim.zero.then2 | all sets | 12532 | 3879 | 730 | holds |
+| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then3 | all sets | 12532 | 4077 | 309 | holds |
+| operand.s1a.s1a.ot_deduction_claim.ot_deduction_ssn.then4 | all sets | 12532 | 3506 | 163 | holds |
+| boundary.s1a.s1a.vli_magi_over | all sets | 12532 | 9001 | 9001 | holds |
+| operand.s1a.s1a.vli_deduction.zero.then0 | all sets | 12532 | 12384 | 9001 | holds |
+| boundary.s1a.s1a.senior_magi_over | all sets | 12532 | 8662 | 8662 | holds |
+| operand.s1a.s1a.senior_you_claim.zero.then2 | all sets | 12532 | 3879 | 730 | holds |
+| operand.s2.s2.amt_rel.zero.then1 | all sets | 12532 | 12359 | 0 | holds |
+| operand.s2.s2.amt_l15.amt_l13.then1 | all sets | 12532 | 10950 | 3124 | holds |
+| operand.s8812.s8812.line18a.chart_eic.then0 | answered returns | 2375 | 228 | 228 | holds; on a partial return: generated return 99 (seed 20261115), answers withheld at rate 0.1: s8812.line19 is { "cite": { "doc": "i4562", "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)", "revision": "2025", "snapshot": "5c1c95b78d557130f2afa0bd192bef352ef65e42ae6... with the data and unknown with the mutant |
+| operand.sa.sa.medical_premiums_if_not_large.no.then1 | all sets | 12532 | 4438 | 1299 | holds |
+| operand.sa.sa.home_other_if_not_owner.no.then1 | all sets | 12532 | 4893 | 1734 | holds |
+| operand.sa.sa.deduction.standard.then1 | all sets | 12532 | 1976 | 0 | holds |
+| operand.sales.sales.bad_aggregate.no.then1 | all sets | 1679 | 1652 | 1163 | holds |
+| boundary.sc.sc.ho_over | all sets | 1496 | 6 | 6 | holds |
+| operand.sc.sc.f7206_line9.zero.then1 | all sets | 1496 | 1187 | 73 | holds |
+| filter.sche.sche.rents | all sets | 12532 | 405 | 85 | holds |
+| filter.sche.sche.rent_income | all sets | 12532 | 405 | 85 | holds |
+| filter.sche.sche.rent_netloss | all sets | 12532 | 405 | 85 | holds |
+| operand.scveh.scveh.claims_bonus_this_year.no.then1 | all sets | 584 | 492 | 0 | holds |
+| operand.scveh.scveh.l5.k5 | all sets | 584 | 551 | 551 | holds |
+| operand.scveh.scveh.d5.l5 | all sets | 584 | 584 | 584 | holds |
+| operand.scveh.scveh.l6.k6 | all sets | 584 | 551 | 551 | holds |
+| operand.scveh.scveh.d6.l6 | all sets | 584 | 584 | 584 | holds |
+| operand.sd.sd.to1040.line21.then0 | all sets | 12532 | 8460 | 0 | holds |
+| operand.sdtw.sdtw.line4.zero.then1 | answered returns | 2375 | 2260 | 2260 | holds |
+| operand.sdtw.sdtw.line17.line16 | all sets | 12532 | 10993 | 0 | holds |
+| operand.sdtw.sdtw.line45.line43 | all sets | 12532 | 11004 | 10383 | holds |
+| boundary.sli.sli.over | all sets | 12532 | 7 | 7 | holds |
+| operand.sli.sli.line9.line8 | all sets | 12532 | 12532 | 11811 | holds |
+| operand.ssb.ssb.show16_18.mfs_together.all.1.any.0.eq.0 | all sets | 12532 | 11117 | 11117 | holds |
+| operand.ssb.ssb.show16_18.past9.all.1.any.1.eq.0 | all sets | 12532 | 10683 | 10683 | holds |
+| operand.ssb.ssb.line16.line16_together.then0 | all sets | 12532 | 3847 | 660 | holds |
+| operand.ssb.ssb.line18.zero.then1 | all sets | 12532 | 12288 | 8959 | holds |
+| boundary.se.positive | all sets | 11734 | 3 | 3 | holds |
+| param.eic.ws_threshold0.joint.$1 | all sets | 12532 | 12532 | 12532 | holds |
+| param.eic.ws_threshold0.other.$1 | all sets | 12532 | 12532 | 12532 | holds |
+| param.eic.ws_threshold1.joint.$1 | all sets | 12532 | 12532 | 12532 | holds |
 
 - Controls the sample did not reject (its readers never differ on these sets; the kill is on the line itself or rests on a fixture's own answers): operand.dependent.dependent.dc_line2c.dc_qp.all.0.eq.0 (line:dependent.dependent.dc_line2c), operand.eic.eic.show_wsb6.eligible.all.0.eq.0 (line:eic.eic.show_wsb6), operand.eic.eic.wsb_4b_positive.wsb_4b.gt.0 (line:eic.eic.wsb_4b_positive), boundary.f1116.f1116.line18_shown (line:f1116.f1116.line18_shown), operand.f8962.f8962.filing.any.all.0.eq.0 (line:f8962.f8962.filing), operand.household.household.hoh_community_property.no.then0 (line:household.household.hoh_community_property), operand.k1s.k1s.p1_loss.b1_passive (line:k1s.k1s.p1_loss), operand.k1s.k1s.p2_loss.b2_net (line:k1s.k1s.p2_loss), operand.k1s.k1s.p3_loss.b3_net (line:k1s.k1s.p3_loss), operand.s2.s2.amt_l15.amt_l15_sdtw.then0 (line:s2.s2.amt_l15), operand.ssb.ssb.show16_18.past7.all.0.eq.0 (line:ssb.ssb.show16_18)
 

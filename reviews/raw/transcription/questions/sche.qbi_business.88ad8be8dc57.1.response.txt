@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer rents a building to their own commonly controlled business or pass-through entity, does little landlord work, and so truthfully answers No."
+    source_text: "i8995 p. 2: \"The rental or licensing of property to a commonly controlled trade or business operated by an individual or a pass-through entity is considered a trade or business under section 199A.\""
+    why: "A self-rental to a commonly controlled business is a trade or business by rule, whatever the profit motive or regularity. The question's test and help never mention it, so this rental escapes the refusal."
+    bound: ""
+  - kind: "NARROW"
+    situation: "A filer holds rental real estate through a partnership or S corporation that treats the rental as a trade or business, but answers No because the entity, not the filer, runs it."
+    source_text: "i8995 p. 1: \"if you own an interest in a pass-through entity, the trade or business determination is made at the entity level.\""
+    why: "The question asks whether 'you (or ... your spouse) run' the rental. A passive owner of a qualifying entity rental would truthfully say No, although the rental is a trade or business for the QBI deduction."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A filer listed a rental on a 2024 Form 8995 but sold it or stopped renting it before 2025, and answers Yes as the help instructs."
+    source_text: "Question help: \"Yes also if your 2024 Form 8995 or 8995-A listed a rental\"; i8995 p. 1: \"Your 2025 taxable income before your QBI deduction...\" (the determination is for the current year)."
+    why: "A prior-year listing does not show that a current-year rental is a trade or business. The help brings in a Yes, and so a refusal, where no 2025 rental qualifies."
+    bound: ""
+```

@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "20",
   "agree / disagree / missing": "2 / 18 / 0",
-  "line-scoped reviews": "3 (latest 2026-11-23); see Line-scoped reviews"
+  "line-scoped reviews": "4 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -51,17 +51,17 @@
   },
   {
    "key": "eic.clergy",
-   "record": "985c67fa508488b2f0a27301975149673ded056a0bed4625b74a550539b8bdf7",
+   "record": "f9943f720d5071603f871b7670bcacecebe36a894972c62250fe467861d1b48d",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 42, Step 5, question 1, and p. 43, Line 27b. executable-triage-v2 (`reviews/2025/transcription/triage/eic.json`; 1,495 fixtures, 500 generated returns seed 20261026, 140 partial records; 2,135 comparisons): 2,135 of 2,135 agree; differences none; on returns the full interview completes: none. No difference on any compared record.",
-   "subject_key": "23b59498967ed4e546a7566088cdbb3776f1b2ffbc2b4e2dcab88a1dea95eeee"
+   "ruling": "Ruling: representation; i1040gi p. 43, Line 27b, and Clergy; p. 42, Step 5, question 1. The second reads line 27b as the clergy and church-wage answers only; the project tests the whole Schedule 1 screen (scope.schedule1), of which those answers are part, and refuses line 27b (and Step 5, line 1) whenever it is true. On every return the project completes, scope.schedule1 is false, so both readings give false; where they differ the project's line is refused, so no printed value differs. The refusal's text now names the Schedule 1 items first, with clergy among them.",
+   "subject_key": "d0ad12e270a463776018fe9ff8a1174945c636d8bdddf541b16a6f6bfac8a123"
   },
   {
    "key": "(Step 5, 1)",
-   "record": "f38a241a1028fa483378c919fda29a9445167acf6542a721d258fa439b73391f",
+   "record": "f9943f720d5071603f871b7670bcacecebe36a894972c62250fe467861d1b48d",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 42, Step 5, question 1. As the ruling of 2026-11-17: the reply reads se_screen directly where the project asks it only through its gate; no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/eic.json, pass 9be2782038be): 2981 of 3286 agree; {\"candidate-refuses\": 18, \"candidate-shows-skipped\": 5, \"candidate-unknown\": 67, \"project-refuses\": 6, \"project-unknown\": 209}; completed {\"candidate-shows-skipped\": 3, \"candidate-unknown\": 39}. Re-reviewed because this lane (advland) applied the owner's decision of 2026-11-23 on amb.2025.eic_self_only_age (BUG-1199): a filer whose qualifying children all lack a valid SSN passes Step 3 and Rules 11 to 14 (p596 p. 17) for the self-only credit. Project stands.",
-   "subject_key": "2612ab8acc1e74269aa9b0cab4ef17c2ba5e7572670e0c94d06e711dfe8b0f21"
+   "ruling": "Ruling: representation; i1040gi p. 42, Step 5, questions 1 and 2; p. 47, Worksheet B. Both copy Form 1040 line 1z for the ordinary case and refuse the clergy and church-employee case; the project refuses on scope.schedule1, which contains the second's eic.clergy condition. Where scope.schedule1 is false the values agree; where it is true the project refuses, a wider refusal that changes no completed value.",
+   "subject_key": "91b45803d256be18539b254a000a4afd019d5f009346fd5dac30494571c70896"
   },
   {
    "key": "(Step 5, 2)",
@@ -155,8 +155,8 @@
   "eic.credit": "43bbd5a72974a30962e07aa42f39edef497fe679dcbb270410840b30d0d552b7",
   "eic.check_27c": "c489fbcd0d6bf6fcd6c89d14607eef3f538fb96ebe59c48a3eb0815fef0096db",
   "eic.separated_box": "6960746470292d2cd291700341a45557650b0dba2c067dda3391570f31e96fc3",
-  "eic.clergy": "c34466ce2b1c242bf5bb418b6b0d77070c8e920d6c8754944817940261a62022",
-  "(Step 5, 1)": "c59f963652f9720ea7613c051b7fdeac8b613781400daf436073a14d43c385e4",
+  "eic.clergy": "3e790bba6220449c6f534e43cf0c88c92ada6abc5e8fa7f9959d78bdff485aa3",
+  "(Step 5, 1)": "c625ef37b9becbb6ecc65886d72e896ae15bf87025fd4f2cec7f175cfd5357ab",
   "(Step 5, 2)": "c4c2623a3a32e7fbe7b80183cd4a776ce05197e18db93df5d8206235c9be6bd1",
   "(Step 5, 3)": "3c0a99cc9a865dfdb1863a97d620de488a35be23cff96d9b9eea448e321921dc",
   "(Step 5, 4)": "9edc98ab2749a749466e5acf131283b3c12a9bb39c40f3e42dc603bb47404b55",
@@ -176,6 +176,7 @@
   "eic.credit": "c4386d05d662143bb59e72de80078cad08bfe6d0bfa6723dc8c03ed2a316d70a",
   "eic.check_27c": "8b29931e698b724f0fc0059f81d303a410e13714025c0d3ed7c6d3521d0f38b8",
   "eic.separated_box": "d88407780e7f5fd36f648d066f92c4b1bcda882d1cd3349f1a1978a35ebd6309",
+  "eic.clergy": "82e86fb84d56eed18f60a7f07cd2a433cc9832fdaee0b2ce2aa99297de4efb45",
   "(Step 5, 1)": "e5dffe4735a376f4929e875c7b6811f4be6b16ff83a03f43f0c01e1071e40347",
   "(Step 5, 2)": "b56fbe4540abae9d33b0111314bf277b6543fb8ea1f69e25f1cbd6173f5051da",
   "(Step 5, 3)": "ac3089d8e203e0a0b92d7c4aa402e3473f922115ffe431de900df7b32bd660e4",

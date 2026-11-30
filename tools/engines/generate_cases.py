@@ -762,7 +762,7 @@ def make_se(case, j):
     for k in SC_ZERO:
         inputs[f"{pre}.{k}"] = 0
     inputs.update({f"{pre}.statutory": False, f"{pre}.passive": True, f"{pre}.spouse_owned": False, f"{pre}.method_other": False,
-                   f"{pre}.business_credit": False, f"{pre}.fuel_credit": False,
+                   f"{pre}.business_credit": False, f"{pre}.fuel_credit": False, f"{pre}.at_risk_prior": False,
                    f"{pre}.special": False, f"{pre}.ho_uses": False, f"{pre}.at_risk": True, f"{pre}.inventory_other": False,
                    f"{pre}.hi_uses": False, f"{pre}.tips_ot": False, f"{pre}.line1": receipts, f"{pre}.line18": expenses,
                    f"$scveh@{pre}": [], f"$asset@{pre}": [], f"$ltc@{pre}": [],

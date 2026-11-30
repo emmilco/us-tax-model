@@ -177,6 +177,19 @@ form:
     cite:
       doc: i1040gi
       locator: p. 116, Lines 6a Through 6z, "The general business credit consists of a number of credits that usually apply only to individuals who are partners, shareholders in an S corporation, self-employed, or who have rental property"
+  - id: sc.at_risk_prior
+    printed: (helper)
+    type: Bool
+    label: At-risk history (Form 6198 filed for this business, or a loss from it held back as not at risk, on an earlier return)
+    expr:
+      op: input
+      source: Was Form 6198 (at-risk limits) filed for this business on any of your earlier returns, or was a loss from it
+        held back on one because amounts were not at risk?
+    cite:
+      doc: p925
+      locator: p. 19, At-Risk Limits, "You treat any loss that is disallowed because of the at-risk limits as a deduction
+        from the same activity in the next tax year. If your losses from an at-risk activity are allowed, they’re subject
+        to recapture in later years if your amount at risk is reduced below zero."
   - id: sc.fuel_credit
     printed: (helper)
     type: Bool
@@ -247,6 +260,14 @@ form:
       cite:
         doc: i1040gi
         locator: p. 117, Line 12, "Attach Form 4136"
+    - when: sc.at_risk_prior
+      form: Form 6198 (at-risk limits, earlier year)
+      remedy: A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can
+        carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198.
+      cite:
+        doc: p925
+        locator: p. 19, At-Risk Limits, "You treat any loss that is disallowed because of the at-risk limits as a deduction
+          from the same activity in the next tax year"
     - when: sc.screened
       form: Schedule C items outside this tool
       remedy: Statutory employee and notary income, passive and rental activities, businesses owned with your spouse, accounting
@@ -1423,6 +1444,7 @@ form:
         In most cases, if you have a business loss and amounts invested in the business for which you are not at risk"
   - id: sc.at_risk
     printed: '32'
+    shown_when: sc.loss
     label: If you have a loss, is all your investment in this business at risk (box 32a)?
     type: Bool
     expr:
@@ -1470,6 +1492,27 @@ form:
       cite:
         doc: i1040sc
         locator: p. 15, Line 32, Some investment is not at risk, "Be sure to attach Form 6198"
+  - id: sc.profit_allowed
+    printed: (helper)
+    label: The profit on line 31 when all investment is at risk (an amount not at risk is refused in a year with a profit
+      too)
+    type: Dollars
+    expr:
+      op: copy
+      from: sc.line31
+    cite:
+      doc: p925
+      locator: p. 19, At-Risk Limits, "If your losses from an at-risk activity are allowed, they’re subject to recapture
+        in later years if your amount at risk is reduced below zero"
+    refuses:
+    - when: sc.not_at_risk
+      form: Form 6198 (At-Risk Limitations)
+      remedy: A business with an amount not at risk is outside this tool in a year with a profit too (when the amount at
+        risk falls below zero, losses deducted earlier are recaptured).
+      cite:
+        doc: p925
+        locator: p. 19, At-Risk Limits, "If your losses from an at-risk activity are allowed, they’re subject to recapture
+          in later years if your amount at risk is reduced below zero"
   - id: sc.result
     printed: (helper)
     label: The amount for Schedule 1, line 3 and Schedule SE, line 2
@@ -1482,7 +1525,7 @@ form:
           eq:
           - sc.loss
           - const: false
-        then: sc.line31
+        then: sc.profit_allowed
       - guard:
           op: test
           eq:

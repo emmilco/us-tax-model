@@ -2632,41 +2632,50 @@
    "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude Opus agents, RUBRIC2)"
   },
   "unruled:gate:royalty.expenses_any#1": {
-   "reason": "gate:royalty.expenses_any: the question names withheld taxes and fees and asks for any cost.",
+   "reason": "Three lows fixed in the bank; state income tax withheld is not a royalty expense.",
    "findings": [
     {
      "n": 0,
      "kind": "FALSE_NO",
-     "class": "covered",
-     "evidence": "The question names taxes withheld: \"were any taken out of your payments (such as fees, severance or production taxes ...)\", matching i1040se p. 6 \"Include taxes withheld by the producer on line 16\"."
+     "class": "real, low",
+     "evidence": "The royalty entry is per return; the question lacked the spouse phrase. Fixed: 'Did you (or, on a joint return, your spouse) pay costs for it' (BUG-1474)."
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
      "class": "covered",
-     "evidence": "\"Did you pay costs for it ... (such as fees ...)\" includes a tax adviser's or preparer's fee for the royalty (i1040se p. 6, Line 10); the gated royalty.amt10 asks \"Legal and other professional fees for it\"."
+     "evidence": "i1040se p. 6, Line 10; the new help names 'a fee for tax advice or return preparation for it' (BUG-1474)."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
      "class": "model error",
-     "evidence": "i1040se p. 6: capitalized title and improvement fees are not deducted, so a No for them drops no line 10 amount."
+     "evidence": "i1040se p. 6, Line 4, 'Include taxes withheld by the producer on line 16' concerns the severance and production taxes of oil or gas payments; state income tax withheld is a payment of the owner's own state income tax (an itemized deduction on Schedule A, line 5a), not a royalty expense."
     },
     {
      "n": 3,
      "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "The question asks for any cost paid for the royalty and names \"severance or production taxes\"; any tax on it is such a cost, and royalty.amt16 asks \"Taxes on it paid in 2025\"."
+     "class": "real, low",
+     "evidence": "i1040se p. 6, Lines 5 Through 21, 'such as taxes'. Fixed: help names 'a property tax billed on the interest' (BUG-1474)."
     },
     {
      "n": 4,
      "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "\"Did you pay costs for it\" covers every ordinary and necessary expense (i1040se p. 7, Line 19); the gated royalty.amt19 asks \"Other costs of it\"."
+     "class": "real, low",
+     "evidence": "i1040se p. 7, Line 19. Fixed: help names 'for a copyright or patent an agent's commission or a maintenance fee' (BUG-1474)."
+    },
+    {
+     "n": 5,
+     "kind": "UNCLEAR",
+     "class": "accepted residual",
+     "evidence": "A royalty interest with no 2025 payment and 2025 costs: rare; its costs would make a royalty loss, which the at-risk and passive questions then screen. No change."
     }
    ],
-   "subject_sha": "dc70a46234f42cfffd0fafbbe10fa12807b6444a53b567a3ac404cc946c33b31",
-   "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
+   "bugs": [
+    "BUG-1474"
+   ],
+   "subject_sha": "62004121fadfc38010cca45d37083d5c433509cbedf1d4d41edf8d67bb432c5c",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:asset.claims_bonus#1": {
    "class": "no gate defect; 60% and QPP cases refused before the gate, election-out wording covered, fiscal year recorded (BUG-0565), spouse transfer refused",
@@ -5067,38 +5076,32 @@
    "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
   },
   "unruled:gate:person.has_hsa#1": {
-   "reason": "The dormant-HSA case is covered by the HSA listing question; prior-year excess from ineligible months is a new low wording gap; the rest is presentation.",
+   "reason": "The dormant HSA is listed (as ruled before); the 2025 withdrawal reading fixed in help.",
    "findings": [
     {
      "n": 0,
      "kind": "FALSE_NO",
      "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) The gate counts Forms 8889 listed through $f8889, whose help says 'Answer Yes even if nothing went in or out in 2025' (questions.yaml:4628). An HSA still holding an earlier excess exists in 2025, is listed, and person.x_hsa_prior_excess is asked and refuses."
+     "evidence": "(same claim as an earlier subject, rechecked) $f8889's help: 'Answer Yes even if nothing went in or out in 2025', so an HSA still holding an earlier excess is listed and person.x_hsa_prior_excess is asked."
     },
     {
      "n": 1,
-     "kind": "UNCLEAR",
-     "class": "low defect: BUG-1461",
-     "evidence": "i5329 p. 8, Part VII, 'contributed more to your HSAs ... than is allowable'; i8889 p. 4, no contributions 'for any month in which you were enrolled in Medicare'. person.x_hsa_prior_excess asks about 'the limit for the year' and its help does not say the limit is zero for ineligible months, so an unreported excess from Medicare months reads as No. New, low."
+     "kind": "FALSE_NO",
+     "class": "covered",
+     "evidence": "As finding 0: an HSA with an unreported excess exists in 2025 and is listed under the same help; the question's help names an excess never reported."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "presentation",
-     "evidence": "The help 'Answer Yes if your 2024 Form 5329 has an amount on line 48' (questions.yaml:3627) decides it: line 48 is the excess carried in after the 2024 reductions, matching f5329 line 42. Ordinary medical spending does not change that answer; wording only."
-    },
-    {
-     "n": 3,
-     "kind": "UNCLEAR",
-     "class": "presentation",
-     "evidence": "(same claim as an earlier subject, rechecked) The help names line 48, the line f5329 line 42 carries forward; a line 48 amount with no line 49 tax is the over-refusal BUG-0313 accepted. Errs toward Yes; no amount lost."
+     "class": "real, low",
+     "evidence": "f5329 p. 2, line 42 takes the whole 2024 line 48 amount and line 44 subtracts 2025 distributions. Fixed: help 'Money taken out in 2025 does not count as used up' (BUG-1472)."
     }
    ],
-   "subject_sha": "c11b271777ee940bdbf21de8cd30d013f8f4398f3b6046cf22f15f5c7a294a1d",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)",
    "bugs": [
-    "BUG-1461"
-   ]
+    "BUG-1472"
+   ],
+   "subject_sha": "e4e530f8a688ed185a1106aef1ffbc79454403510348f8bc865777f878cca06f",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:person.ira_files_8606#1": {
    "class": "no gate defect; earlier basis with a 2025 distribution is refused on the Form 1099-R; basis from a rollover, divorce or decedent is a low residual",
@@ -6165,35 +6168,51 @@
    "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
   },
   "unruled:gate:s2.household_help#1": {
-   "reason": "Second homes filed (BUG-1436); the rest are readings of 'anyone to work'.",
+   "reason": "Lows filed together.",
    "findings": [
     {
      "n": 0,
      "kind": "UNCLEAR",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1436."
+     "class": "real, low",
+     "evidence": "A student babysitter (p926 p. 3 lists babysitters).",
+     "bugs": [
+      "BUG-1496"
+     ]
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "Pay to a relative other than a parent or a child under 21 is pay for work in plain reading; rare misreading."
+     "class": "real, low",
+     "evidence": "A relative paid to care (only a spouse, child under 21 and parent are excepted).",
+     "bugs": [
+      "BUG-1496"
+     ]
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "The question asks whether the filer paid 'anyone to work in or around your home'; the examples are not a closed list."
+     "class": "real, low",
+     "evidence": "A nanny the filer directs and the filer's parent pays.",
+     "bugs": [
+      "BUG-1496"
+     ]
     },
     {
      "n": 3,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "The child question's help leaves out 'a student under 18'; a full-time non-student nanny is counted, which is right (i1040sh Line A)."
+     "class": "real, low",
+     "evidence": "Back pay for years before 2024.",
+     "bugs": [
+      "BUG-1496"
+     ]
     }
    ],
-   "subject_sha": "2afec66f3e7d5120448164b253c3cda8b5c49e5dfa466ee85993be640bcb07c2",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1496"
+   ],
+   "class": "low defect: BUG-1496",
+   "subject_sha": "0ff20a649c6de7a36e9e80fad025e57372cc85d53b45ba8772168be60ce96922",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:s2.options_any#1": {
    "reason": "The gate matches an employee's exercise or sale in 2025; the vesting-year ISO case is asked separately and the rest are rare.",
@@ -6289,41 +6308,51 @@
    "subject_sha": "40dcbd468aefe5989cde9fae233a62bc9b02132fcc810edf437aebbe585ceaaf"
   },
   "unruled:gate:scope.business_before#1": {
-   "class": "no gate defect; current-year interests are entered as K-1s; reading residuals low",
-   "reason": "As the screen review.",
+   "reason": "Two cases covered by scope.k1; two lows filed.",
    "findings": [
     {
      "n": 0,
      "kind": "FALSE_NO",
      "class": "covered",
-     "evidence": "A partnership or S corporation interest held in 2025 is a k1p or k1s entry, whose own participation questions (k1p and k1s each carry the material participation tests) and Form 8582 (f8582) decide passive treatment; scope.passive is the screen for earlier-year carryovers and dispositions of businesses not otherwise entered ('Count a loss held back in an earlier year')."
+     "evidence": "A 2025 K-1 (partnership, S corporation, estate) is refused by scope.k1."
     },
     {
      "n": 1,
-     "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "MLP units or an LLC taxed as a partnership: the filer receives a Schedule K-1 (Form 1065), which names it a partnership; low."
+     "kind": "FALSE_NO",
+     "class": "covered",
+     "evidence": "The partner has a 2025 K-1 from the fiscal year ending in 2025, refused by scope.k1."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "A beneficiary with a Schedule K-1 (Form 1041): trust and estate K-1 income is refused by scope.schedule1 ('K-1s' are among its screens); a pushed-out Form 8986 to a beneficiary is rare; low."
+     "class": "covered",
+     "evidence": "A partnership or LLC unit held in 2025 comes with a 2025 K-1, refused by scope.k1."
     },
     {
      "n": 3,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "As screen finding 2: 'own a business' includes self-employment in plain words; low."
+     "class": "real, low",
+     "evidence": "A freelancer with a 2024 section 179 carryover may not count as 'a business'.",
+     "bugs": [
+      "BUG-1494"
+     ]
     },
     {
      "n": 4,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "An interest held through an LLC: a single-member LLC is the owner's business, a multi-member LLC issues a K-1 naming a partnership; low."
+     "class": "real, low",
+     "evidence": "An interest held through a revocable trust or single-member LLC.",
+     "bugs": [
+      "BUG-1494"
+     ]
     }
    ],
-   "subject_sha": "53419bdca82ec08665e348d9d23ced5747f9bb1e565fe09eb772dacc2c3c5555"
+   "bugs": [
+    "BUG-1494"
+   ],
+   "class": "low defect: BUG-1494",
+   "subject_sha": "15737fc9f8a600004de48b847d512ef22dc9e3ad1e24903c0b85add9c11db55b",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:scope.foreign_shares#1": {
    "reason": "The help and the 5471 question cover the cases.",
@@ -7574,59 +7603,43 @@
    "subject_sha": "63d2a608f113889b8fd8dbea9e06324c16529b612c68ba928ad194f8b49e5fef"
   },
   "unruled:gate:sa.property_tax_other_if_home#1": {
-   "reason": "Spouse title, rental personal use, business use, special levies, escrow, payment timing and co-ops are covered by the group heading, the line 5b question and help, the leave-out list and the home-owner help.",
+   "reason": "No gate defect: the spouse is in the screen heading, the other cases belong to the amount question or are listed.",
    "findings": [
     {
      "n": 0,
-     "kind": "UNCLEAR",
+     "kind": "FALSE_NO",
      "class": "model error",
-     "evidence": "(same claim as an earlier subject, rechecked) The tick sits under the heading 'In 2025, did you (or, on a joint return, your spouse) do any of these?' (questions.yaml:120), tick 'Owned a home, condo or land at any time in the year'."
+     "evidence": "The paid_2025 heading reads 'did you (or, on a joint return, your spouse) do any of these?'."
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "The rental is a roster entry (rental property frame), whose personal-use days the household's rental answers carry; the gated question names the spouse ('a rental you (or, on a joint return, your spouse) also used personally'). Roster frame, RUBRIC2 rule 4."
+     "class": "out of scope",
+     "evidence": "What the lender paid from escrow is the amount question's (sa.line5b), not this gate's."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "sa.line5b asks for tax 'on your home and on any other real estate you own that is not used for business' (questions.yaml:1667), so tax on a relative's property is not entered; i1040sca p. 6, 'real estate you own'."
+     "class": "out of scope",
+     "evidence": "sa.line5b asks for tax on real estate 'not used for business'; the business part is left out there."
     },
     {
      "n": 3,
-     "kind": "FALSE_NO",
+     "kind": "UNCLEAR",
      "class": "covered",
-     "evidence": "sa.line5b excludes real estate 'used for business'; a home office is taken only by the simplified method (sc.ho_other refuses 'the actual costs of the home (Form 8829)', questions.yaml:5435), under which the home's real estate tax stays whole on Schedule A."
+     "evidence": "The list names 'a special tax charged only on some properties'."
     },
     {
      "n": 4,
-     "kind": "FALSE_NO",
-     "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) The leave-out list names 'a special tax charged only on some properties' (questions.yaml:1686), i1040sca p. 6, 'assessed uniformly at a like rate on all real property'."
-    },
-    {
-     "n": 5,
      "kind": "UNCLEAR",
      "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) sa.line5b help: 'If your lender pays it, count what it paid in 2025 (Form 1098 box 10 or its statement)' (i1040sca p. 6, 'only the amount the mortgage company actually paid')."
-    },
-    {
-     "n": 6,
-     "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "sa.line5b asks 'How much property tax did you ... pay in 2025', so an installment paid in January 2026 is not in the amount (i1040sca p. 6, 'Only taxes paid in 2025 and assessed prior to 2026')."
-    },
-    {
-     "n": 7,
-     "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) sa.home_owner help: 'Count a house, condo, co-op, mobile home, vacation home or land' (questions.yaml:1459)."
+     "evidence": "The list names 'a charge for a service, such as trash collection or water'."
     }
    ],
-   "subject_sha": "d2eb7fb8afdd66ec4f9a71d7a2273348babc590168d0927069dac199cec12879",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [],
+   "class": "no gate defect",
+   "subject_sha": "ffc60e086919eac064c362c6c2b978921cc77b119f9ee07b0fbca7328ed5382d",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:sa.home_asked#1": {
    "reason": "The home-owner help names co-ops, land contracts and sold homes; the heading names the spouse; the rest are low wording points.",
@@ -8212,47 +8225,69 @@
    "subject_sha": "f1d8753ce9c1f5bcc33579c624f5a5d14612aa3905922e3e6a3986e1d922946c"
   },
   "unruled:gate:sb.foreign_trust_any#1": {
-   "reason": "Loans and free use of trust property are not named: filed; the rest are rare or legal tests.",
+   "reason": "Lows filed together.",
    "findings": [
     {
      "n": 0,
-     "kind": "FALSE_NO",
-     "class": "accepted residual",
-     "evidence": "A U.S.-administered trust made foreign only by its governing-law or flight clause is a legal test the filer cannot apply; rare."
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "A nonresident alien trustee living in the U.S. (cfr-26-301-7701-7, control test).",
+     "bugs": [
+      "BUG-1493"
+     ]
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
-     "class": "presentation",
-     "evidence": "The gate asks whether the filer has, or had in 2025, anything to do with the trust 'as the person who set it up'; a grantor of a trust that still exists has."
+     "class": "real, low",
+     "evidence": "A transferor of an earlier year (i1040sb p. 3).",
+     "bugs": [
+      "BUG-1493"
+     ]
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1433 (hand-off: sb)."
+     "class": "real, low",
+     "evidence": "Credit guaranteed by trust assets (i3520 p. 4); bills paid are named ('anything it paid for you').",
+     "bugs": [
+      "BUG-1493"
+     ]
     },
     {
      "n": 3,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "A service provider overpaid by a foreign trust is rare."
+     "class": "real, low",
+     "evidence": "A foreign investment trust held as owner (i3520 p. 1, item 2).",
+     "bugs": [
+      "BUG-1493"
+     ]
     },
     {
      "n": 4,
      "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "A gift whose trust source the filer does not know cannot be asked of the filer."
+     "class": "real, low",
+     "evidence": "A foreign court's primary supervision (court test).",
+     "bugs": [
+      "BUG-1493"
+     ]
     },
     {
      "n": 5,
      "kind": "UNCLEAR",
-     "class": "low defect",
-     "evidence": "Filed with finding 2 as BUG-1433 (hand-off: sb)."
+     "class": "real, low",
+     "evidence": "A payment above fair market value (i3520 p. 4).",
+     "bugs": [
+      "BUG-1493"
+     ]
     }
    ],
-   "subject_sha": "cc9b1ea91dd55ed5d919d5025defd04c5f2eefef0f566c392bdcb757ffd46701",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1493"
+   ],
+   "class": "low defect: BUG-1493",
+   "subject_sha": "1eb4a3f2d120f07d951cd24b2f026c0d9016f8058ab354dc901d34294cf85f78",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:sd.sold_other#1": {
    "reason": "Small-business stock and trader cases are sibling boxes of the same screen; K-1 and farm sales are refused; the rest is covered by 'a home you lived in' or rare.",
@@ -8843,35 +8878,6 @@
    "subject_sha": "5673e512eef903571b1ce673341c5fe928ab504ae8c8b656d27613437de296a5",
    "adjudication": "release-prep-2 sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)"
   },
-  "unruled:gate:retirement.is_code7#1": {
-   "reason": "Codes 1 and S at 59½ are handled by exception 12; combined codes are refused.",
-   "findings": [
-    {
-     "n": 0,
-     "kind": "FALSE_NO",
-     "class": "covered",
-     "evidence": "retirement.miscoded (BUG-1193): exception 12 from the birth year, and retirement.after59 for 1965 or 1966; code J is refused.",
-     "bugs": []
-    },
-    {
-     "n": 1,
-     "kind": "FALSE_NO",
-     "class": "covered",
-     "evidence": "A filer who turned 59½ in 2025 answers retirement.after59 No and names exception 12 for the later part (its help).",
-     "bugs": []
-    },
-    {
-     "n": 2,
-     "kind": "UNCLEAR",
-     "class": "out of scope",
-     "evidence": "The code question offers 'Any other code, two codes together (such as 7D or 4G), or no code at all', which retirement.bad_code refuses.",
-     "bugs": []
-    }
-   ],
-   "subject_sha": "ebbbdb72add3e56be8eaddf6b78d670d61b7ee0b4b630a3773a57e727878aa2b",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "bugs": []
-  },
   "unruled:gate:retirement.is_death#1": {
    "reason": "Combined codes are refused; the rest are wording.",
    "findings": [
@@ -9111,26 +9117,30 @@
    "bugs": []
   },
   "unruled:gate:retirement.under59_if_code7#1": {
-   "reason": "The question asks about any of the money; the spouse is named by the frame.",
+   "reason": "As ruled on the earlier subject; combined codes are refused.",
    "findings": [
     {
      "n": 0,
      "kind": "UNCLEAR",
      "class": "presentation",
-     "evidence": "'Were you under age 59½ when you received any of this money?' covers payments before the 59½ date; a filer answering by year-end age misreads it. Wording only.",
-     "bugs": []
+     "evidence": "The question asks of 'any of this money' (as ruled on the earlier subject). Wording unchanged by the lane."
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
-     "class": "covered",
-     "evidence": "The retirement questions now carry the per-person frame (BUG-1196): the spouse's entry is shown 'About your spouse — ... your spouse', so 'you' is the person whose Form 1099-R it is.",
-     "bugs": []
+     "class": "out of scope",
+     "evidence": "retirement.code offers 'Any other code, two codes together (such as 7D or 4G), or no code at all', which retirement.bad_code refuses, now on the code answer."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "accepted residual",
+     "evidence": "retirement.sec457 asks whether the money is from a section 457 plan 'and not money that was rolled into that plan'; a filer whose distribution is partly rolled-in money cannot answer Yes for all of it, and a No (no exception 13) overstates, never understates, the tax. Pre-existing wording; not changed by the lane."
     }
    ],
-   "subject_sha": "79ab9c23b8e48302e4add123dbf6175e0b7daefeac970bfa94dbecb95613825b",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "bugs": []
+   "bugs": [],
+   "subject_sha": "ad814e24094860d760c2e2b279c4aac7ccd27a8d018b221545fd3d563e0ef1bf",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:sli.any_if_not_mfs#1": {
    "reason": "Interest paid by others is now named in the gate's help (BUG-1286 fixed by BUG-1380); refinanced and parent loans are covered; principal treated as capitalized interest is a rare residual.",
@@ -10220,6 +10230,110 @@
    ],
    "subject_sha": "29db5778735c0b573e84219bfb115a4979d7a9c384e6ad365ac71fa3d37d3017",
    "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:gate:person.edu_only_student#1": {
+   "reason": "Three lows of person.edu's help filed for both twins; the school test is stated.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "i8863 p. 2, expenses paid in 2025 for academic periods beginning in 2025 or the first 3 months of 2026. Not fixed here: person.edu's twin dependent.edu belongs to another lane this wave, and the two are changed together; filed BUG-1473 (open, low, T-357)."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "i8863 p. 2, Table 1, the lifetime learning credit is available for one or more courses. Not fixed here: person.edu's twin dependent.edu belongs to another lane this wave, and the two are changed together; filed BUG-1473 (open, low, T-357)."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "i8863 p. 2, expenses paid by a third party are treated as paid by the student. Not fixed here: person.edu's twin dependent.edu belongs to another lane this wave, and the two are changed together; filed BUG-1473 (open, low, T-357)."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "The help states the test (a school able to take part in federal student aid), which is the eligible institution of i8863 p. 2; a foreign school that participates answers Yes. No change."
+    }
+   ],
+   "bugs": [
+    "BUG-1473"
+   ],
+   "subject_sha": "5484a54cac76f8fe5b75802c04fbd973cf9e94026ddd8d4380c15bd9e28155ef",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:gate:retirement.over59_all_year#1": {
+   "reason": "The new birth-year gate drops no amount; the question's wording is as ruled before.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "The retirement questions carry the per-person frame (BUG-1196): the spouse's entry reads 'About your spouse', so 'you' is the person whose Form 1099-R it is."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "presentation",
+     "evidence": "'Were you under age 59½ when you received any of this money?' asks the half year; a filer counting whole years misreads it (as ruled on gate:retirement.under59_if_code7 before). Wording unchanged by the lane."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "covered",
+     "evidence": "'any of this money' takes in payments before the 59½ date; a Yes then reaches the code 7 checks."
+    },
+    {
+     "n": 3,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "A person born January to June 1965 is asked the question though 59½ all year: the birth year cannot place the 59½ date, and a No is right for them. One question at most."
+    }
+   ],
+   "bugs": [],
+   "subject_sha": "80abbd8f6ca7646a094edacf7d9d15034008683d679f630ecc4e12428ff16d16",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:gate:s1.alimony_any#1": {
+   "reason": "Lows filed together.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "Premiums on a policy the former spouse owns (p504 p. 13).",
+     "bugs": [
+      "BUG-1495"
+     ]
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "Costs of a jointly owned home (p504 p. 13).",
+     "bugs": [
+      "BUG-1495"
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "Third-party payments on the recipient's side (p504 p. 13).",
+     "bugs": [
+      "BUG-1495"
+     ]
+    }
+   ],
+   "bugs": [
+    "BUG-1495"
+   ],
+   "class": "low defect: BUG-1495",
+   "subject_sha": "6b23e1dfb2cddf6b78f7b828a86a38ff75fbbbd19ebe20c3faf92c2217aee6af",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

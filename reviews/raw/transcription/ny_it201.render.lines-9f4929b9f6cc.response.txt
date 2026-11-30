@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "72"
+    status: MATCH
+    reason: "The instructions put on line 72 the total NYS tax withheld from Form IT-2, Form IT-1099-R, Form 1099-G and W-2G. The program sums the IT-2 box 17a amounts, rounded to whole dollars as IT-2 directs, and refuses withholding on the other forms and foreign earned income received without a W-2."
+  - key: "73"
+    status: MATCH
+    reason: "IT-2 says to 'Include on Form IT-201, line 73' the total NYC tax withheld from all IT-2 records. The program sums box 19 for New York City in whole dollars and refuses non-W-2 withholding and the foreign no-W-2 case."
+  - key: "76"
+    status: MATCH
+    reason: "The form says 'Total payments (add lines 63 through 75)'. The restatement adds every line in that range, including 69a and 70a."
+  - key: "(81) (ny_it201.prepayments)"
+    status: UNCLEAR
+    reason: "The line 81 instructions define prepayments as 'the amount of withholding and estimated tax payments you have already made or which were paid on your behalf by a partnership or S corporation'. Line 75 also includes the 'amount paid with Form IT-370', and the text given does not say whether an extension payment counts as a prepayment; Form IT-2105.9, which would settle it, is not provided."
+```

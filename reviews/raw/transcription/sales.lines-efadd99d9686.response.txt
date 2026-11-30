@@ -1,0 +1,155 @@
+```yaml
+lines:
+  - id: sales.h_basis_reported_box
+    printed: "(helper)"
+    label: "Transaction reported on Part I with box A or box G checked, or on Part II with box D or box J checked (basis reported to the IRS)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.box, {const: "A"}]}
+        - {op: test, eq: [sales.box, {const: "D"}]}
+        - {op: test, eq: [sales.box, {const: "G"}]}
+        - {op: test, eq: [sales.box, {const: "J"}]}
+    cite: "i8949 (2025) p. 8, How To Complete Form 8949, Columns (f) and (g), code B"
+
+  - id: sales.e
+    printed: "(e)"
+    label: "Cost or other basis"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_basis_reported_box, {const: true}]}
+          then: sales.reported_basis
+        - guard: {op: test, eq: [sales.h_basis_reported_box, {const: false}]}
+          then: sales.correct_basis
+    cite: "i8949 (2025) pp. 6-8, Column (e)—Cost or Other Basis; Form 1099-B or Form 1099-DA; table for code B; p. 11, Worksheet for Basis Adjustments in Column (g)"
+    note: "For box A/D/G/J (basis reported to the IRS) column (e) shows the basis on Form 1099-B or 1099-DA, even if it is incorrect (code B corrects it in column (g)). For box B/E/H/K the text says to enter the correct basis, and for box C/F/I/L (no form) the basis is the correct basis from records. Read this way: when no code B applies to a basis-reported transaction, the reported basis is the correct one."
+
+  - id: sales.h_has_code
+    printed: "(helper)"
+    label: "Any adjustment code entered in column (f)"
+    type: Bool
+    expr: {op: test, not: {op: test, eq: [sales.code, {const: "none"}]}}
+    cite: "i8949 (2025) p. 11, row 'None of the other statements in this column apply': Leave columns (f) and (g) blank"
+
+  - id: sales.h_code_b
+    printed: "(helper)"
+    label: "Code B entered in column (f)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "B"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+    cite: "i8949 (2025) p. 8, code B"
+
+  - id: sales.h_code_w
+    printed: "(helper)"
+    label: "Code W entered in column (f)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [sales.code, {const: "W"}]}
+        - {op: test, eq: [sales.code, {const: "BW"}]}
+    cite: "i8949 (2025) p. 10, code W"
+
+  - id: sales.h_code_other
+    printed: "(helper)"
+    label: "An adjustment code other than B or W applies"
+    type: Bool
+    expr: {op: test, eq: [sales.code, {const: "other"}]}
+    cite: "i8949 (2025) pp. 8-11, codes C, D, E, H, L, M, N, O, P, Q, R, S, T, X, Y, Z"
+
+  - id: sales.h_b_applies
+    printed: "(helper)"
+    label: "Code B adjustment is entered in column (g) (box A, D, G or J)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_basis_reported_box, {const: true}]}
+        - {op: test, eq: [sales.h_code_b, {const: true}]}
+    cite: "i8949 (2025) p. 8, code B: for box B/E/H/K enter the correct basis in column (e) and -0- in column (g); for box A/D/G/J correct the error in column (g)"
+
+  - id: sales.h_b_adj
+    printed: "(helper)"
+    label: "Worksheet for Basis Adjustments in Column (g): line 1 (basis shown on Form 1099-B or 1099-DA) minus line 2 (correct basis); positive per line 4, negative per line 3"
+    type: Dollars
+    expr: {op: subtract, from: sales.reported_basis, take: sales.correct_basis}
+    cite: "i8949 (2025) p. 11, Worksheet for Basis Adjustments in Column (g), lines 1-4"
+
+  - id: sales.h_zero
+    printed: "(helper)"
+    label: "Zero"
+    type: NonNegDollars
+    expr: {op: param, ref: sales.zero}
+    cite: "i8949 (2025) p. 8, code B: enter -0- in column (g); p. 10, code W: enter -0-"
+
+  - id: sales.h_b_part
+    printed: "(helper)"
+    label: "Code B adjustment in column (g)"
+    type: Dollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_b_applies, {const: true}]}
+          then: sales.h_b_adj
+        - guard: {op: test, eq: [sales.h_b_applies, {const: false}]}
+          then: sales.h_zero
+    cite: "i8949 (2025) pp. 8, 11, code B and Worksheet for Basis Adjustments in Column (g)"
+
+  - id: sales.h_w_part
+    printed: "(helper)"
+    label: "Code W: nondeductible wash sale loss as a positive number in column (g)"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard: {op: test, eq: [sales.h_code_w, {const: true}]}
+          then: sales.wash_loss
+        - guard: {op: test, eq: [sales.h_code_w, {const: false}]}
+          then: sales.h_zero
+    cite: "i8949 (2025) p. 10, code W; i1040sd (2025) p. 5, Wash Sales"
+
+  - id: sales.h_loss
+    printed: "(helper)"
+    label: "Loss on this sale: correct basis minus proceeds, if more than zero"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sales.correct_basis, take: sales.proceeds}
+    cite: "i1040sd (2025) p. 5, Wash Sales: 'Enter as a positive number in column (g) the amount of the loss not allowed'"
+
+  - id: sales.h_wash_excess
+    printed: "(helper)"
+    label: "Wash sale loss entered is more than the loss on this sale"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [sales.h_code_w, {const: true}]}
+        - {op: test, gt: [sales.wash_loss, sales.h_loss]}
+    cite: "i1040sd (2025) p. 5, Wash Sales; p550 (2025) p. 87, Loss and gain on same day"
+    note: "Consistency check. The disallowed amount is 'the amount of the loss not allowed', so it cannot be more than the loss on the sale. This is the limit the wash_loss input states."
+
+  - id: sales.g
+    printed: "(g)"
+    label: "Amount of adjustment to gain or loss. If you entered an amount in column (g), enter a code in column (f)."
+    type: Dollars
+    expr: {op: sum, of: [sales.h_b_part, sales.h_w_part]}
+    refuses:
+      - sales.h_code_other
+      - {when: sales.h_wash_excess, when_known: true}
+    shown_when: sales.h_has_code
+    cite: "i8949 (2025) p. 8, Column (g)—Amount of Adjustment, More than one code (enter the net adjustment); pp. 8, 10, 11, codes B and W"
+    note: "Encoded only for codes B, W and BW. Any other code (sales_code 'other') refuses, because its column (g) amount (for example E, D, O, L or N) cannot be derived from the supplied inputs. Column (g) is left blank when no code applies, so the line is shown only when a code is entered; its value is then zero."
+
+  - id: sales.one
+    printed: "(helper)"
+    label: "One (this sale counted once)"
+    type: Count
+    expr: {op: param, ref: sales.one}
+    cite: "i8949 (2025) p. 3, Line 1: enter the details of each transaction on a separate row"
+    note: "The IRS pages do not determine this interface. Read as a per-entry count of 1, so other lines can count sales with sum_over; taken from the sales.one parameter."
+```

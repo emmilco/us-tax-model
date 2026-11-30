@@ -1028,6 +1028,96 @@
       }
     },
     {
+      "id": "sc.not_at_risk.profit_year",
+      "covers": [
+        "sc:refuse"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Predicted from the archived sources before evaluating: a business with $50,000 of receipts and no costs (line 31 a profit) with some investment not at risk. p925 p. 19, At-Risk Limits: losses allowed earlier are recaptured when the amount at risk falls below zero, which this tool does not figure; the No to the at-risk question refuses in a year with a profit as in a year with a loss. BUG-1426.",
+      "inputs": {
+        "$sc@person[taxpayer]": [
+          "b"
+        ],
+        "person[taxpayer].sc[b].line1": 5000000,
+        "person[taxpayer].sc[b].at_risk": false
+      },
+      "expect": {
+        "person[taxpayer].sc[b].line31": {
+          "kind": "money",
+          "cents": 5000000
+        },
+        "person[taxpayer].sc[b].profit_allowed": {
+          "kind": "refusal",
+          "gate": "person[taxpayer].sc[b].not_at_risk",
+          "form": "Form 6198 (At-Risk Limitations)",
+          "remedy": "A business with an amount not at risk is outside this tool in a year with a profit too (when the amount at risk falls below zero, losses deducted earlier are recaptured).",
+          "cite": {
+            "doc": "p925",
+            "locator": "p. 19, At-Risk Limits, \"If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero\"",
+            "revision": "2025",
+            "snapshot": "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3",
+            "tax_year": 2025
+          }
+        },
+        "s1.line3": {
+          "kind": "refusal",
+          "gate": "person[taxpayer].sc[b].not_at_risk",
+          "form": "Form 6198 (At-Risk Limitations)",
+          "remedy": "A business with an amount not at risk is outside this tool in a year with a profit too (when the amount at risk falls below zero, losses deducted earlier are recaptured).",
+          "cite": {
+            "doc": "p925",
+            "locator": "p. 19, At-Risk Limits, \"If your losses from an at-risk activity are allowed, they’re subject to recapture in later years if your amount at risk is reduced below zero\"",
+            "revision": "2025",
+            "snapshot": "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3",
+            "tax_year": 2025
+          }
+        }
+      }
+    },
+    {
+      "id": "sc.at_risk_prior.refused",
+      "covers": [
+        "sc:refuse"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Predicted from the archived sources before evaluating: a business with $50,000 of receipts and no costs whose earlier return limited its loss under the at-risk rules (Form 6198). p925 p. 19, At-Risk Limits: a loss disallowed by the at-risk limits is a deduction of the same activity in the next year, which this tool does not carry; refused at line 1 whatever the year's result. BUG-1458.",
+      "inputs": {
+        "$sc@person[taxpayer]": [
+          "b"
+        ],
+        "person[taxpayer].sc[b].line1": 5000000,
+        "person[taxpayer].sc[b].at_risk_prior": true
+      },
+      "expect": {
+        "person[taxpayer].sc[b].line1": {
+          "kind": "refusal",
+          "gate": "person[taxpayer].sc[b].at_risk_prior",
+          "form": "Form 6198 (at-risk limits, earlier year)",
+          "remedy": "A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198.",
+          "cite": {
+            "doc": "p925",
+            "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\"",
+            "revision": "2025",
+            "snapshot": "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3",
+            "tax_year": 2025
+          }
+        },
+        "s1.line3": {
+          "kind": "refusal",
+          "gate": "person[taxpayer].sc[b].at_risk_prior",
+          "form": "Form 6198 (at-risk limits, earlier year)",
+          "remedy": "A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 or owe recapture of losses allowed before; this tool does not prepare Form 6198.",
+          "cite": {
+            "doc": "p925",
+            "locator": "p. 19, At-Risk Limits, \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year\"",
+            "revision": "2025",
+            "snapshot": "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3",
+            "tax_year": 2025
+          }
+        }
+      }
+    },
+    {
       "id": "stage14.refuse.inventory",
       "covers": [
         "sc:refuse"

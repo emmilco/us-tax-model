@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer deducted losses from this business in earlier years with all of the investment at risk, so no Form 6198 was required or filed and nothing was held back, but this year the amount at risk drops below zero (for example, through nonrecourse borrowing or withdrawals), which triggers recapture; this filer truthfully answers No."
+    source_text: "p925 p. 19: \"If your losses from an at-risk activity are allowed, they're subject to recapture in later years if your amount at risk is reduced below zero.\" and \"File Form 6198 with your tax return if: a. You have a loss ... and b. You aren't at risk for some of your investment in the activity.\""
+    why: "Recapture reaches any earlier allowed loss, not only losses reported on a Form 6198 or limited by it. The refusal is meant to catch recapture, but the question asks only about a prior Form 6198 or a held-back loss, so this case passes the gate."
+    bound: ""
+```

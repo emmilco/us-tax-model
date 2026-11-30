@@ -328,6 +328,7 @@ form:
           - The basis of inherited property is generally its fair market value at the date of death; or its fair market value on the alternate valuation date, or the special-use value of real property used in farming or another closely held business, if the personal representative elected that valuation; or the decedent's adjusted basis in land to the extent of the value excluded from the taxable estate as a qualified conservation easement.
           - If no Form 706 was filed, or the executor was not required to give you a Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes.
           - For appreciated property (fair market value more than its adjusted basis on the day it was given) that you or your spouse gave the decedent as a gift during the 1-year period ending on the date of death, your basis is the decedent's adjusted basis immediately before death.
+          - For property of a decedent who died in 2010 whose executor filed Form 8939 (the Section 1022 Election), the basis is the modified carryover basis: generally the lesser of the decedent's adjusted basis or the fair market value at the date of death, increased by any Basis Increase the executor allocated, as shown on the statement the executor gave you.
           - For property you inherited, if a Schedule A (Form 8971) you received shows in Part II, column (f), that the property increased the estate tax liability, start from an initial basis equal to or less than the final estate tax value in Part II, column (h), then adjust it.
 
           Trades, transfers from a spouse, services and the 2001 election:
@@ -356,7 +357,9 @@ form:
           acquire the digital asset, including transaction fees, commissions, transfer taxes, and other acquisition
           costs."; p. 6, Schedule A (Form 8971)—Consistent basis
           reporting, "In this case, first use an amount that is equal to or less than the final estate tax value listed in
-          Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property."; p550
+          Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property."; i8939 p. 1,
+          "the modified carryover basis rules of section 1022", "Generally, the recipient’s basis is the lesser of the decedent’s
+          adjusted basis or the fair market value (FMV) at the date of the decedent’s death"; i8939 p. 2, Statement to Recipients; p550
           p. 86, "If your loss was disallowed because of the wash sale rules, add the disallowed loss to the cost of the new
           stock or securities (except in (4) above)." and "Instead, you must increase the basis of the stock used to close
           the short sale by that amount."; i8949 p. 7, "Increase your basis by any amount you included in income upon grant
@@ -678,8 +681,10 @@ form:
       refuses:
         - when: sales.special
           form: Schedule D special gains worksheets
-          remedy: Sales of collectibles, section 1202 stock or section 1250 property, and sales of an interest in a
-            partnership, S corporation or trust that holds collectibles or section 1250 property, are unsupported.
+          remedy: Sales of collectibles, section 1202 stock or section 1250 property, of an interest in a partnership, S
+            corporation or trust that holds collectibles or section 1250 property, and the other special sales asked about
+            (an NFT of a collectible, a loss after an extraordinary dividend, a constructive ownership or conversion
+            transaction, a carried interest held 3 years or less, a qualified opportunity fund investment) are unsupported.
           cite:
             doc: i1040sd
             locator: pp. 11–12, lines 18 and 19

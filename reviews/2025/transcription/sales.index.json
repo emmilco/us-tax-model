@@ -5,8 +5,8 @@
  "base": "9d3118026893a1c312a9f2d8f6ed48ff9175923e1c54b7d5ae7765d55be6842d",
  "head_rows": {
   "printed lines compared": "6",
-  "agree / disagree / missing": "2 / 4 / 0",
-  "line-scoped reviews": "3 (latest 2026-11-24); see Line-scoped reviews"
+  "agree / disagree / missing": "3 / 3 / 0",
+  "line-scoped reviews": "4 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -24,23 +24,22 @@
   },
   {
    "key": "sales.one",
-   "record": "01faf8fb915fed3075e38847fa3564fb93a9178ef89879e7876c62ed85d34a2b",
+   "record": "940f6e97cd798587e261d6c9c8fdcb69af59c3c3f0090d075612f1309bd788cb",
    "status": "AGREE",
-   "subject_key": "5842ecfaae70197d3e209909f3f358f636c65f19027d87a4c6bbbf266a656a30"
+   "subject_key": "0a477fa2b51a4c8636c8dc4e0c73225550475dffdf238492c1daf7cf71804c92"
   },
   {
    "key": "(e)",
-   "record": "01faf8fb915fed3075e38847fa3564fb93a9178ef89879e7876c62ed85d34a2b",
-   "status": "DISAGREE",
-   "ruling": "Ruling: representation; as the earlier ruling: the reply's value is the project's (reported basis for boxes A, D, G and J; correct basis otherwise). It differs only in hiding the column on the aggregate route; the project carries (e) on every entry because Schedule D lines 1a and 8a total column (e) of the aggregated entries (i1040sd p. 10, Lines 1a and 8a). Triage (this pass): 1,573/1,845 agree; no value difference; 33 candidate-hides-shown (aggregate entries), 237 candidate-unknown (the reply reads sales.route, asked only when sd.route_each is Yes), 2 project-unknown on incomplete records. Rerun because the line sits on the sales form, whose sales.special is now derived from the per-return sd.special_any (BUG-1127); the line itself is unchanged.",
-   "subject_key": "23b4999025ab2b404601d08427af8896a355a1a72d8ac0f549d3f4f41c4580e8"
+   "record": "940f6e97cd798587e261d6c9c8fdcb69af59c3c3f0090d075612f1309bd788cb",
+   "status": "AGREE",
+   "subject_key": "aaae2c4b9e0cf9489f7cf522094356073baf09b3c0fa6d9bd1b006c0184d8bf1"
   },
   {
    "key": "(g)",
-   "record": "01faf8fb915fed3075e38847fa3564fb93a9178ef89879e7876c62ed85d34a2b",
+   "record": "940f6e97cd798587e261d6c9c8fdcb69af59c3c3f0090d075612f1309bd788cb",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; as the earlier rulings: the reply's own refusal of a code W loss figured from the correct basis refuses entries the project computes (i8949 p. 10, code W, the nondeductible loss entered as a positive adjustment from the broker's or the filer's figure, sales.wash_loss), and it hides the column where no code applies, which on the aggregate route is the project's $0. Triage (this pass): 1,729/1,845 agree; no value difference; 2 candidate-refuses and 3 project-refuses on refused returns, 104 candidate-unknown (sales.route read where unasked), 7 project-unknown on incomplete records. Rerun because the form's sales.special is now derived from sd.special_any (BUG-1127); the line itself is unchanged.",
-   "subject_key": "cdb2c858c0ff5f4d9623f5e05feac637ecd187efc5a6b0843097d1b4fb60ca5d"
+   "ruling": "Ruling: representation and scope; as the earlier rulings of this line: i8949 p. 8, code B, \"Correct the error by entering an adjustment in column (g)\"; i8949 p. 10, code W. Values on the supported case are the project's (reported less correct basis for code B or BW on boxes A and D, plus the wash-sale loss for W or BW); codes other than B and W are refused by the project at sales.bad_code, as the reply refuses them, and its hiding the column with no code shows the project's $0. The line was rerun only because sales.correct_basis's source gained the 2010 Form 8939 carryover-basis sentence (BUG-1457), no expression change. Project stands.",
+   "subject_key": "96b6609e6b902086b5fdcbad62843cff5435f96fe265c58b816e17b577e647e3"
   },
   {
    "key": "(h)",
@@ -53,16 +52,16 @@
  "subjects": {
   "sales.route_if_chosen": "315219a45c1f5c9aaac7ee892631f48376b2ea29797dc0d2a21b65e861d12985",
   "sales.digital": "d4adf13114fb00bdd0ffce57f00f4f6a0d41604bc280f9c27bbfce801e1b43ac",
-  "sales.one": "23893fc0cf61959ebfb2801b268a9807b1a672667c9793186e2ba1932ce7fe28",
-  "(e)": "f0b64a1ca5b1d25875cf13489b6ce88d2d02247434e8287593e4f29f479de0b5",
-  "(g)": "6dfade7885d1a1b95f2443bc3431ba399b1dfc5a016aac39967292c1e2433cbf",
+  "sales.one": "f82e96eff45600a29373aeb739fbb9bc9a59fd2f5f93823ffaa7401ea773bf00",
+  "(e)": "d0fc9ff6deeaec19e46fd28ba4436d0234ff7e3f977c776b6150e25bd7ceeb34",
+  "(g)": "e007fffb7363e0ec0a60b62f264f588e0e8ade209bdeea58a5bc1dee23612ccd",
   "(h)": "d15e7017095f8267fcd08e1b14e6d02dcb3c973d56402a416b401f48bbcf3353"
  },
  "__rest__": "d66e458afa5745f8eec417fb8e25dc768244f7e1dca0d2d0114dfbf47d7cba76",
  "foreign": {
   "sales.route_if_chosen": "035e230f1191202dc068a51ad305f0c024defb44bb86987e3ec1055d82d92152",
   "sales.digital": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "sales.one": "a1810495d21f5ad6d53ce0a3e234edabd6a14a5d49a34eb94c3ec0826b1c0aeb",
+  "sales.one": "940199edee63c4afa4acf6537a93301fd82f7b803d7473510aa79a853aa7c417",
   "(e)": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "(g)": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "(h)": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"

@@ -300,7 +300,7 @@
      "n": 1,
      "kind": "WIDE",
      "class": "real, low",
-     "evidence": "i5329 p. 5, exception 13 (457 plan). A correctly coded 7 under 59\u00bd draws Yes and retirement.screen_refused refuses. Over-refusal. BUG-0499."
+     "evidence": "i5329 p. 5, exception 13 (457 plan). A correctly coded 7 under 59½ draws Yes and retirement.screen_refused refuses. Over-refusal. BUG-0499."
     },
     {
      "n": 2,
@@ -449,7 +449,7 @@
      "n": 1,
      "kind": "WIDE",
      "class": "wrong",
-     "evidence": "carloan.col_ii is zero unless carloan.eligible, else carloan.sc_allocated, which prorates the Schedule C interest by the qualifying part of the loan (sc_mixed_prorated, sc_refi; fr-2025-24154 p. 23, \u00a7 1.163-16(g)(1)). The full answer never reaches 22(ii) unreduced."
+     "evidence": "carloan.col_ii is zero unless carloan.eligible, else carloan.sc_allocated, which prorates the Schedule C interest by the qualifying part of the loan (sc_mixed_prorated, sc_refi; fr-2025-24154 p. 23, § 1.163-16(g)(1)). The full answer never reaches 22(ii) unreduced."
     }
    ],
    "bugs": []
@@ -462,7 +462,7 @@
      "n": 0,
      "kind": "WIDE",
      "class": "real, changes value",
-     "evidence": "fr-2025-24154 \u00a7 1.163-16(d)(8): negative equity is the trade-in debt \"to the extent such indebtedness exceeds the vehicle's trade-in value\", so the trade-in value is already netted; (d)(2)(iii)(B) applies \"any down payment (or other consideration provided by the taxpayer ...)\" first against negative equity. The question's \"or other consideration you provided\" invites the gross trade-in value; carloan.nonqualifying_debt = nonqualifying - down (floor 0) then drops, raising carloan.mixed_qualifying and 22(iii). Trade-ins with negative equity are common.",
+     "evidence": "fr-2025-24154 § 1.163-16(d)(8): negative equity is the trade-in debt \"to the extent such indebtedness exceeds the vehicle's trade-in value\", so the trade-in value is already netted; (d)(2)(iii)(B) applies \"any down payment (or other consideration provided by the taxpayer ...)\" first against negative equity. The question's \"or other consideration you provided\" invites the gross trade-in value; carloan.nonqualifying_debt = nonqualifying - down (floor 0) then drops, raising carloan.mixed_qualifying and 22(iii). Trade-ins with negative equity are common.",
      "bug": "BUG-0512"
     },
     {
@@ -512,7 +512,7 @@
      "n": 0,
      "kind": "NARROW",
      "class": "real, low",
-     "evidence": "fr-2025-24154 \u00a7 1.163-16(d)(4) cap; on 'death' the tool takes the mixed path, where carloan.mixed/nonqualifying ask about \"cash paid to you\", so a cash-out is still excluded; only rolled-in fees escape. A 2025 loan inherited and refinanced within 2025 is vanishingly rare.",
+     "evidence": "fr-2025-24154 § 1.163-16(d)(4) cap; on 'death' the tool takes the mixed path, where carloan.mixed/nonqualifying ask about \"cash paid to you\", so a cash-out is still excluded; only rolled-in fees escape. A 2025 loan inherited and refinanced within 2025 is vanishingly rare.",
      "bug": "BUG-0515"
     },
     {
@@ -535,7 +535,7 @@
      "n": 0,
      "kind": "WIDE",
      "class": "real, low",
-     "evidence": "fr-2026-18219 p. 24, \u00a7 1.163-16(d)(2)(i), 'include, but are not limited to'; the help's list reads as closed and 'other goods or services' is not limited to items unrelated to the vehicle (d)(2)(ii). A Yes reaches carloan.nonqualifying, where the filer may still leave the item out. BUG-1452."
+     "evidence": "fr-2026-18219 p. 24, § 1.163-16(d)(2)(i), 'include, but are not limited to'; the help's list reads as closed and 'other goods or services' is not limited to items unrelated to the vehicle (d)(2)(ii). A Yes reaches carloan.nonqualifying, where the filer may still leave the item out. BUG-1452."
     }
    ],
    "bugs": [
@@ -571,7 +571,7 @@
      "n": 0,
      "kind": "WIDE",
      "class": "out of scope",
-     "evidence": "carloan.refi_whole = no makes carloan.refi_nested true, which refuses carloan.refi_qualifying (\"Refinancing of a loan that was itself only partly a qualifying vehicle loan\"; \u00a7 1.163-16(d)(2)(iii) and (d)(4)). The honest-answer gap in refi_whole itself is ruled on carloan.refi_whole#1.",
+     "evidence": "carloan.refi_whole = no makes carloan.refi_nested true, which refuses carloan.refi_qualifying (\"Refinancing of a loan that was itself only partly a qualifying vehicle loan\"; § 1.163-16(d)(2)(iii) and (d)(4)). The honest-answer gap in refi_whole itself is ruled on carloan.refi_whole#1.",
      "gate": "carloan.refi_nested"
     }
    ],
@@ -585,7 +585,7 @@
      "n": 0,
      "kind": "UNCLEAR",
      "class": "real, low",
-     "evidence": "fr-2026-18219 p. 24, \u00a7 1.163-16(d)(2)(i) names key fob plans, protection products and accessories that are components of the vehicle; the prompt's add-ons omit them. A wrong No refuses (carloan.refi_nested), no amount is computed wrongly. BUG-1452."
+     "evidence": "fr-2026-18219 p. 24, § 1.163-16(d)(2)(i) names key fob plans, protection products and accessories that are components of the vehicle; the prompt's add-ons omit them. A wrong No refuses (carloan.refi_nested), no amount is computed wrongly. BUG-1452."
     }
    ],
    "bugs": [
@@ -873,35 +873,36 @@
    ]
   },
   "unruled:sc.at_risk#1": {
-   "subject_sha": "c8ffb5bf26864a5b0cc1649c7b50a479733bd3682746650f0b66b1e65353cb17",
-   "reason": "Each case only refuses a return the tool could compute (box 32a); no amount is wrong.",
+   "subject_sha": "a3a9bb3a4f73c11fc2dd6fba828551f6c0968431b05f0f0c5db96df772ea0be8",
+   "reason": "As ruled on the earlier sample: each case only refuses a return the tool could compute.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "accepted (over-refusal)",
-     "evidence": "p925 p. 23 allows a related lender on commercially reasonable terms; the help names only unrelated lenders, the side that refuses rather than lets a limited loss through (the coordinator's rule under the owner's delegation of 2026-11-24: where unsure, do not understate tax). A related lender's nonrecourse mortgage is refused (Form 6198)."
+     "evidence": "p925 p. 23, government-guaranteed financing; the help names government loans; refuses, never lets a limited loss through."
     },
     {
      "n": 1,
      "kind": "NARROW",
      "class": "accepted (over-refusal)",
-     "evidence": "p925 p. 23, financing 'loaned from or guaranteed by any federal, state, or local government': a privately made, government-guaranteed mortgage from a lender that is not a regular lender is refused, never computed wrongly. Rare."
+     "evidence": "p925 p. 23, a related lender on commercially reasonable terms; refused only."
     },
     {
      "n": 2,
      "kind": "NARROW",
      "class": "accepted (over-refusal)",
-     "evidence": "p925 p. 23 disregards incidental property and other property under 10% of the collateral; 'secured only by that real estate' refuses such a mortgage. Over-refusal only."
+     "evidence": "p925 p. 23 disregards incidental property and under-10% collateral; 'secured only by that real estate' refuses such a mortgage; refused only."
     },
     {
      "n": 3,
-     "kind": "UNCLEAR",
+     "kind": "WIDE",
      "class": "presentation",
-     "evidence": "The prompt's 'nothing lent by someone with a stake in the business' and the help's related-lender sentence follow i1040sc p. 15, 'a person who has an interest in the business other than as a creditor'; a filer who reads a bank as having a stake answers No and is refused, never computed wrongly."
+     "evidence": "The help's 'a bank or other regular lender not related to you, the seller or anyone paid for promoting the property' names the seller and promoter themselves; the reading the finding fears needs 'related to' to govern both, which the sentence does not say. The prompt's 'nothing lent by someone with a stake' also catches a seller-lender."
     }
    ],
-   "bugs": []
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sc.f7206_line1#1": {
    "subject_sha": "c777293e550deb2289c81d26e7e42bb372f38052831ead15d5ed51bd15019619",
@@ -5069,31 +5070,67 @@
    "bugs": []
   },
   "unruled:retirement.exc_amount#1": {
-   "subject_sha": "88ce2dc9c12084f85b0cd1af2d38def3552b1975a969867db861bd6d469d58c5",
-   "reason": "No defect: the number of births or adoptions is asked.",
+   "reason": "Three lows fixed in a bank prompt; the earlier first-home distributions are asked.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "p590b p. 27, \"The education must be for you, your spouse, or the children or grandchildren of you or your spouse.\" Fixed: the 08 bullet names them (BUG-1470)."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "p590b p. 27 lists test fees, dual enrollment fees and therapies for students with disabilities. Fixed: the 08 bullet lists them (BUG-1470)."
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
      "class": "covered",
-     "evidence": "person.x_births: \"For how many births or adoptions (children born or adopted, each counted once) did you take the birth or adoption ...\"; the $5,000 cap (f5329.cap_birth) is applied per birth.",
-     "line": "person.x_births"
+     "evidence": "person.x_prior09, 'Total of your earlier IRA distributions (before 2025) for which the first-home exception was used', reduces the $10,000 limit applied per person.",
+     "line": "person.x_prior09"
+    },
+    {
+     "n": 3,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "Asked per Form 1099-R; the same year's costs could be counted for two distributions. Fixed: 'Count costs or premiums only once: not ones you counted for another Form 1099-R' (BUG-1470)."
     }
    ],
-   "bugs": []
+   "bugs": [
+    "BUG-1470"
+   ],
+   "subject_sha": "c555a9b3027bb9b7dcc59d6a104a385cb8da08e2857a2faa5a3b064c616353d3",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:retirement.exception#1": {
-   "reason": "Several exceptions are refused by the early-distribution screen.",
+   "reason": "Two lows of the lane's new labels, fixed in the bank; code 99 is never needed.",
    "findings": [
     {
      "n": 0,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "i5329 p. 5, 02, \"(if from an employer plan, payments must begin after separation from service)\"; the label dropped the 'if'. Fixed: '(if from a job's plan, begun after you left the job)' (BUG-1470)."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "p590b p. 25, a surviving spouse who treats an inherited IRA as their own may owe the additional tax on a later early distribution. Fixed: 04 reads 'not from an IRA you, as the surviving spouse, treated as your own' (BUG-1470)."
+    },
+    {
+     "n": 2,
      "kind": "TYPE",
      "class": "covered",
-     "evidence": "retirement.early_screen, asked before the exception, refuses 'more than one exception to the 10% additional tax applies to it', so code 99 is never needed."
+     "evidence": "retirement.early_screen refuses 'more than one exception to the 10% additional tax applies to it', so code 99 is never needed (as the ruling of 2026-11-24)."
     }
    ],
-   "subject_sha": "531f72d2d09dfd124a91144d86fdbc73495b27b5ede947f44eb7fe090f1efa01",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1470"
+   ],
+   "subject_sha": "421296be82e81c4d228a83843e681a76989f27e1e21f5c036faa31ef33e9d286",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:retirement.months#1": {
    "subject_sha": "43443c7b40865b0f9ae9f89eecc7a163d949dd24edcc47337f8d6d0d57905676",
@@ -6650,48 +6687,92 @@
    "bugs": []
   },
   "unruled:sa.line11#1": {
-   "subject_sha": "d91d6d85887e936619c19b22dd424b5439347c12349077de585d9a491ac3cbd2",
-   "reason": "Lows: the terse wording does not list the nondeductible payments or the substantiation and travel rules; the income limits are refused.",
+   "subject_sha": "56af5ab66636a33abf252723376d033bf1690867fe3709e8961f38c74f5b5f57",
+   "reason": "Lows filed together; the income limits are refused.",
    "findings": [
     {
      "n": 0,
-     "kind": "WRONG_FIGURE",
-     "class": "covered",
-     "evidence": "sa.charity_limited (\"Are any charitable deductions reduced by income limits, or carried over\") refuses Schedule A through sa.charity_limited_if_gifts.",
-     "line": "sa.charity_limited (refusal on sa.line17 and others)"
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "Treaty-country charities (i1040sca p. 10) are not named; deduction understated only.",
+     "bugs": [
+      "BUG-1489"
+     ]
     },
     {
      "n": 1,
-     "kind": "WIDE",
+     "kind": "NARROW",
      "class": "real, low",
-     "evidence": "The question says \"Deductible ... after benefits received\"; i1040sca p. 10 Amounts You Can't Deduct is not listed and the state tax credit reduction is not named (sa.line5a mentions it). Wording; the word \"Deductible\" points the right way.",
-     "bug": "BUG-0573"
+     "evidence": "Whaling captains' costs (i1040sca p. 9) are not asked; rare; understated only.",
+     "bugs": [
+      "BUG-1489"
+     ]
     },
     {
      "n": 2,
      "kind": "WIDE",
      "class": "real, low",
-     "evidence": "The question says \"after ... required substantiation\"; the help does not repeat it. Presentation.",
-     "bug": "BUG-0573"
+     "evidence": "Pleasure travel (i1040sca p. 10) not excluded in the help.",
+     "bugs": [
+      "BUG-1489"
+     ]
     },
     {
      "n": 3,
      "kind": "WIDE",
      "class": "real, low",
-     "evidence": "Travel with a significant element of personal pleasure is rare among out-of-pocket volunteer costs.",
-     "bug": "BUG-0573"
+     "evidence": "College athletic seating rights (i1040sca p. 10) not named.",
+     "bugs": [
+      "BUG-1489"
+     ]
     },
     {
      "n": 4,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "The $250 acknowledgment rule (i1040sca p. 9) is not stated.",
+     "bugs": [
+      "BUG-1489"
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "Repaid amounts (i1040sca p. 9) are named only as 'refunded gifts'.",
+     "bugs": [
+      "BUG-1489"
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "'state tax credit' omits a local credit (p526 p. 5).",
+     "bugs": [
+      "BUG-1489"
+     ]
+    },
+    {
+     "n": 7,
+     "kind": "WRONG_FIGURE",
+     "class": "covered",
+     "evidence": "sa.charity_limited, asked of every filer who gave before line 11, refuses when an income limit reduces any gift (sa.charity_limited_if_gifts on lines 13, 14 and 17)."
+    },
+    {
+     "n": 8,
      "kind": "UNCLEAR",
      "class": "real, low",
-     "evidence": "\"Cash or check\" is Schedule A line 11's own wording, and sa.gifts lists \"cash, check, card or payroll deduction\"; few filers would leave card gifts out.",
-     "bug": "BUG-0573"
+     "evidence": "The 14-cent rate (i1040sca p. 9) is not given.",
+     "bugs": [
+      "BUG-1489"
+     ]
     }
    ],
    "bugs": [
-    "BUG-0573"
-   ]
+    "BUG-1489"
+   ],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sa.line5b#1": {
    "subject_sha": "fb08adf9a49eb24fbfc483073f9b3e8899dbdc26690737088a3a5d8eb21fac6c",
@@ -6791,25 +6872,77 @@
    "bugs": []
   },
   "unruled:sales.correct_basis#1": {
-   "subject_sha": "75d6ec717056ca18daff0e24d4e7957a654200eb4a14746a4b1e4aec61eddc93",
-   "reason": "No defect: both cases concern property other than securities, refused for the return.",
+   "subject_sha": "0e6603b47db756f2ada27be394489b4b86d7402831efe3da802b2631ebd90d9f",
+   "reason": "Pre-existing lows of the short prompt, filed together; this lane's 2010 sentence is not attacked.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
-     "class": "out of scope",
-     "evidence": "The sales form covers securities (\"manually classified securities transactions\"); other property is \"other income\" under scope.other_income (\"Kinds this question is not about: ... supported securities sales\"); depreciable real property is also refused by sales.special.",
-     "gate": "scope.other_income (refusal on f1040.line8)"
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
     },
     {
      "n": 1,
      "kind": "NARROW",
-     "class": "out of scope",
-     "evidence": "Property bought on a time-payment plan is not a securities sale; refused by scope.other_income.",
-     "gate": "scope.other_income (refusal on f1040.line8)"
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
+    },
+    {
+     "n": 4,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
+    },
+    {
+     "n": 5,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
+    },
+    {
+     "n": 6,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "The line's source states the rule; the interview prompt and help do not (i8949 pp. 6-7; p550 pp. 59-61, 86).",
+     "bugs": [
+      "BUG-1490"
+     ]
     }
    ],
-   "bugs": []
+   "bugs": [
+    "BUG-1490"
+   ],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sales.proceeds#1": {
    "subject_sha": "ad37f14df200e062c709f9ea102ce53ab6daf359548bf97a48331d7de7f3c949",
@@ -7948,17 +8081,35 @@
    ]
   },
   "unruled:sche.qbi_business#1": {
-   "reason": "The prior-year test only widens the refusal.",
+   "subject_sha": "88ad8be8dc5707ea1550e79165d0f5d02a2012f23bf9feb1f695eca5f78211b4",
+   "reason": "One low filed; the entity case is refused by scope.k1; the prior-year test only widens the refusal.",
    "findings": [
     {
      "n": 0,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "Self-rental (i8995 p. 2) not named; QBI understated, tax overstated.",
+     "bugs": [
+      "BUG-1491"
+     ]
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "A rental held through a partnership or S corporation comes on a K-1, refused by scope.k1."
+    },
+    {
+     "n": 2,
      "kind": "WIDE",
      "class": "accepted WIDE",
-     "evidence": "As ruled in the screen review: the 2024 Form 8995 test refuses a filer with no 2025 claim; coverage only."
+     "evidence": "As ruled before: the 2024 Form 8995 test refuses a filer with no 2025 claim; coverage only."
     }
    ],
-   "subject_sha": "ac5e9f658bc9d45cead89308629a7d742b785b995a6413be52c501027bf1cac0",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1491"
+   ],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:rprop.basis#1": {
    "subject_sha": "907dca76ab8e3fa8d162d91564d156c8b0e1468bce9e65279b0ae851e1103a7a",
@@ -8059,66 +8210,214 @@
    "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:sa.property_tax_leave_out#1": {
-   "reason": "Finding 0 filed; the others overstate tax only.",
+   "subject_sha": "5efc4d380b370e0cc8eab3d13cd736ec118764e822d9b86eb4f4a555d0c41855",
+   "reason": "No defect: the special-levy case is a list item of the parent; the refund readings overstate tax only.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1434 (hand-off: sa)."
+     "class": "covered",
+     "evidence": "The parent sa.property_tax_other_any lists 'a special tax charged only on some properties', the non-uniform levy."
     },
     {
      "n": 1,
      "kind": "WIDE",
      "class": "accepted WIDE",
-     "evidence": "Leaving out a 2026 refund keeps the deduction lower: tax overstated, not understated."
+     "evidence": "Leaving out a refund received in 2026 lowers the deduction: tax overstated, not understated (as ruled on the earlier sample)."
     },
     {
      "n": 2,
      "kind": "UNCLEAR",
      "class": "accepted WIDE",
-     "evidence": "Reducing the deduction by an earlier year's refund overstates tax only."
-    },
-    {
-     "n": 3,
-     "kind": "UNCLEAR",
-     "class": "accepted WIDE",
-     "evidence": "Leaving out a deductible maintenance charge overstates tax only."
+     "evidence": "Either reading of '2025 tax' leaves out at most a refund the text would keep; tax overstated only."
     }
    ],
-   "subject_sha": "0f809fac4d581e81821a7fce902a72ec8d3c07b9c8d3072dfe043ce961d5af58",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sd.special_any#1": {
-   "reason": "All four filed as one low (hand-off: sd).",
+   "subject_sha": "d725668b5656459ac71a7db4c44699e9b7d7ac94306d07acedb6fca2dbb8afa0",
+   "reason": "One low filed; the other two only refuse.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1435 (hand-off: sd)."
+     "class": "real, low",
+     "evidence": "i8949 p. 3, section 1061 covers services of a related person and indirect holding; the item names only the filer's own work.",
+     "bugs": [
+      "BUG-1492"
+     ]
     },
     {
      "n": 1,
-     "kind": "NARROW",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1435 (hand-off: sd)."
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A mutual fund holding some metal answered Yes refuses a return the tool could prepare; over-refusal."
     },
     {
      "n": 2,
-     "kind": "NARROW",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1435 (hand-off: sd)."
-    },
-    {
-     "n": 3,
-     "kind": "NARROW",
-     "class": "low defect",
-     "evidence": "Filed as BUG-1435 (hand-off: sd)."
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "A REIT share answered Yes refuses; over-refusal only."
     }
    ],
-   "subject_sha": "15b0007abb985f61f156b8a3e27702c2e5f3f637499a3a672228c3e9b593eaae",
-   "adjudication": "lane fx-lows adjudication, 2026-11-24 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [
+    "BUG-1492"
+   ],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:royalty.amt19#1": {
+   "reason": "One placement low filed; the 'other than what' wording fixed; section 179D does not arise on a royalty.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "out of scope",
+     "evidence": "i1040se p. 7, Line 19, energy efficient commercial building property is property of a commercial building placed in service; a royalty entry (minerals, copyrights, patents) places no building in service, and a building's owner reports it as a rental. No change."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "i1040se p. 7, Line 19, 'any ordinary and necessary expenses not listed on lines 5 through 18'. The royalty form asks only lines 10, 16 and 19, so interest, insurance, repairs, supplies and telephone land on line 19; totals and every later amount unchanged. Filed BUG-1471 (open, low, T-357)."
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "Fixed: the bank prompt reads 'Other costs of it, apart from the fees and taxes above and depletion' (amt10 and amt16 are asked just before it) (BUG-1474)."
+    }
+   ],
+   "bugs": [
+    "BUG-1471",
+    "BUG-1474"
+   ],
+   "subject_sha": "d83b6da69ce6e915adc846b27f1c903f636325ac342cd9c76757b07936b682ef",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:person.x_hsa_prior_excess#1": {
+   "reason": "Two lows of the prompt's year test, fixed in the bank.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "real, low",
+     "evidence": "f5329 p. 2, line 42 takes the 2024 Form 5329 line 48 amount; an excess withdrawn with its earnings by the 2024 due date leaves none. Fixed: 'with some of the extra not taken out by that year's return due date and not used up since' (BUG-1470)."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "A 2024 contribution made by April 15, 2025 counts for 2024. Fixed: the prompt asks of money put in 'for 2024 or an earlier year' and the help says 'Money put in for 2024 by April 15, 2025 counts' (BUG-1470)."
+    }
+   ],
+   "bugs": [
+    "BUG-1470"
+   ],
+   "subject_sha": "f77c2d875a0e7bbba4e1a81d41232cfc136241517e43d88abc0eb6e0d942464e",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:sa.property_tax_other_any#1": {
+   "subject_sha": "8902441c7d99d0e3ac77551441a300c507898f9acc1d6b75bb91919c06d78f1a",
+   "reason": "No defect: both readings only lower the deduction.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A Yes for a 2026 refund leads to leaving it out: deduction lower, tax overstated."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "As finding 0: the readings differ only toward a lower deduction."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:sb.fbar_required#1": {
+   "subject_sha": "5f18a990495dc33557445a65d0f28fdb29653cd7be8b2f70d2abf579c49b91a3",
+   "reason": "No defect: each misreading answers Yes and refuses (over-refusal only).",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "Adding both spouses' accounts can only turn a No into a Yes, which refuses the return (FBAR)."
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "accepted WIDE",
+     "evidence": "Counting a Puerto Rico account can only give a Yes, which refuses; sb.line7a's help says the territories count as inside."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:sb.line8#1": {
+   "subject_sha": "ec2d03c4471933d56c976af4e5c05918542e529280c7dea98b2b0db1134fca0c",
+   "reason": "No defect: both cases widen the Form 3520 refusal.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A fair-value payment for services answered Yes refuses a return the tool could prepare; over-refusal."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted (over-refusal)",
+     "evidence": "The help counts a loan still owed by a beneficiary or relative because i3520 p. 1 item 3 makes an outstanding qualified obligation a reporting duty; a non-qualified earlier loan is swept in too, refused only."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:sb.trust_any#1": {
+   "subject_sha": "2354cb5f663b129839766c5b0911869992ff8fdf3a5817f5fc769dc3be242a98",
+   "reason": "No defect: a 2026 tie only opens the questions beneath, which ask about 2025.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A Yes here opens sb.line8 and sb.trust_owner, both framed on 2025; no refusal follows from the parent alone."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:sc.at_risk_prior#1": {
+   "subject_sha": "89994f46da9352e38818c24a902a35a9646fe8cc64214c041c3599b07289be04",
+   "reason": "Covered: recapture without a Form 6198 history is caught by sc.at_risk, now asked of every business.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "sc.profit_allowed refuses on sc.not_at_risk in a year with a profit, and sc.loss_allowed in a year with a loss, so an amount at risk below zero is refused whatever the history (fixture sc.not_at_risk.profit_year)."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:scope.business_before#1": {
+   "subject_sha": "e4d1ed99a2380aef85d5ad8177f77a9d041c68076fc0a3545bd55aaf3a646539",
+   "reason": "Covered: activities first held in 2025 reach other refusals.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "A 2025 partnership or S corporation share comes with a 2025 K-1, refused by scope.k1; a 2025 rental is asked in the rental section (rental.not_at_risk, the passive rules of Form 8582 on its own lines)."
+    }
+   ],
+   "bugs": [],
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {}

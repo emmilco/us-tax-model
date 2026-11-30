@@ -30,7 +30,7 @@
 - **Encoded (Bool):** Input — Do you (or, on a joint return, your spouse) run any of your rentals as a business, renting it out to make money and being involved in it regularly and continuously?
 - Interpretation: amb.2025.rental_not_qbi
 - Expr: `{"op":"input","source":"Do you (or, on a joint return, your spouse) run any of your rentals as a business, renting it out to make money and being involved in it regularly and continuously?"}`
-- Cite: [i8995] p. 1, Trade or business, "an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you’re involved in the activity with continuity and regularity"; p. 2, "may still be treated as a trade or business for purposes of the QBI deduction if it’s a section 162 trade or business"; p. 1, "provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction" (2025; printed date 2026-01-26; sha256 875843ba)
+- Cite: [i8995] p. 1, Trade or business, "an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you’re involved in the activity with continuity and regularity"; p. 2, "may still be treated as a trade or business for purposes of the QBI deduction if it’s a section 162 trade or business"; p. 1, "provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction"; rp-2019-38 p. 7, "Rental services may be performed by owners, including owners of an RPE, or by employees, agents, and/or independent contractors of the owners" (2025; printed date 2026-01-26; sha256 875843ba)
 
 ## (helper) — `sche.accrual`
 

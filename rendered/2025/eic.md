@@ -384,7 +384,7 @@
 
 - **Authored helper label:** Enter the amount from Form 1040 or 1040-SR, line 1z
 - **Encoded (NonNegDollars):** Enter the amount from f1040 line 1z.
-- **Refusal:** when scope.schedule1 is true, cannot complete Clergy, church employees and statutory employees (EIC, Step 5, questions 1 and 2; Worksheet B). Clergy, church employee and statutory employee income are outside this tool. Cite: [i1040gi] p. 42, Step 5, questions 1 and 2; p. 43, Clergy and Church employees; p. 47, Worksheet B (2025; printed date 2026-02-25; sha256 482e9c48)
+- **Refusal:** when scope.schedule1 is true, cannot complete Schedule 1 items outside this tool, among them clergy, church employees and statutory employees (EIC, Step 5, questions 1 and 2; Worksheet B). An income or adjustment item on the Schedule 1 screens is outside this tool, and so is the earned income of clergy, church employees and statutory employees. Cite: [i1040gi] p. 42, Step 5, questions 1 and 2; p. 43, Clergy and Church employees; p. 47, Worksheet B (2025; printed date 2026-02-25; sha256 482e9c48)
 - **Shown on the values sheet only when:** Step 5 is reached (Steps 1 and 2 passed and Step 3 or 4 sends you to Step 5) (`eic.reached_step5`)
 - Expr: `{"from":"f1040.line1z","op":"copy"}`
 - Cite: [i1040gi] p. 42, Step 5, worksheet line 1 (2025; printed date 2026-02-25; sha256 482e9c48)
@@ -752,7 +752,7 @@
 
 - **Authored helper label:** An income or adjustment item outside the tool was answered on the Schedule 1 screens (among them a member of the clergy filing Schedule SE, whose earned income line 27b reads; refused)
 - **Encoded (Bool):** scope helper "Any income or adjustment requiring Schedule 1 other than the ones this tool computes (true when any of the Schedule 1 screening questions is answered Yes)" = true
-- **Refusal:** when scope.schedule1 is true, cannot complete Clergy filing Schedule SE (Form 1040, line 27b). Schedule SE is outside this tool. Cite: [i1040gi] p. 43, Line 27b, and Clergy (2025; printed date 2026-02-25; sha256 482e9c48)
+- **Refusal:** when scope.schedule1 is true, cannot complete Schedule 1 items outside this tool, among them clergy filing Schedule SE (Form 1040, line 27b). An income or adjustment item on the Schedule 1 screens is outside this tool, and so is Schedule SE for a member of the clergy. Cite: [i1040gi] p. 43, Line 27b, and Clergy (2025; printed date 2026-02-25; sha256 482e9c48)
 - Expr: `{"eq":["scope.schedule1",{"const":true}],"op":"test"}`
 - Cite: [i1040gi] p. 43, Line 27b (2025; printed date 2026-02-25; sha256 482e9c48)
 

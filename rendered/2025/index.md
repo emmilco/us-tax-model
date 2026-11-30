@@ -43,7 +43,7 @@ Review these renderings line by line against the archived IRS sources in `source
 | ftc.md | form | 25 |
 | g28.md | form | 9 |
 | gift.md | form | 8 |
-| household.md | form | 109 |
+| household.md | form | 115 |
 | interest.md | form | 2 |
 | ira.md | worksheet | 75 |
 | k1p.md | form | 186 |
@@ -52,13 +52,13 @@ Review these renderings line by line against the archived IRS sources in `source
 | mq.md | worksheet | 7 |
 | oi8z.md | worksheet | 10 |
 | otjob.md | form | 12 |
-| person.md | worksheet | 498 |
+| person.md | worksheet | 501 |
 | qbi.md | form | 26 |
 | qdcg.md | worksheet | 27 |
 | rec.md | worksheet | 74 |
 | refund.md | form | 60 |
 | rental.md | form | 155 |
-| retirement.md | form | 181 |
+| retirement.md | form | 182 |
 | rf4562.md | form | 5 |
 | royalty.md | form | 22 |
 | rprop.md | form | 27 |
@@ -71,7 +71,7 @@ Review these renderings line by line against the archived IRS sources in `source
 | sa.md | form | 143 |
 | sales.md | form | 31 |
 | sb.md | form | 40 |
-| sc.md | form | 175 |
+| sc.md | form | 177 |
 | sche.md | form | 30 |
 | scope.md | form | 89 |
 | scveh.md | form | 188 |

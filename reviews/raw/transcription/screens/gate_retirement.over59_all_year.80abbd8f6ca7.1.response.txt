@@ -1,0 +1,8 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A person born between January 1 and July 1, 1965 had already turned 59½ by January 1, 2025, so no 2025 payment came before 59½, yet the computed condition (born 1964 or earlier) is false and the under-59½ question is still asked."
+    irs_text: "i5329 p. 5, exception 12: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\""
+    why: "The birth-year cutoff is more conservative than the true 59½-all-year date, so a few filers who were over 59½ at every payment are asked an unnecessary question. No amount is dropped, because anyone born in 1964 or earlier was at least 59½ throughout 2025."
+```

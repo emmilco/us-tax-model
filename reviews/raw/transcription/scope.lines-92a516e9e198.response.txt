@@ -1,0 +1,77 @@
+```yaml
+lines:
+  - id: scope.f8978_if_business_before
+    printed: "(helper)"
+    label: "Tax from Form 8978, line 14 (relating to partner's audit liability under section 6226) — asked only if you (or your spouse) had a business, farm, rental, partnership, S corporation, trust or estate interest in an earlier year"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.business_before, {const: true}]}
+        - {op: test, eq: [scope.f8978, {const: true}]}
+    note: "The pages do not say how the two questions combine. Form 8978 adjustments come from Forms 8986 that a partnership pushes out for an earlier reviewed year (i8978, Definitions). So the Form 8978 question is treated as asked only when scope.business_before is true. The result is true only when both answers are true."
+  - id: scope.h_f8615
+    printed: "(helper)"
+    label: "You must file Form 8615 (more than $2,700 of unearned income and the age/support and parent conditions)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.unearned_2700, {const: true}]}
+        - {op: test, eq: [scope.f8615, {const: true}]}
+  - id: scope.h_pfic
+    printed: "(helper)"
+    label: "Tax from Form 8621, line 16e, relating to a section 1291 fund (holding in a passive foreign investment company)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.foreign_shares, {const: true}]}
+        - {op: test, eq: [scope.pfic, {const: true}]}
+  - id: scope.h_cfc
+    printed: "(helper)"
+    label: "Shareholder of a controlled foreign corporation (section 951/951A inclusion, Schedule 1 lines 8n/8o, or section 962 election tax on line 16)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.foreign_shares, {const: true}]}
+        - {op: test, eq: [scope.cfc, {const: true}]}
+  - id: scope.other_line16
+    printed: "(helper)"
+    label: "Line 16 tax other than tax on taxable income from the Tax Table, Tax Computation Worksheet, QDCG or Schedule D Tax Worksheet (Form 8814, Form 8615, section 962, education credit recapture, Form 8621, Form 8978, Schedule J)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.f8814, {const: true}]}
+        - {op: test, eq: [scope.h_f8615, {const: true}]}
+        - {op: test, eq: [scope.education_recapture, {const: true}]}
+        - {op: test, eq: [scope.h_pfic, {const: true}]}
+        - {op: test, eq: [scope.h_cfc, {const: true}]}
+        - {op: test, eq: [scope.f8978_if_business_before, {const: true}]}
+        - {op: test, eq: [scope.income_averaging, {const: true}]}
+    note: "The i1040gi line 16 text lists the taxes added to line 16 and the methods that replace the Tax Table. These are Form 8814, Form 4972, section 962, education credit recapture, Form 8621 line 16e, Form 8978 line 14, Form 8615 and Schedule J. Form 4972 (lump-sum distributions) has no input in the closed interface, so it is not covered here. A section 962 election is open only to a CFC shareholder, so the CFC answer stands in for it."
+  - id: scope.h_rent_personal
+    printed: "(helper)"
+    label: "Income from the rental of personal property (Schedule 1, line 8l)"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.rental, {const: true}]}
+        - {op: test, eq: [scope.rent_personal, {const: true}]}
+  - id: scope.other_income
+    printed: "(helper)"
+    label: "Income of a kind this tool does not report (employer-provided adoption benefits, line 1f; excess elective deferrals, line 1h; rental of personal property, Schedule 1 line 8l; section 951/951A inclusions, lines 8n/8o; REMIC residual interest)"
+    type: Bool
+    expr:
+      op: test
+      any:
+        - {op: test, eq: [scope.adoption_benefits, {const: true}]}
+        - {op: test, eq: [scope.excess_deferral, {const: true}]}
+        - {op: test, eq: [scope.h_rent_personal, {const: true}]}
+        - {op: test, eq: [scope.h_cfc, {const: true}]}
+        - {op: test, eq: [scope.remic, {const: true}]}
+    note: "The supplied pages do not fix which income kinds this interface covers. The reading chosen here takes the income lines named in the text that have a screening input and no supported computation. These are line 1f (Form 8839 adoption benefits), line 1h excess elective deferrals, Schedule 1 line 8l (rental of personal property), lines 8n/8o (CFC inclusions) and REMIC residual interests. Some inputs are left out because the catalog shows computed lines for them, such as strike pay, household wages, unreported tips and Medicaid waiver pay. Archer MSA is also left out: the catalog lists s1.line8e from a Form 8853 total, and the pages do not say whether Archer MSA amounts are computed."
+```

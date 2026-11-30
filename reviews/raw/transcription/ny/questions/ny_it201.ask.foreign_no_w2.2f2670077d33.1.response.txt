@@ -1,0 +1,9 @@
+```yaml
+verdict: "WIDE"
+findings:
+  - kind: "WIDE"
+    situation: "A filer whose only pay without a Form W-2 was for household work or Schedule C fees earned in Puerto Rico, Guam or another U.S. territory must answer Yes because of the help text, so the tool refuses the return even though the text may not call that pay foreign earned income."
+    source_text: "ny_it2 p. 2: \"If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.\" Help: \"Count work done in Puerto Rico or another U.S. territory as outside the United States.\""
+    why: "The text requires Form IT-2 only for \"foreign earned income\" and nowhere treats U.S. territories as foreign. Telling filers to count territory work as outside the United States brings in a Yes the text does not support, and that Yes needlessly blocks the withholding and refund computation."
+    bound: ""
+```

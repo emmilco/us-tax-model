@@ -88,6 +88,7 @@ rows:
     situation: A person who picks the widowed line and answers Yes to its five tests, but says their child did not live with
       them all of 2025, is told the answers conflict.
     answers:
+      household.community_property: false
       $person: [taxpayer]
       f1040.status: qss
       household.qss_eligible: true

@@ -502,8 +502,9 @@ export function classmJobs(args: string[]): void {
   const keysPerCase = results.map(branchesOf);
   const jobs: Job[] = [];
   const summary: string[] = [];
-  // The interview's targets, evaluated lazily, give the route a return takes: the answers it asks.
-  const targets = loadInterview("full").targets;
+  // The interview's targets, evaluated lazily, give the route a return takes: the answers it asks. With --ny, the
+  // New York profile's (its own lines and the federal full profile's).
+  const targets = loadInterview(NY_MODE ? "ny" : "full").targets;
   const reach = new Map<number, EvalResult>();
   const targetsReach = (i: number): EvalResult => { if (!reach.has(i)) reach.set(i, evaluate(data, corpus[i]!, targets)); return reach.get(i)!; };
   // The branches a return takes once a job on it is routed (routeJob): evaluated on the answers the
@@ -619,7 +620,12 @@ export function classmJobs(args: string[]): void {
     const instances: DefInstance[] = []; const seen = new Set<string>();
     results.forEach((r, caseIndex) => {
       if (refusedReturn(caseIndex)) return;
+      // Only an instance the return's route reaches: evaluating every line also works the instances of callers the
+      // route does not take (a single filer's joint-return worksheet), pairings of parameters and filing status no
+      // return files.
+      const routed = targetsReach(caseIndex).derivations;
       for (const [prefix, lines] of instancesOf(def, r)) {
+        if (![...lines.values()].some((key) => routed.has(key))) continue;
         const params = defParams(def).map((l) => r.derivations.get(lines.get(l.id) ?? "")?.value);
         const sig = JSON.stringify(params);
         if (params.some((v) => !computed(v)) || seen.has(sig)) continue;

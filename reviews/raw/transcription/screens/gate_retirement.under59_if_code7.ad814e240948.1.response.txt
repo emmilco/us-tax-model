@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer under age 59½ receives a section 457 plan distribution, not from a rollover, that the Form 1099-R reports with code 1 or 2 instead of code 7, so the computed condition is false and the section 457 question is never asked."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.\" (exception 13); \"Enter on line 2 the amount that you can exclude.\""
+    why: "Exception 13 depends only on the source of the money (a section 457 plan, not from a rollover), not on the box 7 code. Requiring code 7 drops the line 2 exclusion for an under-59½ filer whose 457 distribution carries code 1 or 2."
+  - kind: "WIDE"
+    situation: "A filer has a code 7 distribution, was under 59½ for part of 2025, and received every payment after reaching 59½, so the helper's year-level screen can still lead to the question."
+    irs_text: "i5329 (2025) p. 5, Line 2: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\""
+    why: "Payments received at 59½ or older are not early distributions, so the 457 exception is not needed for them. Asking anyway only costs a question."
+```

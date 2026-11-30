@@ -3130,3 +3130,27 @@ register:
       status: decided by the coordinator under the owner's delegation of 2026-11-24 (BUG-1260); wording only.
       unlinked: The reading is applied in the interview's wording of ftc.statements (its prompt and help), not in a line's
         expression; the line's own source is unchanged.
+    - id: amb.2025.household_carer_relative_home
+      text_at_issue: 'Pub. 926 defines household work as "work done in or around your home" and says that household work
+        "doesn''t include services performed by these workers unless the services are performed in or around your private
+        home". It does not say whether a carer the filer hires and directs for a relative, working in the relative''s home,
+        or a worker paid through a self-directed care program''s fiscal agent, makes the filer a household employer.'
+      readings:
+      - Count such a carer as the filer's household worker, so the Schedule H questions are asked (and a Yes to the pay test
+        refuses).
+      - Count only work in or around a home of the filer's own.
+      chosen: The first. The help of s2.household_help counts a worker at a second home, a carer the filer directs for a
+        relative in the relative's home, and a worker paid through a care program's agent; the child question
+        s2.household_employee then asks the pay tests and refuses a Yes (Schedule H).
+      reason: 'Decided by the coordinator under the owner''s delegation of 2026-11-24 (lane lows-sz, BUG-1436). Who is the
+        employer turns on who controls the work, which the filer can judge but the tool cannot; the narrower reading could
+        leave household employment taxes off a return, the wider one only refuses a return that might not need Schedule H.
+        To reverse: drop "a carer you direct for a relative in the relative''s home" from the help of s2.household_help.'
+      cite:
+        doc: p926
+        locator: 'p. 3, Household work, "Household work is work done in or around your home", "unless the services are
+          performed in or around your private home"; pp. 3–4, Workers who aren''t your employees, "If an agency provides the worker and controls what work is done
+          and how it is done, the worker isn''t your employee"'
+      status: decided by the coordinator under the owner's delegation of 2026-11-24 (BUG-1436); wording only.
+      unlinked: The reading is applied in the interview's help of s2.household_help, not in a line's expression; the line's
+        own source is unchanged.

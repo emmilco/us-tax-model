@@ -238,6 +238,45 @@
   },
   {
    "printed": "(Step 5, 1)",
+   "project_expr_sha256": "64b61ebf53866406f047e7fd82dc8366aa9ac9ee6b9de52c4f0b171940427fa8",
+   "second_expr_sha256": "85955aad22e41bba4ce2a2edd4f40983a19dcbb14eaa6e2724fdfa64baefb8c4",
+   "ruling": "Ruling: representation; i1040gi p. 42, Step 5, questions 1 and 2; p. 47, Worksheet B. Both copy Form 1040 line 1z for the ordinary case and refuse the clergy and church-employee case; the project refuses on scope.schedule1, which contains the second's eic.clergy condition. Where scope.schedule1 is false the values agree; where it is true the project refuses, a wider refusal that changes no completed value.",
+   "context": "26ed478d449d362f42842f578281ffd4cfb3ed9204ede8f277b6a16d4dbd745d",
+   "date": "2026-11-30",
+   "run": "ca15713edc0e75c6abcb814e3cb7f3d0d7fa8794b9d927eed6ce021a49a2c2c0",
+   "subject_key": "8815e04481f9b961b74f5e86729818855f4c6bac82223c9d707cf04384cf4695",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-shows-skipped",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:stage14.asset.refuse_qip_2017@eic",
+     "fixture:stage14.asset.refuse_ads_past_gds@eic",
+     "fixture:stage14.asset.refuse_listed_low_past_gds@eic",
+     "fixture:stage14.asset.refuse_class@eic",
+     "fixture:stage14.asset.refuse_listed_low@eic",
+     "fixture:stage14.asset.refuse_s179_over@eic",
+     "fixture:stage14.mut.asset_2025_listed_unanswered@eic",
+     "fixture:classm.f2441.2.deepseek@eic",
+     "fixture:classm.f8889.3.deepseek@eic",
+     "fixture:classm.f8889.4.deepseek@eic",
+     "fixture:classm.f8889.5.deepseek@eic",
+     "fixture:classm.f4952.2.deepseek@eic",
+     "fixture:classm.f4952.3.deepseek@eic",
+     "fixture:classm.f8960.1.deepseek@eic",
+     "fixture:classm.g28.1.deepseek@eic",
+     "fixture:classm.sd.1.deepseek@eic",
+     "fixture:classm.f8880.4.deepseek@eic",
+     "fixture:classm.retirement.1.deepseek@eic"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "(Step 5, 1)",
    "project_expr_sha256": "b39ed98ad99b5a17ce571fbc19bd74af994965eb34c7f4a1f8d27010aa8347e1",
    "second_expr_sha256": "6d187650c78ccd80bb121001750082ba9bb34edf89bd8b5ed5d40a5640947f6a",
    "ruling": "Ruling: representation; i1040gi p. 42, Step 5, question 1. As the ruling of 2026-11-17: the reply reads se_screen directly where the project asks it only through its gate; no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/eic.json, pass 9be2782038be): 2981 of 3286 agree; {\"candidate-refuses\": 18, \"candidate-shows-skipped\": 5, \"candidate-unknown\": 67, \"project-refuses\": 6, \"project-unknown\": 209}; completed {\"candidate-shows-skipped\": 3, \"candidate-unknown\": 39}. Re-reviewed because this lane (advland) applied the owner's decision of 2026-11-23 on amb.2025.eic_self_only_age (BUG-1199): a filer whose qualifying children all lack a valid SSN passes Step 3 and Rules 11 to 14 (p596 p. 17) for the self-only credit. Project stands.",
@@ -6555,6 +6594,38 @@
    "second_expr_sha256": "d5650ab86962dcbc239734657b2049ea025539ba42243f789736b261eb327a6f",
    "ruling": "Ruling: representation; project retained. A member of the clergy with an amount on Form 1040 line 1z and on Schedule SE is refused through scope.schedule1 in the project (i1040gi p. 43, Line 27b, and Clergy); the second asks the same fact as a separate input.",
    "subject_key": "6118a0a4d6acf23583b545fe6498d2eda2f4a5ee91b9cd0893e9a1315d97d3fa"
+  },
+  {
+   "printed": "eic.clergy",
+   "project_expr_sha256": "6575fd839383b717d1689dcce36a2542d6b118d163141fc877ce2ce0621262c9",
+   "second_expr_sha256": "64a51aa66848d947e4d60cf156a0d616877fca1e18b526596dd6bde5cf072b54",
+   "ruling": "Ruling: representation; i1040gi p. 43, Line 27b, and Clergy; p. 42, Step 5, question 1. The second reads line 27b as the clergy and church-wage answers only; the project tests the whole Schedule 1 screen (scope.schedule1), of which those answers are part, and refuses line 27b (and Step 5, line 1) whenever it is true. On every return the project completes, scope.schedule1 is false, so both readings give false; where they differ the project's line is refused, so no printed value differs. The refusal's text now names the Schedule 1 items first, with clergy among them.",
+   "context": "26ed478d449d362f42842f578281ffd4cfb3ed9204ede8f277b6a16d4dbd745d",
+   "date": "2026-11-30",
+   "run": "ca15713edc0e75c6abcb814e3cb7f3d0d7fa8794b9d927eed6ce021a49a2c2c0",
+   "subject_key": "8d0600ba891e6756152273a486c5f761098edc7953cb731bc1307cf449397c2b",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.dependent.2.deepseek@eic",
+     "fixture:classm.s179.1@eic",
+     "fixture:classm.s179.3@eic",
+     "fixture:classm.s179.4@eic",
+     "fixture:classm.tipjob.1@eic",
+     "fixture:stage9.eic.refuse.clergy_schedule1.step5@eic",
+     "fixture:t264.eic.step2_schedule1@eic",
+     "fixture:stage9.eic.refuse.other_income.schedule1_unanswered@eic",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@eic",
+     "fixture:stage16.cleanup.refuse.f1040_line16@eic",
+     "fixture:stage16.cleanup.refuse.scope_credits@eic",
+     "fixture:mexist.f8960.line5d.no_gains@eic"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "eic.credit",

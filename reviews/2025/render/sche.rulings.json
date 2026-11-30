@@ -5,6 +5,16 @@
   {
    "printed": "41",
    "restated": "Enter the amount from line 26.",
+   "model": "The form says \"Total income or (loss). Combine lines 26, 32, 37, 39, and 40\", but the restatement takes only line 26. No refusal excludes Parts II, III, IV or line 40 (Form 4835 farm rental), so any amounts on those lines would be left out.",
+   "ruling": "Ruling: scope; as the earlier rulings of this line: sche's note, 'Parts II to IV and line 40 are refused (scope.k1, scope.remic, scope.farm)': partnership, S corporation, estate and trust income is refused by scope.k1 and a REMIC residual interest (line 39) by scope.remic, both through scope.schedule1, and farm income by scope.farm ('income or a loss from farming'), so lines 32, 37 and 39 are zero on every completed return. Whether a landowner's Form 4835 farm rental (line 40) reads as 'farming' to a filer was not re-checked in this rerun; the line's English is unchanged since the earlier rulings. Rerun as a sibling refresh of BUG-1464 (sche.qbi_business's citation). Project stands.",
+   "context": "9855f25889c736bf3e9a024141c6d361c1392745e4cd53015d54dd0ecf23f759",
+   "date": "2026-11-30",
+   "run": "a96d70e1a16c8a6c050f2c037416468933707f8f3e2ed78f4d78c75270c25bae",
+   "subject_key": "ca7b93a534354c17b144d3d95623b4316b494632ce6f13aa574c462b05d930bc"
+  },
+  {
+   "printed": "41",
+   "restated": "Enter the amount from line 26.",
    "model": "The form says \"Total income or (loss). Combine lines 26, 32, 37, 39, and 40.\" The restatement uses only line 26 and drops lines 32, 37, 39 and 40. No refusal excludes Parts II–IV or line 40.",
    "ruling": "Ruling: scope; f1040se line 41. Parts II to IV and line 40 are refused by scope.k1, scope.remic (BUG-0977, new in this pass) and scope.farm through scope.schedule1, as the line's note says; line 41 is line 26 on every completed return.",
    "context": "d441562819a733dae140de6d51bd757d0f36f7cf38d0cf30d8d00bc12a59b5db",

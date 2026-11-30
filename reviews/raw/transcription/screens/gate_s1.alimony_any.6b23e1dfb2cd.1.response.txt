@@ -1,0 +1,12 @@
+```yaml
+verdict: "COVERS"
+findings:
+  - kind: "WIDE"
+    situation: "A filer who paid or received alimony only under a divorce or separation agreement made after 2018 answers yes, though neither the alimony nor any recapture gets an amount."
+    irs_text: "Alimony received is not included in your income if you entered into a divorce or separation agreement after December 31, 2018. (i1040gi p. 89, Line 2a); You can't take a deduction for alimony payments you made ... if you entered into your divorce or separation agreement after December 31, 2018 (i1040gi p. 95, Line 19a)"
+    why: "The gate asks only whether alimony was paid or received, not when the agreement was made. The gated question then sorts this case out, so it costs one extra question."
+  - kind: "WIDE"
+    situation: "A filer whose only alimony was paid or received in 2023 or 2024 under a pre-2019 instrument answers yes, though in many such cases no 2025 alimony or recapture arises."
+    irs_text: "You are subject to the recapture rule in the third year if the alimony you pay in the third year decreases by more than $15,000 from the second year or the alimony you pay in the second and third years decreases significantly from the alimony you pay in the first year. (p504 p. 16, Recapture of Alimony)"
+    why: "The 2023 start date is needed to catch 2025 recapture, because the first year is 2023. As a result, it also catches earlier payers whose payments did not drop enough to trigger recapture."
+```

@@ -1,0 +1,198 @@
+```yaml
+lines:
+  - id: person.h_w2_box3
+    printed: "(helper)"
+    label: "Total of box 3 (social security wages) of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box3}
+
+  - id: person.h_w2_box7
+    printed: "(helper)"
+    label: "Total of box 7 (social security tips) of this person's Forms W-2"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: w2, field: w2.box7}
+
+  - id: person.h_se8a
+    printed: "(helper)"
+    label: "Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) and railroad retirement (tier 1) compensation (Schedule SE, line 8a)"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.h_w2_box3, person.h_w2_box7]}
+    refuses: [person.rrta]
+    note: "Railroad retirement (tier 1) compensation is part of line 8a. The tool does not compute it, so person.rrta refuses the line. The line covers W-2 boxes 3 and 7 only."
+
+  - id: person.h_se8b
+    printed: "(helper)"
+    label: "Unreported tips subject to social security tax from Form 4137, line 10 (Schedule SE, line 8b)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f4137, field: f4137.line10}
+
+  - id: person.h_se8c
+    printed: "(helper)"
+    label: "Wages subject to social security tax from Form 8919, line 10 (Schedule SE, line 8c)"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f8919, field: f8919.line10}
+
+  - id: person.sc_total
+    printed: "(helper)"
+    label: "Net profit or (loss) from Schedule C, line 31, of all of this person's businesses (Schedule SE, line 2; Deduction Worksheet for Self-Employed, step 1)"
+    type: Dollars
+    expr: {op: sum_over, collection: sc, field: sc.line31}
+    note: "The schedule SE instructions say: 'If you had two or more businesses subject to SE tax, your net earnings from self-employment are the combined net earnings from all of your businesses.' Statutory-employee Schedules C are screened out (sc.statutory), so they are not excluded here."
+
+  - id: person.sc_credit_count
+    printed: "(helper)"
+    label: "Number of this person's Schedules C that claim a general business credit (Form 3800)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: sc
+      field: sc.one
+      where: {op: test, eq: [sc.business_credit, {const: true}]}
+    note: "The pages do not define this interface. I read it as the count of Schedule C entries that answer yes to sc.business_credit."
+
+  - id: person.sc_fuel_count
+    printed: "(helper)"
+    label: "Number of this person's Schedules C that claim the credit for federal tax on fuels (Form 4136)"
+    type: Count
+    expr:
+      op: sum_over
+      collection: sc
+      field: sc.one
+      where: {op: test, eq: [sc.fuel_credit, {const: true}]}
+    note: "The pages do not define this interface. I read it as the count of Schedule C entries that answer yes to sc.fuel_credit."
+
+  - id: person.se_line6
+    printed: "(helper)"
+    label: "Schedule SE, line 6: add lines 4c and 5b"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.sc_total, line8a: person.h_se8a, line8b: person.h_se8b, line8c: person.h_se8c}, line: line6}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.se_line12
+    printed: "(helper)"
+    label: "Schedule SE, line 12: Self-employment tax. Add lines 10 and 11"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.sc_total, line8a: person.h_se8a, line8b: person.h_se8b, line8c: person.h_se8c}, line: line12}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.se_line13
+    printed: "(helper)"
+    label: "Schedule SE, line 13: Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.sc_total, line8a: person.h_se8a, line8b: person.h_se8b, line8c: person.h_se8c}, line: line13}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.h_se_line3
+    printed: "(helper)"
+    label: "Schedule SE, line 3: Combine lines 1a, 1b, and 2"
+    type: Dollars
+    expr:
+      op: copy
+      from: {def: se, bind: {line2: person.sc_total, line8a: person.h_se8a, line8b: person.h_se8b, line8c: person.h_se8c}, line: line3}
+    refuses: [person.se_screen, person.rrta]
+
+  - id: person.sep_s1
+    printed: "Step 1"
+    label: "Enter your net profit from Schedule C (Form 1040), line 31; Schedule F (Form 1040), line 34; or Schedule K-1 (Form 1065), box 14, code A. Reduce this amount by any amount reported on Schedule SE (Form 1040), line 1b."
+    type: Dollars
+    expr: {op: copy, from: person.sc_total}
+    refuses: [person.se_screen]
+    shown_when: person.sep_shown
+    note: "Schedule F, Schedule K-1 box 14 code A and the Schedule SE line 1b reduction fall under the situations person.se_screen screens out. Only the Schedule C net profit is computed."
+
+  - id: person.sep_s2
+    printed: "Step 2"
+    label: "Enter your deduction for self-employment tax from Schedule 1 (Form 1040), line 15"
+    type: NonNegDollars
+    expr: {op: copy, from: person.se_line13}
+    shown_when: person.sep_shown
+    note: "Schedule 1, line 15 is this person's Schedule SE, line 13. The Form 1040 instructions say: 'The deductible part of your self-employment tax is on line 13 of Schedule SE.'"
+
+  - id: person.h_se_net
+    printed: "(helper)"
+    label: "Schedule SE, line 3, minus the deduction on Schedule 1, line 15 (Schedule SE, line 13)"
+    type: Dollars
+    expr: {op: subtract, from: person.h_se_line3, take: person.se_line13}
+
+  - id: person.eic_se
+    printed: "(helper)"
+    label: "EIC Worksheet B, Part 1, line 1e: Schedule SE line 3 plus lines 4b and 5a, minus Schedule SE line 13"
+    type: Dollars
+    expr: {op: copy, from: person.h_se_net}
+    note: "Lines 4b and 5a are optional-method and church amounts, which person.se_screen screens out, so they are zero. When Schedule SE is not required (line 4c under $400), line 13 is zero and line 3 equals the Schedule C line 31 total. This makes the result the same as Part 2, line 2b."
+
+  - id: person.dc_earned
+    printed: "(helper)"
+    label: "Form 2441 earned income, item 2: Schedule SE line 3 minus the deduction on Schedule 1 line 15"
+    type: Dollars
+    expr: {op: copy, from: person.h_se_net}
+    note: "The pages do not determine whether this interface includes the Form 1040 line 1z wage amount (item 1). I chose the self-employment component only (item 2 of the lines 4 and 5 instructions)."
+
+  - id: person.dc_earned_b
+    printed: "(helper)"
+    label: "Form 2441 earned income for lines 18 and 19 (self-employment component)"
+    type: Dollars
+    expr: {op: copy, from: person.h_se_net}
+    note: "Lines 18 and 19 use the same earned income as lines 4 and 5 but exclude line 12 benefits. Benefits come from W-2 box 10, so the self-employment component is the same. The pages do not determine whether wages belong here; I chose the self-employment component only."
+
+  - id: person.h_sep_ded
+    printed: "(helper)"
+    label: "SEP contribution for yourself, not to exceed your maximum deductible contribution (Deduction Worksheet for Self-Employed, step 21)"
+    type: NonNegDollars
+    expr: {op: smaller_of, of: [person.sep_contrib, person.sep_s21]}
+
+  - id: person.h_simple_total
+    printed: "(helper)"
+    label: "Salary reduction and employer contributions you made for yourself to your SIMPLE IRA"
+    type: NonNegDollars
+    expr: {op: sum, of: [person.simple_deferral, person.simple_employer]}
+
+  - id: person.s16
+    printed: "(helper)"
+    label: "Self-employed SEP, SIMPLE, and qualified plans (Schedule 1, line 16): your actual contribution, not to exceed your maximum deductible contribution"
+    type: NonNegDollars
+    expr:
+      op: choose
+      alternatives:
+        - guard:
+            op: test
+            all:
+              - {op: test, eq: [person.plan, {const: "sep"}]}
+              - {op: test, eq: [person.sep_shown, {const: true}]}
+          then: person.h_sep_ded
+        - guard: {op: test, eq: [person.plan, {const: "simple"}]}
+          then: person.h_simple_total
+        - guard:
+            op: test
+            not:
+              op: test
+              any:
+                - op: test
+                  all:
+                    - {op: test, eq: [person.plan, {const: "sep"}]}
+                    - {op: test, eq: [person.sep_shown, {const: true}]}
+                - {op: test, eq: [person.plan, {const: "simple"}]}
+          then: person.zero
+    refuses: [person.plan_screen]
+    note: "For SIMPLE, contributions above the maximum deductible amount are screened out by person.plan_screen, so the contributions made are deducted. For SEP, the contribution is capped at step 21 ('not to exceed your maximum deductible contribution'). Step 21 is read only where the worksheet is completed (person.sep_shown)."
+
+  - id: person.ira_se
+    printed: "(helper)"
+    label: "IRA Deduction Worksheet, line 9 (this person): net earnings from self-employment minus any deductions on Schedule 1, lines 15 and 16. If zero or less, enter -0-"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: person.h_se_net, take: person.s16}
+    note: "Net earnings are taken as Schedule SE line 3 (the Schedule C line 31 total), with businesses where personal services are not material screened out (ira.se_capital)."
+
+  - id: person.x_tax
+    printed: "(helper)"
+    label: "Additional tax on IRAs or other tax-favored accounts from this person's Form 5329"
+    type: NonNegDollars
+    expr: {op: sum_over, collection: f5329, field: f5329.tax}
+    note: "The pages do not define this interface beyond Schedule 2, line 8 ('Attach Form 5329'). I chose the total of this person's Form 5329 tax field."
+```

@@ -1,0 +1,9 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer who first bought a rental property, or first acquired a share of a partnership or S corporation they do not help run, during 2025 and has a 2025 loss from it truthfully answers No, so scope.passive_if_business_before is forced to false and the 2025 passive activity loss is never figured."
+    source_text: "i8582 (2025) p. 1, Purpose of Form: \"Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL) for the current tax year\"; \"Generally, passive activities include ... Rental activities, regardless of your participation.\""
+    why: "Form 8582 applies to passive activities held in the current tax year, not only to those owned before 2025. A question limited to years before 2025 leaves out activities that began in 2025, and the gate then sets the passive answer to false for them."
+    bound: ""
+```

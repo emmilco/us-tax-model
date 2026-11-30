@@ -97,6 +97,16 @@
   },
   {
    "printed": "household.cp_marriage_ended",
+   "project_expr_sha256": "2342cf029480b6f95d6a248108a76663b91c05abf2cdfba9de791b12bdaccb11",
+   "second_expr_sha256": "5194301a85f90521f069ff6d0c53dedffb60ac7926112954039410fe46e8db58",
+   "ruling": "Ruling: model error; p501 p. 6, Spouse died during the year, \"If your spouse died during the year, you are considered married for the whole year for filing status purposes\". The reply leaves out a marriage ended by death. A filer whose spouse died in 2025 and who files as single, head of household or separately is refused or settled by the death rules (household.widowed_this_year on a single or head of household return; a separate return is married all year and meets household.mfs_community_property), so the death case never reaches a value through this line; the project's question household.cp_married asks of any marriage during 2025. Re-reviewed because household.cp_not_joint now reads household.marriage_possible first (T-308, lane lows-gr). Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "context": "94020d56a7a455f0e47a306a0a782a73d4bc431632a35c85ecd8125781ced4f7",
+   "date": "2026-11-30",
+   "run": "752500aa7ece01d4fb3a8f2e0d990379444131c0e460034b2b514d76d29746ca",
+   "subject_key": "84a769a09ed83369eb9627f72506e518b543874f2318cd1cd6f5d6a0344c1c55"
+  },
+  {
+   "printed": "household.cp_marriage_ended",
    "project_expr_sha256": "3a453227b0a9b2211bf5a0b91699c51a0389e18dfcbbac2d0d5ee1ada79df2b4",
    "second_expr_sha256": "5194301a85f90521f069ff6d0c53dedffb60ac7926112954039410fe46e8db58",
    "ruling": "Ruling: representation; i1040gi p. 23, Community Property States, and p501 p. 6 (part-year marriage in a community property state; Form 8958, Pub. 555). Both are true for a filer not filing jointly who lived in a community property state, was not married at the end of 2025 and was married there for part of 2025. The project asks household.cp_married only where a marriage is possible (marriage_possible: not a never-married single or head of household filer) and reads year-end marriage through household.married; the reply reads household.married_dec31 and household.cp_married directly, so it differs only on records where the interview asks neither. Ruled by reading: no household triage (triage.py refuses the form because an earlier pass names the renamed household.widowed_2025; the record on disk predates the redraft). Project stands.",
@@ -396,6 +406,16 @@
    "second_expr_sha256": "ddf6e1f01cdd32d16ded81065c650ec5e01597a3efc5598e1e0e9b7eb50b7f86",
    "ruling": "Ruling: representation; project retained. The second counts the taxpayer's and the spouse's entries separately by role; the project counts every person. The roster has one entry for you and, only on a joint return, one for your spouse, and any other roster is refused at Form 1040 line 1a (household.roster_bad), so within scope the counts agree (Form 1040 page 1, name and SSN lines; i1040gi p. 17 and p. 40).",
    "subject_key": "a3cb179b78cf2383633b74b3e59c89016f7a18003f09b8d45cdacc345f145e51"
+  },
+  {
+   "printed": "household.dependents_listed",
+   "project_expr_sha256": "bc1901833075cdeb5ebacbe45cf33f296f10a753669020487ff26211a5642bd0",
+   "second_expr_sha256": "495d855a50bd26461e6bd2e6286f5dbd6aa0a9cc838bf2d1116b0d88ce61d6c2",
+   "ruling": "Ruling: representation; i1040gi p. 14, Head of Household, Test 2 (a qualifying child who lived with you more than half the year counts whether or not you claim the child) and i8863 p. 2, \"you, your spouse, or a dependent you claim\". The line counts every person listed, as its label says; its readers need that count: household.hoh_missed_single_tests asks the head of household tests only when someone is listed, since a listed qualifying child not claimed can qualify the filer, and person.edu_only_student settles person.edu from f8863.paid only when no one is listed, so a listed person, claimed or not, keeps the question asked (one more question at most, never a different value). The reply counts claimed dependents only, which would drop an unclaimed qualifying child from the head of household check. Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "context": "94020d56a7a455f0e47a306a0a782a73d4bc431632a35c85ecd8125781ced4f7",
+   "date": "2026-11-30",
+   "run": "752500aa7ece01d4fb3a8f2e0d990379444131c0e460034b2b514d76d29746ca",
+   "subject_key": "35e45ac3443fce66ca788ae3f8ccecbbc1d358d059f81698e6ced92779c304fd"
   },
   {
    "printed": "household.eic_disallowed_claim",
@@ -713,6 +733,16 @@
    "ruling": "Ruling: finding; p501 p. 9, Death or birth: \"To qualify you for head of household filing status, the qualifying person ... must be one of the following. • Your qualifying child or qualifying relative who lived with you for more than half the part of the year they were alive. • Your parent for whom you paid, for the entire part of the year your parent was alive, more than half the cost of keeping up the home your parent lived in\" (i1040gi p. 15 sends the case there: \"If the person is anyone else, see Pub. 501\"). The candidate composed the project's own dependent.hoh_test1 and dependent.hoh_test2, so its review never tested them (the BUG-0146 gap); checked here against i1040gi p. 14 Tests 1 and 2 and p501 Table 4, they are right for persons alive all year, but their inputs default the death case: dependent.months tells the filer, for any non-qualifying-child person who died in 2025, to \"enter 12 only if your home was their home for the entire time they were alive ... and 0 otherwise\", and dependent.parent_home_paid asks about the parent's main home \"for all of 2025\". Witness (constructed from fixture stage8.hoh.parent.test1, evaluated by the engine): a dependent parent who died in 2025 after living with the filer for more than half but not all of her lifetime that year, filer paying over half the home cost (home_cost true, months 0 as instructed, parent_home_paid false): project household.hoh_fails true and Form 1040 line 12e refused ('Head of household is checked but the tests are not met'); Pub. 501 makes her a qualifying person, and with months 7 the same return computes line 12e $23,625.00. Triage executable-triage-v1 (triage/household.json): 1,782 of 1,783 agree; the one difference (project-refuses, audit.household.hoh_community_property) is the owner's choice amb.2025.hoh_community_property (i1040gi p. 23, Community Property States) and is ambiguity on its own. Finding recorded in reviews/raw/transcription/proposed/household.findings.md.",
    "context": "80393cf0d00690cb65591701192391552e16d047a07789577ae4b629ad003d79",
    "subject_key": "b7a22a3fd24d02300f33f7c50a1a76cb69cc8616dd0fdf25ff39131f2bdf2383"
+  },
+  {
+   "printed": "household.hoh_fails",
+   "project_expr_sha256": "bc7468dc0d99b1be2068cb1fabaca099c8134b3b8cc23865810927ca46403bcc",
+   "second_expr_sha256": "8d37719447049a6dc9ead8a110cc93b2eab88ba92ae2a272e0fb7d5850e98343",
+   "ruling": "Ruling: representation; i1040gi p. 14, Head of Household, \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies\". The reply's note restates the line's own test (head of household chosen and the tests not met, false on any other status), which is the project's expression; the textual difference is the refusal list the project attaches (household.hoh_missed now reads Test 1 through household.hoh_missed_single_tests on a single return, T-304, lane lows-gr), whose refusals the per-line comparison inlines. Hand-predicted fixtures lowsgr.household.single_parent_test1_hoh_missed and lowsgr.household.single_parent_home_not_paid pass. Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "context": "94020d56a7a455f0e47a306a0a782a73d4bc431632a35c85ecd8125781ced4f7",
+   "date": "2026-11-30",
+   "run": "752500aa7ece01d4fb3a8f2e0d990379444131c0e460034b2b514d76d29746ca",
+   "subject_key": "2ba2bab1844c2ce219c555fce64d796084ac21ce96f238b3aa60dd2e0fda6709"
   },
   {
    "printed": "household.hoh_fails",

@@ -1,0 +1,45 @@
+name: 32_ira_withdrawal_rollover
+who: A single person, 62, with one job (one Form W-2, $48,000 of wages) who took $10,000 out of a traditional IRA (a Form 1099-R, code 7, $1,000 withheld) and moved the $30,000 balance of an old employer's 401(k) straight into an IRA (a Form 1099-R, code G).
+end: complete
+answers:
+  $person: [taxpayer]
+  f1040.status: single
+  person[taxpayer].birth_year: 1963
+  $w2@person[taxpayer]: [acme]
+  person[taxpayer].w2[acme].box1: 4800000
+  person[taxpayer].w2[acme].box2: 400000
+  person[taxpayer].w2[acme].box4: 297600
+  person[taxpayer].w2[acme].box5: 4800000
+  person[taxpayer].w2[acme].box6: 69600
+  scope.w2_marks: false
+  s2.w2_marks: false
+  s1.nqdc_pension: false
+  scope.artist_official: false
+  scope.excess_deferral: false
+  $retirement@person[taxpayer]: [ira_bank, old_401k]
+  person[taxpayer].retirement[ira_bank].account: traditional_ira
+  person[taxpayer].retirement[ira_bank].code: normal_7
+  person[taxpayer].retirement[ira_bank].box1: 1000000
+  person[taxpayer].retirement[old_401k].account: plan
+  person[taxpayer].retirement[old_401k].code: direct_rollover_G
+  person[taxpayer].retirement[old_401k].box1: 3000000
+  person[taxpayer].retirement[ira_bank].rollover_any: false
+  person[taxpayer].retirement[ira_bank].charity_hsa: false
+  person[taxpayer].retirement[ira_bank].ira_returned: false
+  person[taxpayer].retirement[ira_bank].ira_basis: false
+  person[taxpayer].retirement[ira_bank].disaster: false
+  person[taxpayer].retirement[old_401k].disaster: false
+  person[taxpayer].retirement[old_401k].box6: false
+  person[taxpayer].retirement[old_401k].loan_offset: false
+  person[taxpayer].retirement[old_401k].disability: false
+  person[taxpayer].retirement[old_401k].pso_exclusion: false
+  person[taxpayer].retirement[old_401k].born_before_averaging_date: false
+  person[taxpayer].retirement[old_401k].roth_moved: false
+  person[taxpayer].retirement[old_401k].rollover_property: false
+  person[taxpayer].retirement[old_401k].rollover_qdro: false
+  person[taxpayer].retirement[old_401k].levy_returned: false
+  person[taxpayer].retirement[old_401k].cost_any: false
+  person[taxpayer].retirement[old_401k].box5: 0
+  f1040.withheld_other_any: true
+  f1040.line25b: 100000
+  f1040.line25c_other: 0

@@ -3,19 +3,22 @@
  "form": "sales",
  "family": "claude",
  "base": "e3a41392d02e0ce5db6cd053085ce2c25c8bc69eb59cfeca5e4ab28492018b92",
+ "head_rows": {
+  "match / mismatch / unclear / missing": "3 / 0 / 0 / 0",
+  "line-scoped reviews": "1 (latest 2026-11-30); see Line-scoped reviews"
+ },
  "lines": [
   {
    "key": "(e)",
-   "record": "e3a41392d02e0ce5db6cd053085ce2c25c8bc69eb59cfeca5e4ab28492018b92",
+   "record": "a7a4a67d4569d7208a1605848f43341f137a870ac43684011b3968ced95c6bac",
    "status": "MATCH",
-   "subject_key": "59604454635ce31bee6d6847ef16842fe86f35ef8d322039bab539f840915649"
+   "subject_key": "45497eed70f0cb3956b2fd557df2647bb1d5248f89dd17dbf436a048214ab9e1"
   },
   {
    "key": "(g)",
-   "record": "e3a41392d02e0ce5db6cd053085ce2c25c8bc69eb59cfeca5e4ab28492018b92",
-   "status": "MISMATCH",
-   "ruling": "Ruling: scope; i8949 p. 9 to 10, codes E, L, N, O and D: the project does not figure those adjustments; a filer choosing 'other' is refused at the sale by sales.bad_code on sales.one (coverage row sales.nominee_sale, refused: sales[a].bad_code), and the refusal reaches every Schedule D total and Form 1040 line 7a, so no return is completed with $0 where such an adjustment belongs. The code B part (boxes A, D, G and J) and code W part match, as the reviewer says. Rerun because the form's sales.special is now derived from sd.special_any (BUG-1127). (carried over from reviews/2025/render/sales.index.json at 1944d1b9, review of 2026-11-22)",
-   "subject_key": "89410d4857950965fe3a51279d833734829baa33ba2448bcb0e867c8c30c0698"
+   "record": "a7a4a67d4569d7208a1605848f43341f137a870ac43684011b3968ced95c6bac",
+   "status": "MATCH",
+   "subject_key": "15ead851ec4aa05f8b6c58a47b4f75ee7fc0a80093cb9479c51a1db802bbe7a6"
   },
   {
    "key": "(h)",
@@ -25,8 +28,8 @@
   }
  ],
  "subjects": {
-  "(e)": "3b174dfb23fe4bb37e6944957580d70395a95162fc5730df2311c3cbb707addc",
-  "(g)": "ca28ae51b48be8223533cde78e6e479e8cbdf53e7e5061b71d70b8306885f656",
+  "(e)": "3b9badaa6432cf6ec0ff752c1bed7087b1183b645eb3ae0d1fd49bad4ef6361b",
+  "(g)": "af38d4cf719fb3f435cabecacd05524c9e2e4acd8bc1ed0f3ef556062e9469bb",
   "(h)": "8fc1a0f6840dd6fbd0024750b91bd7e2b3885a869d465a52a5b7a73c16dfffb4"
  },
  "__rest__": "173d9d26e48e7de243e42df8a66476933ccaf441a5d2d8dd3a5d3a9677bc158c"

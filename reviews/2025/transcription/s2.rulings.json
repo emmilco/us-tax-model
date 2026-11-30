@@ -390,11 +390,11 @@
    "printed": "s2.other",
    "project_expr_sha256": "cd8da65a22f335f5cfb77c40a4fdbd7eec59e87ca836af3a9d2dd48c000db904",
    "second_expr_sha256": "c385c56a09de7f199ff88278b8379aaf19cfe8bc25054913b1a9e61a11dce38f",
-   "ruling": "Ruling: model error; as the earlier rulings of this line: s2.other is the project's screen ('Any amount on Schedule 2 other than the following?', the lines this tool figures), which the IRS pages do not define, as the reply says; its reading 'line 21 above zero' would refuse or flag every return with self-employment tax, Additional Medicare Tax or net investment income tax, which the tool computes. The line changed only through s2.lookback_ask's royalty leg, now read through s2.lookback_royalty (a choice on scope.rental) with the same value for every known answer (BUG-1448). Project stands.",
-   "context": "32d091ff54ddd0318b6a146c339828689fa983daf5e8a20a57544b0e8ba07a79",
-   "date": "2026-11-24",
-   "run": "aea0f72b9e77dfc82f327a5a7da93ed977fdfc03aa8ab2bf03141b69b24bff9f",
-   "subject_key": "06ba430e5192211083eb16f016d4f76f4624b4c157c692754d3e987c956e487b",
+   "ruling": "Ruling: model error; as the earlier rulings of this line: s2.other is the project's screen ('Any amount on Schedule 2 other than the following?', the lines this tool figures), which the IRS pages do not define, as the reply says; its reading 'line 21 above zero' would refuse every return with self-employment tax, Additional Medicare Tax or net investment income tax, which the tool computes. The line changed only through the label of s2.lookback_ask (scope.business_before now names a share in a trust or estate), no expression change. Project stands.",
+   "context": "dc63aae21757347102accc7400a8f65acee53d5728d5031fa3b9292e1d269310",
+   "date": "2026-11-30",
+   "run": "561797d8e81798df3fc2597e1c5a5e706e74e759a5b993c6129c2a191184bf8f",
+   "subject_key": "0f7153ea8a9e94c7613b788cb8157e7d03fbb424ad97c9d40e031406a1b90523",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -425,9 +425,9 @@
      "partial:stage14.asset.hy_5yr-s2.household_help@s2",
      "partial:stage14.asset.hy_5yr-s2.hsa_testing@s2",
      "partial:stage14.asset.hy_5yr-s2.lookback@s2",
-     "partial:stage14.asset.hy_5yr-s2.other_tax@s2",
      "partial:stage14.asset.bonus_100-s2.household_help@s2",
-     "partial:stage14.asset.bonus_100-s2.hsa_testing@s2"
+     "partial:stage14.asset.bonus_100-s2.hsa_testing@s2",
+     "partial:stage14.asset.bonus_100-s2.lookback@s2"
     ],
     "policy": "executable-triage-v2"
    }

@@ -1820,13 +1820,6 @@ form:
       doc: i1040gi
       locator: p. 27, Exception 1; p. 30, Rollovers
     refuses: &id001
-    - when: retirement.special
-      form: Form 1099-R special cases (Forms 5329, 8606, 4972, 8915-F, Pub. 575 or 939)
-      remedy: This distribution needs a form or rule outside this tool.
-      cite:
-        doc: i1040gi
-        locator: 'pp. 27-30, lines 4a-5b: Exceptions 2-4, Lump-Sum Distributions, Insurance Premiums for Retired
-          Public Safety Officers, Simplified Method'
     - when: retirement.bad_code
       form: Form 8606 or another Form 1099-R code
       remedy: A Roth IRA distribution other than a qualified distribution (code Q), code S other than from a traditional
@@ -1835,6 +1828,13 @@ form:
       cite:
         doc: i1040gi
         locator: p. 27, Exception 2; f1099r Box 7
+    - when: retirement.special
+      form: Form 1099-R special cases (Forms 5329, 8606, 4972, 8915-F, Pub. 575 or 939)
+      remedy: This distribution needs a form or rule outside this tool.
+      cite:
+        doc: i1040gi
+        locator: 'pp. 27-30, lines 4a-5b: Exceptions 2-4, Lump-Sum Distributions, Insurance Premiums for Retired
+          Public Safety Officers, Simplified Method'
   - id: retirement.has_rollover
     printed: (helper)
     label: Part or all of the distribution was rolled over (an amount rolled over, or a direct rollover, code G)
@@ -2475,13 +2475,6 @@ form:
       doc: i1040gi
       locator: pp. 27-30, lines 4b and 5b
     refuses: &id002
-    - when: retirement.special
-      form: Form 1099-R special cases (Forms 5329, 8606, 4972, 8915-F, Pub. 575 or 939)
-      remedy: This distribution needs a form or rule outside this tool.
-      cite:
-        doc: i1040gi
-        locator: 'pp. 27-30, lines 4a-5b: Exceptions 2-4, Lump-Sum Distributions, Insurance Premiums for Retired
-          Public Safety Officers, Simplified Method'
     - when: retirement.bad_code
       form: Form 8606 or another Form 1099-R code
       remedy: A Roth IRA distribution other than a qualified distribution (code Q), code S other than from a traditional
@@ -2490,6 +2483,13 @@ form:
       cite:
         doc: i1040gi
         locator: p. 27, Exception 2; f1099r Box 7
+    - when: retirement.special
+      form: Form 1099-R special cases (Forms 5329, 8606, 4972, 8915-F, Pub. 575 or 939)
+      remedy: This distribution needs a form or rule outside this tool.
+      cite:
+        doc: i1040gi
+        locator: 'pp. 27-30, lines 4a-5b: Exceptions 2-4, Lump-Sum Distributions, Insurance Premiums for Retired
+          Public Safety Officers, Simplified Method'
     - when: retirement.screen_refused
       form: Form 5329 or Form 8915-F for this Form 1099-R
       remedy: A qualified disaster recovery distribution, a modified series of substantially equal payments, an annuity or
@@ -2837,7 +2837,7 @@ form:
     printed: (helper)
     label: 'Were you under age 59½ when you received any of this money?'
     type: Bool
-    gated_by: retirement.under59_if_code7
+    gated_by: retirement.under59_if_young
     expr:
       op: input
       source: 'Were you under age 59½ when you received any of this money?'
@@ -2857,7 +2857,7 @@ form:
       doc: i5329
       locator: 'p. 5, Line 2, "Enter on line 2 the amount that you can exclude."'
   - id: retirement.under59_if_code7
-    printed: (gate)
+    printed: (helper)
     label: 'Under age 59½ when the money was received, asked only with code 7 (false otherwise)'
     type: Bool
     expr:
@@ -2868,12 +2868,35 @@ form:
           eq:
           - retirement.is_code7
           - const: true
-        then: retirement.under59
+        then: retirement.under59_if_young
       - guard:
           op: test
           eq:
           - retirement.is_code7
           - const: false
+        then: retirement.no
+    cite:
+      doc: i5329
+      locator: 'p. 5, Line 2, "Enter on line 2 the amount that you can exclude."'
+  - id: retirement.under59_if_young
+    printed: (gate)
+    label: 'Under age 59½ when the money was received, asked only of a person not 59½ or older all through 2025 (false
+      otherwise: born in 1964 or earlier, the person was 59½ or older at every payment)'
+    type: Bool
+    expr:
+      op: choose
+      alternatives:
+      - guard:
+          op: test
+          eq:
+          - retirement.over59_all_year
+          - const: false
+        then: retirement.under59
+      - guard:
+          op: test
+          eq:
+          - retirement.over59_all_year
+          - const: true
         then: retirement.no
     cite:
       doc: i5329
@@ -3088,10 +3111,13 @@ form:
         - 02, payments made at least annually for your life (or life expectancy) or the joint lives (or joint life expectancies) of you and your designated beneficiary, which from an employer plan must begin after separation from service
         - 03, total and permanent disability, if you can furnish proof that you can't do any substantial gainful activity because of your physical or mental condition and a medical determination has been made that the condition can be expected to result in death or to be of long, continued, and indefinite duration
         - 04, a distribution due to death (not from a modified endowment contract)
+        - 07, an IRA distribution for health insurance premiums while unemployed, only if you lost your job, received unemployment compensation paid under any federal or state law for 12 consecutive weeks because you lost your job, received the distribution during the year you received that compensation or the following year, and received it no later than 60 days after you were reemployed
         - 08, an IRA distribution for qualified higher education expenses, only for the education of you, your spouse, or your or your spouse's children or grandchildren
         - 09, an IRA distribution for a first home, only if used before the close of the 120th day after you received it to pay qualified acquisition costs (the costs of buying, building or rebuilding the home, and any usual or reasonable settlement, financing or other closing costs) of the main home of a first-time homebuyer who is you, your spouse, or your or your spouse's child, grandchild, parent or other ancestor; a first-time homebuyer had no present interest in a main home during the 2-year period ending on the date of acquisition (the date of a binding contract to buy it, or the date building or rebuilding began) and, if married, neither did their spouse
         - 11, a qualified reservist distribution, only if you were ordered or called to active duty after September 11, 2001, for more than 179 days or for an indefinite period because you are a member of a reserve component, the distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement, and it was made no earlier than the date of the order or call and no later than the close of the active duty period
         - 19, a qualified birth or adoption distribution, only if made during the 1-year period beginning on the date your child was born or the legal adoption was finalized, an adopted child being an eligible adoptee (not the child of your spouse, and under age 18 or physically or mentally incapable of self-support)
+        - 20, a distribution made on or after the date on which a physician certified that you have a terminal illness or physical condition that can reasonably be expected to result in death in 84 months or less after the date of the certification (a physician cannot certify their own terminal illness)
+        - 22, a distribution made during the 1-year period beginning on any date on which you were a victim of domestic abuse by a spouse or domestic partner
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
@@ -3101,7 +3127,16 @@ form:
         25 years of service under the plan, whichever is earlier.", "(if from an employer plan, payments must begin after
         separation from service)", "You are considered disabled if you can furnish proof that you can’t do any substantial
         gainful activity because of your physical or mental condition.", "Distributions due to death (doesn’t apply to
-        modified endowment contracts)." and "IRA distributions made for qualified higher education expenses."; p590b p. 27,
+        modified endowment contracts).", "IRA distributions made for qualified higher education expenses.", "Distributions that
+        are made on or after the date on which your physician has certified that you have a terminal illness or physical
+        condition that can reasonably be expected to result in death in 84 months or less after the date of the
+        certification." and "A distribution made from an applicable eligible retirement plan and made to an individual
+        during the 1-year period beginning on any date on which the individual is a victim of domestic abuse by a spouse or a
+        domestic partner."; p590b p. 25, Medical insurance, "You received unemployment compensation paid under any federal or
+        state law for 12 consecutive weeks because you lost your job.", "You receive the distributions during either the
+        year you received the unemployment compensation or the following year.", "You receive the distributions no later
+        than 60 days after you have been reemployed." and "However, it is not sufficient evidence for an IRA owner who is a
+        physician to certify the physician’s own terminal illness."; p590b p. 27,
         "The education must be for you, your spouse, or the children or grandchildren of you or your spouse.", "It must be
         used to pay qualified acquisition costs (defined next) before the close of the 120th day after the day you received
         it.", "who is any of
@@ -3154,12 +3189,16 @@ form:
         - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day you received it
         - Emergency expenses (23): no more than your total interest in the IRA or plan account minus $1,000
         - Health insurance premiums while unemployed (07): the premiums you paid
-        - Higher education (08): your adjusted qualified education expenses (Pub. 970, chapter 8)
+        - Higher education (08): your adjusted qualified education expenses (Pub. 970, chapter 8), including tuition, curriculum and materials, books and online materials for an elementary or secondary public, private or religious school, and tutoring outside the home by a tutor who is not related to the student and is licensed as a teacher, has taught at an eligible educational institution, or is a subject matter expert
         - Other exceptions: the amount the exception covers
     cite:
       doc: i5329
       locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
-        exception number (01–23). If more than one exception applies, enter 99."
+        exception number (01–23). If more than one exception applies, enter 99."; p590b p. 27, Additional qualified
+        education expenses in connection with elementary and secondary tuition, "Qualified higher education expenses include
+        the following expenses in connection with the enrollment or attendance at an elementary or secondary public, private,
+        or religious school" and "Tutors or teachers tutoring or providing educational classes outside of the home must not be
+        related to the student and meet the following requirements."
     ambiguity: amb.2025.f5329_education_k12
   - id: retirement.wrong_kind
     printed: (gate)

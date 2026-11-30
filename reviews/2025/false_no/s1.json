@@ -118,48 +118,48 @@
    ]
   },
   "gate:s1.alimony_any": {
-   "subject_sha": "ebcebf2859ff37ca037c1a1d5656b27d1c7d8aead811e3c88c31f96bebd945d9",
+   "subject_sha": "6b23e1dfb2cddf6b78f7b828a86a38ff75fbbbd19ebe20c3faf92c2217aee6af",
    "samples": [
     {
-     "verdict": "SOUND",
+     "verdict": "UNCLEAR",
      "findings": [
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A payer under a 2016 divorce decree who must pay the mortgage or real estate tax on a home the former spouse owns or co-owns, or the premiums on a life insurance policy the former spouse owns. They make no direct cash payments to the former spouse in 2023–2025.",
-       "why_no": "The help mentions only rent ('Count payments made for the other person, such as rent'). The filer sees mortgage, tax or insurance payments as upkeep of property or a property-division duty, not 'support for a spouse or former spouse.' Help that also says 'a division of property' is not alimony reinforces that reading.",
-       "line": "s1.alimony_if_any (Schedule 1 line 19a alimony paid; line 2a for the recipient)",
-       "irs_text": "i1040gi p. 95, Line 19a: 'If you made payments to or for your spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018, you may be able to take this deduction.'",
-       "severity": "low",
-       "fix": "Extend the help: 'Count payments the order or agreement requires you to make for the other person, such as rent, mortgage, property tax, medical bills or premiums on insurance they own, even if paid to a lender or insurer.'"
+       "who": "A payer whose 2016 divorce decree requires him to pay the premiums on a policy insuring his own life, owned by his former spouse. He pays nothing else to her and paid those premiums in 2025.",
+       "why_no": "The gate asks about 'alimony, maintenance or other support for a spouse.' Premiums for insurance on his own life, paid to an insurer, do not look like support for her. The help's example, 'payments made for the other person, such as rent,' points to her living costs, not to a policy on the payer.",
+       "line": "s1.alimony_if_any (then Schedule 1 line 19a for the payer, line 2a for the recipient)",
+       "irs_text": "p504 (2025) p. 13: 'Alimony includes premiums you must pay under your divorce or separation instrument for insurance on your life to the extent your spouse owns the policy.'",
+       "severity": "medium",
+       "fix": "Add to the help: 'Count premiums you must pay under the decree or agreement for insurance on your own life if your spouse or former spouse owns the policy.'"
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "6",
-       "who": "A recipient under a pre-2019 agreement whose former spouse pays cash in monthly installments called an 'equalization' or 'settlement' payment. The agreement does not say the payments are not alimony, and the payments end at the recipient's death.",
-       "why_no": "The help says flatly 'a division of property are not alimony,' so the filer treats any payment named as part of the settlement as outside the question, even when the cash payments may meet the alimony requirements.",
+       "pattern": "8",
+       "who": "A payer whose 2017 separation agreement requires him to pay the mortgage, taxes and insurance on a home he owns jointly with his former spouse, who lives there. He paid those bills in 2025.",
+       "why_no": "He sees himself as paying the debts on his own co-owned house, not giving support to her. The help only mentions payments 'made for the other person, such as rent.'",
+       "line": "s1.alimony_if_any",
+       "irs_text": "p504 (2025) p. 13: 'If your divorce or separation instrument states that you must pay expenses for a home owned by you and your spouse or former spouse, some of your payments may be alimony. See Table 4.'",
+       "severity": "medium",
+       "fix": "Add to the help: 'Count payments the decree or agreement requires you to make on a home you own jointly with your spouse or former spouse, or on a home they own, even if you also owe the debt.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "2",
+       "who": "A recipient whose former spouse, under a 2018 decree, pays her medical bills, tuition, or the mortgage and taxes on a home she owns directly to the providers and lender. No money passes through her hands.",
+       "why_no": "She reads 'did you ... receive alimony' literally: she received no payments. The help's 'Count payments made for the other person' reads as written for the payer, since from her side the 'other person' is the ex-spouse.",
        "line": "s1.alimony_if_any (Schedule 1 line 2a)",
-       "irs_text": "i1040gi p. 89, Line 2a: 'Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018'",
-       "severity": "low",
-       "fix": "Change the help to: 'A transfer of property is not alimony. Count cash payments under the order or agreement, even if they are called part of the settlement, unless the agreement says they are not alimony; Pub. 504 explains the tests.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "1",
-       "who": "A payer under a pre-2019 decree whose payments fell after the first year, with that first year in 2023. In 2025 they owe recapture (line 2a) and paid little or nothing in 2025.",
-       "why_no": "The gate reaches this filer only because it starts in 2023. A filer who reads the question as being about the current year ('did you pay') and paid nothing in 2025 might answer no. The words 'In 2023 or later' make that a weak misreading.",
-       "line": "s1.alimony_if_any (recapture on Schedule 1 line 2a or 19a)",
-       "irs_text": "p504 p. 16, Recapture of Alimony: 'If your alimony payments decrease or end during the first 3 calendar years, you may be subject to the recapture rule... you have to include in income (in the third year) part of the alimony payments you previously deducted.'",
-       "severity": "low",
-       "fix": "Add to the help: 'Answer Yes if any such payment was made in 2023, 2024 or 2025, even if none was made in 2025; alimony that fell or stopped can still need to be reported.'"
+       "irs_text": "p504 (2025) p. 13, Payments to a third party: 'Cash payments, checks, or money orders to a third party on behalf of your spouse ... can be alimony ... The payments are treated as received by your spouse and then paid to the third party.' Example 2: 'your spouse must report them as alimony received.'",
+       "severity": "medium",
+       "fix": "Reword the help: 'Count payments one of you made to someone else for the other, such as rent, a mortgage on a home the other owns, medical bills or tuition. If your ex-spouse paid such bills for you, you received them.'"
       }
      ],
-     "prompt_sha": "1449dfc2e76ef1ce5acf046c56140c1670ce9e979bd6d97745b5e2b12e6c1082",
+     "prompt_sha": "5db54a7b8af0ea5974270c9fc94ec3affb3568d48f95819903da95b5cd81e1f2",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.111368,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/false_no/gate_s1.alimony_any.ebcebf2859ff.1.response.txt"
+     "cost": 0.107176,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_s1.alimony_any.6b23e1dfb2cd.1.response.txt"
     }
    ],
    "condition": "s1.alimony_any",
@@ -181,7 +181,8 @@
      "how": "cited pages",
      "locators": [
       "p. 89, Line 2a, \"Enter amounts received as alimony or separate maintenance pursuant to a divorce or separation agreement entered into on or before December 31, 2018\"; p. 95, Line 19a, \"You can't take a deduction for alimony payments you made to or for your spouse if you entered into your divorce or separation agreement after December 31, 2018\"; , Certain Rules for Instruments Executed or Modified After 2018, \"if the modification expressly states that the alimony isn’t deductible to the payer or includible in the income of the recipient\", and Example 2, \"the modification expressly provided that the post-2018 alimony rules apply\" and \"The alimony payments made in January 2025 through May 2025 are includible in the recipient’s income and deductible from the payer’s income.\"",
-      "p. 89, Line 2a; p. 95, Line 19a"
+      "p. 89, Line 2a; p. 95, Line 19a",
+      "p. 89, Line 2a; p. 95, Line 19a; , Divorce or separation instrument, \"A written separation agreement\"; , Payments not alimony, \"Noncash property settlements\""
      ],
      "cols_pages": [
       89,
@@ -194,11 +195,15 @@
      "revision": "2025",
      "text_sha256": "ab5181b8bd02383ed4b695d9d83000d78ca95964cb0345629815c6e68a309da1",
      "pages": [
+      12,
+      13,
       16
      ],
      "how": "pages named by another document's citation",
      "locators": [],
      "cols_pages": [
+      12,
+      13,
       16
      ],
      "cols_sha256": "0d985ad253efcd055a01931d1edec50db41ac80ff214206dbb1d969cbaf7fd65"

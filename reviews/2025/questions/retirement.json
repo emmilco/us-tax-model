@@ -617,25 +617,46 @@
    ]
   },
   "retirement.exc_amount": {
-   "subject_sha": "88ce2dc9c12084f85b0cd1af2d38def3552b1975a969867db861bd6d469d58c5",
+   "subject_sha": "c555a9b3027bb9b7dcc59d6a104a385cb8da08e2857a2faa5a3b064c616353d3",
    "samples": [
     {
      "verdict": "NARROW",
      "findings": [
       {
        "kind": "NARROW",
-       "situation": "A filer has twins, or adopts two children, and takes $10,000 from the plan within the 1-year period after the births or adoptions; the tool caps the amount at $5,000 per person, so line 2 shows $5,000 instead of $10,000.",
-       "source_text": "i5329 (2025) p. 5, exception 19: \"A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted. Attach a statement that provides the name, age, and TIN of the child or eligible adoptee.\"",
-       "why": "The $5,000 limit applies to each child's birth or adoption, not once per person. The question says the tool applies the dollar limits per person and never asks how many children were born or adopted, so the excluded amount is too small when there is more than one child.",
+       "situation": "A filer takes an IRA distribution to pay college tuition for a child or grandchild, reads 'your adjusted qualified education expenses' as expenses for their own education only, and enters 0 or only their own costs.",
+       "source_text": "p590b p. 27: \"The education must be for you, your spouse, or the children or grandchildren of you or your spouse.\"",
+       "why": "The wording never says that expenses for a spouse, child or grandchild count. A truthful filer can therefore understate the amount that lines exc_capped and f5329.l2 need.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A filer paid AP or college-admission exam fees, dual-enrollment fees, or educational therapies for a K-12 student with disabilities, and leaves them out because the question lists only tuition, curriculum, books, online materials and tutoring.",
+       "source_text": "p590b p. 27: \"Fees for a nationally standardized norm-referenced achievement test, an advanced placement examination, or any examinations related to college or university admission. • Fees for dual enrollment in an institution of higher education. • Educational therapies for students with disabilities\"",
+       "why": "The question spells out a partial K-12 list, including the detailed tutor rules, but drops three categories the text includes. A filer can read the list as complete and enter too little.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer who already took a $6,000 qualified first-home distribution in an earlier year enters this year's full $10,000 used for qualified acquisition costs, and the tool caps it only at the $10,000 per-person limit.",
+       "source_text": "p590b p. 27: \"When added to all your prior qualified first-time homebuyer distributions, if any, total qualifying distributions can't be more than $10,000.\"",
+       "why": "The question asks only for the amount used within 120 days and never mentions prior first-home distributions. Line f5329.l2 then excludes more than the $4,000 still available.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer with two IRA distributions in the year, both for education (08) or both for health insurance premiums while unemployed (07), enters the full year's expenses or premiums for each distribution.",
+       "source_text": "Question: \"Higher education (08): your adjusted qualified education expenses\" / \"(07): the premiums you paid\"; p590b p. 27: \"the amount that isn't more than the qualified higher education expenses ... for the year\"",
+       "why": "The question is asked per distribution but requests the annual expense total, not the part this distribution covers. The same expenses can be counted against several distributions on f5329.l2.",
        "bound": ""
       }
      ],
-     "prompt_sha": "2421b6e2092a55f013c8b38aa0d39978201a091b12e6da4c92bae7b33e7d51ea",
+     "prompt_sha": "4c84de53cd6fc703ddad7e14e00a664c6ceffdf3619a7f0e7bffd6fd5822d364",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.064584,
-     "date": "2026-11-10",
-     "response": "reviews/raw/transcription/questions/retirement.exc_amount.88ce2dc9c120.1.response.txt"
+     "cost": 0.067356,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/retirement.exc_amount.c555a9b3027b.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -651,35 +672,64 @@
      ],
      "how": "cited pages",
      "locators": [
-      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\""
+      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\"",
+      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\"; , Additional qualified education expenses in connection with elementary and secondary tuition, \"Qualified higher education expenses include the following expenses in connection with the enrollment or attendance at an elementary or secondary public, private, or religious school\" and \"Tutors or teachers tutoring or providing educational classes outside of the home must not be related to the student and meet the following requirements.\""
      ],
      "cols_pages": [
       5
      ],
      "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
+    },
+    {
+     "doc": "p590b",
+     "revision": "2025",
+     "text_sha256": "24de404e77c2a3d1f0540b91ac8c28ca4d45c7fcf968de613407419eba9266f4",
+     "pages": [
+      27
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      27
+     ],
+     "cols_sha256": "464639ba13341fe9c824b6f495922126cb3d158650887bf9beb265fd951c3e77"
     }
    ]
   },
   "retirement.exception": {
-   "subject_sha": "531f72d2d09dfd124a91144d86fdbc73495b27b5ede947f44eb7fe090f1efa01",
+   "subject_sha": "421296be82e81c4d228a83843e681a76989f27e1e21f5c036faa31ef33e9d286",
    "samples": [
     {
-     "verdict": "TYPE",
+     "verdict": "NARROW",
      "findings": [
       {
+       "kind": "NARROW",
+       "situation": "A filer under 59½ takes substantially equal periodic payments from a traditional IRA, reads choice 02's parenthetical '(from a job's plan, begun after you left the job)' as a requirement, and answers 'none'.",
+       "source_text": "i5329 p. 5: \"Distributions made as part of a series of substantially equal periodic payments ... (if from an employer plan, payments must begin after separation from service)\"; p590b p. 25: \"You can receive distributions from your traditional IRA before age 59½ if they are part of a series of substantially equal\"",
+       "why": "The text makes 'begun after you left the job' a condition only if the money is from an employer plan, and exception 02 also covers IRAs. The choice drops the 'if', so it reads as limited to job plans, and IRA filers who qualify are excluded.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A surviving spouse who elected to treat an inherited IRA as their own takes a distribution before 59½ and chooses 04 because the money came from the deceased spouse.",
+       "source_text": "p590b p. 25: \"However, if you inherit a traditional IRA from your deceased spouse and elect to treat it as your own ... any distribution you later receive before you reach age 59 1/2 may be subject to the 10% additional tax.\"",
+       "why": "Choice 04 says only 'Paid because the owner died', and neither the choice nor the help excludes a spouse who treated the IRA as their own. That filer can truthfully pick 04 and exclude an amount that is still subject to the additional tax.",
+       "bound": ""
+      },
+      {
        "kind": "TYPE",
-       "situation": "More than one exception applies to the distribution, for example a disabled filer who also has unreimbursed medical expenses above 7.5% of AGI, or a reservist distribution used for a first home.",
-       "source_text": "i5329 p. 5, Line 2: \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\" and \"Enter this exception number if more than one exception applies. ... 99\"",
-       "why": "The text needs code 99 when several exceptions apply, but the accepted answers stop at e23 and have no e99. A truthful filer has to pick just one exception, so f5329 line 2 gets the wrong code, and the excluded amount may come only from that one exception's limit.",
-       "bound": "none, 01–23, or 99 (more than one exception applies)"
+       "situation": "A filer whose distribution meets two exceptions (for example, disability and medical expenses) must pick a single number, so line 2 never gets code 99.",
+       "source_text": "i5329 p. 5, Line 2: \"enter the applicable exception number (01–23). If more than one exception applies, enter 99.\"",
+       "why": "The accepted values are none and e01 to e23, with no choice for more than one exception. Form 5329 line 2 therefore cannot show 99 when the text requires it, and only one exception's limit or rules are applied.",
+       "bound": "01–23, or 99 when more than one exception applies"
       }
      ],
-     "prompt_sha": "1dae55bba9465b21b25cf4941e6fb8fef9056a809380511b4683ebc35cf76b2f",
+     "prompt_sha": "4ee78004b5d5b7278a858eb799d498d51ae8ae3d5208ce21166a1e01f7be85b8",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.072292,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/questions/retirement.exception.531f72d2d09d.1.response.txt"
+     "cost": 0.100416,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/retirement.exception.421296be82e8.1.response.txt"
     }
    ],
    "type": "Enum(early_exception)",
@@ -697,7 +747,7 @@
      "locators": [
       "p. 5, Line 2, \"A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted.\"",
       "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\"",
-      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\", \"Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service when the separation from service occurs in or after the year you reach age 55 (age 50 for qualified public safety employees and private sector firefighters) or 25 years of service under the plan, whichever is earlier.\", \"(if from an employer plan, payments must begin after separation from service)\", \"You are considered disabled if you can furnish proof that you can’t do any substantial gainful activity because of your physical or mental condition.\", \"Distributions due to death (doesn’t apply to modified endowment contracts).\" and \"IRA distributions made for qualified higher education expenses.\"; , \"The education must be for you, your spouse, or the children or grandchildren of you or your spouse.\", \"It must be used to pay qualified acquisition costs (defined next) before the close of the 120th day after the day you received it.\", \"who is any of the following.\", \"Your or your spouse's child.\", \"Your or your spouse's grandchild.\" and \"Your or your spouse's parent or other ancestor.\"; , Qualified acquisition costs, \"Costs of buying, building, or rebuilding a home.\" and \"Any usual or reasonable settlement, financing, or other closing costs.\"; First-time homebuyer, \"you are a first-time homebuyer if you had no present interest in a main home during the 2-year period ending on the date of acquisition of the home which the distribution is being used to buy, build, or rebuild. If you are married, your spouse must also meet this no-ownership requirement.\", \"You enter into a binding contract to buy the main home\", \"You were ordered or called to active duty after September 11, 2001.\", \"of more than 179 days or for an indefinite period because you are a member of a reserve component.\", \"The distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement.\", \"the date of the order or call to active duty and no later than the close of the active duty period.\", \"if made during the 1-year period beginning on the date on which your child was born or the date on which the legal adoption of your child was finalized\" and \"an eligible adoptee is any individual (other than the child of the taxpayer’s spouse) who has not reached age 18 or is physically or mentally incapable of self-support.\"",
+      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\", \"In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99.\", \"Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service when the separation from service occurs in or after the year you reach age 55 (age 50 for qualified public safety employees and private sector firefighters) or 25 years of service under the plan, whichever is earlier.\", \"(if from an employer plan, payments must begin after separation from service)\", \"You are considered disabled if you can furnish proof that you can’t do any substantial gainful activity because of your physical or mental condition.\", \"Distributions due to death (doesn’t apply to modified endowment contracts).\", \"IRA distributions made for qualified higher education expenses.\", \"Distributions that are made on or after the date on which your physician has certified that you have a terminal illness or physical condition that can reasonably be expected to result in death in 84 months or less after the date of the certification.\" and \"A distribution made from an applicable eligible retirement plan and made to an individual during the 1-year period beginning on any date on which the individual is a victim of domestic abuse by a spouse or a domestic partner.\"; , Medical insurance, \"You received unemployment compensation paid under any federal or state law for 12 consecutive weeks because you lost your job.\", \"You receive the distributions during either the year you received the unemployment compensation or the following year.\", \"You receive the distributions no later than 60 days after you have been reemployed.\" and \"However, it is not sufficient evidence for an IRA owner who is a physician to certify the physician’s own terminal illness.\"; , \"The education must be for you, your spouse, or the children or grandchildren of you or your spouse.\", \"It must be used to pay qualified acquisition costs (defined next) before the close of the 120th day after the day you received it.\", \"who is any of the following.\", \"Your or your spouse's child.\", \"Your or your spouse's grandchild.\" and \"Your or your spouse's parent or other ancestor.\"; , Qualified acquisition costs, \"Costs of buying, building, or rebuilding a home.\" and \"Any usual or reasonable settlement, financing, or other closing costs.\"; , First-time homebuyer, \"you are a first-time homebuyer if you had no present interest in a main home during the 2-year period ending on the date of acquisition of the home which the distribution is being used to buy, build, or rebuild. If you are married, your spouse must also meet this no-ownership requirement.\", \"You enter into a binding contract to buy the main home\", \"You were ordered or called to active duty after September 11, 2001.\", \"of more than 179 days or for an indefinite period because you are a member of a reserve component.\", \"The distribution is from an IRA or from amounts attributable to elective deferrals under a section 401(k) or 403(b) plan or a similar arrangement.\", \"the date of the order or call to active duty and no later than the close of the active duty period.\", \"if made during the 1-year period beginning on the date on which your child was born or the date on which the legal adoption of your child was finalized\" and \"an eligible adoptee is any individual (other than the child of the taxpayer’s spouse) who has not reached age 18 or is physically or mentally incapable of self-support.\"",
       "p. 5, Line 2, \"IRA distributions made for the purchase of a first home, up to $10,000.\"",
       "p. 5, Line 2, \"Qualified distributions to victims of domestic abuse.\"",
       "p. 5, Line 2, \"Qualified retirement plan distributions (doesn’t apply to IRAs) you received after separation from service\", \"Distributions from a section 457 plan\", \"Distributions from a plan maintained by an employer if\", \"Distributions from annuity contracts\", \"phased retirement annuity payments made to federal employees\", \"Permissible withdrawals under section 414(w)\"; , Exceptions, \"There are several exceptions to the age\" (the IRA exceptions listed there include none of 13 to 18)",
@@ -715,6 +765,7 @@
      "text_sha256": "24de404e77c2a3d1f0540b91ac8c28ca4d45c7fcf968de613407419eba9266f4",
      "pages": [
       24,
+      25,
       27,
       28
      ],
@@ -722,6 +773,7 @@
      "locators": [],
      "cols_pages": [
       24,
+      25,
       27,
       28
      ],

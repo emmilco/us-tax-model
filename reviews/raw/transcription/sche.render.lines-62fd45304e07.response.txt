@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "26"
+    status: MATCH
+    reason: "The form says \"Combine lines 24 and 25\". Line 25 holds losses entered in parentheses, so adding line 24 to a negative line 25 gives the same result. The refusals only narrow which cases the program handles."
+  - key: "41"
+    status: MISMATCH
+    reason: "The form says \"Total income or (loss). Combine lines 26, 32, 37, 39, and 40\", but the restatement takes only line 26. No refusal excludes Parts II, III, IV or line 40 (Form 4835 farm rental), so any amounts on those lines would be left out."
+```

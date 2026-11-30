@@ -26,6 +26,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from transcribe import ROOT, preview_path, manifest, excerpt_for, load_form, review_response  # noqa: E402
+import transcribe as T  # noqa: E402
 from taxyear import YEAR, Y, YEAR_ARGS  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: reviews/ny/<year>/classm/, fixtures/ny/<year>/)
 import families  # noqa: E402
@@ -54,6 +55,11 @@ STATUS_WORDS = {"single": "Single", "mfj": "Married filing jointly", "mfs": "Mar
 
 PRINTED_ONLY = ("Only printed IRS output lines are requested. Work any intermediate steps you need from the source, "
                 "but do not report unrequested implementation helpers.")
+
+
+def readings(form_doc):
+    """The register entries the document's lines link, as a prompt section (transcribe.ambiguity_section)."""
+    return T.ambiguity_section(T.linked_ambiguities(form_doc["lines"]), "Work those points by the chosen reading.")
 
 
 RATE_ENUM_NOTE = """ A Rate line takes a percentage exactly as the table prints it (for example 17.49%); an
@@ -159,7 +165,7 @@ Count line takes a whole number. A line the instructions tell you to skip, or th
 written as blank.
 {(chr(10) + PRINTED_ONLY + chr(10)) if job.get('worked_scope') == 'printed-irs-lines' else ''}
 {fill}
-
+{readings(form_doc)}
 # Output
 
 Return ONLY a YAML document of the form
@@ -236,7 +242,7 @@ dollar amount; a Bool line takes yes or no (the answer to the question or test a
 line takes a whole number.{RATE_ENUM_NOTE if any(l["type"] == "Rate" or l["type"].startswith("Enum(") for l in job["fill"]) else ""}
 
 {fill}
-
+{readings(form_doc)}
 # Output
 
 Return ONLY a YAML document of the form
@@ -495,7 +501,9 @@ def main():
     if not jobs:
         sys.exit(f"{a.doc}: no jobs in {JOBS}; run classm-jobs")
     form_doc = load_form(a.doc)
-    excerpt, used = excerpt_for(form_doc, manifest())
+    # The page each linked ambiguity's recorded reading rests on is given with the document's own citations.
+    cited = {**form_doc, "lines": form_doc["lines"] + T.ambiguity_cite_lines(T.linked_ambiguities(form_doc["lines"]))}
+    excerpt, used = excerpt_for(cited, manifest())
     runs, meta_all = {}, {}
     family = families.family_of(a.model)
     def work(job):

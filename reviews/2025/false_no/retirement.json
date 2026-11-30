@@ -629,77 +629,6 @@
     }
    ]
   },
-  "gate:retirement.is_code7": {
-   "subject_sha": "ebbbdb72add3e56be8eaddf6b78d670d61b7ee0b4b630a3773a57e727878aa2b",
-   "samples": [
-    {
-     "verdict": "FALSE_NO",
-     "findings": [
-      {
-       "kind": "FALSE_NO",
-       "pattern": "5",
-       "who": "A filer, or a spouse on a joint return, whose Form 1099-R shows code 1, J or S in box 7, but who was already 59½ or older when they received the money. The payer coded the distribution as early by mistake.",
-       "why_no": "The gate is computed as code = 'normal_7'. A code 1, J or S form fails it, so the age question is never asked and the age line is forced to false. The tool never learns the filer's age for exactly the codes where the IRS makes age decide the exclusion.",
-       "line": "retirement.under59_if_code7 (and the line 2 exclusion, exception 12, that depends on age at receipt)",
-       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
-       "severity": "high",
-       "fix": "Ask the age question whenever box 7 is code 1, J, S or 7, not only code 7. For codes 1, J and S, ask: 'Were you (or your spouse, for this form) age 59½ or older when you received any of this money? If so, how much did you receive on or after the date you reached 59½?' Feed the answer to line 2 as exception 12."
-      },
-      {
-       "kind": "FALSE_NO",
-       "pattern": "1",
-       "who": "A filer who turned 59½ during 2025 and received part of the distribution before that date and part after. The form shows code 1 (or J or S) because payments started early.",
-       "why_no": "The gate is false for code 1, so no age or timing question is asked. Even under code 7, the yes/no 'any of this money' cannot record the dollar split that exception 12 needs.",
-       "line": "retirement.under59_if_code7 (and the line 2 exception 12 amount)",
-       "irs_text": "i5329 (2025) p. 5, Line 2: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
-       "severity": "high",
-       "fix": "For codes 1, J, S and 7, ask the date the person reached 59½ and the amount received on or after that date. Do not rely on a single yes/no about age."
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "4",
-       "who": "A filer whose box 7 holds a two-character code that includes 7 (for example 7D, 7K, 7M or B7). These mark a normal distribution with an annuity, IRA asset or plan-loan feature, or from a designated Roth account.",
-       "why_no": "If the helper maps only a bare '7' to 'normal_7', a combined code fails the gate. The age question is skipped, and an under-59½ recipient of a payment wrongly coded as normal is treated as not under 59½.",
-       "line": "retirement.under59_if_code7",
-       "irs_text": "i5329 (2025) p. 5, Line 2: \"Enter on line 2 the amount that you can exclude.\" Exceptions apply only to early distributions, so age at receipt decides whether the line 1 amount and line 2 exclusion exist at all.",
-       "severity": "medium",
-       "fix": "Define the gate as 'box 7 contains code 7 alone or with any other code'. Or ask the age question for every Form 1099-R regardless of code."
-      }
-     ],
-     "prompt_sha": "8fe51bf5d06fd8100231f6e78e2a7b5e8a9d39b7ee0a20d43afa63a681d8f189",
-     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
-     "model": "claude-opus-5-5",
-     "cost": 0.06412399999999999,
-     "date": "2026-11-23",
-     "response": "reviews/raw/transcription/false_no/gate_retirement.is_code7.ebbbdb72add3.1.response.txt"
-    }
-   ],
-   "condition": "retirement.is_code7",
-   "lines": [
-    "retirement.under59_if_code7"
-   ],
-   "inputs": [
-    "retirement.under59"
-   ],
-   "used": [
-    {
-     "doc": "i5329",
-     "revision": "2025",
-     "text_sha256": "bc85a048e4293ab244d68023ac7bb45333ceede0763b3b1cb3430eb4829a18bf",
-     "pages": [
-      5
-     ],
-     "how": "cited pages",
-     "locators": [
-      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\""
-     ],
-     "cols_pages": [
-      5
-     ],
-     "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
-    }
-   ]
-  },
   "gate:retirement.is_death": {
    "subject_sha": "ed6d05687bfdb67a65e32f5ec1d4983f556d8e2dbacf5ef5dcfc76d2866377e1",
    "samples": [
@@ -1026,6 +955,89 @@
       9
      ],
      "cols_sha256": "805e59f2458d33a3fc0a1d17ebede2ecd59e18d911069bbe84987e53e297ec79"
+    }
+   ]
+  },
+  "gate:retirement.over59_all_year": {
+   "subject_sha": "80abbd8f6ca7646a094edacf7d9d15034008683d679f630ecc4e12428ff16d16",
+   "samples": [
+    {
+     "verdict": "UNCLEAR",
+     "findings": [
+      {
+       "kind": "UNCLEAR",
+       "pattern": "3",
+       "who": "A joint filer, born 1958, who completes the retirement entry for a younger spouse born 1970. The spouse took an early IRA distribution in 2025 reported with code 1 in box 7.",
+       "why_no": "The help says 'For this person (you, or your spouse on a joint return)', but the question itself reads 'Were you under age 59½...'. The older filer answers about their own age and says no.",
+       "line": "retirement.under59_if_young",
+       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
+       "severity": "medium",
+       "fix": "Name the person in the question: 'Was [spouse's name] under age 59½ on the date of any of these distributions?' Better still, compute the answer from that person's birth date and the distribution dates instead of asking."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer born October 1965 who took a 401(k) distribution in February 2025. They had turned 59 in October 2024 but did not reach 59½ until April 2025.",
+       "why_no": "The filer counts their age in whole years ('I was 59') and treats 59 as meeting the 59½ threshold. They answer no, so the whole distribution is excluded under exception 12 even though it is still an early distribution.",
+       "line": "retirement.under59_if_young",
+       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
+       "severity": "medium",
+       "fix": "Ask for the full date of birth and the date of each distribution, compute the date the person reached 59½ (six months after the 59th birthday), and compare the two in the tool. If the question stays, add help text: 'You reach 59½ six months after your 59th birthday.'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer born March 1966 who took monthly IRA distributions coded 1 throughout 2025, both before and after reaching 59½ in September 2025.",
+       "why_no": "The phrase 'this money' together with a single yes/no lets the filer think of the larger part of the payments, or the most recent ones, which came after 59½. They answer no, and the payments made before September are wrongly excluded.",
+       "line": "retirement.under59_if_young",
+       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
+       "severity": "medium",
+       "fix": "Replace the yes/no with a question about the amount: 'How much of this distribution did you receive before the date you reached 59½?' Or compute that amount from the distribution dates. Exclude only the portion received on or after that date."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "Anyone born from January through June 1965. They were 59½ or older all through 2025, but the gate tests 'born 1964 or earlier', so they still get the question.",
+       "why_no": "This filer answers no, and the answer is correct, so the gated line comes out right. The gate's parenthetical 'born in 1964 or earlier' understates who is 59½ all year. The only cost is that some filers are asked a question they need not be.",
+       "line": "retirement.under59_if_young",
+       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: \"Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
+       "severity": "low",
+       "fix": "Either test the full birth date (on or before June 30, 1965, for 59½ by January 1, 2025) or keep the year test as a conservative shortcut and say in the help text that it is one."
+      }
+     ],
+     "prompt_sha": "47320ed736175ec915d9030d1e5570801c20e96bc0704c0061c3bef86a19496e",
+     "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
+     "model": "claude-opus-5-5",
+     "cost": 0.07816,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_retirement.over59_all_year.80abbd8f6ca7.1.response.txt"
+    }
+   ],
+   "condition": "retirement.over59_all_year",
+   "lines": [
+    "retirement.under59_if_young"
+   ],
+   "inputs": [
+    "retirement.under59"
+   ],
+   "used": [
+    {
+     "doc": "i5329",
+     "revision": "2025",
+     "text_sha256": "bc85a048e4293ab244d68023ac7bb45333ceede0763b3b1cb3430eb4829a18bf",
+     "pages": [
+      5
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 5, Line 2, \"Enter on line 2 the amount that you can exclude.\"",
+      "p. 5, Line 2, exception 12, \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\"",
+      "p. 5, Line 2, exception 12, \"Distributions incorrectly indicated as early distributions by code 1, J, or S in box 7 of Form 1099-R. Include on line 2 the amount you received when you were age 59 1/2 or older.\" (the latest year of birth of a person who was 59 1/2 or older on every day of the tax year)"
+     ],
+     "cols_pages": [
+      5
+     ],
+     "cols_sha256": "e46adbf118d780a00b73957b6ef4c6e436e651f6f076a36fa9b6717bd138ee5d"
     }
    ]
   },
@@ -1418,7 +1430,7 @@
    ]
   },
   "gate:retirement.under59_if_code7": {
-   "subject_sha": "79ab9c23b8e48302e4add123dbf6175e0b7daefeac970bfa94dbecb95613825b",
+   "subject_sha": "ad814e24094860d760c2e2b279c4aac7ccd27a8d018b221545fd3d563e0ef1bf",
    "samples": [
     {
      "verdict": "UNCLEAR",
@@ -1426,30 +1438,40 @@
       {
        "kind": "UNCLEAR",
        "pattern": "1",
-       "who": "A filer who reached age 59½ partway through 2025 and received code 7 payments both before and after that date, such as monthly payments starting in January when they reach 59½ in August. Some of the money may not be from a section 457 plan, or may be rollover money inside the 457 plan.",
-       "why_no": "They are 59½ or older now and at year end, so they answer by their age when filing or on December 31 rather than on each payment date. They may also not know which date makes them 59½, or they may read 'any of this money' as 'this distribution' and think of the most recent payments.",
-       "line": "retirement.sec457_if_under59 (forced false; the refusal for a code 7 distribution before age 59½ that is not from a section 457 plan is skipped, so the 10% additional tax on the early portion goes unreported)",
-       "irs_text": "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.' Exception 12: 'Include on line 2 the amount you received when you were age 59 1/2 or older.' Line 2 depends on age at each receipt.",
+       "who": "A filer (or spouse on a joint return) who turned 59½ partway through 2025 and got several payments from a non-457 employer plan during the year, some before and some after that birthday. All the payments are on one Form 1099-R, and the payer put code 7 on it.",
+       "why_no": "The question asks whether they were under 59½ 'when the money was received.' Most of the money, or the latest payment, came after the birthday, so they read the singular 'when' as the whole distribution and answer no.",
+       "line": "retirement.sec457_if_under59",
+       "irs_text": "i5329 (2025) p. 5, Line 2, exception 12: 'Include on line 2 the amount you received when you were age 59 1/2 or older.' Only the part received at or after 59½ is excluded. The part received before 59½ gets no exception unless it is from a section 457 plan (exception 13).",
        "severity": "medium",
-       "fix": "Ask for the date of birth and the payment dates, or the total paid before the 59½ date, and compute the gate. Or reword: 'Was any payment in this 2025 total made before the date you turned 59½ (6 months after your 59th birthday)? Count each payment separately, even if you are older than 59½ now.'"
+       "fix": "Ask: 'Was any payment on this form received before you (or your spouse) reached age 59½?' Treat any yes as under 59½. Then ask the section 457 question, or refuse, for that part."
       },
       {
        "kind": "UNCLEAR",
-       "pattern": "3",
-       "who": "Joint filers where one spouse is 62 and the other is 52. The younger spouse received a code 7 Form 1099-R, for example from a government 457(b) plan that includes rollover money, or a code 7 issued in error.",
-       "why_no": "The gate asks 'Were you under age 59½…', but the gated question names 'this person (you, or your spouse on a joint return)'. The older spouse filling in the return reads 'you' as themselves and answers no.",
-       "line": "retirement.sec457_if_under59 (forced false; the refusal or the exception 12 handling for the spouse's early distribution is skipped)",
-       "irs_text": "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.' The exception and the additional tax depend on the age of the person who received the money.",
+       "pattern": "4",
+       "who": "A filer whose Form 1099-R box 7 shows code 7 together with a second code, such as 7M, 7L, 7K, 7D, 7A or B7, and who was under 59½ when paid.",
+       "why_no": "The helper 'Code 7 (normal distribution)' may be set only when box 7 reads exactly '7'. The filer may also answer no to 'is the code 7' because the box shows two characters. Either way the gate becomes false and the section 457 check, with its refusal, is skipped.",
+       "line": "retirement.sec457_if_under59",
+       "irs_text": "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan' (exception 13). Without a fitting exception, the early distribution is subject to the additional tax.",
        "severity": "medium",
-       "fix": "Name the recipient in the gate: 'Was [name on this Form 1099-R] under age 59½ on the date any of this money was paid?' Better, compute the gate from that person's date of birth."
+       "fix": "Set 'Code 7' true whenever either character in box 7 is 7. Word the input as 'Does box 7 contain the code 7, alone or with another letter or number?'"
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer under 59½ with a code 7 distribution from a governmental 457(b) plan that holds both their own deferrals and money rolled in from a 401(k) or IRA.",
+       "why_no": "This finding concerns the gated question itself, not a no to the gate. The words 'not money that was rolled into that plan' push the filer to an all-or-nothing answer. If they answer yes because the plan is a 457, the tool never sees the rollover part. That part has no exception 13 cover, and the tax on it is silently lost.",
+       "line": "retirement.sec457_if_under59",
+       "irs_text": "i5329 (2025) p. 5, Line 2: 'Distributions from a section 457 plan, which aren't from a rollover from a qualified retirement plan.'",
+       "severity": "low",
+       "fix": "Ask: 'Did any of this distribution come from money rolled into the 457 plan from another kind of plan or an IRA?' A yes leads to the refusal."
       }
      ],
-     "prompt_sha": "a714a00bbb44b9c57d3bbdfc6389e6da8c5894b5e925790d01d4381929fd5353",
+     "prompt_sha": "445a68824d7207fdc4f4303e1f759b316525a8c538fd563dbb13268a4d39ee9b",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.06781999999999999,
-     "date": "2026-11-23",
-     "response": "reviews/raw/transcription/false_no/gate_retirement.under59_if_code7.79ab9c23b8e4.1.response.txt"
+     "cost": 0.08152000000000001,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_retirement.under59_if_code7.ad814e240948.1.response.txt"
     }
    ],
    "condition": "retirement.under59_if_code7",

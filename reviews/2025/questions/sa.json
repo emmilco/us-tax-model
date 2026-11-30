@@ -214,59 +214,105 @@
    ]
   },
   "sa.line11": {
-   "subject_sha": "d91d6d85887e936619c19b22dd424b5439347c12349077de585d9a491ac3cbd2",
+   "subject_sha": "56af5ab66636a33abf252723376d033bf1690867fe3709e8961f38c74f5b5f57",
    "samples": [
     {
-     "verdict": "WIDE",
+     "verdict": "NARROW",
      "findings": [
       {
-       "kind": "WRONG_FIGURE",
-       "situation": "A filer whose cash gifts exceed the AGI-based limit (e.g., more than 30% or 60% of Form 1040 line 11b) enters the full pre-limit total, but line 11 needs only the deductible, limited amount.",
-       "source_text": "i1040sca p. 10, Line 11: \"Enter on line 11 the total value of gifts you made in cash or by check ... unless a limit on deducting gifts applies to you\"; \"Only enter on line 11 the deductible value of gifts you made in cash or by check.\" Question: \"Deductible cash/check charitable gifts before income limits\"",
-       "why": "Line 11 takes the amount after the income limits. The question explicitly asks for the amount before them, and nothing downstream applies the limit before the answer is used as line 11.",
+       "kind": "NARROW",
+       "situation": "A filer gave cash to a qualifying Canadian, Israeli or Mexican charity and leaves it out because the question asks only about U.S. charities.",
+       "source_text": "i1040sca p. 10: \"However, you may be able to deduct gifts to certain U.S. organizations that transfer funds to foreign charities and certain Canadian, Israeli, and Mexican charities.\"",
+       "why": "The wording \"to U.S. charities\" shuts out the treaty-country charities that the text allows on line 11.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A whaling captain paid cash expenses for a Native Alaskan subsistence bowhead whale hunt and does not report them, because they were not given to a U.S. charity or spent on volunteer work for one.",
+       "source_text": "i1040sca p. 9: \"Certain whaling captains may be able to deduct expenses paid in 2025 for Native Alaskan subsistence bowhead whale hunting activities.\"",
+       "why": "The gate counts these costs, but the amount question asks only for money given to charities and volunteer costs, so a truthful answer leaves these expenses out.",
        "bound": ""
       },
       {
        "kind": "WIDE",
-       "situation": "A filer who paid a charity and received a state or local tax credit, or who paid nondeductible items such as political contributions, raffle tickets, tuition, athletic-seating rights, club dues, or gifts to individuals, includes them because the help says only 'Charitable gifts by cash or check ... after subtracting benefits you received.'",
-       "source_text": "i1040sca p. 10, Amounts You Can't Deduct: \"Certain contributions to charitable organizations to the extent that you receive a state or local tax credit in return\"; \"An amount paid to or for the benefit of a college or university in exchange for the right to purchase tickets to an athletic event\"; \"Political contributions\"; \"Cost of raffle, bingo, or lottery tickets\"; \"Cost of tuition\"",
-       "why": "The help names only the subtraction for benefits received. It does not exclude tax-credit-reduced amounts or the listed nondeductible payments, so a truthful answer can include amounts line 11 must not have.",
-       "bound": ""
-      },
-      {
-       "kind": "WIDE",
-       "situation": "A filer who made cash gifts with no bank record or written charity record, or a gift of $250 or more with no contemporaneous written acknowledgment, includes them because the help never mentions substantiation.",
-       "source_text": "i1040sca p. 10, Recordkeeping: \"For any contribution made in cash, regardless of the amount, you must maintain ... a bank record ... or a written record from the charity\"; \"For contributions of $250 or more, you must also have a contemporaneous written acknowledgment\"",
-       "why": "The label says 'after ... required substantiation,' but the help shown does not tell the filer to leave out unsubstantiated gifts. A filer reading the help would include them.",
-       "bound": ""
-      },
-      {
-       "kind": "WIDE",
-       "situation": "A filer includes travel costs, such as meals and lodging away from home while volunteering, on a trip with a significant element of personal pleasure, because the help says to include 'out-of-pocket costs of volunteer work.'",
+       "situation": "A filer travels away from home on volunteer work that has a significant element of personal pleasure or vacation and counts the travel, meals and lodging as out-of-pocket volunteer costs.",
        "source_text": "i1040sca p. 10: \"Travel expenses (including meals and lodging) while away from home performing donated services, unless there was no significant element of personal pleasure, recreation, or vacation in the travel.\"",
-       "why": "The help invites all out-of-pocket volunteer costs without this exclusion.",
+       "why": "The question tells filers to include out-of-pocket volunteer costs, and neither the question nor its help excludes this nondeductible travel.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer pays a university for the right to buy athletic stadium tickets and counts the whole payment, because that right has no stated value to subtract.",
+       "source_text": "i1040sca p. 10: \"An amount paid to or for the benefit of a college or university in exchange for the right to purchase tickets to an athletic event in the college or university's stadium.\"",
+       "why": "The help says to count the part above the value of what was received, which lets this disallowed payment in.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer has a bank record for a single cash gift of $250 or more but no contemporaneous written acknowledgment from the charity, and includes the gift.",
+       "source_text": "i1040sca p. 9: \"You can deduct a gift of $250 or more only if you have a contemporaneous written acknowledgment from the charitable organization\"",
+       "why": "The help excludes only gifts with no bank record or receipt, so a large gift backed by a bank statement alone gets counted.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer's volunteer expenses were reimbursed by the charity and the filer still includes them, because only refunded gifts are excluded.",
+       "source_text": "i1040sca p. 9: \"But don't deduct any amounts that were repaid to you.\"",
+       "why": "The help's \"refunded gifts\" reads as gifts given back, not reimbursed volunteer costs such as mileage, which the question tells filers to include.",
+       "bound": ""
+      },
+      {
+       "kind": "WIDE",
+       "situation": "A filer receives a local (city or county) tax credit worth more than 15% of the gift and does not reduce the amount, because the help mentions only a state tax credit.",
+       "source_text": "p526 p. 5: \"reduced by the amount of the state or local tax credit you receive or expect to receive\"",
+       "why": "Local tax credits reduce the deduction in the same way as state credits, but the wording leaves them out.",
+       "bound": ""
+      },
+      {
+       "kind": "WRONG_FIGURE",
+       "situation": "A filer's cash gifts exceed the AGI percentage limit and the filer reports the full total given.",
+       "source_text": "i1040sca p. 10: \"Enter on line 11 the total value of gifts you made in cash or by check (including out-of-pocket expenses) unless a limit on deducting gifts applies to you... Only enter on line 11 the deductible value of gifts you made in cash or by check.\"",
+       "why": "The question asks how much money was given, but when a limit applies line 11 needs the limited deductible amount, not the total given.",
        "bound": ""
       },
       {
        "kind": "UNCLEAR",
-       "situation": "A filer who gave by credit/debit card or payroll deduction may read 'by cash or check' as excluding those gifts and report them elsewhere or omit them.",
-       "source_text": "Question help: \"Charitable gifts by cash or check in 2025\"; gate: \"money given to a charity by cash, check, card or payroll deduction\"; i1040sca p. 10: \"a bank record (such as a canceled check or credit card statement)\"; \"If you made contributions through payroll deduction\"",
-       "why": "Line 11 covers card and payroll-deduction gifts. The literal 'cash or check' wording can reasonably be read either way, which changes the amount entered.",
+       "situation": "A filer counting volunteer mileage might use the business standard mileage rate or some other figure, because no rate is given.",
+       "source_text": "i1040sca p. 9: \"you can take the actual cost of gas and oil or 14 cents a mile. Add parking and tolls\"",
+       "why": "The question says \"mileage\" but does not state the 14-cent charitable rate or the actual-cost alternative, so filers could reasonably compute different amounts.",
        "bound": ""
       }
      ],
-     "prompt_sha": "14429e5b330914f662a24bc660b00a009af8fe2b9041ca4622c7f4394531ab50",
+     "prompt_sha": "d235409c6432b45c26724d36cc67b906b8d474766fb1add186a0364443b685ce",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.072288,
-     "date": "2026-11-10",
-     "response": "reviews/raw/transcription/questions/sa.line11.d91d6d85887e.1.response.txt"
+     "cost": 0.111476,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sa.line11.56af5ab66636.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
    "readers": 1,
    "brief": false,
    "used": [
+    {
+     "doc": "i1040sca",
+     "revision": "2025; printed date 2025-12-08",
+     "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+     "pages": [
+      9,
+      10
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 9, Amounts You Can Deduct, \"Contributions can be in cash, property, or out-of-pocket expenses you paid to do volunteer work\", \"14 cents a mile\", \"But don't deduct any amounts that were repaid to you\", Gifts from which you benefit, \"you can generally only deduct the amount that is more than the value of the benefit. But this rule doesn't apply to certain membership benefits provided in return for an annual payment of $75 or less or to certain items or benefits of token value\", Gifts of $250 or more; , State or local tax credit, \"the amount treated as a charitable contribution deduction is reduced by the amount of the state or local tax credit you receive or expect to receive\", Exception, \"If the state or local tax credit you receive or expect to receive doesn’t exceed 15% of your payment amount or 15% of the FMV of the transferred property, then your charitable contribution deduction isn’t reduced\"; , Membership fees or dues, \"Both you and the organization can disregard the following membership benefits if you get them in return for an annual payment of $75 or less\"; , Token items, \"You don’t have to reduce your contribution by the value of any benefit you receive if both of the following are true\"; p. 10, Amounts You Can't Deduct, \"Political contributions\", \"Cost of raffle, bingo, or lottery tickets\", \"Cost of tuition\", \"Value of your time or services\", \"Gifts to foreign organizations. However, you may be able to deduct gifts to certain U.S. organizations that transfer funds to foreign charities\"; Line 11, \"Enter on line 11 the total value of gifts you made in cash or by check (including out-of-pocket expenses)\", Recordkeeping, \"you must maintain as a record of the contribution a bank record (such as a canceled check or credit card statement) or a written record from the charity\""
+     ],
+     "cols_pages": [
+      9,
+      10
+     ],
+     "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
+    },
     {
      "doc": "f1040sa",
      "revision": "2025; created 2025-11-20",
@@ -276,25 +322,26 @@
      ],
      "how": "whole document",
      "locators": [
-      "Schedule A (2025), lines 1–18",
       "p. 1, Gifts to Charity, line 11, \"Gifts by cash or check\"; , Line 11, \"Enter on line 11 the total value of gifts you made in cash or by check (including out-of-pocket expenses)\""
      ],
      "cols_pages": [],
      "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
     },
     {
-     "doc": "i1040sca",
-     "revision": "2025; printed date 2025-12-08",
-     "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+     "doc": "p526",
+     "revision": "2025 returns; printed date 2026-02-05",
+     "text_sha256": "2886d40c1e518b1ab7ced3fb73c99a10360ddfc80ae98e9164a09f66c0d3a5c1",
      "pages": [
-      10
+      5,
+      6
      ],
      "how": "pages named by another document's citation",
      "locators": [],
      "cols_pages": [
-      10
+      5,
+      6
      ],
-     "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
+     "cols_sha256": "f95b6955fefaad988c4dacf20b5169ea5d8cd4a54fe8b1ff85a7f5cc1b721a0e"
     }
    ]
   },
@@ -471,46 +518,39 @@
    ]
   },
   "sa.property_tax_leave_out": {
-   "subject_sha": "0f809fac4d581e81821a7fce902a72ec8d3c07b9c8d3072dfe043ce961d5af58",
+   "subject_sha": "5efc4d380b370e0cc8eab3d13cd736ec118764e822d9b86eb4f4a555d0c41855",
    "samples": [
     {
      "verdict": "NARROW",
      "findings": [
       {
        "kind": "NARROW",
-       "situation": "A filer prepays next year's property tax on a bill issued in 2025, but under local law the owner does not become liable for that tax until 2026.",
-       "source_text": "i1040sca p. 6, Line 5b: \"Only taxes paid in 2025 and assessed prior to 2026 can be deducted for 2025. State or local law determines whether and when a property tax is assessed, which is generally when the taxpayer becomes liable for the property tax imposed.\"",
-       "why": "The help says \"Tax is billed when it is assessed,\" so the filer treats the 2025 bill as assessed before 2026 and does not leave out the prepayment. The lines need it left out, because the tax was not assessed until 2026.",
+       "situation": "The filer's real estate tax amount includes a levy that is not assessed uniformly at a like rate on all real property in the community, or whose proceeds are not used for general community or governmental purposes, such as a special district charge on only some parcels that is not an itemized service charge or an improvement charge.",
+       "source_text": "i1040sca p. 6, Line 5b: \"but only if the taxes are assessed uniformly at a like rate on all real property throughout the community, and the proceeds are used for general community or governmental purposes\"",
+       "why": "The question asks only about \"those things\", meaning the items the gate lists (foreign tax, service charges, improvements, buyer-charged tax, 2025 refunds, tax not assessed before 2026). A truthful filer would therefore not leave out a non-uniform or non-general-purpose levy, even though line 5b must exclude it.",
        "bound": ""
       },
       {
        "kind": "WIDE",
-       "situation": "A filer pays 2025 real estate tax in 2025 and receives a refund of part of it in early 2026, before filing.",
-       "source_text": "Question help: \"For a refund or rebate of 2025 tax, give what came back\"; i1040sca p. 6: \"If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate.\"",
-       "why": "The wording does not limit the refund to one received in 2025, so the filer leaves out a refund received in 2026. Only a refund received in 2025 reduces the 2025 deduction.",
+       "situation": "The filer paid real estate tax in 2025 and received a refund or rebate of it in early 2026 (before filing), and reports it because the help says to give what came back for a refund of 2025 tax.",
+       "source_text": "i1040sca p. 6, Refunds and rebates: \"If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate.\"",
+       "why": "The help says \"For a refund or rebate of 2025 tax, give what came back\" and never limits this to refunds received in 2025. A truthful filer could include a 2026 refund, which reduces the 2025 deduction when the text requires a reduction only for refunds received in 2025.",
        "bound": ""
       },
       {
        "kind": "UNCLEAR",
-       "situation": "A filer paid a bill labeled as 2025 tax in late 2024 and received a refund of it in 2025.",
-       "source_text": "Question help: \"a refund or rebate of 2025 tax\"; i1040sca p. 6: \"If you received a refund or rebate in 2025 of real estate taxes you paid in an earlier year, don't reduce your deduction by this amount.\"",
-       "why": "\"2025 tax\" can mean tax billed for the 2025 year or tax paid in 2025. Under the first reading the filer leaves out a refund of tax paid in 2024, which the text says must not reduce the deduction.",
-       "bound": ""
-      },
-      {
-       "kind": "UNCLEAR",
-       "situation": "A filer's tax bill includes an assessment to repair an existing public sidewalk.",
-       "source_text": "i1040sca p. 6: \"Charges for improvements that tend to increase the value of your property ... However, a charge is deductible if it is used only to maintain an existing public facility in service (for example, a charge to repair an existing sidewalk ...).\"",
-       "why": "The gate's \"a charge for an improvement\" gives no maintenance exception. A filer may read a sidewalk or street assessment as an improvement charge and leave out an amount that is deductible.",
+       "situation": "In 2025 the filer received a refund of tax for the 2025 tax year that was paid in 2024, or a refund of 2024-year tax that was paid in 2025.",
+       "source_text": "i1040sca p. 6: \"If you received a refund or rebate in 2025 of real estate taxes you paid in an earlier year, don't reduce your deduction by this amount.\"",
+       "why": "\"2025 tax\" and \"tax paid in an earlier year\" can be read as the tax year a bill covers or as the year it was paid. The text turns on the year paid, so the two readings give different amounts to leave out.",
        "bound": ""
       }
      ],
-     "prompt_sha": "a7a483004f2f2dad53a05c1d2b953e671ec945e24f4494ff7cb4c3c53461e488",
+     "prompt_sha": "8e28392f2f5228f0050fbccd41f048568b3ffa20e679ca3ceb7968c36b58e5b3",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.06906799999999999,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/questions/sa.property_tax_leave_out.0f809fac4d58.1.response.txt"
+     "cost": 0.057036,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sa.property_tax_leave_out.5efc4d380b37.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -541,6 +581,71 @@
      "how": "cited pages",
      "locators": [
       "p. 6, Line 5b, \"Don't include the following amounts on line 5b\", \"Itemized charges for services to specific property or persons\""
+     ],
+     "cols_pages": [
+      6
+     ],
+     "cols_sha256": "5e2e018247f585c4ecb192b2c1a75e444bbf96b9653026722bc9720d70cc114c"
+    }
+   ]
+  },
+  "sa.property_tax_other_any": {
+   "subject_sha": "8902441c7d99d0e3ac77551441a300c507898f9acc1d6b75bb91919c06d78f1a",
+   "samples": [
+    {
+     "verdict": "WIDE",
+     "findings": [
+      {
+       "kind": "WIDE",
+       "situation": "A filer paid 2025 real estate tax in 2025 and received a refund of it in early 2026, before filing, so they truthfully answer yes to '2025 tax that was refunded to you'.",
+       "source_text": "Question: 'tax a buyer was charged when you sold, or 2025 tax that was refunded to you'; i1040sca p. 6: 'If you received a refund or rebate in 2025 of real estate taxes you paid in 2025, reduce your deduction by the amount of the refund or rebate.'",
+       "why": "Only a refund received in 2025 reduces the 2025 deduction. The question has no time frame for when the refund was received, so a refund received in 2026 is wrongly treated as making the entered amount non-deductible.",
+       "bound": ""
+      },
+      {
+       "kind": "UNCLEAR",
+       "situation": "A filer paid 2024-year real estate tax in 2025 and got part of it refunded in 2025, or paid 2025-year tax in 2024 and got a refund in 2025, and is unsure whether this counts as '2025 tax'.",
+       "source_text": "Question: '2025 tax that was refunded to you'; i1040sca p. 6: 'refund or rebate in 2025 of real estate taxes you paid in 2025 ... If you received a refund or rebate in 2025 of real estate taxes you paid in an earlier year, don't reduce your deduction'",
+       "why": "'2025 tax' can mean tax for the 2025 period or tax paid in 2025. The text turns on when the tax was paid and when the refund was received, so the two readings give opposite answers.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "b77b9d896121bc60ef5ac1811515045381f7c85f256141580cebd5ff875c8780",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.057636,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sa.property_tax_other_any.8902441c7d99.1.response.txt"
+    }
+   ],
+   "type": "Bool",
+   "readers": 1,
+   "brief": false,
+   "used": [
+    {
+     "doc": "f1040sa",
+     "revision": "2025; created 2025-11-20",
+     "text_sha256": "225b3ec4aa83600179f177807a26d8976343af5c2664b8eb6614fb6abcf8fadd",
+     "pages": [
+      1
+     ],
+     "how": "whole document",
+     "locators": [
+      "Schedule A (2025), lines 1–18"
+     ],
+     "cols_pages": [],
+     "cols_sha256": "bfe55c01a948d1f96bacf363a8b5cbb1bf7273cbc8672598f1a66c31504a59fe"
+    },
+    {
+     "doc": "i1040sca",
+     "revision": "2025; printed date 2025-12-08",
+     "text_sha256": "18001c3e295230bbac198d1982e4c52265139aa983ef9cb9fb69d2a41a06119b",
+     "pages": [
+      6
+     ],
+     "how": "cited pages",
+     "locators": [
+      "p. 6, Line 5b, \"Don't include the following amounts on line 5b\", \"Foreign taxes you paid on real estate\""
      ],
      "cols_pages": [
       6

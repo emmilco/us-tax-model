@@ -1103,8 +1103,9 @@ bank:
     seq: 3
     group: "care_help"
     tick: "Someone you paid to work for your household: nanny, housekeeper, driver"
-    help: Count a worker you choose and direct even if a payroll service or registry handles the pay, a private driver,
-      and pay in 2025 for 2024 work. Do not count a company that sends and directs its own staff.
+    help: Count a worker you choose and direct even if a payroll service, registry or care program's agent handles the pay,
+      work at a second home, a carer you direct for a relative in the relative's home, a private driver, and pay in 2025
+      for 2024 work. Do not count a company that sends and directs its own staff.
     prompt: In 2025, did you (or, on a joint return, your spouse) pay anyone to work in or around your home, such as a nanny,
       a carer, a housekeeper or a gardener?
   - input: s2.household_employee
@@ -1375,6 +1376,15 @@ bank:
       an earlier year, and a credit for a vehicle or a charger bought for the business.'
     prompt: For this business — Does this business claim any business tax credit, for example for research, for starting a
       retirement plan, or for making the premises accessible?
+  - input: sc.at_risk_prior
+    order: 251
+    seq: 5
+    group: biz_refused
+    tick: An earlier return limited its loss under the at-risk rules
+    help: Look for Form 6198 (At-Risk Limitations) for it in earlier returns. Yes also if one was filed even though the whole
+      loss was allowed. A Yes ends the interview here.
+    prompt: For this business — Was Form 6198 (at-risk limits) filed for it on any of your earlier returns, or was a loss
+      from it held back on one because amounts were not at risk?
   - input: sc.fuel_credit
     order: 251
     seq: 4
@@ -1682,15 +1692,16 @@ bank:
     
       - tax a buyer was charged when you sold, or 2025 tax that was refunded to you
     
-      - 2026 tax paid before it was billed
+      - tax paid in 2025 that you did not owe until 2026, such as a 2026 bill paid early
     
       - a special tax charged only on some properties'
   - input: sa.property_tax_leave_out
     order: 200
     seq: 28
     help: For a sale, the settlement statement or box 6 of Form 1099-S shows the tax charged to the buyer. For a refund or rebate
-      of 2025 tax, give what came back; do not leave out a refund of tax paid in an earlier year. Tax is billed when it is assessed
-      under state or local law.
+      of 2025 tax, give what came back; do not leave out a refund of tax paid in an earlier year. You owe a tax from the date
+      local law makes you liable for it (it is assessed), which can come after the bill; leave out tax paid in 2025 that you
+      owed only from 2026.
     prompt: How much of the amount is for those things? This part is left out of the deduction. For a rental you (or, on a
       joint return, your spouse) also used personally, count only the share for the days of that use.
   - input: sa.state_tax_any
@@ -1754,7 +1765,8 @@ bank:
     order: 200
     seq: 41
     help: Count the part above the value of anything you got back, such as a dinner (member perks for $75 a year or less and
-      token items are not taken off), and up to $50 a month for a student a charity placed with you. Leave out tuition, club
+      token items are not taken off), and up to $50 a month for a student in grade 12 or below, not your relative or
+      dependent, living with you under a written agreement with a charity. Leave out tuition, club
       dues, gifts to people, refunded gifts, gifts with no bank record or receipt, and any part earning a state tax credit
       over 15% of the gift.
     prompt: How much money did you (or, on a joint return, your spouse) give in 2025 to U.S. charities, including ones that
@@ -1830,6 +1842,8 @@ bank:
       - your share of a partnership, an S corporation or a trust that owns collectibles or depreciated real estate, itself or through another partnership, company or trust
       - a loss on shares owned a year or less that paid a qualified dividend of 10% or more of your basis in them (5% for preferred stock)
       - a gain on a forward contract, swap or similar deal that gave you the return of a fund, partnership, S corporation, trust or REIT without owning it
+      - a share of a partnership you got for work for an investment business (a “carried interest”), held 3 years or less
+      - part of a deal whose return is in substance interest, such as buying something while agreeing at the same time to sell it later at a set price
       - an investment in an opportunity zone fund, or a gain you put off by investing in one
   - input: sales.aggregate_eligible
     order: 274
@@ -1852,7 +1866,8 @@ bank:
     seq: 17
     help: Adjust for stock splits, for a return of capital, and for a wash sale loss added when you bought. Fund shares
       held by a custodian may use the average cost the fund reports. For crypto, what you paid with its fees. If you paid
-      over time with little or no interest, leave out the part of the price treated as interest.
+      over time with little or no interest, leave out the part of the price treated as interest. For property of someone
+      who died in 2010 whose executor filed Form 8939, use the basis the executor reported to you.
     prompt: Your basis in what you sold. If you bought it, what it cost you with commissions and fees. If you inherited it,
       usually its value on the date of death. If it was a gift, usually what the giver paid (for crypto with no record of
       that, zero).
@@ -1893,8 +1908,8 @@ bank:
     seq: 3
     group: outside_us
     tick: A tie to a trust or family foundation abroad
-    help: Count selling or lending to it, a loan from it, anything it paid for you, a power to take its property, and a
-      trust whose income is taxed to you as its owner. A trust counts as abroad if anyone other than a U.S. citizen,
+    help: Count selling or lending to it, a loan from it, free use of its property, anything it paid for you, a power to
+      take its property, and a trust whose income is taxed to you as its owner. A trust counts as abroad if anyone other than a U.S. citizen,
       resident or company can veto its decisions. A Stiftung, an Anstalt or a waqf counts as a trust. If unsure, answer Yes.
   - input: sb.company_any
     order: 285
@@ -1928,7 +1943,7 @@ bank:
   - input: sb.fbar_required
     order: 285
     seq: 7
-    help: "Accounts you can only sign for count toward the $10,000; the form's instructions list the exceptions. A return with this report due is outside what this tool prepares; a Yes ends the interview here."
+    help: "A cash-value insurance or annuity policy, fund shares and an account at a U.S. bank's branch abroad count as accounts. Accounts you can only sign for count toward the $10,000; the form's instructions list the exceptions. A return with this report due is outside what this tool prepares; a Yes ends the interview here."
     prompt: "Do you (or, on a joint return, your spouse) have to file the report of foreign accounts (the “FBAR”, FinCEN Form 114) for 2025? It is due when your accounts outside the United States together held more than $10,000 at any time in the year."
   - input: sb.form8938
     order: 285
@@ -1938,7 +1953,7 @@ bank:
   - input: sb.line8
     order: 285
     seq: 9
-    help: "A trust is foreign unless a court in one of the 50 states or the District of Columbia can supervise it (Puerto Rico and the other territories count as outside) and U.S. citizens, residents or U.S. companies control all its main decisions, with no one else able to veto them. What reached you through another person or company counts. If you are not sure, answer Yes. The reports a foreign trust needs (Form 3520) are outside what this tool prepares; a Yes ends the interview here."
+    help: "A trust is foreign unless a court in one of the 50 states or the District of Columbia can supervise it (Puerto Rico and the other territories count as outside) and U.S. citizens, residents or U.S. companies control all its main decisions, with no one else able to veto them. What reached you through another person or company counts. If you are one of its beneficiaries, count also a loan from it that you or a relative still owed in 2025, and a relative's free use of its property. If you are not sure, answer Yes. The reports a foreign trust needs (Form 3520) are outside what this tool prepares; a Yes ends the interview here."
     prompt: "In 2025, did you (or, on a joint return, your spouse) receive anything from a foreign trust (money, property, a loan, or the free or cheap use of something it owns), or are you the person who set one up, or who at any time gave, sold or lent anything to one that still existed in 2025?"
   - input: sb.trust_owner
     order: 285
@@ -2266,7 +2281,7 @@ bank:
     order: 258
     seq: 1
     group: before_2025
-    tick: A business, farm, rental, or share in a partnership or S corporation
+    tick: A business, farm, rental, partnership, S corporation, trust or estate interest
   - input: scope.nol
     order: 258
     seq: 2
@@ -2312,7 +2327,7 @@ bank:
   - input: scope.f8978
     order: 258
     seq: 4
-    help: "A Yes ends the interview here: this tool cannot prepare a return with it."
+    help: "One passed on to you through another entity in early 2026 can still belong here. If you are not sure, answer Yes. A Yes ends the interview here: this tool cannot prepare a return with it."
   - input: sd.sold_other
     order: 274
     seq: 1
@@ -3625,10 +3640,11 @@ bank:
   - input: person.x_hsa_prior_excess
     order: 192
     seq: 1
-    help: Answer Yes if your 2024 Form 5329 has an amount on line 48, or if you never reported the excess. A return with this
-      is outside what this tool prepares; a Yes ends the interview here.
-    prompt: For this person (you, or your spouse on a joint return) — Before 2025, was more put into your HSA than the limit
-      for the year, with some of the extra still in the account at the start of 2025?
+    help: Yes if your 2024 Form 5329 has an amount on line 48, or you never reported the excess. Money put in for 2024 by
+      April 15, 2025 counts. Months on Medicare or without a high-deductible plan add nothing to the limit. Money taken out
+      in 2025 does not count as used up. A Yes ends the interview here.
+    prompt: For this person (you, or your spouse on a joint return) — Was more put into your HSA for 2024 or an earlier year
+      than that year's limit, with some of the extra not taken out by that year's return due date and not used up since?
   - input: person.x_archer_excess
     order: 180
     seq: 4
@@ -3681,9 +3697,57 @@ bank:
   - input: retirement.exception
     order: 170
     seq: 11
+    prompt: Which exception to the 10% additional tax on early withdrawals applies to this money? Each choice says when it
+      applies.
+    help: Box 7 code 2 means the payer knew of an exception; you still choose it here. An exception counts only if all of
+      its conditions are met.
+    value_labels:
+      e01: 01 Not an IRA; you left the job in or after the year you turned 55 (50 for public safety workers and
+        firefighters), or after 25 years in the plan
+      e02: 02 One of a series of equal payments made at least yearly for your life, or for you and your beneficiary (if
+        from a job's plan, begun after you left the job)
+      e03: 03 Total and permanent disability, if you can prove you cannot do any substantial paid work and a doctor found
+        it will last indefinitely or end in death
+      e04: 04 Paid to you because the owner died (not from an IRA you, as the surviving spouse, treated as your own, and
+        not from a modified endowment contract)
+      e05: 05 Medical costs, up to your unreimbursed medical costs above 7.5% of your income (the tool figures the limit)
+      e06: 06 Not an IRA; paid to a former spouse or other payee under a qualified domestic relations order
+      e07: 07 An IRA, for health insurance while unemployed, if you lost your job, got unemployment pay for 12 weeks in a
+        row, took this that year or the next, and no later than 60 days after you started work again
+      e08: 08 An IRA, for education costs of you, your spouse, or your or your spouse's children or grandchildren
+      e09: 09 An IRA, for a first home, used within 120 days to buy, build or rebuild the main home of you, your spouse, or
+        a child, grandchild, parent or other ancestor of either of you, if that buyer (and their spouse) owned no main home
+        in the 2 years before
+      e10: 10 Taken by an IRS levy
+      e11: 11 Paid to you as a reservist called to active duty for over 179 days or with no end date, during that duty,
+        from an IRA or from 401(k) or 403(b) deferrals
+      e12: 12 Coded as early (code 1, J or S), but received when you were 59½ or older
+      e13: 13 From a section 457 plan, other than money rolled into it from another kind of plan
+      e14: 14 From a job's plan under a written election in pay status by March 1, 1986, if you left the job by then
+      e15: 15 Dividends on employer stock (section 404(k))
+      e16: 16 From an annuity contract, the part from money put in before August 14, 1982
+      e17: 17 Phased retirement annuity payments to a federal employee
+      e18: 18 A permitted withdrawal from an automatic enrollment arrangement (section 414(w))
+      e19: 19 Birth or adoption, within a year after your child's birth or the adoption became final (an adopted child
+        under 18 or unable to care for themselves, not your spouse's child)
+      e20: 20 Terminal illness, taken on or after a doctor (not you yourself) certified an illness expected to end in death
+        within 84 months
+      e21: 21 Earnings on a contribution returned by the return's due date, extensions included
+      e22: 22 Domestic abuse, within a year after a date you were abused by your spouse or domestic partner
+      e23: 23 Emergency personal expenses, for an unforeseeable or immediate personal or family emergency need
+      none: 'None of these'
   - input: retirement.exc_amount
     order: 170
     seq: 13
+    prompt: |-
+      Amount of this distribution that the exception covers (the tool applies the dollar limits per person). Count costs or premiums only once: not ones you counted for another Form 1099-R.
+
+      - Medical expenses (05), birth or adoption (19) and domestic abuse (22): the amount of the distribution that qualifies, whatever it was spent on; for 05 the tool limits it to the medical expenses above 7.5% of AGI, and for 22 enter no more than 50% of the present value of the IRA or plan account
+      - First home (09): the amount used to pay qualified acquisition costs before the close of the 120th day after the day you received it
+      - Emergency expenses (23): no more than your total interest in the IRA or plan account minus $1,000
+      - Health insurance premiums while unemployed (07): the premiums you paid
+      - Higher education (08): the adjusted qualified education expenses (Pub. 970, chapter 8) of you, your spouse, or your or your spouse's children or grandchildren; for an elementary or secondary public, private or religious school these include tuition, curriculum and materials, books and online materials, test fees (standardized, advanced placement or college admission), fees for dual enrollment at a college, therapies for a student with disabilities from a licensed or accredited provider, and tutoring outside the home by a tutor who is not related to the student and is licensed as a teacher, has taught at an eligible educational institution, or is a subject matter expert
+      - Other exceptions: the amount the exception covers
   - input: retirement.rollover_any
     order: 170
     seq: 14
@@ -4034,8 +4098,8 @@ bank:
     seq: 1
     group: "money_b"
     tick: "Alimony or other spousal support (maintenance) paid or received since January 2023"
-    help: A temporary order while a divorce is pending counts, and so does family support not all set apart as child support. Child support and a division of property are not alimony. Count payments made for the other person, such as rent. Payments between the two people on a joint return do not count.
-    prompt: In 2023 or later, did you (or, on a joint return, your spouse) pay or receive alimony, maintenance or other support for a spouse or former spouse under a court order or a written separation agreement?
+    help: A temporary order while a divorce is pending counts, and so does family support not all set apart as child support. Child support, and property other than cash handed over in a division of property, are not alimony; cash paid in installments under the decree can be. Count payments made for the other person, such as rent. Payments between the two people on a joint return do not count.
+    prompt: In 2023 or later, did you (or, on a joint return, your spouse) pay or receive alimony, maintenance or other support for a spouse or former spouse under a divorce or separation decree, a court order, or a written agreement (including one signed as part of the divorce)?
   - input: s1.nqdc_pension
     order: 145
     seq: 2
@@ -5131,11 +5195,12 @@ bank:
   - input: carloan.mixed
     order: 221
     seq: 6
-    help: The usual add-ons are a service or repair plan, a warranty or extended warranty, tire, wheel, paint or interior
-      protection, a key fob replacement plan, GAP coverage, credit insurance (which pays the loan if you die or cannot
-      work), accessories built into the vehicle, sales tax and vehicle fees such as title, registration and dealer
-      document fees. Answer Yes if the loan also covered what was still owed on a trade-in beyond its trade-in value,
-      collision, liability or other car insurance, a trailer or other goods or services, or cash paid to you.
+    help: The usual add-ons include a service or repair plan, a warranty or extended warranty, tire, wheel, paint or
+      interior protection, a key fob replacement plan, other products that protect the vehicle, GAP coverage, credit
+      insurance (which pays the loan if you die or cannot work), accessories built into the vehicle, sales tax and vehicle
+      fees such as title, registration and dealer document fees. Answer Yes if the loan also covered what was still owed
+      on a trade-in beyond its trade-in value, collision, liability or other car insurance, goods or services other than
+      those add-ons (such as a trailer, a boat or an accessory not built into the vehicle), or cash paid to you.
     prompt: Did this loan pay for anything besides the vehicle and its usual add-ons?
   - input: carloan.financed
     order: 221
@@ -5145,11 +5210,13 @@ bank:
     order: 221
     seq: 8
     help: Leave out the vehicle and its usual add-ons, which qualify, such as a service or repair plan, a warranty, tire,
-      wheel, paint or interior protection, a key fob replacement plan, GAP coverage, credit insurance, accessories built
-      into the vehicle, sales tax and vehicle fees.
+      wheel, paint or interior protection, a key fob replacement plan, other products that protect the vehicle, GAP
+      coverage, credit insurance, accessories built into the vehicle, sales tax and vehicle fees such as a dealer document
+      fee.
     prompt: How much of the purchase this loan paid for was for those other things (what was still owed on a trade-in
-      beyond its trade-in value, collision, liability or other car insurance, other goods or services, cash paid to
-      you), before any down payment? Leave out what you paid for separately.
+      beyond its trade-in value, collision, liability or other car insurance, goods or services other than the usual
+      add-ons, such as a trailer or an accessory not built into the vehicle, cash paid to you), before any down payment?
+      Leave out what you paid for separately.
   - input: carloan.down
     order: 221
     seq: 9
@@ -5165,10 +5232,11 @@ bank:
     order: 221
     seq: 11
     help: Answer No if, after any down payment, any of it covered what was still owed on a trade-in beyond its trade-in
-      value, collision, liability or other car insurance, other goods or services, or cash paid to you. If it itself
-      replaced a loan, answer for that loan too; paying it off counts, but not borrowing more than was then owed.
+      value, collision, liability or other car insurance, goods or services other than the usual add-ons (such as a
+      trailer or an accessory not built into the vehicle), or cash paid to you. If it itself replaced a loan, answer for that loan too; paying it off counts, but not
+      borrowing more than was then owed.
     prompt: Was the whole of the earlier loan for the vehicle and its usual add-ons (such as a service plan, a warranty,
-      GAP coverage, credit insurance, sales tax and vehicle fees)?
+      a protection product, GAP coverage, credit insurance, sales tax and vehicle fees, including a dealer document fee)?
   - input: $asset
     order: 257
     seq: 1
@@ -5204,7 +5272,7 @@ bank:
       a notary public?
   - input: sc.passive
     order: 251
-    seq: 5
+    seq: 6
     help: Count your husband's or wife's work in it as yours. Yes also if you worked in it more than 100 hours and at least
       as much as anyone else, or meet another of the tests of “material participation”, or own a working interest in an oil
       or gas well directly. A No is outside what this tool prepares and ends the interview here.
@@ -5220,14 +5288,14 @@ bank:
     prompt: Do you own this business together with your husband or wife?
   - input: sc.method_other
     order: 251
-    seq: 6
+    seq: 7
     help: Most small businesses use the cash method (income counted when received, expenses when paid) and have none of these.
       A Yes is outside what this tool prepares and ends the interview here.
     prompt: 'Does any of these apply to how this business keeps its books: a method other than cash or accrual; a change of
       method in 2025 or the 3 years before; long-term contracts; a tax shelter; or receipts averaging more than $31 million a year?'
   - input: sc.special
     order: 251
-    seq: 7
+    seq: 8
     help: For a car lease that began earlier the amount is $60,000 (2023), $56,000 (2022), $51,000 (2021), $50,000 (2018
       to 2020) or about $19,000 (before 2018). A Yes is outside what this tool prepares and ends the interview here.
     prompt: |-
@@ -5457,7 +5525,7 @@ bank:
       by that real estate, that cannot be turned into a share of the business, from a government or from a bank or other
       regular lender not related to you, the seller or anyone paid for promoting the property. A lender related to someone other than you with a stake in the business counts as having a
       stake. A No is outside what this tool prepares and ends the interview here.'
-    prompt: 'This business shows a loss. Is all the money in it yours to lose: nothing borrowed that you are not personally
+    prompt: 'Is all the money in this business yours to lose: nothing borrowed that you are not personally
       bound to repay, nothing protected against loss by a guarantee, stop-loss or similar agreement, and nothing lent by
       someone with a stake in the business?'
   - input: sc.inventory_other
@@ -7828,6 +7896,10 @@ bank:
   - input: royalty.expenses_any
     order: 130
     seq: 90
+    prompt: Did you (or, on a joint return, your spouse) pay costs for it, or were any taken out of your payments (such as
+      fees, severance or production taxes, or production costs)?
+    help: Count a fee for tax advice or return preparation for it, a property tax billed on the interest, and for a copyright
+      or patent an agent's commission or a maintenance fee.
   - input: royalty.amt10
     order: 130
     seq: 91
@@ -7839,7 +7911,10 @@ bank:
   - input: royalty.amt19
     order: 130
     seq: 93
-    help: Not the value of your own work, and not something that lasts more than a year, such as equipment or an improvement.
+    prompt: Other costs of it, apart from the fees and taxes above and depletion, paid in 2025, or taken out of your
+      payments if the royalties you entered are before they were taken out; zero if none
+    help: Not the value of your own work, nor something that lasts more than a year, such as equipment or an improvement. Not the basic charge
+      for the first phone line into your home. Interest only for 2025; points are spread over the loan.
   - input: royalty.not_at_risk
     order: 130
     seq: 94
@@ -7867,8 +7942,9 @@ bank:
     seq: 104
     group: rental_return
     tick: "A rental run as a business: for profit, regularly and continuously"
-    help: Fewer hours than the rental safe harbor's (usually 250 a year, with separate books) can still count. Yes also if
-      your 2024 Form 8995 or 8995-A listed a rental, or if you use the safe harbor. A Yes ends the interview here.
+    help: Work a property manager, employee or contractor does for you counts. Fewer hours than the rental safe harbor's
+      (usually 250 a year, with separate books) can still count. Yes also if your 2024 Form 8995 or 8995-A listed a rental,
+      or if you use the safe harbor. A Yes ends the interview here.
   - input: sche.accrual
     order: 130
     seq: 105

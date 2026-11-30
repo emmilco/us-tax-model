@@ -447,78 +447,78 @@
    ]
   },
   "gate:sb.foreign_trust_any": {
-   "subject_sha": "cc9b1ea91dd55ed5d919d5025defd04c5f2eefef0f566c392bdcb757ffd46701",
+   "subject_sha": "1eb4a3f2d120f07d951cd24b2f026c0d9016f8058ab354dc901d34294cf85f78",
    "samples": [
     {
-     "verdict": "FALSE_NO",
+     "verdict": "UNCLEAR",
      "findings": [
       {
-       "kind": "FALSE_NO",
-       "pattern": "7",
-       "who": "A filer who set up, funds, or benefits from a trust that has only U.S. trustees and only U.S. decision-makers and is run day to day in a U.S. state. Its instrument names a foreign court or foreign governing law, or has a flight clause that moves the trust abroad if a U.S. court acts, so no court in the 50 states or D.C. has primary supervision.",
-       "why_no": "The gate asks only about a trust 'that is outside the United States, has a trustee abroad, or in which anyone other than a U.S. citizen, U.S. resident or U.S. company can make or veto a decision.' This trust is administered in the U.S. by U.S. trustees with no foreign decision-maker, so each clause is truthfully no. The gate never states the court test, which the line 8 help does explain.",
+       "kind": "UNCLEAR",
+       "pattern": "other",
+       "who": "A beneficiary or grantor of a trust whose trustee or protector is a foreign national living in the United States, such as someone on a diplomatic, student or other visa who is a nonresident alien for tax purposes. Every other decision-maker is a U.S. citizen.",
+       "why_no": "The gate excludes decision-makers who are a 'U.S. resident'. The filer reads that as someone who lives in the U.S. The trustee lives in New York, so the trust is not 'outside the United States' and has no 'trustee abroad'. But a nonresident alien is not a U.S. person under the control test.",
        "line": "sb.line8_if_foreign; sb.trust_owner_if_foreign",
-       "irs_text": "cfr-26-301-7701-7 p. 1-2: 'A trust is a United States person if— (i) A court within the United States is able to exercise primary supervision over the administration of the trust (court test)'; the safe harbor requires that '(iii) The trust is not subject to an automatic migration provision'; 'The term foreign trust means any trust other than a domestic trust.'",
-       "severity": "high",
-       "fix": "Add to the gate: 'or a trust whose governing documents name a court or law outside the 50 states and D.C., direct that it be run outside the U.S., or move it abroad on some event (if you are not sure, answer Yes).' Better, state the court test and the control test in the gate's help, as the line 8 help already does."
+       "irs_text": "cfr-26-301-7701-7 p. 2: 'One or more United States persons have the authority to control all substantial decisions of the trust (control test)'; p. 4: 'with no other person having the power to veto any of the substantial decisions'",
+       "severity": "medium",
+       "fix": "Ask instead: 'in which anyone who is not a U.S. citizen or green-card holder (or who is treated for tax as a nonresident), or any foreign company, can make or veto a decision, wherever that person lives'."
       },
       {
        "kind": "UNCLEAR",
        "pattern": "1",
-       "who": "A filer, or the filer's spouse, who created a foreign trust or transferred assets to one years ago (for example in 2012). The trust still existed in 2025, but the filer had no dealings with it during 2025.",
-       "why_no": "The gate reads 'have, or did you have at any time in 2025, anything to do with a trust ... as the person who set it up, gave, sold or lent anything to it.' Many filers will take 'in 2025' to apply to the setting up or giving, and answer no because nothing happened that year.",
+       "who": "A filer, or a spouse, who set up or funded a foreign trust years ago, for example in 2012. The trust still existed in 2025. The filer took no part in it during 2025 and received nothing from it.",
+       "why_no": "The gate opens with 'Do you have, or did you have at any time in 2025, anything to do with a trust'. The filer reads the 2025 window as covering the roles listed after it, and had nothing to do with the trust in 2025. But line 8 covers a transferor to any foreign trust that existed in 2025, whenever the transfer happened. The transferor may also still be a section 679 owner.",
        "line": "sb.line8_if_foreign; sb.trust_owner_if_foreign",
-       "irs_text": "i1040sb p. 3, Line 8: 'If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520'; i3520 p. 1, item 2: 'Note: You are required to complete Part II even if there have been no transactions involving the trust during the tax year.'",
+       "irs_text": "i1040sb p. 3, Line 8: 'If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.'",
        "severity": "medium",
-       "fix": "Reword the gate as 'Have you (or your spouse) ever set up, or at any time given, sold or lent anything to, such a trust that still existed at any time in 2025, whether or not anything happened in 2025?'"
+       "fix": "Separate the time frames: 'Have you or your spouse EVER set up, or given, sold or lent anything to, a trust or family foundation described below that still existed at any time in 2025? Separately, in 2025 did you ...'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "8",
-       "who": "A filer who stayed rent-free in a family villa or apartment abroad that a relative's foreign trust owns, or who borrowed from such a trust. It also covers a filer whose bank loan or credit card is guaranteed or secured by the trust's assets, or whose card charges the trust pays.",
-       "why_no": "The gate's 'received or may receive anything from it in any way' does not mention loans, free use of property or guarantees. Filers see a borrowed sum, a bank loan or a family holiday home as not 'receiving' anything from a trust, and may not see themselves as having 'anything to do with' it. Unlike the line 8 question, the gate shows no examples.",
+       "who": "A U.S. beneficiary whose bank loan, line of credit or credit card was guaranteed or secured by a foreign trust's assets. Or a filer whose bills a foreign trust paid directly to the creditor.",
+       "why_no": "The filer 'received' the loan from a bank, or never received any money at all, so 'received or may receive anything from it' does not seem to apply. The constructive and guaranteed forms of distribution are not named.",
        "line": "sb.line8_if_foreign",
-       "irs_text": "i3520 p. 4: 'used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution'; 'a loan by an unrelated third party that is guaranteed by a foreign trust is generally treated as a loan from the trust'; 'if charges you make on a credit card are paid by a foreign trust or guaranteed or secured by the assets of a foreign trust, the amount charged will be treated as a distribution.'",
+       "irs_text": "i3520 p. 4, Distribution: 'if charges you make on a credit card are paid by a foreign trust or guaranteed or secured by the assets of a foreign trust, the amount charged will be treated as a distribution'; 'a loan by an unrelated third party that is guaranteed by a foreign trust is generally treated as a loan from the trust'",
        "severity": "medium",
-       "fix": "List these in the gate itself: 'including a loan from it, a loan or credit card it guarantees or secures or pays, or free or below-market use of a home, car or other property it owns, even if a relative arranged it.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A U.S. lawyer, consultant or seller who was paid by a foreign trust for services or property worth less than the payment, for example $100 for services worth $20. The filer is not a beneficiary.",
-       "why_no": "The filer sees the payment as a fee or a sale price, not as 'receiving anything' from the trust. The filer is not a family member, grantor or beneficiary, so 'anything to do with a trust or family foundation' reads as not applying to an arm's-length business dealing.",
-       "line": "sb.line8_if_foreign",
-       "irs_text": "i3520 p. 4, Distribution: 'if you receive a payment from a foreign trust in exchange for property transferred to the trust or services rendered to the trust, and the FMV of the payment you received exceeds the FMV of the property transferred or services rendered, the excess will be treated as a distribution to you'; 'without regard to whether the recipient is designated as a beneficiary.'",
-       "severity": "medium",
-       "fix": "Add to the gate: 'including payments for work or property you provided to such a trust, even as an outside professional or buyer.'"
-      },
-      {
-       "kind": "UNCLEAR",
-       "pattern": "8",
-       "who": "A filer who received gifts, money or paid expenses from a foreign relative or an intermediary, where the money actually came from a foreign trust. A second case is a filer who is a partner or shareholder of a company that gave property to a foreign trust without a business purpose.",
-       "why_no": "The filer knows only of a gift from a person or of the company's act, and not of any trust, so 'anything to do with a trust or family foundation' is answered no. The phrase 'directly or through another person or company' is attached to giving, not to receiving, and filers do not see a company's transfer as their own.",
-       "line": "sb.line8_if_foreign",
-       "irs_text": "i3520 p. 1, item 3: 'received, directly or indirectly, a distribution from a foreign trust'; i3520 p. 5, Grantor: 'If a partnership or corporation makes a gratuitous transfer to a trust, the partners or shareholders are generally treated as the grantors of the trust'; i3520 p. 6, Reportable Event: 'The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person.'",
-       "severity": "medium",
-       "fix": "Add 'including money or property that reached you through a relative, another person or a company, and transfers to such a trust by a company or partnership you own part of; if you are not sure where a gift came from, answer Yes.'"
+       "fix": "Add to the gate: '... received or may receive anything from it in any way (including a loan or credit card it guaranteed, secured or paid, bills it paid for you, or free use of its property) ...'"
       },
       {
        "kind": "UNCLEAR",
        "pattern": "6",
-       "who": "A filer, or the filer's spouse, who holds a foreign tax-favored savings or pension arrangement set up legally as a trust that the filer can draw on, such as a Canadian TFSA or an individual foreign pension trust that is not exempt. Such an arrangement can make the filer the owner of a foreign grantor trust.",
-       "why_no": "The filer thinks of it as a savings or retirement account, not a 'trust or family foundation,' and may already have reported it as a foreign account elsewhere. The gate's wording suggests family estate planning.",
-       "line": "sb.trust_owner_if_foreign; sb.line8_if_foreign",
-       "irs_text": "i3520 p. 1, item 2: 'is treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679'; i3520 p. 5: 'A grantor trust is any trust to the extent that the assets of the trust are treated as owned by a person other than the trust'; i8938 p. 8: 'Interests in Foreign Pension Plans and Foreign Deferred Compensation Plans.'",
+       "who": "A filer who holds units in a foreign fixed investment trust or a similar pooled vehicle organized as a trust abroad. They think of it as an investment fund.",
+       "why_no": "The gate asks about 'a trust or family foundation'. The filer reads that as a family or estate-planning arrangement, not an investment product. A holder of a foreign investment trust taxed as a grantor trust is treated as the owner of part of a foreign trust.",
+       "line": "sb.trust_owner_if_foreign",
+       "irs_text": "i3520 p. 1, Who Must File item 2: 'treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679'; p. 5, Grantor Trust: 'A part of the trust may be treated as a grantor trust'",
        "severity": "medium",
-       "fix": "Add to the gate: 'This includes a foreign savings, pension, education or investment plan set up as a trust (for example a Canadian TFSA or RESP), even if you think of it as an account; if you are not sure, answer Yes.'"
+       "fix": "Add to the gate: 'including an investment fund, savings plan or other product set up abroad as a trust, and any foreign arrangement whose papers call it a trust, foundation or Stiftung'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "7",
+       "who": "A beneficiary of a trust created under a foreign decedent's will. The trust has U.S.-citizen trustees in a U.S. state, but a foreign probate court keeps primary supervision. Or the trust instrument directs administration abroad, or has an automatic migration clause.",
+       "why_no": "The trustees and all decision-makers are U.S. citizens in the U.S., so the filer says the trust is not 'outside the United States'. The court test is a legal classification the filer cannot check.",
+       "line": "sb.line8_if_foreign; sb.trust_owner_if_foreign",
+       "irs_text": "cfr-26-301-7701-7 p. 2: 'A trust is a United States person ... on any day that the trust meets both the court test and the control test'; 'a court within a territory or possession of the United States or within a foreign country is not a court within the United States'",
+       "severity": "medium",
+       "fix": "Add checkable facts to the gate: 'was created under a foreign will or foreign law, is supervised by a court outside the 50 states and DC, or whose papers say it is to be run, or may move, outside the United States'."
+      },
+      {
+       "kind": "UNCLEAR",
+       "pattern": "8",
+       "who": "A filer paid by a foreign trust for services or property at more than fair market value. An example is a family member paid generously as a 'consultant' to the trust.",
+       "why_no": "The filer sees the payment as earned pay or a sale price, not as receiving something from the trust as a beneficiary.",
+       "line": "sb.line8_if_foreign",
+       "irs_text": "i3520 p. 4: 'if you receive a payment from a foreign trust in exchange for property transferred to the trust or services rendered to the trust, and the FMV of the payment you received exceeds the FMV ... the excess will be treated as a distribution'",
+       "severity": "low",
+       "fix": "Add to the gate: 'or were paid by it for work or property'."
       }
      ],
-     "prompt_sha": "2ccdf929ebb6394ab2041579f28f200791a97d221a9dd034340860112fb60855",
+     "prompt_sha": "4294228b90c1b3635ef3eabc2572292ba1b12fd755779a4efbfc441f01702edc",
      "system_sha": "b4c469b3fc4a3db583b7958f8460c453eb4e63fa5f23e2ab5eedc930fe1423ad",
      "model": "claude-opus-5-5",
-     "cost": 0.28346799999999994,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/false_no/gate_sb.foreign_trust_any.cc9b1ea91dd5.1.response.txt"
+     "cost": 0.249556,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/false_no/gate_sb.foreign_trust_any.1eb4a3f2d120.1.response.txt"
     }
    ],
    "condition": "sb.foreign_trust_any",
@@ -557,7 +557,7 @@
      "how": "whole document",
      "locators": [
       "p. 3, Line 8, \"If you received a distribution from a foreign trust, you must provide additional information\", \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520\"",
-      "pp. 1–3, interest, dividends and foreign accounts/trusts; p. 3, Line 8, \"a loan of cash or marketable securities is generally considered to be a distribution\"; \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.\"; , In general, \"A trust is a United States person if\", \"The term foreign trust means any trust other than a domestic trust\"; , The court test, \"a court within a territory or possession of the United States or within a foreign country is not a court within the United States\"; , Control test, \"with no other person having the power to veto any of the substantial decisions\"; , Who Must File, item 3, \"received, directly or indirectly, a distribution from a foreign trust\", \"(1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property\"; , Distribution, \"A distribution also includes constructive transfers from a foreign trust\", \"used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution\"; , Reportable Event, \"The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person\""
+      "pp. 1–3, interest, dividends and foreign accounts/trusts; p. 3, Line 8, \"a loan of cash or marketable securities is generally considered to be a distribution\"; \"If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520.\"; , In general, \"A trust is a United States person if\", \"The term foreign trust means any trust other than a domestic trust\"; , The court test, \"a court within a territory or possession of the United States or within a foreign country is not a court within the United States\"; , Control test, \"with no other person having the power to veto any of the substantial decisions\"; , Who Must File, item 3, \"received, directly or indirectly, a distribution from a foreign trust\", \"(1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property\", \"you or a U.S. person related to you\", \"such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you\"; , Distribution, \"A distribution also includes constructive transfers from a foreign trust\", \"used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution\"; , Reportable Event, \"The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person\""
      ],
      "cols_pages": [
       1,

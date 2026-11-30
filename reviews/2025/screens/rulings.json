@@ -3883,32 +3883,24 @@
    "adjudication": "round F sampled-review adjudication, 2026-11-21 (Claude agents, RUBRIC2)"
   },
   "unruled:sche.qbi_business#1": {
-   "reason": "Self-rental refused at rental.kind; the 2024 Form 8995 test only widens; work through an agent is not named (filed).",
+   "reason": "One low filed.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
-     "class": "out of scope",
-     "evidence": "Self-rental is refused before this question: rental.kind 'Rented to a business you or your spouse run' sets rental.self_rental, which refuses at rental.days_fair (i1040se p. 5, Line 1b, Self-Rental)."
-    },
-    {
-     "n": 1,
-     "kind": "WIDE",
-     "class": "accepted WIDE",
-     "evidence": "As ruled before: the 2024 Form 8995 test refuses a filer with no 2025 claim; a Yes ends the interview, coverage only, no amount wrong."
-    },
-    {
-     "n": 2,
-     "kind": "UNCLEAR",
-     "class": "low defect: BUG-1464",
-     "evidence": "rp-2019-38 counts rental services performed by employees or independent contractors toward the 250 hours; the help does not say so, so a rental run through a manager may be answered No and lose its QBI share (tax overstated). Filed as BUG-1464, low."
+     "class": "real, low",
+     "evidence": "Self-rental (i8995 p. 2).",
+     "bugs": [
+      "BUG-1491"
+     ]
     }
    ],
-   "subject_sha": "0f36f55ef462016f85c8012d1ddb3248cf409db656bd7e95794a7611aad14f9b",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)",
    "bugs": [
-    "BUG-1464"
-   ]
+    "BUG-1491"
+   ],
+   "class": "low defect: BUG-1491",
+   "subject_sha": "bc82ae5a59273bab543bb267eae660906a03e6dd5b991afa06f7d402f4fc3ec8",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:sche.re_pro#1": {
    "reason": "A Yes refuses; extra refusals only.",
@@ -5856,23 +5848,24 @@
    "subject_sha": "c25a86ee05447b2407a85cfd2cd8ba8e231a4c0561d15ddd579ae07814dd43e4"
   },
   "unruled:gate:person.has_hsa#1": {
-   "reason": "The HSA listing question asks about any HSA held in 2025; the gate's citation is now Part VII (BUG-0865 fixed).",
+   "reason": "As ruled on the earlier subject: an idle HSA is listed.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) $f8889: 'Answer Yes even if nothing went in or out in 2025' (questions.yaml:4628), so an idle HSA with an old excess is listed and person.x_hsa_prior_excess ('Before 2025, was more put into your HSA than the limit ...') is asked and refuses."
+     "evidence": "(same claim as an earlier subject, rechecked) $f8889's help: 'Answer Yes even if nothing went in or out in 2025', so an HSA still holding an earlier excess is listed and the question is asked."
     },
     {
      "n": 1,
      "kind": "SOURCE",
      "class": "covered",
-     "evidence": "The gate now cites f5329 p. 2, Part VII, 'or you had an amount on line 49 of your 2024 Form 5329' (person.yaml:7732; BUG-0865, fixed by BUG-1381). Line 49 is 6% of the smaller of line 48 or the HSA value on December 31, 2025, so a nonzero amount needs an HSA existing in 2025, which the listing question counts."
+     "evidence": "f5329 p. 2, Part VII: an amount on 2024 line 49 needs an HSA existing in 2025, which the listing question counts (as ruled on the earlier subject)."
     }
    ],
-   "subject_sha": "c11b271777ee940bdbf21de8cd30d013f8f4398f3b6046cf22f15f5c7a294a1d",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [],
+   "subject_sha": "e4e530f8a688ed185a1106aef1ffbc79454403510348f8bc865777f878cca06f",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:person.ira_files_8606#1": {
    "class": "no gate defect; prior-year basis with a 2025 distribution or conversion is refused on the Form 1099-R",
@@ -6380,29 +6373,31 @@
    "subject_sha": "40dcbd468aefe5989cde9fae233a62bc9b02132fcc810edf437aebbe585ceaaf"
   },
   "unruled:gate:scope.business_before#1": {
-   "class": "no gate defect; a 2025 interest is handled by its own K-1 entry",
-   "reason": "scope.business_before gates the earlier-year screens (section 179 carryover, Form 8986, passive carryovers).",
+   "reason": "No gate defect: 2025 interests reach scope.k1 or the rental section; past owners are only asked more.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "covered",
-     "evidence": "i8582 p. 1. A partnership or S corporation interest held in 2025 is a k1p or k1s entry, whose own participation questions (k1p and k1s each carry the material participation tests) and Form 8582 (f8582) decide passive treatment; scope.passive is the screen for earlier-year carryovers and dispositions of businesses not otherwise entered ('Count a loss held back in an earlier year')."
+     "evidence": "A 2025 K-1 is refused by scope.k1; the passive loss of a 2025 interest is never computed."
     },
     {
      "n": 1,
-     "kind": "SOURCE",
+     "kind": "NARROW",
      "class": "covered",
-     "evidence": "The before-2025 condition matches what the gated lines are for: carryovers and audit adjustments from earlier years. Current-year passive deductions are computed on the k1p/k1s entries and f8582."
+     "evidence": "A partner of a fiscal-year partnership whose year ended in 2025 has a 2025 K-1, refused by scope.k1."
     },
     {
      "n": 2,
-     "kind": "UNCLEAR",
-     "class": "accepted residual",
-     "evidence": "'own a business' includes a sole proprietorship in plain words; a former freelancer who disallowed section 179 under the income limit is a low residual."
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "Extra questions only."
     }
    ],
-   "subject_sha": "53419bdca82ec08665e348d9d23ced5747f9bb1e565fe09eb772dacc2c3c5555"
+   "bugs": [],
+   "class": "no gate defect",
+   "subject_sha": "15737fc9f8a600004de48b847d512ef22dc9e3ad1e24903c0b85add9c11db55b",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:gate:scope.foreign_shares#1": {
    "class": "defect: options or warrants, foreign ETFs and foreign-incorporated U.S.-listed stock (BUG-0905)",
@@ -7208,23 +7203,25 @@
    "subject_sha": "63d2a608f113889b8fd8dbea9e06324c16529b612c68ba928ad194f8b49e5fef"
   },
   "unruled:gate:sa.property_tax_other_if_home#1": {
-   "reason": "Non-uniform levies are on the leave-out list; the ownership tick's heading names the spouse.",
+   "reason": "No gate defect.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "covered",
-     "evidence": "(same claim as an earlier subject, rechecked) The list names 'a special tax charged only on some properties' and 'a charge for a service' (questions.yaml:1676-1686), i1040sca p. 6, 'assessed uniformly at a like rate on all real property throughout the community'."
+     "evidence": "The gated question lists 'a special tax charged only on some properties'."
     },
     {
      "n": 1,
      "kind": "UNCLEAR",
      "class": "model error",
-     "evidence": "The ownership tick is asked under 'In 2025, did you (or, on a joint return, your spouse) do any of these?' (questions.yaml:120); the label the reviewer read is the helper's, not the question shown."
+     "evidence": "The parent is a box of the paid_2025 screen, whose heading reads 'In 2025, did you (or, on a joint return, your spouse) do any of these?'; the helper label the model read is not shown to the filer."
     }
    ],
-   "subject_sha": "d2eb7fb8afdd66ec4f9a71d7a2273348babc590168d0927069dac199cec12879",
-   "adjudication": "release adjudication of the 2026-11-24 wave, 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+   "bugs": [],
+   "class": "no gate defect",
+   "subject_sha": "ffc60e086919eac064c362c6c2b978921cc77b119f9ee07b0fbca7328ed5382d",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   },
   "unruled:oi8z.injury#1": {
    "reason": "The amount question already excludes medical-care damages; the pre-September 14, 1995 agreement exclusion is not stated anywhere.",
@@ -8038,35 +8035,6 @@
     }
    ]
   },
-  "unruled:gate:retirement.is_code7#1": {
-   "reason": "Codes 1 and S at 59½ or older are now handled by exception 12 from the birth year; the code 7 gate is for the reverse case.",
-   "findings": [
-    {
-     "n": 0,
-     "kind": "NARROW",
-     "class": "covered",
-     "evidence": "retirement.miscoded (BUG-1193) applies exception 12 to a code 1 or S distribution of a person born in 1964 or earlier, and asks retirement.after59 for one born in 1965 or 1966; code J is refused (retirement.bad_code).",
-     "bugs": []
-    },
-    {
-     "n": 1,
-     "kind": "SOURCE",
-     "class": "presentation",
-     "evidence": "The code 7 gate looks for a code that does not fit (code 7 under 59½ refuses at retirement.code_screen); its citation is the generic line 2 sentence. No amount depends on it, as ruled on the earlier subject.",
-     "bugs": []
-    },
-    {
-     "n": 2,
-     "kind": "WIDE",
-     "class": "accepted WIDE",
-     "evidence": "A code 7 distribution received after 59½ is asked the age question; one extra question.",
-     "bugs": []
-    }
-   ],
-   "subject_sha": "ebbbdb72add3e56be8eaddf6b78d670d61b7ee0b4b630a3773a57e727878aa2b",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "bugs": []
-  },
   "unruled:gate:retirement.is_trad#1": {
    "reason": "The IRA box on the form decides the kind; SEP, SIMPLE and inherited IRAs are traditional_ira.",
    "findings": [
@@ -8147,19 +8115,24 @@
    "subject_sha": "ead135a3a7a30241619c6fbbe82abddc6c5238aad81a8e739aeb67352b554a97"
   },
   "unruled:gate:retirement.under59_if_code7#1": {
-   "reason": "A section 457 distribution coded 1 takes its exception in retirement.exception.",
+   "reason": "As ruled on the earlier subject.",
    "findings": [
     {
      "n": 0,
      "kind": "NARROW",
      "class": "covered",
-     "evidence": "A code 1 distribution goes to retirement.exception, whose list (e01 to e23) includes the section 457 exception; the code 7 gate concerns only a code 7 under 59½, as ruled on the earlier subject.",
-     "bugs": []
+     "evidence": "A code 1 or 2 distribution goes to retirement.exception, whose list includes exception 13 (section 457); the code 7 gate concerns only a code 7 under 59½."
+    },
+    {
+     "n": 1,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A code 7 recipient who turned 59½ in 2025 before every payment may be asked the section 457 question; one question."
     }
    ],
-   "subject_sha": "79ab9c23b8e48302e4add123dbf6175e0b7daefeac970bfa94dbecb95613825b",
-   "adjudication": "lane advland sampled-review adjudication, 2026-11-23 (claude-opus-5-5, RUBRIC2)",
-   "bugs": []
+   "bugs": [],
+   "subject_sha": "ad814e24094860d760c2e2b279c4aac7ccd27a8d018b221545fd3d563e0ef1bf",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
   },
   "unruled:gate:sli.any_if_not_mfs#1": {
    "reason": "Interest paid by others is now named in the gate's help; the WIDE case costs only questions.",
@@ -10794,6 +10767,96 @@
    "bugs": [
     "BUG-1462"
    ]
+  },
+  "unruled:gate:retirement.over59_all_year#1": {
+   "reason": "One extra question for a few filers born in early 1965; no amount dropped.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "The birth year cannot place the 59½ date; a person born January to June 1965 is asked and answers No rightly."
+    }
+   ],
+   "bugs": [],
+   "subject_sha": "80abbd8f6ca7646a094edacf7d9d15034008683d679f630ecc4e12428ff16d16",
+   "adjudication": "lane lows-gr adjudication, wave 2026-11-25 (claude-opus-5-5, judgment, RUBRIC2)"
+  },
+  "unruled:sc.at_risk_prior#1": {
+   "reason": "Covered or low: recapture is caught by sc.at_risk; the spouse's returns and an unfiled Form 6198 filed as one low.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "NARROW",
+     "class": "covered",
+     "evidence": "sc.not_at_risk refuses in a year with a profit (sc.profit_allowed) as with a loss."
+    },
+    {
+     "n": 1,
+     "kind": "NARROW",
+     "class": "real, low",
+     "evidence": "An earlier Form 6198 that was due but not filed (p925 p. 19).",
+     "bugs": [
+      "BUG-1497"
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "'any of your earlier returns' may leave out a spouse's separate return.",
+     "bugs": [
+      "BUG-1497"
+     ]
+    },
+    {
+     "n": 3,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A fully used old carryover answered Yes refuses; over-refusal, as for rentals."
+    }
+   ],
+   "bugs": [
+    "BUG-1497"
+   ],
+   "class": "low defect: BUG-1497",
+   "subject_sha": "97565ec60d8fa4c133389c7832572c488864fe98297bf5d51d8c559ec577f631",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
+  },
+  "unruled:gate:sb.foreign_trust_any#1": {
+   "reason": "Lows filed; the territory case only opens questions.",
+   "findings": [
+    {
+     "n": 0,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "A past transferor with no 2025 dealings (i1040sb p. 3, a trust that existed during 2025).",
+     "bugs": [
+      "BUG-1493"
+     ]
+    },
+    {
+     "n": 1,
+     "kind": "UNCLEAR",
+     "class": "real, low",
+     "evidence": "An owner of a trust with no income (i3520 p. 1, item 2, Note).",
+     "bugs": [
+      "BUG-1493"
+     ]
+    },
+    {
+     "n": 2,
+     "kind": "WIDE",
+     "class": "accepted WIDE",
+     "evidence": "A territory account opens sb.line8 and sb.trust_owner only; no refusal follows from the gate."
+    }
+   ],
+   "bugs": [
+    "BUG-1493"
+   ],
+   "class": "low defect: BUG-1493",
+   "subject_sha": "1eb4a3f2d120f07d951cd24b2f026c0d9016f8058ab354dc901d34294cf85f78",
+   "adjudication": "lane lows-sz (claude-opus-5-5, judgment), 2026-11-30"
   }
  },
  "baseline": {

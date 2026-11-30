@@ -555,11 +555,46 @@
 - Expr: `{"alternatives":[{"guard":{"eq":["household.dependents_any",{"const":true}],"op":"test"},"then":"household.hoh_missed_cost"},{"guard":{"eq":["household.dependents_any",{"const":false}],"op":"test"},"then":"household.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; sha256 482e9c48)
 
+## (helper) — `household.hoh_missed_single_tests`
+
+- **Authored helper label:** Test 1 or Test 2 met on a single return: asked only when a dependent is listed (false with none); a parent whose separate home you paid for is read first, then your own home
+- **Encoded (Bool):** Choose — [helper "At least one person is listed as a dependent" = true → helper "With a dependent listed: Test 1 met through a parent, or (when it is not) Test 2 met; whether a parent is claimed is read only when you paid over half the cost of a listed parent's home"] [helper "At least one person is listed as a dependent" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.dependents_any",{"const":true}],"op":"test"},"then":"household.hoh_missed_either"},{"guard":{"eq":["household.dependents_any",{"const":false}],"op":"test"},"then":"household.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `household.hoh_missed_either`
+
+- **Authored helper label:** With a dependent listed: Test 1 met through a parent, or (when it is not) Test 2 met; whether a parent is claimed is read only when you paid over half the cost of a listed parent's home
+- **Encoded (Bool):** Choose — [helper "You paid over half the cost of keeping up the home of at least one listed parent" = true → helper "With a listed parent whose home you paid for: Test 1 met through a parent you can claim, or (when it is not) Test 2 met"] [helper "You paid over half the cost of keeping up the home of at least one listed parent" = false → helper "You paid over half the cost of keeping up your home and a person who qualifies you under Test 2 lived with you (the home cost asked first, so the dependent tests are read only when it was paid)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.parent_home_paid_any",{"const":true}],"op":"test"},"then":"household.hoh_missed_test1_or_2"},{"guard":{"eq":["household.parent_home_paid_any",{"const":false}],"op":"test"},"then":"household.hoh_missed_cost"}],"op":"choose"}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `household.parent_home_paid_persons`
+
+- **Authored helper label:** Number of listed parents whose separate home you paid over half the cost of keeping up
+- **Encoded (Count):** Add dependent.one over every confirmed dependent entry for which helper "Relationship to you" = 'parent' and helper "For a parent not living with you, you paid over half the cost of their main home for all of 2025 (or the part of 2025 they were alive)?" = true, within the current person when parent-bound. An unanswered roster is unknown.
+- Expr: `{"collection":"dependent","field":"dependent.one","op":"sum_over","where":{"all":[{"eq":["dependent.relationship",{"const":"parent"}],"op":"test"},{"eq":["dependent.parent_home_paid",{"const":true}],"op":"test"}],"op":"test"}}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 1 (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `household.parent_home_paid_any`
+
+- **Authored helper label:** You paid over half the cost of keeping up the home of at least one listed parent
+- **Encoded (Bool):** helper "Number of listed parents whose separate home you paid over half the cost of keeping up" > 0 (a count)
+- Expr: `{"gt":["household.parent_home_paid_persons",{"const":0,"type":"Count"}],"op":"test"}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 1 (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `household.hoh_missed_test1_or_2`
+
+- **Authored helper label:** With a listed parent whose home you paid for: Test 1 met through a parent you can claim, or (when it is not) Test 2 met
+- **Encoded (Bool):** Choose — [helper "Test 1 met" = true → helper "Test 1 met"] [helper "Test 1 met" = false → helper "You paid over half the cost of keeping up your home and a person who qualifies you under Test 2 lived with you (the home cost asked first, so the dependent tests are read only when it was paid)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.test1_met",{"const":true}],"op":"test"},"then":"household.test1_met"},{"guard":{"eq":["household.test1_met",{"const":false}],"op":"test"},"then":"household.hoh_missed_cost"}],"op":"choose"}`
+- Cite: [i1040gi] p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; sha256 482e9c48)
+
 ## (gate) — `household.hoh_missed`
 
-- **Authored helper label:** Single checked, though you were unmarried and Test 2 of head of household is met (Test 1, a parent's separate home, is not checked)
-- **Encoded (Bool):** f1040 line Filing Status = 'single' and helper "Unmarried, or considered unmarried under the head of household rules, at the end of 2025" = true and helper "Test 2 met on a single or married filing separately return: asked only when a dependent is listed (false with none)" = true
-- Expr: `{"all":[{"eq":["f1040.status",{"const":"single"}],"op":"test"},{"eq":["household.unmarried",{"const":true}],"op":"test"},{"eq":["household.hoh_missed_test2",{"const":true}],"op":"test"}],"op":"test"}`
+- **Authored helper label:** Single checked, though you were unmarried and Test 1 (a parent's separate home) or Test 2 of head of household is met
+- **Encoded (Bool):** f1040 line Filing Status = 'single' and helper "Unmarried, or considered unmarried under the head of household rules, at the end of 2025" = true and helper "Test 1 or Test 2 met on a single return: asked only when a dependent is listed (false with none); a parent whose separate home you paid for is read first, then your own home" = true
+- Expr: `{"all":[{"eq":["f1040.status",{"const":"single"}],"op":"test"},{"eq":["household.unmarried",{"const":true}],"op":"test"},{"eq":["household.hoh_missed_single_tests",{"const":true}],"op":"test"}],"op":"test"}`
 - Cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (gate) — `household.hoh_missed_mfs`
@@ -705,7 +740,14 @@
 
 ## (helper) — `household.cp_not_joint`
 
-- **Authored helper label:** Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
+- **Authored helper label:** Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)
+- **Encoded (Bool):** Choose — [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = true → helper "Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"] [helper "A marriage is possible: the filing status states one, or a person filing as single or head of household has been married at some time" = false → helper "Year parameter household.no (false)"]
+- Expr: `{"alternatives":[{"guard":{"eq":["household.marriage_possible",{"const":true}],"op":"test"},"then":"household.cp_not_joint_state"},{"guard":{"eq":["household.marriage_possible",{"const":false}],"op":"test"},"then":"household.no"}],"op":"choose"}`
+- Cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; sha256 482e9c48)
+
+## (helper) — `household.cp_not_joint_state`
+
+- **Authored helper label:** Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
 - **Encoded (Bool):** Choose — [helper "Did you live in, or have your permanent home (domicile) in, a community property state at any time in 2025?" = true → helper "Not filing jointly and lived in a community property state: not married at the end of 2025, and married for part of 2025 while living there"] [helper "Did you live in, or have your permanent home (domicile) in, a community property state at any time in 2025?" = false → helper "Year parameter household.no (false)"]
 - Expr: `{"alternatives":[{"guard":{"eq":["household.community_property",{"const":true}],"op":"test"},"then":"household.cp_unmarried"},{"guard":{"eq":["household.community_property",{"const":false}],"op":"test"},"then":"household.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; sha256 482e9c48)
@@ -720,7 +762,7 @@
 ## (gate) — `household.cp_marriage_ended`
 
 - **Authored helper label:** Not filing jointly, and married for part of 2025 while living in a community property state
-- **Encoded (Bool):** Choose — [f1040 line Filing Status = 'single' → helper "Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"] [f1040 line Filing Status = 'mfj' → helper "Year parameter household.no (false)"] [f1040 line Filing Status = 'mfs' → helper "Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"] [f1040 line Filing Status = 'hoh' → helper "Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"] [f1040 line Filing Status = 'qss' → helper "Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there"]
+- **Encoded (Bool):** Choose — [f1040 line Filing Status = 'single' → helper "Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)"] [f1040 line Filing Status = 'mfj' → helper "Year parameter household.no (false)"] [f1040 line Filing Status = 'mfs' → helper "Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)"] [f1040 line Filing Status = 'hoh' → helper "Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)"] [f1040 line Filing Status = 'qss' → helper "Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)"]
 - Expr: `{"alternatives":[{"guard":{"eq":["f1040.status",{"const":"single"}],"op":"test"},"then":"household.cp_not_joint"},{"guard":{"eq":["f1040.status",{"const":"mfj"}],"op":"test"},"then":"household.no"},{"guard":{"eq":["f1040.status",{"const":"mfs"}],"op":"test"},"then":"household.cp_not_joint"},{"guard":{"eq":["f1040.status",{"const":"hoh"}],"op":"test"},"then":"household.cp_not_joint"},{"guard":{"eq":["f1040.status",{"const":"qss"}],"op":"test"},"then":"household.cp_not_joint"}],"op":"choose"}`
 - Cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; sha256 482e9c48)
 

@@ -1,0 +1,23 @@
+```yaml
+lines:
+  - id: ny_it201.line72
+    printed: "72"
+    label: "New York State tax withheld"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: ny_it2
+      field: ny_it2.state_whole
+    refuses: [ny_it201.ask.other_withholding]
+    note: "The instructions for lines 72, 73 and 74 say to enter the total New York State tax withheld from Form IT-2, Form IT-1099-R and Form 1099-G. Form IT-2 says to transfer the total NYS tax withheld (box 17a) from all W-2 Records to line 72. Form IT-2 says amounts are entered in whole dollars, so the whole-dollar box 17a field of each record is summed. This slice computes only the W-2 (IT-2) withholding. Withholding reported on Form 1099-R (IT-1099-R), Form 1099-G or Form W-2G is screened by ny_it201.ask.other_withholding, and the line is refused when that answer is yes."
+  - id: ny_it201.line73
+    printed: "73"
+    label: "New York City tax withheld"
+    type: NonNegDollars
+    expr:
+      op: sum_over
+      collection: ny_it2
+      field: ny_it2.city_whole
+    refuses: [ny_it201.ask.other_withholding]
+    note: "Form IT-2 says to include the total NYC tax withheld (box 19, locality NYC) from all W-2 Records on line 73. The whole-dollar NYC box 19 field of each record is summed. The text does not limit line 73 to New York City residents, so no residency condition is applied. Withholding from Form 1099-R, Form 1099-G or Form W-2G is screened by ny_it201.ask.other_withholding, and the line is refused when that answer is yes."
+```

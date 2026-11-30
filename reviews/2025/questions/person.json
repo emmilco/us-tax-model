@@ -2596,6 +2596,57 @@
     }
    ]
   },
+  "person.x_hsa_prior_excess": {
+   "subject_sha": "f77c2d875a0e7bbba4e1a81d41232cfc136241517e43d88abc0eb6e0d942464e",
+   "samples": [
+    {
+     "verdict": "WIDE",
+     "findings": [
+      {
+       "kind": "WIDE",
+       "situation": "A filer over-contributed for 2024 and withdrew the excess, with its earnings, in early 2025 before the 2024 return due date, so the excess was still in the account on January 1, 2025, but nothing carries to 2025.",
+       "source_text": "f5329 (2025) p. 2, line 42: \"Enter the excess contributions from line 48 of your 2024 Form 5329. If zero, go to line 47\"",
+       "why": "The question asks whether 'some of the extra [was] still in the account at the start of 2025', so this filer truthfully answers Yes. A timely corrective withdrawal leaves nothing on 2024 line 48 and nothing for line 42, so the line needs No, and the tool wrongly ends the interview.",
+       "bound": ""
+      },
+      {
+       "kind": "UNCLEAR",
+       "situation": "A filer made an excess 2024 HSA contribution between January 1 and April 15, 2025, which counts toward the 2024 limit and appears on 2024 Form 5329 line 48.",
+       "source_text": "f5329 (2025) p. 2, Part VII: \"or you had an amount on line 49 of your 2024 Form 5329\"; line 42: \"line 48 of your 2024 Form 5329\"",
+       "why": "The main wording 'Before 2025, was more put into your HSA ... still in the account at the start of 2025' points this filer to No, because the money went in during 2025. The help says Yes if 2024 line 48 has an amount, so the two readings give different answers and the outcome depends on which one the filer follows.",
+       "bound": ""
+      }
+     ],
+     "prompt_sha": "da10229a46792d30ed09e04f9e7bf61e076d466b3ca332223f6935cacedb16bd",
+     "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
+     "model": "claude-opus-5-5",
+     "cost": 0.06082799999999999,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/person.x_hsa_prior_excess.f77c2d875a0e.1.response.txt"
+    }
+   ],
+   "type": "Bool",
+   "readers": 1,
+   "brief": false,
+   "used": [
+    {
+     "doc": "f5329",
+     "revision": "2025",
+     "text_sha256": "53ac10ecce39dbd1cc0a3b88c04e351c2a61f3ad35d145d5d847f30f47a1b945",
+     "pages": [
+      1,
+      2,
+      3
+     ],
+     "how": "whole document",
+     "locators": [
+      "p. 2, Part VII, \"or you had an amount on line 49 of your 2024 Form 5329\""
+     ],
+     "cols_pages": [],
+     "cols_sha256": "c65e0cd9d9ad8e8a04899ec87a11393ad5a3e281543eb6720b72357811f8f51d"
+    }
+   ]
+  },
   "person.x_hsa_value": {
    "subject_sha": "fc31e0b201359587299154bc462af6f91859cccd6be2d133a3621cf95918f861",
    "samples": [

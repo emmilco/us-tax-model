@@ -1,0 +1,9 @@
+```yaml
+lines:
+  - key: "(Step 5, 1)"
+    status: MATCH
+    reason: "The Step 5 worksheet says \"Enter the amount from Form 1040 or 1040-SR, line 1z\", which is what the restatement does. The Clergy and Church employees instructions have you enter an adjusted line 1z or line 1a amount instead, and the scope.schedule1 refusal names both cases as outside the tool."
+  - key: "(Step 5, 3)"
+    status: MATCH
+    reason: "The worksheet says \"Subtract line 2 from line 1\", and the restatement subtracts column (Step 5, 2) from column (Step 5, 1)."
+```

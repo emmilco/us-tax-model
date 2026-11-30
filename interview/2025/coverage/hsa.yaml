@@ -401,6 +401,7 @@ rows:
     situation: A person divorced in June 2025, whose own plan covered only her all year and whose husband until then had a plan for himself and their children, is told at once that the return is not prepared.
     uses: [account, payroll_in, same_plan]
     answers:
+      household.community_property: false
       household.ever_married: true
       household.married_dec31: false
       household.spouse_died_this_year: false
@@ -412,6 +413,7 @@ rows:
     situation: A person divorced in 2019, whose own plan covered only her all year, answers No to the question about a marriage that ended in 2025; the return is prepared.
     uses: [account, payroll_in, same_plan]
     answers:
+      household.community_property: false
       household.ever_married: true
       household.married_dec31: false
       household.spouse_died_this_year: false

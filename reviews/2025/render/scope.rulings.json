@@ -14,6 +14,16 @@
   },
   {
    "printed": "armed_forces",
+   "restated": "Input — In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?",
+   "model": "This gate is too broad, which is harmless for the 2025 reservist-travel (line 12) and active-duty move (line 14) questions. The text does not give the time window for qualified reservist repayments (it refers to Pub. 590-A), so the '2022 or later' cutoff cannot be checked.",
+   "ruling": "Ruling: representation; p590a p. 9, Qualified reservist repayments, \"You can't make these repayment contributions later than the date that is 2 years after your active duty period ends\": a repayment in 2025 needs active duty that ended in 2023 or later, which service in 2022 or later contains; the gate is wider than the questions it opens and costs only a question (the reservist travel and military move questions concern 2025). Project stands.",
+   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
+   "date": "2026-11-22",
+   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
+   "subject_key": "f6b3e797c5690985843f3a2bb25a7c6a8183a3dae96f5ec2e62af70d973c4473"
+  },
+  {
+   "printed": "armed_forces",
    "restated": "Input — Since the start of 2022, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, the reserves or the National Guard?",
    "model": "This gates the reservist travel, military move and qualified reservist repayment questions. Nothing in the given text supports the 'since the start of 2022' cutoff, and the text points to Pub. 590-A for repayment timing, which is not provided.",
    "ruling": "Ruling: interface gap; the window is decided by p590a p. 9, Qualified reservist repayments, \"You can't make these repayment contributions later than the date that is 2 years after your active duty period ends\", which the reviewer was not given. A 2025 repayment (scope.reservist_repaid) needs an active duty period ending after the start of 2023, so service at some time since the start of 2022; the other two children ask about 2025 travel (Schedule 1 line 12) and a 2025 move (line 14), which need 2025 service. The gate is no narrower than the source. Project stands.",
@@ -109,12 +119,33 @@
   {
    "printed": "medicaid_waiver",
    "restated": "Input — In 2025, were you (or, on a joint return, your spouse) paid under Medicaid to care for someone living in your home?",
+   "model": "Line 1d covers 'taxable Medicaid waiver payments' as well as optional nontaxable ones. The text given does not define Medicaid waiver payments or support limiting them to care for 'someone living in your home,' so it cannot be confirmed that this question catches every line 1d case.",
+   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p525 p. 33, Difficulty-of-care payments. The question is the excludable case (care of someone living in the filer's home); its tick help sends care of someone who does not live with the filer to paid work in someone's home (scope.household_pay, line 1b), so no line 1d payment is left unasked. Project stands.",
+   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
+   "date": "2026-11-22",
+   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
+   "subject_key": "1740370f920dd80c3d418398b6379e639271e2dcd6a9c04df2e19a97fa5972e1"
+  },
+  {
+   "printed": "medicaid_waiver",
+   "restated": "Input — In 2025, were you (or, on a joint return, your spouse) paid under Medicaid to care for someone living in your home?",
    "model": "Line 1d says 'Enter your taxable Medicaid waiver payments that were not reported on Form(s) W-2', plus nontaxable payments if elected, and does not limit this to care of someone living in your home. The 'living in your home' condition would miss taxable waiver payments.",
    "ruling": "Ruling: representation; i1040gi p. 24, Line 1d. The question asks about care of someone living in the filer's home because difficulty of care payments are for such care; pay for caring for someone who does not live with the filer is paid work in someone's home, which the question's help sends to scope.pay_no_w2, where it is asked and reported.",
    "context": "a991603a672ab1cf31adf3f6c5e65e5422102a618bd8fdc636b87cdbafa18134",
    "date": "2026-11-22",
    "run": "e6f19eeca34e3d0a266d34315bdeefc306cc36b5a9e7dc22fab3d64404425724",
    "subject_key": "1740370f920dd80c3d418398b6379e639271e2dcd6a9c04df2e19a97fa5972e1"
+  },
+  {
+   "printed": "military_move_if_armed_forces",
+   "restated": "Choose — [helper \"In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?\" = true → helper \"Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders?\"] [helper \"In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?\" = false → helper \"Year parameter household.no (false)\"]",
+   "model": "The question only catches a '2025 move.' Line 14 also covers a filer who is 'claiming only storage fees during your absence from the United States,' which need not involve a 2025 move. Such a filer would answer No and would not be screened out.",
+   "ruling": "Ruling: finding; i1040gi p. 93, Line 14, \"If you are claiming only storage fees during your absence from the United States, check the box on line 14\". The question named only a 2025 move, so a member claiming only storage fees could answer No and lose the deduction with no refusal. Fixed: the question now names storage fees while posted outside the United States (BUG-1189).",
+   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
+   "date": "2026-11-22",
+   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
+   "severity": "low",
+   "subject_key": "15074b3b46220931b673fcafaa213ecec81650838ea4176a31713e1f1eec8815"
   },
   {
    "printed": "other_income",
@@ -146,6 +177,16 @@
   {
    "printed": "other_line16",
    "restated": "(helper \"The answer to scope.f8615, asked only when the question scope.unearned_2700 is answered Yes (false otherwise)\" = true or helper \"Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?\" = true or helper \"In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?\" = true or helper \"The answer to scope.income_averaging, asked only when a business (Schedule C) is listed (false otherwise)\" = true or helper \"The answer to scope.pfic, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.cfc, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)\" = true)",
+   "model": "Line 16 also includes 'Tax from Form 4972 (relating to lump-sum distributions)' and the 'Triggering event under section 965(i).' Neither is among the ORed questions, so these line 16 taxes would not cause a refusal.",
+   "ruling": "Ruling: scope; i1040gi p. 34, Line 16, \"Tax from Form 4972 (relating to lump-sum distributions)\". Form 4972 is refused where the distribution is entered (retirement.lump_sum_if_born_before_averaging_date in retirement.special) and named in the Form 1040 line 16 refusal (f1040.line16, \"Forms 8814, 4972, 8615, 8621 or 8978\"); a section 965(i) triggering event belongs to an S corporation shareholder, refused by scope.k1. Project stands.",
+   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
+   "date": "2026-11-22",
+   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
+   "subject_key": "c2b7dbeea447171d0b4d855edaa6ec680307034368a72569ea2556081a70c040"
+  },
+  {
+   "printed": "other_line16",
+   "restated": "(helper \"The answer to scope.f8615, asked only when the question scope.unearned_2700 is answered Yes (false otherwise)\" = true or helper \"Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?\" = true or helper \"In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?\" = true or helper \"The answer to scope.income_averaging, asked only when a business (Schedule C) is listed (false otherwise)\" = true or helper \"The answer to scope.pfic, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.cfc, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)\" = true)",
    "model": "The line 16 instructions also list 'Tax from Form 4972 (relating to lump-sum distributions)' and 'Triggering event under section 965(i)'. Neither is among the ORed screens here. The IRS text given cannot show whether another screen excludes them.",
    "ruling": "Ruling: scope; i1040gi Line 16 lists 'Tax from Form 4972' and 'Triggering event under section 965(i)' (sources/2025/i1040gi.cols.txt:846). Neither needs a screen here: a lump-sum distribution reaches Form 4972 only from a Form 1099-R, and each 1099-R asks retirement.lump_sum, refused through retirement.special ('Form 1099-R special cases (Forms 5329, 8606, 4972, 8915-F, Pub. 575 or 939)'); a section 965(i) deferral is open only to S corporation shareholders, whose income or loss from the S corporation for 2025 is refused at scope.k1 (Schedule K-1), and a net 965 liability in installments is refused at s3.section965. Project stands.",
    "context": "d06f4bbacc2f4137bdb80c4656256c6cff5b4c902c5325c9fb6375b6acb0d02e",
@@ -159,6 +200,16 @@
    "model": "This is a filer-answered scope question, and its label and restatement agree. Form 1040 line 16 shows 'Check if any from Form(s): 1 8814 2 4972 3', which is consistent with the question. However, the line 16 instructions are not provided, so the other listed items (Form 8615, section 962 election, Form 8621, Form 8978, education credit recapture) cannot be verified.",
    "ruling": "Ruling: unclear for want of text; restatement accepted. A filer-answered scope question whose wording the model found consistent with the Form 1040 lines it could see; the items it lists are the refusals recorded in spec 2.1 and on the lines that read this question, each cited there. The Schedule 1 and Schedule 3 instructions are cited by those lines, not by the question.",
    "subject_key": "98c1605d7c52c21f3a56725ae64957df213c997b30690b0b689a1f56f39c7ac3"
+  },
+  {
+   "printed": "passive_if_business_before",
+   "restated": "Choose — [helper \"In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?\" = true → helper \"In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?\"] [helper \"In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?\" = false → helper \"Year parameter household.no (false)\"]",
+   "model": "Form 8582 applies to filers 'who have passive activity deductions (including prior year unallowed losses)', and passive activities include 'Rental activities, regardless of your participation.' The restatement asks only about 'a business that you owned but did not help run', which leaves out rentals. It also asks only filers who owned something before 2025, so a passive activity first acquired in 2025 is never screened.",
+   "ruling": "Ruling: scope; as the earlier rulings of this line: f8582's passive activities carry no prior-year ownership condition, but each activity begun in 2025 is screened where it is entered: a Schedule C business without material participation by sc.screened (sc.passive), a farm or a K-1 by scope.schedule1 (scope.farm, scope.k1), and a rental of real property is computed with its passive loss limit on Schedule E with Form 8582 (rental.active). The gated question catches what those do not: a passive activity owned before 2025 with prior-year unallowed losses or a 2025 disposition. Rerun because scope.business_before now also names a share in a trust or estate (BUG-1462), which only widens who is asked. Project stands.",
+   "context": "754d23705f26670bbb0bd404b590a6feefe10dbfe0f34aa0b1c59626429e3b00",
+   "date": "2026-11-30",
+   "run": "d3932ae7ec159dab695dd2d80e2d5b0da99ad11f4628447f8cce449d7d035ab0",
+   "subject_key": "9c7f2ad1c42b7b111ad4f8edb2b2f81caf04395e7f02e9b6b06861244233e047"
   },
   {
    "printed": "passive_if_business_before",
@@ -250,6 +301,16 @@
   },
   {
    "printed": "schedule1",
+   "restated": "(helper \"The answer to scope.reservist_expenses, asked only when the question scope.armed_forces is answered Yes (false otherwise)\" = true or helper \"The answer to scope.military_move, asked only when the question scope.armed_forces is answered Yes (false otherwise)\" = true or helper \"The answer to scope.rent_personal, asked only when the question scope.rental is answered Yes (false otherwise)\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) have income or a loss from a partnership, an S corporation, an estate or a trust? A paper called Schedule K-1 reports it.\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) have income or a loss from farming?\" = true or helper \"The answer to scope.clergy, asked only when the question scope.religious_work is answered Yes (false otherwise)\" = true or helper \"The answer to scope.church_exempt_wages, asked only when the question scope.religious_work is answered Yes (false otherwise)\" = true or helper \"The answer to scope.w2_marks, asked only when a Form W-2 is listed (false otherwise)\" = true or helper \"The answer to scope.performer_expenses, asked only when the question scope.artist_official is answered Yes (false otherwise)\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) put money into, or take money out of, an Archer MSA or a Medicare Advantage MSA (older kinds of medical savings account, not a health savings account)?\" = true or helper \"The answer to scope.se_plan_other, asked only when a business (Schedule C) is listed (false otherwise)\" = true or helper \"Do you (or, on a joint return, your spouse) own or lease timber land on which you paid to plant or replant trees, in 2025 or in the seven years before?\" = true or helper \"In 2025, were lawyer's fees or court costs paid by you (or, on a joint return, your spouse), or taken out of what you won, for a claim of unlawful discrimination, a claim against the U.S. Government, a Medicare secondary-payer claim or an IRS whistleblower award?\" = true)",
+   "model": "The OR-list leaves out the NOL question (scope.nol), but Schedule 1 line 8a says 'Enter any deduction for an NOL from an earlier year,' and the refusal does not list this as supported. It also screens rentals only through rent_personal, although Schedule E 'report[s] income or loss from rental real estate, royalties' and is not among the supported items.",
+   "ruling": "Ruling: model error; the reply says the list leaves out the NOL and rentals, but both are computed: the NOL on Schedule 1 line 8a (s1.nol_amount_if_nol, s1.line8a) and rentals and royalties on Schedule E (rental, royalty, sche.line41 to Schedule 1 line 5); the helper's label says it holds only the items this tool does not compute. Project stands.",
+   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
+   "date": "2026-11-22",
+   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
+   "subject_key": "91834a62003e93a4db5cdf6e129e0ce327bff994d22d5fb6e8e92cc00f5cc970"
+  },
+  {
+   "printed": "schedule1",
    "restated": "Input — Any income or adjustment requiring Schedule 1 other than business income or loss from Schedule C, unemployment compensation, educator expenses, the HSA deduction, the deductible part of self-employment tax, self-employed SEP and SIMPLE contributions, the self-employed health insurance deduction and student loan interest, including a taxable state or local tax refund; alimony; an IRA deduction; statutory-employee wages or clergy income; church employee income (wages from a church that elected exemption from social security and Medicare taxes); other qualified retirement plans for the self-employed (such as a solo 401(k) or other Keogh plan); rental real estate, royalties, partnerships, S corporations, estates or trusts (Schedule E or a Schedule K-1); rental of personal property; farm income (Schedule F); gambling winnings, prizes or other income for Schedule 1 line 8; or an exclusion of Medicaid waiver payments (Schedule 1 line 8s)? (Schedule 1-A deductions are asked separately.)",
    "model": "The Form 1040 text only says line 8 is 'Additional income from Schedule 1, line 10' and line 10 is 'Adjustments to income from Schedule 1, line 26'. The Schedule 1 line items this question carves out or lists, such as Schedule C, line 8s and alimony, aren't in the text given. Note that the question treats Schedule C income, the SE tax deduction, SEP/SIMPLE and SE health insurance as supported, but the matching refusal says everything except unemployment compensation, educator expenses, the HSA deduction and student loan interest is outside the tool.",
    "ruling": "Ruling: second construction right in part; proposed finding (wording of a refusal; no value changes). The question is filer-answered and its list of supported items matches what the project computes; the Schedule 1 lines it names are cited by the lines that read them, not by the question, and Form 1040 line 8, \"Additional income from Schedule 1, line 10\", and line 10, \"Adjustments to income from Schedule 1, line 26\" (f1040 (2025), lines 8 and 10), are all the given text shows (unclear for want of text; restatement accepted, as the prior ruling). The model's note is right: the refusal text shown for a Yes, under scope.ready and on Form 1040 lines 8 and 10 (scope.yaml; f1040.line8 and line10), still reads \"Schedule 1 income and adjustments other than unemployment compensation, educator expenses, the HSA deduction and student loan interest are outside this tool\", which leaves out the items the question itself carves out as supported (business income or loss from Schedule C, the deductible part of self-employment tax, self-employed SEP and SIMPLE contributions, the self-employed health insurance deduction). A filer told the refusal would read Schedule C income as outside the tool. Proposed fix: the remedy names the same supported items as the question. Recorded as BUG-0081 and TASKS.md T-050; the wording is corrected there, with the reviews of scope and f1040 rerun after.",
@@ -303,67 +364,6 @@
    "subject_key": "fafa0d050e60b5d1b62e6cfb621a280271e64069b24a5db75ef21081a3795d73"
   },
   {
-   "printed": "w2_marks",
-   "restated": "Input — On any W-2 for 2025, is the 'Statutory employee' box in box 13 ticked, or does box 12 show the code H?",
-   "model": "The statutory employee box is supported ('the \"Statutory employee\" box in box 13 of your Form W-2 should be checked'). The given text never ties box 12 code H to any line, so that part cannot be verified.",
-   "ruling": "Ruling: interface gap; code H is tied to a Schedule 1 line by fw2 (Instructions for Employee, box 12), \"H—Elective deferrals to a section 501(c)(18)(D) tax-exempt organization plan. See the Form 1040 instructions for how to deduct\", i1040gi Line 24f, \"Enter contributions to section 501(c)(18)(D) pension plans (see Pub. 525)\", and p525 p. 10, \"The amount you contributed should be identified with code H in box 12. You may deduct the amount deferred ... Include your deduction in the total on Schedule 1\". None of these was given. The statutory employee part the reviewer confirmed. Project stands.",
-   "context": "d070e5c2357c8c329e0a3614af3b68a641f1c1ed8398857e2c54b66de507ebdb",
-   "date": "2026-11-14",
-   "run": "d757e4dd502203def03c50be44cc54571618eb1edb1bee17dabf1c96cccb7f3b",
-   "subject_key": "7bd4cfd20006d6763143fb34f9cfaaddd880d8a56d76ccc00b045ed9e70692fe"
-  },
-  {
-   "printed": "armed_forces",
-   "restated": "Input — In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?",
-   "model": "This gate is too broad, which is harmless for the 2025 reservist-travel (line 12) and active-duty move (line 14) questions. The text does not give the time window for qualified reservist repayments (it refers to Pub. 590-A), so the '2022 or later' cutoff cannot be checked.",
-   "ruling": "Ruling: representation; p590a p. 9, Qualified reservist repayments, \"You can't make these repayment contributions later than the date that is 2 years after your active duty period ends\": a repayment in 2025 needs active duty that ended in 2023 or later, which service in 2022 or later contains; the gate is wider than the questions it opens and costs only a question (the reservist travel and military move questions concern 2025). Project stands.",
-   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
-   "date": "2026-11-22",
-   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
-   "subject_key": "f6b3e797c5690985843f3a2bb25a7c6a8183a3dae96f5ec2e62af70d973c4473"
-  },
-  {
-   "printed": "medicaid_waiver",
-   "restated": "Input — In 2025, were you (or, on a joint return, your spouse) paid under Medicaid to care for someone living in your home?",
-   "model": "Line 1d covers 'taxable Medicaid waiver payments' as well as optional nontaxable ones. The text given does not define Medicaid waiver payments or support limiting them to care for 'someone living in your home,' so it cannot be confirmed that this question catches every line 1d case.",
-   "ruling": "Ruling: representation; i1040gi p. 24, Line 1d, and p525 p. 33, Difficulty-of-care payments. The question is the excludable case (care of someone living in the filer's home); its tick help sends care of someone who does not live with the filer to paid work in someone's home (scope.household_pay, line 1b), so no line 1d payment is left unasked. Project stands.",
-   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
-   "date": "2026-11-22",
-   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
-   "subject_key": "1740370f920dd80c3d418398b6379e639271e2dcd6a9c04df2e19a97fa5972e1"
-  },
-  {
-   "printed": "military_move_if_armed_forces",
-   "restated": "Choose — [helper \"In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?\" = true → helper \"Do you want to deduct moving costs, not paid back, of a 2025 move to a new permanent post under military orders?\"] [helper \"In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?\" = false → helper \"Year parameter household.no (false)\"]",
-   "model": "The question only catches a '2025 move.' Line 14 also covers a filer who is 'claiming only storage fees during your absence from the United States,' which need not involve a 2025 move. Such a filer would answer No and would not be screened out.",
-   "ruling": "Ruling: finding; i1040gi p. 93, Line 14, \"If you are claiming only storage fees during your absence from the United States, check the box on line 14\". The question named only a 2025 move, so a member claiming only storage fees could answer No and lose the deduction with no refusal. Fixed: the question now names storage fees while posted outside the United States (BUG-1189).",
-   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
-   "date": "2026-11-22",
-   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
-   "severity": "low",
-   "subject_key": "15074b3b46220931b673fcafaa213ecec81650838ea4176a31713e1f1eec8815"
-  },
-  {
-   "printed": "other_line16",
-   "restated": "(helper \"The answer to scope.f8615, asked only when the question scope.unearned_2700 is answered Yes (false otherwise)\" = true or helper \"Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?\" = true or helper \"In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?\" = true or helper \"The answer to scope.income_averaging, asked only when a business (Schedule C) is listed (false otherwise)\" = true or helper \"The answer to scope.pfic, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.cfc, asked only when the question scope.foreign_shares is answered Yes (false otherwise)\" = true or helper \"The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)\" = true)",
-   "model": "Line 16 also includes 'Tax from Form 4972 (relating to lump-sum distributions)' and the 'Triggering event under section 965(i).' Neither is among the ORed questions, so these line 16 taxes would not cause a refusal.",
-   "ruling": "Ruling: scope; i1040gi p. 34, Line 16, \"Tax from Form 4972 (relating to lump-sum distributions)\". Form 4972 is refused where the distribution is entered (retirement.lump_sum_if_born_before_averaging_date in retirement.special) and named in the Form 1040 line 16 refusal (f1040.line16, \"Forms 8814, 4972, 8615, 8621 or 8978\"); a section 965(i) triggering event belongs to an S corporation shareholder, refused by scope.k1. Project stands.",
-   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
-   "date": "2026-11-22",
-   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
-   "subject_key": "c2b7dbeea447171d0b4d855edaa6ec680307034368a72569ea2556081a70c040"
-  },
-  {
-   "printed": "schedule1",
-   "restated": "(helper \"The answer to scope.reservist_expenses, asked only when the question scope.armed_forces is answered Yes (false otherwise)\" = true or helper \"The answer to scope.military_move, asked only when the question scope.armed_forces is answered Yes (false otherwise)\" = true or helper \"The answer to scope.rent_personal, asked only when the question scope.rental is answered Yes (false otherwise)\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) have income or a loss from a partnership, an S corporation, an estate or a trust? A paper called Schedule K-1 reports it.\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) have income or a loss from farming?\" = true or helper \"The answer to scope.clergy, asked only when the question scope.religious_work is answered Yes (false otherwise)\" = true or helper \"The answer to scope.church_exempt_wages, asked only when the question scope.religious_work is answered Yes (false otherwise)\" = true or helper \"The answer to scope.w2_marks, asked only when a Form W-2 is listed (false otherwise)\" = true or helper \"The answer to scope.performer_expenses, asked only when the question scope.artist_official is answered Yes (false otherwise)\" = true or helper \"In 2025, did you (or, on a joint return, your spouse) put money into, or take money out of, an Archer MSA or a Medicare Advantage MSA (older kinds of medical savings account, not a health savings account)?\" = true or helper \"The answer to scope.se_plan_other, asked only when a business (Schedule C) is listed (false otherwise)\" = true or helper \"Do you (or, on a joint return, your spouse) own or lease timber land on which you paid to plant or replant trees, in 2025 or in the seven years before?\" = true or helper \"In 2025, were lawyer's fees or court costs paid by you (or, on a joint return, your spouse), or taken out of what you won, for a claim of unlawful discrimination, a claim against the U.S. Government, a Medicare secondary-payer claim or an IRS whistleblower award?\" = true)",
-   "model": "The OR-list leaves out the NOL question (scope.nol), but Schedule 1 line 8a says 'Enter any deduction for an NOL from an earlier year,' and the refusal does not list this as supported. It also screens rentals only through rent_personal, although Schedule E 'report[s] income or loss from rental real estate, royalties' and is not among the supported items.",
-   "ruling": "Ruling: model error; the reply says the list leaves out the NOL and rentals, but both are computed: the NOL on Schedule 1 line 8a (s1.nol_amount_if_nol, s1.line8a) and rentals and royalties on Schedule E (rental, royalty, sche.line41 to Schedule 1 line 5); the helper's label says it holds only the items this tool does not compute. Project stands.",
-   "context": "9d530b4107f15b69cf8847d7e8389f01c601bb4d7e32ade11c2c72640b4eb39e",
-   "date": "2026-11-22",
-   "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
-   "subject_key": "91834a62003e93a4db5cdf6e129e0ce327bff994d22d5fb6e8e92cc00f5cc970"
-  },
-  {
    "printed": "tips_unreported_if_pay",
    "restated": "Choose — [helper \"In 2025, did you (or, on a joint return, your spouse) have wages, tips, or strike or lockout benefits that are not on a W-2?\" = true → helper \"In 2025, did you (or, on a joint return, your spouse) get cash or card tips at a job that were not reported in full to the employer, or tips that were not money, such as tickets or other items of value?\"] [helper \"In 2025, did you (or, on a joint return, your spouse) have wages, tips, or strike or lockout benefits that are not on a W-2?\" = false → helper \"Year parameter household.no (false)\"]",
    "model": "Line 1c also requires 'any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8.' The question asks only about unreported cash or card tips and noncash tips, and its gate asks about tips 'not on a W-2.'",
@@ -372,6 +372,16 @@
    "date": "2026-11-22",
    "run": "09d91ff8428ea1c2c4291274c5170e562ccd6b634f4ad869a0f880235527a83c",
    "subject_key": "fafa0d050e60b5d1b62e6cfb621a280271e64069b24a5db75ef21081a3795d73"
+  },
+  {
+   "printed": "w2_marks",
+   "restated": "Input — On any W-2 for 2025, is the 'Statutory employee' box in box 13 ticked, or does box 12 show the code H?",
+   "model": "The statutory employee box is supported ('the \"Statutory employee\" box in box 13 of your Form W-2 should be checked'). The given text never ties box 12 code H to any line, so that part cannot be verified.",
+   "ruling": "Ruling: interface gap; code H is tied to a Schedule 1 line by fw2 (Instructions for Employee, box 12), \"H—Elective deferrals to a section 501(c)(18)(D) tax-exempt organization plan. See the Form 1040 instructions for how to deduct\", i1040gi Line 24f, \"Enter contributions to section 501(c)(18)(D) pension plans (see Pub. 525)\", and p525 p. 10, \"The amount you contributed should be identified with code H in box 12. You may deduct the amount deferred ... Include your deduction in the total on Schedule 1\". None of these was given. The statutory employee part the reviewer confirmed. Project stands.",
+   "context": "d070e5c2357c8c329e0a3614af3b68a641f1c1ed8398857e2c54b66de507ebdb",
+   "date": "2026-11-14",
+   "run": "d757e4dd502203def03c50be44cc54571618eb1edb1bee17dabf1c96cccb7f3b",
+   "subject_key": "7bd4cfd20006d6763143fb34f9cfaaddd880d8a56d76ccc00b045ed9e70692fe"
   }
  ]
 }

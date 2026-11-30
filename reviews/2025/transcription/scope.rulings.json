@@ -47,11 +47,11 @@
    "printed": "scope.f8978_if_business_before",
    "project_expr_sha256": "2212bf06db4588052e5cdba9871deef941cd754b4de94aa18c2671c4a246542a",
    "second_expr_sha256": "fe5f0d97413213e4655355445519dca4671785f5d724ad9df9472e72d6f25c03",
-   "ruling": "Ruling: representation; i1040gi line 16, \"Tax from Form 8978, line 14\". The reply's conjunction of the two answers is the project's choose: when scope.business_before is false the project gives household.no (false) without asking scope.f8978, and the reply's all is false on the same known first operand; when it is true both give scope.f8978. Same value on every input that answers the gate; held for adjudication as the one-in-ten audit sample.",
-   "context": "39d2ffc482db78185a5ccb2453380df5efcb43fb9ecaa4ff818f46a89e6a2003",
-   "date": "2026-11-25",
-   "run": "7db3598f537f31d0fef345853f6b057ad8f0823acc97a245a515d5025a89046f",
-   "subject_key": "2754c450dd3f811cc208eb997907d1c1ded38a91194af331030fb89fe31298ba",
+   "ruling": "Ruling: representation; as the earlier ruling of this line: i8978 p. 2, Who Must File, \"Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978\"; i1040gi line 16, \"Tax from Form 8978, line 14\". The reply's conjunction of the two answers is the project's choose: with scope.business_before false the project gives household.no (false) without asking scope.f8978 and the reply's all is false on the same known first operand; with it true both give scope.f8978. Rerun because scope.f8978 and scope.business_before were reworded (BUG-1462); same value on every input that answers the gate. Project stands.",
+   "context": "aff309f217711ea0a17194873931ec84497cb5bd933dbad8f13274b7dd92027e",
+   "date": "2026-11-30",
+   "run": "e16757fa44e9366e6a13a43a62fd5ecbaf29577e67b419d444e94c09a18fe991",
+   "subject_key": "43111c700828323440c0d360e9d979519a5ed4834e5c083eac6a8aeb49bfea71",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -212,6 +212,45 @@
   },
   {
    "printed": "scope.other_income",
+   "project_expr_sha256": "be1e7cb1da45daf92a426cc1490595000f60ae305ddefe833dd40f0aefde5ef2",
+   "second_expr_sha256": "ee19d0b96e3671acd0eb74932045a58af74bd3479131fc90b53b4b6f11a44d5a",
+   "ruling": "Ruling: model error; i1040gi p. 8, \"Most nonresident aliens and dual-status aliens have different filing requirements and may have to file Form 1040-NR\". The reply builds its own catalog of 'income kinds' and leaves out screens the project's line names: nonresident and noncitizen status (scope.nonresident, scope.noncitizen), wages with no form and pay not on a W-2 (scope.wages_no_form, scope.pay_no_w2), treaty benefits, a fiscal year, a Chapter 11 estate, armed forces and reservist items, disaster distributions, care benefits beyond Form 2441 and the passive screen under scope.business_before; it adds cfc, rental and REMIC answers that the project refuses through scope.other_line16 and scope.schedule1. So it would let through returns the project refuses at this line. Rerun because scope.business_before's wording changed (BUG-1462), no expression change. Project stands.",
+   "context": "aff309f217711ea0a17194873931ec84497cb5bd933dbad8f13274b7dd92027e",
+   "date": "2026-11-30",
+   "run": "e16757fa44e9366e6a13a43a62fd5ecbaf29577e67b419d444e94c09a18fe991",
+   "subject_key": "f8770c520edb853dbf3cace6bc5116ba230e6653549e2f6f0b85992c9628af30",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8960.1.deepseek@scope",
+     "fixture:classm.f8960.2.deepseek@scope",
+     "fixture:classm.s2.1.deepseek@scope",
+     "fixture:classm.s2.2.deepseek@scope",
+     "fixture:classm.s2.3.deepseek@scope",
+     "fixture:classm.s2.4.deepseek@scope",
+     "fixture:classm.carloan.2@scope",
+     "fixture:t264.eic.step2_schedule1@scope",
+     "fixture:stage9.eic.refuse.other_income.schedule1_unanswered@scope",
+     "fixture:stage9.eic.refuse.f1040_line16.separated_spouses@scope",
+     "fixture:stage16.cleanup.refuse.f1040_line16@scope",
+     "fixture:mut.f2441.attrib_gate_benefits_open_no_credit@scope",
+     "fixture:stage16.cleanup.refuse.f4952_unsupported@scope",
+     "fixture:t264.f4952.unsupported_with_interest@scope",
+     "fixture:stage16.cleanup.refuse.f8889.screen_no_amounts@scope",
+     "fixture:mexist.f8960.line5d.no_gains@scope",
+     "fixture:mutation.t2.hoh_s1a_car@scope",
+     "fixture:mutation.m3.scope.oi_reservist_repaid@scope"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "scope.other_income",
    "project_expr_sha256": "e174cf0994199180d534ab616d412412be0ae07de594d6739373a4e665c00773",
    "second_expr_sha256": "d4bd39e2fa5de2126624b19a72b943ff6e76d98dd928f8094edb51406f1e8096",
    "ruling": "Ruling: representation; i1040gi p. 8, \"Most nonresident aliens and dual-status aliens have different filing requirements and may have to file Form 1040-NR\". The candidate reads adoption_benefits directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/scope.json): 4095 of 4732 comparisons agree, 4095 of 4732 in scope; completed {\"candidate-unknown\": 267}. Project stands.",
@@ -245,6 +284,45 @@
      "fixture:mutation.m3.scope.oi_care_benefits_other@scope",
      "fixture:mutation.m3.scope.oi_passive@scope",
      "fixture:mutation.m3.scope.l16_cfc@scope"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "scope.other_line16",
+   "project_expr_sha256": "2900cb29bb0f182dd40d6ffff6eed29fce26eff3a09b71aa4529a3067ac99147",
+   "second_expr_sha256": "69aafcf2f8f25a93b3447b11dfddea5b180ba3a138d208ad881c582cb4572841",
+   "ruling": "Ruling: representation; i1040gi p. 34, Line 16. The reply names the same screens with their gates (scope.f8978 under scope.business_before, scope.cfc under scope.foreign_shares, scope.f8615 under scope.unearned_2700, scope.pfic under scope.foreign_shares); the project's extra operands (f1040.status, person.birth_year, person.born_jan1, person.role) only decide whether scope.unearned_2700 and the Form 8615 question can apply (the child's age), so where they are answered the two agree. Rerun because scope.f8978 and scope.business_before were reworded (BUG-1462). Project stands.",
+   "context": "aff309f217711ea0a17194873931ec84497cb5bd933dbad8f13274b7dd92027e",
+   "date": "2026-11-30",
+   "run": "e16757fa44e9366e6a13a43a62fd5ecbaf29577e67b419d444e94c09a18fe991",
+   "subject_key": "5c8ae76c2d2dea76dfabb5a5a74a38d689bc46372bed3108ae7d052fc47b135c",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.f8960.1.deepseek@scope",
+     "fixture:classm.f8960.2.deepseek@scope",
+     "fixture:classm.s2.1.deepseek@scope",
+     "fixture:classm.s2.2.deepseek@scope",
+     "fixture:classm.s2.3.deepseek@scope",
+     "fixture:classm.s2.4.deepseek@scope",
+     "fixture:stage21.choose.eic_limit_status_unanswered@scope",
+     "fixture:stage16.cleanup.refuse.f4952_unsupported@scope",
+     "fixture:redesign.hsa.testing_kept_age_unanswered@scope",
+     "fixture:mutation.t2.sd.line7a_gain_no_status@scope",
+     "generated:20261026.34@scope",
+     "generated:20261026.48@scope",
+     "generated:20261026.53@scope",
+     "generated:20261026.91@scope",
+     "generated:20261026.113@scope",
+     "generated:20261026.116@scope",
+     "partial:stage14.asset.hy_5yr-scope.foreign_shares@scope",
+     "partial:stage14.asset.hy_5yr-scope.business_before@scope"
     ],
     "policy": "executable-triage-v2"
    }

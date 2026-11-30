@@ -69,6 +69,16 @@
 
 - Cite: [ny_it201i] p. 21, Lines 72, 73, and 74, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:" (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; sha256 29489d6e)
 
+## amb.ny.2025.foreign_no_w2
+
+- Text at issue: Form IT-2 requires a W-2 record for "foreign earned income" received without a federal Form W-2 and lists what it includes ("salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements"), but does not define the term or say whether a self-employed person's fees are meant, though the form otherwise summarizes an employer's Forms W-2.
+- Candidate readings: Foreign earned income is pay for work done outside the United States, as an employee or in the filer's own business, so the question is asked of every return with pay for work this tool accepts without a Form W-2 (household employee wages on federal line 1b, or a Schedule C business), and a Yes refuses lines 72 and 73. | Only an employee's pay is meant, so the question is asked only with household employee wages.
+- **Chosen:** The first.
+- Reason: The list names professional fees, which an employer does not pay on a Form W-2, so the literal reading takes in a self-employed person's fees. Neither reading changes an amount (the W-2 record of such income carries no New York withholding the tool would total); the first asks more filers and refuses more returns, so it omits no required record. Employer wages without a Form W-2 are refused federally (scope.wages_no_form), and so is a partner's net earnings from self-employment (person.se_screen). To reverse it, drop the Schedule 1 line 3 test from ny_it201.has_pay_no_w2 and the business fees from the question. Work in Puerto Rico or another U.S. territory is counted as outside the United States (the question's help): federally such work is not in a foreign country, but the form does not define the term, and counting it refuses rather than omits a record.
+
+- Status: Decided by the coordinator under the owner's delegation of 2026-11-24 (lane lows-ny, BUG-0424).
+- Cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; sha256 45f6a7b5)
+
 ## amb.ny.2025.recapture_selection
 
 - Text at issue: Each tax computation worksheet (IT-201-I pp. 34 to 39) tests New York AGI (line 33) and also taxable income (line 38), for example worksheet 7, "If your New York adjusted gross income (line 33) is more than $107,650, but not more than $25,000,000, and your taxable income (line 38) is $215,400 or less", and worksheet 8, "more than $215,400, but not more than $25,000,000, and your taxable income (line 38) is more than $215,400 but not more than $1,077,550". PolicyEngine-US selects the recapture amounts by New York AGI alone, which differs where New York AGI is above a bracket start and taxable income is not (reports/ny/2025/engine_differential.md, ny.worksheet.single.215400 and ny.worksheet.mfj.161550).

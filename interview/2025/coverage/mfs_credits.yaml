@@ -7,6 +7,7 @@ sets:
   separate:
     says: A married person filing a separate return, married at the end of 2025, living with their husband or wife.
     answers:
+      household.community_property: false
       f1040.status: mfs
       household.married_dec31: true
       household.spouse_cp_domicile: false

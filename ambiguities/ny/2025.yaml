@@ -150,6 +150,31 @@ register:
         doc: ny_it201i
         locator: 'p. 21, Lines 72, 73, and 74, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:"'
         quote: "Form IT-1099-R, Summary of Federal Form 1099-R Statements"
+    - id: amb.ny.2025.foreign_no_w2
+      text_at_issue: Form IT-2 requires a W-2 record for "foreign earned income" received without a federal Form W-2 and
+        lists what it includes ("salaries, wages, commissions, bonuses, professional fees, certain noncash income, and
+        allowances or reimbursements"), but does not define the term or say whether a self-employed person's fees are
+        meant, though the form otherwise summarizes an employer's Forms W-2.
+      readings:
+        - Foreign earned income is pay for work done outside the United States, as an employee or in the filer's own
+          business, so the question is asked of every return with pay for work this tool accepts without a Form W-2
+          (household employee wages on federal line 1b, or a Schedule C business), and a Yes refuses lines 72 and 73.
+        - Only an employee's pay is meant, so the question is asked only with household employee wages.
+      chosen: The first.
+      status: Decided by the coordinator under the owner's delegation of 2026-11-24 (lane lows-ny, BUG-0424).
+      reason: >
+        The list names professional fees, which an employer does not pay on a Form W-2, so the literal reading takes in
+        a self-employed person's fees. Neither reading changes an amount (the W-2 record of such income carries no New
+        York withholding the tool would total); the first asks more filers and refuses more returns, so it omits no
+        required record. Employer wages without a Form W-2 are refused federally (scope.wages_no_form), and so is a
+        partner's net earnings from self-employment (person.se_screen). To reverse it, drop the Schedule 1 line 3 test
+        from ny_it201.has_pay_no_w2 and the business fees from the question. Work in Puerto Rico or another U.S.
+        territory is counted as outside the United States (the question's help): federally such work is not in a foreign
+        country, but the form does not define the term, and counting it refuses rather than omits a record.
+      cite:
+        doc: ny_it2
+        locator: 'p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2."'
+        quote: "Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements."
     - id: amb.ny.2025.recapture_selection
       text_at_issue: Each tax computation worksheet (IT-201-I pp. 34 to 39) tests New York AGI (line 33) and also
         taxable income (line 38), for example worksheet 7, "If your New York adjusted gross income (line 33) is more

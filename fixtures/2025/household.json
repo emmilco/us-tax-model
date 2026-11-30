@@ -3089,6 +3089,194 @@
           "value": false
         }
       }
+    },
+    {
+      "id": "lowsgr.household.single_parent_test1_hoh_missed",
+      "covers": [
+        "household:refuse"
+      ],
+      "evidence": "synthetic refusal regression",
+      "evidence_note": "Lane lows-gr (T-304, the rest of item 1), predicted by hand before recording. A never-married filer takes single and lists one dependent: a parent, age 70, with $4,000 of gross income, whom the filer supports and claims, living in a home of their own whose cost the filer paid over half of. i1040gi p. 14, Head of Household, Test 1 (you paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent) is met and the filer is unmarried, so head of household fits and single is refused at household.hoh_missed. The filer's own home cost is not read: Test 1 settles it first.",
+      "inputs": {
+        "$w2@person[taxpayer]": [
+          "emp_a"
+        ],
+        "person[taxpayer].w2[emp_a].box1": 5000000,
+        "person[taxpayer].w2[emp_a].box2": 600000,
+        "person[taxpayer].w2[emp_a].box3": 5000000,
+        "person[taxpayer].w2[emp_a].box4": 310000,
+        "person[taxpayer].w2[emp_a].box5": 5000000,
+        "person[taxpayer].w2[emp_a].box6": 72500,
+        "f1040.status": "single",
+        "household.ever_married": false,
+        "$dependent": [
+          "parent"
+        ],
+        "dependent[parent].relationship": "parent",
+        "dependent[parent].age": 70,
+        "dependent[parent].gross_income": 400000,
+        "dependent[parent].supported": true,
+        "dependent[parent].parent_home_paid": true
+      },
+      "expect": {
+        "household.test1_met": {
+          "kind": "bool",
+          "value": true
+        },
+        "household.hoh_missed": {
+          "kind": "bool",
+          "value": true
+        },
+        "f1040.line12e": {
+          "kind": "refusal",
+          "gate": "household.hoh_missed",
+          "form": "Head of household filing status fits you",
+          "remedy": "You chose single, but your answers meet the head of household tests (you were unmarried, and you paid over half the cost of keeping up a home for a person who qualifies you). Head of household gives a lower tax than single on the same income. Go back and choose head of household. If your spouse died in 2023 or 2024 and you did not remarry, look first at the line about being widowed (qualifying surviving spouse), which may give a lower tax.",
+          "cite": {
+            "doc": "i1040gi",
+            "revision": "2025; printed date 2026-02-25",
+            "snapshot": "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a",
+            "tax_year": 2025,
+            "locator": "p. 13, Filing Status, \"The ones that will usually give you the lowest tax are listed last\"; p. 13, Single, \"You were widowed before January 1, 2025, and didn’t remarry before the end of 2025. But if you have a child, you may be able to use the qualifying surviving spouse filing status\"; p. 14, Head of Household, \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies\""
+          }
+        }
+      }
+    },
+    {
+      "id": "lowsgr.household.single_parent_home_not_paid",
+      "covers": [
+        "household"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Lane lows-gr (T-304), predicted by hand before recording. The household of lowsgr.household.single_parent_test1_hoh_missed, but the filer did not pay over half the cost of the parent's home; the filer paid over half the cost of their own home, where the parent did not live. Test 1 fails (i1040gi p. 14), and Test 2 has no person who lived with the filer, so single is not refused, and Form 1040 line 12e is the 2025 single standard deduction, $15,750 (i1040gi, Standard Deduction Chart).",
+      "inputs": {
+        "$w2@person[taxpayer]": [
+          "emp_a"
+        ],
+        "person[taxpayer].w2[emp_a].box1": 5000000,
+        "person[taxpayer].w2[emp_a].box2": 600000,
+        "person[taxpayer].w2[emp_a].box3": 5000000,
+        "person[taxpayer].w2[emp_a].box4": 310000,
+        "person[taxpayer].w2[emp_a].box5": 5000000,
+        "person[taxpayer].w2[emp_a].box6": 72500,
+        "f1040.status": "single",
+        "household.ever_married": false,
+        "$dependent": [
+          "parent"
+        ],
+        "dependent[parent].relationship": "parent",
+        "dependent[parent].age": 70,
+        "dependent[parent].gross_income": 400000,
+        "dependent[parent].supported": true,
+        "dependent[parent].parent_home_paid": false,
+        "household.home_cost": true
+      },
+      "expect": {
+        "household.test1_met": {
+          "kind": "bool",
+          "value": false
+        },
+        "household.hoh_missed": {
+          "kind": "bool",
+          "value": false
+        },
+        "f1040.line12e": {
+          "kind": "money",
+          "cents": 1575000
+        }
+      }
+    },
+    {
+      "id": "w2b.household.single_parent_not_claimable_home_paid",
+      "covers": [
+        "household"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Integration w2b of wave 2026-11-25, predicted by hand before evaluating. The household of lowsgr.household.single_parent_test1_hoh_missed (a never-married filer takes single and lists a parent, age 70, in a home of the parent's own whose cost the filer paid over half of), but the parent's gross income is $6,000, above the $5,200 limit for a qualifying relative (p501, Qualifying Relative, Gross Income Test), so the filer cannot claim the parent, and the filer did not pay over half the cost of their own home. Test 1 needs a parent the filer can claim and Test 2 a home the filer kept up (i1040gi p. 14, Head of Household), so neither is met: single is not refused, and Form 1040 line 12e is the 2025 single standard deduction, $15,750.",
+      "inputs": {
+        "$w2@person[taxpayer]": [
+          "emp_a"
+        ],
+        "person[taxpayer].w2[emp_a].box1": 5000000,
+        "person[taxpayer].w2[emp_a].box2": 600000,
+        "person[taxpayer].w2[emp_a].box3": 5000000,
+        "person[taxpayer].w2[emp_a].box4": 310000,
+        "person[taxpayer].w2[emp_a].box5": 5000000,
+        "person[taxpayer].w2[emp_a].box6": 72500,
+        "f1040.status": "single",
+        "household.ever_married": false,
+        "$dependent": [
+          "parent"
+        ],
+        "dependent[parent].relationship": "parent",
+        "dependent[parent].age": 70,
+        "dependent[parent].gross_income": 600000,
+        "dependent[parent].supported": true,
+        "dependent[parent].parent_home_paid": true,
+        "household.home_cost": false
+      },
+      "expect": {
+        "household.test1_met": {
+          "kind": "bool",
+          "value": false
+        },
+        "household.hoh_missed": {
+          "kind": "bool",
+          "value": false
+        },
+        "f1040.line12e": {
+          "kind": "money",
+          "cents": 1575000
+        }
+      }
+    },
+    {
+      "id": "w2b.household.qss_own_child_all_year",
+      "covers": [
+        "household",
+        "dependent",
+        "f1040"
+      ],
+      "evidence": "synthetic regression (not class B)",
+      "evidence_note": "Integration w2b of wave 2026-11-25, predicted by hand before evaluating: the inputs of hh.household.qss_foster_all_year_only, but the child is the filer's own son or daughter (own_child Yes), who lived with the filer all of 2025. A son, daughter or stepchild is listed (i1040gi p. 15, Qualifying Surviving Spouse, items 2 and 3), so household.qss_children_listed is 1, no notice is given, and line 12e is the qualifying surviving spouse standard deduction, $31,500.",
+      "inputs": {
+        "f1040.status": "qss",
+        "household.qss_eligible": true,
+        "person[taxpayer].birth_year": 1980,
+        "$w2@person[taxpayer]": [
+          "emp_a"
+        ],
+        "person[taxpayer].w2[emp_a].box1": 3000000,
+        "person[taxpayer].w2[emp_a].box2": 200000,
+        "person[taxpayer].w2[emp_a].box3": 3000000,
+        "person[taxpayer].w2[emp_a].box4": 186000,
+        "person[taxpayer].w2[emp_a].box5": 3000000,
+        "person[taxpayer].w2[emp_a].box6": 43500,
+        "$dependent": [
+          "foster"
+        ],
+        "dependent[foster].relationship": "child",
+        "dependent[foster].own_child": true,
+        "dependent[foster].age": 8,
+        "dependent[foster].younger": true,
+        "dependent[foster].citizen_ssn": true,
+        "dependent[foster].lived_all_year": true,
+        "dependent[foster].months": 12
+      },
+      "expect": {
+        "household.qss_children_listed": {
+          "kind": "count",
+          "value": 1
+        },
+        "household.qss_no_child_notice": {
+          "kind": "bool",
+          "value": false
+        },
+        "f1040.line12e": {
+          "kind": "money",
+          "cents": 3150000
+        }
+      }
     }
   ]
 }

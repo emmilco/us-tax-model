@@ -1,0 +1,21 @@
+```yaml
+lines:
+  - key: "business_before"
+    status: MATCH
+    reason: "This is a filer-supplied screening question that serves only as a gate. The IRS text sets no rule it contradicts, and it covers holding a share of a partnership, S corporation, trust or estate, which are the pass-through entities named in the Form 8978 definitions."
+  - key: "passive_if_business_before"
+    status: MISMATCH
+    reason: "Form 8582 applies to filers 'who have passive activity deductions (including prior year unallowed losses)', and passive activities include 'Rental activities, regardless of your participation.' The restatement asks only about 'a business that you owned but did not help run', which leaves out rentals. It also asks only filers who owned something before 2025, so a passive activity first acquired in 2025 is never screened."
+  - key: "f8978"
+    status: MATCH
+    reason: "Form 8978 instructions: 'Every partner (except pass-through partners) that receives a Form 8986 ... must file Form 8978.' The reporting year is the tax year that includes the date the audited or AAR partnership furnished the Forms 8986, including when they are passed on through a pass-through partner (Example 1). The question matches this, covering both audits and AARs."
+  - key: "f8978_if_business_before"
+    status: MATCH
+    reason: "Form 8978 applies to a 'reviewed year partner' or an 'affected partner' who held an interest during the partnership's reviewed year. That year falls in the first affected year, which comes before the reporting year (intervening years 'end after the first affected year and before the reporting year'). So gating on ownership of a partnership or pass-through interest before 2025 is consistent with the text."
+  - key: "other_income"
+    status: MATCH
+    reason: "The line is computed as the logical OR of the listed screening answers, which is what its label says. Whether each component screens correctly is judged on that component's own line."
+  - key: "other_line16"
+    status: MATCH
+    reason: "The line 16 instructions name each component as a tax or method outside the Tax Table: Form 8615, Form 8814, recapture of an education credit, Schedule J, Form 8621 line 16e (section 1291 fund), the section 962 election for a controlled foreign corporation, and Form 8978, line 14. The line is a logical OR of those screens, so any broader screens only widen the refusal."
+```

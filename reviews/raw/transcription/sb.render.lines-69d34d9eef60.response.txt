@@ -1,0 +1,15 @@
+```yaml
+lines:
+  - key: "8"
+    status: MATCH
+    reason: "The question asks the line 8 question: 'did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?' Its extra detail is supported by the given text: loans and uncompensated use of trust property count as distributions (i3520), a trust that 'existed during 2025' covers earlier transfers (i1040sb), and the court and control tests define a foreign trust (301.7701-7, where the court test covers only the States and DC)."
+  - key: "2"
+    status: MATCH
+    reason: "Line 2 says 'Add the amounts on line 1', and line 1 is all taxable interest from Forms 1099-INT, 1099-OID or substitute statements, excluding tax-exempt interest. The restatement sums taxable interest, and its OID box 2 rule follows the 1099-OID instruction that box 2 is tax-exempt when box 11 has an amount. The nominee, accrued-interest, OID, bond-premium and market-discount adjustments the instructions apply to this line are excluded by the special-treatment refusal."
+  - key: "3"
+    status: MATCH
+    reason: "Line 3 is 'Excludable interest on series EE and I U.S. savings bonds issued after 1989. Attach Form 8815'. The program enters $0 and refuses whenever a savings bond interest exclusion is claimed, which is the only case where line 3 would be nonzero."
+  - key: "6"
+    status: MATCH
+    reason: "Line 6 says 'Add the amounts on line 5', and line 5 is 'all of your ordinary dividends', which 'should be shown in box 1a of your Forms 1099-DIV or substitute statements'. The restatement totals box 1a, is zero only when no shares were held and no 1099-DIV was received, and refuses the nominee subtraction case."
+```

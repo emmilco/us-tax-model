@@ -1,0 +1,12 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "An owner's real estate tax amount includes a levy that is not assessed uniformly at a like rate on all property in the community, or whose proceeds are not used for general purposes, but is not a service charge, an improvement charge, a foreign tax, a sale, a refund or a prepayment."
+    irs_text: "i1040sca p. 6: \"Enter on line 5b the state and local taxes you paid on real estate you own that wasn't used for business, but only if the taxes are assessed uniformly at a like rate on all real property throughout the community, and the proceeds are used for general community or governmental purposes.\""
+    why: "The gate question gives a closed list after the colon and leaves out the uniform-rate and general-purpose tests, so this filer can truthfully answer no and the nondeductible part is never removed."
+  - kind: "UNCLEAR"
+    situation: "On a joint return, only the spouse owned the real estate or paid interest on a loan secured by a home."
+    irs_text: "i1040sca p. 6: \"Enter on line 5b the state and local taxes you paid on real estate you own\""
+    why: "The upstream helper reads \"You owned a home or other real estate\" with no mention of the spouse, so a filer could answer for themselves only and skip the gated question, even though the gated question itself mentions the spouse."
+```

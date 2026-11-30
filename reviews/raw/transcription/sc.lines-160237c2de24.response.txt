@@ -1,0 +1,37 @@
+```yaml
+lines:
+  - id: sc.line3
+    printed: "3 (sc.line3)"
+    label: "Subtract line 2 from line 1"
+    type: Dollars
+    expr: {op: subtract, from: sc.line1, take: sc.line2}
+
+  - id: sc.f7206_line4
+    printed: "4 (sc.f7206_line4)"
+    label: "Enter your net profit* and any other earned income** from the trade or business under which the insurance plan is established. Don't include Conservation Reserve Program payments exempt from self-employment tax. If the business is an S corporation, skip to line 11"
+    type: NonNegDollars
+    shown_when: sc.hi_uses
+    expr: {op: subtract_floor0, from: sc.line31, take: {const: 0}}
+    note: "Open point: what to enter when this business has a loss. The text asks for the 'net profit' of this business, so a loss on Schedule C line 31 is entered as zero. Within the closed interface, the business's only earned income is its Schedule C net profit. The optional-method footnote (enter the Schedule SE line 4b amount instead) is not computed; that case is screened by sc.hi_screen. S corporations are out of scope for Schedule C. The line is shown only when Form 7206 is completed for this business (sc.hi_uses)."
+
+  - id: sc.qbi
+    printed: "1(c)"
+    label: "Qualified business income or (loss)"
+    type: Dollars
+    expr: {op: copy, from: sc.line31}
+    note: "Open point: how to split the deductions that reduce QBI. The i8995 text says QBI counts the deductible part of self-employment tax, the self-employed health insurance deduction and qualified retirement plan contributions attributable to the business. Those are person-level amounts (Schedule 1 lines 15, 16, 17), so this per-business line takes Schedule C line 31 (after the at-risk and passive limits, as i8995 requires). The attributable reductions are left to the person-level aggregate. Statutory employee income stays QBI (Form W-2 box 13 is checked). Employee-type services and income not effectively connected with a U.S. business are screened out by sc.special."
+
+  - id: sc.result
+    printed: "(helper)"
+    label: "Net profit or (loss) of this business (Schedule C, line 31), carried to Schedule 1 (Form 1040), line 3 and Schedule SE, line 2"
+    type: Dollars
+    expr: {op: copy, from: sc.line31}
+    note: "Read as the line 31 net profit or loss that the form says to enter on Schedule 1, line 3."
+
+  - id: sc.profit_pos
+    printed: "(helper)"
+    label: "Net profit of this business from Schedule C, line 31 (not a net loss), as totaled on Form 7206, line 5"
+    type: NonNegDollars
+    expr: {op: subtract_floor0, from: sc.line31, take: {const: 0}}
+    note: "Read as this business's line 31 amount when it is a profit, and zero when it is a loss. This follows Form 7206 line 5: 'Enter the total of all net profits from Schedule C (Form 1040), line 31 ... Don't include any net losses'."
+```

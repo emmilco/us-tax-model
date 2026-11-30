@@ -1074,6 +1074,59 @@
   },
   {
    "printed": "retirement.amount_a",
+   "project_expr_sha256": "b349d27c4a2a099d87fa371c2b0b8ae6888a2458914a8b51d49967bca043b663",
+   "second_expr_sha256": "f5ee2bb1c8424bbd0be682133e3a3f9576c058a5d88b1cbe074235d057d6b68b",
+   "ruling": "Ruling: model error; i1040gi p. 28, \"If your pension or annuity is fully taxable ... don't make an entry on line 5a.\" As the earlier rulings on this line: the value witnesses are annuities whose cost was already recovered (stage10.smw.cost_recovered and its variants), where the reply makes a line 5a entry and the project makes none. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4431 of 5055 in-scope comparisons agree; completed {\"candidate-refuses\": 41, \"candidate-unknown\": 28, \"value\": 40}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "a2b971e2da22821ad19bae4ef06bd5190ac0f5ca3b5726a3372035f4a9259eeb",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.w2.1.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.f8889.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.4.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.8.deepseek@person[taxpayer].retirement[a]",
+     "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.carloan.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.otjob.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.4@person[taxpayer].retirement[a]",
+     "fixture:classm.s2.5@person[taxpayer].retirement[a]",
+     "fixture:classm.sli.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.f1040.5@person[taxpayer].retirement[b]",
+     "fixture:classm.person.9@person[taxpayer].retirement[a]",
+     "fixture:stage10.ira.roth_code_unanswered@person[taxpayer].retirement[r]",
+     "fixture:stage10.refuse.roth_not_q@person[taxpayer].retirement[r]",
+     "fixture:stage10.refuse.other_code@person[taxpayer].retirement[a]",
+     "fixture:stage10.smw.cost_recovered@person[taxpayer].retirement[p]",
+     "fixture:stage10.smw.recovered_exceeds_cost@person[taxpayer].retirement[p]",
+     "fixture:stage10.smw.cost_recovered_box5@person[taxpayer].retirement[p]",
+     "fixture:mutation.m1.retirement.partial_rollover_put_back@person[taxpayer].retirement[a]",
+     "fixture:x2pay.disability.w6@person[taxpayer].retirement[r]",
+     "fixture:stage21.t067.smw_hidden_cost_recovered@person[taxpayer].retirement[p]",
+     "generated:20261026.0@person[taxpayer].retirement[r1]",
+     "generated:20261026.0@person[taxpayer].retirement[r2]",
+     "partial:classm.w2.1-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
+     "partial:classm.clcw.1-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
+     "partial:stage10.refuse.special-person[taxpayer].retirement[a].account@person[taxpayer].retirement[a]",
+     "partial:stage10.refuse.special-person[taxpayer].retirement[a].code@person[taxpayer].retirement[a]",
+     "partial:stage10.smw.recovered_exceeds_cost-person[taxpayer].retirement[p].box5@person[taxpayer].retirement[p]",
+     "partial:stage10.smw.recovered_exceeds_cost-person[taxpayer].retirement[p].rollover@person[taxpayer].retirement[p]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.amount_a",
    "project_expr_sha256": "c5e4e89c8852dbe81fa32b18c47f7aa5df0b3d1ec782fe250614bc305b51b4b0",
    "second_expr_sha256": "012b83c7c069750fc5dacef01b5f74b2f88f16011bfb0dd55b67aa5ff9e3488a",
    "ruling": "Ruling: model error; i1040gi p. 28: \"If your pension or annuity is fully taxable, enter the total pension or annuity payments (from Form(s) 1099-R, box 1) on line 5b; don't make an entry on line 5a\", and p. 30, Rollovers. The reply enters box 1 on line 5a for every plan annuity, also one with no cost left (generated 229 r1: project none, reply $28,082.59, the earlier rounds' point), and, new, makes no line 5a entry for a code G direct rollover whose rollover answer is $0 (see retirement.has_rollover). Scratch run of triage.mjs on the round-3 pass reply (reviews/raw/transcription/retirement.lines-fede9ff2eecc) over the project's other lines (1,578 fixtures, 500 generated returns seed 20261026, 1,080 partial records; 2,412 comparisons per line): 2,006 agree; on completed returns 28 value differences (26 code G: 23 plan, e.g. classm.aqee.1 r1, $45,285.00 against $0.00, and 3 traditional IRA, e.g. generated 147 r2; 2 the no-cost annuity above) and 6 candidate-unknown on the withheld rollover answer. Project stands.",
@@ -1433,11 +1486,11 @@
    "printed": "retirement.has_rollover",
    "project_expr_sha256": "79a0982bc280dc6ea46946eadc0b9502a1321d8910b152fc770e8995696d1826",
    "second_expr_sha256": "b60716b38c2d4024c6d008e6bbf6a7903df7c84ad79eae85bdd4dfb8cd224f27",
-   "ruling": "Ruling: model error; i1040gi p. 30, Rollovers, \"Use lines 5a and 5b to report a rollover, including a direct rollover\". As the ruling of 2026-11-23: the reply checks the rollover box only for a rolled amount above zero, so a code G direct rollover with $0 (stage10.plan.direct_rollover_zero, project true, reply false) loses it. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 69423d5662ec): 2643 of 3594 agree; {\"candidate-unknown\": 253, \"project-refuses\": 121, \"project-unknown\": 572, \"value\": 5}; completed {\"candidate-unknown\": 17, \"value\": 1}. Re-reviewed because this lane (advland) changed the retirement lines for exception 12 (BUG-1193) and gave the retirement questions the per-person frame (BUG-1196). Project stands.",
-   "context": "725c1c8ee693b97f0fa3c032c58a44c50185682890054f114d303062796a3b24",
-   "date": "2026-11-23",
-   "run": "8575f63497643fe88a4511149a905d7edae3c68521e9b6a4fc66500e344fce1d",
-   "subject_key": "594c24397c46841cde965b78d157c1c9d54f5830467129471d6c8fb40a20109e",
+   "ruling": "Ruling: model error; i1040gi p. 30, Rollovers, \"Use lines 5a and 5b to report a rollover, including a direct rollover\". As the earlier rulings on this line: the reply drops a direct rollover (code G) with no rollover amount entered (stage10.plan.direct_rollover_zero), and its other differences are inputs the project asks only through their gates. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4164 of 5204 in-scope comparisons agree; completed {\"candidate-unknown\": 41, \"value\": 1}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "a71c24c1aab22e3815591eaa359fa3b9afa16eed81dc356fe4e14b794ae54ea4",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -1448,7 +1501,6 @@
     ],
     "witnesses": [
      "fixture:classm.w2.1.deepseek@person[taxpayer].retirement[r2]",
-     "fixture:classm.f8889.1.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.s2.8.deepseek@person[taxpayer].retirement[a]",
      "fixture:classm.s8812.4.deepseek@person[taxpayer].retirement[r1]",
@@ -1464,9 +1516,10 @@
      "fixture:classm.retirement.3@person[taxpayer].retirement[k1]",
      "fixture:classm.retirement.3@person[taxpayer].retirement[k2]",
      "fixture:stage10.plan.direct_rollover_zero@person[taxpayer].retirement[p]",
-     "fixture:mutation.t2.no_5695_part1_s3_5a@person[taxpayer].retirement[r2]",
-     "fixture:mutation.t3.roth_excess_screen@person[taxpayer].retirement[r2]",
      "fixture:mutation.m1.retirement.partial_rollover_put_back@person[taxpayer].retirement[a]",
+     "generated:20261026.0@person[taxpayer].retirement[r1]",
+     "generated:20261026.0@person[taxpayer].retirement[r2]",
+     "generated:20261026.8@person[taxpayer].retirement[r2]",
      "generated:20261026.152@person[taxpayer].retirement[r1]",
      "generated:20261026.237@person[taxpayer].retirement[r1]",
      "generated:20261026.478@person[taxpayer].retirement[r1]"
@@ -1641,6 +1694,31 @@
      "partial:classm.tcw.8-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
      "partial:classm.tcw.15-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
      "partial:classm.clcw_next_year.4-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.is_e23",
+   "project_expr_sha256": "9f36cc8ce6a26488623b3acc12e81cf2c0adb96ff58987bc7487ddaf3598e3b1",
+   "second_expr_sha256": "8097d9b9d6d28137cb09e503e143dcee9a2693d1dcef067b1a098c8a79fd9cfb",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5381 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "1db60285d32195969f586989f4a30a1f702311255ea429a27310b06550920d8e",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -2109,6 +2187,50 @@
   {
    "printed": "retirement.l1",
    "project_expr_sha256": "e0306c0261132c1616aba1e9c0d4c79fa549c1e12e666767e1bf219342bbd5b6",
+   "second_expr_sha256": "dc98b22dbd7e1ff8f6c04961a04cb330ec076628efbd0c400cbf3ca6097db33a",
+   "ruling": "Ruling: representation; i5329 p. 1, Who Must File. As the earlier ruling on this line: every completed difference is an input the reply reads that the project asks only through its gate (retirement.rollover, retirement.after59); no completed value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5015 of 5432 in-scope comparisons agree; completed {\"candidate-unknown\": 24}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "eb26508c33c4e7afde7590e8990a1eb3145a4c59894c432e9ecaf29a4645e8bd",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.8.deepseek@person[taxpayer].retirement[a]",
+     "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.f5329.3.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.4@person[taxpayer].retirement[a]",
+     "fixture:stage21.refuse.bad_code_screen_unasked@person[taxpayer].retirement[a]",
+     "fixture:mutation.m1.retirement.code7_under59@person[taxpayer].retirement[a]",
+     "fixture:mutation.m1.retirement.roth_code7_under59_line4a@person[taxpayer].retirement[r]",
+     "fixture:relprep2.retirement.code2_series_changed@person[taxpayer].retirement[a]",
+     "partial:stage21.example.teacher_education-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[b].rollover_any@person[taxpayer].retirement[b]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[c].rollover_any@person[taxpayer].retirement[c]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].rollover_any@person[taxpayer].retirement[d]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].disability@person[taxpayer].retirement[d]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].account@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].charity_hsa@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].ira_returned@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].ira_basis@person[taxpayer].retirement[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l1",
+   "project_expr_sha256": "e0306c0261132c1616aba1e9c0d4c79fa549c1e12e666767e1bf219342bbd5b6",
    "second_expr_sha256": "eb1122c92878ee097e7c58f82e07da7916a018a8d1879a8a123b6eb7834150fb",
    "ruling": "Ruling: representation; the two value witnesses are returns the project refuses (mutation.m1.retirement.code7_under59 at retirement.code7_wrong; relprep2.retirement.code2_series_changed at retirement.screen_refused), where the candidate puts a code 7 or code 2 amount on Form 5329 line 1; on every completed return the two agree (i5329 p. 1, Who Must File: Form 5329 is needed for an exception only where 'box 7 of your Form 1099-R doesn't indicate an exception or the exception doesn't apply to the entire distribution'). The rest are unknowns on partial input states.",
    "context": "7de2da7f6719c787a10184223d4acfc4256248075fa4e1934b0c73b95e8be5d0",
@@ -2347,6 +2469,26 @@
      "partial:stage21.blind.e2-person[taxpayer].retirement[a].charity_hsa@person[taxpayer].retirement[a]",
      "partial:stage21.blind.e2-person[taxpayer].retirement[a].ira_returned@person[taxpayer].retirement[a]",
      "partial:stage21.blind.e2-person[taxpayer].retirement[a].ira_basis@person[taxpayer].retirement[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l1_s",
+   "project_expr_sha256": "16d7edfdecd05a3caa7d7d20b1b16a74a450b95ba2e6a03ba2bb008c262ce569",
+   "second_expr_sha256": "b9f5edde313dbfeceacdc2a8396f90958544b865a3c3c44f114da5110ecb0a81",
+   "ruling": "Ruling: model error and scope; i5329 p. 5, Line 4, \"If any amount on line 3 was a distribution from a SIMPLE IRA received within 2 years ... multiply that amount by 25%\". As the earlier ruling on this line: the code S share is the project's; no difference on a completed return. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5488 of 5488 in-scope comparisons agree; completed {}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "a15f3365b39c03439471d7409c9d1bc950f4371d96e2ea43ca4f7eac8c1d6a8c",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "project-refuses"
+    ],
+    "witnesses": [
+     "fixture:stage21.refuse.bad_code_screen_unasked@person[taxpayer].retirement[a]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -2966,6 +3108,55 @@
    "date": "2026-11-23",
    "run": "425ce87686ec54fb988f60984106e2e0dcb8a73e8730b62aaa6c93ab97f632b9",
    "subject_key": "99c08ee03b7a00f70340c3129841d1090409b344bdbc43b054d14d82128426b2"
+  },
+  {
+   "printed": "retirement.l2",
+   "project_expr_sha256": "e50b8692f72e961870cc7d09c3a49345ced050f7d7edfe66ac8dadaf0173a5cb",
+   "second_expr_sha256": "0abd967f12eb9b951adc3a8d5f754b94eba56b37ce3f4d80fbc9ea53a55bcba9",
+   "ruling": "Ruling: model error; i5329 p. 5, exception 12, \"Include on line 2 the amount you received when you were age 59 1/2 or older.\" As the earlier ruling on this line: the value witnesses are advland.retirement.code1_born_1955 and its mutation twin (born 1955, code 1, $20,000), where the project puts $20,000 on line 2 and the reply $0; the other differences are inputs the reply reads that the project asks only through their gates (retirement.after59, retirement.under59). Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4786 of 5378 in-scope comparisons agree; completed {\"candidate-unknown\": 30, \"value\": 2}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "72d73b474dde0df03c36b98303770de466422e7323ae9bef7016e7833ad858e2",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown",
+     "value"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.8.deepseek@person[taxpayer].retirement[a]",
+     "fixture:classm.f5329.3.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.f5329.3.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.4@person[taxpayer].retirement[a]",
+     "fixture:stage21.refuse.early_screen@person[taxpayer].retirement[a]",
+     "fixture:stage21.refuse.wrong_kind_e13@person[taxpayer].retirement[a]",
+     "fixture:stage21.refuse.wrong_kind_e16@person[taxpayer].retirement[a]",
+     "fixture:mutation.m1.retirement.roth_code7_under59_line4a@person[taxpayer].retirement[r]",
+     "fixture:advland.retirement.code1_born_1955@person[taxpayer].retirement[a]",
+     "fixture:mut.retirement.code1_born_1955_exception_named@person[taxpayer].retirement[a]",
+     "partial:stage21.example.teacher_education-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[b].rollover_any@person[taxpayer].retirement[b]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[c].rollover_any@person[taxpayer].retirement[c]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].rollover_any@person[taxpayer].retirement[d]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].disability@person[taxpayer].retirement[d]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].account@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].box1@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].box5@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.early_screen-person[taxpayer].retirement[a].rollover@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.wrong_kind_e13-person[taxpayer].retirement[a].box1@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.wrong_kind_e13-person[taxpayer].retirement[a].box5@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.wrong_kind_e13-person[taxpayer].retirement[a].rollover@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.wrong_kind_e13-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
   },
   {
    "printed": "retirement.l2",
@@ -3591,6 +3782,34 @@
   {
    "printed": "retirement.l2_e05",
    "project_expr_sha256": "a3b4c5999c72d1ff3986288f154bd21fb9e265f641bb862692b894e4a91c0c24",
+   "second_expr_sha256": "9865c5d70b430deea29aeb9e8529eaec245d162e7ad160fa09554b3886d2186f",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5378 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 1}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "b3e7fe7ba9b8689d74c1f5dba9b2a0094ee36a4cb6a075f97764145fcb76ba74",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]",
+     "partial:stage21.refuse.e05_joint-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.e05_joint-person[spouse].retirement[a].rollover_any@person[spouse].retirement[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_e05",
+   "project_expr_sha256": "a3b4c5999c72d1ff3986288f154bd21fb9e265f641bb862692b894e4a91c0c24",
    "second_expr_sha256": "9db4e34f58d385e6eac068859d03cde3309e7daadc9dcbeed94eec5748fecf95",
    "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
    "context": "ce8d3064b87a9159547a0d4f7e59566521ef826d217b75fe54ba7d4dc4a0528d",
@@ -3795,6 +4014,34 @@
      "partial:classm.tcw.8-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
      "partial:classm.tcw.15-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
      "partial:classm.clcw_next_year.4-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_e09",
+   "project_expr_sha256": "26cb9bcd75503edefd2a2f7dce0b7db0d067b7726264fe94944240f305e7ab35",
+   "second_expr_sha256": "82e5d99d8084e53843c7f29e01e1f7e39c4a103c56c1e11e0214b6c0fc460786",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5329 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 6}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "1ee4832b1bc94bb86824800c4cadaa005f88ee1fb2588a5c21749b4e672b6aff",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[b].rollover_any@person[taxpayer].retirement[b]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -4209,6 +4456,36 @@
      "fixture:classm.sales.1@person[taxpayer].retirement[r2]",
      "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
      "partial:stage21.mut.e19-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_e19",
+   "project_expr_sha256": "228322c52f13c7ba6a4a032c33cc33bb0cbdd148b7f6fa55f6ec6e935cab9e22",
+   "second_expr_sha256": "3169e1bdae0697e2a1dc8004b1c1158b5bc73babfa76e75a0e4d8b209d3df0e1",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5373 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 8}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "140a7696e7a49aa154f3eaf4bb2c3290805ce69bfff4162c145a68c77e5ffd0d",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[c].rollover_any@person[taxpayer].retirement[c]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].rollover_any@person[taxpayer].retirement[d]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].disability@person[taxpayer].retirement[d]",
+     "partial:stage21.blind.e4-person[taxpayer].retirement[d].born_before_averaging_date@person[taxpayer].retirement[d]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -4775,6 +5052,31 @@
      "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r2]",
      "fixture:classm.clcw.3.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.dependent.4.deepseek@person[taxpayer].retirement[r1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_e22",
+   "project_expr_sha256": "37de23880dbef1abbae2276f105bd74d3627c73988c16cc7e145591d93e61f8b",
+   "second_expr_sha256": "73f9204c115b8fd1a6a21a2fdf0092d7ef11a6aa8903721098fe3063547125d8",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5383 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "1cd603ec549aaf2c6165b9e6c5297ba67250c38015840cc35845fa3c551d9146",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -5375,6 +5677,34 @@
   {
    "printed": "retirement.l2_e23",
    "project_expr_sha256": "71079b12909182e8b491d14985781737753d1d47a3595a043f7175677fcc5bbe",
+   "second_expr_sha256": "2ac08b92511c9d67368c4a473cc61c870a8c44e95ba9ddfded3a971578c7d469",
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5377 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "8adf38051d6cfcf97c42f965ecbe49f0b582e3e82b3262ba2d0804c99af8c7c1",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.sb.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.sd.3@person[taxpayer].retirement[r1]",
+     "fixture:classm.w2.1@person[taxpayer].retirement[r1]",
+     "partial:stage21.refuse.two23-person[taxpayer].retirement[a].rollover_any@person[taxpayer].retirement[a]",
+     "partial:stage21.refuse.two23-person[taxpayer].retirement[b].rollover_any@person[taxpayer].retirement[b]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_e23",
+   "project_expr_sha256": "71079b12909182e8b491d14985781737753d1d47a3595a043f7175677fcc5bbe",
    "second_expr_sha256": "49d098ce36298af8a5df17d8323697b8c23b0609aec70bffa65db0b0a695a917",
    "ruling": "Ruling: representation; as the ruling of 2026-11-14 (retirement.under59 is asked only with code 7). Encoding unchanged; triage (pass fd2030494f1d): 3,189 of 3,997 agree, the rest candidate-unknown or project-unknown on partial states; no value differs.",
    "context": "7854f236feccc2eb835c02b029fdab2acaad85af903cc4edd2d15bb0ab46455f",
@@ -5815,6 +6145,27 @@
      "fixture:classm.sales.1@person[taxpayer].retirement[r1]",
      "fixture:classm.sales.1@person[taxpayer].retirement[r2]",
      "fixture:classm.sb.1@person[taxpayer].retirement[r1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.l2_s",
+   "project_expr_sha256": "4f04f92c7a6dfa0581a2900dd018d9da218eb3a7dca653025b155add704e89fa",
+   "second_expr_sha256": "cedb4147cdaba7ee6b4aabfd718a0f1f061f726f9956d71d059affe5a8e5c697",
+   "ruling": "Ruling: model error and scope; i5329 p. 5, Line 4, \"If any amount on line 3 was a distribution from a SIMPLE IRA received within 2 years ... multiply that amount by 25%\". As the earlier ruling on this line: the code S share is the project's; no difference on a completed return. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5487 of 5489 in-scope comparisons agree; completed {}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "c9ef24176ebc8eed5e87e78af048074d8a561f738822022b554303f2eaaf875b",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-unknown"
+    ],
+    "witnesses": [
+     "generated:20261026.274@person[taxpayer].retirement[r1]",
+     "generated:20261026.453@person[spouse].retirement[r1]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -6315,37 +6666,44 @@
    "printed": "retirement.sav_amount",
    "project_expr_sha256": "1f3db49317d84376187447d7752a3c0abeb05f0cb34bacf87877fef57d434239",
    "second_expr_sha256": "6e7348b64c434af450a8024ee357ecf1b1685a3be22cf2f5c46291b2bb96505d",
-   "ruling": "Ruling: representation; f8880 p. 2, Line 4. As the ruling of 2026-11-23: the reply reads retirement.sav_inherited and retirement.rollover directly, which the project asks only through their gates; no computed amount differs on a completed return. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 69423d5662ec): 2689 of 3594 agree; {\"candidate-unknown\": 563, \"project-refuses\": 96, \"project-unknown\": 246}; completed {\"candidate-unknown\": 56}. Re-reviewed because this lane (advland) changed the retirement lines for exception 12 (BUG-1193) and gave the retirement questions the per-person frame (BUG-1196). Project stands.",
-   "context": "725c1c8ee693b97f0fa3c032c58a44c50185682890054f114d303062796a3b24",
-   "date": "2026-11-23",
-   "run": "8575f63497643fe88a4511149a905d7edae3c68521e9b6a4fc66500e344fce1d",
-   "subject_key": "0ec25f2113e00d8f84ad2b8bcdaa764d9fe545d3aa5a192b9a35ad925437579f",
+   "ruling": "Ruling: representation; f8880 p. 2, Line 4. As the earlier ruling on this line: the reply reads retirement.sav_inherited and retirement.rollover directly, which the project asks only through their gates; every completed difference is such an unasked input and no computed amount differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4788 of 5158 in-scope comparisons agree; completed {\"candidate-refuses\": 41, \"candidate-unknown\": 41}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "5ddf2354983a5234015b7edbc517736203219f043947b9b458d7ac6d73f97593",
    "triage": {
     "verdict": "differs",
     "kinds": [
+     "candidate-refuses",
      "candidate-unknown",
      "project-refuses",
      "project-unknown"
     ],
     "witnesses": [
-     "fixture:classm.w2.1.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.w2.1.deepseek@person[taxpayer].retirement[r2]",
      "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r1]",
-     "fixture:classm.clcw.1.deepseek@person[taxpayer].retirement[r2]",
      "fixture:classm.f8880.3.deepseek@person[taxpayer].retirement[p]",
      "fixture:classm.f1040.7.deepseek@person[taxpayer].retirement[p]",
-     "fixture:classm.eic.6.deepseek@person[taxpayer].retirement[r1]",
-     "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.dependent.5.deepseek@person[taxpayer].retirement[r1]",
      "fixture:classm.carloan.1@person[taxpayer].retirement[r1]",
      "fixture:classm.dcprov.1@person[taxpayer].retirement[r1]",
      "fixture:classm.f8606.1@person[taxpayer].retirement[r1]",
-     "fixture:classm.otjob.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.f8880.3@person[taxpayer].retirement[p]",
      "fixture:classm.w2.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.f1040.7@person[taxpayer].retirement[p]",
      "fixture:classm.clcw.1@person[taxpayer].retirement[r1]",
-     "fixture:mutation.t2.no_5695_part1_s3_5a@person[taxpayer].retirement[r2]",
-     "fixture:mutation.t3.roth_excess_screen@person[taxpayer].retirement[r2]",
-     "fixture:mutation.m1.retirement.partial_rollover_put_back@person[taxpayer].retirement[a]"
+     "fixture:mutation.t2.f8880.inherited_ira@person[taxpayer].retirement[r1]",
+     "fixture:mutation.m1.retirement.partial_rollover_put_back@person[taxpayer].retirement[a]",
+     "fixture:x2pay.disability.w6@person[taxpayer].retirement[r]",
+     "generated:20261026.0@person[taxpayer].retirement[r1]",
+     "generated:20261026.15@person[taxpayer].retirement[r1]",
+     "generated:20261026.21@person[taxpayer].retirement[r2]",
+     "generated:20261026.70@person[taxpayer].retirement[r1]",
+     "generated:20261026.137@person[taxpayer].retirement[r1]",
+     "partial:classm.otjob.1-person[taxpayer].retirement[r1].sav_inherited@person[taxpayer].retirement[r1]",
+     "partial:mutation.t2.f8880.inherited_ira-person[taxpayer].retirement[r1].box1@person[taxpayer].retirement[r1]",
+     "partial:mutation.t2.f8880.inherited_ira-person[taxpayer].retirement[r1].box5@person[taxpayer].retirement[r1]"
     ],
     "policy": "executable-triage-v2"
    }
@@ -6746,6 +7104,52 @@
      "generated:20261026.0@person[taxpayer].retirement[r1]",
      "generated:20261026.70@person[taxpayer].retirement[r1]",
      "generated:20261026.137@person[taxpayer].retirement[r1]"
+    ],
+    "policy": "executable-triage-v2"
+   }
+  },
+  {
+   "printed": "retirement.taxable",
+   "project_expr_sha256": "a9f2fd22e93016129311dde6735513b04c84b201ab0459683574587ba5c1326f",
+   "second_expr_sha256": "2daa16da59f907842805d7bb8ebc72a6bd4b5994d811f6380afc297408b946d1",
+   "ruling": "Ruling: model error and scope; i1040gi p. 28, Fully Taxable Pensions and Annuities. As the earlier rulings on this line: on completed returns the reply refuses or reads inputs the project asks only through their gates; no computed amount differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4395 of 5005 in-scope comparisons agree; completed {\"candidate-refuses\": 73, \"candidate-unknown\": 69}. Project stands.",
+   "context": "28c2984325a46d1542ce4a4339fbb02a3d9c94a6e9e3faf409bcefe53ebd021b",
+   "date": "2026-11-30",
+   "run": "01978ac23fd111aff88ee38208e6b590b500473ce682372e57382ce548a1241c",
+   "subject_key": "39ae32ece684dcbcfafe02746c3feda3c01093a40a8daeb2780f2b842017e2de",
+   "triage": {
+    "verdict": "differs",
+    "kinds": [
+     "candidate-refuses",
+     "candidate-unknown",
+     "project-refuses",
+     "project-unknown"
+    ],
+    "witnesses": [
+     "fixture:classm.w2.1.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.f8889.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.s2.8.deepseek@person[taxpayer].retirement[a]",
+     "fixture:classm.f1040.7.deepseek@person[taxpayer].retirement[p]",
+     "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.retirement.1.deepseek@person[taxpayer].retirement[r2]",
+     "fixture:classm.retirement.3.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.retirement.4.deepseek@person[taxpayer].retirement[r1]",
+     "fixture:classm.carloan.1@person[taxpayer].retirement[r1]",
+     "fixture:classm.retirement.1@person[taxpayer].retirement[p]",
+     "fixture:stage10.refuse.other_code@person[taxpayer].retirement[a]",
+     "fixture:stage10.smw.recovered_exceeds_cost@person[taxpayer].retirement[p]",
+     "fixture:stage21.refuse.early_screen@person[taxpayer].retirement[a]",
+     "fixture:stage21.refuse.bad_code_screen_unasked@person[taxpayer].retirement[a]",
+     "fixture:mutation.t2.no_5695_part1_s3_5a@person[taxpayer].retirement[r2]",
+     "fixture:mutation.t3.roth_excess_screen@person[taxpayer].retirement[r2]",
+     "fixture:mutation.m1.retirement.partial_rollover_put_back@person[taxpayer].retirement[a]",
+     "fixture:x2pay.disability.w6@person[taxpayer].retirement[r]",
+     "generated:20261026.0@person[taxpayer].retirement[r1]",
+     "generated:20261026.70@person[taxpayer].retirement[r1]",
+     "generated:20261026.137@person[taxpayer].retirement[r1]",
+     "partial:classm.w2.1-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
+     "partial:classm.clcw.1-person[taxpayer].retirement[r1].code@person[taxpayer].retirement[r1]",
+     "partial:stage10.refuse.special-person[taxpayer].retirement[a].account@person[taxpayer].retirement[a]"
     ],
     "policy": "executable-triage-v2"
    }

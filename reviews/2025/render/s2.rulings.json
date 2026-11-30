@@ -27,6 +27,16 @@
    "subject_key": "3189f00c5fcf378930ab711260968715bbde4293ba5097cbd19e1fbf3168c4fb"
   },
   {
+   "printed": "1z",
+   "restated": "Enter the amount from line 1a.",
+   "model": "The IRS says \"Add lines 1a through 1y\", but the program enters line 1a alone, so lines 1b and 1c (\"Repayment of new clean vehicle credit(s)\" / \"previously owned clean vehicle credit(s)\") are left out. The s2.other refusal names clean vehicle repayment in its label, but none of the questions behind the gate asks about it: credit_recapture lists only \"business, investment, energy, low-income housing or vehicle refueling\" credits, so those amounts could be dropped without triggering the refusal.",
+   "ruling": "Ruling: scope; as the earlier ruling of this line: lines 1b and 1c arise only from a clean vehicle credit taken off the price by a dealer, which is refused before Schedule 2 (s3.ev_dealer_if_ev: 'A dealer took the clean vehicle credit off the price, so Form 8936 and its Schedule A must be filed'); lines 1d to 1f and 1y are asked by s2.credit_recapture and s2.other_tax, each refused through s2.other. Rerun only because s2.lookback_ask's label changed. Project stands.",
+   "context": "a6e84a4cf154df00bcfe482252856746c2c3900b010d23fcc2806b98671177df",
+   "date": "2026-11-30",
+   "run": "f66431d4d58d67dfc1a8eb31e17d2ea51cb26e9524594098f2de139b5121ca9d",
+   "subject_key": "fca1df8a98a1862004a2753adcea8fe622380d0c7e48780e90b6f263cec654f5"
+  },
+  {
    "printed": "21",
    "restated": "Add line 4, line 7, line 8, line 11, line 12, and line 18.",
    "model": "The IRS line says \"Add lines 4, 7 through 16, 18, and 19\", but the program adds only lines 4, 7, 8, 11, 12 and 18. No gate input asks about line 14 (\"Interest on tax due on installment income from the sale of certain residential lots and timeshares\") or line 15 (\"Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000\"). s2.other_tax covers only amounts written in on line 1y or 17z, so these amounts would be left out without a refusal.",
@@ -35,6 +45,16 @@
    "date": "2026-11-23",
    "run": "1dcb8716c4d5320ba3e7e2b9045a680affec1cba5c357aa1cf5b91e087a291eb",
    "subject_key": "565c47c10e450bf7c6128b1b1553022b39f0e44395932d106afa22816223c0c5"
+  },
+  {
+   "printed": "21",
+   "restated": "Add line 4, line 7, line 8, line 11, line 12, and line 18.",
+   "model": "The IRS says \"Add lines 4, 7 through 16, 18, and 19\", but the program adds only lines 4, 7, 8, 11, 12 and 18. Lines 9, 13, 16 and 19 are reached by gate questions, but lines 14 (\"Interest on tax due on installment income from the sale of certain residential lots and timeshares\") and 15 (\"Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000\") are named only in the s2.other label. No gate question asks about them, so they can be omitted without a refusal.",
+   "ruling": "Ruling: scope; as the earlier rulings of this line: lines 14 and 15 arise only from installment sales (Form 6252 and section 453A), refused by sd.installment ('An installment sale is figured on Form 6252 ... a Yes ends the interview here') and, for a business, sc.special ('it reports sales by the installment method'); the remaining lines 9, 10, 13, 16, 17 and 19 are refused by the Schedule 2 screens through s2.other. Rerun only because s2.lookback_ask's label changed. Project stands.",
+   "context": "a6e84a4cf154df00bcfe482252856746c2c3900b010d23fcc2806b98671177df",
+   "date": "2026-11-30",
+   "run": "f66431d4d58d67dfc1a8eb31e17d2ea51cb26e9524594098f2de139b5121ca9d",
+   "subject_key": "4009724c02c5e2350e382b264ed4b526b08744dfd9cc38ee12e8b3981aee8851"
   },
   {
    "printed": "21",

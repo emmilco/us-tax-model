@@ -1,14 +1,14 @@
 {
  "bank": {
   "evaluation_failures": 0,
-  "fixtures": 1986,
+  "fixtures": 2826,
   "generated": 500,
   "partial_bases": 40,
-  "partial_records": 77,
+  "partial_records": 72,
   "return_states": {
-   "completed": 996,
-   "incomplete": 431,
-   "refused": 1136
+   "completed": 1643,
+   "incomplete": 421,
+   "refused": 1334
   },
   "seed": 20261026
  },
@@ -30,10 +30,163 @@
  "lines": [
   {
    "absent": 0,
-   "agree": 2402,
+   "agree": 3228,
+   "branches": {
+    "differing_choose_lines": 6,
+    "untaken": 0,
+    "untaken_examples": []
+   },
    "candidate": "s179.multi",
-   "compared": 2563,
+   "candidate_shown_when": null,
+   "compared": 3398,
    "completed_witnesses": [
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_sc_count",
+       "value": {
+        "kind": "count",
+        "value": 2
+       }
+      },
+      {
+       "ref": "1",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "s179.differs",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.9.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_sc_count",
+       "value": {
+        "kind": "count",
+        "value": 2
+       }
+      },
+      {
+       "ref": "1",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "s179.differs",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_sc_count",
+       "value": {
+        "kind": "count",
+        "value": 2
+       }
+      },
+      {
+       "ref": "1",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "s179.differs",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.sc.1",
+      "kind": "fixture"
+     }
+    },
     {
      "candidate": {
       "kind": "bool",
@@ -180,185 +333,39 @@
       "id": "stage14.s8812.eiw_zero_with_se_tax",
       "kind": "fixture"
      }
-    },
-    {
-     "candidate": {
-      "kind": "bool",
-      "value": true
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.h_sc_count",
-       "value": {
-        "kind": "count",
-        "value": 2
-       }
-      },
-      {
-       "ref": "1",
-       "value": {
-        "kind": "count",
-        "value": 1
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "value",
-     "project": {
-      "kind": "bool",
-      "value": false
-     },
-     "project_operands": [
-      {
-       "ref": "s179.differs",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "stage14.ho.second_business_no_ho",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "kind": "bool",
-      "value": true
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.h_sc_count",
-       "value": {
-        "kind": "count",
-        "value": 2
-       }
-      },
-      {
-       "ref": "1",
-       "value": {
-        "kind": "count",
-        "value": 1
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "value",
-     "project": {
-      "kind": "bool",
-      "value": false
-     },
-     "project_operands": [
-      {
-       "ref": "s179.differs",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "stage14.sehi.two_businesses",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "kind": "bool",
-      "value": true
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.h_sc_count",
-       "value": {
-        "kind": "count",
-        "value": 2
-       }
-      },
-      {
-       "ref": "1",
-       "value": {
-        "kind": "count",
-        "value": 1
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "value",
-     "project": {
-      "kind": "bool",
-      "value": false
-     },
-     "project_operands": [
-      {
-       "ref": "s179.differs",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "stage14.mut.sehi_side_business_no_profit",
-      "kind": "fixture"
-     }
     }
    ],
-   "differ": 161,
+   "differ": 170,
    "handle": "s179.multi",
-   "in_scope": 2468,
-   "in_scope_agree": 2402,
+   "in_scope": 3295,
+   "in_scope_agree": 3228,
    "invalid": 0,
    "kinds": {
-    "project-refuses": 95,
-    "project-unknown": 7,
-    "value": 59
+    "project-refuses": 103,
+    "project-unknown": 34,
+    "value": 33
    },
    "kinds_by_return": {
     "completed": {
-     "value": 12
+     "value": 10
     },
     "incomplete": {
-     "value": 16
+     "project-unknown": 4,
+     "value": 12
     },
     "refused": {
-     "project-refuses": 95,
-     "project-unknown": 7,
-     "value": 31
+     "project-refuses": 103,
+     "project-unknown": 30,
+     "value": 11
     }
    },
    "open_at_triage": false,
    "project": "s179.multi",
    "shown_when": null,
    "sources": {
-    "fixture": 1986,
+    "fixture": 2826,
     "generated": 500,
-    "partial": 77
+    "partial": 72
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -919,6 +926,55 @@
        }
       }
      ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.9.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_sc_count",
+       "value": {
+        "kind": "count",
+        "value": 2
+       }
+      },
+      {
+       "ref": "1",
+       "value": {
+        "kind": "count",
+        "value": 1
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "value",
+     "project": {
+      "kind": "bool",
+      "value": false
+     },
+     "project_operands": [
+      {
+       "ref": "s179.differs",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
      "project_return": "refused",
      "source": {
       "id": "classm.person.1.deepseek",
@@ -971,55 +1027,6 @@
      "project_return": "incomplete",
      "source": {
       "id": "classm.f8962.5.gpt",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "kind": "bool",
-      "value": true
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.h_sc_count",
-       "value": {
-        "kind": "count",
-        "value": 2
-       }
-      },
-      {
-       "ref": "1",
-       "value": {
-        "kind": "count",
-        "value": 1
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "value",
-     "project": {
-      "kind": "bool",
-      "value": false
-     },
-     "project_operands": [
-      {
-       "ref": "s179.differs",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "incomplete",
-     "source": {
-      "id": "classm.asset.1",
       "kind": "fixture"
      }
     },
@@ -1418,8 +1425,14 @@
   {
    "absent": 0,
    "agree": 8,
+   "branches": {
+    "differing_choose_lines": 0,
+    "untaken": 0,
+    "untaken_examples": []
+   },
    "candidate": "s179.line1",
-   "compared": 2563,
+   "candidate_shown_when": null,
+   "compared": 3398,
    "completed_witnesses": [
     {
      "candidate": {
@@ -1633,14 +1646,14 @@
     },
     {
      "candidate": {
-      "cents": 1000000,
+      "cents": 2000000,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "s179.line2",
        "value": {
-        "cents": 1000000,
+        "cents": 2000000,
         "kind": "money"
        }
       },
@@ -1669,42 +1682,42 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "stage14.asset.bonus_40_before",
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
       "kind": "fixture"
      }
     }
    ],
-   "differ": 2555,
+   "differ": 3390,
    "handle": "1",
-   "in_scope": 2532,
+   "in_scope": 3362,
    "in_scope_agree": 8,
    "invalid": 0,
    "kinds": {
-    "candidate-refuses": 31,
-    "candidate-unknown": 4,
-    "value": 2520
+    "candidate-refuses": 36,
+    "candidate-unknown": 72,
+    "value": 3282
    },
    "kinds_by_return": {
     "completed": {
-     "value": 995
+     "value": 1643
     },
     "incomplete": {
-     "candidate-unknown": 3,
-     "value": 428
+     "candidate-unknown": 21,
+     "value": 399
     },
     "refused": {
-     "candidate-refuses": 31,
-     "candidate-unknown": 1,
-     "value": 1097
+     "candidate-refuses": 36,
+     "candidate-unknown": 51,
+     "value": 1240
     }
    },
    "open_at_triage": false,
    "project": "s179.line1",
    "shown_when": null,
    "sources": {
-    "fixture": 1986,
+    "fixture": 2826,
     "generated": 500,
-    "partial": 77
+    "partial": 72
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -1921,14 +1934,14 @@
     },
     {
      "candidate": {
-      "cents": 1000000,
+      "cents": 2000000,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "s179.line2",
        "value": {
-        "cents": 1000000,
+        "cents": 2000000,
         "kind": "money"
        }
       },
@@ -1957,7 +1970,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "stage14.asset.bonus_40_before",
+      "id": "mut.asset.prior_bonus_assets.this_year_ignored",
       "kind": "fixture"
      }
     },
@@ -2197,12 +2210,12 @@
      "candidate": {
       "cite": {
        "doc": "i4562",
-       "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)"
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
       },
-      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27)",
-      "gate": "person[taxpayer].sc[biz_a].scveh[car_1].low_use",
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[tv].screened",
       "kind": "refusal",
-      "remedy": "A vehicle used 50% or less for business is depreciated under ADS and is outside this tool."
+      "remedy": "This property is outside the depreciation this tool covers."
      },
      "candidate_operands": [
       {
@@ -2210,12 +2223,12 @@
        "value": {
         "cite": {
          "doc": "i4562",
-         "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)"
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
         },
-        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27)",
-        "gate": "person[taxpayer].sc[biz_a].scveh[car_1].low_use",
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[tv].screened",
         "kind": "refusal",
-        "remedy": "A vehicle used 50% or less for business is depreciated under ADS and is outside this tool."
+        "remedy": "This property is outside the depreciation this tool covers."
        }
       }
      ],
@@ -2236,7 +2249,54 @@
      ],
      "project_return": "refused",
      "source": {
-      "id": "stage12.car.mixed_sc_interest_prorated",
+      "id": "mf.asset.industry_business_item_listed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cite": {
+       "doc": "i4562",
+       "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+      },
+      "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+      "gate": "person[taxpayer].sc[desk].asset[baler].screened",
+      "kind": "refusal",
+      "remedy": "This property is outside the depreciation this tool covers."
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.line2",
+       "value": {
+        "cite": {
+         "doc": "i4562",
+         "locator": "pp. 8-12, Part III, and Pub. 946 Appendix B"
+        },
+        "form": "Form 4562 property outside this tool (Pub. 946 Appendix B class, qualified improvement property placed in service before 2018, disposition, exchange, real property, reuse and recycling property, an acquisition before September 28, 2017, ADS, other methods, basis adjustment, amortization, a short tax year and the other items of the screen)",
+        "gate": "person[taxpayer].sc[desk].asset[baler].screened",
+        "kind": "refusal",
+        "remedy": "This property is outside the depreciation this tool covers."
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-refuses",
+     "project": {
+      "cents": 250000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.asset.recycling_item_listed",
       "kind": "fixture"
      }
     },
@@ -2286,97 +2346,6 @@
     },
     {
      "candidate": {
-      "cite": {
-       "doc": "i4562",
-       "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)"
-      },
-      "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27)",
-      "gate": "person[spouse].sc[biz_a].scveh[car_1].low_use",
-      "kind": "refusal",
-      "remedy": "A vehicle used 50% or less for business is depreciated under ADS and is outside this tool."
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.line2",
-       "value": {
-        "cite": {
-         "doc": "i4562",
-         "locator": "p. 14, Lines 26 and 27; p. 15, Column (f)"
-        },
-        "form": "Listed property used 50% or less in a qualified business use (Form 4562 line 27)",
-        "gate": "person[spouse].sc[biz_a].scveh[car_1].low_use",
-        "kind": "refusal",
-        "remedy": "A vehicle used 50% or less for business is depreciated under ADS and is outside this tool."
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "candidate-refuses",
-     "project": {
-      "cents": 250000000,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s179.max",
-       "value": {
-        "cents": 250000000,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
-      "id": "classm.g28.2.deepseek",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "input": "person[taxpayer].sc[biz_b].asset[item_1].bonus_choice",
-      "kind": "unknown",
-      "reason": "no input supplied for person[taxpayer].sc[biz_b].asset[item_1].bonus_choice"
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.line2",
-       "value": {
-        "input": "person[taxpayer].sc[biz_b].asset[item_1].bonus_choice",
-        "kind": "unknown",
-        "reason": "no input supplied for person[taxpayer].sc[biz_b].asset[item_1].bonus_choice"
-       }
-      },
-      {
-       "ref": "s179.h_max",
-       "value": {
-        "cents": 250000000,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "candidate-unknown",
-     "project": {
-      "cents": 250000000,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s179.max",
-       "value": {
-        "cents": 250000000,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "refused",
-     "source": {
-      "id": "classm.f4952.3",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
       "input": "$sc@person[sample]",
       "kind": "unknown",
       "reason": "collection roster not confirmed"
@@ -2418,14 +2387,155 @@
       "id": "mutation.t2.single_no_edu_no_spouse_col",
       "kind": "fixture"
      }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.line2",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
+       }
+      },
+      {
+       "ref": "s179.h_max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 250000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 9,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.line2",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_2].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_2].industry_use"
+       }
+      },
+      {
+       "ref": "s179.h_max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 250000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 20,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
+      "kind": "unknown",
+      "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.line2",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].asset[item_1].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].asset[item_1].industry_use"
+       }
+      },
+      {
+       "ref": "s179.h_max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 250000000,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.max",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 25,
+      "kind": "generated",
+      "seed": 20261026
+     }
     }
    ]
   },
   {
    "absent": 0,
-   "agree": 2069,
+   "agree": 2423,
+   "branches": {
+    "differing_choose_lines": 1,
+    "untaken": 0,
+    "untaken_examples": []
+   },
    "candidate": "s179.line10",
-   "compared": 2560,
+   "candidate_shown_when": null,
+   "compared": 3392,
    "completed_witnesses": [
     {
      "candidate": {
@@ -2497,7 +2607,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.1",
+      "id": "classm.f8960.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -2571,7 +2681,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.3",
+      "id": "classm.f8960.2.deepseek",
       "kind": "fixture"
      }
     },
@@ -2645,7 +2755,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.4",
+      "id": "classm.s2.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -2719,7 +2829,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.6",
+      "id": "classm.s2.2.deepseek",
       "kind": "fixture"
      }
     },
@@ -2793,7 +2903,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.7",
+      "id": "classm.s2.3.deepseek",
       "kind": "fixture"
      }
     },
@@ -2867,93 +2977,46 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.eic.10",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "cents": 300000,
-      "kind": "money"
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.prior_form",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s179.carryover",
-       "value": {
-        "cents": 300000,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "candidate-shows-skipped",
-     "project": {
-      "kind": "hidden"
-     },
-     "project_operands": [
-      {
-       "ref": "s179.carryover_if_prior_form",
-       "value": {
-        "cents": 300000,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "stage14.s179.zero_limit_carryover",
+      "id": "classm.s2.4.deepseek",
       "kind": "fixture"
      }
     }
    ],
-   "differ": 491,
+   "differ": 969,
    "handle": "10",
-   "in_scope": 2531,
-   "in_scope_agree": 2069,
+   "in_scope": 3355,
+   "in_scope_agree": 2423,
    "invalid": 0,
    "kinds": {
-    "candidate-shows-skipped": 1,
-    "candidate-unknown": 459,
-    "project-refuses": 29,
-    "project-unknown": 2
+    "candidate-shows-skipped": 2,
+    "candidate-unknown": 866,
+    "project-refuses": 37,
+    "project-unknown": 64
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-shows-skipped": 1,
-     "candidate-unknown": 14
+     "candidate-unknown": 352
     },
     "incomplete": {
-     "candidate-unknown": 113,
-     "project-unknown": 1
+     "candidate-shows-skipped": 1,
+     "candidate-unknown": 166,
+     "project-unknown": 16
     },
     "refused": {
-     "candidate-unknown": 332,
-     "project-refuses": 29,
-     "project-unknown": 1
+     "candidate-shows-skipped": 1,
+     "candidate-unknown": 348,
+     "project-refuses": 37,
+     "project-unknown": 48
     }
    },
    "open_at_triage": true,
-   "pass": "6c79a9f21ade",
+   "pass": "812fabf1ea7c",
    "project": "s179.line10",
    "shown_when": "s179.show10",
    "sources": {
-    "fixture": 1986,
+    "fixture": 2826,
     "generated": 500,
-    "partial": 74
+    "partial": 66
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -3326,7 +3389,69 @@
      ],
      "project_return": "refused",
      "source": {
-      "id": "stage12.car.mixed_sc_interest_prorated",
+      "id": "mf.asset.industry_business_item_listed",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s179.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-refuses",
+     "project": {
+      "kind": "refusal"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.carryover_if_prior_form",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "mf.asset.recycling_item_listed",
       "kind": "fixture"
      }
     },
@@ -3776,7 +3901,7 @@
     },
     {
      "candidate": {
-      "cents": 0,
+      "cents": 300000,
       "kind": "money"
      },
      "candidate_operands": [
@@ -3784,7 +3909,7 @@
        "ref": "s179.prior_form",
        "value": {
         "kind": "bool",
-        "value": false
+        "value": true
        }
       },
       {
@@ -3795,44 +3920,78 @@
        }
       },
       {
-       "ref": "s179.prior_form",
+       "ref": "s179.carryover",
        "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "false",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "s179.h_zero",
-       "value": {
-        "cents": 0,
+        "cents": 300000,
         "kind": "money"
        }
       }
      ],
      "instance": "s179",
-     "kind": "project-refuses",
+     "kind": "candidate-shows-skipped",
      "project": {
-      "kind": "refusal"
+      "kind": "hidden"
      },
      "project_operands": [
       {
        "ref": "s179.carryover_if_prior_form",
        "value": {
-        "cents": 0,
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "id": "classm.s179.2",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "cents": 300000,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s179.carryover",
+       "value": {
+        "cents": 300000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-shows-skipped",
+     "project": {
+      "kind": "hidden"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.carryover_if_prior_form",
+       "value": {
+        "cents": 300000,
         "kind": "money"
        }
       }
      ],
      "project_return": "refused",
      "source": {
-      "id": "classm.g28.2.deepseek",
+      "id": "stage14.s179.zero_limit_carryover",
       "kind": "fixture"
      }
     },
@@ -3894,13 +4053,14 @@
      ],
      "project_return": "refused",
      "source": {
-      "id": "classm.f4952.3",
-      "kind": "fixture"
+      "index": 9,
+      "kind": "generated",
+      "seed": 20261026
      }
     },
     {
      "candidate": {
-      "cents": 300000,
+      "cents": 0,
       "kind": "money"
      },
      "candidate_operands": [
@@ -3908,7 +4068,7 @@
        "ref": "s179.prior_form",
        "value": {
         "kind": "bool",
-        "value": true
+        "value": false
        }
       },
       {
@@ -3919,40 +4079,250 @@
        }
       },
       {
-       "ref": "s179.carryover",
+       "ref": "s179.prior_form",
        "value": {
-        "cents": 300000,
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s179.h_zero",
+       "value": {
+        "cents": 0,
         "kind": "money"
        }
       }
      ],
      "instance": "s179",
-     "kind": "candidate-shows-skipped",
+     "kind": "project-unknown",
      "project": {
-      "kind": "hidden"
+      "kind": "unknown"
      },
      "project_operands": [
       {
        "ref": "s179.carryover_if_prior_form",
        "value": {
-        "cents": 300000,
+        "cents": 0,
         "kind": "money"
        }
       }
      ],
-     "project_return": "completed",
+     "project_return": "refused",
      "source": {
-      "id": "stage14.s179.zero_limit_carryover",
-      "kind": "fixture"
+      "index": 20,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s179.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.carryover_if_prior_form",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 25,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s179.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.carryover_if_prior_form",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 27,
+      "kind": "generated",
+      "seed": 20261026
+     }
+    },
+    {
+     "candidate": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s179.prior_form",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "false",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "s179.h_zero",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-unknown",
+     "project": {
+      "kind": "unknown"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.carryover_if_prior_form",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "index": 34,
+      "kind": "generated",
+      "seed": 20261026
      }
     }
    ]
   },
   {
    "absent": 0,
-   "agree": 1929,
+   "agree": 2638,
+   "branches": {
+    "differing_choose_lines": 2,
+    "untaken": 0,
+    "untaken_examples": []
+   },
    "candidate": "s179.line11",
-   "compared": 2560,
+   "candidate_shown_when": "s179.h_line5_positive",
+   "compared": 3381,
    "completed_witnesses": [
     {
      "candidate": {
@@ -3980,14 +4350,14 @@
      "instance": "s179",
      "kind": "candidate-unknown",
      "project": {
-      "cents": 3293600,
+      "cents": 17358100,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s179.income0",
        "value": {
-        "cents": 3293600,
+        "cents": 17358100,
         "kind": "money"
        }
       },
@@ -4001,58 +4371,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.f1040.1.deepseek",
-      "kind": "fixture"
-     }
-    },
-    {
-     "candidate": {
-      "input": "s179.wc_interest",
-      "kind": "unknown",
-      "reason": "no input supplied for s179.wc_interest"
-     },
-     "candidate_operands": [
-      {
-       "ref": "s179.h_bus_income_pos",
-       "value": {
-        "input": "s179.wc_interest",
-        "kind": "unknown",
-        "reason": "no input supplied for s179.wc_interest"
-       }
-      },
-      {
-       "ref": "s179.line5",
-       "value": {
-        "cents": 250000000,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "s179",
-     "kind": "candidate-unknown",
-     "project": {
-      "cents": 11852900,
-      "kind": "money"
-     },
-     "project_operands": [
-      {
-       "ref": "s179.income0",
-       "value": {
-        "cents": 11852900,
-        "kind": "money"
-       }
-      },
-      {
-       "ref": "s179.line5",
-       "value": {
-        "cents": 250000000,
-        "kind": "money"
-       }
-      }
-     ],
-     "project_return": "completed",
-     "source": {
-      "id": "classm.f1040.2.deepseek",
+      "id": "classm.f8960.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -4103,7 +4422,58 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.f1040.3.deepseek",
+      "id": "classm.f8960.2.deepseek",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "input": "s179.prior_form",
+      "kind": "unknown",
+      "reason": "no input supplied for s179.prior_form"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_bus_income_pos",
+       "value": {
+        "input": "s179.prior_form",
+        "kind": "unknown",
+        "reason": "no input supplied for s179.prior_form"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "candidate-unknown",
+     "project": {
+      "cents": 0,
+      "kind": "money"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.income0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "completed",
+     "source": {
+      "id": "classm.s2.1.deepseek",
       "kind": "fixture"
      }
     },
@@ -4133,14 +4503,14 @@
      "instance": "s179",
      "kind": "candidate-unknown",
      "project": {
-      "cents": 4721700,
+      "cents": 38723500,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s179.income0",
        "value": {
-        "cents": 4721700,
+        "cents": 38723500,
         "kind": "money"
        }
       },
@@ -4154,7 +4524,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.f1040.5.deepseek",
+      "id": "classm.s2.2.deepseek",
       "kind": "fixture"
      }
     },
@@ -4184,14 +4554,14 @@
      "instance": "s179",
      "kind": "candidate-unknown",
      "project": {
-      "cents": 6810198,
+      "cents": 0,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s179.income0",
        "value": {
-        "cents": 6810198,
+        "cents": 0,
         "kind": "money"
        }
       },
@@ -4205,7 +4575,7 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.f1040.6.deepseek",
+      "id": "classm.s2.3.deepseek",
       "kind": "fixture"
      }
     },
@@ -4235,14 +4605,14 @@
      "instance": "s179",
      "kind": "candidate-unknown",
      "project": {
-      "cents": 3293600,
+      "cents": 64550600,
       "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s179.income0",
        "value": {
-        "cents": 3293600,
+        "cents": 64550600,
         "kind": "money"
        }
       },
@@ -4256,40 +4626,44 @@
      ],
      "project_return": "completed",
      "source": {
-      "id": "classm.f1040.1",
+      "id": "classm.s2.4.deepseek",
       "kind": "fixture"
      }
     }
    ],
-   "differ": 631,
+   "differ": 743,
    "handle": "11",
-   "in_scope": 2471,
-   "in_scope_agree": 1848,
+   "in_scope": 3284,
+   "in_scope_agree": 2549,
    "invalid": 0,
    "kinds": {
-    "candidate-unknown": 623,
-    "project-refuses": 8
+    "candidate-unknown": 733,
+    "project-refuses": 8,
+    "project-unknown": 1,
+    "value": 1
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 25
+     "candidate-unknown": 334
     },
     "incomplete": {
-     "candidate-unknown": 354
+     "candidate-unknown": 243
     },
     "refused": {
-     "candidate-unknown": 244,
-     "project-refuses": 8
+     "candidate-unknown": 156,
+     "project-refuses": 8,
+     "project-unknown": 1,
+     "value": 1
     }
    },
-   "open_at_triage": true,
+   "open_at_triage": false,
    "pass": "6c79a9f21ade",
    "project": "s179.line11",
    "shown_when": null,
    "sources": {
-    "fixture": 1986,
+    "fixture": 2826,
     "generated": 500,
-    "partial": 74
+    "partial": 55
    },
    "status": "DISAGREE",
    "triage": "differs",
@@ -4602,8 +4976,63 @@
     },
     {
      "candidate": {
-      "cents": 0,
-      "kind": "money"
+      "input": "s179.prior_form",
+      "kind": "unknown",
+      "reason": "no input supplied for s179.prior_form"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_bus_income_pos",
+       "value": {
+        "input": "s179.prior_form",
+        "kind": "unknown",
+        "reason": "no input supplied for s179.prior_form"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-refuses",
+     "project": {
+      "cite": {
+       "doc": "p946",
+       "locator": "p. 19, Business Income Limit, Two different taxable income limits, Steps 1 to 8"
+      },
+      "form": "Section 179 deduction with a home office deduction limited by gross income (Pub. 946, two different taxable income limits)",
+      "gate": "person[taxpayer].sc[biz_b].ho_both_limits",
+      "kind": "refusal",
+      "remedy": "Figuring two income-based limits in the order of Pub. 946 is outside this tool."
+     },
+     "project_operands": [
+      {
+       "ref": "s179.income0",
+       "value": {
+        "cite": {
+         "doc": "p946",
+         "locator": "p. 19, Business Income Limit, Two different taxable income limits, Steps 1 to 8"
+        },
+        "form": "Section 179 deduction with a home office deduction limited by gross income (Pub. 946, two different taxable income limits)",
+        "gate": "person[taxpayer].sc[biz_b].ho_both_limits",
+        "kind": "refusal",
+        "remedy": "Figuring two income-based limits in the order of Pub. 946 is outside this tool."
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "classm.asset.1",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "hidden"
      },
      "candidate_operands": [
       {
@@ -4818,22 +5247,74 @@
     },
     {
      "candidate": {
-      "cents": 0,
+      "cents": 400000,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "s179.h_bus_income_pos",
        "value": {
-        "cents": 0,
+        "cents": 400000,
         "kind": "money"
        }
       },
       {
        "ref": "s179.line5",
        "value": {
-        "cents": 125000000,
+        "cents": 250000000,
         "kind": "money"
+       }
+      }
+     ],
+     "instance": "s179",
+     "kind": "project-unknown",
+     "project": {
+      "input": "s179.prior_form",
+      "kind": "unknown",
+      "reason": "no input supplied for s179.prior_form"
+     },
+     "project_operands": [
+      {
+       "ref": "s179.income0",
+       "value": {
+        "input": "s179.prior_form",
+        "kind": "unknown",
+        "reason": "no input supplied for s179.prior_form"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
+       }
+      }
+     ],
+     "project_return": "refused",
+     "source": {
+      "id": "s3.line7_refuse_f8978",
+      "kind": "fixture"
+     }
+    },
+    {
+     "candidate": {
+      "kind": "unknown"
+     },
+     "candidate_operands": [
+      {
+       "ref": "s179.h_bus_income_pos",
+       "value": {
+        "input": "person[taxpayer].sc[biz_a].at_risk_prior",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_a].at_risk_prior"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "input": "person[taxpayer].sc[biz_b].asset[item_1].industry_use",
+        "kind": "unknown",
+        "reason": "no input supplied for person[taxpayer].sc[biz_b].asset[item_1].industry_use"
        }
       }
      ],
@@ -4866,21 +5347,21 @@
      ],
      "project_return": "refused",
      "source": {
-      "index": 155,
+      "index": 194,
       "kind": "generated",
       "seed": 20261026
      }
     },
     {
      "candidate": {
-      "cents": 19118299,
+      "cents": 21365595,
       "kind": "money"
      },
      "candidate_operands": [
       {
        "ref": "s179.h_bus_income_pos",
        "value": {
-        "cents": 19118299,
+        "cents": 21365595,
         "kind": "money"
        }
       },
@@ -4893,35 +5374,30 @@
       }
      ],
      "instance": "s179",
-     "kind": "project-refuses",
+     "kind": "value",
      "project": {
-      "cite": {
-       "doc": "i1040sb",
-       "locator": "pp. 1\u20133, interest, dividends and foreign accounts/trusts"
-      },
-      "form": "Form 8938",
-      "gate": "sb.form8938_if_foreign",
-      "kind": "refusal",
-      "remedy": "Prepare the required foreign financial asset disclosure; this tool does not prepare Form 8938."
+      "cents": 21169232,
+      "kind": "money"
      },
      "project_operands": [
       {
        "ref": "s179.income0",
        "value": {
-        "cite": {
-         "doc": "i1040sb",
-         "locator": "pp. 1\u20133, interest, dividends and foreign accounts/trusts"
-        },
-        "form": "Form 8938",
-        "gate": "sb.form8938_if_foreign",
-        "kind": "refusal",
-        "remedy": "Prepare the required foreign financial asset disclosure; this tool does not prepare Form 8938."
+        "cents": 21169232,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "s179.line5",
+       "value": {
+        "cents": 250000000,
+        "kind": "money"
        }
       }
      ],
      "project_return": "refused",
      "source": {
-      "index": 285,
+      "index": 315,
       "kind": "generated",
       "seed": 20261026
      }
@@ -4929,19 +5405,19 @@
    ]
   }
  ],
- "log_sha256_at_triage": "eb62316cce1e2fee9bfe8ef968b588013f99a5b67360c1333127b8263f75823e",
+ "log_sha256_at_triage": "8e408992344a4fc939ed5cec8d2271c2fd1130bd91fecef7d4df7f81a3016532",
  "passes": {
   "6c79a9f21ade": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 1986,
+    "fixtures": 2826,
     "generated": 500,
     "partial_bases": 40,
-    "partial_records": 74,
+    "partial_records": 55,
     "return_states": {
-     "completed": 996,
-     "incomplete": 434,
-     "refused": 1130
+     "completed": 1637,
+     "incomplete": 412,
+     "refused": 1332
     },
     "seed": 20261026
    },
@@ -4958,11 +5434,35 @@
     "13"
    ],
    "state": "evaluated"
+  },
+  "812fabf1ea7c": {
+   "bank": {
+    "evaluation_failures": 0,
+    "fixtures": 2826,
+    "generated": 500,
+    "partial_bases": 40,
+    "partial_records": 66,
+    "return_states": {
+     "completed": 1640,
+     "incomplete": 415,
+     "refused": 1337
+    },
+    "seed": 20261026
+   },
+   "errors": [],
+   "failures": [],
+   "invalid_lines": [],
+   "receipt": ".transcription/s179.lines-4a44dc153642",
+   "response_sha256": "89936659301b108fa4fdc1a17757904a186284ba22d23fbbf7bd240ad763adf3",
+   "review_scope": [
+    "10"
+   ],
+   "state": "evaluated"
   }
  },
  "policy": "executable-triage-v2",
  "response_sha256": "e49c47837410b8ab4b55e85654ec65143f723cb88a13f34901c0e33ed31478ea",
  "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
  "state": "evaluated",
- "subject_sha256": "e5a754f90405a2a0ad6f16bfb000c226fb2dfe83c33fd648ac8575686edac63b"
+ "subject_sha256": "f886f840b14d0bfdc219b37eec773a766bfed1503c8db1d638b05d04892beab4"
 }

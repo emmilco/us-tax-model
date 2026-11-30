@@ -147,6 +147,21 @@ class NewYorkMode(unittest.TestCase):
         self.assertIn("ny_it201i", got["docs"])
         self.assertTrue(got["federal_named"])
 
+    def test_render_and_classm_prompts_carry_each_linked_reading_and_its_page(self):
+        """A rounded line links amb.ny.2025.whole_dollars: the render and class M prompts state its chosen reading,
+        and the excerpt gives the page it cites (ny_it201i p. 2), which the rate schedule's own citations do not."""
+        got = run_ny("import json, render_compare as R, classm as M\n"
+                     "doc = R.load_form('ny_rs')\n"
+                     "excerpt, used = R.excerpt_for(R.source_context(doc), R.manifest())\n"
+                     "prompt = R.build_prompt(doc, excerpt)\n"
+                     "own, _ = R.excerpt_for(doc, R.manifest())\n"
+                     "print(json.dumps({'reading': 'amb.ny.2025.whole_dollars' in prompt and 'Chosen reading: Round each' in prompt,"
+                     " 'page': 'Increase amounts that are 50 cents or more' in excerpt,"
+                     " 'own_page': 'Increase amounts that are 50 cents or more' in own,"
+                     " 'classm': 'amb.ny.2025.whole_dollars' in M.readings(doc),"
+                     " 'none': M.readings({'lines': [{'id': 'x'}]}) == ''}))")
+        self.assertEqual(got, {"reading": True, "page": True, "own_page": False, "classm": True, "none": True})
+
     def test_completeness_and_screens_cover_new_york_documents_only(self):
         got = run_ny("import json, completeness_review as C, screen_review as S\n"
                      "forms = C.load_forms(); every = C.context_forms()\n"

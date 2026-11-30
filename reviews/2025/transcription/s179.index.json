@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "15",
   "agree / disagree / missing": "11 / 4 / 0",
-  "line-scoped reviews": "1 (latest 2026-11-14); see Line-scoped reviews"
+  "line-scoped reviews": "2 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -79,10 +79,10 @@
   },
   {
    "key": "10",
-   "record": "406f68bdff146d72a8ba43962c2a6a0d0be15ff6ef35e99b6d56d4961564b64a",
+   "record": "af1abc03436038d5de822607dd5be6ffd28580c57e975c3a87f5d6a33d252d36",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i4562 p. 5, Line 10: \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer whose business existed before 2025 (scope.business_before), the reply reads it directly. executable triage (reviews/raw/transcription/triage/2025/s179.json, executable-triage-v2): 2,069 of 2,560 agree; 459 candidate-unknown (14 completed), 1 candidate-shows-skipped (the line's display, s179.show10), 2 project-unknown, 29 project-refuses; no value difference. Project stands.",
-   "subject_key": "3e160ff8b6d958caa040825b41b4964bf4a61d276dc16b77d397e815aecaa174"
+   "ruling": "Ruling: representation; as the earlier ruling of this line: i4562 p. 5, Line 10, \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer who owned a business, farm, rental, partnership or S corporation share, or a share in a trust or estate, before 2025 (scope.business_before, now naming trusts and estates, which only widens who is asked); the reply reads it directly. No value differs on a return where the question is asked. Project stands.",
+   "subject_key": "cedb539c95869a095d69c3842a65ffc8b37c5dd8abd828c9dc96891668e3521a"
   },
   {
    "key": "11",
@@ -124,7 +124,7 @@
  "__rest__": "ae6356cbe430ddb4762dd5706a6fb640c2faf0f6d308bb93cf20787947dd2675",
  "foreign": {
   "5": "9dd1ec1bd082157ef6a4a29c8730c41da35d3de158f69a8a51d1ee491c6115b0",
-  "10": "bfac1180735ce21e499f4d9785bb3e5f2a0016e146549cddafd0b3a54c3384af",
+  "10": "89a3c3121c99ab85dec7edd29fea0c759fab47bfe8fb7564bb32a11289d80524",
   "11": "fe5c888c6461325e76552b02767fafc465dc9deceadb836e3cae89a6a5e3b2fb",
   "12": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "13": "99af34d66890a568cb5635122faf427212bbb7033f94ee0c4152f6fe8fea6cbf"

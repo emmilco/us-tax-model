@@ -4,9 +4,9 @@
  "family": "claude",
  "base": "ce620459cc556d041469f29727d04cdc79561880edb04933ff505533e5509a56",
  "head_rows": {
-  "lines judged": "109",
-  "match / mismatch / unclear / missing": "106 / 2 / 1 / 0",
-  "line-scoped reviews": "14 (latest 2026-11-24); see Line-scoped reviews"
+  "lines judged": "115",
+  "match / mismatch / unclear / missing": "111 / 3 / 1 / 0",
+  "line-scoped reviews": "15 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -414,9 +414,9 @@
   },
   {
    "key": "hoh_fails",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
    "status": "MATCH",
-   "subject_key": "e3b704fd791ccc34f5d2e4d897cb4dd273f7e6be285c18debfe35e6dcd079354"
+   "subject_key": "a16ee164a08fad5f549bd7539780c1afb9b4aea544f35fb65cddc5c5b768c71f"
   },
   {
    "key": "dependents_listed",
@@ -455,10 +455,40 @@
    "subject_key": "51d5200f94782d1b7c8cc14dd6e8303a0be7f3ace0767ab62f3ec8a9dab59c90"
   },
   {
-   "key": "hoh_missed",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
+   "key": "hoh_missed_single_tests",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
    "status": "MATCH",
-   "subject_key": "de05841889cb2d0afc557b2fc7c24a096168084fa2c5ef77d5408f1a3f7ffd35"
+   "subject_key": "0b0715a8ae3bf1b74053197ee6ca7a0e294b5c68d4d8ba8d4e5f4786f31e3e21"
+  },
+  {
+   "key": "hoh_missed_either",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "95117490e351288334d2cdf4442312ea1f66967cd81e2e2e10fcb7aa40fbeb0f"
+  },
+  {
+   "key": "parent_home_paid_persons",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "2021538ef17543a0ad07e12bdcf007dc136f26c91f66db4a930178e546145711"
+  },
+  {
+   "key": "parent_home_paid_any",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "327120fd650dcc9f6fb60f90bdb159fc4cccd63844ad13d46e44ad1279af53b1"
+  },
+  {
+   "key": "hoh_missed_test1_or_2",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "cd0632a1d39b73db1564c467cdffad7a09e874cd385f016234ead003a91e33d2"
+  },
+  {
+   "key": "hoh_missed",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "2ac1929e9e8bfea62ac66ecf58777dbe67ecf12b6a8b332c41f6b4f3cb67af3c"
   },
   {
    "key": "hoh_missed_mfs",
@@ -576,9 +606,15 @@
   },
   {
    "key": "cp_not_joint",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
    "status": "MATCH",
-   "subject_key": "46c81d6090474ccd9c202d1173bc4209aff943140354322ba0b04c756d464d67"
+   "subject_key": "49c3bf40e1eab286d12b8c6d2df8b8c4a27aa6a04d712b3e3ea2e6790a530dc4"
+  },
+  {
+   "key": "cp_not_joint_state",
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MATCH",
+   "subject_key": "eb3eb440273d463c4236d3676cb5b2dc7e32c6bd2dad7696df7a5cf3c5c43013"
   },
   {
    "key": "cp_unmarried",
@@ -588,9 +624,10 @@
   },
   {
    "key": "cp_marriage_ended",
-   "record": "61cefd18ab0b33d00994e52468c592b34d4b7c78acc8a0c64e83356ecf09901a",
-   "status": "MATCH",
-   "subject_key": "f2a46391f8d178fd62ef28660090082906a012984abc922071b0e5fb3bb2c21c"
+   "record": "7aacbe163197bea242cf0fb7d9545cba0d33486b70b9cc739ba6763afc7aeedc",
+   "status": "MISMATCH",
+   "ruling": "Ruling: representation; i1040gi p. 23, Community Property States, \"If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555.\" The line covers only a marriage that ended in 2025 (not married at the end of 2025, married for part of it while living there); a filer married all year and not filing jointly is refused by household.mfs_community_property (married filing separately) and household.hoh_community_property (head of household), which name the same Form 8958 remedy, so no married-all-year return goes through. Re-reviewed because household.cp_not_joint now reads household.marriage_possible first (T-308, lane lows-gr): a never-married filer is not asked the state. Project stands.",
+   "subject_key": "705807b360827b74f3df17d55af3154b2bc6c3cef0871a9d6537aea22a0d0de4"
   },
   {
    "key": "rdp_community_property",
@@ -735,14 +772,19 @@
   "any_test2_person": "baf0ec71040dd3145be45d60fed584bbf6631a035c14509b744e80468a26856a",
   "test2_met": "c881d6a2152f1c03d4cf7b315dbd05daf300764f4264101b12ba0a048c647ad7",
   "hoh_eligible": "1678f317691e5527b811107afe12341c7a48f00c8cc843ebb5a3afce117fb8ad",
-  "hoh_fails": "63ee792fd7c86b734bec195d14fe168a68ea5b7d6a3b6800bca0232a97282686",
+  "hoh_fails": "6f20e63ce9d414204a1f2b7f864334de62142db933149e35048608e2eb9d5dcb",
   "dependents_listed": "483582a5449233a18797fe6cc3b8b6a54518162c05e3ebd2405f2e4846b9da9c",
   "dependents_any": "d735ea2863499e4e9966cf253403d3679101b2ded6546801a9d25ddf6f72b644",
   "hoh_missed_cost": "b86ae46e0b8f682209f0ca909ce7b3be52a19e781b8aa9bc292a11858998ea5f",
   "test2_lived_persons": "8a57c6b640256a5e15ec61d920e24ebbf38fc2a714b02f4573754c1541522f0c",
   "hoh_missed_person": "c8f5ac66fecf3a3dd410e1afbf114ffc9dbe082fbb0cfd07412ab615e745b10e",
   "hoh_missed_test2": "1b265cdc8df523933a0ecfe686018ba3ccff27ad94ff2bdf1934970f844d1fdd",
-  "hoh_missed": "8124d5434444b8343231c9b651cd155eb1cade17356454ff26e562cee6dc6d45",
+  "hoh_missed_single_tests": "533630d0a5722550b70cf0b3b5a8e9d178e0c7527faaee0e07629e1ae344442f",
+  "hoh_missed_either": "9ef717b6134bb2cb851df7abdb75935bdfdbea379ad8def0dee706797df33f9c",
+  "parent_home_paid_persons": "41049ff466245e7e9d5c65a01f763b1dd4f421209c0147138fa62c5892d1c699",
+  "parent_home_paid_any": "d8ba72d52a7f09bc3b42f31c1ca9b276241ba3aaf8be58628c05a3b331773a4c",
+  "hoh_missed_test1_or_2": "7b3554792a48dc46d0409e64bea022887b9494eb652bae7a8798bccf71054fa8",
+  "hoh_missed": "eacc51f0b09394ec57fd1e96545f87cec0703faf883de8ee50384927dea53679",
   "hoh_missed_mfs": "8f4916bc072d8b5f76a1815caa9aa5a2a592727683c6f57a92d35ef8368bd8d0",
   "hoh_missed_mfs_listed": "cc140c99375ceae8b5de84e692e3df0d3d19babee859029584d15337765f8aba",
   "hoh_missed_mfs_apart": "edba01c13c5c2fbf1548752ce4ad98e14fdc985462fc2f6f1b2a60916ee16a97",
@@ -762,9 +804,10 @@
   "widowed_this_year": "8c86797f2a6f9f8e594d7aade038851c681c4ad4fa1c06fec35edc37275e4b8a",
   "cp_married": "5b68dd671033e9c1f6f6369a5e21e1e74fd231dc40e0c614a2ef40b8c569e632",
   "cp_married_if_ever_married": "61d56e5356e90273470a8f44058368d660e605562a8669dcbced0ad200eaa627",
-  "cp_not_joint": "2a98f6cc3b462bcee1610458e6900d3350d455e5920ba40802b0429638e49ef9",
+  "cp_not_joint": "32a9997021362e12c5142b97f71bb5112b2d627480fe3b9ab0fc063c88f3a0ae",
+  "cp_not_joint_state": "5c70cbdd931b99d8e170f7015a23c6c0882eae674c238b10987c35dbd71d8dee",
   "cp_unmarried": "70cfeaede4e640d5a0a89ce8135bb0f5ba6a070e222452e5b8ff7d27261c2f3d",
-  "cp_marriage_ended": "f65053ad5fbfa73e3e6579cdc94c450b144f7e9d573b4259930e61e3b6bb8134",
+  "cp_marriage_ended": "97ed43d95319a66aa18482d6bc3d9ab775dfb144e9bd1938736e1acdd9299b64",
   "rdp_community_property": "4a5c6816d1de744d6aaeb908df2a412533f448c1a3328202820fb8d2c8046df6",
   "joint_unmarried": "7e0e9a9aac8ae0009a12de045bf03fc5ec635a498699a2d232a74640e0fd7332",
   "no_spouse_died": "232ae34ef8fb558cf2925d72e7cf8ffdbc6f7cc3c3f6ecded559a9b85f91c131",

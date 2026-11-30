@@ -43,11 +43,11 @@
    "printed": "10",
    "project_expr_sha256": "ebabb2c87d2b3454bf144af5a4fb08970864b4cc88618cc83b49053849560d29",
    "second_expr_sha256": "a61993ecfd8bfaf7516c9a2a6989714054e28ed05fdd196fbe955fc149513e27",
-   "ruling": "Ruling: representation; i4562 p. 5, Line 10: \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer whose business existed before 2025 (scope.business_before), the reply reads it directly. executable triage (reviews/raw/transcription/triage/2025/s179.json, executable-triage-v2): 2,069 of 2,560 agree; 459 candidate-unknown (14 completed), 1 candidate-shows-skipped (the line's display, s179.show10), 2 project-unknown, 29 project-refuses; no value difference. Project stands.",
-   "context": "32be22470b5ed3e5b3b2b46ae48911152847abe7275667d53121304104e0dfc7",
-   "date": "2026-11-14",
-   "run": "3ae36cfd3222cbc261e816357d752acd7fdb11b7165a80c7e882b22742885fae",
-   "subject_key": "133c22a8cbf3404db994085820499c9a7a4fa0ff4003d0fc41c0e5475cb7bf66",
+   "ruling": "Ruling: representation; as the earlier ruling of this line: i4562 p. 5, Line 10, \"If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562\". Both give the 2024 carryover when a prior form is reported and zero otherwise; the project asks s179.prior_form only of a filer who owned a business, farm, rental, partnership or S corporation share, or a share in a trust or estate, before 2025 (scope.business_before, now naming trusts and estates, which only widens who is asked); the reply reads it directly. No value differs on a return where the question is asked. Project stands.",
+   "context": "d93b835f9bb83acba531677811a1306d7cd42d1b7895b6767f01b19cfbd52479",
+   "date": "2026-11-30",
+   "run": "89936659301b108fa4fdc1a17757904a186284ba22d23fbbf7bd240ad763adf3",
+   "subject_key": "1e5c6bb6c9017e263081f9f103c04c759954ec1b167e2cb13be8da4a449a4124",
    "triage": {
     "verdict": "differs",
     "kinds": [
@@ -62,16 +62,21 @@
      "fixture:stage14.asset.refuse_reuse_recycling@s179",
      "fixture:stage14.asset.refuse_pre_2017@s179",
      "fixture:stage14.mut.asset_2025_listed_unanswered@s179",
-     "fixture:stage12.car.mixed_sc_interest_prorated@s179",
+     "fixture:mf.asset.industry_business_item_listed@s179",
+     "fixture:mf.asset.recycling_item_listed@s179",
      "fixture:classm.f2441.1.deepseek@s179",
      "fixture:classm.f2441.2.deepseek@s179",
      "fixture:classm.f2441.3.deepseek@s179",
      "fixture:classm.f2441.4.deepseek@s179",
      "fixture:classm.f2441.5.deepseek@s179",
      "fixture:classm.f2441.6.deepseek@s179",
-     "fixture:classm.g28.2.deepseek@s179",
-     "fixture:classm.f4952.3@s179",
-     "fixture:stage14.s179.zero_limit_carryover@s179"
+     "fixture:classm.s179.2@s179",
+     "fixture:stage14.s179.zero_limit_carryover@s179",
+     "generated:20261026.9@s179",
+     "generated:20261026.20@s179",
+     "generated:20261026.25@s179",
+     "generated:20261026.27@s179",
+     "generated:20261026.34@s179"
     ],
     "policy": "executable-triage-v2"
    }

@@ -4,8 +4,8 @@
  "family": "claude",
  "base": "6f51763b029a4d741e330504ce6edaca9af0403f5a92821cd3ed4cdaa0bed337",
  "head_rows": {
-  "match / mismatch / unclear / missing": "160 / 8 / 0 / 0",
-  "line-scoped reviews": "15 (latest 2026-11-25); see Line-scoped reviews"
+  "match / mismatch / unclear / missing": "159 / 8 / 1 / 0",
+  "line-scoped reviews": "16 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -912,15 +912,15 @@
   },
   {
    "key": "72",
-   "record": "c5a12147f7229905507352fa2c77dffa864fad3765d3dfad7910d7aac691de24",
+   "record": "b1246d5d0dc2b92be5addfa5572235bd948cdc429ef965b31a1e50286b965a73",
    "status": "MATCH",
-   "subject_key": "b6a1d2e1e88e6aef7b16414dce34409a57a48c21bd62d0786acde6c657b6e9a9"
+   "subject_key": "51a2c0943d38af488bccc935573134f6effabd79d8b915a111dc00cb2e745f21"
   },
   {
    "key": "73",
-   "record": "c5a12147f7229905507352fa2c77dffa864fad3765d3dfad7910d7aac691de24",
+   "record": "b1246d5d0dc2b92be5addfa5572235bd948cdc429ef965b31a1e50286b965a73",
    "status": "MATCH",
-   "subject_key": "a91fc4c0bdaf18daa1626e58eb31682eacd1b8d1fd7ef3aa8b21324f742255bc"
+   "subject_key": "045f5271d10a8abd45af9060345c57d99661da87c881407803343ec4093bb243"
   },
   {
    "key": "74",
@@ -936,9 +936,9 @@
   },
   {
    "key": "76",
-   "record": "e111646ae185fe84874eb5e3d4cc65b441333a6b8498e6018a3fa9dd6d362bdd",
+   "record": "b1246d5d0dc2b92be5addfa5572235bd948cdc429ef965b31a1e50286b965a73",
    "status": "MATCH",
-   "subject_key": "02edecc46105b09042e4d2745ac57617197dafa3277ec57819f0029d4b1f614b"
+   "subject_key": "6cd62724bcfb5aef5aa99bc633bc450959c35d00cf21dab92973e17a61f6cc0c"
   },
   {
    "key": "(80)",
@@ -948,9 +948,10 @@
   },
   {
    "key": "(81) (ny_it201.prepayments)",
-   "record": "e111646ae185fe84874eb5e3d4cc65b441333a6b8498e6018a3fa9dd6d362bdd",
-   "status": "MATCH",
-   "subject_key": "cfd93ec1b3a39cba5ad4d44ce6d0f7c94cdffb3b7a0048fb24396217eb475787"
+   "record": "b1246d5d0dc2b92be5addfa5572235bd948cdc429ef965b31a1e50286b965a73",
+   "status": "UNCLEAR",
+   "ruling": "Ruling: scope; no defect. Line 75 holds an amount paid with Form IT-370 (ny_it201i p. 22, Line 75), which is neither withholding nor an estimated payment (p. 23, Line 81, \"withholding and estimated tax payments\"), so prepayments can overstate them by that amount. The overstatement cannot clear the penalty refusal wrongly: line 75 more than zero asks ny_it201.ask.est_late (ny_it201.est_penalty_late, through estimated_payments_positive), whose Yes refuses line 81, and a filer whose withholding and estimated payments without the extension payment fall short of the safe harbor and of the year's required payment answers it Yes truthfully, since some quarter's installment was then smaller than a quarter of what was due. Unchanged by this lane (the line is reviewed as a reader of line 72).",
+   "subject_key": "848436d4e81187b03eaa3cf16d45c48f995b02334b5b5e0f0348a6e0d90e0032"
   },
   {
    "key": "(81) (ny_it201.safe_harbor_100)",
@@ -1175,13 +1176,13 @@
   "70": "c1b77882bfa478597244335ac2467c270683611a99bd0edc816291b96e9130cb",
   "70a": "4a41a57446c3c192b3e44a902a5cf74e44f6250191de741ef8c16ef21e76cee1",
   "71": "2ad8ca4d4503d4801c04677fcd31020bd46fafb81af8441cb7093d5c6f99d010",
-  "72": "6d1521c53b3dc0d5d649a1965f85734ee3e2cd08903ac756350e2e4be1b8dcf6",
-  "73": "c395799fef8beb325238b16f14ea9e5e054083477cb81b31f980140b08522f96",
+  "72": "50179d047bf560f373769889abbc1a40359113eec068ef68edcbe382bca4ff5c",
+  "73": "f4c12e3fe74d70ec087f225c26fc26a22a5933d579d1c092542517f7ef498183",
   "74": "f45d3e3ae95f61d7e71e605f811ebe4c2dfd15ae8508dde2fcd878c224e877f0",
   "75": "f759af11bfcdec969bdbce4de53465efab4abca3261eb5afe412b18dcda43c04",
-  "76": "85fa2d08b86da68580c5d734d22bbf515d740c0d74886e6b0cd4c35e35528e0f",
+  "76": "49fefa81b75d748917a93bd010552e0ca720d48ba5f58b0cd61529e36d06164a",
   "(80)": "2b3063a9debbcc2519fe45d4fe608ae2ca2be17ed73c0512f63e2d3129115380",
-  "(81) (ny_it201.prepayments)": "9251592c0ed728d89ff7ac4b62f36976bfad2b6edc740b264fbfa2cb63564db5",
+  "(81) (ny_it201.prepayments)": "92c15a550383d6f8ea624b4534b826506a37b36329fa250ab28f18b69eb4e59d",
   "(81) (ny_it201.safe_harbor_100)": "33eda1826d658820d7bea350605b388b6bc15430a22c85dbd3fc15f111c4de80",
   "(81) (ny_it201.safe_harbor_110)": "2815b5686993e1e08fca800524f5b03ad2a542d794548a56493dd06da4fe1ec3",
   "(81) (ny_it201.safe_harbor)": "e8d092202a2f419d209bc471182b66a14517c0301529042d56cc23f22adf0113",

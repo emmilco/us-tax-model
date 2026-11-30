@@ -5,8 +5,8 @@
  "base": "27f1826cde7b2d5f7beae2708827f8a3b0a1ce9cc080ebd1203e32054f97bc9d",
  "head_rows": {
   "lines judged": "89",
-  "match / mismatch / unclear / missing": "82 / 4 / 3 / 0",
-  "line-scoped reviews": "7 (latest 2026-11-24); see Line-scoped reviews"
+  "match / mismatch / unclear / missing": "83 / 3 / 3 / 0",
+  "line-scoped reviews": "8 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -466,9 +466,9 @@
   },
   {
    "key": "business_before",
-   "record": "27f1826cde7b2d5f7beae2708827f8a3b0a1ce9cc080ebd1203e32054f97bc9d",
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
    "status": "MATCH",
-   "subject_key": "482fdc09bc915f012c3f39561fd04af7580a49d9c849e1b5a498bc3e4fe7d2ea"
+   "subject_key": "71a7fed7f03886b4f1e477268f70a45e0cf8c3c3e6ce85a6fd8dfe605431c6cc"
   },
   {
    "key": "nol",
@@ -484,22 +484,22 @@
   },
   {
    "key": "passive_if_business_before",
-   "record": "78cf2f0a009576ca708fd7e47ec1cf8ed34ada52267e49fbe93cf0a1e8165680",
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
    "status": "MISMATCH",
-   "ruling": "Ruling: scope; the reviewer is right that f8582's passive activities carry no prior-year ownership condition, but each activity begun in 2025 is screened where it is entered: a Schedule C business in which the filer did not materially participate is refused by sc.screened (sc.passive false; i1040sc p. 4, Line G, the seven tests), a farm or a K-1 by scope.schedule1 (scope.farm, scope.k1), and a rental of real property is now computed with its passive loss limit (Schedule E with Form 8582, this merge: f8582, rental.active). The gated question catches what those do not: a passive activity owned before 2025 with prior-year unallowed losses or a 2025 disposition, the case its wording (no longer 'or rental') names. As in the landing render ruling, now with rentals computed rather than refused. Project stands.",
-   "subject_key": "0611bf893fb186aa85edccef80cb4c74ba4d515ed4af91335e29cc981a6a9580"
+   "ruling": "Ruling: scope; as the earlier rulings of this line: f8582's passive activities carry no prior-year ownership condition, but each activity begun in 2025 is screened where it is entered: a Schedule C business without material participation by sc.screened (sc.passive), a farm or a K-1 by scope.schedule1 (scope.farm, scope.k1), and a rental of real property is computed with its passive loss limit on Schedule E with Form 8582 (rental.active). The gated question catches what those do not: a passive activity owned before 2025 with prior-year unallowed losses or a 2025 disposition. Rerun because scope.business_before now also names a share in a trust or estate (BUG-1462), which only widens who is asked. Project stands.",
+   "subject_key": "684ad5ea75bbb8ef6922e29da34c0e9821125f772b361b13ce6a27ded4151d74"
   },
   {
    "key": "f8978",
-   "record": "27f1826cde7b2d5f7beae2708827f8a3b0a1ce9cc080ebd1203e32054f97bc9d",
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
    "status": "MATCH",
-   "subject_key": "37a8a3568033c424021f644ae49c8e3790492058904c607f2a83953594943d26"
+   "subject_key": "3de72838d98cba4e20b1a67da3537e98fcf8dd7c99dad90f41c780a13d8ed2a7"
   },
   {
    "key": "f8978_if_business_before",
-   "record": "27f1826cde7b2d5f7beae2708827f8a3b0a1ce9cc080ebd1203e32054f97bc9d",
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
    "status": "MATCH",
-   "subject_key": "b03147cce72f93b90ec70a559642a6d8da92b1b8ba65e041f92fd170886528b5"
+   "subject_key": "eb4d5c727b493179a29da958d096b7cb8d3d2eef176e2dd121345df0177215cf"
   },
   {
    "key": "schedule1",
@@ -509,16 +509,15 @@
   },
   {
    "key": "other_income",
-   "record": "41597ebd23d66dabfd69db6493d1d9a97fe2bc9ba875f1be83ee18d596c33ef3",
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
    "status": "MATCH",
-   "subject_key": "9e9169bb009a65d5579e82bb524a4a713bc3d5a5fda1951729045e342c0149fb"
+   "subject_key": "fca8c9bca74f8fc2602fd28c122f88394495adbd48c6ce0f3434f033f04e916a"
   },
   {
    "key": "other_line16",
-   "record": "f04aa9893b7975e8939b690d83a7a3d972b9237f3128498e787b1a277c1a2db8",
-   "status": "MISMATCH",
-   "ruling": "Ruling: scope; i1040gi p. 34, Line 16, \"Tax from Form 4972 (relating to lump-sum distributions)\". Form 4972 is refused where the distribution is entered (retirement.lump_sum_if_born_before_averaging_date in retirement.special) and named in the Form 1040 line 16 refusal (f1040.line16, \"Forms 8814, 4972, 8615, 8621 or 8978\"); a section 965(i) triggering event belongs to an S corporation shareholder, refused by scope.k1. Project stands.",
-   "subject_key": "64da5a6cf03589409148a3f1ad98f55ac28f6384def263496a6085ac849d41d2"
+   "record": "9fd12bb0650a5512093f75a4abb75b8f78aceb70481112c1898ead2a6ef0d683",
+   "status": "MATCH",
+   "subject_key": "7050b8d95533a6821e26c7c2bd7bc1cf480608f2c0eaa72caaf1de53957fe143"
   },
   {
    "key": "ready_schedule1",
@@ -627,15 +626,15 @@
   "reforestation": "f3da712e7fd96f3fea00ed1cac1db462059728e0ba6240c7ec0c79761e9c4a56",
   "attorney_fees": "b7dba8bdf3adc37d0827f96f1b7abd1e289c61b93d8fbe13a984f5a4eaa4ff33",
   "trade_act_repaid": "5be521cefbe9edd8f7cd59f7723b2166508654d8cb3d870da601a157a9d757db",
-  "business_before": "ac2fdd5a26be10733a36ff8af96f2f65f5fa201be8bfcad2d13f01c1fb0810db",
+  "business_before": "1d4e1d9e9ff4a8c7d0d2b3e5b74ea628d1de234931dc6b1b408d6070e4141f1d",
   "nol": "e71d688cc39966ca10e88912c194c28f39dfa2f084212edb8d25efa7f9416ec8",
   "passive": "17ba9a9c5b48834402457225f2a3a0226b4ba76237d0409ef0d08a6380e6a852",
-  "passive_if_business_before": "c90f75d34fe0b9a9ae3948e3a664b4481d693a1851c4a69ce97a536ecd84341a",
-  "f8978": "55fd93d088666a05e39701777efa2970e6dbb8e5dac38b8917868126b2cfb821",
-  "f8978_if_business_before": "33c9bbb2fe3e9e3afafd84dde0a459eaabf32c867c9cf4c40dd09d41858d362f",
+  "passive_if_business_before": "35d253c6c4fbcfb61e510d53eb0eaee586c9d3fab6890569d6d5213889e417c5",
+  "f8978": "5209a2ff20705bcfec7169d57591ffe3027ccd0a7be253b804301718249620be",
+  "f8978_if_business_before": "f6c493fe7ae25f723424f4a4e9b5ad40cf2d754e2660650a5986067599bb50dc",
   "schedule1": "8d7f47b664f6690bf762b53ce69580bee9c8ce93361dbf8a34eb20a7b2abd0f6",
-  "other_income": "9010067146f3cbffd528b5d3221a289c756606d61fc7fd4fbc5d364d3af7d7af",
-  "other_line16": "da0f0c402076ae5339d54eaf7a215f4a719109dc472a42d01456955f95951c20",
+  "other_income": "b0725cefca2bc0773245df90f773eeca4d983d3fd75d94fdc3acca7ee0b79c69",
+  "other_line16": "53dd1fa071a543458f635e6dafc662e954f8f9370dfe7b41f2c333d4ec12d6af",
   "ready_schedule1": "cb54a8a2bc46cf33c7bf018087b9c9cb389c38c55ba9d639d5cfb5e2c7aac3ec",
   "ready_other_income": "6451909a5a6d22f37ef31d5f5721cf6531fd3a237aa8e72b8e6a2d43d7b31888",
   "ready_other_line16": "6723121cfef5906c08d9d43756bc044d432c8f065f65c8efcca571c01ff362d2",

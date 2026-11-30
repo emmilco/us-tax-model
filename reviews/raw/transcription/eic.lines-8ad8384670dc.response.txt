@@ -1,0 +1,35 @@
+```yaml
+lines:
+  - id: eic.clergy
+    printed: "(helper)"
+    label: "Are you filing Schedule SE because you were a member of the clergy or you had church employee income of $108.28 or more?"
+    type: Bool
+    expr:
+      op: test
+      all:
+        - {op: test, eq: [scope.religious_work, {const: true}]}
+        - op: test
+          any:
+            - {op: test, eq: [scope.clergy, {const: true}]}
+            - {op: test, eq: [scope.church_exempt_wages, {const: true}]}
+    note: >-
+      Step 5, question 1 asks whether you file Schedule SE as a member of the clergy (minister,
+      member of a religious order without a vow of poverty, or Christian Science practitioner),
+      or because you had church employee income of $108.28 or more. The closed interface has no
+      input for the $108.28 threshold, for whether Schedule SE is actually filed, or for whether
+      Schedule SE line 2 includes amounts also on Form 1040 line 1z. This line is read from the
+      scope answers: paid by a church or religious body, and either working as clergy or paid
+      church wages without social security or Medicare tax withheld. It therefore errs toward
+      true, which leads the Step 5 line 1 computation to refuse rather than miscompute.
+  - id: eic.step5_line1
+    printed: "(Step 5, 1)"
+    label: "Enter the amount from Form 1040 or 1040-SR, line 1z"
+    type: NonNegDollars
+    expr: {op: copy, from: f1040.line1z}
+    refuses: [eic.clergy]
+    note: >-
+      For clergy and church employees, the IRS text replaces line 1z with line 1z (or line 1a)
+      less the part also reported on Schedule SE, Part I, line 2 (or line 5a). No interface
+      supplies that overlap. This line computes only the ordinary case, a copy of line 1z, and
+      refuses when eic.clergy is true.
+```

@@ -253,8 +253,8 @@ form:
   - id: s179.prior_form_if_before
     printed: (gate)
     label: Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a
-      business, a farm, a rental property or a share of a partnership or an S corporation in a year before 2025 (false
-      otherwise)
+      business, a farm, a rental property or a share of a partnership or an S corporation, or had a share in a trust or an
+      estate, in a year before 2025 (false otherwise)
     type: Bool
     expr:
       op: choose

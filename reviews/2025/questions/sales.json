@@ -209,32 +209,67 @@
    ]
   },
   "sales.correct_basis": {
-   "subject_sha": "75d6ec717056ca18daff0e24d4e7957a654200eb4a14746a4b1e4aec61eddc93",
+   "subject_sha": "0e6603b47db756f2ada27be394489b4b86d7402831efe3da802b2631ebd90d9f",
    "samples": [
     {
      "verdict": "NARROW",
      "findings": [
       {
        "kind": "NARROW",
-       "situation": "A filer sells depreciable property held for investment (not used in a trade or business) at a loss and reports it on Form 8949, or sells property on which they made capital improvements.",
-       "source_text": "i8949 p. 7, Adjustments to basis: \"Increase the basis of your property by capital improvements. Decrease it by depreciation, amortization, and depletion.\" (see also i8949 p. 5, Dispositions of depreciable property not used in a trade or business)",
-       "why": "The question's list of adjustments covers wash sales, short-sale payments, options, nondividend distributions, splits, OID, market discount and bond premium. It never mentions capital improvements, depreciation, amortization or depletion. A filer working from that list would leave these out, so the basis entered in column (e) and the B-code difference would be wrong.",
+       "situation": "A filer sells stock acquired through a compensatory option or as a bargain purchase for services, and reports only the price they paid.",
+       "source_text": "i8949 p. 7: \"Increase your basis by any amount you included in income upon grant or exercise of the option.\"; p550 p. 60: \"Your basis in the property is the price you pay plus the amount you include in income.\"",
+       "why": "The question says \"If you bought it, what it cost you with commissions and fees,\" and neither the question nor the help mentions adding the amount already taxed as compensation. The filer understates basis and the gain is taxed twice.",
        "bound": ""
       },
       {
        "kind": "NARROW",
-       "situation": "A filer bought the property on a time-payment plan that charges little or no interest.",
-       "source_text": "p550 p. 59, Unstated interest: \"the basis of your property is your stated purchase price, minus the amount considered to be unstated interest.\"",
-       "why": "The question says basis is 'usually its cost, including costs of purchase such as commissions' and never mentions removing unstated interest. A filer in this situation would enter the full stated price, so the basis would be overstated.",
+       "situation": "A filer sells property received for services, received in a taxable or nontaxable trade, or received from a spouse or incident to divorce.",
+       "source_text": "p550 p. 59: \"The amount you include in income then becomes your basis in the property.\"; p550 p. 60: \"the basis of the new property is its fair market value at the time of the trade\"; \"generally the same as the adjusted basis of the property you gave up\"; \"your basis is the same as your spouse's or former spouse's adjusted basis just before the transfer\"",
+       "why": "The label includes these acquisition types, but the question covers only bought, inherited and gifted property. A filer with such property has no stated rule to follow.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A filer sells gifted property whose fair market value at the time of the gift was below the donor's basis, and the sale is at a loss; or the donor paid gift tax on appreciated property.",
+       "source_text": "p550 p. 60: \"Your basis for loss is its fair market value at the time of the gift\" and \"You have neither gain nor loss.\"; p550 p. 61: \"your basis is the donor's adjusted basis increased by the part of the gift tax paid that was for the net increase in value of the gift\"",
+       "why": "The wording \"usually what the giver paid\" leads to the donor's cost in both cases. That gives the wrong loss under the dual-basis rule and leaves out the gift-tax increase.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A filer sells inherited property where the executor elected alternate valuation or special-use valuation, where the property is subject to a qualified conservation easement, or where the filer gave the property to the decedent within 1 year before death.",
+       "source_text": "p550 p. 61: \"The FMV on the alternate valuation date\"; \"The value under the special-use valuation method\"; \"to the extent of the value excluded from the decedent's taxable estate as a qualified conservation easement\"; \"Your basis in certain appreciated property that you inherited is the decedent's adjusted basis in the property immediately before death\"",
+       "why": "The question says \"usually its value on the date of death,\" so the filer gives the date-of-death value. Each of these cases requires a different figure.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A beneficiary who received Schedule A (Form 8971) uses their own estimate of date-of-death value, and that estimate is higher than the final estate tax value.",
+       "source_text": "i8949 p. 6: \"first use an amount that is equal to or less than the final estate tax value listed in Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property.\"",
+       "why": "The label limits basis to the Schedule A value, but the question and help never mention Schedule A (Form 8971). The filer may report a basis that exceeds the cap, which carries a penalty.",
+       "bound": ""
+      },
+      {
+       "kind": "NARROW",
+       "situation": "A filer sells a bond with OID or market discount included in income or with bond premium amortized, sells property with capital improvements or depreciation, or closes a short sale after making payments in lieu of dividends.",
+       "source_text": "i8949 p. 7: \"Increase the cost or other basis of a taxable OID debt instrument by the amount of OID that you have included in gross income\"; \"reduce the basis of the bond by any bond premium amortization\"; \"Increase the basis of your property by capital improvements. Decrease it by depreciation\"; p550 p. 86: \"you must increase the basis of the stock used to close the short sale by that amount.\"",
+       "why": "The help lists only stock splits, return of capital, wash sales, average cost and unstated interest as adjustments. A filer following it truthfully would leave out these required adjustments.",
+       "bound": ""
+      },
+      {
+       "kind": "UNCLEAR",
+       "situation": "A donor paid one price but later adjusted the property's basis, for example through improvements, depreciation, stock splits or wash-sale additions.",
+       "source_text": "i8949 p. 6: \"The basis of property acquired by gift is generally the basis of the property in the hands of the donor.\"; p550 p. 61: \"the donor's adjusted basis plus or minus any required adjustments\"",
+       "why": "The phrase \"What the giver paid\" can be read as the donor's original purchase price or as the donor's adjusted basis. The two readings give different amounts.",
        "bound": ""
       }
      ],
-     "prompt_sha": "6d0033f80d9fc1b77660666322341d304858f83393c2c5fa3a9b9882ed7663ac",
+     "prompt_sha": "9e9b30db08aee5d1f005c6939e06f6d65d191c14692649b4e3beb60e03bfda29",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.139516,
-     "date": "2026-11-10",
-     "response": "reviews/raw/transcription/questions/sales.correct_basis.75d6ec717056.1.response.txt"
+     "cost": 0.18838000000000002,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/sales.correct_basis.0e6603b47db7.1.response.txt"
     }
    ],
    "type": "NonNegDollars",
@@ -246,6 +281,7 @@
      "revision": "2025; printed date 2026-01-20",
      "text_sha256": "d3ddc2b91cf89087ca348ebb00dbd1c80bbc025fa4df1176753d25013f581a67",
      "pages": [
+      2,
       5,
       6,
       7,
@@ -257,9 +293,10 @@
      "how": "cited pages",
      "locators": [
       "pp. 7–11, columns (e) through (h), codes B and W",
-      "pp. 7–11, columns (e) through (h), codes B and W; p. 6, Schedule A (Form 8971)—Consistent basis reporting, \"In this case, first use an amount that is equal to or less than the final estate tax value listed in Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property.\"; , \"If your loss was disallowed because of the wash sale rules, add the disallowed loss to the cost of the new stock or securities (except in (4) above).\" and \"Instead, you must increase the basis of the stock used to close the short sale by that amount.\"; i8949 p. 7, \"Increase your basis by any amount you included in income upon grant or exercise of the option.\"; i8949 p. 5, Nondividend distributions, \"Reduce your cost (or other basis) in a share by the distributions allocable to such share.\"; i8949 p. 6, Column (e)—Cost or Other Basis, \"The basis of property you buy is usually its cost, including the purchase price and any costs of purchase, such as commissions.\", \"The basis of property acquired by gift is generally the basis of the property in the hands of the donor. The basis of inherited property is generally the fair market value at the date of death.\" and \"If you elected to recognize gain on property held on January 1, 2001, your basis in the property is its closing market price or fair market value, whichever applies, on the date of the deemed sale and reacquisition\"; , Fair market value less than donor's adjusted basis, \"your basis for gain on its sale or other disposition is the same as the donor's adjusted basis plus or minus any required adjustments to basis during the period you hold the property. Your basis for loss is its fair market value at the time of the gift\" and \"You have neither gain nor loss.\"; , Gift received after 1976, \"your basis is the donor's adjusted basis increased by the part of the gift tax paid that was for the net increase in value of the gift\" and Part sale, part gift, \"your basis is the larger of the amount you paid for the property or the transferor's adjusted basis in the property at the time of the transfer\" and \"For figuring loss, your basis is limited to the property's fair market value at the time of the transfer.\"; i8949 p. 7, Adjustments to basis, \"Also, adjust your basis for any stock splits.\", \"Increase the cost or other basis of a taxable OID debt instrument by the amount of OID that you have included in gross income for that instrument.\", \"Increase the cost or other basis of a tax-exempt OID debt instrument by the amount of tax-exempt OID that accrued on the debt instrument while held by you.\", \"If you elect to currently include in income the market discount on a bond, increase the basis of the bond by the market discount that has been included in income for that bond.\", \"If you elect to amortize bond premium on a taxable bond, reduce the basis of the bond by any bond premium amortization allowed as either an offset to interest income or as a deduction for that bond. Reduce the basis of a tax-exempt bond by any bond premium amortization for that bond.\", \"you must allocate your basis in the property between the part sold and the part contributed based on the fair market value of each\" and Average basis, \"You can use the average basis method to determine the basis of shares of stock if the shares are identical to each other\"; , Property Received as Inheritance, \"The FMV on the alternate valuation date\", \"The value under the special-use valuation method for real property used in farming or other closely held business, if elected by the personal representative.\", \"to the extent of the value excluded from the decedent's taxable estate as a qualified conservation easement\", \"If no Form 706 was filed, or the executor was not required to provide you Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes.\" and Appreciated property you gave the decedent, \"Your basis in certain appreciated property that you inherited is the decedent's adjusted basis in the property immediately before death rather than its fair market value.\" and \"gave the decedent as a gift during the 1-year period ending on the date of death\"; , Property Received in Taxable Trades, \"the basis of the new property is its fair market value at the time of the trade\", Property Received in Nontaxable Trades, \"is generally the same as the adjusted basis of the property you gave up. Increase this amount by any cash you paid, additional costs you had, and any gain recognized.\", Property Received From Your Spouse, \"your basis is the same as your spouse's or former spouse's adjusted basis just before the transfer\", Restricted property, \"your basis in the property is generally its fair market value when it becomes substantially vested\" and Bargain purchases, \"Your basis in the property is the price you pay plus the amount you include in income.\"; , Property Received for Services, \"The amount you include in income then becomes your basis in the property.\"; , Payments in lieu of dividends, \"If your payment is made for a liquidating distribution or nontaxable stock distribution\", \"(more than 1 year in the case of an extraordinary dividend, as defined later)\", \"To determine how long a short sale is kept open, do not include any period during which you hold, have an option to buy, or are under a contractual obligation to buy substantially identical stock or securities.\" and \"the deduction for amounts you pay in lieu of dividends will be disallowed only to the extent the payments are more than the amount you receive as ordinary income from the lender of the stock for the use of collateral with the short sale\" and \"you have a capital expense. You must add the payment to the cost of the stock sold short.\""
+      "pp. 7–11, columns (e) through (h), codes B and W; p. 2, \"The basis of a digital asset is the cost to acquire the digital asset, including transaction fees, commissions, transfer taxes, and other acquisition costs.\"; p. 6, Schedule A (Form 8971)—Consistent basis reporting, \"In this case, first use an amount that is equal to or less than the final estate tax value listed in Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property.\"; , \"the modified carryover basis rules of section 1022\", \"Generally, the recipient’s basis is the lesser of the decedent’s adjusted basis or the fair market value (FMV) at the date of the decedent’s death\"; , Statement to Recipients; , \"If your loss was disallowed because of the wash sale rules, add the disallowed loss to the cost of the new stock or securities (except in (4) above).\" and \"Instead, you must increase the basis of the stock used to close the short sale by that amount.\"; i8949 p. 7, \"Increase your basis by any amount you included in income upon grant or exercise of the option.\"; i8949 p. 5, Nondividend distributions, \"Reduce your cost (or other basis) in a share by the distributions allocable to such share.\"; i8949 p. 6, Column (e)—Cost or Other Basis, \"The basis of property you buy is usually its cost, including the purchase price and any costs of purchase, such as commissions.\", \"The basis of property acquired by gift is generally the basis of the property in the hands of the donor. The basis of inherited property is generally the fair market value at the date of death.\" and \"If you elected to recognize gain on property held on January 1, 2001, your basis in the property is its closing market price or fair market value, whichever applies, on the date of the deemed sale and reacquisition\"; , Fair market value less than donor's adjusted basis, \"your basis for gain on its sale or other disposition is the same as the donor's adjusted basis plus or minus any required adjustments to basis during the period you hold the property. Your basis for loss is its fair market value at the time of the gift\" and \"You have neither gain nor loss.\"; , Gift received after 1976, \"your basis is the donor's adjusted basis increased by the part of the gift tax paid that was for the net increase in value of the gift\" and Part sale, part gift, \"your basis is the larger of the amount you paid for the property or the transferor's adjusted basis in the property at the time of the transfer\" and \"For figuring loss, your basis is limited to the property's fair market value at the time of the transfer.\"; , Basis of digital assets received as a gift, \"If you do not have any documentation to substantiate the donor's basis, then your basis is zero\"; , Unstated interest, \"the basis of your property is your stated purchase price, minus the amount considered to be unstated interest\"; i8949 p. 7, Adjustments to basis, \"Also, adjust your basis for any stock splits.\", \"Increase the cost or other basis of a taxable OID debt instrument by the amount of OID that you have included in gross income for that instrument.\", \"Increase the cost or other basis of a tax-exempt OID debt instrument by the amount of tax-exempt OID that accrued on the debt instrument while held by you.\", \"If you elect to currently include in income the market discount on a bond, increase the basis of the bond by the market discount that has been included in income for that bond.\", \"If you elect to amortize bond premium on a taxable bond, reduce the basis of the bond by any bond premium amortization allowed as either an offset to interest income or as a deduction for that bond. Reduce the basis of a tax-exempt bond by any bond premium amortization for that bond.\", \"you must allocate your basis in the property between the part sold and the part contributed based on the fair market value of each\" and Average basis, \"You can use the average basis method to determine the basis of shares of stock if the shares are identical to each other\"; , Property Received as Inheritance, \"The FMV on the alternate valuation date\", \"The value under the special-use valuation method for real property used in farming or other closely held business, if elected by the personal representative.\", \"to the extent of the value excluded from the decedent's taxable estate as a qualified conservation easement\", \"If no Form 706 was filed, or the executor was not required to provide you Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes.\" and Appreciated property you gave the decedent, \"Your basis in certain appreciated property that you inherited is the decedent's adjusted basis in the property immediately before death rather than its fair market value.\" and \"gave the decedent as a gift during the 1-year period ending on the date of death\"; , Property Received in Taxable Trades, \"the basis of the new property is its fair market value at the time of the trade\", Property Received in Nontaxable Trades, \"is generally the same as the adjusted basis of the property you gave up. Increase this amount by any cash you paid, additional costs you had, and any gain recognized.\", Property Received From Your Spouse, \"your basis is the same as your spouse's or former spouse's adjusted basis just before the transfer\", Restricted property, \"your basis in the property is generally its fair market value when it becomes substantially vested\" and Bargain purchases, \"Your basis in the property is the price you pay plus the amount you include in income.\"; , Property Received for Services, \"The amount you include in income then becomes your basis in the property.\"; , Payments in lieu of dividends, \"If your payment is made for a liquidating distribution or nontaxable stock distribution\", \"(more than 1 year in the case of an extraordinary dividend, as defined later)\", \"To determine how long a short sale is kept open, do not include any period during which you hold, have an option to buy, or are under a contractual obligation to buy substantially identical stock or securities.\" and \"the deduction for amounts you pay in lieu of dividends will be disallowed only to the extent the payments are more than the amount you receive as ordinary income from the lender of the stock for the use of collateral with the short sale\" and \"you have a capital expense. You must add the payment to the cost of the stock sold short.\""
      ],
      "cols_pages": [
+      2,
       5,
       6,
       7,
@@ -267,6 +304,22 @@
       10
      ],
      "cols_sha256": "cabdc81a0677c0e4de4a89f9a71d328395c4cc839206ebadb56aeb54bf954b85"
+    },
+    {
+     "doc": "i8939",
+     "revision": "2010 (the 2010 instructions, the only ones, for decedents who died in 2010)",
+     "text_sha256": "3dc1d415726a51aa41d4983bc3df796f9d61c90dbf2ad78b0e508cd92415daee",
+     "pages": [
+      1,
+      2
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      1,
+      2
+     ],
+     "cols_sha256": "834cea3e6c007d289817a65e35f2dd3be0c0b38914eb83026d56341f90837aea"
     },
     {
      "doc": "p550",

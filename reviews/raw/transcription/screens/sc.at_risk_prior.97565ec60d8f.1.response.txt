@@ -1,0 +1,20 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "Losses from this business were allowed in earlier years with every amount at risk, so no Form 6198 was filed and no loss was held back, but in 2025 the amount at risk fell below zero (for example, a recourse loan became nonrecourse or a guarantee was added), so the earlier losses must be recaptured."
+    irs_text: "p925 p. 19, At-Risk Limits: \"If your losses from an at-risk activity are allowed, they're subject to recapture in later years if your amount at risk is reduced below zero.\""
+    why: "The question asks only whether Form 6198 was filed or a loss was held back. Neither happened here, so the filer truthfully answers NO, yet the 2025 recapture the refusal names goes uncomputed."
+  - kind: "NARROW"
+    situation: "In an earlier year the business had a loss and some amounts not at risk, so Form 6198 was required, but the filer never filed it and deducted the whole loss, leaving a disallowed amount that should carry into 2025."
+    irs_text: "p925 p. 19, Form 6198: \"File Form 6198 with your tax return if: a. You have a loss from any part of an activity that is covered by the at-risk rules, and b. You aren't at risk for some of your investment\"; \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year.\""
+    why: "The wording asks what was filed or held back on earlier returns, not what the at-risk rules required. A filer who wrongly skipped Form 6198 truthfully answers NO."
+  - kind: "UNCLEAR"
+    situation: "On a 2025 joint return, the business's earlier at-risk history appears only on the spouse's earlier separate return, filed before the marriage or as married filing separately."
+    irs_text: "i1040sc p. 15: \"Any loss from this business not allowed for 2025 only because of the at-risk rules is treated as a deduction allocable to the business in 2026.\""
+    why: "\"Any of your earlier returns\" can be read as the filer's own returns only, leaving out the spouse's separate returns, where the carryover or recapture history for this business would sit."
+  - kind: "WIDE"
+    situation: "A loss was held back under the at-risk rules years ago and fully deducted in a later earlier year, and since then every amount has been at risk and the amount at risk has stayed at zero or above, so nothing carries into 2025 and no recapture is owed."
+    irs_text: "p925 p. 19: \"You treat any loss that is disallowed because of the at-risk limits as a deduction from the same activity in the next tax year.\""
+    why: "The question (\"Was Form 6198 ... filed for it on any of your earlier returns, or was a loss from it held back\") and its help text (\"Yes also if one was filed even though the whole loss was allowed\") force a YES. The 2025 lines are correct with nothing carried in, so the tool refuses a filer it would compute correctly."
+```

@@ -1,14 +1,14 @@
 {
  "bank": {
   "evaluation_failures": 0,
-  "fixtures": 2823,
+  "fixtures": 2826,
   "generated": 500,
   "partial_bases": 40,
   "partial_records": 391,
   "return_states": {
-   "completed": 1673,
-   "incomplete": 669,
-   "refused": 1372
+   "completed": 1670,
+   "incomplete": 676,
+   "refused": 1371
   },
   "seed": 20261026
  },
@@ -64,7 +64,7 @@
  "lines": [
   {
    "absent": 0,
-   "agree": 1640,
+   "agree": 1644,
    "branches": {
     "differing_choose_lines": 0,
     "untaken": 0,
@@ -72,7 +72,7 @@
    },
    "candidate": "s2.other",
    "candidate_shown_when": null,
-   "compared": 3718,
+   "compared": 3721,
    "completed_witnesses": [
     {
      "candidate": {
@@ -1515,39 +1515,39 @@
      }
     }
    ],
-   "differ": 2078,
+   "differ": 2077,
    "handle": "s2.other",
    "in_scope": 3019,
-   "in_scope_agree": 1640,
+   "in_scope_agree": 1644,
    "invalid": 0,
    "kinds": {
-    "candidate-refuses": 699,
-    "candidate-unknown": 1026,
-    "project-unknown": 36,
-    "value": 317
+    "candidate-refuses": 702,
+    "candidate-unknown": 1046,
+    "project-unknown": 27,
+    "value": 302
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-unknown": 344,
-     "value": 222
+     "candidate-unknown": 345,
+     "value": 221
     },
     "incomplete": {
-     "candidate-unknown": 399,
-     "project-unknown": 36,
+     "candidate-unknown": 406,
+     "project-unknown": 27,
      "value": 29
     },
     "refused": {
-     "candidate-refuses": 699,
-     "candidate-unknown": 283,
-     "value": 66
+     "candidate-refuses": 702,
+     "candidate-unknown": 295,
+     "value": 52
     }
    },
    "open_at_triage": true,
-   "pass": "4274d44c8b15",
+   "pass": "98c0b210c00e",
    "project": "s2.other",
    "shown_when": null,
    "sources": {
-    "fixture": 2823,
+    "fixture": 2826,
     "generated": 500,
     "partial": 395
    },
@@ -4155,127 +4155,6 @@
       {
        "ref": "s2.line21",
        "value": {
-        "cents": 698000,
-        "kind": "money"
-       }
-      },
-      {
-       "ref": "0",
-       "value": {
-        "cents": 0,
-        "kind": "money"
-       }
-      }
-     ],
-     "instance": "s2",
-     "kind": "project-unknown",
-     "project": {
-      "input": "s2.other_tax",
-      "kind": "unknown",
-      "reason": "no input supplied for s2.other_tax"
-     },
-     "project_operands": [
-      {
-       "ref": "s2.w2_marks_if_w2",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s2.household_employee_if_help",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s2.mortgage_subsidy_if_interest",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s2.hsa_testing",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s2.credit_recapture",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      },
-      {
-       "ref": "s2.lookback_if_business",
-       "value": {
-        "kind": "bool",
-        "value": false
-       }
-      },
-      {
-       "ref": "true",
-       "value": {
-        "kind": "bool",
-        "value": true
-       }
-      }
-     ],
-     "project_return": "incomplete",
-     "source": {
-      "base": "stage14.asset.hy_5yr",
-      "kind": "partial",
-      "withheld": "s2.other_tax"
-     }
-    },
-    {
-     "candidate": {
-      "kind": "bool",
-      "value": true
-     },
-     "candidate_operands": [
-      {
-       "ref": "s2.line21",
-       "value": {
         "cents": 423887,
         "kind": "money"
        }
@@ -4510,12 +4389,134 @@
       "kind": "partial",
       "withheld": "s2.hsa_testing"
      }
+    },
+    {
+     "candidate": {
+      "kind": "bool",
+      "value": true
+     },
+     "candidate_operands": [
+      {
+       "ref": "s2.line21",
+       "value": {
+        "cents": 423887,
+        "kind": "money"
+       }
+      },
+      {
+       "ref": "0",
+       "value": {
+        "cents": 0,
+        "kind": "money"
+       }
+      }
+     ],
+     "instance": "s2",
+     "kind": "project-unknown",
+     "project": {
+      "input": "s2.lookback",
+      "kind": "unknown",
+      "reason": "no input supplied for s2.lookback"
+     },
+     "project_operands": [
+      {
+       "ref": "s2.w2_marks_if_w2",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s2.household_employee_if_help",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s2.mortgage_subsidy_if_interest",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s2.hsa_testing",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s2.credit_recapture",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "ref": "s2.lookback_if_business",
+       "value": {
+        "input": "s2.lookback",
+        "kind": "unknown",
+        "reason": "no input supplied for s2.lookback"
+       }
+      },
+      {
+       "ref": "true",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "project_return": "incomplete",
+     "source": {
+      "base": "stage14.asset.bonus_100",
+      "kind": "partial",
+      "withheld": "s2.lookback"
+     }
     }
    ]
   },
   {
    "absent": 0,
-   "agree": 1990,
+   "agree": 1979,
    "branches": {
     "differing_choose_lines": 1,
     "untaken": 0,
@@ -4523,7 +4524,7 @@
    },
    "candidate": "s2.line1a",
    "candidate_shown_when": null,
-   "compared": 3714,
+   "compared": 3717,
    "completed_witnesses": [
     {
      "candidate": {
@@ -4916,32 +4917,32 @@
      }
     }
    ],
-   "differ": 1724,
+   "differ": 1738,
    "handle": "1a",
-   "in_scope": 2808,
-   "in_scope_agree": 1909,
+   "in_scope": 2809,
+   "in_scope_agree": 1898,
    "invalid": 0,
    "kinds": {
-    "candidate-refuses": 825,
-    "candidate-unknown": 899
+    "candidate-refuses": 827,
+    "candidate-unknown": 911
    },
    "kinds_by_return": {
     "completed": {
      "candidate-unknown": 306
     },
     "incomplete": {
-     "candidate-unknown": 474
+     "candidate-unknown": 479
     },
     "refused": {
-     "candidate-refuses": 825,
-     "candidate-unknown": 119
+     "candidate-refuses": 827,
+     "candidate-unknown": 126
     }
    },
    "open_at_triage": false,
    "project": "s2.line1a",
    "shown_when": null,
    "sources": {
-    "fixture": 2823,
+    "fixture": 2826,
     "generated": 500,
     "partial": 391
    },
@@ -5891,19 +5892,19 @@
    "handle": "2",
    "in_scope": 0,
    "in_scope_agree": 0,
-   "invalid": 3323,
+   "invalid": 3326,
    "kinds": {
-    "candidate-invalid": 3323
+    "candidate-invalid": 3326
    },
    "kinds_by_return": {
     "completed": {
-     "candidate-invalid": 1619
+     "candidate-invalid": 1616
     },
     "incomplete": {
-     "candidate-invalid": 391
+     "candidate-invalid": 398
     },
     "refused": {
-     "candidate-invalid": 1313
+     "candidate-invalid": 1312
     }
    },
    "open_at_triage": false,
@@ -6001,19 +6002,19 @@
    ]
   }
  ],
- "log_sha256_at_triage": "4ee7c3106191e98dbe27063f0fa80701002770938defff30050762676b21bcac",
+ "log_sha256_at_triage": "6586cedf6da362619eebd07703ee49bb7ceb1bf7517d77c25c83140083cd1489",
  "passes": {
   "3e5c557f7e53": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2823,
+    "fixtures": 2826,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 0,
     "return_states": {
-     "completed": 1619,
-     "incomplete": 391,
-     "refused": 1313
+     "completed": 1616,
+     "incomplete": 398,
+     "refused": 1312
     },
     "seed": 20261026
    },
@@ -6063,17 +6064,17 @@
    ],
    "state": "evaluated"
   },
-  "4274d44c8b15": {
+  "98c0b210c00e": {
    "bank": {
     "evaluation_failures": 0,
-    "fixtures": 2823,
+    "fixtures": 2826,
     "generated": 500,
     "partial_bases": 40,
     "partial_records": 395,
     "return_states": {
-     "completed": 1673,
-     "incomplete": 660,
-     "refused": 1385
+     "completed": 1670,
+     "incomplete": 667,
+     "refused": 1384
     },
     "seed": 20261026
    },
@@ -6081,7 +6082,7 @@
    "failures": [],
    "invalid_lines": [],
    "receipt": ".transcription/s2.lines-0d7c06cbaca6",
-   "response_sha256": "aea0f72b9e77dfc82f327a5a7da93ed977fdfc03aa8ab2bf03141b69b24bff9f",
+   "response_sha256": "561797d8e81798df3fc2597e1c5a5e706e74e759a5b993c6129c2a191184bf8f",
    "review_scope": [
     "s2.other",
     "1z",
@@ -6094,5 +6095,5 @@
  "response_sha256": "2034dbb22464fd8f6b24afd8102111c8ff7db03043c925eb972a32fba782b20e",
  "scope": "host-only executable triage; evidence for adjudication, no qualification or scoreboard credit",
  "state": "evaluated",
- "subject_sha256": "1b3dcdd70c8b9f9c6d91a4bea4c21d2142257f16336bc47ec5d7168e35cf609f"
+ "subject_sha256": "027a12baa9e91ca65084117de9cd4934f04422f7fdf2d15a93ff2ae3d4cbeeda"
 }

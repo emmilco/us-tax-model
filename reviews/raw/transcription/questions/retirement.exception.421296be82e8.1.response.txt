@@ -1,0 +1,19 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer under 59½ takes substantially equal periodic payments from a traditional IRA, reads choice 02's parenthetical '(from a job's plan, begun after you left the job)' as a requirement, and answers 'none'."
+    source_text: "i5329 p. 5: \"Distributions made as part of a series of substantially equal periodic payments ... (if from an employer plan, payments must begin after separation from service)\"; p590b p. 25: \"You can receive distributions from your traditional IRA before age 59½ if they are part of a series of substantially equal\""
+    why: "The text makes 'begun after you left the job' a condition only if the money is from an employer plan, and exception 02 also covers IRAs. The choice drops the 'if', so it reads as limited to job plans, and IRA filers who qualify are excluded."
+    bound: ""
+  - kind: "WIDE"
+    situation: "A surviving spouse who elected to treat an inherited IRA as their own takes a distribution before 59½ and chooses 04 because the money came from the deceased spouse."
+    source_text: "p590b p. 25: \"However, if you inherit a traditional IRA from your deceased spouse and elect to treat it as your own ... any distribution you later receive before you reach age 59 1/2 may be subject to the 10% additional tax.\""
+    why: "Choice 04 says only 'Paid because the owner died', and neither the choice nor the help excludes a spouse who treated the IRA as their own. That filer can truthfully pick 04 and exclude an amount that is still subject to the additional tax."
+    bound: ""
+  - kind: "TYPE"
+    situation: "A filer whose distribution meets two exceptions (for example, disability and medical expenses) must pick a single number, so line 2 never gets code 99."
+    source_text: "i5329 p. 5, Line 2: \"enter the applicable exception number (01–23). If more than one exception applies, enter 99.\""
+    why: "The accepted values are none and e01 to e23, with no choice for more than one exception. Form 5329 line 2 therefore cannot show 99 when the text requires it, and only one exception's limit or rules are applied."
+    bound: "01–23, or 99 when more than one exception applies"
+```

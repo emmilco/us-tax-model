@@ -4,7 +4,7 @@
  "family": "claude",
  "base": "f35d2a18b0f5276808d13213b5036e7a8ad86ea6d96dbc8da4777028b68ef62c",
  "head_rows": {
-  "line-scoped reviews": "1 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "1 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -51,15 +51,15 @@
   },
   {
    "key": "26",
-   "record": "f01ea5f105747f04cb51db55e665c06bcae0eedb8fcb7035d34e91b650a0d158",
+   "record": "c4c141bcb0af75d65be92e38b7671f59c19337d36222a3136e1678a4b2d73160",
    "status": "MATCH",
    "subject_key": "dee856cfc086f304f47ff0702ca8e1df8222911243189c0cf9d8721a073369a0"
   },
   {
    "key": "41",
-   "record": "f35d2a18b0f5276808d13213b5036e7a8ad86ea6d96dbc8da4777028b68ef62c",
+   "record": "c4c141bcb0af75d65be92e38b7671f59c19337d36222a3136e1678a4b2d73160",
    "status": "MISMATCH",
-   "ruling": "Ruling: scope; f1040se line 41, as the rulings of 2026-11-15 and 2026-11-22: Parts II to IV and line 40 are refused by scope.k1, scope.remic and scope.farm through scope.schedule1, as the form's note says; line 41 is line 26 on every completed return. Unchanged line; re-reviewed whole because the form note changed.",
+   "ruling": "Ruling: scope; as the earlier rulings of this line: sche's note, 'Parts II to IV and line 40 are refused (scope.k1, scope.remic, scope.farm)': partnership, S corporation, estate and trust income is refused by scope.k1 and a REMIC residual interest (line 39) by scope.remic, both through scope.schedule1, and farm income by scope.farm ('income or a loss from farming'), so lines 32, 37 and 39 are zero on every completed return. Whether a landowner's Form 4835 farm rental (line 40) reads as 'farming' to a filer was not re-checked in this rerun; the line's English is unchanged since the earlier rulings. Rerun as a sibling refresh of BUG-1464 (sche.qbi_business's citation). Project stands.",
    "subject_key": "9e95bf1b9799799f9495701ab9e52fc13e91d5d7599ef4227d72a4142fd99954"
   }
  ],

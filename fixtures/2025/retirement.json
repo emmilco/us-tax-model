@@ -1706,6 +1706,62 @@
           }
         }
       }
+    },
+    {
+      "id": "w2b.retirement.code1_born_1955_no_457_question",
+      "covers": [
+        "retirement"
+      ],
+      "evidence": "synthetic regression, hand-predicted from the archived source before evaluation",
+      "evidence_note": "Integration w2b of wave 2026-11-25, predicted by hand before evaluating: the return of advland.retirement.code1_born_1955 (born 1955, $20,000 from a traditional IRA coded 1). The section 457 question belongs to a code 7 distribution received under age 59 1/2 (i5329 p. 5, Line 2); with code 1 it is not asked, so its gate retirement.sec457_if_under59 is false and the code 7 check retirement.code7_wrong is false; line 4b $20,000 (exception 12, as in the base case).",
+      "inputs": {
+        "person[taxpayer].birth_year": 1955,
+        "$retirement@person[taxpayer]": [
+          "a"
+        ],
+        "person[taxpayer].retirement[a].account": "traditional_ira",
+        "person[taxpayer].retirement[a].code": "early_1",
+        "person[taxpayer].retirement[a].box1": 2000000
+      },
+      "expect": {
+        "person[taxpayer].retirement[a].sec457_if_under59": {
+          "kind": "bool",
+          "value": false
+        },
+        "person[taxpayer].retirement[a].code7_wrong": {
+          "kind": "bool",
+          "value": false
+        },
+        "f1040.line4b": {
+          "kind": "money",
+          "cents": 2000000
+        }
+      }
+    },
+    {
+      "id": "w2b.retirement.disability_split_code1",
+      "covers": [
+        "retirement"
+      ],
+      "evidence": "synthetic regression, hand-predicted from the archived form before evaluation",
+      "evidence_note": "Integration w2b of wave 2026-11-25, predicted by hand before evaluating: the disability pension of x2pay.disability.split_year (paid in the year the person reached the plan's minimum retirement age, not every payment before it), from a plan (not an IRA) with code 1, a code the tool computes, so the code answer refuses nothing. Disability pensions before the minimum retirement age go on line 1h and after it on lines 5a and 5b (i1040gi p. 27, Disability pensions), a split the tool does not prepare: line 5b is refused at the Form 1099-R special-case screen, retirement.special (through retirement.dis_split).",
+      "inputs": {
+        "$retirement@person[taxpayer]": [
+          "r"
+        ],
+        "person[taxpayer].retirement[r].account": "plan",
+        "person[taxpayer].retirement[r].code": "early_1",
+        "person[taxpayer].retirement[r].box1": 1800000,
+        "person[taxpayer].retirement[r].disability": true,
+        "person[taxpayer].retirement[r].dis_early": true,
+        "person[taxpayer].retirement[r].dis_all_early": false
+      },
+      "expect": {
+        "person[taxpayer].retirement[r].dis_split": {
+          "kind": "bool",
+          "value": true
+        }
+      }
     }
   ]
 }

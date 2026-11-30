@@ -1,0 +1,146 @@
+changes:
+  tax_year: 2026
+  form: dependent
+  entries:
+  - change: C-CRED-18+C-PEOP-16
+    evidence:
+    - doc: i8863
+      page: 3
+      quote: If the student for whom expenses were paid is a dependent (not you or your spouse), the student must also have
+        a valid SSN issued before the due date of your 2026 return (including extensions).
+    verified: draft
+    note: 'The persona side of C-CRED-18+C-PEOP-16 (changes/2026/dependent.edu.yaml removes dependent.edu_tin_issued): persona
+      34 answers that question in 2025, so its answer is dropped for 2026. The persona file names its answers in one map keyed
+      by question id, so the whole map is restated less that answer.'
+    operations:
+    - set_interview:
+        file: personas/34_couple_student_child_parent.yaml
+        field: answers
+        from:
+          $person: &id001
+          - taxpayer
+          - spouse
+          person[taxpayer].birth_year: 1975
+          person[spouse].birth_year: 1977
+          household.married_dec31: true
+          $w2@person[taxpayer]: &id002
+          - acme
+          person[taxpayer].w2[acme].box1: 11000000
+          person[taxpayer].w2[acme].box2: 1100000
+          person[taxpayer].w2[acme].box4: 682000
+          person[taxpayer].w2[acme].box5: 11000000
+          person[taxpayer].w2[acme].box6: 159500
+          scope.w2_marks: false
+          s2.w2_marks: false
+          s1.nqdc_pension: false
+          scope.artist_official: false
+          scope.excess_deferral: false
+          $dependent: &id003
+          - son
+          - mother
+          dependent[son].relationship: child
+          dependent[son].age: 19
+          dependent[son].student: true
+          dependent[son].younger: true
+          dependent[son].other_claimant: false
+          dependent[son].parents_apart: false
+          dependent[son].ever_married: false
+          dependent[son].own_money: false
+          dependent[son].lived_all_year: true
+          dependent[son].citizen_ssn: true
+          dependent[mother].relationship: parent
+          dependent[mother].age: 78
+          dependent[mother].gross_income: 300000
+          dependent[mother].citizen_ssn: true
+          f8863.paid: true
+          dependent[son].edu: true
+          dependent[mother].other_claimant: false
+          dependent[mother].parents_apart: false
+          dependent[mother].ever_married: true
+          dependent[mother].disabled: false
+          dependent[mother].multiple_support: false
+          dependent[mother].supported_view: over_half
+          person[taxpayer].sav_claimed: false
+          person[spouse].sav_claimed: false
+          person[taxpayer].edu: false
+          person[spouse].edu: false
+          person[taxpayer].tin: true
+          person[spouse].tin: true
+          dependent[son].tin: true
+          dependent[mother].married: false
+          dependent[mother].edu: false
+          dependent[son].edu_1098t: true
+          household.credit_disallowed: false
+          dependent[son].edu_line23: false
+          dependent[son].edu_line24: true
+          dependent[son].edu_tin_issued: true
+          dependent[son].edu_inst: 800000
+          dependent[son].edu_a_this_year: 0
+          dependent[son].edu_a_next_year: 0
+          dependent[son].edu_refunds: 0
+          dependent[son].edu_line25: false
+          dependent[son].edu_line26: false
+          dependent[son].edu_ein: true
+          f8863.ban: false
+          dependent[son].edu_mat: 0
+        to:
+          $person: *id001
+          person[taxpayer].birth_year: 1975
+          person[spouse].birth_year: 1977
+          household.married_dec31: true
+          $w2@person[taxpayer]: *id002
+          person[taxpayer].w2[acme].box1: 11000000
+          person[taxpayer].w2[acme].box2: 1100000
+          person[taxpayer].w2[acme].box4: 682000
+          person[taxpayer].w2[acme].box5: 11000000
+          person[taxpayer].w2[acme].box6: 159500
+          scope.w2_marks: false
+          s2.w2_marks: false
+          s1.nqdc_pension: false
+          scope.artist_official: false
+          scope.excess_deferral: false
+          $dependent: *id003
+          dependent[son].relationship: child
+          dependent[son].age: 19
+          dependent[son].student: true
+          dependent[son].younger: true
+          dependent[son].other_claimant: false
+          dependent[son].parents_apart: false
+          dependent[son].ever_married: false
+          dependent[son].own_money: false
+          dependent[son].lived_all_year: true
+          dependent[son].citizen_ssn: true
+          dependent[mother].relationship: parent
+          dependent[mother].age: 78
+          dependent[mother].gross_income: 300000
+          dependent[mother].citizen_ssn: true
+          f8863.paid: true
+          dependent[son].edu: true
+          dependent[mother].other_claimant: false
+          dependent[mother].parents_apart: false
+          dependent[mother].ever_married: true
+          dependent[mother].disabled: false
+          dependent[mother].multiple_support: false
+          dependent[mother].supported_view: over_half
+          person[taxpayer].sav_claimed: false
+          person[spouse].sav_claimed: false
+          person[taxpayer].edu: false
+          person[spouse].edu: false
+          person[taxpayer].tin: true
+          person[spouse].tin: true
+          dependent[son].tin: true
+          dependent[mother].married: false
+          dependent[mother].edu: false
+          dependent[son].edu_1098t: true
+          household.credit_disallowed: false
+          dependent[son].edu_line23: false
+          dependent[son].edu_line24: true
+          dependent[son].edu_inst: 800000
+          dependent[son].edu_a_this_year: 0
+          dependent[son].edu_a_next_year: 0
+          dependent[son].edu_refunds: 0
+          dependent[son].edu_line25: false
+          dependent[son].edu_line26: false
+          dependent[son].edu_ein: true
+          f8863.ban: false
+          dependent[son].edu_mat: 0

@@ -530,9 +530,9 @@
 
 ## (helper) — `scope.business_before`
 
-- **Authored helper label:** In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?
-- **Encoded (Bool):** Input — In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?
-- Expr: `{"op":"input","source":"In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?"}`
+- **Authored helper label:** In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
+- **Encoded (Bool):** Input — In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
+- Expr: `{"op":"input","source":"In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?"}`
 - Cite: [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31 (2025; created 2025-09-05; sha256 3d31c226)
 
 ## (helper) — `scope.nol`
@@ -552,21 +552,21 @@
 ## (gate) — `scope.passive_if_business_before`
 
 - **Authored helper label:** The answer to scope.passive, asked only when the question scope.business_before is answered Yes (false otherwise)
-- **Encoded (Bool):** Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?" = true → helper "In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?" = false → helper "Year parameter household.no (false)"]
+- **Encoded (Bool):** Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = true → helper "In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = false → helper "Year parameter household.no (false)"]
 - Expr: `{"alternatives":[{"guard":{"eq":["scope.business_before",{"const":true}],"op":"test"},"then":"scope.passive"},{"guard":{"eq":["scope.business_before",{"const":false}],"op":"test"},"then":"scope.no"}],"op":"choose"}`
 - Cite: [i1040gi] i8582 p. 1, Purpose of Form, "Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL)" (2025; printed date 2026-02-25; sha256 482e9c48)
 
 ## (helper) — `scope.f8978`
 
-- **Authored helper label:** Did a partnership that you (or, on a joint return, your spouse) were in send a Form 8986 about changes made by an audit?
-- **Encoded (Bool):** Input — Did a partnership that you (or, on a joint return, your spouse) were in send a Form 8986 about changes made by an audit?
-- Expr: `{"op":"input","source":"Did a partnership that you (or, on a joint return, your spouse) were in send a Form 8986 about changes made by an audit?"}`
-- Cite: [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31 (2025; created 2025-09-05; sha256 3d31c226)
+- **Authored helper label:** Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?
+- **Encoded (Bool):** Input — Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?
+- Expr: `{"op":"input","source":"Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?"}`
+- Cite: [i8978] p. 1, Purpose of This Form, "Partners (other than pass-through partners such as partnerships or S corporations) use Form 8978 and Schedule A (Form 8978) to report adjustments shown on Forms 8986 received from partnerships", "originating from a BBA partnership because of a BBA examination or a BBA partnership AAR filing", "An entity such as a trust or an estate can be both a taxable partner and pass-through partner"; p. 2, Who Must File, "Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978"; p. 2, Example 1, "The reporting year for all three individuals is the tax year that includes March 1, 2024"; p. 2, Pass-through partner, "Pass-through entities include partnerships required to file a return under section 6031(a), S corporations, trusts" (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025); sha256 bbc268cc)
 
 ## (gate) — `scope.f8978_if_business_before`
 
 - **Authored helper label:** The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)
-- **Encoded (Bool):** Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?" = true → helper "Did a partnership that you (or, on a joint return, your spouse) were in send a Form 8986 about changes made by an audit?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?" = false → helper "Year parameter household.no (false)"]
+- **Encoded (Bool):** Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = true → helper "Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = false → helper "Year parameter household.no (false)"]
 - Expr: `{"alternatives":[{"guard":{"eq":["scope.business_before",{"const":true}],"op":"test"},"then":"scope.f8978"},{"guard":{"eq":["scope.business_before",{"const":false}],"op":"test"},"then":"scope.no"}],"op":"choose"}`
 - Cite: [i1040gi] p. 34, Line 16, "Tax from Form 8978, line 14 (relating to partner’s audit liability under section 6226)" (2025; printed date 2026-02-25; sha256 482e9c48)
 

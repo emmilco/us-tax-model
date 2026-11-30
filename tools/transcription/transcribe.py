@@ -1283,6 +1283,44 @@ def load_form(form_id):
     return d.get("form") or d.get("def")
 
 
+@cache
+def ambiguity_register():
+    """{id: entry} of the year's ambiguity register; in New York mode the federal register and New York's."""
+    out = {}
+    for path in dict.fromkeys([str(jurisdiction.ROOT / "ambiguities" / f"{Y}.yaml"), str(jurisdiction.register_file(Y))]):
+        if os.path.exists(path):
+            for e in (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("register", {}).get("entries", []):
+                out[e["id"]] = e
+    return out
+
+
+def linked_ambiguities(lines):
+    """The register entries the lines link (their `ambiguity` field), in first-link order."""
+    reg, out = ambiguity_register(), {}
+    for l in lines:
+        ids = l.get("ambiguity")
+        for a in [ids] if isinstance(ids, str) else ids or []:
+            if a in reg:
+                out.setdefault(a, reg[a])
+    return list(out.values())
+
+
+def ambiguity_cite_lines(entries):
+    """A citation-only line per register entry with a cite, so an excerpt gives the page each reading rests on."""
+    return [{"id": e["id"], "cite": {"doc": e["cite"]["doc"], "locator": e["cite"]["locator"]}, "expr": {}}
+            for e in entries if isinstance(e.get("cite"), dict) and e["cite"].get("doc") and e["cite"].get("locator")]
+
+
+def ambiguity_section(entries, how):
+    """The prompt section stating each linked register entry's question and chosen reading; empty for none."""
+    if not entries:
+        return ""
+    rows = [f"- {e['id']}: {' '.join(str(e.get('text_at_issue', '')).split())} Chosen reading: "
+            f"{' '.join(str(e.get('chosen', '')).split())}" for e in entries]
+    return ("\n# Readings the program has recorded\n\nWhere the text leaves a point open, the program follows a recorded "
+            f"reading; the pages each rests on are among the IRS text below. {how}\n\n" + "\n".join(rows) + "\n")
+
+
 def norm_ref(ref):
     if isinstance(ref, dict) and "def" in ref:
         return {"def": ref["def"], "line": ref.get("line"), "bind": {k: v for k, v in sorted(ref.get("bind", {}).items())}}

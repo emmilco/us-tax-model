@@ -1,0 +1,989 @@
+You are checking whether a program's plain-English restatement of each printed line of an IRS form
+or worksheet says what the IRS text says. Work ONLY from the IRS text provided below. Do not rely on
+memory of the tax law or of any software; if the text does not say it, it is not evidence.
+
+# The form
+
+Form id: scope
+Title: Proof-of-concept scope screening
+Tax year: 2025
+
+# Restated lines
+
+Each line as the program restates it, with its value type and any refusal rule (a case the program
+declines to compute, naming the form the filer must use instead). Amounts are dollars; a "line N" is
+a line of this form unless another form's id precedes it. A value in quotes after the word helper is
+one of the program's intermediate values; helpers are not printed on the IRS form. Where a line to
+judge is itself a helper (keyed h1, h2, ...), its label states what the program means it to be and
+the restatement is how it is computed; judge both against the text. Other helpers are defined in
+the glossary. "Input" means the filer supplies the amount from the named record.
+
+This is a line-scoped review: only the lines listed here are judged in it; the form's other lines are judged separately.
+
+- business_before helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" (Bool): Input — In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
+- passive_if_business_before helper "The answer to scope.passive, asked only when the question scope.business_before is answered Yes (false otherwise)" (Bool): Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = true → helper "In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = false → helper "Year parameter household.no (false)"]
+- f8978 helper "Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?" (Bool): Input — Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?
+- f8978_if_business_before helper "The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)" (Bool): Choose — [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = true → helper "Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?"] [helper "In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?" = false → helper "Year parameter household.no (false)"]
+- other_income helper "Nonresident alien status, or other income or return treatment outside this tool (true when any of the other-income screening questions is answered Yes)" (Bool): (helper "The answer to scope.nonresident, asked only when the question scope.noncitizen is answered Yes (false otherwise)" = true or helper "At any time in 2025, were you (or, on a joint return, your spouse) in a chapter 11 bankruptcy case?" = true or helper "Is this return for a tax year other than January 1 through December 31, 2025 (a fiscal year)?" = true or helper "Is any of your (or, on a joint return, your spouse's) 2025 income exempt from U.S. tax under a tax treaty?" = true or helper "The answer to scope.reservist_repaid, asked only when the question scope.armed_forces is answered Yes (false otherwise)" = true or helper "The answer to scope.adoption_benefits, asked only when there was an adoption or adoption costs since the start of 2024 (false otherwise)" = true or helper "Other wages from an employer, with no W-2 (asked only after a Yes to pay not on a W-2; otherwise no)" = true or helper "The answer to scope.care_benefits_other, asked only when dependent care benefits were received (false otherwise)" = true or helper "Did you (or, on a joint return, your spouse) take money from a retirement plan in 2023 or 2024 because of a disaster, and spread its tax over three years or pay any of it back in 2025?" = true or helper "The answer to scope.excess_deferral, asked only when a Form W-2 is listed (false otherwise)" = true or helper "The answer to scope.passive, asked only when the question scope.business_before is answered Yes (false otherwise)" = true)
+- other_line16 helper "An additional Form 1040 line 16 tax or filing outside this tool (true when any of the line 16 screening questions is answered Yes)" (Bool): (helper "The answer to scope.f8615, asked only when the question scope.unearned_2700 is answered Yes (false otherwise)" = true or helper "Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?" = true or helper "In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?" = true or helper "The answer to scope.income_averaging, asked only when a business (Schedule C) is listed (false otherwise)" = true or helper "The answer to scope.pfic, asked only when the question scope.foreign_shares is answered Yes (false otherwise)" = true or helper "The answer to scope.cfc, asked only when the question scope.foreign_shares is answered Yes (false otherwise)" = true or helper "The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)" = true)
+
+# Glossary of helper values and gates
+
+A gate named in a refusal ("when X is true") is listed by its id with its label and restatement.
+Within a glossary entry, an unqualified line name belongs to the form named on that entry.
+
+- scope.passive "In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?" (Bool): Input — In 2025, did you (or, on a joint return, your spouse) have income or a loss from, or sell your share of, a business that you owned but did not help run (a 'passive activity')?
+- scope.no "Year parameter household.no (false)" (Bool): Enter false (household.no).
+- scope.nonresident_if_noncitizen "The answer to scope.nonresident, asked only when the question scope.noncitizen is answered Yes (false otherwise)" (Bool): Choose — [helper "At any time in 2025, were you (or, on a joint return, your spouse) not a U.S. citizen?" = true → helper "For any part of 2025, were you (or, on a joint return, your spouse) a nonresident alien, that is, neither a U.S. citizen nor a U.S. resident for tax?"] [helper "At any time in 2025, were you (or, on a joint return, your spouse) not a U.S. citizen?" = false → helper "Year parameter household.no (false)"]
+- scope.chapter11 "At any time in 2025, were you (or, on a joint return, your spouse) in a chapter 11 bankruptcy case?" (Bool): Input — At any time in 2025, were you (or, on a joint return, your spouse) in a chapter 11 bankruptcy case?
+- scope.fiscal_year "Is this return for a tax year other than January 1 through December 31, 2025 (a fiscal year)?" (Bool): Input — Is this return for a tax year other than January 1 through December 31, 2025 (a fiscal year)?
+- scope.treaty "Is any of your (or, on a joint return, your spouse's) 2025 income exempt from U.S. tax under a tax treaty?" (Bool): Input — Is any of your (or, on a joint return, your spouse's) 2025 income exempt from U.S. tax under a tax treaty, such as the pay or scholarship of a student, teacher or researcher from another country (often shown on Form 1042-S or claimed on Form 8833)?
+- scope.reservist_repaid_if_armed_forces "The answer to scope.reservist_repaid, asked only when the question scope.armed_forces is answered Yes (false otherwise)" (Bool): Choose — [helper "In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?" = true → helper "In 2025, did you (or, on a joint return, your spouse) put back into an IRA money taken out of a retirement plan during a call to active duty as a reservist?"] [helper "In 2022 or later, did you (or, on a joint return, your spouse) serve in the U.S. armed forces, Coast Guard, reserves or National Guard?" = false → helper "Year parameter household.no (false)"]
+- scope.adoption_benefits_if_adoption "The answer to scope.adoption_benefits, asked only when there was an adoption or adoption costs since the start of 2024 (false otherwise)" (Bool): Choose — [s3 helper "In 2024 or 2025, did you (or, on a joint return, your spouse) adopt a child, or pay (or have an employer pay) expenses in connection with adopting a child or trying to adopt one?" = true → helper "Did an employer pay or repay any of the adoption costs for you (or, on a joint return, your spouse)? Box 12 of a W-2 shows it with the code T."] [s3 helper "In 2024 or 2025, did you (or, on a joint return, your spouse) adopt a child, or pay (or have an employer pay) expenses in connection with adopting a child or trying to adopt one?" = false → helper "Year parameter household.no (false)"]
+- scope.wages_no_form_if_pay "Other wages from an employer, with no W-2 (asked only after a Yes to pay not on a W-2; otherwise no)" (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips, or strike or lockout benefits that are not on a W-2?" = true → helper "In 2025, did an employer pay you (or, on a joint return, your spouse) wages for which you have no W-2, other than the kinds of pay just asked about?"] [helper "In 2025, did you (or, on a joint return, your spouse) have wages, tips, or strike or lockout benefits that are not on a W-2?" = false → helper "Year parameter household.no (false)"]
+- scope.care_benefits_other_if_benefits "The answer to scope.care_benefits_other, asked only when dependent care benefits were received (false otherwise)" (Bool): Choose — [f2441 helper "Did you receive dependent care benefits?" = true → helper "Were any of those care benefits not shown in box 10 of a W-2 (for example from your own business or a partnership), or carried into 2025 from a 2024 plan under a grace period?"] [f2441 helper "Did you receive dependent care benefits?" = false → helper "Year parameter household.no (false)"]
+- scope.disaster_distribution "Did you (or, on a joint return, your spouse) take money from a retirement plan in 2023 or 2024 because of a disaster, and spread its tax over three years or pay any of it back in 2025?" (Bool): Input — Did you (or, on a joint return, your spouse) take money from a retirement plan in 2023 or 2024 because of a disaster, and spread its tax over three years or pay any of it back in 2025?
+- scope.excess_deferral_if_w2 "The answer to scope.excess_deferral, asked only when a Form W-2 is listed (false otherwise)" (Bool): Choose — [helper "The return has a Form W-2" = true → helper "In 2025, did you (or, on a joint return, your spouse) put more of your pay into retirement plans at work than the yearly limit ($23,500 for most people)?"] [helper "The return has a Form W-2" = false → helper "Year parameter household.no (false)"]
+- scope.f8615_if_unearned_2700 "The answer to scope.f8615, asked only when the question scope.unearned_2700 is answered Yes (false otherwise)" (Bool): Choose — [helper "The answer to scope.unearned_2700, asked only when the question scope.under24 is answered Yes (false otherwise)" = true → helper "At the end of 2025, was a parent of yours alive, and were you either under 18, or 18 (or a full-time student aged 19 to 23) with pay for work of no more than half of what it cost to support you?"] [helper "The answer to scope.unearned_2700, asked only when the question scope.under24 is answered Yes (false otherwise)" = false → helper "Year parameter household.no (false)"]
+- scope.f8814 "Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?" (Bool): Input — Are you (or, on a joint return, your spouse) reporting a child's 2025 interest or dividends on your own return instead of filing a return for the child?
+- scope.education_recapture "In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?" (Bool): Input — In 2025, was tuition or a fee refunded, or tax-free aid given, to a student for a year for which you (or, on a joint return, your spouse) had already claimed an education credit?
+- scope.income_averaging_if_business "The answer to scope.income_averaging, asked only when a business (Schedule C) is listed (false otherwise)" (Bool): Choose — [s1 helper "The return has a Schedule C" = true → helper "Is your business fishing, and do you (or, on a joint return, your spouse) choose to figure your tax by averaging its income over three years (Schedule J)?"] [s1 helper "The return has a Schedule C" = false → helper "Year parameter household.no (false)"]
+- scope.pfic_if_foreign_shares "The answer to scope.pfic, asked only when the question scope.foreign_shares is answered Yes (false otherwise)" (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) hold shares or options in a company or fund set up abroad, not through a U.S. fund?" = true → helper "Was any of it a fund, or a company whose income or assets are mostly investments, set up outside the United States (a 'passive foreign investment company')?"] [helper "In 2025, did you (or, on a joint return, your spouse) hold shares or options in a company or fund set up abroad, not through a U.S. fund?" = false → helper "Year parameter household.no (false)"]
+- scope.cfc_if_foreign_shares "The answer to scope.cfc, asked only when the question scope.foreign_shares is answered Yes (false otherwise)" (Bool): Choose — [helper "In 2025, did you (or, on a joint return, your spouse) hold shares or options in a company or fund set up abroad, not through a U.S. fund?" = true → helper "Was any of it a foreign company in which U.S. owners together hold more than half (a 'controlled foreign corporation')?"] [helper "In 2025, did you (or, on a joint return, your spouse) hold shares or options in a company or fund set up abroad, not through a U.S. fund?" = false → helper "Year parameter household.no (false)"]
+
+# What to decide
+
+For each printed line, compare the restatement with what the IRS text says for that line: the line's
+own words on the form or worksheet, and any instruction text for it in the pages given. Decide:
+
+- MATCH: the restatement computes what the IRS line says, allowing for wording. A refusal or a
+  helper may narrow a line to the cases the program supports; that is still a MATCH when the
+  restatement is right within those cases and the refusal names what is excluded.
+- MISMATCH: the restatement computes something different from the IRS line: a different operand,
+  direction, rate, threshold, condition, rounding or omission that would change the value. Quote
+  the IRS words that differ.
+- UNCLEAR: the restatement cannot be judged from the IRS text given. Say what is missing.
+
+Judge every line listed above, in order, exactly once, keyed exactly as shown in quotes after
+"printed" (a printed number, or a marker qualified by a line id when rows share it) or by its helper name.
+
+# Output
+
+Return ONLY a YAML document of the form
+
+lines:
+  - key: "<printed number or helper name>"
+    status: MATCH | MISMATCH | UNCLEAR
+    reason: "<one or two sentences; for MISMATCH quote the IRS text that differs>"
+
+No prose before or after the YAML.
+
+# IRS text (archived snapshots; page markers show document, revision and page)
+
+===== f1040 (2025; created 2025-09-05) page 1 of 2, as laid out =====
+       1040 U.S. Individual Income Tax Return 2025
+                        Department of the Treasury—Internal Revenue Service
+Form                                                                                                              OMB No. 1545-0074              IRS Use Only—Do not write or staple in this space.
+
+For the year Jan. 1–Dec. 31, 2025, or other tax year beginning                                    , 2025, ending                                         , 20                See separate instructions.
+       Filed pursuant to section 301.9100-2         Combat zone                                                             Deceased MM / DD / YYYY Spouse MM / DD / YYYY
+       Other
+Your first name and middle initial                                             Last name                                                                            Your social security number
+
+
+If joint return, spouse’s first name and middle initial                        Last name                                                                            Spouse’s social security number
+
+
+Home address (number and street). If you have a P.O. box, see instructions.                                                                 Apt. no.            Check here if your main home, and your
+                                                                                                                                                                spouse’s if filing a joint return, was in
+                                                                                                                                                                the U.S. for more than half of 2025.
+City, town, or post office. If you have a foreign address, also complete spaces below.                 State                          ZIP code                      Presidential Election Campaign
+                                                                                                                                                                Check here if you, or your spouse
+                                                                                                                                                                if filing jointly, want $3 to go to
+Foreign country name                                                  Foreign province/state/county                                   Foreign postal code       this fund. Checking a box below
+                                                                                                                                                                will not change your tax or refund.
+                                                                                                                                                                           You           Spouse
+
+Filing Status                 Single                                                                               Head of household (HOH)
+Check only                    Married filing jointly (even if only one had income)                                 Qualifying surviving spouse (QSS)
+one box.                      Married filing separately (MFS). Enter spouse’s SSN above                            If you checked the HOH or QSS box, enter the child’s name
+                                                                                                                   if the qualifying person is a child but not your dependent:
+                              and full name here:
+
+                           If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their
+                           name (see instructions and attach statement if required):
+Digital Assets          At any time during 2025, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell,
+                        exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) . .      Yes        No
+Dependents                                            Dependent 1                      Dependent 2                               Dependent 3                                     Dependent 4
+(see instructions) (1) First name
+                   (2) Last name
+If more
+than four              (3) SSN
+dependents,            (4) Relationship
+see instructions
+                       (5) Check if lived     (a)       Yes                      (a)       Yes                        (a)         Yes                                 (a)         Yes
+and check              with you more
+here . .               than half of 2025      (b)       And in the U.S.          (b)       And in the U.S.            (b)       And in the U.S.                       (b)       And in the U.S.
+                       (6) Check if             Full-time        Permanently       Full-time        Permanently         Full-time        Permanently                    Full-time        Permanently
+                                                student          and totally       student          and totally         student          and totally                    student          and totally
+                                                                 disabled                           disabled                             disabled                                        disabled
+                       (7) Credits              Child tax        Credit for        Child tax        Credit for          Child tax        Credit for                     Child tax        Credit for
+                                                credit           other             credit           other               credit           other                          credit           other
+                                                                 dependents                         dependents                           dependents                                      dependents
+                              Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally
+                              separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not
+                              live in the same household as your spouse at the end of 2025.
+Income                  1a     Total amount from Form(s) W-2, box 1 (see instructions) .                .     .   .   .     .     .     .   .    .   .   .      .           1a
+Attach Form(s)           b     Household employee wages not reported on Form(s) W-2 .                   .     .   .   .     .     .     .   .    .   .   .      .           1b
+W-2 here. Also           c     Tip income not reported on line 1a (see instructions) . . . . . . .                                .     .   .    .   .   .      .           1c
+attach Forms
+W-2G and                 d     Medicaid waiver payments not reported on Form(s) W-2 (see instructions) .                          .     .   .    .   .   .      .           1d
+1099-R if tax            e     Taxable dependent care benefits from Form 2441, line 26    . . . . .                               .     .   .    .   .   .      .           1e
+was withheld.
+If you did not
+                         f     Employer-provided adoption benefits from Form 8839, line 31                    .   .   .     .     .     .   .    .   .   .      .           1f
+get a Form               g     Wages from Form 8919, line 6 . . . . . . . . . .                               .   .   .     .     .     .   .    .   .   .      .           1g
+W-2, see
+instructions.            h     Other earned income (see instructions). Enter type and amount:                                                                               1h
+                         i     Nontaxable combat pay election (see instructions) . . . . . . .              1i
+                         z     Add lines 1a through 1h    . . . . . . . . . . . . . . . . .                                                 .    .   .   .      .           1z
+Attach Sch. B           2a     Tax-exempt interest . . .        2a                          b Taxable interest                              .    .   .   .      .           2b
+if required.            3a     Qualified dividends . . .             3a                                     b Ordinary dividends .               .   .   .      .           3b
+                         c     Check if your child’s dividends are included in 1            Line 3a            2     Line 3b
+                        4a     IRA distributions . . . .             4a                                     b Taxable amount . .                 .   .   .      .           4b
+                         c     Check if (see instructions)        .   .  . .     . 1        Rollover           2     QCD       3
+                        5a     Pensions and annuities .           .     5a                                  b Taxable amount . .                 .   .   .      .           5b
+                         c     Check if (see instructions)        .   . . .      . 1        Rollover           2     PSO       3
+                        6a     Social security benefits . .           6a                            b Taxable amount . . . . . .                                            6b
+                         c     If you elect to use the lump-sum election method, check here (see instructions) . . . . .
+                         d     If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here
+                        7a     Capital gain or (loss). Attach Schedule D if required     . . . . . . . . .                                  .    .   .   .      .           7a
+                          b    Check if:     Schedule D not required          Includes child’s capital gain or (loss)
+                        8      Additional income from Schedule 1, line 10 . . . . . . . . . . . .                                           .    .   .   .      .           8
+                       9       Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income                 .     .     .     .   .    .   .   .      .        9
+                      10       Adjustments to income from Schedule 1, line 26        . . . . . .                      .     .     .     .   .    .   .   .      .        10
+                      11a      Subtract line 10 from line 9. This is your adjusted gross income       .               .     .     .     .   .    .   .   .      .       11a
+For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.                                     Cat. No. 11320B              Form 1040 (2025) Created 9/5/25
+
+
+===== f1040 (2025; created 2025-09-05) page 2 of 2, as laid out =====
+ Form 1040 (2025)                                                                                                                                                                           Page 2
+
+ Tax and              11b    Amount from line 11a (adjusted gross income) .               .       .    . . . . . . . . .                        .   .     .    .     11b
+ Credits              12a    Someone can claim          You as a dependent                            Your spouse as a dependent
+                        b      Spouse itemizes on a separate return       c                           You were a dual-status alien
+                        d    You:        Were born before January 2, 1961                              Are blind
+                             Spouse:     Was born before January 2, 1961                               Is blind
+Standard
+deduction for—          e    Standard deduction or itemized deductions (from Schedule A) . . .                               .   .     .    .   .   .     .    .     12e
+• Single or           13a    Qualified business income deduction from Form 8995 or Form 8995-A .                             .   .     .    .   .   .     .    .     13a
+  Married filing
+  separately,           b    Additional deductions from Schedule 1-A, line 38 . . . . . . .                                  .   .     .    .   .   .     .    .     13b
+  $15,750             14     Add lines 12e, 13a, and 13b       . . . . . . . . . . . . . . . .                                              .   .   .     .    .      14
+• Married filing
+  jointly or          15     Subtract line 14 from line 11b. If zero or less, enter -0-. This is your taxable income                        .   .   .     .    .      15
+  Qualifying          16     Tax (see instructions). Check if any from Form(s):               1         8814         2       4972           3                         16
+  surviving
+  spouse,             17     Amount from Schedule 2, line 3        . . . . . . . . . . .                                 .   .   .     .    .   .   .     .    .      17
+  $31,500
+                      18     Add lines 16 and 17 . . . . . . . . . . . . . . .                                           .   .   .     .    .   .   .     .    .      18
+• Head of
+  household,          19     Child tax credit or credit for other dependents from Schedule 8812 .                        .   .   .     .    .   .   .     .    .      19
+  $23,625
+                      20     Amount from Schedule 3, line 8       . . . . . .                     .    .     .   .   .   .   .   .     .    .   .   .     .    .      20
+• If you checked
+  a box on line       21     Add lines 19 and 20 . . . . . . . . . .                              .    .     .   .   .   .   .   .     .    .   .   .     .    .      21
+  12a, 12b, 12c,      22     Subtract line 21 from line 18. If zero or less, enter -0-            .    .     .   .   .   .   .   .     .    .   .   .     .    .      22
+  or 12d, see inst.
+                      23     Other taxes, including self-employment tax, from Schedule 2, line 21                        .   .   .     .    .   .   .     .    .      23
+                      24     Add lines 22 and 23. This is your total tax . . . . . . . .                                 .   .   .     .    .   .   .     .    .      24
+ Payments             25     Federal income tax withheld from:
+ and                    a    Form(s) W-2 . . . . . .                  .   .   .   .   .   .       .    .     .   .   .   .       25a
+ Refundable             b    Form(s) 1099 . . . . . .                 .   .   .   .   .   .       .    .     .   .   .   .       25b
+ Credits                c    Other forms (see instructions) .         .   .   .   .   .   .       .    .     .   .   .   .       25c
+                        d    Add lines 25a through 25c . . . . . . . . . . . . .                                         .   .   .     .    .   .   .     .    .     25d
+                      26     2025 estimated tax payments and amount applied from 2024 return .                           .   .   .     .    .   .   .     .    .      26
+                             If you made estimated tax payments with your former spouse in 2025,
+If you have a                enter their SSN (see instructions):
+qualifying child,
+you may need to       27a    Earned income credit (EIC) . . . . .                 .   .   .       .    .     .   .   .   .       27a
+attach Sch. EIC.        b    Clergy filing Schedule SE (see instructions)         .   .   .       .    .     .   .   .   .   .    . .       .   .   .     .
+                        c    If you do not want to claim the EIC, check here .            .       .    .     .   .   .   .   .   .     .    .   .   .     .
+                      28     Additional child tax credit (ACTC) from Schedule 8812. If you do not want
+                             to claim the ACTC, check here . . . . . . . . . . . .                                               28
+                      29     American opportunity credit from Form 8863, line 8 .                 .    .     .   .   .   .       29
+                      30     Refundable adoption credit from Form 8839, line 13                   .    .     .   .   .   .       30
+                      31     Amount from Schedule 3, line 15 . . . . . .                          .    .     .   .   .   .       31
+                      32     Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits                                     .      32
+                      33     Add lines 25d, 26, and 32. These are your total payments      . . . . . . . . . . .                                               .      33
+ Refund               34     If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid                              .    .      34
+                   35a       Amount of line 34 you want refunded to you. If Form 8888 is attached, check here .                                 .   .     .          35a
+ Direct deposit?     b       Routing number                                               c Type:      Checking                                         Savings
+ See instructions.
+                     d       Account number
+                      36     Amount of line 34 you want applied to your 2026 estimated tax .                         .   .       36
+ Amount               37     Subtract line 33 from line 24. This is the amount you owe.
+ You Owe                     For details on how to pay, go to www.irs.gov/Payments or see instructions .                         .     .    .   .   .     .    .      37
+                      38   Estimated tax penalty (see instructions) . . . . . . . . . .                   38
+ Third Party          Do you want to allow another person to discuss this return with the IRS? See instructions.                                    Yes. Complete below.                   No
+ Designee             Designee’s                                                              Phone                                             Personal identification
+                      name                                                                    no.                                               number (PIN)
+
+ Sign                 Under penalties of perjury, I declare that I have examined this return and accompanying schedules and statements, and to the best of my knowledge and
+                      belief, they are true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information of which preparer has any knowledge.
+ Here
+                      Your signature                                              Date                     Your occupation                                    If the IRS sent you an Identity
+                                                                                                                                                              Protection PIN, enter it here
+                                                                                                                                                              (see inst.)
+ Joint return?     Spouse’s signature. If a joint return, both must sign.         Date                     Spouse’s occupation                                If the IRS sent your spouse an
+ See instructions.                                                                                                                                            Identity Protection PIN, enter it here
+ Keep a copy for
+                                                                                                                                                              (see inst.)
+ your records.
+                      Phone no.                                                   Email address
+
+ Paid                 Preparer’s name                            Preparer’s signature                                                Date                 PTIN                 Check if:
+ Preparer                                                                                                                                                                           Self-employed
+ Use Only             Firm’s name                                                                                                                         Phone no.
+                      Firm’s address                                                                                                                      Firm’s EIN
+ Go to www.irs.gov/Form1040 for instructions and the latest information.                                                                                                     Form 1040 (2025)
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 8 of 126, in reading order =====
+Filing
+These rules apply to all U.S. citizens, regardless of where they live, and resident ali-
+Requirements
+ens. Have you tried IRS e-file? It’s the fastest way to get your refund and it’s free if you
+Do You Have To File?
+Use Chart A, B, or C to see if you must file a return. U.S. citizens who lived in or had income from a U.S. territory should see Pub. 570. Residents of Puerto Rico can use Tax Topic 901 to see if they must file.
+Even if you do not otherwise
+have to file a return, you should
+TIP
+file one to get a refund of any federal income tax withheld. You should also file if you are eligible for any of the following credits.
+• Earned income credit. • Additional child tax credit. • American opportunity credit. • Premium tax credit. • Refundable adoption credit.
+See Pub. 501 for details. Also, see Pub. 501 if you do not have to file but received a Form 1099-B or 1099-DA (or substitute statement). Requirement to reconcile advance payments of the premium tax credit. If you, your spouse with whom you are filing a joint return, or a dependent was enrolled in coverage through the Marketplace for 2025 and advance payments of the premium tax credit were made for this coverage, you must file a 2025 return and attach Form 8962. You (or whoever enrolled you) should have received Form 1095-A from the Marketplace with information about your coverage and any advance payments. You must attach Form 8962 even if someone else enrolled you, your spouse, or your dependent. If you are a dependent who is claimed on someone else’s 2025 return, you do not have to attach Form 8962. Exception for certain children under age 19 or full-time students. If certain conditions apply, you can elect to include on your return the income of a child who was under age 19 at the end of 2025 or was a full-time student under
+are eligible. Visit IRS.gov for details.
+age 24 at the end of 2025. To do so, use Form 8814. If you make this election, your child doesn’t have to file a return. For details, use Tax Topic 553 or see Form 8814. A child born on January 1, 2002, is considered to be age 24 at the end of 2025. Do not use Form 8814 for such a child.
+Resident aliens. These rules also apply if you were a resident alien. Also, you may qualify for certain tax treaty benefits. Generally, you are a resident alien if you meet either the green card test or the substantial presence test for 2025. See Pub. 519 for details.
+Nonresident aliens and dual-status aliens. These rules also apply if you were a nonresident alien or a dual-status alien and both of the following apply. • You were married to a U.S. citizen or resident alien at the end of 2025. • You elected to be taxed as a resident alien. For more information, see Nonresident aliens and dual-status aliens, later, and Pub. 519.
+Specific rules apply to determine if you are a resident alien, nonresident alien, or dual-status alien. Most nonresident aliens and dual-status aliens have different filing requirements and may have to file Form 1040-NR. Pub. 519 discusses these requirements and other information to help aliens comply with U.S. tax law.
+!
+CAUTION
+When and Where Should You File?
+File Form 1040 or 1040-SR by April 15, 2026. If you file after this date, you may have to pay interest and penalties. See Interest and Penalties, later.
+If you were serving in, or in support of, the U.S. Armed Forces in a designated combat zone or contingency opera-
+tion, you may be able to file later. See Pub. 3 for details.
+If you e-file your return, there is no need to mail it. However, if you choose to mail it instead, filing instructions and addresses are at the end of these instructions.
+The chart at the end of these in-
+structions provides the current
+TIP
+address for mailing your return. Use these addresses for Form 1040 or 1040-SR filed in 2026. The address for returns filed after 2026 may be different. See IRS.gov/Form1040 for any updates.
+What if You Can’t File on Time?
+You can get an automatic 6-month extension if, no later than the date your return is due, you file Form 4868. If you want to apply for an extension electronically, see Form 4868 for details.
+An automatic 6-month extension to file doesn’t extend the time to pay your tax. If you don’t pay your tax by the original due date of your return, you will owe interest on the unpaid tax and may owe penalties. See Form 4868.
+!
+CAUTION
+If you are a U.S. citizen or resident alien, you may qualify for an automatic extension of time to file without filing Form 4868. You qualify if, on the due date of your return, you meet one of the following conditions. • You live outside the United States and Puerto Rico and your main place of business or post of duty is outside the United States and Puerto Rico. • You are in military or naval service on duty outside the United States and Puerto Rico.
+This extension gives you an extra 2 months to file and pay the tax, but interest will be charged from the original due date of the return on any unpaid tax. You must include a statement showing that you meet the requirements. If you are
+8
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 12 of 126, in reading order =====
+Line Instructions for Forms 1040 and 1040-SR
+Also see the instructions for Schedule 1 through Schedule 3 that follow the Form 1040 and 1040-SR instructions.
+!
+CAUTION
+What form to file. Everyone can file Form 1040. Form 1040-SR is available to you if you were born before January 2, 1961. Fiscal-year filers. If you are a fiscal-year filer using a tax year other than January 1 through December 31, 2025, enter the beginning and ending months of your fiscal year in the entry space provided at the top of page 1 of Form 1040 or 1040-SR. Section references are to the Internal Revenue Code.
+Name and Address
+Print or type the information in the spaces provided. If you are married filing a separate return, enter your spouse’s name in the entry space below the filing status checkboxes instead of below your name. If you are currently incarcerated, enter your inmate identifying number near your last name.
+If you filed a joint return for
+2024 and you are filing a joint
+TIP
+return for 2025 with the same spouse, be sure to enter your names and SSNs in the same order as on your 2024 return.
+Name Change
+If you changed your name because of marriage, divorce, etc., be sure to report the change to the Social Security Administration (SSA) before filing your return. This prevents delays in processing your return and issuing refunds. It also safeguards your future social security benefits.
+Address Change
+If you plan to move after filing your return, use Form 8822 to notify the IRS of your new address.
+P.O. Box
+Enter your box number only if your post office doesn’t deliver mail to your home.
+Foreign Address
+If you have a foreign address, enter the city name on the appropriate line. Don’t enter any other information on that line, but do complete the spaces below that line (Foreign country name, Foreign
+province/state/county, and Foreign postal code).
+Don’t abbreviate the country name.
+Death of a Taxpayer
+If a taxpayer died before filing a return for 2025, the taxpayer’s spouse or personal representative may have to file and sign a return for that taxpayer. A personal representative can be an executor, administrator, or anyone who is in charge of the deceased taxpayer’s property. If the deceased taxpayer didn’t have to file a return but had tax withheld, a return must be filed to get a refund. The person who files the return must check the “Deceased” box at the top of page 1 of Form 1040 or 1040-SR. They must also enter the date of death in the entry spaces. If a return is being filed for both spouses who died in 2025, the person who files the return must check the “Deceased” box and enter the date of death for both the primary taxpayer and the spouse.
+If your spouse died in 2025 and you didn’t remarry in 2025, or if your spouse died in 2026 before filing a return for 2025, you can file a joint return. A joint return should show your spouse’s 2025 income before death and your income for all of 2025. Check the “Deceased” box at the top of page 1 of Form 1040 or 1040-SR and enter the date your spouse died in the entry spaces after “Spouse.” Enter “Filing as surviving spouse” in the area where you sign the return. If someone other than you is the personal representative, they must also sign the return.
+Failure to complete this section may delay the processing of the return.
+All payers of income, including financial institutions, should be promptly notified of the taxpayer’s death. This will ensure the proper reporting of in-
+come earned by the taxpayer’s estate or heirs. A deceased taxpayer’s social security number shouldn’t be used for tax years after the year of death, except for estate tax return purposes.
+Social Security Number (SSN)
+An incorrect or missing SSN can increase your tax, reduce your refund, or delay your refund. To apply for an SSN, fill in Form SS-5 and return it, along with the appropriate evidence documents, to the Social Security Administration (SSA). You can get Form SS-5 online at SSA.gov/forms/ss-5.pdf, from your local SSA office, or by calling the SSA at 800-772-1213. It usually takes about 2 weeks to get an SSN once the SSA has all the evidence and information it needs.
+Check that both the name and SSN on your Forms 1040 or 1040-SR, W-2, and 1099 agree with your social security card. If they don’t, certain deductions and credits on Form 1040 or 1040-SR may be reduced or disallowed and you may not receive credit for your social security earnings. If your Form W-2 shows an incorrect SSN or name, notify your employer or the form-issuing agent as soon as possible to make sure your earnings are credited to your social security record. If the name or SSN on your social security card is incorrect, call the SSA.
+Once you are issued an SSN, use it to file your tax return. Use your SSN to file your tax return even if your SSN does not authorize employment or if you have been issued an SSN that authorizes employment and you lose your employ-
+12
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 23 of 126, in reading order =====
+Income
+Generally, you must report all income except income that is exempt from tax by law. For details, see the following instructions and the Schedule 1 instructions, especially the instructions for lines 1 through 7 and Schedule 1, lines 1 through 8z. Also see Pub. 525.
+Forgiveness of Paycheck Protection Program (PPP) Loans
+You don’t need to include the amount of a forgiven PPP Loan in your income. Although you don’t need to report the income from the forgiveness of your PPP Loan on Form 1040 or 1040-SR, you do need to report certain information related to your PPP Loan as an attachment to your tax return. For more information, see Pub. 525.
+Foreign-Source Income
+You must report unearned income, such as interest, dividends, and pensions, from sources outside the United States unless exempt by law or a tax treaty. You must also report earned income, such as wages and tips, from sources outside the United States.
+If you worked abroad, you may be able to exclude part or all of your foreign earned income. For details, see Pub. 54 and Form 2555. Foreign retirement plans. If you were a beneficiary of a foreign retirement plan, you may have to report the undistributed income earned in your plan. However, if you were the beneficiary of a Canadian registered retirement plan, see Rev. Proc. 2014-55, 2014-44 I.R.B. 753, available at IRS.gov/irb/ 2014-44_IRB#RP-2014-55, to find out if you can elect to defer tax on the undistributed income. Report distributions from foreign pension plans on lines 5a and 5b.
+Foreign accounts and trusts. You must complete Part III of Schedule B if you: • Had a foreign account; or • Received a distribution from, or were a grantor of, or a transferor to, a foreign trust. You may also have to file Form 3520.
+Foreign financial assets. If you had foreign financial assets in 2025, you may have to file Form 8938. See Form 8938 and its instructions.
+Chapter 11 Bankruptcy Cases
+If you are a debtor in a chapter 11 bankruptcy case, income taxable to the bankruptcy estate and reported on the estate’s income tax return includes: • Earnings from services you performed after the beginning of the case (both wages and self-employment income); and • Income from property described in section 541 of title 11 of the U.S. Code that you either owned when the case began or that you acquired after the case began and before the case was closed, dismissed, or converted to a case under a different chapter.
+Because this income is taxable to the estate, don’t include this income on your own individual income tax return. The only exception is for purposes of figuring your self-employment tax. For that purpose, you must take into account all your self-employment income for the year from services performed both before and after the beginning of the case. Also, you (or the trustee if one is appointed) must allocate between you and the bankruptcy estate the wages, salary, or other compensation and withheld income tax reported to you on Form W-2. A similar allocation is required for income and withheld income tax reported to you on Forms 1099. You must also include a statement that indicates you filed a chapter 11 case and that explains how income and withheld income tax reported to you on Forms W-2 and 1099 are allocated between you and the estate. For more details, including acceptable allocation methods, see Notice 2006-83, 2006-40 I.R.B. 596, available at IRS.gov/irb/ 2006-40_IRB#NOT-2006-83.
+Community Property States
+Community property states include Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington, and Wisconsin. If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and
+what is separate income. For details, see Form 8958 and Pub. 555. Nevada, Washington, and California domestic partners. A registered domestic partner in Nevada, Washington, or California must generally report half the combined community income of the individual and their domestic partner. See Form 8958 and Pub. 555.
+Rounding Off to Whole Dollars
+You can round off cents to whole dollars on your return and schedules. If you do round to whole dollars, you must round all amounts. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3.
+If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+If you are entering amounts that include cents, make sure to include the decimal point. There is no cents column on the form.
+The lines on Forms 1040 and 1040-SR are the same. References to lines in the following instructions refer to the line on either form.
+!
+CAUTION
+Line 1a
+Total Amount From Form(s) W-2, Box 1
+Enter the total amount from Form(s) W-2, box 1. If a joint return, also include your spouse’s income from Form(s) W-2, box 1.
+If you earned wages while you were an inmate in a penal institution, report these amounts on Schedule 1, line 8u. Do not report these wages on line 1a. See the instructions for Schedule 1, line 8u.
+!
+CAUTION
+23
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 24 of 126, in reading order =====
+If you received a pension or annuity from a nonqualified deferred compensation plan or a nongovernmental section 457 plan and it was reported in box 1 of Form W-2, do not include this amount on Form 1040, line 1a. This amount is reported on Schedule 1, line 8t.
+!
+CAUTION
+Line 1b
+Household Employee Wages Not Reported on Form(s) W-2
+Enter the total of your wages received as a household employee that was not reported on Form(s) W-2. An employer isn’t required to provide a Form W-2 to you if they paid you wages of less than $2,800 in 2025. For information on employment taxes for household employees, see Tax Topic 756.
+Line 1c
+Tip Income Not Reported on Line 1a
+Enter the total of your tip income that was not reported on Form 1040, line 1a. This should include any tip income you didn’t report to your employer and any allocated tips shown in box 8 on your Form(s) W-2 unless you can prove that your unreported tips are less than the amount in box 8. Allocated tips aren’t included as income in box 1. See Pub. 531 for more details. Also, include the value of any noncash tips you received, such as tickets, passes, or other items of value. Although you don’t report these noncash tips to your employer, you must report them on line 1c.
+You may owe social security and Medicare or railroad retirement (RRTA) tax on unreported tips. See the instructions for Schedule 2, line 5.
+!
+CAUTION
+Line 1d
+Medicaid Waiver Payments Not Reported on Form(s) W-2, Box 1
+Enter your taxable Medicaid waiver payments that were not reported on
+Form(s) W-2. Also enter the total of your taxable and nontaxable Medicaid waiver payments that were not reported on Form(s) W-2, or not reported in box 1 of Form(s) W-2, if you choose to include nontaxable payments in earned income for purposes of claiming a credit or other tax benefit. If you and your spouse both received nontaxable Medicaid waiver payments during the year, you and your spouse can make different choices about including payments in earned income. See the instructions for Schedule 1, line 8s.
+If you are a sole proprietor in a business of providing home care services, see the Schedule C instructions for how to report these amounts. If you do not have a separate trade or business of providing these services, enter on Form 1040, line 1d, your Medicaid waiver payments reported on Form 1099-MISC or Form 1099-NEC. Also, enter your nontaxable Medicaid waiver payments on Schedule 1, line 8s.
+Your
+nontaxable
+Medicaid
+waiver payments may have
+TIP
+been reported to you Form(s) W-2, box 12, with Code II.
+on
+If you received nontaxable Medicaid waiver payments, and box 1 of your Form(s) W-2 is blank or has zeros, and you are choosing not to include nontaxable payments in earned income for purposes of claiming a credit, do not attach any of these Form(s) W-2 to your return.
+!
+CAUTION
+Line 1e
+Taxable Dependent Care Benefits From Form 2441, Line 26
+Enter the total of your taxable dependent care benefits from Form 2441, line 26. Dependent care benefits should be shown in box 10 of your Form(s) W-2. But first complete Form 2441 to see if you can exclude part or all of the benefits.
+Line 1f
+Employer-Provided Adoption Benefits From Form 8839, Line 31
+Enter the total of your employer-provided adoption benefits from Form 8839, line 31. Employer-provided adoption benefits should be shown in box 12 of your Form(s) W-2 with code T. But see the Instructions for Form 8839 to find out if you can exclude part or all of the benefits. You may also be able to exclude amounts if you adopted a child with special needs and the adoption became final in 2025.
+Line 1g
+Wages From Form 8919, Line 6
+Enter the total of your wages from Form 8919, line 6.
+Line 1h
+Other Earned Income
+If you received scholarship or
+fellowship grants that were not
+TIP
+reported to you on Form W-2, report these amounts on Schedule 1, line 8r. See the instructions for Schedule 1, line 8r.
+The following types of income must be included in the total on line 1h. • Strike or lockout benefits (other than bona fide gifts). • Excess elective deferrals. The amount deferred should be shown in box 12 of your Form W-2, and the “Retirement plan” box in box 13 should be checked. If the total amount you (or your spouse if filing jointly) deferred for 2025 under all plans was more than $23,500 (excluding catch-up contributions, as explained later), include the excess on line 1h. This limit is generally (a) $16,500 if you have only SIMPLE plans, and (b) $26,500 for section 403(b) plans if you qualify for the 15-year rule in Pub. 571. Although designated Roth contributions are subject to this limit, don’t include the excess attributable to such contributions on line 1h. They are already included as income in box 1 of your Form W-2.
+24
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 25 of 126, in reading order =====
+• A higher limit of $17,600 may apply to participants in certain SIMPLE plans. A higher limit may also apply to participants in section 457(b) deferred compensation plans for the 3 years before retirement age. Contact your plan administrator for more information. • If you were age 50 or older at the end of 2025, your employer may have allowed an additional deferral (catch-up contributions) of up to $7,500 (generally, $3,500 for section 401(k)(11) and SIMPLE plans). If you were age 60 to 63 at the end of 2025, your employer may have allowed a catch-up contribution of up to $11,250 ($5,250 for section 401(k)(11) and SIMPLE plans). This additional deferral amount isn’t subject to the overall limit on elective deferrals. • A catch-up contribution limit of $3,850 may apply to certain participants in certain SIMPLE plans. Contact your plan administrator for more information.
+You can’t deduct the amount deferred. It isn’t included as income in box 1 of your Form W-2.
+!
+CAUTION
+• Disability pensions shown on Form 1099-R if you haven’t reached the minimum retirement age set by your employer. But see Insurance Premiums for Retired Public Safety Officers in the instructions for lines 5a and 5b. Disability pensions received after you reach minimum retirement age and other payments shown on Form 1099-R (other than payments from an IRA) are reported on lines 5a and 5b. Payments from an IRA are reported on lines 4a and 4b. • Corrective distributions from a retirement plan shown on Form 1099-R of excess elective deferrals and excess contributions (plus earnings). But don’t include distributions from an IRA on line 1h. Instead, report distributions from an IRA on lines 4a and 4b.
+Line 1i
+Nontaxable Combat Pay Election
+If you elect to include your nontaxable combat pay in your earned income when figuring the EIC, enter the amount on line 1i. See the instructions for line 27a.
+Were You a Statutory Employee?
+If you were a statutory employee, the “Statutory employee” box in box 13 of your Form W-2 should be checked. Statutory employees include full-time life insurance salespeople and certain agent or commission drivers, certain traveling salespeople, and certain homeworkers. Statutory employees report the amount shown in box 1 of Form W-2 on a Schedule C along with any related business expenses.
+Missing or Incorrect Form W-2?
+Your employer is required to provide or send Form W-2 to you no later than February 2, 2026. If you don’t receive it by early February, use Tax Topic 154 to find out what to do. Even if you don’t get a Form W-2, you must still report your earnings. If you lose your Form W-2 or it is incorrect, ask your employer for a new one.
+Line 2a
+Tax-Exempt Interest
+If you received any tax-exempt interest (including any tax-exempt original issue discount (OID)), such as from municipal bonds, each payer should send you a Form 1099-INT or a Form 1099-OID. In general, your tax-exempt stated interest should be shown in box 8 of Form 1099-INT or, for a tax-exempt OID bond, in box 2 of Form 1099-OID, and your tax-exempt OID should be shown in box 11 of Form 1099-OID. Enter the total on line 2a. However, if you acquired a tax-exempt bond at a premium, only report the net amount of tax-exempt interest on line 2a (that is, the excess of the tax-exempt interest received during the year over the amortized bond premium for the year). Also, if you acquired a tax-exempt OID bond at an acquisition premium, only report the net amount of tax-exempt OID on line 2a (that is, the excess of tax-exempt OID for the year over the amortized acquisition premium for the year). See Pub. 550 for more information about OID, bond premium, and acquisition premium.
+Also include on line 2a any exempt-interest dividends from a mutual fund or other regulated investment company. This amount should be shown in box 12 of Form 1099-DIV.
+Don’t include interest earned on your IRA, health savings account, Archer or Medicare Advantage MSA, or Coverdell education savings account.
+Don’t include any amounts related to the forgiveness of PPP Loans on this line.
+!
+CAUTION
+Line 2b
+Taxable Interest
+Each payer should send you a Form 1099-INT or Form 1099-OID. Enter your total taxable interest income on line 2b. But you must fill in and attach Schedule B if the total is over $1,500 or any of the other conditions listed at the beginning of the Schedule B instructions applies to you.
+For more details about reporting taxable interest, including original issue discount or market discount on debt instruments and adjustments for amortizable bond premium or acquisition premium, see Pub. 550.
+Interest credited in 2025 on deposits that you couldn’t withdraw because of the bankruptcy or insolvency of the financial institution may not have to be included in your 2025 income. For details, see Pub. 550.
+If you get a 2025 Form
+1099-INT for U.S. savings bond
+TIP
+interest that includes amounts you reported before 2025, see Pub. 550.
+Line 3a
+Qualified Dividends
+Enter your total qualified dividends on line 3a. Qualified dividends are also included in the ordinary dividend total required to be shown on line 3b. Qualified dividends are eligible for a lower tax rate than other ordinary income. Generally, these dividends are shown in box 1b of Form(s) 1099-DIV. If you are including your child’s qualified dividends in the total on line 3a, check box 1 on line 3c. For more information, see the
+25
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 34 of 126, in reading order =====
+of formats, including text-only, Braille-ready files, browser-friendly HTML (other than tax forms), accessible PDF, and large print.
+Line 12e Standard Deduction or Itemized Deductions
+If you are filing Form 1040-SR,
+you can find a Standard Deduc-
+TIP
+tion Chart on the last page of that form. Don’t file the Standard Deduction Chart with your return.
+In most cases, your federal income tax will be less if you take the larger of your standard deduction or itemized deductions.
+Standard Deduction
+Most Form 1040 filers can find their standard deduction by looking at the amounts listed to the left of line 12e. Most Form 1040-SR filers can find their standard deduction by using the chart on the last page of Form 1040-SR. Exception 1—Dependent. Line 12a. If you checked a box on line 12a, use the Standard Deduction Worksheet for Dependents to figure your standard deduction.
+Someone claims you or your
+spouse as a dependent if they
+TIP
+list your or your spouse’s name and SSN in the Dependents section of their return.
+Exception 2—Spouse itemizes on a separate return. Line 12b. If you checked the box on line 12b, your standard deduction is zero, even if you were born before January 2, 1961, or were blind. Exception 3—Dual-status alien. Line 12c. If you checked the box on line 12c, your standard deduction is zero, even if you were born before January 2, 1961, or were blind. Exception 4—Born before January 2, 1961, or blind. Line 12d. If you checked any box on line 12d, figure your standard deduction by using the Standard Deduction Chart for People Who Were Born Before January 2, 1961, or Were Blind if you are filing Form 1040 or by using the chart on the last page of Form 1040-SR.
+Exception 5—Increased standard deduction for net qualified disaster loss. If you had a net qualified disaster loss and you elect to increase your standard deduction by the amount of your net qualified disaster loss, use Schedule A to figure your standard deduction. Qualified disaster loss refers to losses arising from certain disasters occurring in 2016 and subsequent years. See the Instructions for Form 4684 and Schedule A, line 16, for more information.
+Itemized Deductions
+To figure your itemized deductions, fill in Schedule A.
+If you made a section 962 election and are taking a deduction under section 250 with respect to any income inclusions under section 951A, don’t report the deduction on line 12e. Instead, report the tax with respect to a section 962 election on line 16 and include in the statement required by line 16 how you figured the section 250 deduction.
+!
+CAUTION
+Line 13a
+Qualified Business Income Deduction (Section 199A Deduction)
+To figure your Qualified Business Income Deduction, use Form 8995 or Form 8995-A as applicable.
+Use Form 8995 if: • You have qualified business income, qualified REIT dividends, or qualified PTP income (loss); • Your 2025 taxable income before the qualified business income deduction is less than or equal to $197,300 ($394,600 if married filing jointly); and • You aren’t a patron in a specified agricultural or horticultural cooperative.
+If you don’t meet these requirements, use Form 8995-A, Qualified Business Income Deduction. Attach whichever form you use (Form 8995 or 8995-A) to your return. See the Instructions for Forms 8995 and 8995-A for more information for figuring and reporting your qualified business income deduction.
+Line 13b
+Additional Deductions From Schedule 1-A, Line 38
+If you are eligible to claim a deduction for no tax on tips, no tax on overtime, no tax on car loan interest, and/or the enhanced deduction for seniors, enter on line 13b the amount, if any, from Schedule 1-A, line 38. See Schedule 1-A and the instructions for Schedule 1-A for more information.
+Line 16
+Tax
+Include in the total on the entry space on line 16 all of the following taxes that apply. • Tax on your taxable income. Figure the tax using one of the methods described later. • Tax from Form(s) 8814 (relating to the election to report child’s interest or dividends). Check the appropriate box. • Tax from Form 4972 (relating to lump-sum distributions). Check the appropriate box. • Tax with respect to a section 962 election (election made by a domestic shareholder of a controlled foreign corporation to be taxed at corporate rates) reduced by the amount of any foreign tax credits claimed on Form 1118. See section 962 for details. Check box 3 and enter the amount and “962” in the space next to that box. Attach a statement showing how you figured the tax. • Recapture of an education credit. You may owe this tax if you claimed an education credit in an earlier year, and either tax-free educational assistance or a refund of qualified expenses was received in 2025 for the student. See Form 8863 and its instructions for more details. Check box 3 and enter the amount and “ECR” in the space next to that box. • Any tax from Form 8621, line 16e, relating to a section 1291 fund. Check box 3 and enter the amount of the tax and “1291TAX” in the space next to that box. • Tax from Form 8978, line 14 (relating to partner’s audit liability under section 6226). Check box 3 and enter the amount of the liability and “Form 8978” in the space next to that box. If the
+34
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 36 of 126, in reading order =====
+amount on Form 8978, line 14, is negative, see the instructions for Schedule 3, line 6l. • Triggering event under section 965(i). If you had a triggering event under section 965(i) during the year and did not enter into a transfer agreement, check box 3 and enter the amount of the triggered deferred net 965 tax liability and enter “965INC” on the line next to that box. Do you want the IRS to figure the tax on your taxable income for you? Yes. See chapter 13 of Pub. 17 for details, including who is eligible and what to do. If you have paid too much, we will send you a refund. If you didn’t pay enough, we will send you a bill. No. Use one of the following methods to figure your tax. Tax Table or Tax Computation Worksheet. If your taxable income is less than $100,000, you must use the Tax Table, later in these instructions, to figure your tax. Be sure you use the correct column. If your taxable income is $100,000 or more, use the Tax Computation Worksheet right after the Tax Table. However, don’t use the Tax Table or Tax Computation Worksheet to figure your tax if any of the following applies. Form 8615. Form 8615 must generally be used to figure the tax on your unearned income over $2,700 if you are under age 18, and in certain situations if you are older.
+You must file Form 8615 if you meet all of the following conditions. 1. You had more than $2,700 of unearned income (such as taxable interest, ordinary dividends, or capital gains (including capital gain distributions)). 2. You are required to file a tax return. 3. You were either: a. Under age 18 at the end of 2025, b. Age 18 at the end of 2025 and didn’t have earned income that was more than half of your support, or c. A full-time student at least age 19 but under age 24 at the end of 2025 and didn’t have earned income that was more than half of your support. 4. At least one of your parents was alive at the end of 2025. 5. You don’t file a joint return in 2025.
+A child born on January 1, 2008, is considered to be age 18 at the end of 2025; a child born on January 1, 2007, is considered to be age 19 at the end of 2025; and a child born on January 1, 2002, is considered to be age 24 at the end of 2025. Schedule D Tax Worksheet. Use the Schedule D Tax Worksheet in the Instructions for Schedule D to figure the amount to enter on Form 1040 or 1040-SR, line 16, if: • You have to file Schedule D, line 18 or 19 of Schedule D is more than
+zero, and lines 15 and 16 of Schedule D are gains; or • You have to file Form 4952 and you have an amount on line 4g, even if you don’t need to file Schedule D. But if you are filing Form 2555, you must use the Foreign Earned Income Tax Worksheet instead. Qualified Dividends and Capital Gain Tax Worksheet. Use the Qualified Dividends and Capital Gain Tax Worksheet, later, to figure your tax if you don’t have to use the Schedule D Tax Worksheet and if any of the following applies. • You reported qualified dividends on Form 1040 or 1040-SR, line 3a. • You don’t have to file Schedule D and you reported capital gain distributions on Form 1040 or 1040-SR, line 7a. • You are filing Schedule D, and Schedule D, lines 15 and 16, are both more than zero. But if you are filing Form 2555, you must use the Foreign Earned Income Tax Worksheet instead. Schedule J. If you had income from farming or fishing, your tax may be less if you choose to figure it using income averaging on Schedule J. Foreign Earned Income Tax Worksheet. If you claimed the foreign earned income exclusion, housing exclusion, or housing deduction on Form 2555, you must figure your tax using the Foreign Earned Income Tax Worksheet.
+36
+Need more information or forms? Visit IRS.gov.
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 91 of 126, in reading order =====
+sporadic activity). Instead, see the Instructions for Recipient included on Form 1099-MISC, or 1099-NEC, to find out where to report that income. For more information about what is being reported on Form 1099-K, see the Instructions for Payee included on that form and visit IRS.gov/1099K.
+Line 8a
+Net operating loss (NOL) deduction. Enter any deduction for an NOL from an earlier year. Enter the amount in the preprinted parentheses (as a negative number). The amount of your deduction will be subtracted from the other amounts of income listed on lines 8b through 8z. See the Instructions for Form 172 for details.
+Line 8b
+Gambling. Enter gambling winnings not attributable to a trade or business. Gambling winnings include lotteries, raffles, a lump-sum payment from the sale of a right to receive future lottery payments, etc. For details on gambling losses, see the instructions for Schedule A, line 16.
+Attach Form(s) W-2G to Form
+1040 or 1040-SR if any federal
+TIP
+income tax was withheld.
+Line 8c
+Cancellation of debt. Enter any canceled debt. Canceled debt may be shown in box 2 of Form 1099-C. However, part or all of your income from cancellation of debt may be nontaxable. See Pub. 4681 or go to IRS.gov and enter “canceled debt” or “foreclosure” in the search box.
+Line 8d
+Foreign earned income exclusion and housing exclusion from Form 2555. Enter the amount of your foreign earned income and housing exclusion from Form 2555, line 45. Enter the amount in the preprinted parentheses (as a negative number). The amount from Form 2555, line 45, will be subtracted from the other amounts of income listed on lines 8a through 8c and lines 8e through 8z.
+Complete the Foreign Earned Income Tax Worksheet if you enter an amount on Form 2555, line 45.
+Line 8e
+Income from Form 8853. Enter the total of the amounts from Form 8853, lines 8, 12, and 26. See Pub. 969.
+You may have to pay an additional tax if you received a taxable distribution from an Archer MSA or Medicare Advantage MSA. See the Instructions for Form 8853.
+!
+CAUTION
+Line 8f
+Income from Form 8889. Enter the total of the amounts from Form 8889, lines 16 and 20.
+You may have to pay an additional tax if you received a taxable distribution from a health savings account. See the Instructions for Form 8889.
+!
+CAUTION
+Line 8h
+Jury duty pay. Enter any jury duty pay and see the instructions for line 24a.
+Line 8i
+Prizes and awards. Enter prizes and awards but see the instructions for line 8m, Olympic and Paralympic medals and USOC prize money, later.
+Line 8j
+Activity not engaged in for profit income. See Pub. 525.
+Line 8k
+Stock options. Enter any income from the exercise of stock options not otherwise reported on Form 1040 or 1040-SR, line 1h.
+Line 8l
+Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property. Also see the instructions for line 24b, later.
+Line 8m
+Olympic and Paralympic medals and USOC prize money. The value of Olympic and Paralympic medals and the amount of United States Olympic Committee (USOC) prize money you receive on account of your participation in the Olympic or Paralympic Games may be nontaxable. These amounts should be reported to you in box 3 of Form 1099-MISC. To see if these amounts are nontaxable, first figure your adjusted gross income, including the amount of your medals and prize money. If your adjusted gross income is not more than $1,000,000 ($500,000 if married filing separately), these amounts are nontaxable and you should include the amount in box 3 of Form 1099-MISC on line 8m, then subtract it by including it on line 24c.
+Line 8n
+Section 951(a) inclusion. Section 951 generally requires that a U.S. shareholder of a controlled foreign corporation include in income its pro rata share of the corporation’s subpart F income and its amount determined under section 956. Enter on line 8n the sum of any amounts reported on lines 1a through 1h and line 2 of your Forms 5471, Schedule(s) I.
+Line 8o
+Section 951A(a) inclusion. Section 951A generally requires that a U.S. shareholder of a controlled foreign corporation include in income its global intangible low-taxed income (GILTI). Enter on line 8o from your Forms 8992 the sum of any amounts reported on Part II, line 5. Remember to attach copies of your Forms 8992.
+If you made a section 962 election and have an income inclusion under section 951 or 951A, do not report that income on line 8n or 8o, as applicable. Instead, report the tax with respect to the section 962 election on Form 1040 or 1040-SR, line 16, and attach a statement showing how you figured the tax that includes the gross amounts of section 951 and section 951A income.
+!
+CAUTION
+91
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 95 of 126, in reading order =====
+Medicare premiums you voluntarily pay to obtain insurance in your name that is similar to qualifying private health insurance can be used to figure the deduction. Amounts paid for health insurance coverage from retirement plan distributions that were nontaxable because you are a retired public safety officer can’t be used to figure the deduction.
+For more details, see Instructions for Form 7206.
+If you qualify to take the deduction, use the Self-Employed Health Insurance Deduction Worksheet to figure the amount you can deduct. Exceptions. Use Form 7206 instead of the Self-Employed Health Insurance Deduction Worksheet in these instructions to figure your deduction if any of the following applies. • You had more than one source of income subject to self-employment tax. • You file Form 2555. • You are using amounts paid for qualified long-term care insurance to figure the deduction. Use Pub. 974 instead of the worksheet in these instructions if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit.
+Line 18
+Penalty on Early Withdrawal of Savings
+The Form 1099-INT or Form 1099-OID you received will show the amount of any penalty you were charged.
+Lines 19a, 19b, and 19c
+Alimony Paid
+Line 19a
+If you made payments to or for your spouse or former spouse under a divorce or separation agreement entered into on or before December 31, 2018, you may be able to take this deduction. You can’t take a deduction for alimony payments you made to or for your spouse if you
+entered into your divorce or separation agreement after December 31, 2018, or if you entered into the agreement on or before December 31, 2018, and the agreement was changed after December 31, 2018, to expressly provide that alimony received is not included in your former spouse’s income. Use Tax Topic 452 or see Pub. 504.
+Line 19c
+On line 19c, enter the month and year of your original divorce or separation agreement that relates to this deduction for alimony paid.
+Line 20
+IRA Deduction
+If you made any nondeductible
+contributions to a traditional
+TIP
+individual retirement arrangement (IRA) for 2025, you must report them on Form 8606.
+You are entitled to a deduction
+for your contribution to a tradi-
+TIP
+tional IRA regardless of age.
+If you made contributions to a traditional IRA for 2025, you may be able to take an IRA deduction. But you, or your spouse if filing a joint return, must have had earned income to do so. For IRA purposes, earned income includes alimony and separate maintenance payments reported on Schedule 1, line 2a. If you were a member of the U.S. Armed Forces, earned income includes any nontaxable combat pay you received. If you were self-employed, earned income is generally your net earnings from self-employment if your personal services were a material income-producing factor. For more details, see Pub. 590-A. A statement should be sent to you by June 1, 2026, that shows all contributions to your traditional IRA for 2025.
+Use the IRA Deduction Worksheet to figure the amount, if any, of your IRA deduction. But read the following list before you fill in the worksheet. 1. You can’t deduct contributions to a Roth IRA. But you may be able to take the retirement savings contributions credit (saver’s credit). See the instructions for Schedule 3, line 4.
+2. If you are filing a joint return and you or your spouse made contributions to both a traditional IRA and a Roth IRA for 2025, don’t use the IRA Deduction Worksheet in these instructions. Instead, see Pub. 590-A to figure the amount, if any, of your IRA deduction. 3. You can’t deduct elective deferrals to a 401(k) plan, 403(b) plan, section 457 plan, SIMPLE IRA plan, or the federal Thrift Savings Plan. Except for designated Roth contributions, these amounts aren’t included as income in box 1 of your Form W-2. 4. If you made contributions to your IRA in 2025 that you deducted for 2024, don’t include them in the worksheet. 5. If you received income from a nonqualified deferred compensation plan or nongovernmental section 457 plan that is included in box 1 of your Form W-2, or in box 1 of Form 1099-NEC, don’t include that income on line 8 of the worksheet. The income should be shown in (a) box 11 of your Form W-2, (b) box 12 of your Form W-2 with code Z, or (c) box 15 of Form 1099-MISC. If it isn’t, contact your employer or the payer for the amount of the income. 6. You must file a joint return to deduct contributions to your spouse’s IRA. Enter the total IRA deduction for you and your spouse on line 20. 7. Don’t include rollover contributions in figuring your deduction. Instead, see the instructions for Form 1040 or 1040-SR, lines 4a and 4b. 8. Don’t include trustees’ fees that were billed separately and paid by you for your IRA. 9. Don’t include any repayments of qualified reservist distributions. You can’t deduct them. For information on how to report these repayments, see Qualified reservist repayments in Pub. 590-A. 10. If the total of your IRA deduction on line 20 plus any nondeductible contributions to your traditional IRAs shown on Form 8606 is less than your total traditional IRA contributions for 2025, see Pub. 590-A for special rules.
+Were You Covered by a Retirement Plan? If you were covered by a retirement plan (qualified pension,
+95
+
+
+===== i1040gi (2025; printed date 2026-02-25) page 114 of 126, as laid out =====
+tangible personal property. See Pub. 526                      Line 17l. Enter any tax on accumula-                              2. Form 8933/Form 4255, line 2a,
+for more information.                                         tion distribution of trusts. See Form                          columns (o)(1), (o)(2), (p)(1), and/or (p)
+Line 17h. Enter any additional tax on                         4970 for more information.                                     (2). If you entered an amount in more
+income you received from a nonquali-                                                                                         than one column, enter the total on
+                                                              Line 17m. Enter any excise tax on in-
+fied deferred compensation plan that                                                                                         line 17z. Identify as “PWA8933.”
+                                                              sider stock compensation from an expa-
+fails to meet the requirements of section                     triated corporation. See section 4985.                            3. Any amount from Form 4255,
+409A. This income should be shown in                                                                                         columns (o)(1), (o)(2), (p)(1), and/or (p)
+                                                              Line 17n. Enter any look-back interest
+box 12 of Form W-2 with code Z, or in                                                                                        (2) not reported elsewhere. If you en-
+                                                              under section 167(g) or 460(b). See
+box 15 of Form 1099-MISC. The tax is                                                                                         tered an amount in more than one col-
+                                                              Form 8697 or 8866 for more informa-
+20% of the amount required to be inclu-                                                                                      umn, enter the total on line 17z. Identify
+                                                              tion.
+ded in income plus an interest amount                                                                                        as “NPWA.”
+determined under section 409A(a)(1)(B)                        Line 17o. Enter any tax on non-effec-
+(ii). See section 409A(a)(1)(B) for de-                       tively connected income for any part of                           • Form 8978 adjustment. Complete
+                                                              the year you were a nonresident alien.                         the Negative Form 8978 Adjustment
+tails.
+                                                              See the Instructions for Form 1040-NR                          Worksheet—Schedule 2 (Line 17z) if
+Line 17i. Enter any additional tax on                                                                                        you are filing Form 8978 and completed
+                                                              for more information.
+compensation you received from a non-                                                                                        the worksheet in the Schedule 3, line 6l,
+qualified deferred compensation plan                          Line 17p. Enter any interest amount
+                                                                                                                             instructions and the amount on line 3 of
+described in section 457A if the com-                         from Form 8621, line 16f, relating to
+                                                                                                                             that worksheet is negative.
+pensation would have been includible in                       distributions from, and dispositions of,
+your income in an earlier year except                         stock of a section 1291 fund.                                            If you file Form 8621, don’t en-
+that the amount wasn’t determinable un-                       Line 17q. Enter any interest amount                                !     ter the amount from line 9c on
+                                                                                                                             CAUTION line 17z. Instead, see the In-
+til 2025. The tax is 20% of the amount                        from Form 8621, line 24.
+required to be included in income plus                                                                                       structions for Form 8621 for how to re-
+                                                              Line 17z. Use line 17z to report any                           port this amount.
+an interest amount determined under                           taxes not reported elsewhere on your re-
+section 457A(c)(2). See section 457A                          turn or other schedules. List the type and
+for details.                                                  amount of tax.                                                 Line 19
+Line 17j. Enter any section 72(m)(5)                              Other taxes to be listed include the                       Recapture of Net EPE From Form
+excess benefits tax. See Pub. 560 for                         following.                                                     4255
+more information.                                                 • The prevailing wage and appren-
+                                                              ticeship penalties (PWA) from Form                             Enter the recapture amount of the net
+Line 17k. If you received an excess                                                                                          EPE claimed on Form 4255, line 1d,
+parachute payment (EPP), you must pay                         4255 for the following:
+                                                                                                                             column (l), related to the credit from
+a 20% tax on it. This tax should be                               1. Form 7210/Form 4255, line 1c,                           Form 3468, Part IV.
+shown in box 12 of Form W-2 with code                         columns (o)(1), (o)(2), (p)(1), and/or (p)
+K. If you received a Form 1099-NEC,                           (2). If you entered an amount in more
+the tax is 20% of the EPP shown in                            than one column, enter the total on
+box 3. Enter this amount on line 17k.                         line 17z. Identify as “PWA7210.”
+
+ Negative Form 8978 Adjustment Worksheet—Schedule 2 (Line 17z)
+ Complete this worksheet if you completed line 3 on the Negative Form 8978 Adjustment Worksheet in the Schedule 3,
+ line 6l, instructions.
+ 1. Enter the sum of any chapter 1 taxes* (other than your negative Form 8978 adjustment) reported in Part II of
+     Schedule 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   1.
+ 2. Enter as a positive number the negative amount from line 3 of the Negative Form 8978 Adjustment Worksheet in
+     the Schedule 3, line 6l, instructions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          2.
+ 3. Is the amount on line 1 more than the amount on line 2?
+          Yes.      List the type (Form 8978 ADJ) and the amount from line 2 as a negative number (in parentheses) on line 17z.
+      No.      List the type (Form 8978 ADJ) and the amount from line 1 as a negative number (in parentheses) on line 17z.
+ Combine this amount with any other amounts reported on line 17z to complete the line 17z entry space.
+ * Chapter 1 taxes include taxes from sections 1 through 1400Z-2 of the Code, as well as certain amounts the Code treats as chapter 1 taxes. Generally,
+ this does not include amounts reported on Schedule 2, lines 4, 7, 9, 11–13, 17k–17m, or 17z (other than chapter 1 taxes).
+
+
+
+
+114
+
+
+===== i1040s8812 (2025; printed date 2026-01-23) page 3 of 9, in reading order =====
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 6
+Add the number of “Credit for other dependents” boxes checked in row (7) of the Dependents section on Form 1040 or 1040-SR (row (6) on Form 1040-NR) and enter the result on line 6.
+You can’t check both the child tax credit box and the credit for other dependents box for the same person.
+!
+CAUTION
+Line 13
+Enter the amount from Credit Limit Worksheet A.
+When completing Credit Limit Worksheet A, you may be instructed to complete Credit Limit Worksheet B if you meet certain conditions. Complete Credit Limit Worksheet B only if you meet all of the following. 1. You are claiming one or more of the following credits. a. Mortgage interest credit, Form 8396. b. Adoption credit, Form 8839. c. Residential clean energy credit, Form 5695, Part I. d. District of Columbia first-time homebuyer credit, Form 8859. 2. You are not filing Form 2555. 3. Line 4 of Schedule 8812 is more than zero.
+Part II-A—Additional Child Tax Credit for All Filers
+If the amount on line 12 is more than line 14, you may be
+able to take the additional child tax credit. Complete your
+TIP
+Form 1040, or Form 1040-SR through line 27a (or Form 1040-NR through line 26). Also, complete Schedule 3, (Form 1040) line 11, before completing Part II-A.
+If you file Form 2555, you cannot claim the additional child tax credit.
+!
+CAUTION
+Bona Fide Residents of Puerto Rico
+If you were a bona fide resident of Puerto Rico, you may be eligible to claim the ACTC if you had at least one qualifying child. You can claim the ACTC in Part II of Form 1040-SS, U.S. Self-Employment Tax Return (Including the Additional Child Tax Credit for Bona Fide Residents of Puerto Rico), instead of Form 1040 or 1040-SR and Schedule 8812 if you aren’t required to file Form 1040 or 1040-SR.
+To determine your ACTC on Schedule 8812, complete Part II-A and II-B as follows. On line 18a, include only earned income
+you reported on Form 1040 or 1040-SR. Don’t include income earned in Puerto Rico, which you exclude from U.S. tax as a bona fide resident of Puerto Rico. On line 21, include all your withheld social security, Medicare, and Additional Medicare taxes, including those taxes withheld by Puerto Rican employers that are shown on Puerto Rico Form(s) 499R-2/W-2PR.
+Generally, you were a bona fide resident of Puerto Rico if, during 2025, you: • Met the presence test, • Did not have a tax home outside of Puerto Rico, and • Did not have a closer connection to the United States or to a foreign country than you have to Puerto Rico.
+For more information on bona fide resident status, see Pub. 570.
+Line 15
+Line 15 has been reserved for future use
+Line 18a
+If you have net earnings from self-employment and you use either optional method to figure those net earnings, use the Earned Income Worksheet, later, to figure the amount to enter on line 18a; otherwise, all other taxpayers can use the Earned Income Chart, later, to figure the amount to enter on line 18a.
+Income excluded under a tax treaty is also excluded from the computation of earned income on line 18a.
+!
+CAUTION
+Line 18b
+Enter on line 18b the total amount of nontaxable combat pay that you (and your spouse if filing jointly) received in 2025. This amount will be reported either on line 1i of Form 1040, or 1040-SR, or should be shown in Form W-2, box 12, with code Q.
+Part II-B—Certain Filers Who Have Three or More Qualifying Children and Bona Fide Residents of Puerto Rico
+Line 21
+If you are completing Part II-B and your employer withheld or you paid Additional Medicare Tax or tier 1 RRTA tax, use the Additional Medicare Tax and RRTA Tax Worksheet, later, to figure the amount to enter on line 21.
+Withheld social security, Medicare, and Additional
+Medicare taxes should be shown on Form(s) W-2, boxes
+TIP
+4 and 6, and Puerto Rico Form(s) 499R-2/W-2PR, boxes 21 and 23.
+3
+
+
+===== i8615 (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 10, in reading order =====
+2025
+Instructions for Form 8615
+Tax for Certain Children Who Have Unearned Income
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8615 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form8615.
+General Instructions
+Purpose of Form
+For children under age 18 and certain older children described below in Who Must File, unearned income over $2,700 is taxed at the parent's rate if the parent's rate is higher than the child's. If the child's unearned income is more than $2,700, use Form 8615 to figure the child's tax.
+Unearned Income
+Unearned income is generally all income other than salaries, wages, and other amounts received as pay for work actually performed (earned income). It includes taxable interest, dividends, capital gains (including capital gain distributions), rents, royalties, pension and annuity income, taxable scholarship and fellowship grants not reported on Form W-2, unemployment compensation, alimony, the taxable part of social security and pension payments, and income (other than earned income) received as the beneficiary of a trust.
+Tip: For more information about the special rules regarding scholarship and fellowship grants, see Chapter 1, Scholarships, Fellowship Grants, Grants and Tuition Reductions, in Pub. 970, Tax Benefits for Education.
+Who Must File
+Form 8615 must be filed for any child who meets all of the following conditions.
+1. The child had more than $2,700 of unearned income.
+2. The child is required to file a tax return.
+3. The child either:
+a. Was under age 18 at the end of 2025,
+b. Was age 18 at the end of 2025 and didn’t have earned income that was more than half of the child's support, or
+c. Was a full-time student at least age 19 and under age 24 at the end of 2025 and didn’t have earned income that was more than half of the child's support.
+(Earned income is defined later. Support is defined below.)
+4. At least one of the child's parents was alive at the end of 2025.
+5. The child doesn’t file a joint return for 2025.
+For these rules, the term “child” includes a legally adopted child and a stepchild. These rules apply whether or not the child is a dependent. These rules don’t apply if neither of the child’s parents were living at the end of the year.
+Support. Your support includes all amounts spent to provide the child with food, lodging, clothing, education, medical and dental care, recreation, transportation, and similar necessities. To figure your child’s support, count support provided by you, your child, and
+others. However, a scholarship received by your child isn’t considered support if your child is a full-time student. For details, see Pub. 501, Dependents, Standard Deduction, and Filing Information.
+Certain January 1 birthdays. Use the following chart to determine whether certain children with January 1 birthdays meet condition 3 under Who Must File, earlier.
+IF you were born on...
+THEN, at the end of 2025, you are considered to be...
+January 1, 2008
+18*
+January 1, 2007
+19**
+January 1, 2002
+24***
+* This child isn't under age 18. The child meets condition 3 only if the child didn't have earned income that was more than half of the child's support. ** This child meets condition 3 only if the child was a full-time student who didn't have earned income that was more than half of the child's support. *** Don’t use Form 8615 for this child.
+Tip: The parent may be able to elect to report the child’s interest, ordinary dividends, and capital gain distributions on the parent’s return. If the parent makes this election, the child won’t have to file a return or Form 8615. However, the federal income tax on the child’s income, including qualified dividends and capital gain distributions, may be higher if this election is made. For more details, see Form 8814, Parents’ Election To Report Child's Interest and Dividends.
+Which Parent’s Return To Use
+If a child’s parents are married to each other and file a joint return, use the joint return to complete Form 8615. For other situations when the parents do not file a joint return, see Parents Who Don't File a Joint Return, next.
+Parents Who Don’t File a Joint Return
+For parents who don’t file a joint return, the following discussions explain which parent's tax return must be used to figure the tax.
+Parents are married. If the child's parents file separate returns, use the return of the parent with the greater taxable income. Parents not living together. If the child's parents are married to each other but not living together, and the parent with whom the child lives (the custodial parent) is considered unmarried, use the return of the custodial parent. If the custodial parent isn’t considered unmarried, use the return of the parent with the greater taxable income. For an explanation of when a married person living apart from their spouse is considered unmarried, see Head of Household in Pub. 501.
+Parents are divorced. If the child's parents are divorced or legally separated, and the parent who had custody of the child for the greater part of the year (the custodial parent) hasn’t remarried, use the return of the custodial parent. Custodial parent remarried. If the custodial parent has remarried, the stepparent (rather than the noncustodial parent) is treated as the child's other parent. Therefore, if the custodial parent
+Instructions for Form 8615 (2025) Catalog Number 28914R
+Oct 22, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 1 of 6, in reading order =====
+Instructions for Form 8978 (Including Schedule A)
+(Rev. December 2024)
+Partner’s Additional Reporting Year Tax For use with Form 8978 (Rev. January 2023)
+Contents
+Page
+What’s New . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 Purpose of This Form . . . . . . . . . . . . . . . . . . . . . . . . 1 Definitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 General Instructions . . . . . . . . . . . . . . . . . . . . . . . . . 2 Who Must File . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Where and When To File . . . . . . . . . . . . . . . . . . . 2 Completing Form 8978 and Schedule A . . . . . . . . 2 Specific Instructions for Form 8978 . . . . . . . . . . . . . . 4 Specific Instructions for Schedule A (Form 8978) . . . . 5 Inconsistent Positions . . . . . . . . . . . . . . . . . . . . . . . . 5
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8978 and its instructions, such as legislation enacted after they were published, go to IRS.gov/Form8978.
+What’s New
+In general, adjustments from multiple Forms 8986 received from partnerships can be reported by a partner on one Schedule A (Form 8978) as long as the adjustments are from the same source type. Totals from the Schedule A are carried by the partner to Form 8978. However, adjustments from Forms 8986 related to administrative adjustment requests (AARs) must be separated from adjustments from audits under the centralized partnership audit regime of the Bipartisan Budget Act of 2015 (BBA). For this reason, check boxes have been added to Form 8978 and its Schedule A to indicate the source of the adjustment(s) being reported: AAR filing or BBA audit.
+If a partner has adjustments from more than one source (AAR filing or BBA audit), each source type must be reported on a separate Form 8978 and Schedule A. The partner indicates the source of adjustment using the check boxes. Schedule A adjustments related to an AAR filing are carried to a Form 8978 with the “AAR Filing” box checked. Schedule A adjustments related to a BBA audit are carried to a Form 8978 with the “BBA Audit” box checked.
+Because each Form 8978 and its Schedule A only provide for 4 years of reporting, if there are more than 4 years of adjustments for either source, the partner must file multiple Forms 8978 and Schedules A relating to that source. See Reporting adjustments from both an audit and from an AAR.
+Purpose of This Form
+Partners (other than pass-through partners such as partnerships or S corporations) use Form 8978 and Schedule A (Form 8978) to report adjustments shown on Forms 8986 received from partnerships that have elected to push out adjustments to partnership-related items to their partners.
+Note: An entity such as a trust or an estate can be both a taxable partner and pass-through partner. For adjustments to
+items that are taxable to the entity partner, it should use Form 8978; and for adjustments to items that pass through to the partner's owners or beneficiaries, it should follow the Forms 8985 and 8986 instructions for pass-through partners.
+The Schedule A (Form 8978) lists all the adjustments a partner receives on Form 8986. Schedule A is also used to report any related amounts and adjustments not reported on Form 8986 which may result from changes to partner-level tax attributes as a result of adjustments from Form 8986.
+Form 8978 should only be used for changes to a partner’s income tax. Any non-income tax changes that are related to the income tax adjustments on Form 8986 received by the partner, such as self-employment tax changes, should be reflected on an amended return for the partner’s first affected year. The amended return should include a statement that explains how the change to non-income tax was calculated, and the source of the adjustment. See Instructions for IRS.gov/Form1040X for further information.
+Non-pass-through partners reporting credit amounts on Form 8978. Partners other than pass-through partners (such as partnerships or S corporations) use Form 8978 and Schedule A (Form 8978) to calculate the tax in their reporting year from adjustments shown on Forms 8986 (pushout statement) originating from a BBA partnership because of a BBA examination or a BBA partnership AAR filing. The partner's reporting year is the partner's tax year that includes the date the audited BBA partnership or BBA partnership that filed an AAR furnished the Forms 8986 to its partners. These partners do not report on Form 3800 any changes to credits reported on the pushout statement. Instead, Form 8978 is used to calculate the change in tax for the first affected year and any intervening years of the partner that result from the adjustments included on the pushout statement (including adjustments to credits). The first affected year is the partner's tax year that includes the end of the audited partnership's reviewed year or the year for which the AAR was filed. The intervening years are the partner's tax years that end after the first affected year and before the reporting year. The total change of tax for these years is then reported on Form 8978 as an increase/ decrease to the reporting year tax. Because the total tax change is reported on Form 8978, which is then used to change the reporting year tax, a refund claim is not made by the partner and the adjustments to credits reported on Form 8978 should not be duplicated on Form 3800. See Exception below pertaining to “Form 3800 for Form 8978 Calculation Only,” which will not duplicate reported credits but only support the calculation contained on the Form 8978. However, any carryforward credit amounts after the first affected year and any intervening years are reported on Form 3800 for the reporting year and reported as carryforwards (if appropriate) on Form 3800 in years after the reporting year.
+Instructions for Form 8978 (Rev. 12-2024) Catalog Number 69657Z
+Dec 27, 2024
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 2 of 6, in reading order =====
+Exception: In preparing Form 8978, the partner may
+attach Forms 3800 to support the applicable first
+TIP
+affected year or intervening year(s) calculations by labeling each Form 3800 attachment in each header with: “Form 3800 for Form 8978 Calculation Only.”
+Definitions
+AAR partnership is a BBA partnership (see below) which has filed an administrative adjustment request (AAR) under section 6227. Additional reporting year tax is the partner’s change in chapter 1 tax for the reporting year after taking into account the adjustments. Affected partner is a partner that held an interest in a pass-through partner at any time during the tax year of the pass-through partner to which the adjustments in the statement relate. Applicable tax year is any tax year that is impacted by the audit adjustments shown on Form 8986. For example, if the adjustments are from tax year 2020 (first affected year), that year would be impacted as well as any year between the first affected year and the reporting year that had related changes to partner-level tax attributes. Audited partnership, for purposes of Form 8978, is a BBA partnership that made the election under section 6226 to have its partners take into account their share of adjustments for partnership-related items. BBA AAR is an administrative adjustment request filed by a BBA partnership. BBA partnership is a partnership that is subject to the centralized partnership audit regime that was enacted into law by section 1101 of the Bipartisan Budget Act of 2015 (BBA). First affected year is the partner’s tax year that includes the end of the audited partnership’s reviewed year(s). Each reviewed year of an audited partnership should have a corresponding first affected year for each partner. Intervening years include the partner’s tax years that end after the first affected year and before the reporting year. Non-pass-through partner is a partner that is other than a pass-through partner. Pass-through partner is a pass-through entity that holds an interest, either directly or indirectly, in a partnership. Pass-through entities include partnerships required to file a return under section 6031(a), S corporations, trusts (other than wholly owned trusts disregarded as separate from their owners for federal tax purposes), and decedents’ estates. For this purpose, a pass-through entity is not a wholly owned entity disregarded as separate from its owner for federal tax purposes.
+Note: An entity partner can be both a non-pass-through partner and pass-through partner. To the extent the adjustments an entity partner receives on a Form 8986 relate to items that are taxable at the entity level, it is considered a non-pass-through partner and with regard to adjustments that pass through to its owners/beneficiaries it is considered a pass-through partner.
+Reporting year is the partner’s tax year(s) that includes the date the audited or AAR partnership furnished the Forms 8986 to its partners. The date the audited partnership or BBA partnership that filed an AAR furnished Forms 8986 to its partners is found on Form 8986, Part II, item G. For example, if the Form 8986, Part II, item G, date is 06/15/2023 and the partner receiving the Form 8986 is a calendar-year-end partner, that partner’s reporting year is tax year ending 12/31/2023. Reviewed year is the audited or AAR partnership’s tax year to which the partnership adjustment(s) relates. Reviewed year partner is any person that held an interest in the audited or AAR partnership at any time during the partnership’s reviewed year.
+General Instructions
+Who Must File
+Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978 to report any additional reporting year tax as a result of taking into account the partner’s share of the reviewed year(s) adjustments.
+Where and When To File
+A reviewed year partner or affected partner must file Form 8978 with a federal income tax return for the partner’s reporting year.
+Example 1. Where and when to file. On March 1, 2024, an audited partnership furnishes Forms 8986 to its two partners. One of these reviewed year partners is a calendar year individual and the other is a pass-through partner. On January 15, 2025, the pass-through partner, in turn, furnishes Forms 8986 to its two partners who are calendar year individuals. The reporting year for all three individuals is the tax year that includes March 1, 2024. Because the partners all have a calendar year end, the reporting year is the 2024 tax year. The partners must each attach a completed Form 8978 to their individual income tax returns which are due April 15, 2025 (without regard to extensions).
+Completing Form 8978 and Schedule A
+What to report on Form 8978 and Schedule A (Form 8978). The specific adjustments listed on Form 8986 received by a reviewed year or affected partner, and other adjustments from partner-level tax attributes that have changed as a result of taking into account the adjustments, should be listed on the partner’s Schedule A under lines 1, 3, and 5 for income, deductions, and credits, respectively, for the applicable tax year. The totals on lines 2, 4, and 6 of Schedule A are reported on lines 1b, 3b, and 9b, respectively, of Form 8978.
+Note. Tax attribute schedules should be adjusted to the extent adjustments to non-income items were received. For example, if the partner’s Form 8986 reflected a decrease to the partner’s share of recourse liabilities, this could change the partner’s amount at risk, which in turn could result in an adjustment on Schedule A to reduce the allowable loss from the partnership. In this example the partner's at risk schedule should be adjusted and an increase to income should be reported on Schedule A to reflect the decrease to the previously reported loss from the partnership.
+Tax calculations. Taxes should be figured and shown on a separate statement. In general, non-pass-through partners that receive adjustments from a Form 8986 should figure the additional reporting year tax as if all the adjustments on Form 8986 had been included on the partner’s first affected year return using a statement attached to Form 8978 to support the amounts reported on lines 6 and 7 of the Form 8978. The additional reporting year tax from line 14 is then reported on the partner’s reporting year income tax return.
+Columns (a) through (d). Columns (a) through (d) on Form 8978 and Schedule A can be used for adjustments for the first affected year or intervening years. See Receipt of multiple Forms 8986, later.
+Years to include and exclude on Form 8978 and Sched- ule A. Only applicable tax years (see Definitions, earlier) need to be shown on Form 8978 and Schedule A. A year that is not impacted does not have to be shown on the form or schedule. For example, if the first affected year is 2020 and the reporting year is 2025, years 2021–2024 are considered intervening years. If the only intervening year impacted is 2023 (that is, 2023 is the only intervening year that had related changes to partner-level
+2
+Instructions for Form 8978 (Dec. 2024)
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 3 of 6, in reading order =====
+tax attributes as a result of the 2020 adjustments), the form and schedule only need to show 2020 and 2023.
+Receipt of multiple Forms 8986. If a partner receives multiple Forms 8986 for different years, a column on the form and schedule could be both an affected year and an intervening year.
+Note. If all of the adjustments from Forms 8986 cannot fit on one Schedule A (Form 8986), multiple Schedules A can be attached. If more than one Schedule A is needed, enter the totals from all Schedule A lines 2, 4, and 6 on the corresponding Form 8978 lines 1b, 3b, and 9b, respectively.
+Reporting adjustments related to an AAR. Adjustments from an AAR are reported separately from adjustments from a BBA audit on Forms 8978 and Schedules A. A checkmark in box 1 or 2 of Part I, item A of Form 8986 indicates the adjustments are related to an audit of a BBA partnership. A checkmark in box 3 or 4 of Part I, item A of Form 8986 indicates the adjustments are related to an AAR. If a partner has no adjustments from a Form 8986 that are related to an audit, but only adjustments related to an AAR, only the AAR-related Form 8978 and Schedule A need to be included. If one or more adjustments are from a Form 8986 that is related to an AAR, a separate Form 8978 and Schedule A (Form 8978) must be completed to report the tax impact of these adjustments and calculate the correct interest. The Form 8978 and its Schedule A should be filled out in the same way as for an audit-related Form 8978 and its Schedule A. Select the “AAR Filing” checkbox at the top of the Form 8978 and the Schedule A and enter the employer identification number of the entity that issued the Form 8986.
+Note. If all adjustments are AAR-related, only one Form 8978 and one Schedule A need to be completed.
+Reporting adjustments related to a BBA audit. The following example shows how adjustments reported on Form 8986 related to a BBA audit are reported on Form 8978 and its Schedule A.
+Example 2. Completing Form 8978 and Schedule A for an audit-related Form 8986. On June 10, 2024, Bill Jones, who files as a single individual, calendar-year taxpayer, receives a Form 8986 from an audited partnership of which Bill is a partner. The Form 8986 is for reviewed year 2021. Part II, box G, of the Form 8986 indicates that the audited partnership issued Forms 8986 to its partners on June 8, 2024. Because June 8, 2024, is within Bill’s tax year ending December 31, 2024, Bill must report these adjustments on his 2024 Form 1040 income tax return and attach Form 8978. The Form 8986 indicates that Bill's share of the adjustments includes a $15,000 increase to ordinary income and a $10,000 decrease in other deductions, in Part V of Form 8986, and a $6,000 decrease to capital gains, shown as a negative amount in Part V of Form 8986. Bill determines that the adjustments shown on Form 8986 are from a partnership that he treats as a section 469 passive activity for tax purposes. Bill previously reported no capital gains or losses on his Forms 1040 in 2021 and 2022 due to reported capital gains being completely offset by reported capital losses, and now has a $6,000 decrease to capital gains (increased capital loss). Due to the $3,000 annual capital loss limitation, the $6,000 capital loss adjustment is taken in $3,000 annual increments. So, Bill claims a $3,000 capital loss in 2021 and the remaining $3,000 capital loss in 2022. Bill enters the ordinary income, the capital gain/loss adjustments, and the appropriate tracking numbers on Schedule A (Form 8978), lines 1a and 1b, respectively. After taking into account the BBA income adjustment for 2021, Bill determines that there are $5,000 in previously suspended
+passive activity losses that can be used. He enters the $5,000 that he has determined is available for offset as a negative amount on line 1c. Bill carries the totals from lines 2 and 4 of Schedule A to Form 8978, lines 1b and 3b, respectively. Bill also completes lines 1a, 2, 3a, and 4 on the Form 8978, according to the instructions. Bill attaches to Form 8978 a statement that shows how his tax year 2021 corrected taxable income, income tax, and AMT, if applicable, were figured. He includes the income adjustment as an increase to income and the deduction adjustment as a decrease to deductions. Bill carries the amounts figured in the statement to lines 5, 6, and 8 of Form 8978. He enters his corrected tax liability for tax year 2021 on line 11 of Form 8978. He enters his income tax as previously reported for tax year 2021 on line 12 of Form 8978 and subtracts this amount from the amount on line 11 to obtain the increase or decrease to tax, which he enters on line 13. If any applicable penalties are shown on Form 8986, Part V, Bill must attach a statement to his Form 8978 that shows how the additional penalties that result from the additional tax were figured. If penalties are applicable, Bill needs to include this amount on line 15 of Form 8978. Because Part V of the Form 8986 Bill received indicates that the section 6662 substantial understatement penalty applies, Bill prepares a separate calculation which shows that the additional $3,408 in tax reported on line 13, column (a), of the Form 8978 does not exceed the $5,000 threshold required for the penalty to apply. He attaches this separate penalty calculation statement to his return and enters zero on line 15 of his Form 8978. Bill figures his additional interest on the increase in tax shown on line 14 of his Form 8978 from April 15, 2022 (the due date of his 2021 return), up to the date the additional reporting year tax is paid. If penalties had been shown on his Form 8978, Bill would have figured interest on penalties from the due date of his 2021 return, or the extended due date of his 2021 return, if a valid extension request had been filed.
+Note. The reduction in tax for 2022 reflected in column (b) of the Form 8978 is included in the total increase to tax reported on line 14, but is not included in the interest calculation. Bill must report the additional reporting year tax from line 14 of Form 8978 on the appropriate line on his 2024 Form 1040, following the Instructions for Form 1040. Bill’s payment accompanying his 2024 Form 1040 should include the tax and interest. If a penalty had been applicable, he would include that in his payment as well. Bill must attach Form 8978, Schedule A (Form 8978), and the calculation statements to the Form 1040 he files for 2024. In this example, Bill should include statements for tax and penalty calculations related to Form 8978. He should also attach his section 469 suspended loss and section 199A schedules; these should include the adjustments shown on his Schedule A (Form 8978). If a corporation received a Form 8986 identical to the one that Bill received, the corporation would follow the same procedures for completing Form 8978 and Schedule A, and include those with its tax year 2024 income tax return. The additional tax, penalties, and interest would be reported and paid following the instructions for the corporation’s income tax return.
+Reporting adjustments from both an audit and from an AAR. If a partner receives one or more audit-related Forms 8986 and also one or more AAR-related Forms 8986, the partner’s Form 8978 related to the AAR adjustments should be completed first. The numbers shown on this first Form 8978 should be included in the “as previously reported” numbers on the Form 8978 related to the audit adjustments. Each Form 8978 should have applicable lines completed, and the partner should
+3
+Instructions for Form 8978 (Dec. 2024)
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 4 of 6, in reading order =====
+add all the amounts on line 14 (total increase/decrease to tax) from all the Forms 8978 and report the sum on the appropriate line of the tax return.
+Example 3. Completing Forms 8978 and Schedules A for an audit-related Form 8986 and an AAR-related Form 8986. Frank Smith files as a single individual. On May 15, 2023, Frank received a Form 8986 related to an AAR that was filed by a partnership in which he is a partner. This Form 8986 reflects an increase of $5,000 to Frank’s share of other deductions. On June 12, 2023, he received a Form 8986 related to an audit, showing an additional $10,000 in income. No penalties were noted on either Form 8986. According to the date shown on Parts II, item D of the Forms 8986, both relate to adjustments made to the 2020 tax year. Frank’s first step is to complete a Form 8978 and Schedule A (Form 8978) for the AAR-related adjustments. He calculates a decrease in tax of $1,200 from the AAR- related adjustments and reports that amount on line 14 of the AAR-related Form 8978. Frank’s second step is to complete another Form 8978 and Schedule A (Form 8978) for the audit-related adjustments. On this second Form 8978 (the audit-related Form 8978), he includes the amounts from the AAR-related Form 8978 in the “previously reported” amounts on lines 1a, 3a, 9a, and 12. He figures a total increase to tax of $2,400 from the audit-related adjustments and reports this on line 14 of the audit-related Form 8978. He reports the total net amount of $1,200 on the appropriate line of his Form 1040, referring to the Instructions for Form 1040. Frank attaches the forms to his 2024 Form 1040 and includes payment of the additional $1,200 in tax, following the Instructions for Form 1040 with regard to amounts from Form 8978. The amount of interest is figured on the audit-related increase to tax on line 13 of the audit-related Form 8978 using the short-term quarterly rate plus 5%; interest runs from the due date of Frank’s 2020 Form 1040 to the date of payment. This amount is reported on lines 17 and 18 of the audit-related Form 8978. Because the AAR-related Form 8978 showed a decrease to tax, no interest is shown on that Form 8978. If the AAR-related Form 8978 had an increase to tax, the interest would be figured using the same dates as for the audit-related Form 8978, but the rate would be the short-term quarterly rate plus 3%, and the amount would have been reported on line 17 of the AAR-related Form 8978.
+More than 4 applicable tax years. If there are more than 4 applicable tax years (see Definitions, earlier), additional Forms 8978 should be prepared for the additional years. Each Form 8978 should have all lines completed and the total of all the line 14 amounts should be reported on the appropriate line of the partner’s return. Include a Schedule A for each Form 8978.
+Foreign partners that receive Forms 8986. Foreign corporate partners that receive Forms 8986 must complete separate Forms 8978 and Schedules A (Form 8978) to report adjustments pertaining to effectively connected income (ECI) under section 882, and fixed, determinable, annual, periodical (FDAP) income under section 881. ECI is income effectively connected with the conduct of a trade or business in the United States; FDAP income is income from U.S. sources not effectively connected with the conduct of a trade or business in the United States. The Forms 8978 and related Schedules A should clearly indicate whether they reflect ECI or FDAP income. Each “ECI Form 8978” and its Schedule A should only include ECI figures, and each “FDAP Form 8978” and its Schedule A should only include FDAP figures.
+Note. Attach a statement to each “ECI Form 8978” and each “FDAP Form 8978” explaining how all line 13 income tax
+numbers were calculated. Enter the total of all the line 13 amounts on line 14. Enter the amounts from line 14 on the applicable lines on the partner’s reporting year income tax return. See the instructions for the applicable income tax return. You may receive a Form 1042-S or 8805 from the partnership (or a pass-through partner) that has withheld on your additional reporting year tax, and you may claim the withholding credit on your income tax return.
+Specific Instructions for Form 8978
+Part I—Computation of Additional Reporting Year Tax
+Each column, (a) through (d), is figured separately for lines 1 through 13. Line 1a—Total income per original return or as previously adjusted. Enter the total income amount as shown on your original or amended return, or as adjusted by the IRS. Enter negative amounts in parentheses. Line1b—Adjustments to income. Enter the amount from Schedule A, line 2, Total adjustments to income. Line 2—Corrected income. Enter the total of lines 1a and 1b. Line 3a—Total deductions per return or as previously adjusted. Enter the total amount of deductions shown on your original or amended return, or as adjusted by the IRS. Line 3b—Adjustments to deductions. Enter the amount from Schedule A, line 4, Total adjustments to deductions. Line 4—Corrected deductions. Combine the amount on line 3b with the amount on line 3a and enter the result. Line 5—Corrected taxable income. Subtract line 4 from line 2 and enter the result. This should be the corrected taxable income. If, as a result of changes in tax attributes, corrected taxable income is different from the result obtained by subtracting line 4 from line 2, include a separate statement showing how the corrected taxable income amount was figured and enter that corrected amount on line 5. Line 6—Income tax. Include a separate statement showing how the corrected income tax was figured and enter that corrected income tax on line 6. See the Instructions for Form 1040 or the instructions for your income tax return for the appropriate year(s). Line 7—Alternative minimum tax (AMT). If AMT applies, include a separate statement showing how the corrected AMT, including the applicable adjustment(s) shown on Schedule A, was figured and enter the corrected AMT on line 7. See the Instructions for Form 1040 or the instructions for your income tax return for the appropriate year(s) to figure the corrected AMT. Line 8—Total corrected income tax. Enter the sum of lines 6 and 7. Line 9a—Total credits per return or as previously adjusted. Enter the total amount of credits shown on your original or amended return, or as adjusted by the IRS. Line 9b—Adjustments to credits. Enter the amount from Schedule A, line 6, Total adjustments to credits. Line 10—Total corrected credits. Combine the amounts on lines 9a and 9b and enter the result on line 10. Line 11—Total corrected income tax liability. Subtract line 10 from line 8 to obtain the corrected income tax liability. This amount should not include any non-income taxes. If, as a result of changes not reflected on a line item on the form or schedule, corrected income tax liability after credits is different from the result obtained by subtracting line 10 from line 8, include a separate statement showing how the corrected liability was figured and enter that correct amount on line 11. Line 12—Total tax shown on return or as previously adjusted. Enter the amount shown on your original or amended return, or as adjusted by the IRS.
+4
+Instructions for Form 8978 (Dec. 2024)
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 5 of 6, in reading order =====
+Line 13—Increase/decrease to tax. Subtract the amount shown on line 12 from the amount on line 11 and enter the result. Line 14—Total additional reporting year tax. Enter the sum of line 13, columns (a) through (d). Report this amount on the appropriate line of your income tax return for the reporting year. Line 15. Form 8986, Part V, Applicable Penalties, lists which penalties, if any, apply and which line items are affected. If penalties apply, include a statement showing how the penalties were figured and enter the amount of penalties in the applicable column(s) of Form 8978. Penalties for each applicable tax year should be reported on line 15, columns (a) through (d). Line 17. Interest on any increase in income tax is figured from the original due date of your income tax return for each tax year to which an increase in tax is attributable, as determined under section 6226(b)(3). Interest is computed at the underpayment rate under section 6621(a)(2), but substituting “five percentage points” for “three percentage points” for purposes of section 6621(a)(2)(B) (that is, the sum of the federal short-term rate plus five percentage points instead of three percentage points). For additional reporting year tax reported as a result of a Form 8986 from an AAR, this substitution is not made. Interest for each applicable tax year should be reported on line 17, columns (a) through (d). Attach your interest computation.
+Note. Interest should not be calculated on any decreases in tax on line 13 for a tax year.
+Note. Interest on penalties is figured in the same manner as interest on tax, except it is figured from the due date of the partner’s return including any valid extensions that were filed by the partner.
+Where to report additional reporting year tax. The total additional reporting year tax from Form 8978, Part I, line 14, is reported on the appropriate lines of the partner’s reporting year return (see the instructions for the applicable reporting year tax return). The additional penalties and interest should be included in the net payment calculation for the partner’s reporting tax year but these are not reported on the partner’s reporting year return and are not included in the additional reporting year tax. If the partner of a BBA audited partnership previously made a deposit to suspend the running of interest on potential underpayments (under IRC 6603, Rev Proc 2005-18), please include a statement requesting the payment(s) be applied to the underpayment. The statement must include the date(s) and amount(s) of the original deposit(s), the name and TIN of the BBA partnership under exam, the reviewed year of the BBA partnership under exam, and the Audit Control Number (ACN) of the BBA partnership under exam.
+Specific Instructions for Schedule A (Form 8978)
+Adjustments. Enter the description of the item that corresponds to the Schedule K-1 or Schedule K-3 line number and title, as reflected in columns (a) and (b) of Form 8986, Part V. For example, if Form 8986, Part V, column (a), shows “1” and column (b) shows “Ordinary business income,” enter on Schedule A, Adjustments column, “Schedule K-1, line 1, Ordinary business income.” For adjustments due to changes in partner tax attributes, use the description used on the partner’s return. Note. Schedule K-3 (Form 1065) adjustments that do not directly increase or decrease a partner's taxable income should be reported with a zero amount on Schedule A (Form 8978), with any corresponding change to the partner's tax attributes, such as the foreign tax credit, shown as a positive (increase) or negative (decrease) amount.
+Tracking number. If an adjustment is from a Form 8986, the tracking number column should be completed for that adjustment line. The tracking number can be found at the top of the Form 8986. If the tracking number is not on the Form 8986, use the audit control number at the top of the Form 8986, and if the audit control number is also blank, enter the tax identification number of the entity that issued the Form 8986. Leave the tracking number field blank for all adjustments to partner-level tax attributes.
+Reporting amounts from Form 8986. All adjustments (positive and negative) from a Form 8986 should be shown as reported on that form. When entering adjustments from a Form 8986, enter amounts from Form 8986, Part V, column (h), which reflect the adjustments net of any approved modifications (column (g) of Form 8986). These amounts should be entered in the applicable columns (a) through (d) that correspond to the partner’s affected year. However, if Form 8986 is a result of an AAR partnership (and not an audited partnership), no modifications should be shown on Part V, column (g), of that Form 8986 and no modifications should be reported on Schedule A.
+Schedule A line instructions. Line 1—Income. Enter all the adjustments individually from Form 8986, Part V, that affect taxable income. Generally, this includes adjustments to ordinary income, rental income, interest income, dividends, royalties, gains and losses, and other income. Also include related amounts and adjustments not on Form 8986 that result from changes to partner-level tax attributes and other items as a result of adjustments from Form 8986. Line 2—Total adjustments to income. Enter the total of all adjustments from line 1. Carry the total of each column to the corresponding column on Form 8978, line 1b. Line 3—Deductions. Enter all the adjustments individually from Form 8986, Part V, that affect deductions from income. Generally, this includes adjustments to separately stated items such as a section 179 deduction. Also include related amounts and adjustments not on Form 8986 that result from changes to partner-level tax attributes as a result of adjustments from Form 8986. Line 4—Total adjustments to deductions. Enter the total of all adjustments from line 3. Carry the total of each column to the corresponding column on Form 8978, line 3b. Line 5—Credits. Enter all the adjustments individually from Form 8986, Part V, that affect tax credits. Also include related amounts and adjustments not on Form 8986 that result from changes to partner-level tax attributes as a result of adjustments from Form 8986. Line 6—Total adjustments to credits. Enter the total of all adjustments from line 5. Carry the total of each column to the corresponding column on Form 8978, line 9b.
+Inconsistent Positions
+If you originally reported an amount for an item inconsistent with the amount reported to you by the partnership on Schedule K-1 or Schedule K-3, and this same item is included as an adjustment on the Form 8986 received, you should also include the amount of inconsistency for that item on Schedule A (Form 8978). Example 4. Inconsistent position and BBA audit adjustment. Mary Johnson, a partner and calendar year taxpayer, received a tax year 2023 Schedule K-1 with $100 of ordinary business income. If she only reported $70 on her Form 1040 or 1040-SR, she would have taken a $30 inconsistent position on her Form 1040 or 1040-SR. If she subsequently receives a Form 8986 for affected tax year 2023, with an audit adjustment reflecting a $50 increase to the Schedule K-1, line 1, Ordinary business income amount, she would have two amounts
+5
+Instructions for Form 8978 (Dec. 2024)
+
+
+===== i8978 (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025)) page 6 of 6, in reading order =====
+to enter on Schedule A (Form 8978). First, Mary would enter on line 1a “Schedule K-1, line 1, Ordinary business income” in the adjustments column and $50 in column (a), which would be labelled “12/31/2023.” Second, Mary would enter on line 1b “Inconsistent position previously taken on line 1a item” in the adjustments column and $30 in column (a). Because she received a Form 8986 from an audit, Mary must now resolve the inconsistency with the original Schedule K-1. If she had no other adjustments, the amount of her total adjustments to income on line 2 of Schedule A, column (a), would be $80. She would carry this amount to Form 8978, line 1b, column (a).
+Note. A partner’s requirement to treat partnership-related items consistently applies to adjustments that result from an audited partnership or an AAR partnership regardless of whether the partner previously treated the item inconsistently. However, partners that properly and timely file a subsequent Form 8082, Notice of Inconsistent Treatment or Administrative Adjustment Request (AAR), for items that are adjusted as part of an AAR filing are not required to treat the items on Schedule A (Form 8978) consistent with the partnership’s treatment.
+Paperwork Reduction Act Notice. We ask for the information on this form to carry out the Internal Revenue laws of the United
+States. You are required to give us the information. We need it to ensure that you are complying with these laws and to allow us to figure and collect the right amount of tax.
+You are not required to provide the information requested on a form that is subject to the Paperwork Reduction Act unless the form displays a valid OMB control number. Books or records relating to a form or its instructions must be retained as long as their contents may become material in the administration of any Internal Revenue law. Generally, tax returns and return information are confidential, as required by section 6103.
+The time needed to complete and file this form will vary depending on individual circumstances. The estimated burden for business taxpayers filing this form is approved under OMB control number 1545-0123 and is included in the estimates shown in the instructions for their business income tax return.
+If you have comments concerning the accuracy of these time estimates or suggestions for making this form simpler, we would be happy to hear from you. See the instructions for the tax return with which this form is filed.
+6
+Instructions for Form 8978 (Dec. 2024)
+
+
+===== i2441 (2025) page 5 of 7, in reading order =====
+Line 10 Credit Limit Worksheet
+Complete this worksheet to figure the amount to enter on line 10.
+1. Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 18 . . . . . . . . . . . . . . . . . . . . . . 2. Enter the amount from Schedule 3 (Form 1040), line 1 (foreign tax credit) and line 6l (Form 8978, line 14) . . 3. Subtract line 2 from line 1. Also enter this amount on Form 2441, line 10. But if zero or less, stop; you can’t take the credit . . . . . . . . . . . . . . . . . . . . . . .
+1.
+2.
+3.
+Part III. Dependent Care Benefits
+Line 12
+Enter the total amount of dependent care benefits you received in 2025. Amounts you received as an employee should be shown in box 10 of your Form(s) W-2; however, don’t include amounts reported in box 10 that exceed your plan's exclusion and are therefore reported as wages in box 1 of Form(s) W-2. If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership.
+Line 13
+If you had an employer-provided dependent care plan, your employer may have permitted you to carry forward any unused amount from 2024 to use during a grace period in 2025, as described in Notice 2005–42, 2005–23 I.R.B. 1204, available at IRS.gov/irb/2005–23_IRB#NOT–2005–42. Enter on line 13 the amount you carried forward and used in 2025 during the grace period.
+Line 14
+If you had an employer-provided dependent care plan, enter on line 14 the total of the following amounts included on line 12. • Any amount you forfeited. You forfeited an amount if you didn't receive it because you didn't incur the expense. Don't include amounts you expect to receive at a future date. • Any amount you didn't receive but are permitted by your employer to carry forward and use in the following year.
+Example. Under your employer's dependent care plan, you chose to have your employer set aside $5,000 to cover your 2025 dependent care expenses. The $5,000 is shown in box 10 of your Form W-2. In 2025, you incurred and were reimbursed for $4,950 of qualified expenses. You would enter $5,000 on line 12 and $50, the amount forfeited, on line 14. You would also enter $50 on line 14 if, instead of forfeiting the amount, your employer permitted you to carry the $50 forward to use during the grace period in 2026.
+Line 15
+Add the amounts on lines 12 and 13 and subtract from that total the amount on line 14. Enter the result on line 15.
+Line 16
+Enter the total of all qualified expenses incurred in 2025 for the care of your qualifying person(s). It doesn't matter when the expenses were paid.
+Example. You received $2,000 in cash under your employer's dependent care plan for 2025. The $2,000 is shown in box 10 of your Form W-2. Only $900 of qualified expenses were incurred in 2025 for the care of your 5-year-old dependent child. You would enter $2,000 on line 12 and $900 on line 16.
+Line 18
+If filing jointly, figure your and your spouse's earned income separately. Enter your earned income on line 18 and your spouse's earned income on line 19. If your filing status is married filing separately or you or your spouse was a student or disabled, see the instructions for line 19, later.
+Earned income for figuring the amount of dependent care benefits you are able to exclude or deduct from your income is determined in the same way as earned income for figuring the credit is determined, as described earlier in the instructions for lines 4 and 5; however, for purposes of lines 18 and 19, earned income doesn’t include any dependent care benefits shown on line 12.
+You can elect to include your nontaxable combat pay in earned income when figuring your exclusion or deduction, even if you elect not to include it in earned income for the EIC or the credit for child and dependent care expenses. However, including this income will only give you a larger exclusion or deduction if your (or your spouse's) other earned income is less than the amount entered on line 17. To make the election, include all of your nontaxable combat pay in the amount you enter on line 18 (line 19 for your spouse if filing jointly). If you are filing jointly and both you and your spouse received nontaxable combat pay, you can each make your own election. (In other words, if one of you makes the election, the other one can also make it but doesn't have to.) The amount of your nontaxable combat pay should be shown in box 12 of your Form(s) W-2 with code Q.
+Special Situations
+• If you are filing jointly, disregard community property laws in determining the earned income of an individual. • If your spouse was a full-time student or disabled in 2025, see the instructions for lines 4 and 5, earlier.
+Line 19
+If your filing status is married filing separately, see Married Persons Filing Separately, earlier. Are you considered unmarried under that rule?
+Yes. Enter your earned income (from line 18) on line 19.
+No. Enter your spouse's earned income on line 19. If you or your spouse was a full-time student or disabled in 2025, see the instructions for lines 4 and 5.
+Line 21
+Enter on line 21 the maximum amount that you may exclude for the year under your dependent care plan. For 2025, the maximum amount that can be excluded from your income through a dependent care assistance program is $5,000 ($2,500 if married filing separately). Don't enter more than the maximum amount allowed under your dependent care plan. For example, if your dependent care plan only allows a maximum of $4,000 to be excluded, substitute $4,000 for the $5,000 amount to enter on line 21.
+Line 24
+Include your deductible benefits in the total entered on Schedule C (Form 1040), line 14; Schedule E (Form 1040), line 19 or line 28; or Schedule F (Form 1040), line 15, whichever applies.
+5
+Instructions for Form 2441 (2025)
+
+
+===== i1040sj (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 1 of 14, in reading order =====
+2025
+Instructions for Schedule J (Form 1040)
+Income Averaging for Individuals With Income from Farming or Fishing
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Schedule J (Form 1040) and its instructions, such as legislation enacted after they were published, go to IRS.gov/ScheduleJ.
+What’s New
+Excess business loss limitation. The limitation on excess business losses for noncorporate taxpayers has been made permanent.
+Reminder
+Schedule J (Form 1040) title changed. The title for Schedule J (Form 1040) was changed from “Income Averaging For Farmers and Fishermen” to “Income Averaging for Individuals With Income from Farming or Fishing.”
+General Instructions
+Use Schedule J (Form 1040) to elect to figure your 2025 income tax by averaging, over the previous 3 years (base years), all or part of your 2025 taxable income from your trade or business of farming or fishing. This election may give you a lower tax if your 2025 income from farming or fishing is high and your taxable income for 1 or more of the 3 prior years was low.
+In order to qualify for this election, you aren’t required to have been in the business of farming or fishing during any of the base years.
+You may elect to average farming or fishing income even if your filing status wasn’t the same in the election year and the base years.
+This election doesn’t apply when figuring your alternative minimum tax on Form 6251. Also, you don’t have to refigure, because of this election, the tax liability of any minor child who was required to use your tax rates in the prior years.
+Prior Year Tax Returns
+You may need copies of your original or amended income tax returns for 2022,
+2023, and 2024 to figure your tax on Schedule J.
+If you need copies of your tax returns, use Form 4506. There is a fee for each return requested. See Form 4506 for the fee amount. If your main home, principal place of business, or tax records are located in a federally declared disaster area, this fee will be waived. If you want a free transcript of your tax return or account, use Form 4506-T. See the Instructions for Form 1040 to find out how to get these forms.
+Keep a copy of your 2025 income tax return to use for income averaging in 2026, 2027, or 2028.
+Note: For tax years beginning in 2022, the filing status “Qualifying widow(er)” is called “Qualifying surviving spouse.” The rules for the filing status have not changed. The same rules that applied for Qualifying widow(er) apply to Qualifying surviving spouse. We will match the term to the year of use throughout these instructions.
+Definitions
+Farming business. A farming business is the trade or business of cultivating land or raising or harvesting any agricultural or horticultural commodity. This includes: 1. Operating a nursery or sod farm; 2. Raising or harvesting of trees bearing fruits, nuts, or other crops; 3. Raising ornamental trees (but not evergreen trees that are more than 6 years old when severed from the roots); 4. Raising, shearing, feeding, caring for, training, and managing animals; and 5. Leasing land to a tenant engaged in a farming business but only if the lease payments are (a) based on a share of the tenant’s production (not a fixed amount) and (b) determined under a written agreement entered into before the tenant begins significant activities on the land.
+A farming business doesn’t include: • Contract harvesting of an agricultural or horticultural commodity grown or raised by someone else, or • Merely buying or reselling plants or animals grown or raised by someone else.
+Fishing business. A fishing business is the trade or business of fishing in which
+the fish harvested, either in whole or in part, are intended to enter commerce or enter commerce through sale, barter, or trade. This includes: 1. The catching, taking, or harvesting of fish; 2. The attempted catching, taking, or harvesting of fish; 3. Any other activity that can reasonably be expected to result in the catching, taking, or harvesting of fish; 4. Any operations at sea in support of or in preparation for any activity described in (1) through (3) above; 5. Leasing a fishing vessel, but only if the lease payments are (a) based on a share of the catch (or a share of the proceeds from the sale of the catch) from the lessee’s use of the vessel in a fishing business (not a fixed payment), and (b) determined under a written lease entered into before the lessee begins any significant fishing activities resulting in the catch; and 6. Compensation as a crew member on a vessel engaged in a fishing business, but only if the compensation is based on a share of the catch (or a share of the proceeds from the sale of the catch).
+The word “fish” means finfish, mollusks, crustaceans, and all other forms of marine animal and plant life other than marine mammals and birds. A fishing business doesn’t include any scientific research activity conducted by a scientific research vessel.
+Additional Information
+See Pub. 225 and Regulations section 1.1301-1 for more information.
+Specific Instructions
+Line 2a
+Elected Farm Income
+To figure your elected farm income, first figure your taxable income from farming or fishing. This includes all income, gains, losses, and deductions attributable to your farming or fishing business. If you conduct both farming and fishing businesses, you must figure your elected farm income by
+Instructions for Schedule J (Form 1040) (2025) Catalog Number 25514J
+Dec 8, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8582 (2025) page 1 of 16, in reading order =====
+2025
+Instructions for Form 8582
+Passive Activity Loss Limitations
+Section references are to the Internal Revenue Code unless otherwise noted.
+Future Developments
+For the latest information about developments related to Form 8582 and its instructions, such as legislation enacted after they were published, go to IRS.gov/ Form8582.
+What’s New
+New section 174A. Section 70302 of P.L. 119-21, commonly known as the One Big Beautiful Bill Act, adds new section 174A to the Internal Revenue Code generally allowing a deduction for domestic research and experimental expenditures. Under section 174A, these expenditures, by definition, must be paid or incurred in the taxpayer’s “trade or business.”
+Reminders
+Prior-year unallowed commercial revitalization deduction (CRD). If you have prior-year unallowed CRDs limited by the passive loss rules, you may continue to include them in the calculations as shown in the Specific Instructions, beginning with Part I, later.
+Excess business loss limitation. If you are a noncorporate taxpayer and have allowable business losses after taking into account first the at-risk limitations and then the passive loss limitations (this form), your losses may be subject to the excess business loss limitation. After taking into account all the other loss limitations, complete Form 461, Limitation on Business Losses, to figure the amount of your excess business loss. See Form 461 and its instructions for details on the excess business loss limitation.
+Reporting prior-year unallowed losses. Form 8582 must generally be filed by taxpayers who have an overall gain (including any prior-year unallowed losses) from business or rental passive activities. See Exception under Who Must File, later.
+Regrouping due to net investment income tax (NIIT). You may be able to regroup your activities if you’re subject to the NIIT. See Regrouping Due to NIIT under Grouping of Activities, later, for more information.
+General Instructions
+Purpose of Form
+Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL) for the current
+tax year and to report the application of prior-year unallowed PALs.
+A PAL occurs when total losses (including prior-year unallowed losses) from all your passive activities exceed the total income from all your passive activities.
+Generally, passive activities include the following.
+• Trade or business activities in which you did not
+materially participate for the tax year. • Rental activities, regardless of your participation.
+PALs can’t be used to offset income from nonpassive activities. However, a special allowance for rental real estate activities may allow some losses even if the losses exceed passive income.
+PALs not allowed in the current year are carried forward until they’re allowed either against passive activity income; against the special allowance, if applicable; or when you sell or exchange your entire interest in the activity in a fully taxable transaction to an unrelated party.
+For more information, see Pub. 925, Passive Activity and At-Risk Rules.
+Note: Corporations subject to the passive activity rules must use Form 8810, Corporate Passive Activity Loss and Credit Limitations.
+Who Must File
+Form 8582 is filed by individuals, estates, and trusts who have passive activity deductions (including prior year unallowed losses). However, you don’t have to file Form 8582 if you meet the following exception.
+Exception
+You actively participated in rental real estate activities (see Special Allowance for Rental Real Estate Activities, later), and you meet all of the following conditions. • Rental real estate activities with active participation were your only passive activities. • You have no prior-year unallowed losses from these (or any other passive) activities. • Your total loss from the rental real estate activities wasn’t more than $25,000 ($12,500 if married filing separately). • If you’re married filing separately, you lived apart from your spouse all year. • You have no current or prior-year unallowed credits from a passive activity. • Your modified adjusted gross income (see the instructions for line 6, later) was not more than $100,000 ($50,000 if married filing separately). • You don’t hold any interest in a rental real estate activity as a limited partner or as a beneficiary of an estate or a trust.
+Instructions for Form 8582 (2025) Catalog Number 64294A
+Nov 26, 2025
+Department of the Treasury Internal Revenue Service www.irs.gov
+
+
+===== i8915f (December 2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision)) page 2 of 73, in reading order =====
+Disasters From Other Forms 8915-F and When Should I Not Use a Form 8915-F, later.
+The Instructions for Form 8915-F (Rev. January
+2023) and the Instructions for Form 8915-F (Rev.
+TIP
+February 2022) contain information, including examples, relevant to earlier tax years.
+This year. “This year” (as used on Form 8915-F and in these instructions) is the year of the form you check in item A of your Form 8915-F. For example, if you check 2025, “this year” is 2025.
+How Do I Distinguish My Form 8915-F and Its Disasters From Other Forms 8915-F?
+Name of form. These instructions will use different names to refer to your Form 8915-F depending on the boxes you check in items A and B at the top of page 1 of your Form 8915-F. This does not mean you will be using a different version of the form. You will still use the current version of Form 8915-F. For example, if you checked the “2025” box in item A and the “2024” box in item B, your form will be referred to in these instructions and elsewhere as “2025 Form 8915-F (2024 disasters).” See Names of disasters and distributions next.
+Names of disasters and distributions. Except when referring to them generally, these instructions will refer to the different qualified disasters and qualified disaster distributions by their specific names using the year(s) you checked in items A and B at the top of page 1 of your Form 8915-F. For example, if you checked “2025” in item B, your qualified disasters are referred to as “qualified 2025 disasters” and your qualified disaster distributions are referred to as “qualified 2025 disaster distributions.”
+Purpose of Form
+If you were adversely affected by a qualified 2021 or later disaster, use Form 8915-F to report, as applicable: • A qualified disaster distribution described in Qualified disaster distribution requirements, later, that was made to you this year; • A repayment of, or income from, a qualified disaster distribution reported in Part I of a Form 8915-F from this or an earlier year; • Income in 2021 and later years from qualified 2020 and later disaster distributions; or • A qualified distribution described in Qualified 2021 and later disaster areas under Qualified Distribution for the Purchase or Construction of a Main Home in Qualified Disaster Areas, later, that you received this year.
+If you were adversely affected by a qualified 2020 disaster, use Form 8915-F to report, as applicable: • A qualified disaster distribution described in Qualified disaster distribution requirements, later, that was made to you in 2021 (coronavirus-related distributions can’t be made after December 30, 2020); • A repayment of, or income from, a qualified disaster distribution (including a coronavirus-related distribution) in this year; or • A qualified distribution described in Qualified 2021 and later disaster areas under Qualified Distribution for the Purchase or Construction of a Main Home in Qualified
+Disaster Areas, later, that you received on January 1, 2021, for the Washington (8593-DR-WA) disaster.
+See Amending Form 8915-F, later.
+Purpose of These Instructions
+These instructions provide detailed information for use with your Form 8915-F. For your convenience, Parts I and II of Appendix A, Which Lines Should I Use, later, provide, as well, the lines you should complete on your Form 8915-F for all tax years applicable to 2020 and later disasters.
+When Should I Not Use a Form 8915-F?
+Reporting coronavirus-related and other distribu- tions for qualified 2020 disasters made or received in 2020. This form replaces Form 8915-E for tax years beginning after 2020. Do not use a Form 8915-F to report, in Part I, qualified 2020 disaster distributions made in 2020 or, in Part IV, qualified distributions received in 2019 or 2020 for qualified 2020 disasters.
+You will still use 2020 Form 8915-E to report coronavirus-related and other qualified disaster distributions made in 2020 and to report qualified distributions received in 2020 for qualified 2020 disasters if the deadline for doing so has not expired.
+!
+CAUTION
+Qualified 2019 disasters. Do not use Form 8915-F to report repayments or income from qualified disaster distributions for 2019 disasters. You will use Form 8915-D to report qualified 2019 disaster retirement plan distributions and repayments.
+Who Must File
+File Form 8915-F for the year you checked in item A at the top of page 1 of the form if any of the following apply to you for that year for the disasters listed in items C and D. • A qualified disaster distribution was made to you from an eligible retirement plan. • You received a qualified distribution. • A qualified disaster distribution was made to you in a prior year that you are including in income in equal amounts over 3 years and “this year” is a year within the 3-year period. • You made a repayment of a qualified disaster distribution and the time for filing the Form 8915-F for that repayment has not expired.
+Which Lines Should I Complete?
+If you e-file your return, the software you use may
+determine which lines you need. The IRS
+TIP
+recommends electronic filing whenever possible.
+Fill in your name and social security number at the top of page 1 of your Form 8915-F. As indicated earlier, complete items A and B, selecting the item A tax year and the item B disaster year. Also, complete items C and D, as applicable.
+You might not need to enter amounts on each line of your Form 8915-F. Parts I and II of Appendix A, Which Lines Should I Use, later, provide the lines you need to complete on Form 8915-F for each year relating to your disasters. The lines you use will depend on:
+2
+Instructions for Form 8915-F (Rev. 12-2025)
+

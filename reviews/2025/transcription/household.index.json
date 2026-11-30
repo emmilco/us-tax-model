@@ -4,9 +4,9 @@
  "family": "claude",
  "base": "1d20969f901dbf29edffefebc1677a2db6f6d65990af9bd9727a4fc70e55967e",
  "head_rows": {
-  "printed lines compared": "28",
-  "agree / disagree / missing": "7 / 21 / 0",
-  "line-scoped reviews": "12 (latest 2026-11-24); see Line-scoped reviews"
+  "printed lines compared": "29",
+  "agree / disagree / missing": "7 / 22 / 0",
+  "line-scoped reviews": "12 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -117,10 +117,17 @@
   },
   {
    "key": "household.hoh_fails",
-   "record": "c3b93214adc9a1b93b9462ad3b27790e8f5b3439922f2ffd1a658e9b44cb0e40",
+   "record": "68e81e5cca7398ba67689c89fdb7cec3dcd9eecb566e102643a2d400dbe95de4",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 14, Head of Household, \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies\"; Pub. 501 p. 6, \"If your spouse died during the year, you are considered married for the whole year\". As the ruling of 2026-11-15 on this line: the reply's tests are the project's (dependent.hoh_test1 for Test 1; dependent.hoh_test2 with household.home_cost for Test 2, the project's household.test2_met; married_dec31 and not considered unmarried for household.unmarried false), and it folds in a spouse who died in 2025, which the project refuses at the same Form 1040 status line through household.widowed_this_year. The line was rerun because lane-hh added the refusals household.hoh_missed and household.hoh_missed_mfs, which concern the single and married filing separately statuses and change neither side's head of household test. Ruled by reading: triage could not run (the line-scoped pass reply of household.all_tin could not be found). Project stands.",
-   "subject_key": "cf32b4105d5f766610c41dd2a839d8ef72d0f8df83378064431bef48339032bc"
+   "ruling": "Ruling: representation; i1040gi p. 14, Head of Household, \"Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies\". The reply's note restates the line's own test (head of household chosen and the tests not met, false on any other status), which is the project's expression; the textual difference is the refusal list the project attaches (household.hoh_missed now reads Test 1 through household.hoh_missed_single_tests on a single return, T-304, lane lows-gr), whose refusals the per-line comparison inlines. Hand-predicted fixtures lowsgr.household.single_parent_test1_hoh_missed and lowsgr.household.single_parent_home_not_paid pass. Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "dcbe7203a0624dd3fe7be20adeb4da83c7af5756dfa19eee97f3e025b5fb8ac2"
+  },
+  {
+   "key": "household.dependents_listed",
+   "record": "68e81e5cca7398ba67689c89fdb7cec3dcd9eecb566e102643a2d400dbe95de4",
+   "status": "DISAGREE",
+   "ruling": "Ruling: representation; i1040gi p. 14, Head of Household, Test 2 (a qualifying child who lived with you more than half the year counts whether or not you claim the child) and i8863 p. 2, \"you, your spouse, or a dependent you claim\". The line counts every person listed, as its label says; its readers need that count: household.hoh_missed_single_tests asks the head of household tests only when someone is listed, since a listed qualifying child not claimed can qualify the filer, and person.edu_only_student settles person.edu from f8863.paid only when no one is listed, so a listed person, claimed or not, keeps the question asked (one more question at most, never a different value). The reply counts claimed dependents only, which would drop an unclaimed qualifying child from the head of household check. Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "cf4e3d1793eb5387c1fb81d6ed3f4fd164ab9a7d1fd11b0ac64a72daa1de8d8c"
   },
   {
    "key": "household.qss_fails",
@@ -152,10 +159,10 @@
   },
   {
    "key": "household.cp_marriage_ended",
-   "record": "6f962d361a860e24735457f4371d828f97c1510baf8bbdfd3cee87476e6ff6c7",
+   "record": "68e81e5cca7398ba67689c89fdb7cec3dcd9eecb566e102643a2d400dbe95de4",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040gi p. 23, Community Property States, \"If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555.\". The candidate reads an input the project asks only through its gate directly where the project asks them only through its gate, so on completed returns every difference is that unasked input and no computed amount differs. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/household.json): 2492 of 2514 comparisons agree, 2492 of 2514 in scope; completed {}. Project stands.",
-   "subject_key": "dc101ff16fba42029480dbb060f246fddf468b6ca4a00646af68426cfeb4f897"
+   "ruling": "Ruling: model error; p501 p. 6, Spouse died during the year, \"If your spouse died during the year, you are considered married for the whole year for filing status purposes\". The reply leaves out a marriage ended by death. A filer whose spouse died in 2025 and who files as single, head of household or separately is refused or settled by the death rules (household.widowed_this_year on a single or head of household return; a separate return is married all year and meets household.mfs_community_property), so the death case never reaches a value through this line; the project's question household.cp_married asks of any marriage during 2025. Re-reviewed because household.cp_not_joint now reads household.marriage_possible first (T-308, lane lows-gr). Triage could not be rerun on this form (an earlier line-scoped pass names household.widowed_2025, a line the form no longer compares); ruled from reading the pass reply against the project. Project stands.",
+   "subject_key": "9f9f3e67577925b76c3c518d1ccf19df123b1f2aa812685a918cd4cc20b51a0a"
   },
   {
    "key": "household.rdp_community_property",
@@ -216,12 +223,13 @@
   "household.married": "7797a97c6f7d1f92e9aeacf90b0228f01b64886317ff4af7e7ec13d17bcc7161",
   "household.ctc_disallowed_claim": "ee3b3554dd5ac6ccdd4664421c2c2092138a851d7d7937b4db24eb21ddf724ba",
   "household.eic_disallowed_claim": "77b822135b27ab6e7b5c950dad556162237369336af8b5aa9426e04536558108",
-  "household.hoh_fails": "78be1f3fb849fc1015efc7fbef5e7c7d192b46124952cb1ea3c4fdddfdedd54a",
+  "household.hoh_fails": "0bb3457434c09a87ec7178205b8ce18e3770c2048b41218e306b7561131f4370",
+  "household.dependents_listed": "c4a13dea392632134c80d720ed029621adc68436aec40c882c8bbb299ea84db2",
   "household.qss_fails": "af6b08396e3f071145d004351047b0b47753a705f1ac169de336a194b94020f8",
   "household.qss_claimed": "5702b61ee60279d2dd008d7551c760c18aed0c075b13997940c03b1c6115214c",
   "household.spouse_died_this_year_if_ever_married": "c47630b66376787b8aa888d400bf067c82242387e2cf1e3fe3d14a0f3a49dc35",
   "household.widowed_this_year": "347d939680abe973db94855127363b0bbee1c68dd03d73feda50f169d3feea80",
-  "household.cp_marriage_ended": "83e4be6740c94293c155d28d8590ba7f4308a54c56a7e701fe3c2c988fd98f9b",
+  "household.cp_marriage_ended": "3afcd5b0c747e79cece5fc5b44694d839059bc1ef5bed5315185df63f967b1d6",
   "household.rdp_community_property": "a3c9e1daa196a4459c3c3ce9ee98cd53015bf6c864a70b14c8ebc48549067d80",
   "household.filing_status_conflict": "21b1361879cb05d60284261d59ba4d07b7bcdfec22a279c1129d4dedd6a4ee28",
   "household.mfs": "176699ddce9a83f1c9416ba78656a2b56ac77d598593dc578bb1ded5ce97b640",
@@ -241,7 +249,8 @@
   "household.married": "9dd1ec1bd082157ef6a4a29c8730c41da35d3de158f69a8a51d1ee491c6115b0",
   "household.ctc_disallowed_claim": "7923258d22a79af4e930af5c6d1524c792b9d26ddd050de1de2dd6da6cbd6fc5",
   "household.eic_disallowed_claim": "7923258d22a79af4e930af5c6d1524c792b9d26ddd050de1de2dd6da6cbd6fc5",
-  "household.hoh_fails": "2bcdd7bd8ce4c26397bdd083f1f71af1e5ab7419cfe50a9057777dbf354b6fd9",
+  "household.hoh_fails": "541417abc367e3658b6f6aa988ad8c7192acb9993b8eb69e2600278959978524",
+  "household.dependents_listed": "2708c746da8f5913dafa070dcab6ab14a9dc6ad8600b8966d7d8fb1ec679020e",
   "household.qss_fails": "f221889b3aa9c4e145aa92e8251471d014bf5a5e4e02e9e7bfc06c9c5b092c26",
   "household.qss_claimed": "9dd1ec1bd082157ef6a4a29c8730c41da35d3de158f69a8a51d1ee491c6115b0",
   "household.spouse_died_this_year_if_ever_married": "9dd1ec1bd082157ef6a4a29c8730c41da35d3de158f69a8a51d1ee491c6115b0",

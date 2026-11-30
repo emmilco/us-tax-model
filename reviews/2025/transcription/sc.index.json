@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "59",
   "agree / disagree / missing": "23 / 36 / 0",
-  "line-scoped reviews": "7 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "7 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -31,10 +31,10 @@
   },
   {
    "key": "sc.result",
-   "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
+   "record": "6847b692a58c4e69dfc288fb85d94391856bf97b0f09bba5d61596e880e8371a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i1040sc p. 15, Line 31 and Line 32. The same line 31 on both sides; every difference is unknown or refused on one side (the reply asks gated expense inputs without their gates and refuses through its own Form 4562 terms on incomplete records). Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference (138 candidate-unknown, 36 candidate-refuses, 33 project-refuses, 416 project-unknown).",
-   "subject_key": "68e2f5374095028a62774f3a52d05ab0147bc73f6315e769e3345644b8ccf16d"
+   "ruling": "Ruling: representation; i1040sc p. 14, Line 31, \"Enter your net profit or loss on line 31 and include it on Schedule 1 (Form 1040), line 3\". The project chooses on the sign of line 31 between sc.profit_allowed and sc.loss_allowed, both copies of line 31 that carry the Form 6198 refusals (an amount not at risk, in a year with a profit since BUG-1426, in a year with a loss as before); the transcription prompt shows both as line 31, so the two agree on every value, and the project's refusals are outside the line's printed value. Project stands.",
+   "subject_key": "310188d40e4d615a02e7081ae0666a44384c74e726a18b95c9788cac3d296fb8"
   },
   {
    "key": "sc.f6",
@@ -268,10 +268,10 @@
   },
   {
    "key": "sc.profit_pos",
-   "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
+   "record": "6847b692a58c4e69dfc288fb85d94391856bf97b0f09bba5d61596e880e8371a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; line 31 when positive and zero otherwise on both sides, as in the earlier rulings on this line. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,127 of 3,750 agree; no value difference, only unknown or refused records (the reply's ungated expense inputs).",
-   "subject_key": "ddb0d19c592e9e7031d64bef10ea973b86f267ce5b97d34146081dde9b8837d7"
+   "ruling": "Ruling: equivalent; project retained. As the earlier ruling: the project selects line 31 under a guard that holds for every value and floors it at zero; the second takes the larger of zero and line 31. Both are line 31 when it is positive and zero otherwise.",
+   "subject_key": "053ea4c51a90a91c0c49bf74c1d50088e3897bc30a83bf6c0854cc1991a1043b"
   },
   {
    "key": "sc.f7206_unused_if_uses",
@@ -281,9 +281,9 @@
   },
   {
    "key": "3 (sc.line3)",
-   "record": "8fe91f81f9b4291d90528fef17bf093a7b43668b6ed8c637333a288d03e08297",
+   "record": "6847b692a58c4e69dfc288fb85d94391856bf97b0f09bba5d61596e880e8371a",
    "status": "AGREE",
-   "subject_key": "d820835d060b4c86a760531c3792c8c6f910e29b16bd627a41793426ca72d53f"
+   "subject_key": "a0568b9616023b5a525db33c57e2b0a691b0d7e756dfcbbc4a7f23ef362b61a5"
   },
   {
    "key": "4 (sc.line4)",
@@ -461,10 +461,10 @@
   },
   {
    "key": "4 (sc.f7206_line4)",
-   "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
+   "record": "6847b692a58c4e69dfc288fb85d94391856bf97b0f09bba5d61596e880e8371a",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; i7206 line 4, the net profit of the business under which the plan is established (line 31 if a profit, else zero) on both sides; the reply asks sc.hi_screen on records the project does not need it. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 3,121 of 3,750 agree; no value difference (276 candidate-unknown, 37 candidate-refuses, 42 project-refuses, 274 project-unknown).",
-   "subject_key": "58ab98b7af310e9422297421f4af0d05f46a9d68d77169cf15165e362bd779a6"
+   "ruling": "Ruling: equivalent; project retained. As the earlier ruling: the project selects line 31 under a guard that holds for every value and floors it at zero; the second takes the larger of zero and line 31. Both are line 31 when it is positive and zero otherwise.",
+   "subject_key": "ac25691c58fffa8f6254eab50bbcd6417d4854a5b577bc885b82c9c35ee5f27a"
   },
   {
    "key": "5 (sc.f7206_line5)",
@@ -517,17 +517,17 @@
   },
   {
    "key": "1(c)",
-   "record": "349d2d7162e0e34c963584d58ec1c11f02ef3ef6c9f5a4c920e7489e617b669c",
+   "record": "6847b692a58c4e69dfc288fb85d94391856bf97b0f09bba5d61596e880e8371a",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i8995 p. 2, QBI must consider \"all items that are attributable to the trade or business\", including the \"deductible part of self-employment tax, self-employment health insurance deduction\" and retirement plan contributions, so line 1(c) of each business is reduced by its share (the project's sc.qbi_se, sc.qbi_plan and health insurance terms; amb.2025.qbi_attribution). The reply gives line 31 unreduced and defers the reductions to a person total, so its per-business amount is too large: Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/sc.json, pass 1d75c67a2294; 2,745 fixtures, 500 generated returns seed 20261026, partial records): 2,472 of 3,750 agree; 636 value differences, e.g. stage14.asset.hy_5yr project $45,910.00, reply $49,400.00, by $3,490.00, the deductible part of the self-employment tax on $49,400 ($49,400 x 0.9235 x 15.3% / 2).",
-   "subject_key": "eadabae8c267c29f97d81f47cfe2abaaab61bdc8b0a2ee27a6abe09c5623ce0d"
+   "ruling": "Ruling: model error; as the earlier rulings of this line: i8995 p. 2, QBI must consider \"all items that are attributable to the trade or business\", including the \"deductible part of self-employment tax, self-employment health insurance deduction\" and retirement plan contributions, so line 1(c) of each business is reduced by its share (sc.qbi_se, sc.qbi_plan and the health insurance terms; amb.2025.qbi_attribution). The reply gives line 31 unreduced and defers the reductions to a person total, so its per-business amount is too large (for example stage14.asset.hy_5yr, project $45,910.00 against $49,400.00 in the earlier triage). Rerun because sc.result's profit branch now reads sc.profit_allowed (BUG-1426), the same value. Project stands.",
+   "subject_key": "8fa3737e49cfd5dd357a47755219cbd7c965f4510ac28f6e4fe43db056f2cdb4"
   }
  ],
  "subjects": {
   "sc.one": "fe4b914540c0f913191b74b151756095faeea720fe15ae78b479179be072cc04",
   "sc.rrta": "2f5f806f5ca5f2553486468b22750b9d07c58f257697cf3979fab7fe098784b8",
   "sc.line31_pre179": "becd017edf9f2aef5405fdbc2b9e3510dec9335b3a99016957674314e0cc35df",
-  "sc.result": "413d8a264724cef70e8a2157e9f528c32d9f3de65add333a8fbf73cb690ed497",
+  "sc.result": "8d55ecadae129534016331d2f03bbbed6bfbb8eb16995f60ead76839fb757619",
   "sc.f6": "0243178925eb5e3f073eabca09feeb944b8e2e2069e782139633a3f0c08988bd",
   "sc.f14": "7122c6c5873807ff43a553cbfff062e483096144a41fd245efb990cf674dc828",
   "sc.f17": "3cf2801cc41c7f16957cedd34c85ba2ce042a4422f01415ae5dc98eaa8b53ec9",
@@ -548,9 +548,9 @@
   "sc.mq_q4": "aecd9ee865e89756718a63d322ad5f3aa6ea69f85b1d28949a4b09df4bf38766",
   "sc.mq_total": "8fffb3718207a976666fec05c4d838d71dfe57e342398c8c51ab7cd6f81de5a5",
   "sc.cost179": "16b87f1be299748b61d29f032baf97b674ca4cb68ad633cc75fe209405ca7d17",
-  "sc.profit_pos": "d3d693ff9d55bd5c8b8d226c82dfbed2ed7ea42b544959c0dfe39103d5c6d3ff",
+  "sc.profit_pos": "db71048a3dbefd44beb4e7f490cfe6db310b6c6d515e74d59db2350d761ccaad",
   "sc.f7206_unused_if_uses": "f8884c7df07ee2521733b70983cc341af6e029638fd56ba493e59618dfc6a31d",
-  "3 (sc.line3)": "10e4aa7fa5b7060a996a22e546330244c8f57e68eb684f9013ac8fbcfa70ab4c",
+  "3 (sc.line3)": "ad99821ec1c4e8a64c21dec4fc40a807406d2b3e81906780f9759a2c8f453f7d",
   "4 (sc.line4)": "7bd4b774295ebb6907a73453b94e3cafbd8443e8b7f82eae3bd48576d59b5abe",
   "5 (sc.line5)": "2a876599a38c0e45f4ccade66e1189a489827ebc4cc3945cfc862edf3c0bb799",
   "7 (sc.line7)": "09eae94478e71d8e240d442e9d9774723b9003fed0741bd2ab34184e75ef219f",
@@ -574,7 +574,7 @@
   "12 (sc.s179_allowed)": "907f831dc2de3b92e841f12c796f477ac7c77aa9372d3e59641121af11e0ec4b",
   "2 (sc.f7206_line2)": "645e323fd6e4a72af0ec778cd08f4573a7ea856fbffa5f681ef67ecc23ad0df4",
   "3 (sc.f7206_line3)": "53aeaab492611fae3fea0f31f5d3475ed69054bc24aae0c720c7e658911c0546",
-  "4 (sc.f7206_line4)": "438af3bae9569e0ba75b9825801194f7b6924795a2eff35547352af1a8256b81",
+  "4 (sc.f7206_line4)": "8740ba9a806cf2a7453217583e25111563ccc6f62030ec86ffa9c23358bc4a25",
   "5 (sc.f7206_line5)": "d2cb447ddb925da2f7a3c525ace073cbb1a4238a831b3c154ae2c128953e8a5b",
   "7 (sc.f7206_line7)": "c1c9328106c722b85102a2fb379f35ac57d9febc5eaaf837bd8729ab4d6e7495",
   "8 (sc.f7206_line8)": "e7d1674b98022db5267c96f8545d32e416459f534a0bc37f1bd118c1f7533bd0",
@@ -582,7 +582,7 @@
   "10 (sc.f7206_line10)": "793436a92f598b09c0f5298d7087b511a0fd560462c2c0f86064cae7ca394d17",
   "13 (sc.f7206_line13)": "b757af5e3f6d5d200cf0af0b26b150d6521ed8a4d461628c3c5c40887595e4da",
   "14 (sc.f7206_line14)": "1e64db0b9fe6c6b7c16c4eface7550497d5f0f559e59b5a74a4b1c6800e88c94",
-  "1(c)": "16a96d606a86f6ef155c9fbc211d793572bb6004f4d8fbbdc64aad98b23414ba"
+  "1(c)": "55db1fe4b348cd62933527fc3a574c109d0fcf79fab876b54ba0a4f4b548196f"
  },
  "__rest__": "c47815e7189ca7c445692449dd063df97f10ec16a5290e8cca0c4b96530a9e2e",
  "foreign": {

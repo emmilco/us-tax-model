@@ -1,0 +1,36 @@
+name: 33_two_jobs_unemployment_student_loan
+who: A single person, 28, who left one job in March (a Form W-2, $12,000 of wages), was paid $4,000 of unemployment benefits (a Form 1099-G), started a new job in July (a Form W-2, $30,000 of wages) and paid $900 of interest on a student loan.
+end: complete
+answers:
+  $person: [taxpayer]
+  f1040.status: single
+  person[taxpayer].birth_year: 1997
+  $w2@person[taxpayer]: [old_job, new_job]
+  person[taxpayer].w2[old_job].box1: 1200000
+  person[taxpayer].w2[old_job].box2: 90000
+  person[taxpayer].w2[old_job].box4: 74400
+  person[taxpayer].w2[old_job].box5: 1200000
+  person[taxpayer].w2[old_job].box6: 17400
+  person[taxpayer].w2[new_job].box1: 3000000
+  person[taxpayer].w2[new_job].box2: 240000
+  person[taxpayer].w2[new_job].box4: 186000
+  person[taxpayer].w2[new_job].box5: 3000000
+  person[taxpayer].w2[new_job].box6: 43500
+  scope.w2_marks: false
+  s2.w2_marks: false
+  s1.nqdc_pension: false
+  scope.artist_official: false
+  scope.excess_deferral: false
+  s1.uc_any: true
+  s1.uc_paid: 400000
+  s1.uc_repaid: 0
+  s1.uc_unsupported: false
+  sli.any: true
+  sli.interest: 90000
+  person[taxpayer].w2[old_job].box3: 1200000
+  person[taxpayer].w2[old_job].box7: 0
+  person[taxpayer].w2[new_job].box3: 3000000
+  person[taxpayer].w2[new_job].box7: 0
+  sli.unqualified_any: false
+  sli.assisted_any: false
+  person[taxpayer].sav_claimed: false

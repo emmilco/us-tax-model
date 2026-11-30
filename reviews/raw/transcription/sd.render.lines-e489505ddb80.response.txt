@@ -1,0 +1,99 @@
+```yaml
+lines:
+  - key: "1a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A/G sales that the filer routes to the Schedule D totals. This matches line 1a, 'Totals for all short-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments'; the bad_aggregate refusal excludes sales that fail the Exception 1 conditions."
+  - key: "1a(e)"
+    status: MATCH
+    reason: "For box A/G sales on the aggregate route, column (e) is the basis shown on the broker report, which is the cost or other basis Lines 1a and 8a tell you to subtract from proceeds."
+  - key: "1a(g)"
+    status: MATCH
+    reason: "The aggregate route requires adjustment code 'none', so every sale's column (g) is $0 and the total is zero. This fits line 1a's 'no adjustments'; the Lines 1a and 8a instructions only say to subtract (e) from (d) and enter the result in column (h)."
+  - key: "1a(h)"
+    status: MATCH
+    reason: "Column (h) is proceeds less basis plus a zero adjustment, which matches 'Subtract the cost or other basis in column (e) from the proceeds (sales price) in column (d). Enter the gain or loss in column (h).'"
+  - key: "1b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box A/G sales listed on Form 8949, matching line 1b, 'Totals for all transactions reported on Form(s) 8949 with Box A or Box G checked'."
+  - key: "1b(e)"
+    status: MATCH
+    reason: "For box A/G (basis reported), column (e) is the reported basis even if it is wrong, as the code B row instructs ('enter the basis shown on Form 1099-B or Form 1099-DA ... in column (e), even though that basis is incorrect'). The line sums these."
+  - key: "1b(g)"
+    status: MATCH
+    reason: "Sums the column (g) net adjustments, made up of the code B correction (reported basis minus correct basis, per the Worksheet for Basis Adjustments) and the code W positive loss. This matches line 1b column (g); other codes are refused."
+  - key: "1b(h)"
+    status: MATCH
+    reason: "Sums each sale's (d) − (e) + (g), matching 'First, subtract the cost or other basis in column (e) from the proceeds ... in column (d). Then combine the result with any adjustments in column (g).'"
+  - key: "2(d)"
+    status: MATCH
+    reason: "Sums proceeds of box B/H sales listed on Form 8949, matching line 2, 'Totals for all transactions reported on Form(s) 8949 with Box B or Box H checked'. Box B/H sales on the aggregate route are refused."
+  - key: "2(e)"
+    status: MATCH
+    reason: "For box B/H (basis not reported), column (e) is the correct basis from records, matching 'enter the correct basis in column (e), and enter -0- in column (g)'."
+  - key: "2(g)"
+    status: MATCH
+    reason: "For box B/H the code B correction is zero because the correction goes in column (e), and code W adds the nondeductible loss as a positive number. This matches the column (g) instructions for these boxes."
+  - key: "2(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box B/H sales, as the column (h) instructions for line 2 direct."
+  - key: "3(d)"
+    status: MATCH
+    reason: "Sums proceeds of box C/I sales listed on Form 8949, matching line 3, 'Totals for all transactions reported on Form(s) 8949 with Box C or Box I checked'; no-report proceeds are entered net of selling expenses."
+  - key: "3(e)"
+    status: MATCH
+    reason: "For box C/I, column (e) is the correct adjusted basis from records, as the Column (e) instructions require when no broker report exists."
+  - key: "3(g)"
+    status: MATCH
+    reason: "Code B on box C/I is refused, so column (g) is only the code W wash-sale loss entered as a positive number, which matches the code W instruction."
+  - key: "3(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box C/I sales, matching the line 3 column (h) instructions."
+  - key: "8a(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D/J sales routed to the Schedule D totals, matching line 8a, 'Totals for all long-term transactions reported on Form 1099-B or Form 1099-DA for which basis was reported to the IRS and for which you have no adjustments'. Sales that fail eligibility are refused."
+  - key: "8a(e)"
+    status: MATCH
+    reason: "Column (e) is the reported basis for these covered sales, matching the 8a Example 1, where the box 1e/1g basis is entered in column (e)."
+  - key: "8a(g)"
+    status: MATCH
+    reason: "The aggregate route requires code 'none', so column (g) totals zero, which is consistent with 'no adjustments' on line 8a."
+  - key: "8a(h)"
+    status: MATCH
+    reason: "Column (h) is proceeds less basis, matching Example 1 ('$4,000 ($6,000 − $2,000) in column (h)') and the combined-transactions example."
+  - key: "8b(d)"
+    status: MATCH
+    reason: "Sums proceeds of box D/J sales listed on Form 8949, matching line 8b, 'Totals for all transactions reported on Form(s) 8949 with Box D or Box J checked'."
+  - key: "8b(e)"
+    status: MATCH
+    reason: "Column (e) is the reported basis for box D/J sales, even if wrong, matching the code B instruction for box D or J."
+  - key: "8b(g)"
+    status: MATCH
+    reason: "Sums the code B correction (reported minus correct basis) and the code W loss, matching the Worksheet for Basis Adjustments and the code W instructions."
+  - key: "8b(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g), matching the column (h) instructions for line 8b."
+  - key: "9(d)"
+    status: MATCH
+    reason: "Sums proceeds of box E/K sales listed on Form 8949, matching line 9, 'Totals for all transactions reported on Form(s) 8949 with Box E or Box K checked'."
+  - key: "9(e)"
+    status: MATCH
+    reason: "For box E/K, column (e) is the correct basis, matching 'If this transaction is reported on Part II with box E or box K ... enter the correct basis in column (e)'."
+  - key: "9(g)"
+    status: MATCH
+    reason: "For box E/K the code B adjustment is zero and code W adds the nondeductible loss, matching the column (g) instructions."
+  - key: "9(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box E/K sales, matching the column (h) instructions."
+  - key: "10(d)"
+    status: MATCH
+    reason: "Sums proceeds of box F/L sales listed on Form 8949, matching line 10, 'Totals for all transactions reported on Form(s) 8949 with Box F or Box L checked'."
+  - key: "10(e)"
+    status: MATCH
+    reason: "For box F/L, column (e) is the correct basis from records, matching the Column (e) instructions where no broker report exists."
+  - key: "10(g)"
+    status: MATCH
+    reason: "Code B on box F/L is refused, so column (g) is only the code W positive wash-sale loss, matching the code W instruction."
+  - key: "10(h)"
+    status: MATCH
+    reason: "Sums (d) − (e) + (g) for box F/L sales, matching the column (h) instructions for line 10."
+```

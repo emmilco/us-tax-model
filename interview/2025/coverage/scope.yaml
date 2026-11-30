@@ -19,6 +19,8 @@ sets:
       "$sc@person[taxpayer]": ["shop"]
       "person[taxpayer].sc[shop].business_credit": false
       "person[taxpayer].sc[shop].fuel_credit": false
+      "person[taxpayer].sc[shop].at_risk_prior": false
+      "person[taxpayer].sc[shop].at_risk": true
       "$asset@person[taxpayer].sc[shop]": []
       "$scveh@person[taxpayer].sc[shop]": []
       "person[taxpayer].sc[shop].ho_uses": false

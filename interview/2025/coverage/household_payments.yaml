@@ -93,16 +93,40 @@ rows:
     situation: A divorced person files as single, says the marriage was over by December 31 and that no husband or wife died in 2025.
     uses: [one_person]
     answers:
+      household.community_property: false
       household.ever_married: true
       household.married_dec31: false
       household.spouse_died_this_year: false
     expect:
       proceeds:
         f1040.status: single
+  - id: household.never_married_no_cp_state
+    design: T-308 (N8), the community property state is asked only of a person who is or has been married
+    situation: A person who has never been married files as single and is not asked whether they lived in a community property state.
+    uses: [one_person]
+    answers:
+      household.ever_married: false
+    expect:
+      proceeds:
+        f1040.status: single
+      not_asked: [household.community_property]
+  - id: household.single_divorced_cp_state_asked
+    design: T-308 (N8), a divorced single filer is still asked the community property state
+    situation: A divorced person files as single and is asked whether they lived in a community property state.
+    uses: [one_person]
+    answers:
+      household.ever_married: true
+      household.married_dec31: false
+      household.spouse_died_this_year: false
+      household.community_property: false
+    expect:
+      proceeds:
+        household.community_property: false
   - id: household.hoh_divorced
     design: lane 1, marriage chain (head of household; divorced)
     situation: A divorced parent picks the line about paying for a home, says the marriage was over by December 31, and is asked about the cost of the home without being asked whether they count as unmarried.
     answers:
+      household.community_property: false
       $person: [taxpayer]
       f1040.status: hoh
       household.ever_married: true

@@ -31,6 +31,7 @@ sets:
   mfs_one_listed:
     says: One person on a married-filing-separately return, married at the end of 2025, who lists one person as a child.
     answers:
+      household.community_property: false
       $person: [taxpayer]
       f1040.status: mfs
       household.married_dec31: true
@@ -220,6 +221,7 @@ rows:
     situation: A parent with little income whom the filer clearly supports is not asked the full support test.
     uses: [one_listed]
     answers:
+      dependent[kid].parent_home_paid: false
       dependent[kid].relationship: parent
       dependent[kid].age: 78
       dependent[kid].citizen_ssn: true

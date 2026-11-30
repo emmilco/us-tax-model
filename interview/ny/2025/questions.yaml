@@ -312,6 +312,14 @@ bank:
       (or, on a joint return, your spouse)?
     help: Look at the state and local boxes of your (or, on a joint return, your spouse's) Forms 1099-R, 1099-G and W-2G. This tool counts New York withholding
       from Forms W-2 only.
+  - input: ny_it201.ask.foreign_no_w2
+    order: 1050
+    seq: 15
+    prompt: Were you (or, on a joint return, your spouse) paid for work done outside the United States with no Form W-2 for
+      it, such as fees in your business or pay as a household worker?
+    help: Count work done in Puerto Rico or another U.S. territory as outside the United States. New York needs a W-2 record
+      (Form IT-2) for such pay even without a Form W-2, which this tool does not prepare. A Yes means this tool cannot
+      total your New York tax withheld or figure your refund or amount owed.
   - input: $ny_it2
     order: 1050
     seq: 20

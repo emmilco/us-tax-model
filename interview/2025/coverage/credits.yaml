@@ -53,6 +53,7 @@ rows:
     person[taxpayer].sc[shop].line1: 0
     person[taxpayer].sc[shop].business_credit: false
     person[taxpayer].sc[shop].fuel_credit: false
+    person[taxpayer].sc[shop].at_risk_prior: false
   expect:
     refused: person[taxpayer].sc[shop].screened
 - id: credits.partnership_credit

@@ -70,17 +70,17 @@
    ]
   },
   "s1.alimony_any": {
-   "subject_sha": "2999394e3c36230323fb18e1f7a6e32f4c94e5ec1cf0e91311a4e13d42d7d1a6",
+   "subject_sha": "f996827d879c2e7ba4e70fd6e377217e4303b5b029da1607860ebcedc02b40f2",
    "samples": [
     {
      "verdict": "MATCH",
      "findings": [],
-     "prompt_sha": "73b1f98a22caae424f3c87db1694f1537437b58c7bbe71d6ce984a00cb605f07",
+     "prompt_sha": "e4703f8ea88f0ce65f51d33149f0b71ae1b001aee40d53895c55831e95b2cdbe",
      "system_sha": "76c19205fc6a0e2999f804720b2b8f5d0c1bfb7d1d33fb997ba06354a66d283e",
      "model": "claude-opus-5-5",
-     "cost": 0.036696,
-     "date": "2026-11-24",
-     "response": "reviews/raw/transcription/questions/s1.alimony_any.2999394e3c36.1.response.txt"
+     "cost": 0.054484,
+     "date": "2026-11-30",
+     "response": "reviews/raw/transcription/questions/s1.alimony_any.f996827d879c.1.response.txt"
     }
    ],
    "type": "Bool",
@@ -97,13 +97,30 @@
      ],
      "how": "cited pages",
      "locators": [
-      "p. 89, Line 2a; p. 95, Line 19a"
+      "p. 89, Line 2a; p. 95, Line 19a",
+      "p. 89, Line 2a; p. 95, Line 19a; , Divorce or separation instrument, \"A written separation agreement\"; , Payments not alimony, \"Noncash property settlements\""
      ],
      "cols_pages": [
       89,
       95
      ],
      "cols_sha256": "af24119d58f0b99fbe0f83494c36b62e6d043170ab7fe810469f9c5230cf8420"
+    },
+    {
+     "doc": "p504",
+     "revision": "2025",
+     "text_sha256": "ab5181b8bd02383ed4b695d9d83000d78ca95964cb0345629815c6e68a309da1",
+     "pages": [
+      12,
+      13
+     ],
+     "how": "pages named by another document's citation",
+     "locators": [],
+     "cols_pages": [
+      12,
+      13
+     ],
+     "cols_sha256": "0d985ad253efcd055a01931d1edec50db41ac80ff214206dbb1d969cbaf7fd65"
     }
    ]
   },

@@ -6,7 +6,7 @@
  "head_rows": {
   "printed lines compared": "27",
   "agree / disagree / missing": "1 / 26 / 0",
-  "line-scoped reviews": "4 (latest 2026-11-24); see Line-scoped reviews"
+  "line-scoped reviews": "3 (latest 2026-11-30); see Line-scoped reviews"
  },
  "lines": [
   {
@@ -31,101 +31,101 @@
   },
   {
    "key": "retirement.has_rollover",
-   "record": "8101fa861dd53eefe45786bce01b9d648203bcc482f3ece7a4e97c22e3f7f25b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; i1040gi p. 30, Rollovers, \"Use lines 5a and 5b to report a rollover, including a direct rollover\". As the ruling of 2026-11-23: the reply checks the rollover box only for a rolled amount above zero, so a code G direct rollover with $0 (stage10.plan.direct_rollover_zero, project true, reply false) loses it. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 69423d5662ec): 2643 of 3594 agree; {\"candidate-unknown\": 253, \"project-refuses\": 121, \"project-unknown\": 572, \"value\": 5}; completed {\"candidate-unknown\": 17, \"value\": 1}. Re-reviewed because this lane (advland) changed the retirement lines for exception 12 (BUG-1193) and gave the retirement questions the per-person frame (BUG-1196). Project stands.",
-   "subject_key": "b581cb717df47074729158e98aff3298b2756a47e738fd1a4ed3719197ef7e61"
+   "ruling": "Ruling: model error; i1040gi p. 30, Rollovers, \"Use lines 5a and 5b to report a rollover, including a direct rollover\". As the earlier rulings on this line: the reply drops a direct rollover (code G) with no rollover amount entered (stage10.plan.direct_rollover_zero), and its other differences are inputs the project asks only through their gates. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4164 of 5204 in-scope comparisons agree; completed {\"candidate-unknown\": 41, \"value\": 1}. Project stands.",
+   "subject_key": "5f26e73995f7a85d305ce4a0feab109a5bb3b3a1419fa0cce488eb68b59a8185"
   },
   {
    "key": "retirement.taxable",
-   "record": "504af63fc42dd0ba1c255aadf535affbe0bced271610a63326b5cdb9be81864b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; the second transcription does not treat a code G direct rollover as rolled over in full: on fixture classm.carloan.1 (traditional IRA, code G, box 1 $40,040, rollover answer $0) the project gives line 4b $0 and the candidate $40,040 (i1040gi p. 27, Exception 1, and f1099r Box 7, \"G—Direct rollover\"; triage pass e6eb130ff729, 147 value witnesses all of this kind on the cases listed). The other differences are the candidate's own declared refusals and unknowns on partial input states.",
-   "subject_key": "ccb013596bd0bbb5c41796d6d4ce60082dc8495fb122ecd8947987d804027231"
+   "ruling": "Ruling: model error and scope; i1040gi p. 28, Fully Taxable Pensions and Annuities. As the earlier rulings on this line: on completed returns the reply refuses or reads inputs the project asks only through their gates; no computed amount differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4395 of 5005 in-scope comparisons agree; completed {\"candidate-refuses\": 73, \"candidate-unknown\": 69}. Project stands.",
+   "subject_key": "26b5724b21cceba8cf96373f3426698d8087c7f37a522052eb013c6b7d449c6e"
   },
   {
    "key": "retirement.amount_a",
-   "record": "504af63fc42dd0ba1c255aadf535affbe0bced271610a63326b5cdb9be81864b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; the mirror of retirement.taxable: for a code G direct rollover the project enters the total on line 4a and $0 on line 4b, the candidate leaves line 4a empty and taxes the whole amount (classm.carloan.1: project $40,040, candidate $0; i1040gi p. 27, Exception 1). The other differences are refusals the candidate declares and unknowns on partial input states.",
-   "subject_key": "2d761fe24a38db8635c87670ced572882f1c9333a78e51348a56d84e70dc5479"
+   "ruling": "Ruling: model error; i1040gi p. 28, \"If your pension or annuity is fully taxable ... don't make an entry on line 5a.\" As the earlier rulings on this line: the value witnesses are annuities whose cost was already recovered (stage10.smw.cost_recovered and its variants), where the reply makes a line 5a entry and the project makes none. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4431 of 5055 in-scope comparisons agree; completed {\"candidate-refuses\": 41, \"candidate-unknown\": 28, \"value\": 40}. Project stands.",
+   "subject_key": "dcd4f5779626ab5d96b181491c4cec8c7cfa0823f7425543384a99f3b1f7ded4"
   },
   {
    "key": "retirement.sav_amount",
-   "record": "8101fa861dd53eefe45786bce01b9d648203bcc482f3ece7a4e97c22e3f7f25b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; f8880 p. 2, Line 4. As the ruling of 2026-11-23: the reply reads retirement.sav_inherited and retirement.rollover directly, which the project asks only through their gates; no computed amount differs on a completed return. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 69423d5662ec): 2689 of 3594 agree; {\"candidate-unknown\": 563, \"project-refuses\": 96, \"project-unknown\": 246}; completed {\"candidate-unknown\": 56}. Re-reviewed because this lane (advland) changed the retirement lines for exception 12 (BUG-1193) and gave the retirement questions the per-person frame (BUG-1196). Project stands.",
-   "subject_key": "b197e703ca884c487e9d3753fc55662eda83d0233a7ce0463a537dedd6e5d4ad"
+   "ruling": "Ruling: representation; f8880 p. 2, Line 4. As the earlier ruling on this line: the reply reads retirement.sav_inherited and retirement.rollover directly, which the project asks only through their gates; every completed difference is such an unasked input and no computed amount differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4788 of 5158 in-scope comparisons agree; completed {\"candidate-refuses\": 41, \"candidate-unknown\": 41}. Project stands.",
+   "subject_key": "f6cd28268bb60c9e27b3a4e9ca4e185a2b12d75602656604116de444ca088d92"
   },
   {
    "key": "retirement.l1",
-   "record": "504af63fc42dd0ba1c255aadf535affbe0bced271610a63326b5cdb9be81864b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; the two value witnesses are returns the project refuses (mutation.m1.retirement.code7_under59 at retirement.code7_wrong; relprep2.retirement.code2_series_changed at retirement.screen_refused), where the candidate puts a code 7 or code 2 amount on Form 5329 line 1; on every completed return the two agree (i5329 p. 1, Who Must File: Form 5329 is needed for an exception only where 'box 7 of your Form 1099-R doesn't indicate an exception or the exception doesn't apply to the entire distribution'). The rest are unknowns on partial input states.",
-   "subject_key": "ea07783060d9a9c5719111a5c97a22b3882c04085b48afb210533dabf9765c6c"
+   "ruling": "Ruling: representation; i5329 p. 1, Who Must File. As the earlier ruling on this line: every completed difference is an input the reply reads that the project asks only through its gate (retirement.rollover, retirement.after59); no completed value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5015 of 5432 in-scope comparisons agree; completed {\"candidate-unknown\": 24}. Project stands.",
+   "subject_key": "788c7ed238c32fc15ee08f6ee82d9a6276b11da7c863d2ec14f5bcb18c04758f"
   },
   {
    "key": "retirement.l2",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: model error; executable triage (retirement.json, this pass): 3 value differences, all on hand-predicted fixtures (advland.retirement.code1_born_1955, mut.retirement.code1_born_1955_exception_named, advland.retirement.code1_born_1966_after), where a code 1 distribution received at 59½ or older is excluded on line 2 (exception 12, i5329 p. 5, 'incorrectly coded as early') and the reply gives $0; the rest are candidate-unknown where the reply reads ungated inputs. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261). Project stands.",
-   "subject_key": "0660121f9424a958f7c4c6cd9b3eb23a5f84127a5e773fdb0661e9d61a2657a3"
+   "ruling": "Ruling: model error; i5329 p. 5, exception 12, \"Include on line 2 the amount you received when you were age 59 1/2 or older.\" As the earlier ruling on this line: the value witnesses are advland.retirement.code1_born_1955 and its mutation twin (born 1955, code 1, $20,000), where the project puts $20,000 on line 2 and the reply $0; the other differences are inputs the reply reads that the project asks only through their gates (retirement.after59, retirement.under59). Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 4786 of 5378 in-scope comparisons agree; completed {\"candidate-unknown\": 30, \"value\": 2}. Project stands.",
+   "subject_key": "3d86349fd9744199a627193d09aa2cfcfa88a335ebcb458d147fab0341931700"
   },
   {
    "key": "retirement.l2_e05",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "fd775ac24747a1606e315bd7015e1c50b552ae5ff15b818481b3d498734229a4"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5378 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 1}. Project stands.",
+   "subject_key": "3d657a17d3a7286916bb7de42aa0e4e249062368dd0cdf5bc9ea5d2886a9d891"
   },
   {
    "key": "retirement.l2_e09",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "05aabaa78f1930c6a563d5d92d79d71b6a3262fb4e8d3825d58af4245634ab77"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5329 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 6}. Project stands.",
+   "subject_key": "0f0f5876812e3060099d4d141a282dd81a8ed4e54051125123aa6cbfac9d437a"
   },
   {
    "key": "retirement.l2_e19",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "d4c9339700dbb3395f13ae0f4fdd77b5c59fbcb727310d81ebd989e23c51aeae"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5373 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 8}. Project stands.",
+   "subject_key": "4956aef2a8411e46be4f2bd84eaec81c93851a5f2fd1fed15d7650c205ccc95d"
   },
   {
    "key": "retirement.l2_e22",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "b8e962f848718603bca7636b7751e731e9d019a626cd68e7871ba9715507da3b"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5383 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "subject_key": "a6a768843cc54b8892e1311f48bf38c16d23dde5a588b1a62acf19057dbf8089"
   },
   {
    "key": "retirement.is_e23",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "a108ba6842b6054ad3da23049bc2ecf27c4fb32f1ddedea286e2d7b93cbc8662"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5381 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "subject_key": "a3208b01390c1d75f58434b3840ee730524bd6428b322c9bfa4bc67c5549ede3"
   },
   {
    "key": "retirement.l2_e23",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "6694921062ac39f604508a1c67fc1c19913ec0e80da62a5df9977dcf555a682c"
+   "ruling": "Ruling: model error; i5329 p. 5, Line 2. As the earlier rulings on this line: the reply's exception gate reads retirement.under59 or retirement.after59 and its own code tests where the project reads the answered exception; on completed returns every difference is such an input the project asks only through its gate, and no value differs. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5377 of 5489 in-scope comparisons agree; completed {\"candidate-unknown\": 2}. Project stands.",
+   "subject_key": "5cd02e40f862c71e0dcbceefa119f3001df8bca382f209040ca21f103ac673e3"
   },
   {
    "key": "retirement.l1_s",
-   "record": "504af63fc42dd0ba1c255aadf535affbe0bced271610a63326b5cdb9be81864b",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; equivalent on executable triage except where one side is unknown on a partial input state (candidate-unknown 85, project-unknown 1) and one project refusal on a partial state (pass e6eb130ff729); no value differs.",
-   "subject_key": "1d8a1076c2fd440b9eddda7825349840b4dc5f8304d12b0939cc4527b7aec138"
+   "ruling": "Ruling: model error and scope; i5329 p. 5, Line 4, \"If any amount on line 3 was a distribution from a SIMPLE IRA received within 2 years ... multiply that amount by 25%\". As the earlier ruling on this line: the code S share is the project's; no difference on a completed return. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5488 of 5488 in-scope comparisons agree; completed {}. Project stands.",
+   "subject_key": "6f25d1ad8765d46be1ee8471e5b39b8e519024dd533d366bf7681d21da2103dc"
   },
   {
    "key": "retirement.l2_s",
-   "record": "5db83610afb2663f3efa1e903c881e0d412d7d906ddc65a69fe81685a6a7aab5",
+   "record": "9f094a3060ad2f059f0559ed7d2da622387f49c195107a79603bee0b48eed1c2",
    "status": "DISAGREE",
-   "ruling": "Ruling: representation; executable triage (retirement.json, this pass): no value differs on any input; the differences are candidate-unknown (the reply reads the exception inputs without the questions that gate them) and project-refuses or project-unknown on partial records. The line was rerun only because retirement.exception's 09 wording changed (BUG-1261, input text only).",
-   "subject_key": "c69604ca4e51f595a5ffc5c3092e90a3de51696d0a1d6227bf40a250187670c6"
+   "ruling": "Ruling: model error and scope; i5329 p. 5, Line 4, \"If any amount on line 3 was a distribution from a SIMPLE IRA received within 2 years ... multiply that amount by 25%\". As the earlier ruling on this line: the code S share is the project's; no difference on a completed return. Re-reviewed only because retirement.bad_code now precedes retirement.special in the refusal lists of retirement.rolled and the taxable-amount line (T-302) and retirement.under59 is asked only of a person not 59½ or older all through 2025 (retirement.under59_if_young, T-308), lane lows-gr; neither changes a value on a return either side completes. Triage executable-triage-v2 (reviews/raw/transcription/triage/2025/retirement.json, pass 8def259384f9): 5487 of 5489 in-scope comparisons agree; completed {}. Project stands.",
+   "subject_key": "ec67793310d1a5a2017df9b9ce24bb08b44060893d13d4a745934aa94b02f2a0"
   },
   {
    "key": "(SMW 1)",
@@ -202,20 +202,20 @@
   "retirement.dis_wages": "7e5d656ca98930934b4775fea20bfa766b58be4d61da6031a4f21baf066fd555",
   "retirement.one": "76b9f2cffa363962328538b47981396fbfe500bba0758d5db5018ea61d1d0a64",
   "retirement.is_ira": "346a3e8d9e9bd5fd570df6652d6d72eac3cf20ec1a8149eb316e81b972dcde84",
-  "retirement.has_rollover": "c3053cf2394e043d205e5b0c3bb10db773f5892a0370678ff59c79466cf31944",
-  "retirement.taxable": "4e1b26956fc25204a6a03ccc946dfa706f927f470c175d80534efe0f897e00c6",
-  "retirement.amount_a": "8599699e9913f70e1b96777fad631f4b50676fc17622586bd02bc63f6579a8ce",
-  "retirement.sav_amount": "2449cd379a95c859bb56cf261a2815b3399f98204c2d21f35edc15cc19225e3c",
-  "retirement.l1": "b441ebde6574657b1e0179634ee9bad66619e7af36082e166cc6aee8c607add6",
-  "retirement.l2": "e723d756631b2722a3f7aed59bca96002d20e84a66f0d1d0af907a18a4f6fa13",
-  "retirement.l2_e05": "28711bf2000515355507f8fb8393f02ec2b3690d844507f49637821b3de1c846",
-  "retirement.l2_e09": "4cc62b74140a0428a1fb4d598a8d20b31f33017cde3968465d150ceff2597324",
-  "retirement.l2_e19": "9ba41abf76311aa0b133f792b8d92037de42644134e9e5f8948488765ebe3ca2",
-  "retirement.l2_e22": "9819cc77f974c11681a72221f66e6f2902363ec19e2775d0f637eebaa6004b54",
-  "retirement.is_e23": "a1c8b7e083261f6a8fc10a54ffbfefead825c3625a02d2a41221a84a1f1c15fd",
-  "retirement.l2_e23": "cef256d967ecf58a178d470d43b3adbb08baede6a1faf3abe4461e07bd6300fc",
-  "retirement.l1_s": "afda3816a0f8b6c4e673268028f86fba955f15339bd9f7c16b89b15c53ac3e29",
-  "retirement.l2_s": "dd9107c86e114a212fe1746b03cd40e2ec021a39301be4a5a220c0525eea985c",
+  "retirement.has_rollover": "f5c2aebdb1de857488bdf7cb4ae17ccbb2dde8839f519e877d9e3bec4037d25e",
+  "retirement.taxable": "e7d01f56642afba44522e68bcf2f37d3dcba975a1fb49de6640b66412ca2cd3d",
+  "retirement.amount_a": "869cceb25314aeb7c3c5df9342bd4dbcffd1369e682c18558477da70e3da70f1",
+  "retirement.sav_amount": "b66b02a80498a6a58097128ca1785502c32a7c58190eab5311d923640dadca2a",
+  "retirement.l1": "b24b8bf2c6f072e5d108806339d1e6b747b220ccd91ebe05ab467b14ae3eb364",
+  "retirement.l2": "1df259b5e1f0f616ff58a9a76c8dcba888678b7939427a13b19528e85fb8283d",
+  "retirement.l2_e05": "f98569d4b4a2e8c66f9e42da014e8acb4ba151a5c5f9b53a641dd08f7d97297f",
+  "retirement.l2_e09": "a750b1815c50272eafc76c5329b9c5ea45077a700eb8068cc169795108769817",
+  "retirement.l2_e19": "ee2f997a323edcdead8c608c8aa8cd45345f8a708c32fefd01b6caafb959e656",
+  "retirement.l2_e22": "16e3a8785f2e2495dcd889fcc441aa75d741024023b3d1b5084a8bda1ea8141c",
+  "retirement.is_e23": "78b89eb00d06663c349b06598ea3c93634f3a7ff694cbe373d47d0a249962728",
+  "retirement.l2_e23": "711f290ce2d15f1cf6f92495719c588d8bb9fe3773f4037c13d909ba54d60ad1",
+  "retirement.l1_s": "5af285a113ad12d3ea72415fb7f894210e2fa3473e8b292d289e5353b7a0bdc8",
+  "retirement.l2_s": "2fa6fe18e44b4e70bed283834b548c4ff38e0d4a6b9e94c3ef786162385f1ec6",
   "(SMW 1)": "6cb93b92e8867cf90e78cb740ae19ccc1230fc61c1a98abbbd651d5549f07b82",
   "(SMW 2)": "db87ae5f86ff35815b8daee3e086d080c5c024071aff0254b4367df9cb2aa9c0",
   "(SMW 4)": "8784980b8e3f69dd647b676bb94b7e6d9d1357c614f923f963940b11defab806",
@@ -231,10 +231,10 @@
  "foreign": {
   "retirement.dis_wages": "8e58164f5796377a873627a87019e0ea9a7a6b2de3ac9e347c69b89a3a2d132e",
   "retirement.has_rollover": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
-  "retirement.taxable": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
-  "retirement.amount_a": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
+  "retirement.taxable": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
+  "retirement.amount_a": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.sav_amount": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
-  "retirement.l1": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
+  "retirement.l1": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.l2": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.l2_e05": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.l2_e09": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
@@ -242,7 +242,7 @@
   "retirement.l2_e22": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.is_e23": "3ac34e99c2d669e1b9db99e492b41d98d7800161bc6b29967b3e389a93c6e0c0",
   "retirement.l2_e23": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
-  "retirement.l1_s": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
+  "retirement.l1_s": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "retirement.l2_s": "18644141fb8304778b2a0b4072c4ce12c2ef28e99b6cd58f2c9f4e974a8c7df8",
   "(SMW 1)": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",
   "(SMW 2)": "e63a9a6eb12146b7ecb709d9f6aee9c8def33e1f13164200fd954d2b87e4c2d8",

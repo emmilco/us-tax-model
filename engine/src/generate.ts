@@ -995,9 +995,12 @@ function putBirthYear(inputs: Inputs): void {
     inputs[`${P}.birth_year`] = year;
     inputs[`${P}.born_jan1`] = false;
     inputs[`${P}.under16_at_year_end`] = false;
-    inputs[`${P}.age50_at_year_end`] = false;
-    inputs[`${P}.age55_at_year_end`] = false;
-    inputs[`${P}.simple_age_at_year_end`] = "age50";
+    // The answers asked only of a person born in a year that leaves them open (1976, 1971, 1962 or 1966, none of them
+    // generated) are given as the year gives them.
+    const age = YEAR - year;
+    inputs[`${P}.age50_at_year_end`] = age >= 50;
+    inputs[`${P}.age55_at_year_end`] = age >= 55;
+    inputs[`${P}.simple_age_at_year_end`] = age < 50 ? "under50" : age >= 60 && age <= 63 ? "age60_63" : "age50";
     inputs[`${P}.died_at_64`] = year === 1960 && died;
     for (const k of PERSON_NO) inputs[`${P}.${k}`] = false;
     inputs[`${P}.ira_owner`] = inputs[`${P}.sav_trad`] === true || ((inputs[`${P}.sav_roth`] as number | undefined) ?? 0) > 0;
@@ -1262,7 +1265,7 @@ const NY_IN_SCOPE: Record<string, boolean> = {
   us_obligation_interest: false, pension_exclusion: false, "529_owner": false, itemize: false, resident_credit: false,
   other_credits: false, other_taxes: false, city_credits: false, mctmt: false, bought_untaxed: false, use_tax_dmv_only: false, use_tax_st141: false,
   contributions: false, dependent_care: false, noncustodial: false, real_property_credit: false, college_tuition: false,
-  other_withholding: false, refund_529: false, late_penalty: false, prior_agi_high: false, abode_part_year: false,
+  other_withholding: false, foreign_no_w2: false, refund_529: false, late_penalty: false, prior_agi_high: false, abode_part_year: false,
   est_late: false, alimony_later: false, nyc_flex: false, prior_168k: false, railroad_uc: false, spouse_cannot_sign: false,
   suv_carryover: false,
 };

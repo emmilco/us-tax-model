@@ -1,0 +1,16 @@
+```yaml
+verdict: "NARROW"
+findings:
+  - kind: "NARROW"
+    situation: "A filer, or the spouse, who first bought a limited partnership interest, an S corporation share or a business they do not run during 2025, and had a loss from it in 2025, has a passive activity deduction but truthfully answers no to a gate that asks only about years before 2025."
+    irs_text: "i8582 p. 1, Who Must File: \"Form 8582 is filed by individuals, estates, and trusts who have passive activity deductions (including prior year unallowed losses)\"; Purpose of Form: \"Generally, passive activities include the following. • Trade or business activities in which you did not materially participate for the tax year.\""
+    why: "Passive activity status depends on the 2025 interest and participation, not on owning anything before 2025. A first-year passive investment therefore never reaches scope.passive, and the refusal it should trigger is skipped."
+  - kind: "NARROW"
+    situation: "A filer who first became a partner in January 2025 in a fiscal-year BBA partnership whose year ended in early 2025 could receive a Form 8986 furnished in 2025, from an AAR for that reviewed year, yet truthfully answer no to the before-2025 gate."
+    irs_text: "i8978 p. 2, Definitions: \"Reviewed year partner is any person that held an interest in the audited or AAR partnership at any time during the partnership's reviewed year\" and \"Reporting year is the partner's tax year(s) that includes the date the audited or AAR partnership furnished the Forms 8986 to its partners.\""
+    why: "The reviewed year is the partnership's tax year, and a fiscal year can end in 2025. Holding an interest only in 2025 can still produce a 2025 Form 8986 and Form 8978 tax on Form 1040 line 16, but the gate's time frame excludes that filer."
+  - kind: "WIDE"
+    situation: "A filer who owned a rental or a business years ago and has no section 179 carryover, no Form 8986 and no passive activity in 2025 still answers yes and is asked all three gated questions."
+    irs_text: "i4562 p. 5, Line 10: \"The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation.\""
+    why: "Any past ownership opens the gate even though none of the gated lines has an amount. This costs only extra questions."
+```

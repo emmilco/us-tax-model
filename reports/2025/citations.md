@@ -11,11 +11,11 @@ pages, a quote found in the document, or one printed line number of a form docum
 of the form's text beside three consecutive words of the label. The segments that do not are listed
 under "Locators to rewrite"; they fail the check only with `--strict`.
 
-- anchors: 7902
+- anchors: 7917
 - anchors ruled: 54
-- quotes: 8757
+- quotes: 8780
 - quotes ruled: 17
-- segments checked: 9151
+- segments checked: 9168
 - findings without a ruling: 0
 - rulings no anchor uses: 0
 
