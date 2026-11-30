@@ -1,6 +1,6 @@
 # Evidence coverage per line
 
-**Scoreboard.** Share of computed lines with at least one outside-family assertion: 693 of 4114 (16.8%). H (human source reading): 0, B (human worked values): 0, second-family M: 584, E: 223.
+**Scoreboard.** Share of computed lines with at least one outside-family assertion: 693 of 4153 (16.7%). H (human source reading): 0, B (human worked values): 0, second-family M: 584, E: 223.
 
 A computed line is one whose atom is not `input`, `param` or `copy`. An outside-family assertion is a signed human source reading (H), a class B fixture (human worked values), a class M fixture whose recorded model is not a Claude model (second-family M), or an engine assertion (E) under the rule below. The sub-counts overlap: a line with several kinds counts once in the share. H checks the encoded rule against IRS text; B and M check worked values. Second-family transcription and render readings are reported separately in second_family.md and do not yet enter this scoreboard. Class A, Claude-family M, C and R do not move it.
 
@@ -210,26 +210,26 @@ Unasserted lines: clcw.zero, clcw.prior_16, clcw.prior_loss, clcw.prior_limit, c
 | clcw_next_year.show | — | — | — | — | — | — | — |
 | clcw_next_year.show_st | — | — | — | — | — | — | — |
 | clcw_next_year.show_lt | — | — | — | — | — | — | 1 (stage20.blind.r6) |
-| clcw_next_year.line1 | — | — | — | 6 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line2 | — | — | — | 6 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
+| clcw_next_year.line1 | — | — | — | 6 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line2 | — | — | — | 6 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
 | clcw_next_year.combined | — | — | — | — | — | — | — |
-| clcw_next_year.line3 | — | — | — | 6 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line4 | — | — | — | 6 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line5 | — | — | — | 6 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
+| clcw_next_year.line3 | — | — | — | 6 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line4 | — | — | — | 6 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line5 | — | — | — | 6 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
 | clcw_next_year.line6 | — | — | — | 3 | — | — | — |
 | clcw_next_year.line7 | — | — | — | 3 | — | — | — |
 | clcw_next_year.line8 | — | — | — | 3 | — | — | 14 |
-| clcw_next_year.line9 | — | — | — | 3 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line10 | — | — | — | 3 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line11 | — | — | — | 3 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
-| clcw_next_year.line12 | — | — | — | 3 | — | — | 1 (stage20.mut.to2026_short_gain_long_loss) |
+| clcw_next_year.line9 | — | — | — | 3 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line10 | — | — | — | 3 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line11 | — | — | — | 3 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
+| clcw_next_year.line12 | — | — | — | 3 | — | — | 1 (stage20.mut.to_next_year_short_gain_long_loss) |
 | clcw_next_year.line13 | — | — | — | 3 | — | — | 14 |
 | clcw_next_year.decedent_notice | — | — | — | — | — | — | 1 (mutation.t2.mfj_sdtw_skip23) |
 | clcw_next_year.no | — | — | — | — | — | — | — |
 | clcw_next_year.not_joint | — | — | — | — | — | — | — |
-| clcw_next_year.final_ask | — | — | — | — | — | — | 2 (bug0477.clcw26.final_return_long, bug0477.clcw26.not_final_return) |
+| clcw_next_year.final_ask | — | — | — | — | — | — | 2 (bug0477.clcw_next_year.final_return_long, bug0477.clcw_next_year.not_final_return) |
 | clcw_next_year.final_return | — | — | — | — | — | — | — |
-| clcw_next_year.final_return_if_carryover | — | — | — | — | — | — | 1 (bug0477.clcw26.final_return_long) |
+| clcw_next_year.final_return_if_carryover | — | — | — | — | — | — | 1 (bug0477.clcw_next_year.final_return_long) |
 | clcw_next_year.carries | — | — | — | — | — | — | — |
 | clcw_next_year.show_st_carry | — | — | — | — | — | — | 3 |
 | clcw_next_year.show_lt_carry | — | — | — | — | — | — | 4 |
@@ -280,6 +280,7 @@ Unasserted lines: dcprov.one
 | dependent.hoh_part_year | — | — | — | — | — | — | — |
 | dependent.hoh_part_year_relative | — | — | — | — | — | — | — |
 | dependent.born_died_or_placed | — | — | — | — | — | — | — |
+| dependent.placed_if_not_born_died | — | — | — | — | — | — | — |
 | dependent.hoh_lived_half | — | — | — | — | — | — | — |
 | dependent.dc_lived_half | — | — | — | — | — | — | 2 (stage8.hoh.adopted_part_year, stage15.mut.dc_parent_part_year_born_died_unanswered) |
 | dependent.one | — | — | — | — | — | — | — |
@@ -303,6 +304,7 @@ Unasserted lines: dcprov.one
 | dependent.qc_from_joint | — | — | — | — | — | — | — |
 | dependent.qualifying_child | — | — | — | — | — | — | 35 |
 | dependent.resident | — | — | — | — | — | — | 20 |
+| dependent.canada_mexico_if_not_citizen | — | — | — | — | — | — | — |
 | dependent.qc_dependent_resident | — | — | — | — | — | — | — |
 | dependent.filer_not_dependent | — | — | — | — | — | — | — |
 | dependent.qc_dependent | — | — | — | — | — | — | 26 |
@@ -338,7 +340,9 @@ Unasserted lines: dcprov.one
 | dependent.actc_per_child | — | — | — | — | — | — | — |
 | dependent.actc_amount | — | — | — | — | — | — | 24 |
 | dependent.absence_no_return | — | — | — | — | — | — | — |
-| dependent.hoh_test2_lived | — | — | — | — | — | — | 2 (stage8.mut.parent_lives_with_you_mexico_resident, stage8.mut.hoh_niece_17) |
+| dependent.hoh_test2_lived | — | — | — | — | — | — | 3 |
+| dependent.lived_half_if_qc | — | — | — | — | — | — | — |
+| dependent.hoh_lived_half_if_claimed | — | — | — | — | — | — | — |
 | dependent.hoh_absence | — | — | — | — | — | — | 1 (t091.absence.test1_not_reached) |
 | dependent.hoh_test2 | — | — | — | — | — | — | 29 |
 | dependent.hoh_test1 | — | — | — | — | — | — | 26 |
@@ -405,6 +409,7 @@ Unasserted lines: dcprov.one
 | dependent.edu_llc | — | — | — | — | — | — | 5 |
 | dependent.edu_tin_issued | — | — | — | — | — | — | — |
 | dependent.edu_llc_tin_refused | — | — | — | — | — | — | — |
+| dependent.edu_tin_missing | — | — | — | — | — | — | — |
 | dependent.edu_line27 | 4 | — | — | — | — | — | 6 |
 | dependent.edu_line28 | — | — | — | — | — | — | 3 |
 | dependent.edu_line29 | — | — | — | — | — | — | 3 |
@@ -427,6 +432,7 @@ Unasserted lines: dcprov.one
 | dependent.own_child_if_qss | — | — | — | — | — | — | — |
 | dependent.child_all_year | — | — | — | — | — | — | — |
 | dependent.household_all_year | — | — | — | — | — | — | — |
+| dependent.qr_all_year_if_not_lived_all_year | — | — | — | — | — | — | — |
 | dependent.ever_married | — | — | — | — | — | — | — |
 | dependent.joint_return_if_ever_married | — | — | — | — | — | — | — |
 | dependent.own_money | — | — | — | — | — | — | — |
@@ -447,15 +453,20 @@ Unasserted lines: dcprov.one
 | dependent.self_support_view | — | — | — | — | — | — | — |
 | dependent.self_support_view_over | — | — | — | — | — | — | — |
 | dependent.self_support_by_view | — | — | — | — | — | — | — |
+| dependent.self_support_if_unsure | — | — | — | — | — | — | — |
 | dependent.supported_view | — | — | — | — | — | — | — |
 | dependent.supported_view_over | — | — | — | — | — | — | — |
 | dependent.supported_by_view | — | — | — | — | — | — | — |
+| dependent.supported_if_unsure | — | — | — | — | — | — | — |
 | dependent.citizen_ssn | — | — | — | — | — | — | — |
 | dependent.citizen_known | — | — | — | — | — | — | — |
+| dependent.citizen_if_not_ssn | — | — | — | — | — | — | — |
 | dependent.tin_known | — | — | — | — | — | — | — |
 | dependent.work_ssn_known | — | — | — | — | — | — | — |
+| dependent.work_ssn_if_not_ssn | — | — | — | — | — | — | — |
 | dependent.eic_ssn_known | — | — | — | — | — | — | 1 (mutation.m2.dependent.plain_answers) |
-| dependent.married_known | — | — | — | — | — | — | 1 (mutation.m2.dependent.plain_answers) |
+| dependent.eic_ssn_if_not_ssn | — | — | — | — | — | — | — |
+| dependent.married_known | — | — | — | — | — | — | 2 (stage8.mut.hoh_qc_not_dependent_never_married, mutation.m2.dependent.plain_answers) |
 | dependent.qc_tiebreak_other_age | — | — | — | — | — | — | — |
 | dependent.other_only_spouse | — | — | — | — | — | — | — |
 | dependent.other_only_spouse_if_mfs | — | — | — | — | — | — | — |
@@ -470,7 +481,7 @@ Unasserted lines: dcprov.one
 | dependent.tiebreak_spouse_or_other | — | — | — | — | — | — | — |
 | dependent.eic_tiebreak_unsettled | — | — | — | — | — | — | — |
 
-Unasserted lines: dependent.hoh_part_year, dependent.hoh_part_year_relative, dependent.born_died_or_placed, dependent.hoh_lived_half, dependent.one, dependent.zero, dependent.under_19, dependent.under_24, dependent.qc_age_younger, dependent.qc_age_19, dependent.qc_age_student, dependent.kidnap_residency, dependent.no, dependent.qc_tests, dependent.qc_from_age, dependent.qc_from_support, dependent.qc_from_joint, dependent.qc_dependent_resident, dependent.filer_not_dependent, dependent.qr_listed_relative, dependent.qr_other_lawful, dependent.spouse_relative_joint, dependent.qr_income_fails, dependent.qr_dependent_resident, dependent.ctc_from_tin, dependent.ctc_from_citizen, dependent.ctc_from_age, dependent.ctc_from_work_ssn, dependent.ctc_per_child, dependent.odc_per_dependent, dependent.actc_per_child, dependent.tiebreak_other, dependent.eic_child_tests, dependent.eic_child_from_age, dependent.eic_child_from_joint, dependent.kidnap_eic_kidnapped, dependent.not_us_half, dependent.dc_age13, dependent.dc_disabled_qp, dependent.dc_count, dependent.ptc_files_if_own_money, dependent.ptc_magi_counted, dependent.edu_student_claimed, dependent.edu_student_edu, dependent.edu_student_tin, dependent.edu_adj_sum, dependent.edu_adj, dependent.edu_has_adj, dependent.edu_over_if_adj, dependent.edu_no, dependent.edu_aoc_rules, dependent.edu_aoc23, dependent.edu_aoc24, dependent.edu_aoc25, dependent.edu_aoc26, dependent.edu_aoc_tin, dependent.edu_llc_tin_refused, dependent.under_7_months, dependent.under_19_kidnap, dependent.meets_tests, dependent.odc_from_tin, dependent.odc_from_citizen, dependent.odc_from_ctc, dependent.qr_from_child, dependent.qr_from_income, dependent.lived_half_counted, dependent.under_7_counted, dependent.kidnapped_if_part_year, dependent.own_child_asked, dependent.own_child_if_qss, dependent.child_all_year, dependent.household_all_year, dependent.joint_return_if_ever_married, dependent.divorced_rule_screen, dependent.divorced_rule_if_parents_apart, dependent.married_screen_qr, dependent.married_if_ever_married_qr, dependent.married_screen_eic, dependent.married_if_ever_married_eic, dependent.qc_tiebreak_from_age, dependent.qc_tiebreak_claimant, dependent.other_is_taxpayer, dependent.self_support_view_over, dependent.self_support_by_view, dependent.supported_view_over, dependent.supported_by_view, dependent.citizen_known, dependent.tin_known, dependent.work_ssn_known, dependent.qc_tiebreak_other_age, dependent.other_only_spouse_if_mfs, dependent.spouse_claims_if_only_spouse, dependent.filer_parent_if_child, dependent.spouse_settles_unclaimed, dependent.tiebreak_unsettled, dependent.tiebreak_spouse_or_other, dependent.eic_tiebreak_unsettled
+Unasserted lines: dependent.hoh_part_year, dependent.hoh_part_year_relative, dependent.born_died_or_placed, dependent.placed_if_not_born_died, dependent.hoh_lived_half, dependent.one, dependent.zero, dependent.under_19, dependent.under_24, dependent.qc_age_younger, dependent.qc_age_19, dependent.qc_age_student, dependent.kidnap_residency, dependent.no, dependent.qc_tests, dependent.qc_from_age, dependent.qc_from_support, dependent.qc_from_joint, dependent.canada_mexico_if_not_citizen, dependent.qc_dependent_resident, dependent.filer_not_dependent, dependent.qr_listed_relative, dependent.qr_other_lawful, dependent.spouse_relative_joint, dependent.qr_income_fails, dependent.qr_dependent_resident, dependent.ctc_from_tin, dependent.ctc_from_citizen, dependent.ctc_from_age, dependent.ctc_from_work_ssn, dependent.ctc_per_child, dependent.odc_per_dependent, dependent.actc_per_child, dependent.lived_half_if_qc, dependent.hoh_lived_half_if_claimed, dependent.tiebreak_other, dependent.eic_child_tests, dependent.eic_child_from_age, dependent.eic_child_from_joint, dependent.kidnap_eic_kidnapped, dependent.not_us_half, dependent.dc_age13, dependent.dc_disabled_qp, dependent.dc_count, dependent.ptc_files_if_own_money, dependent.ptc_magi_counted, dependent.edu_student_claimed, dependent.edu_student_edu, dependent.edu_student_tin, dependent.edu_adj_sum, dependent.edu_adj, dependent.edu_has_adj, dependent.edu_over_if_adj, dependent.edu_no, dependent.edu_aoc_rules, dependent.edu_aoc23, dependent.edu_aoc24, dependent.edu_aoc25, dependent.edu_aoc26, dependent.edu_aoc_tin, dependent.edu_llc_tin_refused, dependent.edu_tin_missing, dependent.under_7_months, dependent.under_19_kidnap, dependent.meets_tests, dependent.odc_from_tin, dependent.odc_from_citizen, dependent.odc_from_ctc, dependent.qr_from_child, dependent.qr_from_income, dependent.lived_half_counted, dependent.under_7_counted, dependent.kidnapped_if_part_year, dependent.own_child_asked, dependent.own_child_if_qss, dependent.child_all_year, dependent.household_all_year, dependent.qr_all_year_if_not_lived_all_year, dependent.joint_return_if_ever_married, dependent.divorced_rule_screen, dependent.divorced_rule_if_parents_apart, dependent.married_screen_qr, dependent.married_if_ever_married_qr, dependent.married_screen_eic, dependent.married_if_ever_married_eic, dependent.qc_tiebreak_from_age, dependent.qc_tiebreak_claimant, dependent.other_is_taxpayer, dependent.self_support_view_over, dependent.self_support_by_view, dependent.self_support_if_unsure, dependent.supported_view_over, dependent.supported_by_view, dependent.supported_if_unsure, dependent.citizen_known, dependent.citizen_if_not_ssn, dependent.tin_known, dependent.work_ssn_known, dependent.work_ssn_if_not_ssn, dependent.eic_ssn_if_not_ssn, dependent.qc_tiebreak_other_age, dependent.other_only_spouse_if_mfs, dependent.spouse_claims_if_only_spouse, dependent.filer_parent_if_child, dependent.spouse_settles_unclaimed, dependent.tiebreak_unsettled, dependent.tiebreak_spouse_or_other, dependent.eic_tiebreak_unsettled
 
 ## Form 1099-DIV — distribution components and scope screening
 
@@ -558,8 +569,12 @@ Unasserted lines: div.box1a, div.box2a, div.amt, div.bad_special, div.bad_compon
 | eic.same_home | — | — | — | — | — | — | — |
 | eic.mfs_same_home | — | — | — | — | — | — | — |
 | eic.same_principal_home | — | — | — | — | — | — | — |
+| eic.same_home_if_not_mfs | — | — | — | — | — | — | — |
 | eic.legally_separated | — | — | — | — | — | — | — |
 | eic.step3_married | — | — | — | — | — | — | 3 |
+| eic.step3_q4 | — | — | — | — | — | — | — |
+| eic.step3_from_q4 | — | — | — | — | — | — | — |
+| eic.step3_q5 | — | — | — | — | — | — | — |
 | eic.status_mfj | — | — | — | — | — | — | — |
 | eic.step3_not_joint | — | — | — | — | — | — | — |
 | eic.not_qc_of_another | — | — | — | — | — | — | — |
@@ -573,11 +588,11 @@ Unasserted lines: div.box1a, div.box2a, div.amt, div.bad_special, div.bad_compon
 | eic.step3_qc | — | — | — | — | — | — | — |
 | eic.step34 | — | — | — | — | — | — | — |
 | eic.reached_step5 | 1 (stage19.example.jane.include_all) | — | — | — | — | — | 1 (stage9.eic.wsb_not_reached) |
-| eic.step5_line1 | — | — | — | 15 | — | — | 1 (stage9.eic.refuse.clergy_schedule1.step5) |
-| eic.step5_line2 | — | — | — | 15 | — | — | 6 |
-| eic.step5_line3 | — | — | — | 15 | — | — | — |
-| eic.step5_line4 | — | — | — | 15 | — | — | 1 (stage9.eic.refuse.other_income) |
-| eic.earned_income | — | — | — | 15 | — | PE: 1400 compared (1400 nonzero), 300 excluded; TC: 1400 compared (1400 nonzero), 300 excluded | 1 (stage9.eic.no_schedule_c.earned_over_limit) |
+| eic.step5_line1 | — | — | — | 14 | — | — | 1 (stage9.eic.refuse.clergy_schedule1.step5) |
+| eic.step5_line2 | — | — | — | 14 | — | — | 6 |
+| eic.step5_line3 | — | — | — | 14 | — | — | — |
+| eic.step5_line4 | — | — | — | 14 | — | — | 1 (stage9.eic.refuse.other_income) |
+| eic.earned_income | — | — | — | 14 | — | PE: 1400 compared (1400 nonzero), 300 excluded; TC: 1400 compared (1400 nonzero), 300 excluded | 1 (stage9.eic.no_schedule_c.earned_over_limit) |
 | eic.sc_count | — | — | — | — | — | — | — |
 | eic.self_employed | — | — | — | — | — | — | — |
 | eic.wsb_se | — | — | — | — | — | — | — |
@@ -589,14 +604,14 @@ Unasserted lines: div.box1a, div.box2a, div.amt, div.bad_special, div.bad_compon
 | eic.step5_income | — | — | — | — | — | — | — |
 | eic.no | — | — | — | — | — | — | — |
 | eic.eligible | — | — | — | — | — | — | 22 |
-| eic.line1 | — | — | — | 14 | — | PE: 1700 compared (1699 nonzero), 0 excluded; TC: 1700 compared (1699 nonzero), 0 excluded | 15 |
+| eic.line1 | — | — | — | 13 | — | PE: 1700 compared (1699 nonzero), 0 excluded; TC: 1700 compared (1699 nonzero), 0 excluded | 15 |
 | eic.line1_in_table | — | — | — | — | — | — | — |
 | eic.line1_table0 | — | — | — | — | — | — | — |
 | eic.line1_table1 | — | — | — | — | — | — | — |
 | eic.line1_table2 | — | — | — | — | — | — | — |
 | eic.line1_table3 | — | — | — | — | — | — | — |
 | eic.line1_table | — | — | — | — | — | — | — |
-| eic.line2 | — | — | — | 14 | — | — | 30 |
+| eic.line2 | — | — | — | 13 | — | — | 30 |
 | eic.show3 | 1 (stage19.example.jack_kay) | — | — | — | — | — | 1 (stage9.eic.no_earned_income) |
 | eic.line3 | — | — | — | 10 | — | — | — |
 | eic.line4 | — | — | — | 10 | — | — | 9 |
@@ -613,10 +628,10 @@ Unasserted lines: div.box1a, div.box2a, div.amt, div.bad_special, div.bad_compon
 | eic.line3_table2 | — | — | — | — | — | — | — |
 | eic.line3_table3 | — | — | — | — | — | — | — |
 | eic.show5 | 1 (stage19.example.jane.include_all) | — | — | — | — | — | 3 |
-| eic.line5 | — | — | — | 2 (classm.eic.8.deepseek, classm.eic.10) | — | — | 7 |
+| eic.line5 | — | — | — | 3 | — | — | 7 |
 | eic.smaller | — | — | — | — | — | — | — |
 | eic.after_line4 | — | — | — | — | — | — | — |
-| eic.line6 | — | — | — | 13 | — | — | 23 |
+| eic.line6 | — | — | — | 12 | — | — | 23 |
 | eic.credit | — | — | — | via f1040.line27a: 7 | — | E via f1040.line27a (PE, TC) | 4 |
 | eic.reached_step3 | — | — | — | — | — | — | — |
 | eic.check_27c | — | — | — | via f1040.line27c: 7 | — | — | 8 |
@@ -632,7 +647,7 @@ Unasserted lines: div.box1a, div.box2a, div.amt, div.bad_special, div.bad_compon
 | eic.line2_zero | — | — | — | — | — | — | — |
 | eic.worksheet_a_stop | — | — | — | — | — | — | — |
 
-Unasserted lines: eic.qc_of_another_if_lived, eic.age_range_count, eic.status_mfs, eic.top_limit, eic.below_top, eic.limit0_other, eic.limit1_other, eic.limit2_other, eic.limit3_other, eic.limit0_joint, eic.limit1_joint, eic.limit2_joint, eic.limit3_joint, eic.limit_other, eic.limit_joint, eic.step1_income, eic.step1_foreign, eic.step1_resident, eic.investment_income, eic.mfs_same_home, eic.same_principal_home, eic.status_mfj, eic.step3_not_joint, eic.not_qc_of_another, eic.step4_age, eic.step4_home, eic.step4_dependent, eic.self_only_qc, eic.step3_self_only, eic.step3_qc, eic.step34, eic.sc_count, eic.self_employed, eic.wsb_se, eic.earned_for_limit, eic.step5_income, eic.no, eic.line1_in_table, eic.line1_table0, eic.line1_table1, eic.line1_table2, eic.line1_table3, eic.line1_table, eic.threshold_other, eic.threshold_joint, eic.threshold0_other, eic.threshold1_other, eic.threshold0_joint, eic.threshold1_joint, eic.line3_table0, eic.line3_table1, eic.line3_table2, eic.line3_table3, eic.smaller, eic.after_line4, eic.reached_step3, eic.from_step1_income, eic.from_step1_ssn, eic.from_step1_foreign, eic.from_step1_resident, eic.from_step2_income, eic.line2_zero, eic.worksheet_a_stop
+Unasserted lines: eic.qc_of_another_if_lived, eic.age_range_count, eic.status_mfs, eic.top_limit, eic.below_top, eic.limit0_other, eic.limit1_other, eic.limit2_other, eic.limit3_other, eic.limit0_joint, eic.limit1_joint, eic.limit2_joint, eic.limit3_joint, eic.limit_other, eic.limit_joint, eic.step1_income, eic.step1_foreign, eic.step1_resident, eic.investment_income, eic.mfs_same_home, eic.same_principal_home, eic.same_home_if_not_mfs, eic.step3_q4, eic.step3_from_q4, eic.step3_q5, eic.status_mfj, eic.step3_not_joint, eic.not_qc_of_another, eic.step4_age, eic.step4_home, eic.step4_dependent, eic.self_only_qc, eic.step3_self_only, eic.step3_qc, eic.step34, eic.sc_count, eic.self_employed, eic.wsb_se, eic.earned_for_limit, eic.step5_income, eic.no, eic.line1_in_table, eic.line1_table0, eic.line1_table1, eic.line1_table2, eic.line1_table3, eic.line1_table, eic.threshold_other, eic.threshold_joint, eic.threshold0_other, eic.threshold1_other, eic.threshold0_joint, eic.threshold1_joint, eic.line3_table0, eic.line3_table1, eic.line3_table2, eic.line3_table3, eic.smaller, eic.after_line4, eic.reached_step3, eic.from_step1_income, eic.from_step1_ssn, eic.from_step1_foreign, eic.from_step1_resident, eic.from_step2_income, eic.line2_zero, eic.worksheet_a_stop
 
 ## Form 1040 — U.S. Individual Income Tax Return (the lines this tool computes)
 
@@ -658,7 +673,7 @@ Unasserted lines: eic.qc_of_another_if_lived, eic.age_range_count, eic.status_mf
 | f1040.line3b | — | — | — | 15 | — | — | 10 |
 | f1040.line3a | 1 (example.official) | — | — | — | — | — | 67 |
 | f1040.line4a | — | — | — | 15 | — | — | 11 |
-| f1040.line4b | 2 (stage21.example.tom_jones, stage21.example.teacher_education) | — | — | 15 | — | — | 31 |
+| f1040.line4b | 2 (stage21.example.tom_jones, stage21.example.teacher_education) | — | — | 15 | — | — | 32 |
 | f1040.ira_rollovers | — | — | — | — | — | — | — |
 | f1040.line4c_rollover | — | — | — | 15 | — | — | 9 |
 | f1040.line5a | — | — | — | 15 | — | — | 19 |
@@ -677,22 +692,22 @@ Unasserted lines: eic.qc_of_another_if_lived, eic.age_range_count, eic.status_mf
 | f1040.line11a | — | — | — | 15; via eic.line3 → f1040.line11b: 4; via f1040.line11b: 7; via f2441.line7: 3; via f8863.line3 → f1040.line11b: 4; via f8863.line14 → f1040.line11b: 1 (classm.f8863.4.deepseek); via f8880.line8: 3; via f8960.line13 → sa.agi → f1040.line11b: 2 (classm.f8960.1.deepseek, classm.f8960.2.deepseek); via s8812.line1: 4 | — | UsTaxes: 1166 compared (1166 nonzero), 534 excluded; E via f1040.line11b (PE, TC, OpenTaxSolver, UsTaxes); E via f2441.line7 (OpenTaxSolver) | 213 |
 | f1040.line11b | 8 | — | — | 15 | — | PE: 1640 compared (1640 nonzero), 19 excluded; TC: 1370 compared (1370 nonzero), 330 excluded; OpenTaxSolver: 1589 compared (1589 nonzero), 111 excluded; UsTaxes: 1166 compared (1166 nonzero), 534 excluded | 62 |
 | f1040.line12b | — | — | — | 15 | — | — | 2 (mfs.m1.basic, mfs.m2.spouse_itemizes) |
-| f1040.line12e | — | — | — | 15 | — | OpenTaxSolver: 1476 compared (1476 nonzero), 224 excluded; UsTaxes: 1070 compared (1070 nonzero), 630 excluded | 114 |
-| f1040.qbi_deduction | — | — | — | 15 | — | PE: 1490 compared (380 nonzero), 139 excluded; TC below rule: 1039 compared (135 nonzero), 643 excluded; OpenTaxSolver: 387 compared (329 nonzero), 130 excluded; UsTaxes below rule: 828 compared (0 nonzero), 872 excluded | 13 |
+| f1040.line12e | — | — | — | 15 | — | OpenTaxSolver: 1474 compared (1474 nonzero), 224 excluded; UsTaxes: 1068 compared (1068 nonzero), 630 excluded | 118 |
+| f1040.qbi_deduction | — | — | — | 15 | — | PE: 1488 compared (379 nonzero), 139 excluded; TC below rule: 1038 compared (135 nonzero), 643 excluded; OpenTaxSolver: 386 compared (328 nonzero), 130 excluded; UsTaxes below rule: 827 compared (0 nonzero), 872 excluded | 13 |
 | f1040.s1a_deductions | — | — | — | 15 | — | PE: 1536 compared (514 nonzero), 143 excluded; TC: 1370 compared (492 nonzero), 330 excluded; OpenTaxSolver: 1437 compared (447 nonzero), 263 excluded; UsTaxes below rule: 828 compared (252 nonzero), 872 excluded | 19 |
-| f1040.line14 | — | — | — | 15 | — | OpenTaxSolver: 1235 compared (1235 nonzero), 465 excluded; UsTaxes: 828 compared (828 nonzero), 872 excluded | 28 |
-| f1040.line15 | 3 | — | — | 15 | — | PE: 1384 compared (1227 nonzero), 256 excluded; TC: 902 compared (902 nonzero), 798 excluded; OpenTaxSolver: 1235 compared (1096 nonzero), 465 excluded; UsTaxes: 828 compared (733 nonzero), 872 excluded; E via qdcg.line1 (OpenTaxSolver, UsTaxes); E via sdtw.line1 (OpenTaxSolver) | 188 |
+| f1040.line14 | — | — | — | 15 | — | OpenTaxSolver: 1233 compared (1233 nonzero), 465 excluded; UsTaxes: 827 compared (827 nonzero), 872 excluded | 28 |
+| f1040.line15 | 3 | — | — | 15 | — | PE: 1382 compared (1225 nonzero), 256 excluded; TC: 901 compared (901 nonzero), 799 excluded; OpenTaxSolver: 1233 compared (1094 nonzero), 465 excluded; UsTaxes: 827 compared (732 nonzero), 872 excluded; E via qdcg.line1 (OpenTaxSolver, UsTaxes); E via sdtw.line1 (OpenTaxSolver) | 188 |
 | f1040.gate.qdcg_applies | 1 (example.official) | — | — | — | — | — | 65 |
 | f1040.gate.sdtw | — | — | — | — | — | — | 5 |
 | f1040.gate.sdtw_rules | — | — | — | — | — | — | — |
 | f1040.non_sdtw_tax | — | — | — | — | — | — | 2 (stage4.sdtw.special_rates, stage4.sdtw.skip22) |
-| f1040.line16 | 8 | — | — | 15 | — | PE: 1342 compared (1164 nonzero), 298 excluded; TC: 911 compared (788 nonzero), 772 excluded; OpenTaxSolver: 1075 compared (929 nonzero), 625 excluded; UsTaxes below rule: 725 compared (627 nonzero), 975 excluded | 200 |
-| f1040.line17 | — | — | — | 15 | — | OpenTaxSolver below rule: 1431 compared (0 nonzero), 238 excluded; UsTaxes below rule: 690 compared (17 nonzero), 1010 excluded | 11 |
-| f1040.line18 | — | — | — | 15; via f2441.clw1: 3; via f8863.clw4: 3; via f8880.clw1: 2 (classm.f8880.3.deepseek, classm.f8880.4.deepseek); via s8812.clw_a1: 2 (classm.s8812.1.deepseek, classm.s8812.3.deepseek) | — | OpenTaxSolver: 993 compared (858 nonzero), 707 excluded; UsTaxes below rule: 690 compared (601 nonzero), 1010 excluded | 153 |
-| f1040.line19 | — | — | — | 15 | — | PE: 872 compared (374 nonzero), 788 excluded; TC below rule: 654 compared (338 nonzero), 1046 excluded; OpenTaxSolver below rule: 359 compared (297 nonzero), 611 excluded; UsTaxes below rule: 378 compared (152 nonzero), 1322 excluded | 97 |
+| f1040.line16 | 8 | — | — | 15 | — | PE: 1340 compared (1162 nonzero), 298 excluded; TC: 910 compared (787 nonzero), 772 excluded; OpenTaxSolver: 1073 compared (927 nonzero), 625 excluded; UsTaxes below rule: 724 compared (626 nonzero), 975 excluded | 200 |
+| f1040.line17 | — | — | — | 15 | — | OpenTaxSolver below rule: 1430 compared (0 nonzero), 238 excluded; UsTaxes below rule: 689 compared (17 nonzero), 1010 excluded | 11 |
+| f1040.line18 | — | — | — | 15; via f2441.clw1: 3; via f8863.clw4: 3; via f8880.clw1: 2 (classm.f8880.3.deepseek, classm.f8880.4.deepseek); via s8812.clw_a1: 2 (classm.s8812.1.deepseek, classm.s8812.3.deepseek) | — | OpenTaxSolver: 992 compared (857 nonzero), 707 excluded; UsTaxes below rule: 689 compared (600 nonzero), 1010 excluded | 153 |
+| f1040.line19 | — | — | — | 15 | — | PE: 871 compared (374 nonzero), 788 excluded; TC below rule: 653 compared (338 nonzero), 1047 excluded; OpenTaxSolver below rule: 359 compared (297 nonzero), 611 excluded; UsTaxes below rule: 377 compared (152 nonzero), 1322 excluded | 97 |
 | f1040.line20 | — | — | — | 15 | — | TC: 852 compared (429 nonzero), 840 excluded; OpenTaxSolver below rule: 632 compared (210 nonzero), 1068 excluded; UsTaxes below rule: 378 compared (91 nonzero), 1322 excluded | 9 |
-| f1040.line21 | — | — | — | 15 | — | OpenTaxSolver below rule: 632 compared (363 nonzero), 1068 excluded; UsTaxes below rule: 378 compared (201 nonzero), 1322 excluded | 10 |
-| f1040.line22 | 8 | — | — | 15 | — | OpenTaxSolver below rule: 632 compared (462 nonzero), 1068 excluded; UsTaxes below rule: 378 compared (318 nonzero), 1322 excluded | 32 |
+| f1040.line21 | — | — | — | 15 | — | OpenTaxSolver below rule: 631 compared (363 nonzero), 1068 excluded; UsTaxes below rule: 377 compared (201 nonzero), 1322 excluded | 10 |
+| f1040.line22 | 8 | — | — | 15 | — | OpenTaxSolver below rule: 631 compared (461 nonzero), 1068 excluded; UsTaxes below rule: 377 compared (317 nonzero), 1322 excluded | 32 |
 | f1040.line23 | — | — | — | 15 | — | OpenTaxSolver: 1253 compared (304 nonzero), 421 excluded; UsTaxes below rule: 917 compared (109 nonzero), 771 excluded | 33 |
 | f1040.line24 | 3 | — | — | 15 | — | TC below rule: 726 compared (516 nonzero), 944 excluded; OpenTaxSolver below rule: 590 compared (445 nonzero), 1105 excluded; UsTaxes below rule: 328 compared (271 nonzero), 1367 excluded | 35 |
 | f1040.line25a | — | — | — | 15 | — | UsTaxes: 1330 compared (1330 nonzero), 370 excluded | 9 |
@@ -709,7 +724,7 @@ Unasserted lines: eic.qc_of_another_if_lived, eic.age_range_count, eic.status_mf
 | f1040.line27b | — | — | — | 15 | — | — | 2 (stage9.eic.no_child.4000, stage9.eic.refuse.clergy_schedule1) |
 | f1040.line27c | — | — | — | 15 | — | — | 23 |
 | f1040.separated_spouses | — | — | — | 15 | — | — | 8 |
-| f1040.line28 | 4 | — | — | 15 | — | PE: 883 compared (194 nonzero), 788 excluded; TC below rule: 654 compared (88 nonzero), 1046 excluded; OpenTaxSolver below rule: 233 compared (38 nonzero), 737 excluded; UsTaxes below rule: 247 compared (8 nonzero), 1453 excluded | 41 |
+| f1040.line28 | 4 | — | — | 15 | — | PE: 883 compared (194 nonzero), 788 excluded; TC below rule: 653 compared (88 nonzero), 1047 excluded; OpenTaxSolver below rule: 233 compared (38 nonzero), 737 excluded; UsTaxes below rule: 247 compared (8 nonzero), 1453 excluded | 41 |
 | f1040.line28_box | — | — | — | 15 | — | — | — |
 | f1040.line29 | 10 | — | — | 15 | — | PE: 1529 compared (86 nonzero), 164 excluded; TC: 1258 compared (81 nonzero), 442 excluded; UsTaxes: 132 compared (64 nonzero), 80 excluded | 28 |
 | f1040.line30 | — | — | — | 15 | — | — | 16 |
@@ -1125,7 +1140,7 @@ Unasserted lines: f1116sb.zero, f1116sb.no, f1116sb.current, f1116sb.used_i, f11
 | f2441.clw3 | — | — | — | 12; via f2441.line10: 3 | — | E via f2441.line10 (OpenTaxSolver) | 12 |
 | f2441.line10 | — | — | — | 12 | — | OpenTaxSolver: 162 compared (136 nonzero), 123 excluded | 30 |
 | f2441.line11_figured | — | — | — | — | — | — | — |
-| f2441.line11 | — | — | — | 12 | — | PE: 1239 compared (170 nonzero), 404 excluded; TC: 844 compared (123 nonzero), 840 excluded; OpenTaxSolver: 162 compared (130 nonzero), 123 excluded | 38 |
+| f2441.line11 | — | — | — | 12 | — | PE: 1238 compared (170 nonzero), 404 excluded; TC: 843 compared (123 nonzero), 840 excluded; OpenTaxSolver: 162 compared (130 nonzero), 123 excluded | 38 |
 | f2441.line12 | — | — | — | 11 | — | — | 11 |
 | f2441.line13 | — | — | — | — | — | — | 7 |
 | f2441.line14 | — | — | — | — | — | — | 7 |
@@ -1376,7 +1391,7 @@ Unasserted lines: f5329.l3_s, f5329.l3_other, f5329.rate10, f5329.rate25, f5329.
 | f5695.rce_ws2 | — | — | — | — | — | — | 12 |
 | f5695.rce_ws3 | — | — | — | via f5695.rce_limit: 16 | — | — | 11 |
 | f5695.rce_limit | — | — | — | 36 | — | — | 12 |
-| f5695.rce_credit | — | — | — | 38 | — | PE: 1225 compared (96 nonzero), 418 excluded | 12 |
+| f5695.rce_credit | — | — | — | 38 | — | PE: 1224 compared (96 nonzero), 418 excluded | 12 |
 | f5695.carry_out | — | — | — | 10 | — | — | 9 |
 | f5695.line17a | — | — | — | — | — | — | — |
 | f5695.line17b | — | — | — | — | — | — | — |
@@ -1784,7 +1799,7 @@ Unasserted lines: f8853c.zero, f8853c.no, f8853c.line17_if_periodic, f8853c.line
 | f8863.clw5 | — | — | — | 6 | — | — | 11 |
 | f8863.clw6 | — | — | — | 6 | — | — | 10 |
 | f8863.clw7 | — | — | — | 6; via f8863.line19: 3 | — | E via f8863.line19 (PE, TC) | 10 |
-| f8863.line19 | 14 | — | — | 6 | — | PE: 1225 compared (83 nonzero), 418 excluded; TC: 844 compared (65 nonzero), 840 excluded; UsTaxes below rule: 96 compared (45 nonzero), 116 excluded | 16 |
+| f8863.line19 | 14 | — | — | 6 | — | PE: 1224 compared (83 nonzero), 418 excluded; TC: 843 compared (65 nonzero), 840 excluded; UsTaxes below rule: 96 compared (45 nonzero), 116 excluded | 16 |
 
 Unasserted lines: f8863.zero, f8863.adj_dep, f8863.adj_person, f8863.adj_any, f8863.eligible_figured, f8863.aoc_person, f8863.aoc_dep, f8863.aoc_sum, f8863.aoc_rules_count, f8863.no, f8863.refund_rate, f8863.line7_40, f8863.llc_person, f8863.llc_dep, f8863.llc_sum, f8863.llc_cap, f8863.llc_rate
 
@@ -1950,6 +1965,7 @@ Unasserted lines: f8880.zero, f8880.joint, f8880.dist_this_year, f8880.prior_joi
 | f8889.allocation | — | — | — | — | — | — | — |
 | f8889.allocated | — | — | — | — | — | — | — |
 | f8889.share_raw | — | — | — | — | — | — | — |
+| f8889.allocated_if_agreed | — | — | — | — | — | — | — |
 | f8889.allocation_bad | — | — | — | — | — | — | 5 |
 | f8889.share | — | — | — | — | — | — | 3 |
 | f8889.self_year | — | — | — | — | — | — | 1 (stage16.hsa.engineering.helper_arithmetic_and_boundary) |
@@ -2038,7 +2054,7 @@ Unasserted lines: f8880.zero, f8880.joint, f8880.dist_this_year, f8880.prior_joi
 | f8889.line17b_figured | — | — | — | — | — | — | — |
 | f8889.line17b | — | — | — | 20 | — | — | 16 |
 
-Unasserted lines: f8889.one, f8889.no, f8889.yes, f8889.inherited_case_if_any, f8889.inh_spouse_earlier, f8889.mfs_ask, f8889.mfs_spouse_hsa_if_asked, f8889.mfs, f8889.bad_months_counted, f8889.counts_hold, f8889.sf_married, f8889.year_self_answered, f8889.fsf_possible, f8889.fsf_eligible, f8889.ask_former_spouse_family, f8889.former_spouse_family_if_asked, f8889.cov_self_only, f8889.cov_family, f8889.cov_changed, f8889.coverage_self, f8889.coverage_family, f8889.age55, f8889.twelve, f8889.self_amount, f8889.self_under55, f8889.self_55, f8889.family_amount, f8889.family_under55, f8889.family_55, f8889.family_extra, f8889.chart_self, f8889.chart_family, f8889.chart_total, f8889.chart_limit, f8889.all_year, f8889.year_self_only, f8889.year_family, f8889.dec_coverage_if_changed, f8889.dec_amount, f8889.no_last_month, f8889.use_last_month, f8889.year_same, f8889.full_year, f8889.dec_family, f8889.some_family_months, f8889.family_any_time, f8889.line3_changed, f8889.line3_all_year, f8889.line3_last_month, f8889.line3_part_year, f8889.line3_months, f8889.family_dec_year, f8889.family_counted, f8889.step1_total, f8889.step1_line3, f8889.step1_x2, f8889.two, f8889.share_equal, f8889.share_raw, f8889.self_counted, f8889.self_family_months, f8889.self_dec_year, f8889.self_in_family, f8889.step4_total, f8889.spouse_family_total, f8889.spouse_self_total, f8889.step1_shared, f8889.alone_total, f8889.family_same, f8889.family_other, f8889.family_months_ok, f8889.line6_split, f8889.spouse_family_any, f8889.additional, f8889.line7_year, f8889.line7_counted, f8889.line7_total, f8889.line7_worksheet, f8889.line7_applies, f8889.excess, f8889.over_limit, f8889.not_in_box1, f8889.excess_own, f8889.excess_employer, f8889.excess_sum, f8889.ira_gap_if_prior, f8889.disabled_if_failed, f8889.line13_figured, f8889.line13_none, f8889.has_dist, f8889.line17b_figured
+Unasserted lines: f8889.one, f8889.no, f8889.yes, f8889.inherited_case_if_any, f8889.inh_spouse_earlier, f8889.mfs_ask, f8889.mfs_spouse_hsa_if_asked, f8889.mfs, f8889.bad_months_counted, f8889.counts_hold, f8889.sf_married, f8889.year_self_answered, f8889.fsf_possible, f8889.fsf_eligible, f8889.ask_former_spouse_family, f8889.former_spouse_family_if_asked, f8889.cov_self_only, f8889.cov_family, f8889.cov_changed, f8889.coverage_self, f8889.coverage_family, f8889.age55, f8889.twelve, f8889.self_amount, f8889.self_under55, f8889.self_55, f8889.family_amount, f8889.family_under55, f8889.family_55, f8889.family_extra, f8889.chart_self, f8889.chart_family, f8889.chart_total, f8889.chart_limit, f8889.all_year, f8889.year_self_only, f8889.year_family, f8889.dec_coverage_if_changed, f8889.dec_amount, f8889.no_last_month, f8889.use_last_month, f8889.year_same, f8889.full_year, f8889.dec_family, f8889.some_family_months, f8889.family_any_time, f8889.line3_changed, f8889.line3_all_year, f8889.line3_last_month, f8889.line3_part_year, f8889.line3_months, f8889.family_dec_year, f8889.family_counted, f8889.step1_total, f8889.step1_line3, f8889.step1_x2, f8889.two, f8889.share_equal, f8889.share_raw, f8889.allocated_if_agreed, f8889.self_counted, f8889.self_family_months, f8889.self_dec_year, f8889.self_in_family, f8889.step4_total, f8889.spouse_family_total, f8889.spouse_self_total, f8889.step1_shared, f8889.alone_total, f8889.family_same, f8889.family_other, f8889.family_months_ok, f8889.line6_split, f8889.spouse_family_any, f8889.additional, f8889.line7_year, f8889.line7_counted, f8889.line7_total, f8889.line7_worksheet, f8889.line7_applies, f8889.excess, f8889.over_limit, f8889.not_in_box1, f8889.excess_own, f8889.excess_employer, f8889.excess_sum, f8889.ira_gap_if_prior, f8889.disabled_if_failed, f8889.line13_figured, f8889.line13_none, f8889.has_dist, f8889.line17b_figured
 
 ## Form 8919 — Uncollected Social Security and Medicare Tax on Wages, lines 6 to 13, one per person
 
@@ -2132,11 +2148,11 @@ Unasserted lines: f8959.unsupported, f8959.zero
 | f8960.line5a | — | — | — | 5 | — | — | 2 (stage20.blind.r10, stage4.niit.loss_floor) |
 | f8960.line5d | — | — | — | 5 | — | — | 1 (mexist.f8960.line5d.no_gains) |
 | f8960.line8 | — | — | — | 5 | — | OpenTaxSolver: 1695 compared (1669 nonzero), 0 excluded; UsTaxes: 1395 compared (1373 nonzero), 300 excluded | 3 |
-| f8960.line9a | — | — | — | 5 | — | UsTaxes below rule: 1070 compared (28 nonzero), 630 excluded | 5 |
-| f8960.line9b | — | — | — | 5 | — | UsTaxes below rule: 965 compared (0 nonzero), 735 excluded | 4 |
-| f8960.line9d | — | — | — | 5 | — | UsTaxes below rule: 902 compared (0 nonzero), 798 excluded | 2 (stage4.additional_taxes.combined, mexist.f8960.line9c.digital_nii) |
-| f8960.line11 | — | — | — | 5 | — | OpenTaxSolver: 1540 compared (51 nonzero), 121 excluded; UsTaxes below rule: 902 compared (0 nonzero), 798 excluded | 3 |
-| f8960.line12 | — | — | — | 5 | — | OpenTaxSolver: 1540 compared (1284 nonzero), 121 excluded; UsTaxes: 902 compared (749 nonzero), 798 excluded | 5 |
+| f8960.line9a | — | — | — | 5 | — | UsTaxes below rule: 1068 compared (28 nonzero), 630 excluded | 5 |
+| f8960.line9b | — | — | — | 5 | — | UsTaxes below rule: 963 compared (0 nonzero), 735 excluded | 4 |
+| f8960.line9d | — | — | — | 5 | — | UsTaxes below rule: 900 compared (0 nonzero), 798 excluded | 2 (stage4.additional_taxes.combined, mexist.f8960.line9c.digital_nii) |
+| f8960.line11 | — | — | — | 5 | — | OpenTaxSolver: 1538 compared (51 nonzero), 121 excluded; UsTaxes below rule: 900 compared (0 nonzero), 798 excluded | 3 |
+| f8960.line12 | — | — | — | 5 | — | OpenTaxSolver: 1538 compared (1282 nonzero), 121 excluded; UsTaxes: 900 compared (747 nonzero), 798 excluded | 5 |
 | f8960.line13 | — | — | — | 5 | — | — | 5 |
 | f8960.line14 | — | — | — | 5 | — | — | — |
 | f8960.line15 | — | — | — | 5 | — | OpenTaxSolver: 1589 compared (205 nonzero), 111 excluded; UsTaxes: 1166 compared (146 nonzero), 534 excluded | 1 (stage20.blind.r10) |
@@ -2387,11 +2403,11 @@ Unasserted lines: f8962.zero, f8962.forms, f8962.any, f8962.dependent_filer, f89
 | f8995.line8 | — | — | — | 3 | — | OpenTaxSolver: 517 compared (274 nonzero), 0 excluded | — |
 | f8995.line9 | — | — | — | 3 | — | OpenTaxSolver: 517 compared (274 nonzero), 0 excluded | — |
 | f8995.line10 | — | — | — | 3 | — | OpenTaxSolver: 517 compared (483 nonzero), 0 excluded | — |
-| f8995.line11 | — | — | — | 3 | — | OpenTaxSolver: 387 compared (387 nonzero), 130 excluded | 1 (qbi.reg.taxable_before_negative) |
+| f8995.line11 | — | — | — | 3 | — | OpenTaxSolver: 386 compared (386 nonzero), 130 excluded | 1 (qbi.reg.taxable_before_negative) |
 | f8995.line12 | — | — | — | 3 | — | — | — |
-| f8995.line13 | — | — | — | 3 | — | OpenTaxSolver: 387 compared (349 nonzero), 130 excluded | 1 (qbi.reg.taxable_before_negative) |
-| f8995.line14 | — | — | — | 3 | — | OpenTaxSolver: 387 compared (349 nonzero), 130 excluded | 1 (stage14.sc.basic) |
-| f8995.line15 | — | — | — | 3 | — | OpenTaxSolver: 387 compared (329 nonzero), 130 excluded | 9 |
+| f8995.line13 | — | — | — | 3 | — | OpenTaxSolver: 386 compared (348 nonzero), 130 excluded | 1 (qbi.reg.taxable_before_negative) |
+| f8995.line14 | — | — | — | 3 | — | OpenTaxSolver: 386 compared (348 nonzero), 130 excluded | 1 (stage14.sc.basic) |
+| f8995.line15 | — | — | — | 3 | — | OpenTaxSolver: 386 compared (328 nonzero), 130 excluded | 9 |
 
 Unasserted lines: f8995.line4_sum, f8995.loss
 
@@ -2515,6 +2531,7 @@ Unasserted lines: gift.no
 | household.ever_married | — | — | — | — | — | — | — |
 | household.status_states_marriage | — | — | — | — | — | — | — |
 | household.marriage_possible | — | — | — | — | — | — | — |
+| household.ever_married_if_unmarried_status | — | — | — | — | — | — | — |
 | household.married_dec31 | — | — | — | — | — | — | — |
 | household.married | — | — | — | — | — | — | — |
 | household.community_property | — | — | — | — | — | — | — |
@@ -2544,7 +2561,7 @@ Unasserted lines: gift.no
 | household.no_test2_persons | — | — | — | — | — | — | — |
 | household.any_test2_absence | — | — | — | — | — | — | — |
 | household.hoh_absence | — | — | — | — | — | — | 4 |
-| household.test1_met | — | — | — | — | — | — | 26 |
+| household.test1_met | — | — | — | — | — | — | 29 |
 | household.any_test2_person | — | — | — | — | — | — | — |
 | household.test2_met | — | — | — | — | — | — | 26 |
 | household.hoh_eligible | — | — | — | — | — | — | 29 |
@@ -2555,7 +2572,12 @@ Unasserted lines: gift.no
 | household.test2_lived_persons | — | — | — | — | — | — | 2 (b1mutB.household.single_child_hoh_missed, b1mutB.household.single_member_not_test2) |
 | household.hoh_missed_person | — | — | — | — | — | — | — |
 | household.hoh_missed_test2 | — | — | — | — | — | — | — |
-| household.hoh_missed | — | — | — | — | — | — | 2 (b1mutB.household.single_child_hoh_missed, b1mutB.household.single_member_not_test2) |
+| household.hoh_missed_single_tests | — | — | — | — | — | — | — |
+| household.hoh_missed_either | — | — | — | — | — | — | — |
+| household.parent_home_paid_persons | — | — | — | — | — | — | — |
+| household.parent_home_paid_any | — | — | — | — | — | — | — |
+| household.hoh_missed_test1_or_2 | — | — | — | — | — | — | — |
+| household.hoh_missed | — | — | — | — | — | — | 5 |
 | household.hoh_missed_mfs | — | — | — | — | — | — | 3 |
 | household.hoh_missed_mfs_listed | — | — | — | — | — | — | — |
 | household.hoh_missed_mfs_apart | — | — | — | — | — | — | — |
@@ -2565,8 +2587,8 @@ Unasserted lines: gift.no
 | household.qss | — | — | — | — | — | — | — |
 | household.qss_claimed | — | — | — | — | — | — | — |
 | household.qss_no_child | — | — | — | — | — | — | — |
-| household.qss_no_child_notice | — | — | — | — | — | — | 3 |
-| household.qss_children_listed | — | — | — | — | — | — | 3 |
+| household.qss_no_child_notice | — | — | — | — | — | — | 4 |
+| household.qss_children_listed | — | — | — | — | — | — | 4 |
 | household.qss_children_all_year | — | — | — | — | — | — | 1 (mut.household.qss_children_all_year.only_child_counts) |
 | household.qss_child_not_all_year | — | — | — | — | — | — | 7 |
 | household.rdp | — | — | — | — | — | — | — |
@@ -2576,6 +2598,7 @@ Unasserted lines: gift.no
 | household.cp_married | — | — | — | — | — | — | — |
 | household.cp_married_if_ever_married | — | — | — | — | — | — | — |
 | household.cp_not_joint | — | — | — | — | — | — | — |
+| household.cp_not_joint_state | — | — | — | — | — | — | — |
 | household.cp_unmarried | — | — | — | — | — | — | — |
 | household.cp_marriage_ended | — | — | — | — | — | — | 6 |
 | household.rdp_community_property | — | — | — | — | — | — | 2 (stage21.pending2.rdp_community_income_refused, stage21.pending2.rdp_not_in_cp_state_refused) |
@@ -2591,7 +2614,7 @@ Unasserted lines: gift.no
 | household.mfs_apart_last6 | — | — | — | — | — | — | 2 (mfs.household.living_helpers, mfs.household.living_not_mfs) |
 | household.mfs_community_property | — | — | — | — | — | — | 4 |
 
-Unasserted lines: household.persons, household.taxpayers, household.spouses, household.hsa_people, household.hsa_both, household.hsa_family_sum, household.hsa_self_sum, household.hsa_agreed_count, household.work_ssn_count, household.eic_ssn_count, household.birth_year_bad_count, household.under16_count, household.tin_count, household.all_tin, household.id_count, household.taxpayer_work_ssn_count, household.taxpayer_work_ssn, household.considered_unmarried_if_married, household.not_married, household.unmarried, household.status_states_marriage, household.marriage_possible, household.married, household.ask_spouse_cp_domicile, household.spouse_cp_domicile_if_asked, household.cp_retirement_if_asked, household.cp_spouse_or_retirement, household.hoh_cp_married, household.no, household.eic_above_zero, household.credit_disallowed_if_claimed, household.test2_absence_persons, household.hoh_absence_from_test1, household.hoh_absence_from_cost, household.hoh_absence_from_test2, household.no_test2_persons, household.any_test2_absence, household.any_test2_person, household.dependents_any, household.hoh_missed_cost, household.hoh_missed_person, household.hoh_missed_test2, household.hoh_missed_mfs_listed, household.hoh_missed_mfs_apart, household.hoh_missed_mfs_test2, household.qss, household.qss_claimed, household.qss_no_child, household.spouse_died_this_year_if_ever_married, household.cp_married_if_ever_married, household.cp_not_joint, household.cp_unmarried, household.joint_unmarried, household.no_spouse_died, household.mfs, household.mfs_living_else, household.mfs_living_if_mfs
+Unasserted lines: household.persons, household.taxpayers, household.spouses, household.hsa_people, household.hsa_both, household.hsa_family_sum, household.hsa_self_sum, household.hsa_agreed_count, household.work_ssn_count, household.eic_ssn_count, household.birth_year_bad_count, household.under16_count, household.tin_count, household.all_tin, household.id_count, household.taxpayer_work_ssn_count, household.taxpayer_work_ssn, household.considered_unmarried_if_married, household.not_married, household.unmarried, household.status_states_marriage, household.marriage_possible, household.ever_married_if_unmarried_status, household.married, household.ask_spouse_cp_domicile, household.spouse_cp_domicile_if_asked, household.cp_retirement_if_asked, household.cp_spouse_or_retirement, household.hoh_cp_married, household.no, household.eic_above_zero, household.credit_disallowed_if_claimed, household.test2_absence_persons, household.hoh_absence_from_test1, household.hoh_absence_from_cost, household.hoh_absence_from_test2, household.no_test2_persons, household.any_test2_absence, household.any_test2_person, household.dependents_any, household.hoh_missed_cost, household.hoh_missed_person, household.hoh_missed_test2, household.hoh_missed_single_tests, household.hoh_missed_either, household.parent_home_paid_persons, household.parent_home_paid_any, household.hoh_missed_test1_or_2, household.hoh_missed_mfs_listed, household.hoh_missed_mfs_apart, household.hoh_missed_mfs_test2, household.qss, household.qss_claimed, household.qss_no_child, household.spouse_died_this_year_if_ever_married, household.cp_married_if_ever_married, household.cp_not_joint, household.cp_not_joint_state, household.cp_unmarried, household.joint_unmarried, household.no_spouse_died, household.mfs, household.mfs_living_else, household.mfs_living_if_mfs
 
 ## Schedule B — interest payer entries
 
@@ -2620,27 +2643,27 @@ Unasserted lines: household.persons, household.taxpayers, household.spouses, hou
 | ira.cov_gate | — | — | — | — | — | — | — |
 | ira.cov_you | — | — | — | — | — | — | — |
 | ira.cov_spouse | — | — | — | — | — | — | — |
-| ira.line1a | — | — | — | 3 | — | — | 18 |
-| ira.line1b | — | — | — | 2 (classm.ira.2, classm.ira.3) | — | — | 5 |
+| ira.line1a | — | — | — | 5 | — | — | 18 |
+| ira.line1b | — | — | — | 3 | — | — | 5 |
 | ira.line2a_sum | — | — | — | — | — | — | — |
 | ira.line2b_sum | — | — | — | — | — | — | — |
 | ira.line2a | — | — | — | 2 (classm.ira.3, classm.ira.4) | — | — | 13 |
-| ira.line2b | — | — | — | 1 (classm.ira.3) | — | — | 2 (stage16.ira.i1, stage16.ira.i8) |
-| ira.line3 | — | — | — | 3 | — | — | 8 |
-| ira.line4 | — | — | — | 3 | — | — | 6 |
-| ira.line5 | — | — | — | 3 | — | — | 2 (stage16.mut.ira_joint_full_edge, stage19.mut.ira_single_full_edge) |
+| ira.line2b | — | — | — | 1 (classm.ira.4) | — | — | 2 (stage16.ira.i1, stage16.ira.i8) |
+| ira.line3 | — | — | — | 2 (classm.ira.3, classm.ira.4) | — | — | 8 |
+| ira.line4 | — | — | — | 2 (classm.ira.3, classm.ira.4) | — | — | 6 |
+| ira.line5 | — | — | — | 2 (classm.ira.3, classm.ira.4) | — | — | 2 (stage16.mut.ira_joint_full_edge, stage19.mut.ira_single_full_edge) |
 | ira.line6a_sum | — | — | — | — | — | — | — |
 | ira.line6b_sum | — | — | — | — | — | — | — |
 | ira.line6a | — | — | — | 2 (classm.ira.3, classm.ira.4) | — | — | 9 |
-| ira.line6b | — | — | — | 1 (classm.ira.3) | — | — | 2 (stage16.ira.i1, stage16.ira.i8) |
+| ira.line6b | — | — | — | 1 (classm.ira.4) | — | — | 2 (stage16.ira.i1, stage16.ira.i8) |
 | ira.line7a_sum | — | — | — | — | — | — | — |
 | ira.line7b_sum | — | — | — | — | — | — | — |
 | ira.line7a | — | — | — | 3 | — | — | 20 |
-| ira.line7b | — | — | — | 1 (classm.ira.3) | — | — | 7 |
+| ira.line7b | — | — | — | 1 (classm.ira.4) | — | — | 7 |
 | ira.wages | — | — | — | — | — | — | — |
-| ira.line8 | — | — | — | 4 | — | — | 11 |
-| ira.line9 | — | — | — | 4 | — | — | 11 |
-| ira.line10 | — | — | — | 4 | — | — | 23 |
+| ira.line8 | — | — | — | 5 | — | — | 11 |
+| ira.line9 | — | — | — | 5 | — | — | 12 |
+| ira.line10 | — | — | — | 5 | — | — | 23 |
 | ira.age50_count | — | — | — | — | — | — | — |
 | ira.kbh_none | — | — | — | — | — | — | — |
 | ira.kbh_one | — | — | — | — | — | — | — |
@@ -2662,14 +2685,15 @@ Unasserted lines: household.persons, household.taxpayers, household.spouses, hou
 | ira.care_payments | — | — | — | — | — | — | — |
 | ira.se_capital | — | — | — | — | — | — | — |
 | ira.se_capital_gate | — | — | — | — | — | — | — |
+| ira.se_capital_if_sc | — | — | — | — | — | — | — |
 | ira.special_gate | — | — | — | — | — | — | — |
 | ira.no | — | — | — | — | — | — | — |
 | ira.combat_gate | — | — | — | — | — | — | — |
 | ira.excl_gate | — | — | — | — | — | — | — |
 | ira.line11a | — | — | — | 4 | — | — | 15 |
-| ira.line11b | — | — | — | 2 (classm.ira.2, classm.ira.3) | — | — | 6 |
+| ira.line11b | — | — | — | 2 (classm.ira.2, classm.ira.4) | — | — | 6 |
 | ira.line12a | — | — | — | 4 | — | — | 20 |
-| ira.line12b | — | — | — | 2 (classm.ira.2, classm.ira.3) | — | — | 7 |
+| ira.line12b | — | — | — | 2 (classm.ira.2, classm.ira.4) | — | — | 7 |
 | ira.total | — | — | — | via s1.line20 → ira.line20: 9 | — | E via s1.line20 → ira.line20 (PE) | 1 (stage16.refuse.ira.deduct_less) |
 | ira.deduct_less | — | — | — | — | — | — | — |
 | ira.has_deduction | — | — | — | — | — | — | — |
@@ -2680,7 +2704,7 @@ Unasserted lines: household.persons, household.taxpayers, household.spouses, hou
 | ira.dist_box1_total | — | — | — | — | — | — | — |
 | ira.basis_total | — | — | — | — | — | — | — |
 
-Unasserted lines: ira.zero, ira.joint, ira.joint_type, ira.contrib_total, ira.roth_total, ira.any_trad, ira.cov_count, ira.mfs_cov_matters, ira.mfs_cov_matters_trad, ira.mfs_spouse_covered_if_asked, ira.lines2to6, ira.cov_gate, ira.cov_you, ira.cov_spouse, ira.line2a_sum, ira.line2b_sum, ira.line6a_sum, ira.line6b_sum, ira.line7a_sum, ira.line7b_sum, ira.wages, ira.age50_count, ira.kbh_none, ira.kbh_one, ira.kbh_both, ira.kbh_amount, ira.both_kinds, ira.roth_start_joint, ira.roth_start_other, ira.special, ira.reservist_repaid, ira.se_capital_gate, ira.special_gate, ira.no, ira.combat_gate, ira.excl_gate, ira.has_deduction, ira.less_gate, ira.dist_4a_sum, ira.dist_4a_any, ira.dist_box1_total, ira.basis_total
+Unasserted lines: ira.zero, ira.joint, ira.joint_type, ira.contrib_total, ira.roth_total, ira.any_trad, ira.cov_count, ira.mfs_cov_matters, ira.mfs_cov_matters_trad, ira.mfs_spouse_covered_if_asked, ira.lines2to6, ira.cov_gate, ira.cov_you, ira.cov_spouse, ira.line2a_sum, ira.line2b_sum, ira.line6a_sum, ira.line6b_sum, ira.line7a_sum, ira.line7b_sum, ira.wages, ira.age50_count, ira.kbh_none, ira.kbh_one, ira.kbh_both, ira.kbh_amount, ira.both_kinds, ira.roth_start_joint, ira.roth_start_other, ira.special, ira.reservist_repaid, ira.se_capital_gate, ira.se_capital_if_sc, ira.special_gate, ira.no, ira.combat_gate, ira.excl_gate, ira.has_deduction, ira.less_gate, ira.dist_4a_sum, ira.dist_4a_any, ira.dist_box1_total, ira.basis_total
 
 ## Schedule K-1 (Form 1065) — one partner's share from one partnership
 
@@ -3432,6 +3456,9 @@ Unasserted lines: ny_it2.h_state_shown, ny_it2.h_city_shown, ny_it2.yonkers_gate
 | ny_it201.gate.it270 | — | — | — | — | — | — | — |
 | ny_it201.line70a | — | — | — | — | — | — | — |
 | ny_it201.line71 | — | — | — | — | — | — | — |
+| ny_it201.ask.foreign_no_w2 | — | — | — | — | — | — | — |
+| ny_it201.has_pay_no_w2 | — | — | — | — | — | — | — |
+| ny_it201.gate.foreign_no_w2 | — | — | — | — | — | — | — |
 | ny_it201.has_other_payments | — | — | — | — | — | — | — |
 | ny_it201.gate.other_withholding | — | — | — | — | — | — | — |
 | ny_it201.line72 | — | — | — | — | — | — | — |
@@ -3472,7 +3499,7 @@ Unasserted lines: ny_it2.h_state_shown, ny_it2.h_city_shown, ny_it2.yonkers_gate
 | ny_it201.line80 | — | — | — | — | — | — | — |
 | ny_it201.spouse_not_resident | — | — | — | — | — | — | — |
 
-Unasserted lines: ny_it201.state_resident_if_not_city, ny_it201.married_not_joint, ny_it201.active_duty_possible, ny_it201.active_duty_if_armed_forces, ny_it201.moved, ny_it201.bab_if_interest, ny_it201.ask.special_code, ny_it201.use_tax_dmv_only_if_bought, ny_it201.use_tax_not_dmv, ny_it201.ask.owes_use_tax, ny_it201.gate.part_year_state, ny_it201.gate.part_year_city, ny_it201.gate.spouse_nonresident, ny_it201.spouse_cannot_sign_if_resident, ny_it201.gate.spouse_cannot_sign, ny_it201.gate.special_accrual, ny_it201.gate.yonkers, ny_it201.gate.special_code, ny_it201.gate.decedent, ny_it201.item_c_if_not_federal, ny_it201.item_c, ny_it201.item_h_count, ny_it201.line1, ny_it201.line2, ny_it201.line3, ny_it201.line4, ny_it201.line5, ny_it201.line6, ny_it201.line7, ny_it201.line8, ny_it201.line9, ny_it201.line10, ny_it201.line11, ny_it201.royalty_part, ny_it201.rental_re_sche, ny_it201.rental_re, ny_it201.line12, ny_it201.line13, ny_it201.line14, ny_it201.line15, ny_it201.line16, ny_it201.line17, ny_it201.line18, ny_it201.fagi_rounded, ny_it201.fagi_plus_line18, ny_it201.line19_gap, ny_it201.gate.line19_gap, ny_it201.line19, ny_it201.line19_agrees, ny_it201.has_tax_exempt, ny_it201.gate.line20, ny_it201.line20, ny_it201.public_job_if_w2, ny_it201.gate.line21, ny_it201.line21, ny_it201.edu_people, ny_it201.has_edu_account, ny_it201.ny_529_if_account, ny_it201.gate.line22, ny_it201.line22, ny_it201.gate.it225, ny_it201.fed_bonus, ny_it201.fed_prior_bonus, ny_it201.fed_suv179, ny_it201.gate.depr_168k, ny_it201.carryover_179_used, ny_it201.suv_carryover_if_used, ny_it201.gate.suv_179, ny_it201.alimony_later_if_any, ny_it201.nyc_flex_if_public, ny_it201.has_depreciable_business, ny_it201.prior_168k_if_business, ny_it201.gate.alimony_later, ny_it201.gate.nyc_flex, ny_it201.gate.prior_168k, ny_it201.line23, ny_it201.line24, ny_it201.has_other_income, ny_it201.inflation_if_other_income, ny_it201.gate.line25, ny_it201.line25, ny_it201.no, ny_it201.has_pension_income, ny_it201.dis_pension_wages, ny_it201.gov_pension_candidate, ny_it201.gov_pension_if_income, ny_it201.gov_said_no, ny_it201.gov_pension_other_if_no, ny_it201.gov_pension_any, ny_it201.gate.line26, ny_it201.line26, ny_it201.line27, ny_it201.has_line28_income, ny_it201.gate.line28, ny_it201.line28, ny_it201.pension_59_people, ny_it201.pension_59_known, ny_it201.pension_exclusion_if_young, ny_it201.pension_exclusion_line, ny_it201.pension_exclusion_after_gov, ny_it201.gate.line29, ny_it201.line29, ny_it201.gate.line30, ny_it201.line30, ny_it201.has_unemployment, ny_it201.railroad_uc_if_uc, ny_it201.gate.railroad_uc, ny_it201.small_business_people, ny_it201.gate.small_business, ny_it201.line31, ny_it201.line32, ny_it201.line33, ny_it201.spouse_itemizes_if_mfs, ny_it201.gate.itemize, ny_it201.dependent_single, ny_it201.std_deduction, ny_it201.std_deduction_dependent, ny_it201.line34, ny_it201.line35, ny_it201.exemption, ny_it201.line36, ny_it201.line37, ny_it201.line38, ny_it201.agi_table_range, ny_it201.ti_table_range, ny_it201.tax_table, ny_it201.tax_schedule, ny_it201.tax_low, ny_it201.tcw.w1, ny_it201.tcw.w7, ny_it201.tcw.w12, ny_it201.tcw.w2, ny_it201.tcw.w3, ny_it201.tcw.w4, ny_it201.tcw.w5, ny_it201.tcw.w8, ny_it201.tcw.w9, ny_it201.tcw.w10, ny_it201.tcw.w13, ny_it201.tcw.w14, ny_it201.tcw.w15, ny_it201.tcw.top, ny_it201.tcw.mfj, ny_it201.tcw.single, ny_it201.tcw.hoh, ny_it201.tcw.by_status, ny_it201.agi_top, ny_it201.tax_high, ny_it201.line39, ny_it201.hh_agi, ny_it201.one, ny_it201.spouse_count, ny_it201.hh_people, ny_it201.hh_state_p1, ny_it201.hh_city_p1, ny_it201.hh_state_p2, ny_it201.hh_city_p2, ny_it201.hh_state_p3, ny_it201.hh_city_p3, ny_it201.hh_state_p4, ny_it201.hh_city_p4, ny_it201.hh_state_p5, ny_it201.hh_city_p5, ny_it201.hh_state_p6, ny_it201.hh_city_p6, ny_it201.hh_state_p7, ny_it201.hh_city_p7, ny_it201.hh_state_t2, ny_it201.hh_city_t5, ny_it201.hh_state_t1, ny_it201.hh_city_t4, ny_it201.zero, ny_it201.hh_state_in_range, ny_it201.gate.hh_state_mfs, ny_it201.gate.hh_state_over7, ny_it201.hh_state_by_status, ny_it201.hh_city_in_range, ny_it201.gate.hh_city_mfs, ny_it201.gate.hh_city_over7, ny_it201.hh_city_by_status, ny_it201.line40, ny_it201.gate.resident_credit, ny_it201.line41, ny_it201.gate.other_credits, ny_it201.line42, ny_it201.line43, ny_it201.line44, ny_it201.gate.other_taxes, ny_it201.line45, ny_it201.line46, ny_it201.line47, ny_it201.city_table_range, ny_it201.city_tax_table, ny_it201.city_tax_schedule, ny_it201.line47a, ny_it201.line48, ny_it201.line49, ny_it201.line50, ny_it201.line51, ny_it201.line52, ny_it201.gate.city_credits, ny_it201.line53, ny_it201.line54, ny_it201.mctmt_people, ny_it201.mctmt_possible, ny_it201.gate.mctmt, ny_it201.line54a, ny_it201.line54b, ny_it201.line54c, ny_it201.line54d, ny_it201.line54e, ny_it201.line55, ny_it201.line56, ny_it201.line57, ny_it201.line58, ny_it201.sut.b1, ny_it201.sut.b2, ny_it201.sut.b3, ny_it201.sut.b4, ny_it201.sut.b5, ny_it201.sut.b6, ny_it201.sut.b7, ny_it201.sut.top_product, ny_it201.sut.cap, ny_it201.sut.top, ny_it201.sut.chart, ny_it201.gate.use_tax_abode, ny_it201.use_tax_exact_if_small, ny_it201.gate.use_tax_st141, ny_it201.line59, ny_it201.zero_sut, ny_it201.gate.contributions, ny_it201.line60, ny_it201.line61, ny_it201.line62, ny_it201.under17_count, ny_it201.gate.child_credit, ny_it201.line63, ny_it201.federal_care, ny_it201.gate.dependent_care, ny_it201.line64, ny_it201.gate.eic, ny_it201.line65, ny_it201.gate.noncustodial, ny_it201.line66, ny_it201.low_income, ny_it201.gate.real_property, ny_it201.line67, ny_it201.gate.college_tuition, ny_it201.line68, ny_it201.stc_income, ny_it201.stc_fixed_eligible, ny_it201.stc_fixed_amount, ny_it201.line69, ny_it201.zero_stc, ny_it201.gate.stc_rr_income, ny_it201.stc_rr_low, ny_it201.stc_rr_excess, ny_it201.stc_rr_excess_product, ny_it201.stc_rr_base, ny_it201.stc_rr_high, ny_it201.stc_rr_low_band, ny_it201.stc_rr, ny_it201.line69a, ny_it201.line70, ny_it201.gate.it270, ny_it201.line70a, ny_it201.line71, ny_it201.has_other_payments, ny_it201.gate.other_withholding, ny_it201.line72, ny_it201.line73, ny_it201.line74, ny_it201.line75, ny_it201.line76, ny_it201.tax_due, ny_it201.prepayments, ny_it201.safe_harbor_100, ny_it201.safe_harbor_110, ny_it201.safe_harbor, ny_it201.tax_due_positive, ny_it201.est_penalty_balance, ny_it201.est_below_safe_harbor, ny_it201.estimated_payments_positive, ny_it201.est_penalty_late, ny_it201.gate.estimated_penalty, ny_it201.line81, ny_it201.gate.late, ny_it201.line82, ny_it201.overpaid_before_penalty, ny_it201.line77, ny_it201.has_overpayment, ny_it201.apply_if_overpaid, ny_it201.line79_wanted, ny_it201.line79, ny_it201.gate.line79_over, ny_it201.line78, ny_it201.has_refund, ny_it201.gate.refund_529, ny_it201.line78a, ny_it201.line78b, ny_it201.line80, ny_it201.spouse_not_resident
+Unasserted lines: ny_it201.state_resident_if_not_city, ny_it201.married_not_joint, ny_it201.active_duty_possible, ny_it201.active_duty_if_armed_forces, ny_it201.moved, ny_it201.bab_if_interest, ny_it201.ask.special_code, ny_it201.use_tax_dmv_only_if_bought, ny_it201.use_tax_not_dmv, ny_it201.ask.owes_use_tax, ny_it201.gate.part_year_state, ny_it201.gate.part_year_city, ny_it201.gate.spouse_nonresident, ny_it201.spouse_cannot_sign_if_resident, ny_it201.gate.spouse_cannot_sign, ny_it201.gate.special_accrual, ny_it201.gate.yonkers, ny_it201.gate.special_code, ny_it201.gate.decedent, ny_it201.item_c_if_not_federal, ny_it201.item_c, ny_it201.item_h_count, ny_it201.line1, ny_it201.line2, ny_it201.line3, ny_it201.line4, ny_it201.line5, ny_it201.line6, ny_it201.line7, ny_it201.line8, ny_it201.line9, ny_it201.line10, ny_it201.line11, ny_it201.royalty_part, ny_it201.rental_re_sche, ny_it201.rental_re, ny_it201.line12, ny_it201.line13, ny_it201.line14, ny_it201.line15, ny_it201.line16, ny_it201.line17, ny_it201.line18, ny_it201.fagi_rounded, ny_it201.fagi_plus_line18, ny_it201.line19_gap, ny_it201.gate.line19_gap, ny_it201.line19, ny_it201.line19_agrees, ny_it201.has_tax_exempt, ny_it201.gate.line20, ny_it201.line20, ny_it201.public_job_if_w2, ny_it201.gate.line21, ny_it201.line21, ny_it201.edu_people, ny_it201.has_edu_account, ny_it201.ny_529_if_account, ny_it201.gate.line22, ny_it201.line22, ny_it201.gate.it225, ny_it201.fed_bonus, ny_it201.fed_prior_bonus, ny_it201.fed_suv179, ny_it201.gate.depr_168k, ny_it201.carryover_179_used, ny_it201.suv_carryover_if_used, ny_it201.gate.suv_179, ny_it201.alimony_later_if_any, ny_it201.nyc_flex_if_public, ny_it201.has_depreciable_business, ny_it201.prior_168k_if_business, ny_it201.gate.alimony_later, ny_it201.gate.nyc_flex, ny_it201.gate.prior_168k, ny_it201.line23, ny_it201.line24, ny_it201.has_other_income, ny_it201.inflation_if_other_income, ny_it201.gate.line25, ny_it201.line25, ny_it201.no, ny_it201.has_pension_income, ny_it201.dis_pension_wages, ny_it201.gov_pension_candidate, ny_it201.gov_pension_if_income, ny_it201.gov_said_no, ny_it201.gov_pension_other_if_no, ny_it201.gov_pension_any, ny_it201.gate.line26, ny_it201.line26, ny_it201.line27, ny_it201.has_line28_income, ny_it201.gate.line28, ny_it201.line28, ny_it201.pension_59_people, ny_it201.pension_59_known, ny_it201.pension_exclusion_if_young, ny_it201.pension_exclusion_line, ny_it201.pension_exclusion_after_gov, ny_it201.gate.line29, ny_it201.line29, ny_it201.gate.line30, ny_it201.line30, ny_it201.has_unemployment, ny_it201.railroad_uc_if_uc, ny_it201.gate.railroad_uc, ny_it201.small_business_people, ny_it201.gate.small_business, ny_it201.line31, ny_it201.line32, ny_it201.line33, ny_it201.spouse_itemizes_if_mfs, ny_it201.gate.itemize, ny_it201.dependent_single, ny_it201.std_deduction, ny_it201.std_deduction_dependent, ny_it201.line34, ny_it201.line35, ny_it201.exemption, ny_it201.line36, ny_it201.line37, ny_it201.line38, ny_it201.agi_table_range, ny_it201.ti_table_range, ny_it201.tax_table, ny_it201.tax_schedule, ny_it201.tax_low, ny_it201.tcw.w1, ny_it201.tcw.w7, ny_it201.tcw.w12, ny_it201.tcw.w2, ny_it201.tcw.w3, ny_it201.tcw.w4, ny_it201.tcw.w5, ny_it201.tcw.w8, ny_it201.tcw.w9, ny_it201.tcw.w10, ny_it201.tcw.w13, ny_it201.tcw.w14, ny_it201.tcw.w15, ny_it201.tcw.top, ny_it201.tcw.mfj, ny_it201.tcw.single, ny_it201.tcw.hoh, ny_it201.tcw.by_status, ny_it201.agi_top, ny_it201.tax_high, ny_it201.line39, ny_it201.hh_agi, ny_it201.one, ny_it201.spouse_count, ny_it201.hh_people, ny_it201.hh_state_p1, ny_it201.hh_city_p1, ny_it201.hh_state_p2, ny_it201.hh_city_p2, ny_it201.hh_state_p3, ny_it201.hh_city_p3, ny_it201.hh_state_p4, ny_it201.hh_city_p4, ny_it201.hh_state_p5, ny_it201.hh_city_p5, ny_it201.hh_state_p6, ny_it201.hh_city_p6, ny_it201.hh_state_p7, ny_it201.hh_city_p7, ny_it201.hh_state_t2, ny_it201.hh_city_t5, ny_it201.hh_state_t1, ny_it201.hh_city_t4, ny_it201.zero, ny_it201.hh_state_in_range, ny_it201.gate.hh_state_mfs, ny_it201.gate.hh_state_over7, ny_it201.hh_state_by_status, ny_it201.hh_city_in_range, ny_it201.gate.hh_city_mfs, ny_it201.gate.hh_city_over7, ny_it201.hh_city_by_status, ny_it201.line40, ny_it201.gate.resident_credit, ny_it201.line41, ny_it201.gate.other_credits, ny_it201.line42, ny_it201.line43, ny_it201.line44, ny_it201.gate.other_taxes, ny_it201.line45, ny_it201.line46, ny_it201.line47, ny_it201.city_table_range, ny_it201.city_tax_table, ny_it201.city_tax_schedule, ny_it201.line47a, ny_it201.line48, ny_it201.line49, ny_it201.line50, ny_it201.line51, ny_it201.line52, ny_it201.gate.city_credits, ny_it201.line53, ny_it201.line54, ny_it201.mctmt_people, ny_it201.mctmt_possible, ny_it201.gate.mctmt, ny_it201.line54a, ny_it201.line54b, ny_it201.line54c, ny_it201.line54d, ny_it201.line54e, ny_it201.line55, ny_it201.line56, ny_it201.line57, ny_it201.line58, ny_it201.sut.b1, ny_it201.sut.b2, ny_it201.sut.b3, ny_it201.sut.b4, ny_it201.sut.b5, ny_it201.sut.b6, ny_it201.sut.b7, ny_it201.sut.top_product, ny_it201.sut.cap, ny_it201.sut.top, ny_it201.sut.chart, ny_it201.gate.use_tax_abode, ny_it201.use_tax_exact_if_small, ny_it201.gate.use_tax_st141, ny_it201.line59, ny_it201.zero_sut, ny_it201.gate.contributions, ny_it201.line60, ny_it201.line61, ny_it201.line62, ny_it201.under17_count, ny_it201.gate.child_credit, ny_it201.line63, ny_it201.federal_care, ny_it201.gate.dependent_care, ny_it201.line64, ny_it201.gate.eic, ny_it201.line65, ny_it201.gate.noncustodial, ny_it201.line66, ny_it201.low_income, ny_it201.gate.real_property, ny_it201.line67, ny_it201.gate.college_tuition, ny_it201.line68, ny_it201.stc_income, ny_it201.stc_fixed_eligible, ny_it201.stc_fixed_amount, ny_it201.line69, ny_it201.zero_stc, ny_it201.gate.stc_rr_income, ny_it201.stc_rr_low, ny_it201.stc_rr_excess, ny_it201.stc_rr_excess_product, ny_it201.stc_rr_base, ny_it201.stc_rr_high, ny_it201.stc_rr_low_band, ny_it201.stc_rr, ny_it201.line69a, ny_it201.line70, ny_it201.gate.it270, ny_it201.line70a, ny_it201.line71, ny_it201.has_pay_no_w2, ny_it201.gate.foreign_no_w2, ny_it201.has_other_payments, ny_it201.gate.other_withholding, ny_it201.line72, ny_it201.line73, ny_it201.line74, ny_it201.line75, ny_it201.line76, ny_it201.tax_due, ny_it201.prepayments, ny_it201.safe_harbor_100, ny_it201.safe_harbor_110, ny_it201.safe_harbor, ny_it201.tax_due_positive, ny_it201.est_penalty_balance, ny_it201.est_below_safe_harbor, ny_it201.estimated_payments_positive, ny_it201.est_penalty_late, ny_it201.gate.estimated_penalty, ny_it201.line81, ny_it201.gate.late, ny_it201.line82, ny_it201.overpaid_before_penalty, ny_it201.line77, ny_it201.has_overpayment, ny_it201.apply_if_overpaid, ny_it201.line79_wanted, ny_it201.line79, ny_it201.gate.line79_over, ny_it201.line78, ny_it201.has_refund, ny_it201.gate.refund_529, ny_it201.line78a, ny_it201.line78b, ny_it201.line80, ny_it201.spouse_not_resident
 
 ## Schedule 1, line 8z — other income, one entry per item listed
 
@@ -3569,11 +3596,11 @@ Unasserted lines: otjob.one, otjob.zero
 | person.rrta | — | — | — | — | — | — | — |
 | person.sc_rrta_count | — | — | — | — | — | — | — |
 | person.se_rrta | — | — | — | — | — | — | — |
-| person.employers | — | — | — | 27 | — | — | — |
-| person.overcount | — | — | — | 27 | — | — | — |
-| person.over | — | — | — | 27 | — | — | — |
-| person.wages | — | — | — | 14 | — | — | — |
-| person.withheld | — | — | — | 27 | — | — | — |
+| person.employers | — | — | — | 29 | — | — | — |
+| person.overcount | — | — | — | 29 | — | — | — |
+| person.over | — | — | — | 29 | — | — | — |
+| person.wages | — | — | — | 19 | — | — | — |
+| person.withheld | — | — | — | 29 | — | — | — |
 | person.box1 | — | — | — | — | — | — | — |
 | person.box2 | — | — | — | — | — | — | — |
 | person.f8919_firms | — | — | — | — | — | — | — |
@@ -3640,10 +3667,10 @@ Unasserted lines: otjob.one, otjob.zero
 | person.line1h | — | — | — | — | — | — | — |
 | person.plan_rollovers | — | — | — | — | — | — | — |
 | person.sav_dist | — | — | — | — | — | — | — |
-| person.eligible | — | — | — | 27 | — | — | — |
-| person.excess | — | — | — | 27 | — | — | — |
+| person.eligible | — | — | — | 29 | — | — | — |
+| person.excess | — | — | — | 29 | — | — | — |
 | person.zero | — | — | — | — | — | — | — |
-| person.credit | — | — | — | 27 | — | — | — |
+| person.credit | — | — | — | 29 | — | — | — |
 | person.medicare5 | — | — | — | — | — | — | 1 (stage16.cleanup.refuse.rrta_medicare) |
 | person.medicare6 | — | — | — | — | — | — | 1 (stage16.cleanup.refuse.rrta_medicare) |
 | person.sc_count | — | — | — | — | — | — | — |
@@ -3854,6 +3881,9 @@ Unasserted lines: otjob.one, otjob.zero
 | person.edu | — | — | — | — | — | — | — |
 | person.edu_1098t | — | — | — | — | — | — | — |
 | person.edu_student | — | — | — | — | — | — | 1 (mutation.t4.person_edu_paid_no_ira_dist) |
+| person.edu_only_student | — | — | — | — | — | — | — |
+| person.edu_if_shared | — | — | — | — | — | — | — |
+| person.edu_paid_for | — | — | — | — | — | — | — |
 | person.edu_student_edu | — | — | — | — | — | — | — |
 | person.edu_student_tin | — | — | — | — | — | — | — |
 | person.edu_student_itin | — | — | — | — | — | — | — |
@@ -4013,7 +4043,7 @@ Unasserted lines: otjob.one, otjob.zero
 | person.k1s_total_qbi | — | — | — | — | — | — | 3 |
 | person.k1s_count_sche | — | — | — | — | — | — | 1 (mk1.k1s.count_schedule_e_rows) |
 
-Unasserted lines: person.one, person.birth_cut_year, person.born_jan1_if_cut_year, person.age65, person.under16_open_year, person.under16_at_year_end_if_open_year, person.educator_expenses_if_educator, person.eic_under65, person.age65_box, person.not_died_before_65, person.work_ssn_or_tin, person.educator_max, person.has_educator_expenses, person.educator_limited, person.educator_eligible_amount, person.educator_deduction, person.hsa_forms, person.hsa_repeated, person.hsa_family, person.hsa_self, person.hsa_agreed, person.hsa_deduction, person.hsa_taxable, person.hsa_addtax, person.tip_employers, person.tip_total, person.tip_reported, person.ot_employers, person.ot_total, person.tips_over_wages, person.ot_over_wages, person.sc_rrta_count, person.se_rrta, person.box1, person.box2, person.f8919_firms, person.f8919_wages, person.f8919_any, person.f8919_ss8_firms, person.f8919_ss8, person.f8919_ss8_any, person.f8919_line10_figured, person.f8919_line10, person.f8919_tax_figured, person.f8919_tax, person.f4137_rows_c, person.f4137_col_c, person.f4137_rows_d, person.f4137_col_d, person.f4137_under20_if_rows, person.tips_gov_if_rows, person.tips_noncash_if_unreported, person.f4137_line4, person.f4137_line6_figured, person.f4137_line6, person.f4137_line10_figured, person.f4137_line10, person.f4137_tax_figured, person.f4137_tax, person.line1c, person.household_wages_if_pay, person.strike_if_pay, person.mw_box1_if_mw, person.mw_not_box1_if_mw, person.mw_has_not_box1, person.mw_1099_if_not_box1, person.mw_has_1099, person.mw_1099_over, person.mw_business_if_1099, person.mw_total, person.mw_paid, person.mw_earned_if_paid, person.mw_other, person.mw_other_1d, person.line1d, person.line8s, person.mw_not_earned, person.earned_not_w2, person.ira_box1, person.ira_taxable, person.ira_rollovers, person.plan_amount_a, person.plan_taxable, person.dis_wages, person.line1h, person.plan_rollovers, person.sav_dist, person.zero, person.sc_count, person.ho_count, person.sc_credit_count, person.sc_fuel_count, person.mq_q4, person.mq_total, person.cost179, person.s179_nonlisted, person.s179_listed, person.income179, person.has_sc, person.sc_total, person.se_screened, person.plan_screened, person.cent, person.hundred, person.sep_rate_c, person.sep_rate_plus, person.comp_limit, person.sep_s8, person.simple_age_60_63_years, person.simple_age_50_59_years, person.simple_age_under50_years, person.simple_open_year, person.simple_age_if_open_year, person.simple_age_from_age50, person.catchup_under50, person.catchup_age50, person.catchup_age60_63, person.simple_cap, person.simple_regular, person.simple_catchup, person.catchup_limit, person.comp_after_regular, person.rate3, person.rate2, person.match_3pct, person.deferrals_total, person.ne_comp, person.employer_max, person.plan_deduction, person.s16, person.positive_profits, person.sehi, person.sehi_unused, person.amt_dep_f17, person.amt_dep_y3, person.amt_dep_y5, person.amt_dep_y7, person.amt_dep_y10, person.amt_dep_listed, person.bonus_all, person.prior_bonus_assets, person.suv179, person.amt_dep, person.qbi, person.eic_part1, person.eic_se_has, person.sc_1a, person.dc_benefits, person.dc_box10, person.dc_1e_mine, person.dc_1e_counted, person.dc_zero, person.dc_1e, person.dc_earned, person.dc_earned_b, person.sav_trad_if_ira_owner, person.sav_roth_if_ira_owner, person.sav_w2, person.sav_excess, person.no, person.sav_has_w2, person.sav_excess_gate, person.sav_simple_plan, person.sav_simple, person.ira_contrib, person.ira_has, person.ira_excess, person.age50_open_year, person.age50_at_year_end_if_open_year, person.age55_open_year, person.ira_limit_under50, person.ira_limit_over50, person.ira_limit, person.ira_not_covered_joint, person.ira_line2_table, person.ira_line2_apart, person.ira_line2_status, person.ira_line2_nc, person.ira_line2, person.ira_line6_yes, person.ira_full_narrow, person.ira_full_joint, person.ira_full, person.ira_at_full, person.ira_p70, person.ira_p80, person.ira_p35, person.ira_p40, person.ira_prod_wide, person.ira_prod_joint, person.ira_min, person.ira_floor, person.ira_below, person.ira_line7_figured, person.ira_line7, person.ira_roth_has, person.ira_limit_screens, person.ira_roth_income, person.ira_own_total, person.ira_7or10, person.ira_10or11, person.ira_nd_figured, person.ira_nondeductible, person.ira_basis_gate, person.ira_dist_if_files, person.ira_dist_gate, person.ira_8606_line14, person.ira_se_take, person.ira_se_figured, person.ira_se, person.edu_student_edu, person.edu_student_tin, person.edu_student_itin, person.edu_adj_sum, person.edu_adj, person.edu_has_adj, person.edu_over_if_adj, person.edu_no, person.edu_aoc_rules, person.edu_aoc23, person.edu_aoc24, person.edu_aoc25, person.edu_aoc26, person.edu_aoc_tin, person.edu_llc_tin_refused, person.edu_tin_missing, person.edu_kid_age, person.edu_kid_18, person.edu_kid_18_support, person.edu_kid_student_age, person.edu_kid_support, person.edu_kid_fulltime, person.x_l2_all, person.x_l1_s, person.x_l2_s, person.x_e05, person.x_e09, person.x_e19, person.x_e22, person.x_e23, person.x_must, person.x_cap09_base, person.x_cap09, person.x_cap19_one, person.x_cap19, person.x_cap22, person.x_cap23, person.x_has05, person.x_c05_min, person.x_has09, person.x_c09_min, person.x_c09, person.x_has19, person.x_c19_min, person.x_c19, person.x_c22, person.x_c23, person.x_n23, person.x_two23, person.x_capped_sum, person.x_limited_sum, person.x_other_exc, person.x_limit_binds, person.x_other, person.x_edu_taxable_if_account, person.x_edu_excess_if_account, person.x_ira_prior_excess_if_ira_owner, person.rmd_missed_if_possible, person.senior_work_ssn, person.spouse_senior_work_ssn
+Unasserted lines: person.one, person.birth_cut_year, person.born_jan1_if_cut_year, person.age65, person.under16_open_year, person.under16_at_year_end_if_open_year, person.educator_expenses_if_educator, person.eic_under65, person.age65_box, person.not_died_before_65, person.work_ssn_or_tin, person.educator_max, person.has_educator_expenses, person.educator_limited, person.educator_eligible_amount, person.educator_deduction, person.hsa_forms, person.hsa_repeated, person.hsa_family, person.hsa_self, person.hsa_agreed, person.hsa_deduction, person.hsa_taxable, person.hsa_addtax, person.tip_employers, person.tip_total, person.tip_reported, person.ot_employers, person.ot_total, person.tips_over_wages, person.ot_over_wages, person.sc_rrta_count, person.se_rrta, person.box1, person.box2, person.f8919_firms, person.f8919_wages, person.f8919_any, person.f8919_ss8_firms, person.f8919_ss8, person.f8919_ss8_any, person.f8919_line10_figured, person.f8919_line10, person.f8919_tax_figured, person.f8919_tax, person.f4137_rows_c, person.f4137_col_c, person.f4137_rows_d, person.f4137_col_d, person.f4137_under20_if_rows, person.tips_gov_if_rows, person.tips_noncash_if_unreported, person.f4137_line4, person.f4137_line6_figured, person.f4137_line6, person.f4137_line10_figured, person.f4137_line10, person.f4137_tax_figured, person.f4137_tax, person.line1c, person.household_wages_if_pay, person.strike_if_pay, person.mw_box1_if_mw, person.mw_not_box1_if_mw, person.mw_has_not_box1, person.mw_1099_if_not_box1, person.mw_has_1099, person.mw_1099_over, person.mw_business_if_1099, person.mw_total, person.mw_paid, person.mw_earned_if_paid, person.mw_other, person.mw_other_1d, person.line1d, person.line8s, person.mw_not_earned, person.earned_not_w2, person.ira_box1, person.ira_taxable, person.ira_rollovers, person.plan_amount_a, person.plan_taxable, person.dis_wages, person.line1h, person.plan_rollovers, person.sav_dist, person.zero, person.sc_count, person.ho_count, person.sc_credit_count, person.sc_fuel_count, person.mq_q4, person.mq_total, person.cost179, person.s179_nonlisted, person.s179_listed, person.income179, person.has_sc, person.sc_total, person.se_screened, person.plan_screened, person.cent, person.hundred, person.sep_rate_c, person.sep_rate_plus, person.comp_limit, person.sep_s8, person.simple_age_60_63_years, person.simple_age_50_59_years, person.simple_age_under50_years, person.simple_open_year, person.simple_age_if_open_year, person.simple_age_from_age50, person.catchup_under50, person.catchup_age50, person.catchup_age60_63, person.simple_cap, person.simple_regular, person.simple_catchup, person.catchup_limit, person.comp_after_regular, person.rate3, person.rate2, person.match_3pct, person.deferrals_total, person.ne_comp, person.employer_max, person.plan_deduction, person.s16, person.positive_profits, person.sehi, person.sehi_unused, person.amt_dep_f17, person.amt_dep_y3, person.amt_dep_y5, person.amt_dep_y7, person.amt_dep_y10, person.amt_dep_listed, person.bonus_all, person.prior_bonus_assets, person.suv179, person.amt_dep, person.qbi, person.eic_part1, person.eic_se_has, person.sc_1a, person.dc_benefits, person.dc_box10, person.dc_1e_mine, person.dc_1e_counted, person.dc_zero, person.dc_1e, person.dc_earned, person.dc_earned_b, person.sav_trad_if_ira_owner, person.sav_roth_if_ira_owner, person.sav_w2, person.sav_excess, person.no, person.sav_has_w2, person.sav_excess_gate, person.sav_simple_plan, person.sav_simple, person.ira_contrib, person.ira_has, person.ira_excess, person.age50_open_year, person.age50_at_year_end_if_open_year, person.age55_open_year, person.ira_limit_under50, person.ira_limit_over50, person.ira_limit, person.ira_not_covered_joint, person.ira_line2_table, person.ira_line2_apart, person.ira_line2_status, person.ira_line2_nc, person.ira_line2, person.ira_line6_yes, person.ira_full_narrow, person.ira_full_joint, person.ira_full, person.ira_at_full, person.ira_p70, person.ira_p80, person.ira_p35, person.ira_p40, person.ira_prod_wide, person.ira_prod_joint, person.ira_min, person.ira_floor, person.ira_below, person.ira_line7_figured, person.ira_line7, person.ira_roth_has, person.ira_limit_screens, person.ira_roth_income, person.ira_own_total, person.ira_7or10, person.ira_10or11, person.ira_nd_figured, person.ira_nondeductible, person.ira_basis_gate, person.ira_dist_if_files, person.ira_dist_gate, person.ira_8606_line14, person.ira_se_take, person.ira_se_figured, person.ira_se, person.edu_only_student, person.edu_if_shared, person.edu_paid_for, person.edu_student_edu, person.edu_student_tin, person.edu_student_itin, person.edu_adj_sum, person.edu_adj, person.edu_has_adj, person.edu_over_if_adj, person.edu_no, person.edu_aoc_rules, person.edu_aoc23, person.edu_aoc24, person.edu_aoc25, person.edu_aoc26, person.edu_aoc_tin, person.edu_llc_tin_refused, person.edu_tin_missing, person.edu_kid_age, person.edu_kid_18, person.edu_kid_18_support, person.edu_kid_student_age, person.edu_kid_support, person.edu_kid_fulltime, person.x_l2_all, person.x_l1_s, person.x_l2_s, person.x_e05, person.x_e09, person.x_e19, person.x_e22, person.x_e23, person.x_must, person.x_cap09_base, person.x_cap09, person.x_cap19_one, person.x_cap19, person.x_cap22, person.x_cap23, person.x_has05, person.x_c05_min, person.x_has09, person.x_c09_min, person.x_c09, person.x_has19, person.x_c19_min, person.x_c19, person.x_c22, person.x_c23, person.x_n23, person.x_two23, person.x_capped_sum, person.x_limited_sum, person.x_other_exc, person.x_limit_binds, person.x_other, person.x_edu_taxable_if_account, person.x_edu_excess_if_account, person.x_ira_prior_excess_if_ira_owner, person.rmd_missed_if_possible, person.senior_work_ssn, person.spouse_senior_work_ssn
 
 ## Qualified business income and section 199A dividends — amounts and the choice of Form 8995
 
@@ -4043,7 +4073,7 @@ Unasserted lines: person.one, person.birth_cut_year, person.born_jan1_if_cut_yea
 | qbi.net_capital_gain | — | — | — | — | — | — | — |
 | qbi.threshold | — | — | — | — | — | — | — |
 | qbi.use_8995a | — | — | — | — | — | — | 3 |
-| qbi.deduction | — | — | — | via f1040.qbi_deduction: 7 | — | OpenTaxSolver: 387 compared (329 nonzero), 130 excluded; E via f1040.qbi_deduction (PE, OpenTaxSolver) | 23 |
+| qbi.deduction | — | — | — | via f1040.qbi_deduction: 7 | — | OpenTaxSolver: 386 compared (328 nonzero), 130 excluded; E via f1040.qbi_deduction (PE, OpenTaxSolver) | 23 |
 | qbi.dividends_if_ordinary | — | — | — | — | — | E via f8995.line8 → f8995.line6 → qbi.eligible (OpenTaxSolver) | — |
 
 Unasserted lines: qbi.no, qbi.reit_loss_if_prior_form, qbi.suspended_if_business, qbi.unsupported, qbi.zero, qbi.carryforward_if_prior_form, qbi.business_any, qbi.deductions_before, qbi.net_capital_gain, qbi.threshold
@@ -4054,31 +4084,31 @@ Unasserted lines: qbi.no, qbi.reit_loss_if_prior_form, qbi.suspended_if_business
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | qdcg.schedule_d_filed | — | — | — | — | — | — | 12 |
 | qdcg.schedule_d_net_gain | — | — | — | — | — | — | 1 (qdcg.sd.side) |
-| qdcg.line1 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 58 |
+| qdcg.line1 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (791 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 58 |
 | qdcg.line2 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (607 nonzero), 313 excluded; UsTaxes below rule: 519 compared (375 nonzero), 551 excluded | 58 |
 | qdcg.line3 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (386 nonzero), 313 excluded; UsTaxes below rule: 519 compared (292 nonzero), 551 excluded | 15 |
 | qdcg.line4 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (756 nonzero), 313 excluded; UsTaxes below rule: 519 compared (519 nonzero), 551 excluded | 12 |
-| qdcg.line5 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (770 nonzero), 313 excluded; UsTaxes: 519 compared (455 nonzero), 551 excluded | 12 |
+| qdcg.line5 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (768 nonzero), 313 excluded; UsTaxes: 518 compared (454 nonzero), 551 excluded | 12 |
 | qdcg.line6 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes below rule: 519 compared (519 nonzero), 551 excluded | 58 |
-| qdcg.line7 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 58 |
-| qdcg.line8 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (770 nonzero), 313 excluded; UsTaxes: 519 compared (455 nonzero), 551 excluded | 12 |
-| qdcg.line9 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (378 nonzero), 313 excluded; UsTaxes below rule: 519 compared (206 nonzero), 551 excluded; E via qdcg.line11 (OpenTaxSolver) | 12 |
-| qdcg.line10 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (756 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 12 |
-| qdcg.line11 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (378 nonzero), 313 excluded; UsTaxes below rule: 519 compared (206 nonzero), 551 excluded | 12 |
-| qdcg.line12 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (410 nonzero), 313 excluded; UsTaxes: 519 compared (281 nonzero), 551 excluded | 12 |
+| qdcg.line7 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (791 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 58 |
+| qdcg.line8 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (768 nonzero), 313 excluded; UsTaxes: 518 compared (454 nonzero), 551 excluded | 12 |
+| qdcg.line9 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (378 nonzero), 313 excluded; UsTaxes below rule: 518 compared (206 nonzero), 551 excluded; E via qdcg.line11 (OpenTaxSolver) | 12 |
+| qdcg.line10 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (754 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 12 |
+| qdcg.line11 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (378 nonzero), 313 excluded; UsTaxes below rule: 518 compared (206 nonzero), 551 excluded | 12 |
+| qdcg.line12 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (408 nonzero), 313 excluded; UsTaxes: 518 compared (280 nonzero), 551 excluded | 12 |
 | qdcg.line13 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes below rule: 519 compared (519 nonzero), 551 excluded | 58 |
-| qdcg.line14 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 58 |
-| qdcg.line15 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 12 |
-| qdcg.line16 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (410 nonzero), 313 excluded; UsTaxes: 519 compared (281 nonzero), 551 excluded | 12 |
-| qdcg.line17 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (410 nonzero), 313 excluded; UsTaxes: 519 compared (281 nonzero), 551 excluded | 12 |
-| qdcg.line18 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (410 nonzero), 313 excluded; UsTaxes: 519 compared (281 nonzero), 551 excluded | 12 |
-| qdcg.line19 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (756 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 12 |
-| qdcg.line20 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver below rule: 793 compared (0 nonzero), 313 excluded; UsTaxes below rule: 519 compared (0 nonzero), 551 excluded | 12 |
-| qdcg.line21 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver below rule: 793 compared (0 nonzero), 313 excluded; UsTaxes below rule: 519 compared (0 nonzero), 551 excluded | 12 |
-| qdcg.line22 | — | — | — | — | — | OpenTaxSolver: 793 compared (770 nonzero), 313 excluded; UsTaxes: 519 compared (455 nonzero), 551 excluded | 13 |
-| qdcg.line23 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (770 nonzero), 313 excluded; UsTaxes: 519 compared (455 nonzero), 551 excluded | 13 |
-| qdcg.line24 | 1 (example.official) | — | — | — | — | OpenTaxSolver: 793 compared (793 nonzero), 313 excluded; UsTaxes: 519 compared (470 nonzero), 551 excluded | 59 |
-| qdcg.line25 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 793 compared (770 nonzero), 313 excluded; UsTaxes: 519 compared (455 nonzero), 551 excluded | 13 |
+| qdcg.line14 | 1 (example.official) | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (791 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 58 |
+| qdcg.line15 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (791 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 12 |
+| qdcg.line16 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (408 nonzero), 313 excluded; UsTaxes: 518 compared (280 nonzero), 551 excluded | 12 |
+| qdcg.line17 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (408 nonzero), 313 excluded; UsTaxes: 518 compared (280 nonzero), 551 excluded | 12 |
+| qdcg.line18 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (408 nonzero), 313 excluded; UsTaxes: 518 compared (280 nonzero), 551 excluded | 12 |
+| qdcg.line19 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (754 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 12 |
+| qdcg.line20 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver below rule: 791 compared (0 nonzero), 313 excluded; UsTaxes below rule: 518 compared (0 nonzero), 551 excluded | 12 |
+| qdcg.line21 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver below rule: 791 compared (0 nonzero), 313 excluded; UsTaxes below rule: 518 compared (0 nonzero), 551 excluded | 12 |
+| qdcg.line22 | — | — | — | — | — | OpenTaxSolver: 791 compared (768 nonzero), 313 excluded; UsTaxes: 518 compared (454 nonzero), 551 excluded | 13 |
+| qdcg.line23 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (768 nonzero), 313 excluded; UsTaxes: 518 compared (454 nonzero), 551 excluded | 13 |
+| qdcg.line24 | 1 (example.official) | — | — | — | — | OpenTaxSolver: 791 compared (791 nonzero), 313 excluded; UsTaxes: 518 compared (469 nonzero), 551 excluded | 59 |
+| qdcg.line25 | — | — | — | 2 (classm.qdcg.1, classm.qdcg.2) | — | OpenTaxSolver: 791 compared (768 nonzero), 313 excluded; UsTaxes: 518 compared (454 nonzero), 551 excluded | 13 |
 
 ## Pub. 525 Worksheets 2a and 2 — recoveries of 2024 itemized deductions (Schedule 1, lines 1 and 8z)
 
@@ -4440,7 +4470,7 @@ Unasserted lines: rental.zero, rental.no, rental.one, rental.self_rental, rental
 | retirement.dis_all_early | — | — | — | — | — | — | — |
 | retirement.dis_all_early_if_early | — | — | — | — | — | — | — |
 | retirement.dis_wages | — | — | — | — | — | — | — |
-| retirement.dis_split | — | — | — | — | — | — | 1 (mexist.retirement.dis_split.after_min_age) |
+| retirement.dis_split | — | — | — | — | — | — | 2 (mexist.retirement.dis_split.after_min_age, w2b.retirement.disability_split_code1) |
 | retirement.dis_terror | — | — | — | — | — | — | — |
 | retirement.dis_terror_if_disability | — | — | — | — | — | — | — |
 | retirement.dis_military | — | — | — | — | — | — | — |
@@ -4508,6 +4538,7 @@ Unasserted lines: rental.zero, rental.no, rental.one, rental.self_rental, rental
 | retirement.smw4_table2 | — | — | — | — | — | — | — |
 | retirement.smw4_new | — | — | — | — | — | — | — |
 | retirement.smw4 | — | — | — | 10 | — | — | 5 |
+| retirement.last_line4_if_used | — | — | — | — | — | — | — |
 | retirement.smw5 | — | — | — | 10 | — | — | 4 |
 | retirement.smw6 | — | — | — | 10 | — | — | — |
 | retirement.smw7 | — | — | — | 10 | — | — | — |
@@ -4544,9 +4575,10 @@ Unasserted lines: rental.zero, rental.no, rental.one, rental.self_rental, rental
 | retirement.under59 | — | — | — | — | — | — | — |
 | retirement.is_code7 | — | — | — | — | — | — | — |
 | retirement.under59_if_code7 | — | — | — | — | — | — | — |
+| retirement.under59_if_young | — | — | — | — | — | — | — |
 | retirement.sec457 | — | — | — | — | — | — | — |
-| retirement.sec457_if_under59 | — | — | — | — | — | — | — |
-| retirement.code7_wrong | — | — | — | — | — | — | 1 (mutation.m1.retirement.code7_under59) |
+| retirement.sec457_if_under59 | — | — | — | — | — | — | 1 (w2b.retirement.code1_born_1955_no_457_question) |
+| retirement.code7_wrong | — | — | — | — | — | — | 2 (mutation.m1.retirement.code7_under59, w2b.retirement.code1_born_1955_no_457_question) |
 | retirement.code2_partial | — | — | — | — | — | — | — |
 | retirement.is_code2 | — | — | — | — | — | — | — |
 | retirement.code2_partial_if_code2 | — | — | — | — | — | — | — |
@@ -4555,28 +4587,36 @@ Unasserted lines: rental.zero, rental.no, rental.one, rental.self_rental, rental
 | retirement.code_screen | — | — | — | — | — | — | — |
 | retirement.screen_refused | — | — | — | — | — | — | 2 (mutation.m1.retirement.code7_under59, mutation.m1.retirement.roth_code7_under59_line4a) |
 | retirement.exception | — | — | — | — | — | — | — |
-| retirement.has_exception | — | — | — | — | — | — | 1 (mut.retirement.code1_born_1955_exception_named) |
+| retirement.has_exception | — | — | — | — | — | — | 2 (mutation.iorder.code7_under59_no_exception_read, mut.retirement.code1_born_1955_exception_named) |
+| retirement.exception_if_early | — | — | — | — | — | — | — |
+| retirement.exception_named | — | — | — | — | — | — | — |
 | retirement.exc_amount | — | — | — | — | — | — | — |
 | retirement.wrong_kind | — | — | — | — | — | — | — |
+| retirement.wrong_kind_named | — | — | — | — | — | — | — |
 | retirement.l1 | — | — | — | — | — | — | — |
 | retirement.exc_capped | — | — | — | — | — | — | — |
 | retirement.l2_exc | — | — | — | — | — | — | — |
 | retirement.l2 | — | — | — | — | — | — | — |
 | retirement.is_e05 | — | — | — | — | — | — | — |
-| retirement.l2_e05 | — | — | — | — | — | — | — |
+| retirement.is_e05_named | — | — | — | — | — | — | — |
+| retirement.l2_e05 | — | — | — | — | — | — | 1 (mutation.iorder.code7_under59_no_exception_read) |
 | retirement.is_e09 | — | — | — | — | — | — | — |
+| retirement.is_e09_named | — | — | — | — | — | — | — |
 | retirement.l2_e09 | — | — | — | — | — | — | — |
 | retirement.is_e19 | — | — | — | — | — | — | — |
+| retirement.is_e19_named | — | — | — | — | — | — | — |
 | retirement.l2_e19 | — | — | — | — | — | — | — |
 | retirement.is_e22 | — | — | — | — | — | — | — |
+| retirement.is_e22_named | — | — | — | — | — | — | — |
 | retirement.l2_e22 | — | — | — | — | — | — | — |
 | retirement.is_e23 | — | — | — | — | — | — | — |
+| retirement.is_e23_named | — | — | — | — | — | — | — |
 | retirement.l2_e23 | — | — | — | — | — | — | — |
 | retirement.is_s | — | — | — | — | — | — | — |
 | retirement.l1_s | — | — | — | — | — | — | — |
 | retirement.l2_s | — | — | — | — | — | — | — |
 
-Unasserted lines: retirement.no, retirement.rolled_some, retirement.rollover_if_any, retirement.is_trad, retirement.is_death, retirement.roth_moved_if_put_back, retirement.rollover_property_if_put_back, retirement.rollover_qdro_if_put_back, retirement.levy_returned_if_put_back, retirement.death_put_back, retirement.nonspouse_beneficiary, retirement.rollover_nonspouse_if_plan, retirement.rollover_nonspouse_if_death, retirement.ira_put_back, retirement.rollover_second_if_ira, retirement.charity_hsa_if_ira, retirement.ira_returned_if_ira, retirement.ira_basis_if_trad, retirement.box6_if_plan, retirement.loan_offset_if_plan, retirement.disability_if_plan, retirement.dis_early_if_disability, retirement.dis_all_early_if_early, retirement.dis_wages, retirement.dis_terror_if_disability, retirement.dis_military_if_disability, retirement.pso_exclusion_if_plan, retirement.born_before_averaging_date_if_plan, retirement.lump_sum_if_born_before_averaging_date, retirement.death_exclusion_if_death, retirement.ben_before_retire_if_death, retirement.ben_guaranteed_if_death, retirement.ben_shared_if_death, retirement.cost_any_if_plan, retirement.own_annuity_if_cost, retirement.csrs_alt_if_cost, retirement.started_before_simplified_method_date_if_cost, retirement.general_rule_if_cost, retirement.lump_at_start_if_cost, retirement.annuity_if_cost, retirement.zero, retirement.one, retirement.is_ira, retirement.roth, retirement.direct, retirement.bad_code, retirement.rolled, retirement.has_rollover, retirement.smw4_t1_360, retirement.smw4_t1_310, retirement.smw4_t1_260, retirement.smw4_t1_210, retirement.smw4_t1_160, retirement.smw4_t2_410, retirement.smw4_t2_360, retirement.smw4_t2_310, retirement.smw4_t2_260, retirement.smw4_t2_210, retirement.smw4_table1, retirement.smw4_table2, retirement.smw4_new, retirement.cost_left, retirement.annuity_with_cost, retirement.annuity_taxable, retirement.ira_taxable, retirement.ira_not_rolled, retirement.plan_excluded, retirement.plan_simple, retirement.plan_taxable, retirement.taxable, retirement.sav_excluded, retirement.sav_gross, retirement.sav_amount, retirement.early, retirement.over59_all_year, retirement.age_open, retirement.ask_after59, retirement.after59_if_open, retirement.miscoded, retirement.is_code7, retirement.under59_if_code7, retirement.sec457_if_under59, retirement.is_code2, retirement.code2_partial_if_code2, retirement.not_beneficiary_if_death, retirement.code_screen, retirement.wrong_kind, retirement.l1, retirement.exc_capped, retirement.l2_exc, retirement.l2, retirement.is_e05, retirement.l2_e05, retirement.is_e09, retirement.l2_e09, retirement.is_e19, retirement.l2_e19, retirement.is_e22, retirement.l2_e22, retirement.is_e23, retirement.l2_e23, retirement.is_s, retirement.l1_s, retirement.l2_s
+Unasserted lines: retirement.no, retirement.rolled_some, retirement.rollover_if_any, retirement.is_trad, retirement.is_death, retirement.roth_moved_if_put_back, retirement.rollover_property_if_put_back, retirement.rollover_qdro_if_put_back, retirement.levy_returned_if_put_back, retirement.death_put_back, retirement.nonspouse_beneficiary, retirement.rollover_nonspouse_if_plan, retirement.rollover_nonspouse_if_death, retirement.ira_put_back, retirement.rollover_second_if_ira, retirement.charity_hsa_if_ira, retirement.ira_returned_if_ira, retirement.ira_basis_if_trad, retirement.box6_if_plan, retirement.loan_offset_if_plan, retirement.disability_if_plan, retirement.dis_early_if_disability, retirement.dis_all_early_if_early, retirement.dis_wages, retirement.dis_terror_if_disability, retirement.dis_military_if_disability, retirement.pso_exclusion_if_plan, retirement.born_before_averaging_date_if_plan, retirement.lump_sum_if_born_before_averaging_date, retirement.death_exclusion_if_death, retirement.ben_before_retire_if_death, retirement.ben_guaranteed_if_death, retirement.ben_shared_if_death, retirement.cost_any_if_plan, retirement.own_annuity_if_cost, retirement.csrs_alt_if_cost, retirement.started_before_simplified_method_date_if_cost, retirement.general_rule_if_cost, retirement.lump_at_start_if_cost, retirement.annuity_if_cost, retirement.zero, retirement.one, retirement.is_ira, retirement.roth, retirement.direct, retirement.bad_code, retirement.rolled, retirement.has_rollover, retirement.smw4_t1_360, retirement.smw4_t1_310, retirement.smw4_t1_260, retirement.smw4_t1_210, retirement.smw4_t1_160, retirement.smw4_t2_410, retirement.smw4_t2_360, retirement.smw4_t2_310, retirement.smw4_t2_260, retirement.smw4_t2_210, retirement.smw4_table1, retirement.smw4_table2, retirement.smw4_new, retirement.last_line4_if_used, retirement.cost_left, retirement.annuity_with_cost, retirement.annuity_taxable, retirement.ira_taxable, retirement.ira_not_rolled, retirement.plan_excluded, retirement.plan_simple, retirement.plan_taxable, retirement.taxable, retirement.sav_excluded, retirement.sav_gross, retirement.sav_amount, retirement.early, retirement.over59_all_year, retirement.age_open, retirement.ask_after59, retirement.after59_if_open, retirement.miscoded, retirement.is_code7, retirement.under59_if_code7, retirement.under59_if_young, retirement.is_code2, retirement.code2_partial_if_code2, retirement.not_beneficiary_if_death, retirement.code_screen, retirement.exception_if_early, retirement.exception_named, retirement.wrong_kind, retirement.wrong_kind_named, retirement.l1, retirement.exc_capped, retirement.l2_exc, retirement.l2, retirement.is_e05, retirement.is_e05_named, retirement.is_e09, retirement.is_e09_named, retirement.l2_e09, retirement.is_e19, retirement.is_e19_named, retirement.l2_e19, retirement.is_e22, retirement.is_e22_named, retirement.l2_e22, retirement.is_e23, retirement.is_e23_named, retirement.l2_e23, retirement.is_s, retirement.l1_s, retirement.l2_s
 
 ## Form 4562 — Depreciation and Amortization, one per rental property
 
@@ -4679,7 +4719,7 @@ Unasserted lines: rprop.zero, rprop.short_class_if_nonres, rprop.no, rprop.new_n
 | s1.has_sc | — | — | — | — | — | — | 1 (capital.s2.lookback_closed_business) |
 | s1.sc_1a_count | — | — | — | — | — | — | — |
 | s1.sc_1a | — | — | — | — | — | — | — |
-| s1.line3 | — | — | — | 26 | — | — | 14 |
+| s1.line3 | — | — | — | 26 | — | — | 16 |
 | s1.ltc_payout | — | — | — | — | — | — | — |
 | s1.stock_options | — | — | — | — | — | — | — |
 | s1.stock_options_if_options | — | — | — | — | — | — | — |
@@ -5431,7 +5471,7 @@ Unasserted lines: s8812.no, s8812.has_qualifying_child, s8812.puerto_rico_if_chi
 | sa.agi_floor | — | — | — | via sa.line2: 8 | — | — | — |
 | sa.line2 | — | — | — | 18 | — | — | 2 (audit.sa.negative_agi_medical, audit.sa.negative_agi_medical_paid) |
 | sa.line3 | — | — | — | 18 | — | OpenTaxSolver: 1586 compared (1586 nonzero), 111 excluded; UsTaxes: 1166 compared (1166 nonzero), 534 excluded | 3 |
-| sa.line4 | — | — | — | 18 | — | OpenTaxSolver: 1586 compared (100 nonzero), 114 excluded; UsTaxes: 1166 compared (73 nonzero), 534 excluded | 7 |
+| sa.line4 | — | — | — | 18 | — | OpenTaxSolver: 1584 compared (100 nonzero), 114 excluded; UsTaxes: 1164 compared (73 nonzero), 534 excluded | 7 |
 | sa.line5d | — | — | — | 18 | — | OpenTaxSolver: 1700 compared (826 nonzero), 0 excluded; UsTaxes: 1400 compared (682 nonzero), 300 excluded | 3 |
 | sa.saltbase | — | — | — | — | — | — | — |
 | sa.saltfloor | — | — | — | — | — | — | — |
@@ -5464,7 +5504,7 @@ Unasserted lines: s8812.no, s8812.has_qualifying_child, s8812.puerto_rico_if_chi
 | sa.gift_property_limit | — | — | — | — | — | — | — |
 | sa.charity_over_test | — | — | — | — | — | — | 7 |
 | sa.gifts_deduction | — | — | — | 18 | — | OpenTaxSolver: 1697 compared (602 nonzero), 3 excluded; UsTaxes: 1400 compared (496 nonzero), 300 excluded | 3 |
-| sa.total_itemized | — | — | — | 18 | — | PE: 1513 compared (661 nonzero), 172 excluded; TC: 1190 compared (515 nonzero), 510 excluded; OpenTaxSolver: 1476 compared (646 nonzero), 224 excluded; UsTaxes: 1070 compared (472 nonzero), 630 excluded | 15 |
+| sa.total_itemized | — | — | — | 18 | — | PE: 1511 compared (661 nonzero), 172 excluded; TC: 1188 compared (515 nonzero), 510 excluded; OpenTaxSolver: 1474 compared (646 nonzero), 224 excluded; UsTaxes: 1068 compared (472 nonzero), 630 excluded | 15 |
 | sa.standardbase | — | — | — | via sa.dep_line3: 7 | — | — | — |
 | sa.extra | — | — | — | — | — | — | — |
 | sa.boxes_age65 | — | — | — | — | — | — | 1 (stage16.sa.decedent_spouse) |
@@ -5486,7 +5526,7 @@ Unasserted lines: s8812.no, s8812.has_qualifying_child, s8812.puerto_rico_if_chi
 | sa.standard_amount | — | — | — | — | — | — | — |
 | sa.standard | — | — | — | — | — | PE: 1681 compared (1681 nonzero), 19 excluded; OpenTaxSolver: 1700 compared (1700 nonzero), 0 excluded; UsTaxes: 1400 compared (1400 nonzero), 300 excluded | 29 |
 | sa.itemizes | — | — | — | — | — | — | 19 |
-| sa.deduction | — | — | — | via f1040.line12e: 7 | — | PE: 1513 compared (1513 nonzero), 172 excluded; TC: 902 compared (902 nonzero), 798 excluded; OpenTaxSolver: 1476 compared (1476 nonzero), 224 excluded; UsTaxes: 1070 compared (1070 nonzero), 630 excluded; E via f1040.line12e (OpenTaxSolver, UsTaxes) | 23 |
+| sa.deduction | — | — | — | via f1040.line12e: 7 | — | PE: 1511 compared (1511 nonzero), 172 excluded; TC: 901 compared (901 nonzero), 799 excluded; OpenTaxSolver: 1474 compared (1474 nonzero), 224 excluded; UsTaxes: 1068 compared (1068 nonzero), 630 excluded; E via f1040.line12e (OpenTaxSolver, UsTaxes) | 23 |
 | sa.mfs_joint_paid | — | — | — | — | — | — | — |
 | sa.charity_over_if_itemizing | — | — | — | — | — | — | — |
 | sa.mfs_itemizing | — | — | — | — | — | — | 1 (sa.refuse.mfs_joint_paid) |
@@ -5593,21 +5633,22 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.method_other | — | — | — | — | — | — | — |
 | sc.special | — | — | — | — | — | — | — |
 | sc.business_credit | — | — | — | — | — | — | — |
+| sc.at_risk_prior | — | — | — | — | — | — | — |
 | sc.fuel_credit | — | — | — | — | — | — | — |
 | sc.screened | — | — | — | — | — | — | — |
-| sc.line1 | — | — | — | — | — | — | 8 |
+| sc.line1 | — | — | — | — | — | — | 9 |
 | sc.line2 | — | — | — | — | — | — | — |
-| sc.line3 | — | — | — | 4 | — | — | 1 (stage14.sc.basic) |
-| sc.line4 | — | — | — | 4 | — | — | 1 (stage14.sc.basic) |
-| sc.line5 | — | — | — | 4 | — | — | — |
+| sc.line3 | — | — | — | 5 | — | — | 1 (stage14.sc.basic) |
+| sc.line4 | — | — | — | 5 | — | — | 1 (stage14.sc.basic) |
+| sc.line5 | — | — | — | 5 | — | — | — |
 | sc.line6 | — | — | — | — | — | — | — |
-| sc.line7 | — | — | — | 4 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 1 (stage14.sc.basic) |
+| sc.line7 | — | — | — | 5 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 1 (stage14.sc.basic) |
 | sc.line8 | — | — | — | — | — | — | — |
-| sc.line9 | — | — | — | 4 | — | — | 1 (stage14.veh.standard) |
+| sc.line9 | — | — | — | 5 | — | — | 1 (stage14.veh.standard) |
 | sc.line10 | — | — | — | — | — | — | — |
 | sc.line11 | — | — | — | — | — | — | — |
-| sc.line12 | — | — | — | 4 | — | — | — |
-| sc.line13 | — | — | — | 4 | — | — | 22 |
+| sc.line12 | — | — | — | 5 | — | — | — |
+| sc.line13 | — | — | — | 5 | — | — | 22 |
 | sc.employees | — | — | — | — | — | — | — |
 | sc.line14 | — | — | — | — | — | — | — |
 | sc.line14_if_employees | — | — | — | — | — | — | — |
@@ -5618,7 +5659,7 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.line18 | — | — | — | — | — | — | — |
 | sc.line19 | — | — | — | — | — | — | — |
 | sc.line19_if_employees | — | — | — | — | — | — | — |
-| sc.line20a | — | — | — | 4 | — | — | 2 (stage14.veh.leased_actual, stage14.sehi.with_lease) |
+| sc.line20a | — | — | — | 5 | — | — | 2 (stage14.veh.leased_actual, stage14.sehi.with_lease) |
 | sc.line20b | — | — | — | — | — | — | — |
 | sc.line21 | — | — | — | — | — | — | — |
 | sc.line22 | — | — | — | — | — | — | — |
@@ -5634,15 +5675,15 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.meals_100_if_travel_meals | — | — | — | — | — | — | — |
 | sc.meals_50_ded | — | — | — | — | — | — | — |
 | sc.meals_80_ded | — | — | — | — | — | — | — |
-| sc.line24b | — | — | — | 4 | — | — | 2 (stage14.sc.basic, stage14.sc.meals_full) |
+| sc.line24b | — | — | — | 5 | — | — | 2 (stage14.sc.basic, stage14.sc.meals_full) |
 | sc.line25 | — | — | — | — | — | — | 1 (bug0475.sc.home_utilities_not_in_part2) |
 | sc.line26 | — | — | — | — | — | — | — |
 | sc.line26_if_employees | — | — | — | — | — | — | — |
-| sc.line27a | — | — | — | 4 | — | — | — |
+| sc.line27a | — | — | — | 5 | — | — | — |
 | sc.line48 | — | — | — | — | — | — | — |
-| sc.line27b | — | — | — | 4 | — | — | — |
-| sc.line28 | — | — | — | 4 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 3 |
-| sc.line29 | — | — | — | 4 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | — |
+| sc.line27b | — | — | — | 5 | — | — | — |
+| sc.line28 | — | — | — | 5 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 3 |
+| sc.line29 | — | — | — | 5 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | — |
 | sc.line28_pre179 | — | — | — | — | — | — | — |
 | sc.line29_pre179 | — | — | — | — | — | — | — |
 | sc.ho_uses | — | — | — | — | — | — | — |
@@ -5656,8 +5697,8 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.ho_over | — | — | — | — | — | — | — |
 | sc.ho_line4_actual | — | — | — | — | — | — | — |
 | sc.ho_line4_cap | — | — | — | — | — | — | — |
-| sc.ho_line4 | — | — | — | 4 | — | — | 3 |
-| sc.ho_line1 | — | — | — | 4 | — | — | 1 (stage14.ho.with_179) |
+| sc.ho_line4 | — | — | — | 5 | — | — | 3 |
+| sc.ho_line1 | — | — | — | 5 | — | — | 1 (stage14.ho.with_179) |
 | sc.ho_room | — | — | — | — | — | — | — |
 | sc.ho_unlimited | — | — | — | — | — | — | 1 (stage14.mut.ho_100_sqft_gross_limit) |
 | sc.ho_s179_max | — | — | — | — | — | — | — |
@@ -5667,14 +5708,15 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.ho_both_limits | — | — | — | — | — | — | 3 |
 | sc.ho_both | — | — | — | — | — | — | — |
 | sc.ho_line5_lim | — | — | — | — | — | — | 1 (stage14.ho.basic) |
-| sc.ho_line5 | — | — | — | 4 | — | — | 1 (bug0489.sc.no_home_office_with_179_limit) |
-| sc.line30 | — | — | — | 4 | — | — | 13 |
-| sc.line31 | — | — | — | 4 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 18 |
+| sc.ho_line5 | — | — | — | 5 | — | — | 1 (bug0489.sc.no_home_office_with_179_limit) |
+| sc.line30 | — | — | — | 5 | — | — | 13 |
+| sc.line31 | — | — | — | 5 | — | OpenTaxSolver: 296 compared (296 nonzero), 0 excluded | 19 |
 | sc.line31_pre179 | — | — | — | — | — | — | — |
 | sc.loss | — | — | — | — | — | — | 2 (stage14.s179.wages_count, stage14.ho.gross_limit) |
 | sc.at_risk | — | — | — | — | — | — | — |
 | sc.not_at_risk | — | — | — | — | — | — | — |
 | sc.loss_allowed | — | — | — | — | — | — | 1 (stage14.refuse.at_risk) |
+| sc.profit_allowed | — | — | — | — | — | — | 1 (sc.not_at_risk.profit_year) |
 | sc.result | — | — | — | — | — | — | — |
 | sc.inventory_other | — | — | — | — | — | — | — |
 | sc.goods | — | — | — | — | — | — | — |
@@ -5688,10 +5730,10 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.line38_if_goods | — | — | — | — | — | — | — |
 | sc.line39 | — | — | — | — | — | — | — |
 | sc.line39_if_goods | — | — | — | — | — | — | — |
-| sc.line40 | — | — | — | 4 | — | — | — |
+| sc.line40 | — | — | — | 5 | — | — | — |
 | sc.line41 | — | — | — | — | — | — | — |
 | sc.line41_if_goods | — | — | — | — | — | — | — |
-| sc.line42 | — | — | — | 4 | — | — | — |
+| sc.line42 | — | — | — | 5 | — | — | — |
 | sc.f6 | — | — | — | — | — | — | 1 (stage14.asset.listed_and_not) |
 | sc.f14 | — | — | — | — | — | — | 3 |
 | sc.f17 | — | — | — | — | — | — | 3 |
@@ -5718,7 +5760,7 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.s179_elected | — | — | — | — | — | — | — |
 | sc.dep_other | — | — | — | — | — | — | — |
 | sc.s179_return | — | — | — | — | — | — | — |
-| sc.s179_allowed | — | — | — | 4 | — | — | 1 (stage14.s179.refuse_multi) |
+| sc.s179_allowed | — | — | — | 5 | — | — | 1 (stage14.s179.refuse_multi) |
 | sc.mq_q4_a | — | — | — | — | — | — | — |
 | sc.mq_q4_v | — | — | — | — | — | — | — |
 | sc.mq_q4 | — | — | — | — | — | — | — |
@@ -5735,20 +5777,20 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.hi_screen | — | — | — | — | — | — | — |
 | sc.hi_screened | — | — | — | — | — | — | — |
 | sc.f7206_line1 | — | — | — | — | — | — | 1 (stage14.sehi.refuse_ptc) |
-| sc.f7206_line2 | — | — | — | 4 | — | — | 1 (stage14.sehi.ltc) |
-| sc.f7206_line3 | — | — | — | 4 | — | — | — |
-| sc.f7206_line4 | — | — | — | 4 | — | — | 1 (stage14.f7206.line9_no_plan_se_screened) |
-| sc.f7206_line5 | — | — | — | 4 | — | — | 1 (stage14.f7206.line9_no_plan_se_screened) |
+| sc.f7206_line2 | — | — | — | 5 | — | — | 1 (stage14.sehi.ltc) |
+| sc.f7206_line3 | — | — | — | 5 | — | — | — |
+| sc.f7206_line4 | — | — | — | 5 | — | — | 1 (stage14.f7206.line9_no_plan_se_screened) |
+| sc.f7206_line5 | — | — | — | 5 | — | — | 1 (stage14.f7206.line9_no_plan_se_screened) |
 | sc.f7206_has | — | — | — | — | — | — | 1 (stage14.mut.sehi_side_business_no_profit) |
 | sc.f7206_line7_pos | — | — | — | — | — | — | — |
-| sc.f7206_line7 | — | — | — | 4 | — | — | 2 (stage14.sehi.two_businesses, stage14.f7206.line9_no_plan_se_screened) |
-| sc.f7206_line8 | — | — | — | 4 | — | — | — |
+| sc.f7206_line7 | — | — | — | 5 | — | — | 2 (stage14.sehi.two_businesses, stage14.f7206.line9_no_plan_se_screened) |
+| sc.f7206_line8 | — | — | — | 5 | — | — | — |
 | sc.f7206_line9_pos | — | — | — | — | — | — | — |
-| sc.f7206_line9 | — | — | — | 4 | — | — | 2 (stage14.sehi.with_sep, stage14.f7206.line9_no_plan_se_screened) |
-| sc.f7206_line10 | — | — | — | 4 | — | — | 1 (stage14.sehi.with_sep) |
-| sc.f7206_line13 | — | — | — | 4 | — | — | — |
+| sc.f7206_line9 | — | — | — | 5 | — | — | 2 (stage14.sehi.with_sep, stage14.f7206.line9_no_plan_se_screened) |
+| sc.f7206_line10 | — | — | — | 5 | — | — | 1 (stage14.sehi.with_sep) |
+| sc.f7206_line13 | — | — | — | 5 | — | — | — |
 | sc.f7206_min | — | — | — | — | — | — | — |
-| sc.f7206_line14 | — | — | — | 4 | — | — | 7 |
+| sc.f7206_line14 | — | — | — | 5 | — | — | 7 |
 | sc.f7206_unused | — | — | — | — | — | — | — |
 | sc.f7206_unused_if_uses | — | — | — | — | — | — | — |
 | sc.qbi_has | — | — | — | — | — | — | 1 (mutation.t2.person.eic_se_not_filed_health_insurance) |
@@ -5757,7 +5799,7 @@ Unasserted lines: sb.unsupported, sb.foreign_any, sb.foreign_trust_any, sb.forei
 | sc.qbi_plan_pos | — | — | — | — | — | — | — |
 | sc.qbi_plan | — | — | — | — | — | — | — |
 | sc.qbi_ded | — | — | — | — | — | — | — |
-| sc.qbi | — | — | — | 4 | — | — | 4 |
+| sc.qbi | — | — | — | 5 | — | — | 4 |
 | sc.tips_ot | — | — | — | — | — | — | — |
 
 Unasserted lines: sc.one, sc.rrta, sc.zero, sc.screened, sc.line14_if_employees, sc.line19_if_employees, sc.line24a_if_travel_meals, sc.meals_50_if_travel_meals, sc.meals_80_if_travel_meals, sc.meals_100_if_travel_meals, sc.meals_50_ded, sc.meals_80_ded, sc.line26_if_employees, sc.line28_pre179, sc.line29_pre179, sc.ho_screened, sc.ho_multi, sc.ho_rate, sc.ho_cap_sqft, sc.ho_over, sc.ho_line4_actual, sc.ho_line4_cap, sc.ho_room, sc.ho_s179_max, sc.ho_no179, sc.ho_limited, sc.ho_pre179_floor, sc.ho_both, sc.line31_pre179, sc.not_at_risk, sc.result, sc.line35_if_goods, sc.line36_if_goods, sc.line37_if_goods, sc.line38_if_goods, sc.line39_if_goods, sc.line41_if_goods, sc.f19_y3, sc.f19_y7, sc.f19_y10, sc.f19_y15, sc.f19_y20, sc.f25_assets, sc.f25_veh, sc.f26_assets, sc.f26_veh, sc.f29_assets, sc.f29_veh, sc.s179_elected, sc.dep_other, sc.s179_return, sc.mq_q4_a, sc.mq_q4_v, sc.mq_q4, sc.mq_total_a, sc.mq_total_v, sc.mq_total, sc.cost179_a, sc.cost179_v, sc.cost179, sc.veh_lease, sc.profit_pos, sc.hi_screened, sc.f7206_line7_pos, sc.f7206_line9_pos, sc.f7206_min, sc.f7206_unused, sc.f7206_unused_if_uses, sc.qbi_se_pos, sc.qbi_se, sc.qbi_plan_pos, sc.qbi_plan, sc.qbi_ded
@@ -6812,7 +6854,7 @@ Unasserted lines: below_boundary, table_tax, worksheet_tax, tax
 
 Unasserted lines: single.row1.product, single.row1.tax, single.row2.product, single.row2.tax, single.row3.product, single.row3.tax, single.row4.product, single.row4.tax, single.row5.product, single.row5.tax, single.result, mfj.row1.product, mfj.row1.tax, mfj.row2.product, mfj.row2.tax, mfj.row3.product, mfj.row3.tax, mfj.row4.product, mfj.row4.tax, mfj.row5.product, mfj.row5.tax, mfj.result, mfs.row1.product, mfs.row1.tax, mfs.row2.product, mfs.row2.tax, mfs.row3.product, mfs.row3.tax, mfs.row4.product, mfs.row4.tax, mfs.row5.product, mfs.row5.tax, mfs.result, hoh.row1.product, hoh.row1.tax, hoh.row2.product, hoh.row2.tax, hoh.row3.product, hoh.row3.tax, hoh.row4.product, hoh.row4.tax, hoh.row5.product, hoh.row5.tax, hoh.result, tax
 
-Unasserted computed lines across all documents: 2814. (Supplied input lines are excluded; their correctness rests on reading the source document. Intermediate lines listed as unasserted are still exercised transitively; their detectability is tracked in reports/2025/mutation.md.)
+Unasserted computed lines across all documents: 2851. (Supplied input lines are excluded; their correctness rests on reading the source document. Intermediate lines listed as unasserted are still exercised transitively; their detectability is tracked in reports/2025/mutation.md.)
 
-Input lines never supplied by any fixture: ny_it2.state_withheld, ny_it2.yonkers_withheld, ny_it2.city_withheld, ny_it201.ask.state_resident, ny_it201.ask.city_resident, ny_it201.ask.special_accrual, ny_it201.ask.yonkers, ny_it201.ask.active_duty, ny_it201.ask.moved_in, ny_it201.ask.moved_out, ny_it201.ask.bab, ny_it201.ask.abroad, ny_it201.ask.installment, ny_it201.ask.decedent, ny_it201.ask.item_c, ny_it201.ask.inflation_check, ny_it201.ask.out_of_state_bond_interest, ny_it201.ask.414h, ny_it201.ask.529_nonqualified, ny_it201.ask.it225, ny_it201.ask.gov_pension, ny_it201.ask.us_obligation_interest, ny_it201.ask.pension_exclusion, ny_it201.ask.529_owner, ny_it201.ask.itemize, ny_it201.ask.resident_credit, ny_it201.ask.other_credits, ny_it201.ask.other_taxes, ny_it201.ask.city_credits, ny_it201.ask.mctmt, ny_it201.ask.bought_untaxed, ny_it201.ask.use_tax_dmv_only, ny_it201.ask.use_tax_st141, ny_it201.ask.contributions, ny_it201.ask.dependent_care, ny_it201.ask.noncustodial, ny_it201.ask.real_property_credit, ny_it201.ask.college_tuition, ny_it201.ask.other_withholding, ny_it201.ask.refund_529, ny_it201.ask.late_penalty, ny_it201.ask.prior_agi_high, ny_it201.ask.abode_part_year, ny_it201.ask.prior_full_year, ny_it201.ask.est_late, ny_it201.ask.spouse_resident, ny_it201.ask.prior_year_tax, ny_it201.ask.spouse_cannot_sign, ny_it201.ask.public_job, ny_it201.ask.ny_529, ny_it201.ask.suv_carryover, ny_it201.ask.alimony_later, ny_it201.ask.nyc_flex, ny_it201.ask.prior_168k, ny_it201.ask.gov_pension_other, ny_it201.ask.railroad_uc, ny_it201.ask.spouse_itemizes, ny_it201.ask.use_tax_exact, ny_it201.ask.est_any, ny_it201.line75_amount, ny_it201.ask.apply_any, ny_it201.line79_amount.
+Input lines never supplied by any fixture: ny_it2.state_withheld, ny_it2.yonkers_withheld, ny_it2.city_withheld, ny_it201.ask.state_resident, ny_it201.ask.city_resident, ny_it201.ask.special_accrual, ny_it201.ask.yonkers, ny_it201.ask.active_duty, ny_it201.ask.moved_in, ny_it201.ask.moved_out, ny_it201.ask.bab, ny_it201.ask.abroad, ny_it201.ask.installment, ny_it201.ask.decedent, ny_it201.ask.item_c, ny_it201.ask.inflation_check, ny_it201.ask.out_of_state_bond_interest, ny_it201.ask.414h, ny_it201.ask.529_nonqualified, ny_it201.ask.it225, ny_it201.ask.gov_pension, ny_it201.ask.us_obligation_interest, ny_it201.ask.pension_exclusion, ny_it201.ask.529_owner, ny_it201.ask.itemize, ny_it201.ask.resident_credit, ny_it201.ask.other_credits, ny_it201.ask.other_taxes, ny_it201.ask.city_credits, ny_it201.ask.mctmt, ny_it201.ask.bought_untaxed, ny_it201.ask.use_tax_dmv_only, ny_it201.ask.use_tax_st141, ny_it201.ask.contributions, ny_it201.ask.dependent_care, ny_it201.ask.noncustodial, ny_it201.ask.real_property_credit, ny_it201.ask.college_tuition, ny_it201.ask.other_withholding, ny_it201.ask.refund_529, ny_it201.ask.late_penalty, ny_it201.ask.prior_agi_high, ny_it201.ask.abode_part_year, ny_it201.ask.prior_full_year, ny_it201.ask.est_late, ny_it201.ask.spouse_resident, ny_it201.ask.prior_year_tax, ny_it201.ask.spouse_cannot_sign, ny_it201.ask.public_job, ny_it201.ask.ny_529, ny_it201.ask.suv_carryover, ny_it201.ask.alimony_later, ny_it201.ask.nyc_flex, ny_it201.ask.prior_168k, ny_it201.ask.gov_pension_other, ny_it201.ask.railroad_uc, ny_it201.ask.spouse_itemizes, ny_it201.ask.use_tax_exact, ny_it201.ask.foreign_no_w2, ny_it201.ask.est_any, ny_it201.line75_amount, ny_it201.ask.apply_any, ny_it201.line79_amount.
 Asserted keys not matching a line id: dependent[dep_a]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line27, dependent[dep_a]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line28, dependent[dep_a]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line29, dependent[dep_a]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line28_zero, dependent[dep_a]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line30, dependent[k0]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line27, dependent[k0]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line28, dependent[k0]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line29, dependent[k0]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line28_zero, dependent[k0]|inst:aqee#{"adj":"dependent.edu_adj","inst":"dependent.edu_inst","mat":"dependent.edu_mat"}.line30, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line3, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.positive, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line4a, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line4b, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.owes, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line4c, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line5b, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line6, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line7, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line8d, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line9, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line10, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line11, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line12, person[taxpayer]|inst:se#{"line2":"person.se_line2","line8a":"person.wages","line8b":"person.f4137_line10","line8c":"person.f8919_line10"}.line13, root|inst:tax_on_amount#{"amount":"qdcg.line5","status":"f1040.status"}.below_boundary, root|inst:tax_on_amount#{"amount":"qdcg.line5","status":"f1040.status"}.tax, root|inst:tax_on_amount#{"amount":"f1040.line15","status":"f1040.status"}.below_boundary, root|inst:tax_on_amount#{"amount":"f1040.line15","status":"f1040.status"}.tax, root|inst:tax_on_amount#{"amount":"qdcg.line5","status":"f1040.status"}|inst:tcw#{"amount":"amount","status":"status"}.tax, root|inst:tax_on_amount#{"amount":"qdcg.line1","status":"f1040.status"}|inst:tcw#{"amount":"amount","status":"status"}.tax, root|inst:tax_on_amount#{"amount":"f1040.line15","status":"f1040.status"}|inst:tcw#{"amount":"amount","status":"status"}.tax

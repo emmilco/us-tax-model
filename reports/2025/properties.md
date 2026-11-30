@@ -4,20 +4,20 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 
 | Property | Statement | Cases | Applicable | Result |
 | --- | --- | --- | --- | --- |
-| sdtw_skip_rule | Computing lines 23–43 of the Schedule D Tax Worksheet unconditionally gives the same lines 45, 47 and Form 1040 line 16 as skipping them, and every skipped component of line 41 and line 45 is zero when computed anyway. | 400 | 65 | holds |
-| tax_bounds | Form 1040 line 16 is non-negative, at most the top rate (37/100) on taxable income plus one Tax Table band ($50), and at most the tax on all taxable income from the Tax Table or Tax Computation Worksheet. | 400 | 65 | holds |
-| deduction_choice | With no election to itemize and no spouse itemizing, Form 1040 line 16 under the project's standard-or-itemized choice is at most line 16 under either deduction forced. | 400 | 65 | holds |
-| edu_clw_nonneg | Form 8863 Credit Limit Worksheet line 6 (Form 1040 line 18 less Schedule 3 lines 1 and 2) is never negative. | 400 | 63 | holds |
+| sdtw_skip_rule | Computing lines 23–43 of the Schedule D Tax Worksheet unconditionally gives the same lines 45, 47 and Form 1040 line 16 as skipping them, and every skipped component of line 41 and line 45 is zero when computed anyway. | 400 | 53 | holds |
+| tax_bounds | Form 1040 line 16 is non-negative, at most the top rate (37/100) on taxable income plus one Tax Table band ($50), and at most the tax on all taxable income from the Tax Table or Tax Computation Worksheet. | 400 | 53 | holds |
+| deduction_choice | With no election to itemize and no spouse itemizing, Form 1040 line 16 under the project's standard-or-itemized choice is at most line 16 under either deduction forced. | 400 | 53 | holds |
+| edu_clw_nonneg | Form 8863 Credit Limit Worksheet line 6 (Form 1040 line 18 less Schedule 3 lines 1 and 2) is never negative. | 400 | 51 | holds |
 | refusal_propagates | No line computes a value from an operand that is a refusal; every line evaluated from a refused operand is a refusal. | 400 | 387 | holds |
-| refusal_outranks_unknown | On generated returns with up to eight answers removed, every line evaluated from a refused operand is a refusal, whatever its other operands are; in particular an unknown operand does not hide a refused one. A choose whose guard is unknown is a refusal exactly when every way it can still resolve is a refusal, whatever the order of its guards. | 400 | 325 | holds |
-| tax_monotone | Raising W-2 box 1 of the first employer, all else fixed, never lowers Form 1040 line 16. | 400 | 65 | holds |
-| tax_monotone_by_method | Raising W-2 box 1 of the first employer, all else fixed, never lowers the Qualified Dividends and Capital Gain Tax Worksheet line 25 or the Schedule D Tax Worksheet line 47, each where it is computed on both returns. | 400 | 65 | holds |
-| screens_respected | No generated return answers a screen No while an amount asked only after a Yes is nonzero (the generator's screens: Form 5695 Parts I and II, Sections A and B and lines 5a, 25a and 26a; Form 2441 care and benefits; Form W-2 box 12; the Simplified Method; owned vehicles; Form 7206). | 400 | 88 | holds |
+| refusal_outranks_unknown | On generated returns with up to eight answers removed, every line evaluated from a refused operand is a refusal, whatever its other operands are; in particular an unknown operand does not hide a refused one. A choose whose guard is unknown is a refusal exactly when every way it can still resolve is a refusal, whatever the order of its guards. | 400 | 324 | holds |
+| tax_monotone | Raising W-2 box 1 of the first employer, all else fixed, never lowers Form 1040 line 16. | 400 | 53 | holds |
+| tax_monotone_by_method | Raising W-2 box 1 of the first employer, all else fixed, never lowers the Qualified Dividends and Capital Gain Tax Worksheet line 25 or the Schedule D Tax Worksheet line 47, each where it is computed on both returns. | 400 | 53 | holds |
+| screens_respected | No generated return answers a screen No while an amount asked only after a Yes is nonzero (the generator's screens: Form 5695 Parts I and II, Sections A and B and lines 5a, 25a and 26a; Form 2441 care and benefits; Form W-2 box 12; the Simplified Method; owned vehicles; Form 7206). | 400 | 92 | holds |
 
 ## sdtw_skip_rule
 
 - Rewritten lines (skip rule removed in the variant): 21 — 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43.
-- Cases where Form 1040 line 16 came from this worksheet: 65. Cases with lines 1 and 16 equal (lines 23–43 skipped): 45; lines 1 and 32 equal with lines 1 and 16 different (lines 33–43 skipped): 5; Schedule D line 19 zero after line 32 (lines 35–40 skipped): 13; lines 41–43 skipped after line 32: 2.
+- Cases where Form 1040 line 16 came from this worksheet: 53. Cases with lines 1 and 16 equal (lines 23–43 skipped): 36; lines 1 and 32 equal with lines 1 and 16 different (lines 33–43 skipped): 5; Schedule D line 19 zero after line 32 (lines 35–40 skipped): 10; lines 41–43 skipped after line 32: 2.
 
 ## deduction_choice
 
@@ -25,7 +25,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 
 ## refusal_outranks_unknown
 
-- Cases with a refused operand somewhere: 325; cases with a line that has both a refused and an unknown operand (the order this property guards): 298; cases with a choose stopped at an unknown guard: 400, of which 22 have one refused on every way it can still resolve.
+- Cases with a refused operand somewhere: 324; cases with a line that has both a refused and an unknown operand (the order this property guards): 297; cases with a choose stopped at an unknown guard: 400, of which 22 have one refused on every way it can still resolve.
 
 ## tax_monotone
 
@@ -33,7 +33,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 
 ## tax_monotone_by_method
 
-- Cases compared: QDCG worksheet line 25 65, Schedule D Tax Worksheet line 47 65.
+- Cases compared: QDCG worksheet line 25 53, Schedule D Tax Worksheet line 47 53.
 
 ## screens_respected
 
@@ -41,7 +41,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 
 ## Branch coverage of the generated corpus
 
-5595 of 8150 branches (choose guards, Bool lines both ways, floor and positive sides of subtract_floor0, left and right of smaller_of and larger_of) reached by the 400 generated returns. Unreached:
+5671 of 8293 branches (choose guards, Bool lines both ways, floor and positive sides of subtract_floor0, left and right of smaller_of and larger_of) reached by the 400 generated returns. Unreached:
 
 - asset.outside:true
 - asset.qip_early:true
@@ -119,6 +119,8 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - dependent.hoh_part_year_relative:true
 - dependent.born_died_or_placed#0
 - dependent.born_died_or_placed:true
+- dependent.placed_if_not_born_died#1
+- dependent.placed_if_not_born_died:true
 - dependent.kidnap_residency:true
 - dependent.no:true
 - dependent.spouse_relative_joint:true
@@ -148,7 +150,9 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - dependent.edu_aoc26#1
 - dependent.edu_llc:true
 - dependent.edu_tin_issued:false
+- dependent.edu_llc_tin_refused#0
 - dependent.edu_llc_tin_refused:true
+- dependent.edu_tin_missing:true
 - dependent.edu_line31#0
 - dependent.kidnapped_if_part_year:true
 - dependent.own_child:false
@@ -156,6 +160,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - dependent.own_child_if_qss:true
 - dependent.child_all_year#2
 - dependent.child_all_year#4
+- dependent.qr_all_year_if_not_lived_all_year:true
 - dependent.divorced_rule_screen:true
 - dependent.divorced_rule_if_parents_apart:true
 - dependent.married_screen_qc:true
@@ -193,6 +198,8 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - eic.step1_resident:false
 - eic.step2_other:false
 - eic.mfs_same_home:false
+- eic.show_wsb4b:true
+- eic.show_wsb6:true
 - eic.no:true
 - eic.wsb_line5_stop:true
 - eic.separated_box:true
@@ -379,9 +386,13 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - f2441.two_or_more:true
 - f2441.limit#0
 - f2441.attrib_gate:true
+- f2441.line6_34:right
+- f2441.line6_345:right
 - f2441.line11_figured:right
 - f2441.line14_bad:true
 - f2441.employer_care_l16:true
+- f2441.line20_17_18:right
+- f2441.line20_all:right
 - f2441.line20:positive
 - f2441.employer_care_gate:true
 - f2441.line21:left
@@ -644,6 +655,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - f8919.line10:right
 - f8919firm.code_g:false
 - f8919firm.code_g:true
+- f8959.se_excess:positive
 - f8959.rrta_excess:positive
 - f8960.prior_2i:true
 - f8960.carryforward_adj:true
@@ -705,6 +717,9 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - f8962.line9:true
 - f8962.alien_from_income:true
 - f8962.b_zero_month:true
+- f8995.line4:positive
+- f8995.loss:true
+- f8995.qbi_loss_carryforward#0
 - ftc.carryover:true
 - ftc.carryover_if_asked:true
 - ftc.elect#0
@@ -751,8 +766,10 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - household.cp_married:true
 - household.cp_married_if_ever_married#1
 - household.cp_married_if_ever_married:true
-- household.cp_not_joint#0
+- household.cp_not_joint#1
 - household.cp_not_joint:true
+- household.cp_not_joint_state#0
+- household.cp_not_joint_state:true
 - household.cp_unmarried:true
 - household.cp_marriage_ended:true
 - household.rdp_community_property:true
@@ -781,7 +798,9 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - ira.reservist_repaid:true
 - ira.care_payments:true
 - ira.se_capital:true
+- ira.se_capital_gate#0
 - ira.se_capital_gate:true
+- ira.se_capital_if_sc:true
 - ira.special_gate:true
 - ira.no:true
 - ira.combat_gate#0
@@ -1534,6 +1553,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - person.mw_other:positive
 - person.mw_other_1d#0
 - person.mw_not_earned#0
+- person.sep_s3:positive
 - person.sep_s7:right
 - person.sep_s21:right
 - person.simple_age_60_63_years#0
@@ -1542,7 +1562,10 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - person.simple_open_year:true
 - person.simple_age_if_open_year#0
 - person.simple_age_from_age50#0
+- person.comp_after_regular:positive
 - person.ne_comp:right
+- person.files_se:true
+- person.eic_se_has#0
 - person.no:true
 - person.ira_has:true
 - person.ira_excess:true
@@ -1550,11 +1573,9 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - person.ira_recharacterized:true
 - person.ira_excess_gate:true
 - person.age50_open_year:true
-- person.age50_at_year_end:true
 - person.age50_at_year_end_if_open_year#0
 - person.age50_at_year_end_if_open_year:true
 - person.age55_open_year:true
-- person.age55_at_year_end:true
 - person.age55_at_year_end_if_open_year#0
 - person.age55_at_year_end_if_open_year:true
 - person.ira_work_plan:true
@@ -1573,6 +1594,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - person.ira_dist_gate#0
 - person.ira_dist_gate:true
 - person.ira_ssb#0
+- person.ira_se_figured:positive
 - person.edu_student_itin#0
 - person.edu_student_itin:true
 - person.edu_over:true
@@ -1620,6 +1642,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - qbi.reit_loss_if_prior_form#0
 - qbi.reit_loss_if_prior_form:true
 - qbi.carryforward_if_prior_form#0
+- qbi.business_any:true
 - qdcg.line14:right
 - qdcg.line17:right
 - qdcg.line25:right
@@ -2052,6 +2075,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - retirement.under59:false
 - retirement.under59:true
 - retirement.under59_if_code7:true
+- retirement.under59_if_young:true
 - retirement.sec457:false
 - retirement.sec457:true
 - retirement.sec457_if_under59#0
@@ -2065,17 +2089,23 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - retirement.not_beneficiary_if_death:true
 - retirement.code_screen:true
 - retirement.screen_refused:true
+- retirement.exception_if_early#1
 - retirement.wrong_kind:true
+- retirement.wrong_kind_named:true
 - retirement.exc_capped:left
 - retirement.exc_capped:right
 - retirement.l2#0
 - retirement.is_e05:true
+- retirement.is_e05_named:true
 - retirement.l2_e05#0
 - retirement.is_e09:true
+- retirement.is_e09_named:true
 - retirement.l2_e09#0
 - retirement.is_e22:true
+- retirement.is_e22_named:true
 - retirement.l2_e22#0
 - retirement.is_e23:true
+- retirement.is_e23_named:true
 - retirement.l2_e23#0
 - retirement.is_s:true
 - retirement.l1_s#0
@@ -2150,6 +2180,7 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - rprop.placed_this_year_cent#0
 - rprop.placed_this_year_cent#1
 - s1.line1#1
+- s1.ebl_loss:positive
 - s1.ebl:true
 - s1.sc_1a:true
 - s1.ltc_payout:true
@@ -2457,6 +2488,8 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - sc.method_other:true
 - sc.special:true
 - sc.business_credit:true
+- sc.at_risk_prior:false
+- sc.at_risk_prior:true
 - sc.fuel_credit:true
 - sc.screened:true
 - sc.employees:false
@@ -2470,9 +2503,21 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - sc.line26_if_employees#1
 - sc.ho_other:true
 - sc.ho_screened:true
+- sc.ho_unlimited:false
+- sc.ho_unlimited:true
+- sc.ho_limited:left
+- sc.ho_limited:right
+- sc.ho_pre179_floor:floor
+- sc.ho_pre179_floor:positive
 - sc.ho_both_limits:true
+- sc.ho_line5#0
+- sc.ho_line5#1
+- sc.loss:false
+- sc.loss:true
 - sc.at_risk:false
 - sc.not_at_risk:true
+- sc.result#0
+- sc.result#1
 - sc.inventory_other:true
 - sc.goods:false
 - sc.line35_if_goods#1
@@ -2481,9 +2526,31 @@ Properties of spec 6.3 checked over 400 generated returns (fast-check, seed 7, e
 - sc.line38_if_goods#1
 - sc.line39_if_goods#1
 - sc.line41_if_goods#1
+- sc.s179_allowed#0
 - sc.s179_allowed#1
+- sc.profit_pos:floor
+- sc.profit_pos:positive
 - sc.hi_screen:true
 - sc.hi_screened:true
+- sc.f7206_has:false
+- sc.f7206_has:true
+- sc.f7206_line7#0
+- sc.f7206_line7#1
+- sc.f7206_line8:floor
+- sc.f7206_line8:positive
+- sc.f7206_line9#0
+- sc.f7206_line9#1
+- sc.f7206_line10:floor
+- sc.f7206_line10:positive
+- sc.f7206_min:left
+- sc.f7206_min:right
+- sc.f7206_unused:positive
+- sc.qbi_has:false
+- sc.qbi_has:true
+- sc.qbi_se#0
+- sc.qbi_se#1
+- sc.qbi_plan#0
+- sc.qbi_plan#1
 - sc.tips_ot:true
 - sche.no:true
 - sche.any_listed:false

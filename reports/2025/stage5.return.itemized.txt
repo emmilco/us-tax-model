@@ -375,12 +375,27 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i1040gi] p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.mfs",{"const":false}],"op":"test"}
+  (gate) You and your spouse had the same principal residence for the last 6 months of 2025 (asked only on a return that is not married filing separately; otherwise no)
+      = false
+      cite: [i1040gi] p. 41, Step 3, question 4, "Did you and your spouse have the same principal residence for the last 6 months of 2025?" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.mfs",{"const":false}],"op":"test"}
   (helper) Are you legally separated under a written separation agreement or a decree of separate maintenance, and did you live apart from your spouse at the end of 2025?
       = false
       cite: [i1040gi] p. 41, Step 3, question 5; p. 44, Special rule for separated spouses (2025; printed date 2026-02-25; 482e9c48)
   (helper) Step 3, questions 3 to 5: not a married filer filing separately or as head of household, or one who lived apart from the spouse for the last 6 months of 2025 or is legally separated and lived apart at the end of 2025
       = true
       cite: [i1040gi] p. 41, Step 3, question 3 ("No. Skip questions 4 and 5"), question 4 ("No. Skip question 5"), question 5 ("No. STOP") (2025; printed date 2026-02-25; 482e9c48)
+  (helper) Step 3, questions 4 and 5, reached by a Yes to question 3: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025
+      = false
+      cite: [i1040gi] p. 41, Step 3, question 3 ("Yes. Continue"; "No. Skip questions 4 and 5; go to question 6") (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["eic.married_rules",{"const":false}],"op":"test"}
+  (helper) Step 3, questions 4 and 5: lived apart from the spouse for the last 6 months of 2025, or legally separated and living apart at the end of 2025
+      = true
+      cite: [i1040gi] p. 41, Step 3, question 4 ("No. Skip question 5; go to question 6"), question 5 ("No. STOP") (2025; printed date 2026-02-25; 482e9c48)
+  (helper) Step 3, question 5, reached by a Yes to question 4: legally separated and living apart from the spouse at the end of 2025
+      = false
+      cite: [i1040gi] p. 41, Step 3, question 4 ("Yes. Continue"; "No. Skip question 5; go to question 6"), question 5 (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["eic.same_principal_home",{"const":false}],"op":"test"}
   (helper) Filing status married filing jointly
       = false
       cite: [i1040gi] p. 41, Step 3, questions 2 to 6 (2025; printed date 2026-02-25; 482e9c48)
@@ -4099,6 +4114,10 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = true
       cite: [i1040gi] p. 13, Filing Status, Single, "You were never married" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["f1040.status",{"const":"single"}],"op":"test"}
+  (gate) Married at some time (asked only when the filing status is single or head of household; otherwise no)
+      = true
+      cite: [i1040gi] p. 13, Filing Status, Single, "You were never married" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["f1040.status",{"const":"single"}],"op":"test"}
   (helper) Were you married at the end of 2025?
       = false
       cite: [i1040gi] p. 41, Step 3, question 3, and Step 4, question 1, "Are you a married taxpayer whose filing status is married filing separately or head of household?"; i8889 p. 4, Line 3, rule 6, "If, at the end of 2025, you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year"; p501 p. 6, Marital Status, "State law governs whether you are married or legally separated under a divorce or separate maintenance decree."; p501 p. 6, Definition of marriage, "Individuals who have entered into a registered domestic partnership, civil union, or other similar relationship"; p501 p. 6, Considered married, "You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began."; p501 p. 6, Divorce and remarriage, "you and your spouse must file as married individuals in both years."; p501 p. 6, Annulled marriages, "you are considered unmarried even if you filed joint returns for earlier years." (2025; printed date 2026-02-25; 482e9c48)
@@ -4240,7 +4259,26 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i1040gi] p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.dependents_any",{"const":false}],"op":"test"}
-  (gate) Single checked, though you were unmarried and Test 2 of head of household is met (Test 1, a parent's separate home, is not checked)
+  (helper) Test 1 or Test 2 met on a single return: asked only when a dependent is listed (false with none); a parent whose separate home you paid for is read first, then your own home
+      = false
+      cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.dependents_any",{"const":false}],"op":"test"}
+  (helper) With a dependent listed: Test 1 met through a parent, or (when it is not) Test 2 met; whether a parent is claimed is read only when you paid over half the cost of a listed parent's home
+      = false
+      cite: [i1040gi] p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.parent_home_paid_any",{"const":false}],"op":"test"}
+  (helper) Number of listed parents whose separate home you paid over half the cost of keeping up
+      = 0
+      cite: [i1040gi] p. 14, Head of Household, Test 1 (2025; printed date 2026-02-25; 482e9c48)
+      note: confirmed roster $dependent:
+  (helper) You paid over half the cost of keeping up the home of at least one listed parent
+      = false
+      cite: [i1040gi] p. 14, Head of Household, Test 1 (2025; printed date 2026-02-25; 482e9c48)
+  (helper) With a listed parent whose home you paid for: Test 1 met through a parent you can claim, or (when it is not) Test 2 met
+      = false
+      cite: [i1040gi] p. 14, Head of Household, Test 1, "You paid over half the cost of keeping up a home that was the main home for all of 2025 of your parent whom you can claim as a dependent"; Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.test1_met",{"const":false}],"op":"test"}
+  (gate) Single checked, though you were unmarried and Test 1 (a parent's separate home) or Test 2 of head of household is met
       = false
       cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; 482e9c48)
   (gate) Married filing separately checked, though a dependent is listed, you lived apart from your spouse for the last 6 months of 2025, Test 2 of head of household is met, and you are considered unmarried (each asked only after the one before it holds)
@@ -4311,7 +4349,11 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.marriage_possible",{"const":true}],"op":"test"}
-  (helper) Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
+  (helper) Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)
+      = false
+      cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.marriage_possible",{"const":true}],"op":"test"}
+  (helper) Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
       = false
       cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.community_property",{"const":false}],"op":"test"}
@@ -4577,6 +4619,11 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   (gate) Traditional IRA contributions with Schedule C income not from personal services (screen)
       = false
       cite: [p590a] pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor" (2025; ca0e4287)
+      note: taken: {"eq":["ira.any_trad",{"const":false}],"op":"test"}
+  (helper) Schedule C income not from personal services (asked only when the return has Schedule C income; otherwise no)
+      = false
+      cite: [p590a] pp. 6–7, Self-employment income, "provided your personal services are a material income-producing factor" (2025; ca0e4287)
+      note: taken: {"eq":["s1.has_sc",{"const":false}],"op":"test"}
   (gate) Traditional IRA contributions with an IRA deduction special case (screen)
       = false
       cite: [i1040gi] p. 95, Line 20, "But read the following list before you fill in the worksheet" (2025; printed date 2026-02-25; 482e9c48)
@@ -5798,6 +5845,20 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   71  Other refundable credits (Form IT-201-ATT, line 18)
       = UNKNOWN (no input supplied for ny_it201.ask.other_credits)
       cite: [ny_it201] p. 4, Payments and refundable credits, "Other refundable credits (Form IT-201-ATT, line 18)" (Form IT-201 (2025), Resident Income Tax Return; final 2025 edition (page footers 'IT-201 (2025)', scan lines 201001250094 to 201004250094); PDF modified 2025-11-12; cfe63039)
+  (question) Paid for work done outside the United States (wages, fees or other pay) with no federal Form W-2 for it
+      = UNKNOWN (no input supplied for ny_it201.ask.foreign_no_w2)
+      cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2. Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; 45f6a7b5)
+      note: Interpretation amb.ny.2025.foreign_no_w2: The first. The list names professional fees, which an employer does not pay on a Form W-2, so the literal reading takes in a self-employed person's fees. Neither reading changes an amount (the W-2 record of such income carries no New York withholding the tool would total); the first asks more filers and refuses more returns, so it omits no required record. Employer wages without a Form W-2 are refused federally (scope.wages_no_form), and so is a partner's net earnings from self-employment (person.se_screen). To reverse it, drop the Schedule 1 line 3 test from ny_it201.has_pay_no_w2 and the business fees from the question. Work in Puerto Rico or another U.S. territory is counted as outside the United States (the question's help): federally such work is not in a foreign country, but the form does not define the term, and counting it refuses rather than omits a record.
+ (ny_it2, p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.")
+  (helper) Pay for work that this tool accepts without a Form W-2: household employee wages (federal line 1b) or a Schedule C business (Schedule 1 line 3)
+      = false
+      cite: [ny_it2] p. 2, General instructions, "Foreign earned income includes, but is not limited to salaries, wages, commissions, bonuses, professional fees, certain noncash income, and allowances or reimbursements." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; 45f6a7b5)
+      note: Interpretation amb.ny.2025.foreign_no_w2: The first. The list names professional fees, which an employer does not pay on a Form W-2, so the literal reading takes in a self-employed person's fees. Neither reading changes an amount (the W-2 record of such income carries no New York withholding the tool would total); the first asks more filers and refuses more returns, so it omits no required record. Employer wages without a Form W-2 are refused federally (scope.wages_no_form), and so is a partner's net earnings from self-employment (person.se_screen). To reverse it, drop the Schedule 1 line 3 test from ny_it201.has_pay_no_w2 and the business fees from the question. Work in Puerto Rico or another U.S. territory is counted as outside the United States (the question's help): federally such work is not in a foreign country, but the form does not define the term, and counting it refuses rather than omits a record.
+ (ny_it2, p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.")
+  (gate) Foreign earned income received without a federal Form W-2, which needs a Form IT-2 record this tool does not build
+      = false
+      cite: [ny_it2] p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2." (Form IT-2 (2025), Summary of W-2 Statements; final 2025 edition (footer 'IT-2 (2025) (back)'); PDF modified 2025-09-26; 45f6a7b5)
+      note: taken: {"eq":["ny_it201.has_pay_no_w2",{"const":false}],"op":"test"}
   (helper) IRA, pension, unemployment or other income that can carry withholding outside a Form W-2, including a disability pension reported as wages from a Form 1099-R
       = false
       cite: [ny_it201i] p. 21, Lines 72, 73, and 74, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:" (Form IT-201-I (2025), Instructions for Form IT-201 (including instructions for Forms IT-195 and IT-201-ATT), 41 pages; final 2025 edition; PDF modified 2025-11-20; 29489d6e)
@@ -7102,10 +7163,21 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)." (2025; 195cfd5e)
       note: taken: {"eq":["f8863.paid",{"const":false}],"op":"test"}
+  (helper) This person is the only one the education expenses can have been paid for: one person on the return and no dependent listed
+      = true
+      cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; 195cfd5e)
+  (gate) Qualified education expenses paid in 2025 for this person, asked only when someone else on the return (a spouse or a listed dependent) could be the student (false otherwise: the expenses paid for the return settle it)
+      = false
+      cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; 195cfd5e)
+      note: taken: {"eq":["person.edu_only_student",{"const":true}],"op":"test"}
+  (helper) Qualified education expenses paid in 2025 for this person: settled by the expenses paid for the return when this person is its only possible student, asked otherwise
+      = false
+      cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; 195cfd5e)
+      note: taken: {"eq":["person.edu_only_student",{"const":true}],"op":"test"}
   (helper) With education expenses paid: this person was a student with qualified expenses, has a TIN by the due date and a Form 1098-T (or an exception)
       = false
       cite: [i8863] p. 2, Who Can Claim an Education Credit, "You may be able to claim an education credit if you, your spouse, or a dependent you claim on your tax return was a student enrolled at or attending an eligible educational institution." (2025; 195cfd5e)
-      note: taken: {"eq":["person.edu",{"const":false}],"op":"test"}
+      note: taken: {"eq":["person.edu_paid_for",{"const":false}],"op":"test"}
   (helper) A student with qualified expenses: an SSN or ITIN (or an ITIN applied for by the due date), and a Form 1098-T (or an exception)
       = false
       cite: [i8863] p. 3, Who cannot claim a credit, "5. The student has not been issued a TIN by the due date of his or her 2025 return (including extensions)." (2025; 195cfd5e)
@@ -9030,7 +9102,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   (helper) A section 179 deduction of an earlier year is still carried over (an amount on line 13 of the last Form 4562)
       = false
       cite: [i4562] p. 5, Line 10, "The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation" and "If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562" (owner: the printed amount) (2025; 5c1c95b7)
-  (gate) Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a business, a farm, a rental property or a share of a partnership or an S corporation in a year before 2025 (false otherwise)
+  (gate) Whether a section 179 deduction of an earlier year is still carried over, asked only of a filer who owned a business, a farm, a rental property or a share of a partnership or an S corporation, or had a share in a trust or an estate, in a year before 2025 (false otherwise)
       = false
       cite: [i4562] p. 5, Line 10, "The carryover of disallowed deduction from 2024 is the amount of section 179 property, if any, you elected to expense in previous years that was not allowed as a deduction because of the business income limitation" and "If you filed Form 4562 for 2024, enter the amount from line 13 of your 2024 Form 4562" (owner: the printed amount) (2025; 5c1c95b7)
       note: taken: {"eq":["scope.business_before",{"const":false}],"op":"test"}
@@ -10007,7 +10079,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [f1040s2] Schedule 2 (2025), line 17n (2025; created 2025-05-08; 64d867b6)
       note: taken: {"eq":["s2.lookback_ask",{"const":false}],"op":"test"}
-  (gate) The return has a Schedule C, or you (or, on a joint return, your spouse) owned a business, farm, rental or share of a partnership or S corporation before 2025 (a contract of a business closed before 2025 can still be adjusted in 2025), or the return lists a source of royalties (property such as a film or book may be depreciated by the income it is expected to earn)
+  (gate) The return has a Schedule C, or you (or, on a joint return, your spouse) owned a business, farm, rental or share of a partnership or S corporation, or had a share in a trust or estate, before 2025 (a contract of a business closed before 2025 can still be adjusted in 2025), or the return lists a source of royalties (property such as a film or book may be depreciated by the income it is expected to earn)
       = false
       cite: [i6251] p. 7, Line 2p, "you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted"; f1040s2 Schedule 2 (2025), line 17n, "Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866" (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision); b130e873)
   (helper) The return lists a source of royalties (false when no rental or royalty is reported, where the list is not asked)
@@ -11210,7 +11282,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       cite: [i8949] pp. 7–11, columns (e) through (h), codes B and W; p. 2, "your broker may have reported your basis for these securities in box 1e on Form 1099-B or box 1g on Form 1099-DA" (2025; printed date 2026-01-20; f077991c)
   (helper) Correct adjusted basis from records (cost; the donor's basis for a gift; for inherited property, value at death or on an elected alternate valuation date or special-use value, within the Schedule A (Form 8971) final estate tax value where it applies; the basis of property from a trade, from a spouse or incident to divorce, or received for services), with the adjustments to basis
       = $0
-      cite: [i8949] pp. 7–11, columns (e) through (h), codes B and W; p. 2, "The basis of a digital asset is the cost to acquire the digital asset, including transaction fees, commissions, transfer taxes, and other acquisition costs."; p. 6, Schedule A (Form 8971)—Consistent basis reporting, "In this case, first use an amount that is equal to or less than the final estate tax value listed in Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property."; p550 p. 86, "If your loss was disallowed because of the wash sale rules, add the disallowed loss to the cost of the new stock or securities (except in (4) above)." and "Instead, you must increase the basis of the stock used to close the short sale by that amount."; i8949 p. 7, "Increase your basis by any amount you included in income upon grant or exercise of the option."; i8949 p. 5, Nondividend distributions, "Reduce your cost (or other basis) in a share by the distributions allocable to such share."; i8949 p. 6, Column (e)—Cost or Other Basis, "The basis of property you buy is usually its cost, including the purchase price and any costs of purchase, such as commissions.", "The basis of property acquired by gift is generally the basis of the property in the hands of the donor. The basis of inherited property is generally the fair market value at the date of death." and "If you elected to recognize gain on property held on January 1, 2001, your basis in the property is its closing market price or fair market value, whichever applies, on the date of the deemed sale and reacquisition"; p550 p. 60, Fair market value less than donor's adjusted basis, "your basis for gain on its sale or other disposition is the same as the donor's adjusted basis plus or minus any required adjustments to basis during the period you hold the property. Your basis for loss is its fair market value at the time of the gift" and "You have neither gain nor loss."; p550 p. 61, Gift received after 1976, "your basis is the donor's adjusted basis increased by the part of the gift tax paid that was for the net increase in value of the gift" and Part sale, part gift, "your basis is the larger of the amount you paid for the property or the transferor's adjusted basis in the property at the time of the transfer" and "For figuring loss, your basis is limited to the property's fair market value at the time of the transfer."; p550 p. 60, Basis of digital assets received as a gift, "If you do not have any documentation to substantiate the donor's basis, then your basis is zero"; p550 p. 59, Unstated interest, "the basis of your property is your stated purchase price, minus the amount considered to be unstated interest"; i8949 p. 7, Adjustments to basis, "Also, adjust your basis for any stock splits.", "Increase the cost or other basis of a taxable OID debt instrument by the amount of OID that you have included in gross income for that instrument.", "Increase the cost or other basis of a tax-exempt OID debt instrument by the amount of tax-exempt OID that accrued on the debt instrument while held by you.", "If you elect to currently include in income the market discount on a bond, increase the basis of the bond by the market discount that has been included in income for that bond.", "If you elect to amortize bond premium on a taxable bond, reduce the basis of the bond by any bond premium amortization allowed as either an offset to interest income or as a deduction for that bond. Reduce the basis of a tax-exempt bond by any bond premium amortization for that bond.", "you must allocate your basis in the property between the part sold and the part contributed based on the fair market value of each" and Average basis, "You can use the average basis method to determine the basis of shares of stock if the shares are identical to each other"; p550 p. 61, Property Received as Inheritance, "The FMV on the alternate valuation date", "The value under the special-use valuation method for real property used in farming or other closely held business, if elected by the personal representative.", "to the extent of the value excluded from the decedent's taxable estate as a qualified conservation easement", "If no Form 706 was filed, or the executor was not required to provide you Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes." and Appreciated property you gave the decedent, "Your basis in certain appreciated property that you inherited is the decedent's adjusted basis in the property immediately before death rather than its fair market value." and "gave the decedent as a gift during the 1-year period ending on the date of death"; p550 p. 60, Property Received in Taxable Trades, "the basis of the new property is its fair market value at the time of the trade", Property Received in Nontaxable Trades, "is generally the same as the adjusted basis of the property you gave up. Increase this amount by any cash you paid, additional costs you had, and any gain recognized.", Property Received From Your Spouse, "your basis is the same as your spouse's or former spouse's adjusted basis just before the transfer", Restricted property, "your basis in the property is generally its fair market value when it becomes substantially vested" and Bargain purchases, "Your basis in the property is the price you pay plus the amount you include in income."; p550 p. 59, Property Received for Services, "The amount you include in income then becomes your basis in the property."; p550 p. 86, Payments in lieu of dividends, "If your payment is made for a liquidating distribution or nontaxable stock distribution", "(more than 1 year in the case of an extraordinary dividend, as defined later)", "To determine how long a short sale is kept open, do not include any period during which you hold, have an option to buy, or are under a contractual obligation to buy substantially identical stock or securities." and "the deduction for amounts you pay in lieu of dividends will be disallowed only to the extent the payments are more than the amount you receive as ordinary income from the lender of the stock for the use of collateral with the short sale" and "you have a capital expense. You must add the payment to the cost of the stock sold short." (2025; printed date 2026-01-20; f077991c)
+      cite: [i8949] pp. 7–11, columns (e) through (h), codes B and W; p. 2, "The basis of a digital asset is the cost to acquire the digital asset, including transaction fees, commissions, transfer taxes, and other acquisition costs."; p. 6, Schedule A (Form 8971)—Consistent basis reporting, "In this case, first use an amount that is equal to or less than the final estate tax value listed in Part II, column (h), of the Schedule A (Form 8971). This amount is your initial basis in the property."; i8939 p. 1, "the modified carryover basis rules of section 1022", "Generally, the recipient’s basis is the lesser of the decedent’s adjusted basis or the fair market value (FMV) at the date of the decedent’s death"; i8939 p. 2, Statement to Recipients; p550 p. 86, "If your loss was disallowed because of the wash sale rules, add the disallowed loss to the cost of the new stock or securities (except in (4) above)." and "Instead, you must increase the basis of the stock used to close the short sale by that amount."; i8949 p. 7, "Increase your basis by any amount you included in income upon grant or exercise of the option."; i8949 p. 5, Nondividend distributions, "Reduce your cost (or other basis) in a share by the distributions allocable to such share."; i8949 p. 6, Column (e)—Cost or Other Basis, "The basis of property you buy is usually its cost, including the purchase price and any costs of purchase, such as commissions.", "The basis of property acquired by gift is generally the basis of the property in the hands of the donor. The basis of inherited property is generally the fair market value at the date of death." and "If you elected to recognize gain on property held on January 1, 2001, your basis in the property is its closing market price or fair market value, whichever applies, on the date of the deemed sale and reacquisition"; p550 p. 60, Fair market value less than donor's adjusted basis, "your basis for gain on its sale or other disposition is the same as the donor's adjusted basis plus or minus any required adjustments to basis during the period you hold the property. Your basis for loss is its fair market value at the time of the gift" and "You have neither gain nor loss."; p550 p. 61, Gift received after 1976, "your basis is the donor's adjusted basis increased by the part of the gift tax paid that was for the net increase in value of the gift" and Part sale, part gift, "your basis is the larger of the amount you paid for the property or the transferor's adjusted basis in the property at the time of the transfer" and "For figuring loss, your basis is limited to the property's fair market value at the time of the transfer."; p550 p. 60, Basis of digital assets received as a gift, "If you do not have any documentation to substantiate the donor's basis, then your basis is zero"; p550 p. 59, Unstated interest, "the basis of your property is your stated purchase price, minus the amount considered to be unstated interest"; i8949 p. 7, Adjustments to basis, "Also, adjust your basis for any stock splits.", "Increase the cost or other basis of a taxable OID debt instrument by the amount of OID that you have included in gross income for that instrument.", "Increase the cost or other basis of a tax-exempt OID debt instrument by the amount of tax-exempt OID that accrued on the debt instrument while held by you.", "If you elect to currently include in income the market discount on a bond, increase the basis of the bond by the market discount that has been included in income for that bond.", "If you elect to amortize bond premium on a taxable bond, reduce the basis of the bond by any bond premium amortization allowed as either an offset to interest income or as a deduction for that bond. Reduce the basis of a tax-exempt bond by any bond premium amortization for that bond.", "you must allocate your basis in the property between the part sold and the part contributed based on the fair market value of each" and Average basis, "You can use the average basis method to determine the basis of shares of stock if the shares are identical to each other"; p550 p. 61, Property Received as Inheritance, "The FMV on the alternate valuation date", "The value under the special-use valuation method for real property used in farming or other closely held business, if elected by the personal representative.", "to the extent of the value excluded from the decedent's taxable estate as a qualified conservation easement", "If no Form 706 was filed, or the executor was not required to provide you Schedule A (Form 8971), use the appraised value on the date of death for state inheritance or transmission taxes." and Appreciated property you gave the decedent, "Your basis in certain appreciated property that you inherited is the decedent's adjusted basis in the property immediately before death rather than its fair market value." and "gave the decedent as a gift during the 1-year period ending on the date of death"; p550 p. 60, Property Received in Taxable Trades, "the basis of the new property is its fair market value at the time of the trade", Property Received in Nontaxable Trades, "is generally the same as the adjusted basis of the property you gave up. Increase this amount by any cash you paid, additional costs you had, and any gain recognized.", Property Received From Your Spouse, "your basis is the same as your spouse's or former spouse's adjusted basis just before the transfer", Restricted property, "your basis in the property is generally its fair market value when it becomes substantially vested" and Bargain purchases, "Your basis in the property is the price you pay plus the amount you include in income."; p550 p. 59, Property Received for Services, "The amount you include in income then becomes your basis in the property."; p550 p. 86, Payments in lieu of dividends, "If your payment is made for a liquidating distribution or nontaxable stock distribution", "(more than 1 year in the case of an extraordinary dividend, as defined later)", "To determine how long a short sale is kept open, do not include any period during which you hold, have an option to buy, or are under a contractual obligation to buy substantially identical stock or securities." and "the deduction for amounts you pay in lieu of dividends will be disallowed only to the extent the payments are more than the amount you receive as ordinary income from the lender of the stock for the use of collateral with the short sale" and "you have a capital expense. You must add the payment to the cost of the stock sold short." (2025; printed date 2026-01-20; f077991c)
   (helper) Correct nondeductible wash-sale loss (a loss on stock or securities with substantially identical stock or securities bought or otherwise acquired within 30 days before or after the sale, or, for a loss on a short sale, substantially identical stock or securities sold or sold short again within 30 days before or after the short sale is complete, or, for a residual interest in a REMIC, any REMIC residual interest or comparable taxable mortgage pool interest acquired within 6 months before or after the sale); positive cents, including losses not reported by broker; not more than the loss on this sale; for a digital asset, generally only a tokenized security
       = $0
       cite: [i8949] p. 10, code W; a lower corrected loss requires an explanation statement; i1040sd p. 5, Wash Sales, "The wash sale rules generally apply to transactions involving digital assets that are also stock or securities for tax purposes (tokenized securities)."; i1040sd p. 5, Wash Sales, "A wash sale occurs when you sell or otherwise dispose of stock or securities (including a contract or option to acquire or sell stock or securities) at a loss and, within 30 days before or after the sale or disposition, you" and "These wash sale rules don't apply to a redemption of shares in a floating-NAV (net asset value) money market fund."; p550 p. 86, Wash Sales, "unless the loss was incurred in the ordinary course of your business as a dealer in stock or securities", "Acquire substantially identical stock for your individual retirement arrangement (IRA) or Roth IRA." and "If you sell stock and your spouse or a corporation you control buys substantially identical stock, you also have a wash sale."; p550 p. 87, Options and futures contracts, "They do not apply to losses from sales or trades of commodity futures contracts and foreign currencies." and More or less stock bought than sold, "You do this by matching the shares bought with an equal number of the shares sold."; p550 pp. 86–87, Wash Sales, Example 2, "If you receive another bonus award of substantially identical stock within 30 days of the sale, you cannot deduct your loss on the sale."; p550 pp. 87–88, Short sales, "The wash sale rules apply to a loss realized on a short sale if you sell, or enter into another short sale of, substantially identical stock or securities within a period beginning 30 days before the date the short sale is complete and ending 30 days after that date.", "a short sale is considered complete on the date the short sale is entered into if" and "Otherwise, a short sale is not considered complete until the property is delivered to close the sale."; p550 p. 88, Residual interests in a real estate mortgage investment conduit (REMIC), "during the period beginning 6 months before the sale of the interest and ending 6 months after that sale, you acquire any residual interest in any REMIC or any interest in a taxable mortgage pool that is comparable to a residual interest"; i8949 p. 10, "If no part of the loss is a nondeductible loss from a wash sale transaction, enter -0- in column (g)."; p550 p. 87, Loss and gain on same day, "Loss from a wash sale of one block of stock or securities cannot be used to reduce any gains on identical blocks sold the same day" (2025; printed date 2026-01-20; f077991c)
@@ -11335,7 +11407,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       cite: [i1040sb] pp. 1–3, interest, dividends and foreign accounts/trusts (TY2025; printed April 23, 2025; b92f31ec)
   8   During 2025, did you (or, on a joint return, your spouse) receive a distribution from a foreign trust, including money or property that reached you through another person or company (a loan of cash or marketable securities counts, and so does free or below-market use of a home, car or other property the trust owns), or were you (or, on a joint return, your spouse) the grantor of, or a transferor to, a foreign trust that existed at any time during 2025, even one created or funded in an earlier year (a transferor is anyone who gave, sold, lent or otherwise transferred money or property to the trust, directly or through another person, in 2025 or any earlier year)? A trust counts as foreign unless a court in one of the 50 states or the District of Columbia (not one in Puerto Rico, Guam or another US territory) can supervise its administration and US persons (US citizens or residents, or US companies such as a US bank) control all of its substantial decisions, so it is foreign if anyone else can make or veto any of them, even if the trust was set up under US law or has a US address; if you are not sure whether an arrangement is a trust or whether a trust is foreign, answer Yes.
       = false
-      cite: [i1040sb] pp. 1–3, interest, dividends and foreign accounts/trusts; p. 3, Line 8, "a loan of cash or marketable securities is generally considered to be a distribution"; "If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520."; cfr-26-301-7701-7 pp. 1–2, In general, "A trust is a United States person if", "The term foreign trust means any trust other than a domestic trust"; cfr-26-301-7701-7 p. 2, The court test, "a court within a territory or possession of the United States or within a foreign country is not a court within the United States"; cfr-26-301-7701-7 p. 4, Control test, "with no other person having the power to veto any of the substantial decisions"; i3520 p. 1, Who Must File, item 3, "received, directly or indirectly, a distribution from a foreign trust", "(1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property"; i3520 p. 4, Distribution, "A distribution also includes constructive transfers from a foreign trust", "used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution"; i3520 p. 6, Reportable Event, "The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person" (TY2025; printed April 23, 2025; b92f31ec)
+      cite: [i1040sb] pp. 1–3, interest, dividends and foreign accounts/trusts; p. 3, Line 8, "a loan of cash or marketable securities is generally considered to be a distribution"; "If you were the grantor of, or transferor to, a foreign trust that existed during 2025, you may have to file Form 3520."; cfr-26-301-7701-7 pp. 1–2, In general, "A trust is a United States person if", "The term foreign trust means any trust other than a domestic trust"; cfr-26-301-7701-7 p. 2, The court test, "a court within a territory or possession of the United States or within a foreign country is not a court within the United States"; cfr-26-301-7701-7 p. 4, Control test, "with no other person having the power to veto any of the substantial decisions"; i3520 p. 1, Who Must File, item 3, "received, directly or indirectly, a distribution from a foreign trust", "(1) a loan of cash or marketable securities (including an extension of credit) directly or indirectly from such foreign trust, or (2) the uncompensated use of trust property", "you or a U.S. person related to you", "such foreign trust holds an outstanding qualified obligation of yours or a U.S. person related to you"; i3520 p. 4, Distribution, "A distribution also includes constructive transfers from a foreign trust", "used any property owned by a foreign trust without paying FMV within a reasonable amount of time, the amount of such loan or the FMV of the use of trust property will be treated as a distribution"; i3520 p. 6, Reportable Event, "The transfer of any money or property, directly or indirectly, to a foreign trust by a U.S. person" (TY2025; printed April 23, 2025; b92f31ec)
   (helper) During 2025, were you (or, on a joint return, your spouse) treated as the owner of any part of a foreign trust under the grantor trust rules (sections 671 through 679), whether or not the trust had income in 2025 or its income was reported, even if you did not set it up, give anything to it or receive anything from it? If you are not sure, answer Yes.
       = false
       cite: [i3520] p. 1, Who Must File, item 2, "You are a U.S. person who, during the current tax year, is treated as the owner of any part of the assets of a foreign trust under the rules of sections 671 through 679", "Note: You are required to complete Part II even if there have been no transactions involving the trust during the tax year"; p. 5, Grantor Trust, "A grantor trust is any trust to the extent that the assets of the trust are treated as owned by a person other than the trust"; p. 6, Owner, "An owner of a foreign trust is the person that is treated as owning any of the assets of a foreign trust under the rules of sections 671 through 679"; i1040sb p. 3, Line 8, "If you were treated as the owner of a foreign trust under the grantor trust rules, you are also responsible for ensuring that the foreign trust files Form 3520-A" (Rev. December 2025 (continuous-use: "Use these instructions for tax year 2025 and subsequent years until a superseding revision is issued"; used with the December 2023 revision of Form 3520); d3e27f7d)
@@ -11427,7 +11499,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       cite: [i8582] p. 1, Grouping of Activities; p. 6, Limitation on grouping certain activities, "A rental activity with a trade or business activity unless the activities being grouped together make up an appropriate economic unit" (2025; 76787e11)
   (helper) A rental that is a trade or business
       = false
-      cite: [i8995] p. 1, Trade or business, "an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you’re involved in the activity with continuity and regularity"; p. 2, "may still be treated as a trade or business for purposes of the QBI deduction if it’s a section 162 trade or business"; p. 1, "provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction" (2025; printed date 2026-01-26; 875843ba)
+      cite: [i8995] p. 1, Trade or business, "an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you’re involved in the activity with continuity and regularity"; p. 2, "may still be treated as a trade or business for purposes of the QBI deduction if it’s a section 162 trade or business"; p. 1, "provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction"; rp-2019-38 p. 7, "Rental services may be performed by owners, including owners of an RPE, or by employees, agents, and/or independent contractors of the owners" (2025; printed date 2026-01-26; 875843ba)
       note: Interpretation amb.2025.rental_not_qbi: The first. Decided by the coordinator under the owner's delegation of 2026-11-24 (lane rentals, BUG-1148), replacing the reading of 2026-11-15 (a rental is not a trade or business unless the filer says it is). Trade or business status is a fact, not an election, and a rental that is one must be counted in QBI; under the second reading a filer who never claimed it answers No and a rental loss is left out of QBI, overstating the deduction (understating tax). The first refuses more landlords who think of their rental as a business. Rev. Proc. 2019-38 is not archived. To reverse: restore the claim wording of sche.qbi_business's source and bank entry. (i8995, p. 1, Trade or business, "an activity qualifies as a trade or business if your primary purpose for engaging in the activity is for income or profit and you’re involved in the activity with continuity and regularity" and "provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction")
   (helper) Rental books kept on the accrual method
       = false
@@ -11778,7 +11850,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   (helper) In 2025, did you (or, on a joint return, your spouse) pay back supplemental unemployment benefits from an employer's fund in order to qualify for trade readjustment allowances?
       = false
       cite: [i1040gi] p. 99, Line 24e, "Enter repayment of supplemental unemployment benefits under the Trade Act of 1974 (see Pub. 525)"; p525 p. 29, Repayment of benefits, "You may have to repay some of your supplemental unemployment benefits to qualify for trade readjustment allowances under the Trade Act of 1974" (2025; printed date 2026-02-25; 482e9c48)
-  (helper) In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?
+  (helper) In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
       = false
       cite: [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31 (2025; created 2025-09-05; 3d31c226)
   (helper) Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction (a business, farm, rental or disaster loss, not a capital loss from selling investments)?
@@ -11791,9 +11863,9 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i1040gi] i8582 p. 1, Purpose of Form, "Form 8582 is used by noncorporate taxpayers to figure the amount of any passive activity loss (PAL)" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["scope.business_before",{"const":false}],"op":"test"}
-  (helper) Did a partnership that you (or, on a joint return, your spouse) were in send a Form 8986 about changes made by an audit?
+  (helper) Did you (or, on a joint return, your spouse) receive a Form 8986 that a partnership first sent out in 2025, after an audit or an amended partnership return (an administrative adjustment request), either from the partnership or passed on through an S corporation, trust, estate or another partnership?
       = false
-      cite: [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31 (2025; created 2025-09-05; 3d31c226)
+      cite: [i8978] p. 1, Purpose of This Form, "Partners (other than pass-through partners such as partnerships or S corporations) use Form 8978 and Schedule A (Form 8978) to report adjustments shown on Forms 8986 received from partnerships", "originating from a BBA partnership because of a BBA examination or a BBA partnership AAR filing", "An entity such as a trust or an estate can be both a taxable partner and pass-through partner"; p. 2, Who Must File, "Every partner (except pass-through partners) that receives a Form 8986 from a pass-through entity must file Form 8978"; p. 2, Example 1, "The reporting year for all three individuals is the tax year that includes March 1, 2024"; p. 2, Pass-through partner, "Pass-through entities include partnerships required to file a return under section 6031(a), S corporations, trusts" (December 2024 (continuous-use revision, the current one on irs.gov/pub/irs-pdf when fetched, so in force for 2025); bbc268cc)
   (gate) The answer to scope.f8978, asked only when the question scope.business_before is answered Yes (false otherwise)
       = false
       cite: [i1040gi] p. 34, Line 16, "Tax from Form 8978, line 14 (relating to partner’s audit liability under section 6226)" (2025; printed date 2026-02-25; 482e9c48)
@@ -11899,10 +11971,12 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       - an interest in a partnership, S corporation or trust (including S corporation stock) that holds collectibles or section 1250 property directly or through another entity, such as stock of an S corporation that owns art or gold worth more than its cost
       - a loss on stock held 1 year or less on which you received an extraordinary dividend (one that equals or exceeds 10% of your basis in the stock, 5% for preferred stock) reported as a qualified dividend
       - a gain from a constructive ownership transaction on a financial asset (an interest in a partnership, S corporation, trust, mutual fund or REIT), such as a forward contract to acquire it
+      - an applicable partnership interest (an interest in a partnership held in connection with the performance of substantial services in an applicable trade or business, such as a carried interest) held 3 years or less
+      - a position held as part of a conversion transaction (one whose expected return is substantially all due to the time value of your net investment, such as buying property and at the same time agreeing to sell it at a set price)
 
       Or does any of them dispose of an investment in a qualified opportunity fund (QOF), or is any of its gain deferred by an investment in a QOF?
       = false
-      cite: [i1040sd] pp. 11–12, lines 18 and 19; p. 11, Line 19, "section 1250 property (generally, real property that you depreciated)"; p. 12, "Figure the smaller of (a) the depreciation allowed or allowable, or (b) the total gain for the sale."; p. 11, line 18, "Include on the worksheet any gain (but not loss) from the sale or exchange of an interest in a partnership, S corporation, or trust held for more than 1 year and attributable to unrealized appreciation of collectibles."; p. 12, line 19, "You reported a long-term capital gain from the sale or exchange of an interest in a partnership that owned section 1250 property"; p. 10, Disposal of QOF Investment, "If you disposed of any investment in a QOF during the tax year, check the box on page 1 of Schedule D and see the Instructions for Form 8949 for additional reporting requirements."; p. 4, "If qualified dividends that you reported on Form 1040, 1040-SR, or 1040-NR, line 3a, include extraordinary dividends, any loss on the sale or exchange of the stock is a long-term capital loss to the extent of the extraordinary dividends. An extraordinary dividend is a dividend that equals or exceeds 10% (5% in the case of preferred stock) of your basis in the stock."; p550 p. 79, Gains From Certain Constructive Ownership Transactions, "all or part of the gain may be treated instead as ordinary income" and Financial asset, "any equity interest in a pass-through entity"; i1040gi p. 15, Digital Assets, "digital assets include non-fungible tokens (NFTs)" (2025; printed date 2025-12-11; 650643a6)
+      cite: [i1040sd] pp. 11–12, lines 18 and 19; p. 11, Line 19, "section 1250 property (generally, real property that you depreciated)"; p. 12, "Figure the smaller of (a) the depreciation allowed or allowable, or (b) the total gain for the sale."; p. 11, line 18, "Include on the worksheet any gain (but not loss) from the sale or exchange of an interest in a partnership, S corporation, or trust held for more than 1 year and attributable to unrealized appreciation of collectibles."; p. 12, line 19, "You reported a long-term capital gain from the sale or exchange of an interest in a partnership that owned section 1250 property"; p. 10, Disposal of QOF Investment, "If you disposed of any investment in a QOF during the tax year, check the box on page 1 of Schedule D and see the Instructions for Form 8949 for additional reporting requirements."; p. 4, "If qualified dividends that you reported on Form 1040, 1040-SR, or 1040-NR, line 3a, include extraordinary dividends, any loss on the sale or exchange of the stock is a long-term capital loss to the extent of the extraordinary dividends. An extraordinary dividend is a dividend that equals or exceeds 10% (5% in the case of preferred stock) of your basis in the stock."; i8949 p. 3, Section 1061 Reporting, "Section 1061 recharacterizes certain long-term capital gains of a partner that holds one or more applicable partnership interests as short-term capital gains"; p550 p. 78, Conversion Transactions, "Generally, all or part of a gain on a conversion transaction is treated as ordinary income", "Substantially all of your expected return from the transaction is due to the time value of your net investment"; p550 p. 79, Gains From Certain Constructive Ownership Transactions, "all or part of the gain may be treated instead as ordinary income" and Financial asset, "any equity interest in a pass-through entity"; i1040gi p. 15, Digital Assets, "digital assets include non-fungible tokens (NFTs)" (2025; printed date 2025-12-11; 650643a6)
       note: Interpretation amb.2025.nft_collectible: The first (sales.special lists it, and sales.one refuses on sales.special). Computing the sale at the ordinary capital gain rates would understate the tax if such a token is a collectible, and the archive cannot settle it either way. The refusal is narrow (a token whose underlying asset is a collectible) and uses the existing gate. To be revisited once Notice 2023-27 is archived. (i1040sd, p. 11, Line 18, "Collectibles include works of art, rugs, antiques, metals (such as gold, silver, and platinum bullion), gems, stamps, coins, alcoholic beverages, and certain other tangible property."; i1040gi p. 15, Digital Assets, "digital assets include non-fungible tokens (NFTs)")
   (helper) Did line 21 of your 2024 Schedule D show a loss, or would it have, on a correct 2024 return, if you filed none or left a loss off?
       = false
@@ -12782,8 +12856,11 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
   sd.line14: chose $0 (guard 1)
       not taken: guard 0 = false
   household.mfs_community_property: chose false (guard 0)
-  household.cp_not_joint: chose false (guard 1)
+  household.ever_married_if_unmarried_status: chose true (guard 0)
+  household.marriage_possible: chose true (guard 0)
+  household.cp_not_joint_state: chose false (guard 1)
       not taken: guard 0 = false
+  household.cp_not_joint: chose false (guard 0)
   household.cp_marriage_ended: chose false (guard 0)
   scope.household_pay_if_pay: chose false (guard 1)
       not taken: guard 0 = false
@@ -12966,12 +13043,11 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   s1.jury_to_employer_if_pay: chose $0 (guard 1)
       not taken: guard 0 = false
-  household.marriage_possible: chose true (guard 0)
   household.married: chose false (guard 0)
   household.filing_status_conflict: chose false (guard 0)
   household.spouse_died_this_year_if_ever_married: chose false (guard 0)
   household.widowed_this_year: chose false (guard 0)
-  household.hoh_missed_test2: chose false (guard 1)
+  household.hoh_missed_single_tests: chose false (guard 1)
       not taken: guard 0 = false
   household.hoh_missed_mfs: chose false (guard 1)
       not taken: guard 0 = false
@@ -13081,7 +13157,12 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   household.mfs_living_if_mfs: chose together_late (guard 1)
       not taken: guard 0 = false
+  eic.same_home_if_not_mfs: chose false (guard 0)
   eic.same_principal_home: chose false (guard 1)
+      not taken: guard 0 = false
+  eic.step3_q4: chose false (guard 1)
+      not taken: guard 0 = false
+  eic.step3_q5: chose false (guard 1)
       not taken: guard 0 = false
   eic.step3_not_joint: chose true (guard 0)
   eic.step3: chose true (guard 0)
@@ -13671,6 +13752,12 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   household.hoh_missed_cost: chose false (guard 1)
       not taken: guard 0 = false
+  household.hoh_missed_test2: chose false (guard 1)
+      not taken: guard 0 = false
+  household.hoh_missed_either: chose false (guard 1)
+      not taken: guard 0 = false
+  household.hoh_missed_test1_or_2: chose false (guard 1)
+      not taken: guard 0 = false
   household.hoh_missed_mfs_listed: chose false (guard 1)
       not taken: guard 0 = false
   household.hoh_missed_mfs_apart: chose false (guard 1)
@@ -13710,9 +13797,13 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   ira.line7b: chose $0 (guard 1)
       not taken: guard 0 = false
+  ira.se_capital_gate: chose false (guard 1)
+      not taken: guard 0 = false
   person[taxpayer].ira_se: chose $0 (guard 1)
       not taken: guard 0 = false
   ira.kbh_amount: chose $14,000 (guard 0)
+  ira.se_capital_if_sc: chose false (guard 1)
+      not taken: guard 0 = false
   ira.combat_gate: chose false (guard 1)
       not taken: guard 0 = false
   person[taxpayer].ira_nondeductible: chose $0 (guard 1)
@@ -13832,6 +13923,8 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   ny_it201.line69: chose UNKNOWN (no input supplied for ny_it201.ask.item_c)
   ny_it201.stc_rr: chose UNKNOWN (no input supplied for ny_it201.ask.city_resident)
+  ny_it201.gate.foreign_no_w2: chose false (guard 1)
+      not taken: guard 0 = false
   ny_it201.gate.other_withholding: chose false (guard 1)
       not taken: guard 0 = false
   ny_it201.line75: chose UNKNOWN (no input supplied for ny_it201.ask.est_any)
@@ -14096,6 +14189,9 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   person[taxpayer].ira_dist_if_files: chose false (guard 1)
       not taken: guard 0 = false
+  person[taxpayer].edu_if_shared: chose false (guard 1)
+      not taken: guard 0 = false
+  person[taxpayer].edu_paid_for: chose false (guard 0)
   person[taxpayer].edu_student_edu: chose false (guard 1)
       not taken: guard 0 = false
   person[taxpayer].edu_student_tin: chose false (guard 0)
@@ -14246,7 +14342,10 @@ Derivations:
   household.spouses: sum_over(person[taxpayer].role = taxpayer; "spouse" = spouse)
   household.roster_ok: test(household.birth_year_bad = false; household.filer_under16 = false; f1040.status = single; "mfj" = mfj; f1040.status = single; "mfj" = mfj; household.taxpayers = 1; 1 = 1; household.spouses = 0; 0 = 0)
   household.roster_bad: test(household.roster_ok = true; false = false)
-  household.cp_not_joint: choose(household.community_property = false; true = true; household.community_property = false; false = false; household.no = false)
+  household.ever_married_if_unmarried_status: choose(f1040.status = single; "single" = single; household.ever_married = true)
+  household.marriage_possible: choose(f1040.status = single; "single" = single; household.ever_married_if_unmarried_status = true)
+  household.cp_not_joint_state: choose(household.community_property = false; true = true; household.community_property = false; false = false; household.no = false)
+  household.cp_not_joint: choose(household.marriage_possible = true; true = true; household.cp_not_joint_state = false)
   household.cp_marriage_ended: choose(f1040.status = single; "single" = single; household.cp_not_joint = false)
   household.rdp_community_property: test(f1040.status = single; "mfj" = mfj; household.rdp = false; true = true)
   person[taxpayer].box1: sum_over(person[taxpayer].w2[emp_a].box1 = $90,000)
@@ -14466,7 +14565,6 @@ Derivations:
   f1040.line10: copy(scope.schedule1 = false; s1.line26 = $0)
   f1040.line11a: subtract(f1040.line9 = $102,500; f1040.line10 = $0)
   f1040.line11b: copy(f1040.line11a = $102,500)
-  household.marriage_possible: choose(f1040.status = single; "single" = single; household.ever_married = true)
   household.married: choose(household.marriage_possible = true; true = true; household.married_dec31 = false)
   household.filing_status_conflict: choose(f1040.status = single; "single" = single; household.married = false)
   household.spouse_died_this_year_if_ever_married: choose(household.marriage_possible = true; true = true; household.spouse_died_this_year = false)
@@ -14474,8 +14572,8 @@ Derivations:
   household.not_married: test(household.married = false; false = false)
   household.unmarried: test(household.not_married = true; true = true)
   household.dependents_any: test(household.dependents_listed = 0; 0 = 0)
-  household.hoh_missed_test2: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
-  household.hoh_missed: test(f1040.status = single; "single" = single; household.unmarried = true; true = true; household.hoh_missed_test2 = false; true = true)
+  household.hoh_missed_single_tests: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
+  household.hoh_missed: test(f1040.status = single; "single" = single; household.unmarried = true; true = true; household.hoh_missed_single_tests = false; true = true)
   household.hoh_missed_mfs: choose(household.mfs = false; true = true; household.mfs = false; false = false; household.no = false)
   household.hoh_fails: test(household.hoh_missed = false; household.hoh_missed_mfs = false; f1040.status = single; "hoh" = hoh)
   household.qss_child_not_all_year: test(household.qss_children_listed = 0; 0 = 0)
@@ -14733,8 +14831,12 @@ Derivations:
   household.mfs_living_if_mfs: choose(household.mfs = false; true = true; household.mfs = false; false = false; household.mfs_living_else = together_late)
   household.mfs_apart_last6: test(household.mfs_living_if_mfs = together_late; "apart_last6" = apart_last6; household.mfs_living_if_mfs = together_late; "apart_all_year" = apart_all_year)
   eic.mfs_same_home: test(household.mfs_apart_last6 = false; false = false)
-  eic.same_principal_home: choose(household.mfs = false; true = true; household.mfs = false; false = false; eic.same_home = false)
+  eic.same_home_if_not_mfs: choose(household.mfs = false; false = false; eic.same_home = false)
+  eic.same_principal_home: choose(household.mfs = false; true = true; household.mfs = false; false = false; eic.same_home_if_not_mfs = false)
   eic.step3_married: test(eic.married_rules = false; false = false)
+  eic.step3_q4: choose(eic.married_rules = false; true = true; eic.married_rules = false; false = false; eic.no = false)
+  eic.step3_from_q4: test(eic.same_principal_home = false; false = false)
+  eic.step3_q5: choose(eic.same_principal_home = false; true = true; eic.same_principal_home = false; false = false; eic.no = false)
   eic.status_mfj: test(f1040.status = single; "mfj" = mfj)
   eic.not_qc_of_another: test(eic.qc_of_another_if_lived = false; false = false)
   eic.step3_not_joint: choose(eic.step3_married = true; true = true; eic.not_qc_of_another = true)
@@ -16027,6 +16129,10 @@ Derivations:
   household.hoh_eligible: test(household.hoh_absence = false; household.hoh_community_property = false; household.unmarried = true; true = true; household.test1_met = false; true = true; household.test2_met = false; true = true)
   household.hoh_missed_cost: choose(household.home_cost = false; true = true; household.home_cost = false; false = false; household.no = false)
   household.hoh_missed_person: test(household.test2_lived_persons = 0; household.test2_absence_persons = 0)
+  household.hoh_missed_test2: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
+  household.parent_home_paid_any: test(household.parent_home_paid_persons = 0; 0 = 0)
+  household.hoh_missed_either: choose(household.parent_home_paid_any = false; true = true; household.parent_home_paid_any = false; false = false; household.hoh_missed_cost = false)
+  household.hoh_missed_test1_or_2: choose(household.test1_met = false; true = true; household.test1_met = false; false = false; household.hoh_missed_cost = false)
   household.hoh_missed_mfs_listed: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
   household.hoh_missed_mfs_apart: choose(household.mfs_apart_last6 = false; true = true; household.mfs_apart_last6 = false; false = false; household.no = false)
   household.hoh_missed_mfs_test2: choose(household.hoh_missed_test2 = false; true = true; household.hoh_missed_test2 = false; false = false; household.no = false)
@@ -16085,7 +16191,7 @@ Derivations:
   ira.line7b: choose(ira.any_trad = false; true = true; ira.any_trad = false; false = false; ira.zero = $0)
   ira.wages: sum_over(person[taxpayer].box1 = $90,000)
   ira.line8: sum(ira.wages = $90,000; f1040.line1b = $0; f1040.line1c = $0; f1040.line1g = $0; s1.line2a = $0)
-  ira.se_capital_gate: test(ira.any_trad = false; true = true)
+  ira.se_capital_gate: choose(ira.any_trad = false; true = true; ira.any_trad = false; false = false; ira.no = false)
   person[taxpayer].ira_se: choose(person[taxpayer].has_sc = false; true = true; person[taxpayer].has_sc = false; false = false; person[taxpayer].zero = $0)
   ira.line9: sum_over(ira.se_capital_gate = false; person[taxpayer].ira_se = $0)
   ira.line10: sum(ira.line8 = $90,000; ira.line9 = $0)
@@ -16105,6 +16211,7 @@ Derivations:
   ira.roth_reduced: test(f1040.status = single; "mfj" = mfj; f1040.status = single; "qss" = qss; f1040.status = single; "single" = single; ira.roth_magi = $102,500; ira.roth_start_other = $150,000; f1040.status = single; "mfs" = mfs)
   ira.reservist_repaid: test(scope.reservist_repaid_if_armed_forces = false; true = true)
   ira.special: test(ira.deferred_comp = false; true = true; ira.fellowship = false; true = true; ira.reservist_repaid = false; true = true; ira.care_payments = false; true = true)
+  ira.se_capital_if_sc: choose(s1.has_sc = false; true = true; s1.has_sc = false; false = false; ira.no = false)
   ira.special_gate: test(ira.any_trad = false; true = true)
   ira.combat_gate: choose(ira.any_trad = false; true = true; ira.any_trad = false; false = false; ira.no = false)
   ira.excl_gate: test(ira.any_trad = false; true = true)
@@ -16606,10 +16713,12 @@ Derivations:
   ny_it201.gate.it270: test(ny_it201.item_h_count = 0; 0 = 0)
   ny_it201.line70a: param(ny_it201.gate.it270 = false; #ny.zero = $0)
   ny_it201.line71: gate(ny_it201.gate.other_credits = UNKNOWN (no input supplied for ny_it201.ask.other_credits))
+  ny_it201.has_pay_no_w2: test(f1040.line1b = $0; 0 = $0; s1.line3 = $0; 0 = $0)
+  ny_it201.gate.foreign_no_w2: choose(ny_it201.has_pay_no_w2 = false; true = true; ny_it201.has_pay_no_w2 = false; false = false; ny_it201.no = false)
   ny_it201.has_other_payments: test(f1040.line4a = $0; 0 = $0; f1040.line5a = $0; 0 = $0; ny_it201.dis_pension_wages = $0; 0 = $0; s1.line7 = $0; 0 = $0; s1.line9 = $0; 0 = $0)
   ny_it201.gate.other_withholding: choose(ny_it201.has_other_payments = false; true = true; ny_it201.has_other_payments = false; false = false; ny_it201.no = false)
-  ny_it201.line72: sum_over(ny_it201.gate.other_withholding = false)
-  ny_it201.line73: sum_over(ny_it201.gate.other_withholding = false)
+  ny_it201.line72: sum_over(ny_it201.gate.other_withholding = false; ny_it201.gate.foreign_no_w2 = false)
+  ny_it201.line73: sum_over(ny_it201.gate.other_withholding = false; ny_it201.gate.foreign_no_w2 = false)
   ny_it201.line74: param(#ny.zero = $0)
   ny_it201.line75: choose(ny_it201.ask.est_any = UNKNOWN (no input supplied for ny_it201.ask.est_any); true = true; ny_it201.line75_amount = UNKNOWN (no input supplied for ny_it201.line75_amount); ny_it201.ask.est_any = UNKNOWN (no input supplied for ny_it201.ask.est_any); false = false; ny_it201.zero = $0)
   ny_it201.line76: sum(ny_it201.line63 = $0; ny_it201.line64 = $0; ny_it201.line65 = $0; ny_it201.line66 = UNKNOWN (no input supplied for ny_it201.ask.noncustodial); ny_it201.line67 = $0; ny_it201.line68 = $0; ny_it201.line69 = UNKNOWN (no input supplied for ny_it201.ask.item_c); ny_it201.line69a = UNKNOWN (no input supplied for ny_it201.ask.item_c); ny_it201.line70 = $0; ny_it201.line70a = $0; ny_it201.line71 = UNKNOWN (no input supplied for ny_it201.ask.other_credits); ny_it201.line72 = UNKNOWN (collection roster not confirmed); ny_it201.line73 = UNKNOWN (collection roster not confirmed); ny_it201.line74 = $0; ny_it201.line75 = UNKNOWN (no input supplied for ny_it201.ask.est_any))
@@ -17346,7 +17455,10 @@ Derivations:
   person[taxpayer].ira_ssb_figured: smaller_of(ira.cov_gate = false; person[taxpayer].ira_ssb_lim = $7,000; person[taxpayer].ira_line11 = $0)
   person[taxpayer].ira_se_take: sum(person[taxpayer].se_line13 = $0; person[taxpayer].s16 = $0)
   person[taxpayer].ira_se_figured: subtract_floor0(person[taxpayer].sc_total = $0; person[taxpayer].ira_se_take = $0)
-  person[taxpayer].edu_student_edu: choose(person[taxpayer].edu = false; true = true; person[taxpayer].edu = false; false = false; person[taxpayer].edu_no = false)
+  person[taxpayer].edu_only_student: test(household.persons = 1; 1 = 1; household.dependents_listed = 0; 0 = 0)
+  person[taxpayer].edu_if_shared: choose(person[taxpayer].edu_only_student = true; false = false; person[taxpayer].edu_only_student = true; true = true; person[taxpayer].edu_no = false)
+  person[taxpayer].edu_paid_for: choose(person[taxpayer].edu_only_student = true; true = true; f8863.paid = false)
+  person[taxpayer].edu_student_edu: choose(person[taxpayer].edu_paid_for = false; true = true; person[taxpayer].edu_paid_for = false; false = false; person[taxpayer].edu_no = false)
   person[taxpayer].edu_student_tin: choose(person[taxpayer].tin = true; true = true; person[taxpayer].edu_1098t = false)
   person[taxpayer].edu_student_itin: choose(person[taxpayer].itin_applied = false; true = true; person[taxpayer].itin_applied = false; false = false; person[taxpayer].edu_no = false)
   person[taxpayer].edu_adj_sum: sum(person[taxpayer].edu_a_this_year = $0; person[taxpayer].edu_a_next_year = $0; person[taxpayer].edu_refunds = $0)
@@ -17507,6 +17619,8 @@ Interpretation amb.ny.2025.recapture_selection: Taxable income selects the Recap
  (ny_tax_law_601, § 601(d-4)(3)(A), "(i) the recapture base and incremental benefit shall be determined by New York taxable income as follows:", "(ii) the applicable amount shall be determined by New York taxable income as follows:")
 Interpretation amb.ny.2025.eic_could_claim: Refuse when the federal earned income credit is more than zero, or federal AGI is less than the federal credit's income limit for the filing status and number of qualifying children. Owner decision B9 (docs/ny/DECISIONS.md); the federal limit is the encoded federal one (eic.limit_*). (ny_it201i, p. 19, Line 65, "Did you claim the federal earned income credit for 2025 on your federal income tax return, or could you have claimed it based on your federal adjusted gross income?")
 Interpretation amb.ny.2025.school_credit_income: Refuse line 69a when either amount is more than $500,000; below that both readings agree. Owner decision B7 (docs/ny/DECISIONS.md); the verification of the premise map notes that the stated scope of the definition favours the first reading. (ny_it201i, p. 20, Line 69a, "or your income (see below) is more than $500,000, you do not qualify to claim this credit")
+Interpretation amb.ny.2025.foreign_no_w2: The first. The list names professional fees, which an employer does not pay on a Form W-2, so the literal reading takes in a self-employed person's fees. Neither reading changes an amount (the W-2 record of such income carries no New York withholding the tool would total); the first asks more filers and refuses more returns, so it omits no required record. Employer wages without a Form W-2 are refused federally (scope.wages_no_form), and so is a partner's net earnings from self-employment (person.se_screen). To reverse it, drop the Schedule 1 line 3 test from ny_it201.has_pay_no_w2 and the business fees from the question. Work in Puerto Rico or another U.S. territory is counted as outside the United States (the question's help): federally such work is not in a foreign country, but the form does not define the term, and counting it refuses rather than omits a record.
+ (ny_it2, p. 2, General instructions, "If you received foreign earned income but did not receive a federal Form W-2 you must also complete Form IT-2.")
 Interpretation amb.ny.2025.withholding_forms: The first. The instructions give a closed list ("any of the following") of the forms whose withholding the lines total, and no other form of withholding is described anywhere in IT-201-I. Where the text is read as silent, the first reading does not understate tax: it credits no withholding the instructions do not name. Decided by the coordinator under the owner's delegation of 2026-11-24 (BUG-1153). To reverse it, add the federal lines of the other forms (Schedule 1 line 3, Form 1040 lines 2b and 3b) to ny_it201.has_other_payments and name those forms in ny_it201.ask.other_withholding; the question's Yes refuses lines 72 and 73 either way.
  (ny_it201i, p. 21, Lines 72, 73, and 74, "Enter on the appropriate line your total New York State, New York City, and Yonkers tax withheld from any of the following:")
 Interpretation amb.2025.rec_mortgage_cap: The first (rec.mortgage). Mortgage interest is deducted in full unless the 2024 home mortgage limit applied; a separate question would be asked of every filer with a mortgage refund to serve that rare case. Medical expenses, deducted only above the 7.5% floor, take the second form (rec.medical_deducted), as in Example 34. (p525, p. 27, Worksheet 2, footnote 2, "Don’t enter more than the amount deducted for the prior year"; p. 26, Example 34, "the amount actually deducted")

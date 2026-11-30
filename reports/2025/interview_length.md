@@ -22,149 +22,149 @@ questions in the group that the order does not ask.
 | Returns | Complete | Refused | Not walkable | Static asked (mean) | Static max | Closed answers (mean, share) | Floor (mean) | Expected order (mean) | Saved at floor | Saved by expected |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Stage 5 whole returns | 9 | 3 | 0 | 147.0 | 176 | 127.7 (87%) | 147.0 | 147.0 | 0% | 0% |
-| generated returns | 4 | 8 | 0 | 208.3 | 254 | 168.8 (81%) | 208.3 | 208.3 | 0% | 0% |
-| minimal returns | 121 | 0 | 0 | 125.0 | 141 | 121.7 (97%) | 125.0 | 125.0 | 0% | 0% |
-| **full profile, Stage 5 and generated** | 13 | 11 | 0 | 165.8 | 254 | 140.3 (85%) | 165.8 | 165.8 | 0% | 0% |
-| **all** | 134 | 11 | 0 | 129.0 | 254 | 123.5 (96%) | 129.0 | 129.0 | 0% | 0% |
+| generated returns | 3 | 8 | 1 | 211.3 | 235 | 168.7 (80%) | 211.3 | 211.3 | 0% | 0% |
+| minimal returns | 118 | 0 | 0 | 124.1 | 140 | 120.7 (97%) | 124.1 | 124.1 | 0% | 0% |
+| **full profile, Stage 5 and generated** | 12 | 11 | 1 | 163.1 | 235 | 137.9 (85%) | 163.1 | 163.1 | 0% | 0% |
+| **all** | 130 | 11 | 1 | 127.7 | 235 | 122.3 (96%) | 127.7 | 127.7 | 0% | 0% |
 
 ## Closed answers no order avoids (missing-gate candidates)
 
-Templates asked, read by the complete return and answered closed, on the full profile, listed when at least half of the 13 complete
-Stage 5 and generated returns ask them closed (count of 121 complete minimal returns beside). *Kind*: `gate guard` is read by a gate's guard
+Templates asked, read by the complete return and answered closed, on the full profile, listed when at least half of the 12 complete
+Stage 5 and generated returns ask them closed (count of 118 complete minimal returns beside). *Kind*: `gate guard` is read by a gate's guard
 (asking it is the gate working); `behind a gate` is already gated and its gate was open; `ungated` has no gate line above it, so only a
 new gate in the formal model (one question whose no makes it unreachable) could hide it. *Share yes* is the situation's share of all
 returns in `gate_frequencies.yaml` where the file names the template (- where it does not).
 
-109 templates are asked and answered closed on every one of the 13 returns; 29 of them have a recorded share
+110 templates are asked and answered closed on every one of the 12 returns; 29 of them have a recorded share
 yes below the rare-situation cut (0.05).
 
 | Template | Kind | Share yes | Stage 5 and generated | Minimal |
 |---|---|---|---|---|
-| `$oi8z` | ungated | 0.0485 | 13 | 121 |
-| `$retirement` | ungated | 0.2357 | 13 | 121 |
-| `$sc` | ungated | 0.1898 | 13 | 121 |
-| `f2441.care` | ungated | 0.045 | 13 | 121 |
-| `f8959.territory_w2` | ungated | 0.006 | 13 | 121 |
-| `household.community_property` | ungated | 0.2335 | 13 | 121 |
-| `household.rdp` | ungated | - | 13 | 121 |
-| `person.blind` | ungated | 0.004 | 13 | 121 |
-| `person.inherited_account` | ungated | - | 13 | 121 |
-| `person.rrta` | ungated | 0.0015 | 13 | 121 |
-| `person.x_archer_excess` | ungated | - | 13 | 121 |
-| `refund.any` | ungated | - | 13 | 121 |
-| `s1.cod_any` | ungated | 0.006 | 13 | 121 |
-| `s1.inmate_wages` | ungated | - | 13 | 121 |
-| `s1.ltc_payout` | ungated | - | 13 | 121 |
-| `s1.state_disability` | ungated | - | 13 | 121 |
-| `s1a.carloan` | ungated | 0.03 | 13 | 121 |
-| `s1a.overtime` | ungated | 0.1471 | 13 | 121 |
-| `s1a.tips` | ungated | 0.0195 | 13 | 121 |
-| `s2.credit_recapture` | ungated | - | 13 | 121 |
-| `s2.hsa_testing` | ungated | - | 13 | 121 |
-| `s2.iso_vested` | ungated | - | 13 | 121 |
-| `s2.other_tax` | ungated | - | 13 | 121 |
-| `s3.credit_bond` | ungated | 0.012 | 13 | 121 |
-| `s3.disability_retired` | ungated | - | 13 | 121 |
-| `s3.line10` | ungated | 0.0153 | 13 | 121 |
-| `s3.repaid_income` | ungated | 0.002 | 13 | 121 |
-| `sa.bond_premium` | ungated | - | 13 | 121 |
-| `sa.debt_instrument_loss` | ungated | - | 13 | 121 |
-| `sa.dependent` | ungated | 0.0469 | 13 | 121 |
-| `sa.elect_itemize` | ungated | - | 13 | 121 |
-| `sa.estate_tax_income` | ungated | - | 13 | 121 |
-| `sa.excluded_income` | ungated | 0.004 | 13 | 121 |
-| `sa.foreign_tax_noncreditable` | ungated | - | 13 | 121 |
-| `sa.gift_carryover` | ungated | - | 13 | 121 |
-| `sa.gst_paid` | ungated | - | 13 | 121 |
-| `sa.impairment_work` | ungated | - | 13 | 121 |
-| `sa.pension_unrecovered` | ungated | - | 13 | 121 |
-| `sa.sales_tax_wish` | ungated | - | 13 | 121 |
-| `sb.account_any` | ungated | - | 13 | 121 |
-| `sb.asset_any` | ungated | - | 13 | 121 |
-| `sb.company_any` | ungated | - | 13 | 121 |
-| `sb.territory_any` | ungated | - | 13 | 121 |
-| `sb.trust_any` | ungated | - | 13 | 121 |
-| `scope.archer_msa` | ungated | - | 13 | 121 |
-| `scope.attorney_fees` | ungated | - | 13 | 121 |
-| `scope.chapter11` | ungated | - | 13 | 121 |
-| `scope.disaster_distribution` | ungated | - | 13 | 121 |
-| `scope.education_recapture` | ungated | - | 13 | 121 |
-| `scope.f8814` | ungated | - | 13 | 121 |
-| `scope.farm` | ungated | - | 13 | 121 |
-| `scope.fiscal_year` | ungated | - | 13 | 121 |
-| `scope.k1` | ungated | - | 13 | 121 |
-| `scope.reforestation` | ungated | - | 13 | 121 |
-| `scope.remic` | ungated | - | 13 | 121 |
-| `scope.trade_act_repaid` | ungated | - | 13 | 121 |
-| `scope.treaty` | ungated | - | 13 | 121 |
-| `sd.carryover` | ungated | 0.045 | 13 | 121 |
-| `sd.casualty` | ungated | 0.025 | 13 | 121 |
-| `sd.condemned` | ungated | 0.025 | 13 | 121 |
-| `sd.qof` | ungated | - | 13 | 121 |
-| `sd.sec1256` | ungated | 0.025 | 13 | 121 |
-| `sd.small_business_stock` | ungated | 0.025 | 13 | 121 |
-| `sd.trader_election` | ungated | 0.025 | 13 | 121 |
-| `f1040.digital_assets` | gate guard | - | 13 | 120 |
-| `f1040.tax_exempt_any` | gate guard | - | 13 | 120 |
-| `f1040.withheld_other_any` | gate guard | - | 13 | 120 |
-| `f2441.benefits` | gate guard | 0.012 | 13 | 120 |
-| `f5695.any` | gate guard | 0.0252 | 13 | 120 |
-| `person.eligible_educator` | gate guard | - | 13 | 120 |
-| `person.ira_owner` | gate guard | - | 13 | 120 |
-| `person.x_edu_account` | gate guard | - | 13 | 120 |
-| `qbi.prior_form` | gate guard | - | 13 | 120 |
-| `s1.alaska_any` | gate guard | - | 13 | 120 |
-| `s1.alimony_any` | gate guard | - | 13 | 120 |
-| `s1.hobby_any` | gate guard | - | 13 | 120 |
-| `s1.jury_any` | gate guard | - | 13 | 120 |
-| `s1.scholarship_any` | gate guard | - | 13 | 120 |
-| `s1.uc_any` | gate guard | - | 13 | 120 |
-| `s1.winnings_any` | gate guard | - | 13 | 120 |
-| `s2.household_help` | gate guard | - | 13 | 120 |
-| `s2.options_any` | gate guard | - | 13 | 120 |
-| `s3.adoption_any` | gate guard | 0.012 | 13 | 120 |
-| `s3.ev` | gate guard | 0.012 | 13 | 120 |
-| `s3.farmland` | gate guard | 0.002 | 13 | 120 |
-| `s3.foreign_any` | gate guard | 0.002 | 13 | 120 |
-| `s3.kerosene` | gate guard | 0.0019 | 13 | 120 |
-| `s3.prior_other_forms` | gate guard | 0.012 | 13 | 120 |
-| `sa.personal_property_tax_any` | gate guard | - | 13 | 120 |
-| `sa.state_tax_other_any` | gate guard | - | 13 | 120 |
-| `scope.armed_forces` | gate guard | - | 13 | 120 |
-| `scope.business_before` | gate guard | - | 13 | 120 |
-| `scope.foreign_shares` | gate guard | - | 13 | 120 |
-| `scope.medicaid_waiver` | gate guard | - | 13 | 120 |
-| `scope.nol` | gate guard | - | 13 | 120 |
-| `scope.noncitizen` | gate guard | - | 13 | 120 |
-| `scope.pay_no_w2` | gate guard | - | 13 | 120 |
-| `scope.recovery` | gate guard | - | 13 | 120 |
-| `scope.religious_work` | gate guard | - | 13 | 120 |
-| `scope.rental` | gate guard | - | 13 | 120 |
-| `sd.sold_other` | gate guard | 0.025 | 13 | 120 |
-| `ssb.any` | gate guard | - | 13 | 120 |
-| `household.married_dec31` | behind a gate | 0.3656 | 13 | 0 |
-| `household.spouse_died_this_year` | behind a gate | 0.006 | 13 | 0 |
-| `s1.nqdc_pension` | behind a gate | - | 13 | 0 |
-| `s2.w2_marks` | behind a gate | - | 13 | 0 |
-| `scope.artist_official` | behind a gate | - | 13 | 0 |
-| `scope.excess_deferral` | behind a gate | - | 13 | 0 |
-| `scope.w2_marks` | behind a gate | - | 13 | 0 |
-| `$dependent` | ungated | 0.2937 | 12 | 121 |
-| `$f1095a` | ungated | 0.085 | 12 | 121 |
-| `f8863.paid` | ungated | 0.09 | 12 | 121 |
-| `sli.any` | ungated | - | 12 | 121 |
-| `$f8889` | ungated | 0.11 | 9 | 121 |
-| `$sales` | ungated | 0.13 | 9 | 121 |
-| `f4952.has_interest` | gate guard | 0.01 | 9 | 120 |
-| `sa.medical_any` | ungated | - | 8 | 121 |
-| `sa.medical_premiums` | ungated | - | 8 | 121 |
-| `div.any` | gate guard | - | 8 | 120 |
-| `sa.gifts` | gate guard | 0.4 | 8 | 120 |
-| `$interest` | ungated | 0.3441 | 7 | 121 |
-| `sa.home_other` | ungated | - | 7 | 121 |
-| `sa.home_owner` | ungated | - | 7 | 121 |
-| `f1040.estimated_any` | gate guard | - | 7 | 120 |
-| `sa.state_tax_any` | gate guard | - | 7 | 120 |
+| `$oi8z` | ungated | 0.0485 | 12 | 118 |
+| `$retirement` | ungated | 0.2357 | 12 | 118 |
+| `$sc` | ungated | 0.1898 | 12 | 118 |
+| `f2441.care` | ungated | 0.045 | 12 | 118 |
+| `f8959.territory_w2` | ungated | 0.006 | 12 | 118 |
+| `household.rdp` | ungated | - | 12 | 118 |
+| `person.blind` | ungated | 0.004 | 12 | 118 |
+| `person.inherited_account` | behind a gate | - | 12 | 118 |
+| `person.rrta` | ungated | 0.0015 | 12 | 118 |
+| `person.x_archer_excess` | ungated | - | 12 | 118 |
+| `refund.any` | ungated | - | 12 | 118 |
+| `s1.cod_any` | ungated | 0.006 | 12 | 118 |
+| `s1.inmate_wages` | ungated | - | 12 | 118 |
+| `s1.ltc_payout` | ungated | - | 12 | 118 |
+| `s1.state_disability` | ungated | - | 12 | 118 |
+| `s1a.carloan` | ungated | 0.03 | 12 | 118 |
+| `s1a.overtime` | ungated | 0.1471 | 12 | 118 |
+| `s1a.tips` | ungated | 0.0195 | 12 | 118 |
+| `s2.credit_recapture` | ungated | - | 12 | 118 |
+| `s2.hsa_testing` | ungated | - | 12 | 118 |
+| `s2.iso_vested` | ungated | - | 12 | 118 |
+| `s2.other_tax` | ungated | - | 12 | 118 |
+| `s3.credit_bond` | ungated | 0.012 | 12 | 118 |
+| `s3.disability_retired` | behind a gate | - | 12 | 118 |
+| `s3.line10` | ungated | 0.0153 | 12 | 118 |
+| `s3.repaid_income` | ungated | 0.002 | 12 | 118 |
+| `sa.bond_premium` | ungated | - | 12 | 118 |
+| `sa.debt_instrument_loss` | ungated | - | 12 | 118 |
+| `sa.elect_itemize` | ungated | - | 12 | 118 |
+| `sa.estate_tax_income` | ungated | - | 12 | 118 |
+| `sa.excluded_income` | ungated | 0.004 | 12 | 118 |
+| `sa.foreign_tax_noncreditable` | ungated | - | 12 | 118 |
+| `sa.gift_carryover` | ungated | - | 12 | 118 |
+| `sa.gst_paid` | ungated | - | 12 | 118 |
+| `sa.impairment_work` | ungated | - | 12 | 118 |
+| `sa.pension_unrecovered` | ungated | - | 12 | 118 |
+| `sa.sales_tax_wish` | ungated | - | 12 | 118 |
+| `sb.account_any` | ungated | - | 12 | 118 |
+| `sb.asset_any` | ungated | - | 12 | 118 |
+| `sb.company_any` | ungated | - | 12 | 118 |
+| `sb.territory_any` | ungated | - | 12 | 118 |
+| `sb.trust_any` | ungated | - | 12 | 118 |
+| `scope.archer_msa` | ungated | - | 12 | 118 |
+| `scope.attorney_fees` | ungated | - | 12 | 118 |
+| `scope.chapter11` | ungated | - | 12 | 118 |
+| `scope.disaster_distribution` | ungated | - | 12 | 118 |
+| `scope.education_recapture` | ungated | - | 12 | 118 |
+| `scope.f8814` | ungated | - | 12 | 118 |
+| `scope.farm` | ungated | - | 12 | 118 |
+| `scope.fiscal_year` | ungated | - | 12 | 118 |
+| `scope.k1` | ungated | - | 12 | 118 |
+| `scope.reforestation` | ungated | - | 12 | 118 |
+| `scope.remic` | ungated | - | 12 | 118 |
+| `scope.trade_act_repaid` | ungated | - | 12 | 118 |
+| `scope.treaty` | ungated | - | 12 | 118 |
+| `sd.carryover` | ungated | 0.045 | 12 | 118 |
+| `sd.casualty` | ungated | 0.025 | 12 | 118 |
+| `sd.condemned` | ungated | 0.025 | 12 | 118 |
+| `sd.qof` | ungated | - | 12 | 118 |
+| `sd.sec1256` | ungated | 0.025 | 12 | 118 |
+| `sd.small_business_stock` | ungated | 0.025 | 12 | 118 |
+| `sd.trader_election` | ungated | 0.025 | 12 | 118 |
+| `sli.any` | behind a gate | - | 12 | 118 |
+| `f1040.digital_assets` | gate guard | - | 12 | 117 |
+| `f1040.tax_exempt_any` | gate guard | - | 12 | 117 |
+| `f1040.withheld_other_any` | gate guard | - | 12 | 117 |
+| `f2441.benefits` | gate guard | 0.012 | 12 | 117 |
+| `f5695.any` | gate guard | 0.0252 | 12 | 117 |
+| `person.eligible_educator` | gate guard | - | 12 | 117 |
+| `person.ira_owner` | gate guard | - | 12 | 117 |
+| `person.x_edu_account` | gate guard | - | 12 | 117 |
+| `qbi.prior_form` | gate guard | - | 12 | 117 |
+| `s1.alaska_any` | gate guard | - | 12 | 117 |
+| `s1.alimony_any` | gate guard | - | 12 | 117 |
+| `s1.hobby_any` | gate guard | - | 12 | 117 |
+| `s1.jury_any` | gate guard | - | 12 | 117 |
+| `s1.scholarship_any` | gate guard | - | 12 | 117 |
+| `s1.uc_any` | gate guard | - | 12 | 117 |
+| `s1.winnings_any` | gate guard | - | 12 | 117 |
+| `s2.household_help` | gate guard | - | 12 | 117 |
+| `s2.options_any` | gate guard | - | 12 | 117 |
+| `s3.adoption_any` | gate guard | 0.012 | 12 | 117 |
+| `s3.ev` | gate guard | 0.012 | 12 | 117 |
+| `s3.farmland` | gate guard | 0.002 | 12 | 117 |
+| `s3.foreign_any` | gate guard | 0.002 | 12 | 117 |
+| `s3.kerosene` | gate guard | 0.0019 | 12 | 117 |
+| `s3.prior_other_forms` | gate guard | 0.012 | 12 | 117 |
+| `sa.dependent` | gate guard | 0.0469 | 12 | 117 |
+| `sa.personal_property_tax_any` | gate guard | - | 12 | 117 |
+| `sa.state_tax_other_any` | gate guard | - | 12 | 117 |
+| `scope.armed_forces` | gate guard | - | 12 | 117 |
+| `scope.business_before` | gate guard | - | 12 | 117 |
+| `scope.foreign_shares` | gate guard | - | 12 | 117 |
+| `scope.medicaid_waiver` | gate guard | - | 12 | 117 |
+| `scope.nol` | gate guard | - | 12 | 117 |
+| `scope.noncitizen` | gate guard | - | 12 | 117 |
+| `scope.pay_no_w2` | gate guard | - | 12 | 117 |
+| `scope.recovery` | gate guard | - | 12 | 117 |
+| `scope.religious_work` | gate guard | - | 12 | 117 |
+| `scope.rental` | gate guard | - | 12 | 117 |
+| `sd.sold_other` | gate guard | 0.025 | 12 | 117 |
+| `ssb.any` | gate guard | - | 12 | 117 |
+| `household.community_property` | ungated | 0.2335 | 12 | 0 |
+| `household.married_dec31` | behind a gate | 0.3656 | 12 | 0 |
+| `household.spouse_died_this_year` | behind a gate | 0.006 | 12 | 0 |
+| `s1.nqdc_pension` | behind a gate | - | 12 | 0 |
+| `s2.w2_marks` | behind a gate | - | 12 | 0 |
+| `scope.artist_official` | behind a gate | - | 12 | 0 |
+| `scope.excess_deferral` | behind a gate | - | 12 | 0 |
+| `scope.w2_marks` | behind a gate | - | 12 | 0 |
+| `$dependent` | ungated | 0.2937 | 11 | 118 |
+| `$f1095a` | ungated | 0.085 | 11 | 118 |
+| `f8863.paid` | gate guard | 0.09 | 11 | 117 |
+| `$f8889` | ungated | 0.11 | 9 | 118 |
+| `$sales` | ungated | 0.13 | 9 | 118 |
+| `div.any` | gate guard | - | 8 | 117 |
+| `f4952.has_interest` | gate guard | 0.01 | 8 | 117 |
+| `sa.gifts` | gate guard | 0.4 | 8 | 117 |
+| `sa.medical_any` | gate guard | - | 8 | 117 |
+| `sa.medical_premiums` | behind a gate | - | 8 | 117 |
+| `$interest` | ungated | 0.3441 | 7 | 118 |
+| `sa.home_other` | behind a gate | - | 7 | 117 |
+| `sa.home_owner` | gate guard | - | 7 | 117 |
+| `sa.state_tax_any` | gate guard | - | 7 | 117 |
+| `f1040.estimated_any` | gate guard | - | 6 | 117 |
 
 ## Questions order could avoid
 
@@ -198,144 +198,140 @@ better order (or a nested `choose`) would not ask. On the full profile these are
 
 | Return | Status | Static | Closed | Floor | Expected |
 |---|---|---|---|---|---|
-| generated.0 | complete | 178 | 157 | 178 | 178 |
+| generated.0 | complete | 233 | 173 | 233 | 233 |
 | generated.1 | refused | 204 | 157 | - | - |
-| generated.2 | refused | 173 | 131 | - | - |
+| generated.2 | refused | 169 | 133 | - | - |
 | generated.3 | refused | 199 | 160 | - | - |
-| generated.4 | complete | 254 | 185 | 254 | 254 |
-| generated.5 | refused | 205 | 149 | - | - |
-| generated.6 | complete | 181 | 157 | 181 | 181 |
-| generated.7 | refused | 225 | 162 | - | - |
+| generated.5 | refused | 160 | 113 | - | - |
+| generated.6 | complete | 166 | 149 | 166 | 166 |
+| generated.7 | refused | 186 | 147 | - | - |
 | generated.8 | refused | 212 | 164 | - | - |
-| generated.9 | refused | 194 | 155 | - | - |
-| generated.10 | complete | 220 | 176 | 220 | 220 |
+| generated.9 | refused | 154 | 115 | - | - |
+| generated.10 | complete | 235 | 184 | 235 | 235 |
 | generated.11 | refused | 205 | 156 | - | - |
 
 ### minimal returns
 
 | Return | Status | Static | Closed | Floor | Expected |
 |---|---|---|---|---|---|
-| every gate closed | complete | 124 | 121 | 124 | 124 |
-| asset.listed = true alone | complete | 124 | 121 | 124 | 124 |
-| asset.software = true alone | complete | 124 | 121 | 124 | 124 |
-| dependent.ever_married = true alone | complete | 124 | 121 | 124 | 124 |
-| dependent.lived_all_year = true alone | complete | 124 | 121 | 124 | 124 |
-| dependent.own_money = true alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "sibling" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "sibling_descendant" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "parent" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "parent_relative" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "in_law" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "household_member" alone | complete | 124 | 121 | 124 | 124 |
-| dependent.relationship = "other" alone | complete | 124 | 121 | 124 | 124 |
-| div.any = true alone | complete | 129 | 125 | 129 | 129 |
-| eic.lived_with_relative = true alone | complete | 124 | 121 | 124 | 124 |
-| f1040.digital_assets = true alone | complete | 125 | 121 | 125 | 125 |
-| f1040.estimated_any = true alone | complete | 125 | 121 | 125 | 125 |
-| f1040.tax_exempt_any = true alone | complete | 125 | 121 | 125 | 125 |
-| f1040.withheld_other_any = true alone | complete | 126 | 122 | 126 | 126 |
-| f2441.benefits = true alone | complete | 135 | 131 | 135 | 135 |
-| f4952.has_interest = true alone | complete | 127 | 123 | 127 | 127 |
-| f5695.any = true alone | complete | 141 | 137 | 141 | 141 |
-| f5695.line17b = true alone | complete | 124 | 121 | 124 | 124 |
-| f5695.line21a = true alone | complete | 124 | 121 | 124 | 124 |
-| f8853c.periodic = true alone | complete | 124 | 121 | 124 | 124 |
-| f8889.coverage_year = "family" alone | complete | 124 | 121 | 124 | 124 |
-| f8889.coverage_year = "changed" alone | complete | 124 | 121 | 124 | 124 |
-| f8889.inherited_any = true alone | complete | 124 | 121 | 124 | 124 |
-| f8962.other_coverage = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.general = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b1 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b14a = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b15o = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b18a = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b19 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b2 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b20z = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b3 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b4a = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b5 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b6a = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b8 = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.has_b9a = true alone | complete | 124 | 121 | 124 | 124 |
-| k1p.prior_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box13o_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box16_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box17_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box1_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box2_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box3_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box4_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box5_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box7_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.box8_any = true alone | complete | 124 | 121 | 124 | 124 |
-| k1s.prior_any = true alone | complete | 124 | 121 | 124 | 124 |
-| ny_it201.ask.bought_untaxed = true alone | complete | 124 | 121 | 124 | 124 |
-| ny_it201.ask.city_resident = true alone | complete | 124 | 121 | 124 | 124 |
-| ny_it201.ask.est_any = true alone | complete | 124 | 121 | 124 | 124 |
-| ny_it201.ask.spouse_resident = true alone | complete | 124 | 121 | 124 | 124 |
-| person.eligible_educator = true alone | complete | 125 | 121 | 125 | 125 |
-| person.ira_owner = true alone | complete | 127 | 123 | 127 | 127 |
-| person.x_edu_account = true alone | complete | 126 | 122 | 126 | 126 |
-| qbi.prior_form = true alone | complete | 126 | 122 | 126 | 126 |
-| rental.has_advertising = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_cleaning = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_commissions = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_insurance = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_legal = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_management = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_mortgage = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_other = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_other_interest = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_repairs = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_supplies = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_taxes = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.has_utilities = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.prior_any = true alone | complete | 124 | 121 | 124 | 124 |
-| rental.short_stays = true alone | complete | 124 | 121 | 124 | 124 |
-| retirement.rollover_any = true alone | complete | 124 | 121 | 124 | 124 |
-| royalty.expenses_any = true alone | complete | 124 | 121 | 124 | 124 |
-| rprop.kind = "nonresidential" alone | complete | 124 | 121 | 124 | 124 |
-| rprop.kind = "personal" alone | complete | 124 | 121 | 124 | 124 |
-| s1.alaska_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.alimony_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.hobby_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.jury_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.scholarship_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.uc_any = true alone | complete | 125 | 121 | 125 | 125 |
-| s1.winnings_any = true alone | complete | 127 | 123 | 127 | 127 |
-| s2.household_help = true alone | complete | 125 | 121 | 125 | 125 |
-| s2.options_any = true alone | complete | 126 | 122 | 126 | 126 |
-| s3.adoption_any = true alone | complete | 127 | 123 | 127 | 127 |
-| s3.ev = true alone | complete | 127 | 123 | 127 | 127 |
-| s3.farmland = true alone | complete | 125 | 121 | 125 | 125 |
-| s3.foreign_any = true alone | complete | 129 | 125 | 129 | 129 |
-| s3.kerosene = true alone | complete | 125 | 121 | 125 | 125 |
-| s3.prior_other_forms = true alone | complete | 128 | 124 | 128 | 128 |
-| sa.gifts = true alone | complete | 127 | 123 | 127 | 127 |
-| sa.personal_property_tax_any = true alone | complete | 125 | 121 | 125 | 125 |
-| sa.state_tax_any = true alone | complete | 125 | 121 | 125 | 125 |
-| sa.state_tax_other_any = true alone | complete | 125 | 121 | 125 | 125 |
-| sc.employees = true alone | complete | 124 | 121 | 124 | 124 |
-| sc.goods = true alone | complete | 124 | 121 | 124 | 124 |
-| sc.travel_meals = true alone | complete | 124 | 121 | 124 | 124 |
-| scope.armed_forces = true alone | complete | 127 | 123 | 127 | 127 |
-| scope.business_before = true alone | complete | 128 | 124 | 128 | 128 |
-| scope.foreign_shares = true alone | complete | 126 | 122 | 126 | 126 |
-| scope.medicaid_waiver = true alone | complete | 126 | 122 | 126 | 126 |
-| scope.nol = true alone | complete | 128 | 124 | 128 | 128 |
-| scope.noncitizen = true alone | complete | 125 | 121 | 125 | 125 |
-| scope.pay_no_w2 = true alone | complete | 129 | 125 | 129 | 129 |
-| scope.recovery = true alone | complete | 128 | 124 | 128 | 128 |
-| scope.religious_work = true alone | complete | 126 | 122 | 126 | 126 |
-| scope.rental = true alone | complete | 131 | 127 | 131 | 131 |
-| scveh.others_use = true alone | complete | 124 | 121 | 124 | 124 |
-| scveh.smr_always = true alone | complete | 124 | 121 | 124 | 124 |
-| sd.route_each = true alone | complete | 124 | 121 | 124 | 124 |
-| sd.sold_other = true alone | complete | 128 | 124 | 128 | 128 |
-| ssb.any = true alone | complete | 127 | 123 | 127 | 127 |
-| ssb.prior_year_pay = true alone | complete | 124 | 121 | 124 | 124 |
-| tipjob.listed = true alone | complete | 124 | 121 | 124 | 124 |
+| every gate closed | complete | 123 | 120 | 123 | 123 |
+| asset.listed = true alone | complete | 123 | 120 | 123 | 123 |
+| asset.software = true alone | complete | 123 | 120 | 123 | 123 |
+| dependent.born_died = true alone | complete | 123 | 120 | 123 | 123 |
+| dependent.citizen_ssn = true alone | complete | 123 | 120 | 123 | 123 |
+| dependent.ever_married = true alone | complete | 123 | 120 | 123 | 123 |
+| dependent.lived_all_year = true alone | complete | 123 | 120 | 123 | 123 |
+| dependent.own_money = true alone | complete | 123 | 120 | 123 | 123 |
+| div.any = true alone | complete | 128 | 124 | 128 | 128 |
+| eic.lived_with_relative = true alone | complete | 123 | 120 | 123 | 123 |
+| f1040.digital_assets = true alone | complete | 124 | 120 | 124 | 124 |
+| f1040.estimated_any = true alone | complete | 124 | 120 | 124 | 124 |
+| f1040.tax_exempt_any = true alone | complete | 124 | 120 | 124 | 124 |
+| f1040.withheld_other_any = true alone | complete | 125 | 121 | 125 | 125 |
+| f2441.benefits = true alone | complete | 134 | 130 | 134 | 134 |
+| f4952.has_interest = true alone | complete | 126 | 122 | 126 | 126 |
+| f5695.any = true alone | complete | 140 | 136 | 140 | 140 |
+| f5695.line17b = true alone | complete | 123 | 120 | 123 | 123 |
+| f5695.line21a = true alone | complete | 123 | 120 | 123 | 123 |
+| f8853c.periodic = true alone | complete | 123 | 120 | 123 | 123 |
+| f8863.paid = true alone | complete | 126 | 122 | 126 | 126 |
+| f8889.inherited_any = true alone | complete | 123 | 120 | 123 | 123 |
+| f8962.other_coverage = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.general = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b1 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b14a = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b15o = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b18a = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b19 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b2 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b20z = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b3 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b4a = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b5 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b6a = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b8 = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.has_b9a = true alone | complete | 123 | 120 | 123 | 123 |
+| k1p.prior_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box13o_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box16_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box17_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box1_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box2_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box3_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box4_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box5_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box7_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.box8_any = true alone | complete | 123 | 120 | 123 | 123 |
+| k1s.prior_any = true alone | complete | 123 | 120 | 123 | 123 |
+| ny_it201.ask.bought_untaxed = true alone | complete | 123 | 120 | 123 | 123 |
+| ny_it201.ask.city_resident = true alone | complete | 123 | 120 | 123 | 123 |
+| ny_it201.ask.est_any = true alone | complete | 123 | 120 | 123 | 123 |
+| ny_it201.ask.spouse_resident = true alone | complete | 123 | 120 | 123 | 123 |
+| ny_it201.ask.use_tax_st141 = true alone | complete | 123 | 120 | 123 | 123 |
+| person.eligible_educator = true alone | complete | 124 | 120 | 124 | 124 |
+| person.ira_owner = true alone | complete | 126 | 122 | 126 | 126 |
+| person.x_edu_account = true alone | complete | 125 | 121 | 125 | 125 |
+| qbi.prior_form = true alone | complete | 125 | 121 | 125 | 125 |
+| rental.has_advertising = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_cleaning = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_commissions = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_insurance = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_legal = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_management = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_mortgage = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_other = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_other_interest = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_repairs = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_supplies = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_taxes = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.has_utilities = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.prior_any = true alone | complete | 123 | 120 | 123 | 123 |
+| rental.short_stays = true alone | complete | 123 | 120 | 123 | 123 |
+| retirement.rollover_any = true alone | complete | 123 | 120 | 123 | 123 |
+| retirement.used_last_year = true alone | complete | 123 | 120 | 123 | 123 |
+| royalty.expenses_any = true alone | complete | 123 | 120 | 123 | 123 |
+| s1.alaska_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.alimony_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.hobby_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.jury_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.scholarship_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.uc_any = true alone | complete | 124 | 120 | 124 | 124 |
+| s1.winnings_any = true alone | complete | 126 | 122 | 126 | 126 |
+| s2.household_help = true alone | complete | 124 | 120 | 124 | 124 |
+| s2.options_any = true alone | complete | 125 | 121 | 125 | 125 |
+| s3.adoption_any = true alone | complete | 126 | 122 | 126 | 126 |
+| s3.ev = true alone | complete | 126 | 122 | 126 | 126 |
+| s3.farmland = true alone | complete | 124 | 120 | 124 | 124 |
+| s3.foreign_any = true alone | complete | 128 | 124 | 128 | 128 |
+| s3.kerosene = true alone | complete | 124 | 120 | 124 | 124 |
+| s3.prior_other_forms = true alone | complete | 127 | 123 | 127 | 127 |
+| sa.dependent = true alone | complete | 123 | 119 | 123 | 123 |
+| sa.gifts = true alone | complete | 126 | 122 | 126 | 126 |
+| sa.home_owner = true alone | complete | 127 | 123 | 127 | 127 |
+| sa.medical_any = true alone | complete | 123 | 119 | 123 | 123 |
+| sa.personal_property_tax_any = true alone | complete | 124 | 120 | 124 | 124 |
+| sa.state_tax_any = true alone | complete | 124 | 120 | 124 | 124 |
+| sa.state_tax_other_any = true alone | complete | 124 | 120 | 124 | 124 |
+| sc.employees = true alone | complete | 123 | 120 | 123 | 123 |
+| sc.goods = true alone | complete | 123 | 120 | 123 | 123 |
+| sc.travel_meals = true alone | complete | 123 | 120 | 123 | 123 |
+| scope.armed_forces = true alone | complete | 126 | 122 | 126 | 126 |
+| scope.business_before = true alone | complete | 127 | 123 | 127 | 127 |
+| scope.foreign_shares = true alone | complete | 125 | 121 | 125 | 125 |
+| scope.medicaid_waiver = true alone | complete | 125 | 121 | 125 | 125 |
+| scope.nol = true alone | complete | 127 | 123 | 127 | 127 |
+| scope.noncitizen = true alone | complete | 124 | 120 | 124 | 124 |
+| scope.pay_no_w2 = true alone | complete | 128 | 124 | 128 | 128 |
+| scope.recovery = true alone | complete | 127 | 123 | 127 | 127 |
+| scope.religious_work = true alone | complete | 125 | 121 | 125 | 125 |
+| scope.rental = true alone | complete | 130 | 126 | 130 | 130 |
+| scveh.others_use = true alone | complete | 123 | 120 | 123 | 123 |
+| scveh.smr_always = true alone | complete | 123 | 120 | 123 | 123 |
+| sd.route_each = true alone | complete | 123 | 120 | 123 | 123 |
+| sd.sold_other = true alone | complete | 127 | 123 | 127 | 127 |
+| ssb.any = true alone | complete | 126 | 122 | 126 | 126 |
+| ssb.prior_year_pay = true alone | complete | 123 | 120 | 123 | 123 |
+| tipjob.listed = true alone | complete | 123 | 120 | 123 | 123 |
 
 <!-- Hand-written findings below this line are kept when the tool rewrites the report. -->
 

@@ -288,7 +288,7 @@ from a step budget, so it always returns, and an exhausted budget comes back as 
 number. Both evaluators run over every test case and over <!-- figures:readme-agreement-corpus -->400<!-- /figures:readme-agreement-corpus --> generated whole returns, drawn by
 the generator the property tests use.
 
-**What it earns.** The current report <!-- figures:readme-agreement -->compares 13,724,592 line values across 3,224 cases and finds no difference<!-- /figures:readme-agreement -->. Note the shape of the claim: the atoms are proved, and two separate implementations agree.
+**What it earns.** The current report <!-- figures:readme-agreement -->compares 13,863,697 line values across 3,238 cases and finds no difference<!-- /figures:readme-agreement -->. Note the shape of the claim: the atoms are proved, and two separate implementations agree.
 The TypeScript evaluator itself is not formally verified.
 
 **Where it stops.** Both evaluators read the same data, so their agreement shows that the evaluators
@@ -365,7 +365,7 @@ the logs are written from are tracked under `reviews/raw/`, and a check fails wh
 it. It opens with the **scoreboard**: the share of computed lines with at least one assertion from
 outside the Claude model family. Claude wrote most of the encoding, so a Claude reviewer is the reader
 most likely to share its misreadings; the scoreboard counts only evidence from somewhere else.
-<!-- figures:readme-scoreboard -->In the report committed with this page it reads **693 of 4,114 (16.8%)**: 584 lines backed by second-family hand-work (counting lines credited through exact copies of a worked line) and 223 by an outside engine, with overlap.<!-- /figures:readme-scoreboard -->
+<!-- figures:readme-scoreboard -->In the report committed with this page it reads **693 of 4,153 (16.7%)**: 584 lines backed by second-family hand-work (counting lines credited through exact copies of a worked line) and 223 by an outside engine, with overlap.<!-- /figures:readme-scoreboard -->
 
 **Where it stops.** Two models reading the same English can share a misreading. The second family
 reviewed every form, but only <!-- figures:readme-second-family -->16 of 133 paired reviews qualified when the families were last compared (2026-11-17)<!-- /figures:readme-second-family -->; the rest

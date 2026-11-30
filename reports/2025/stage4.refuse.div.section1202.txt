@@ -387,6 +387,10 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = true
       cite: [i1040gi] p. 13, Filing Status, Single, "You were never married" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["f1040.status",{"const":"single"}],"op":"test"}
+  (gate) Married at some time (asked only when the filing status is single or head of household; otherwise no)
+      = true
+      cite: [i1040gi] p. 13, Filing Status, Single, "You were never married" (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["f1040.status",{"const":"single"}],"op":"test"}
   (helper) Were you married at the end of 2025?
       = false
       cite: [i1040gi] p. 41, Step 3, question 3, and Step 4, question 1, "Are you a married taxpayer whose filing status is married filing separately or head of household?"; i8889 p. 4, Line 3, rule 6, "If, at the end of 2025, you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year"; p501 p. 6, Marital Status, "State law governs whether you are married or legally separated under a divorce or separate maintenance decree."; p501 p. 6, Definition of marriage, "Individuals who have entered into a registered domestic partnership, civil union, or other similar relationship"; p501 p. 6, Considered married, "You are living together in a common law marriage recognized in the state where you now live or in the state where the common law marriage began."; p501 p. 6, Divorce and remarriage, "you and your spouse must file as married individuals in both years."; p501 p. 6, Annulled marriages, "you are considered unmarried even if you filed joint returns for earlier years." (2025; printed date 2026-02-25; 482e9c48)
@@ -410,11 +414,11 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   (helper) At least one person is listed as a dependent
       = false
       cite: [i1040gi] p. 14, Head of Household, Test 2 (2025; printed date 2026-02-25; 482e9c48)
-  (helper) Test 2 met on a single or married filing separately return: asked only when a dependent is listed (false with none)
+  (helper) Test 1 or Test 2 met on a single return: asked only when a dependent is listed (false with none); a parent whose separate home you paid for is read first, then your own home
       = false
-      cite: [i1040gi] p. 14, Head of Household, Test 2, "You paid over half the cost of keeping up a home in which you lived and in which one of the following also lived for more than half of the year" (2025; printed date 2026-02-25; 482e9c48)
+      cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.dependents_any",{"const":false}],"op":"test"}
-  (gate) Single checked, though you were unmarried and Test 2 of head of household is met (Test 1, a parent's separate home, is not checked)
+  (gate) Single checked, though you were unmarried and Test 1 (a parent's separate home) or Test 2 of head of household is met
       = false
       cite: [i1040gi] p. 14, Head of Household, "Check the 'Head of household' box only if you are unmarried (or considered unmarried) and either Test 1 or Test 2 applies" (2025; printed date 2026-02-25; 482e9c48)
   (gate) Married filing separately checked, though a dependent is listed, you lived apart from your spouse for the last 6 months of 2025, Test 2 of head of household is met, and you are considered unmarried (each asked only after the one before it holds)
@@ -445,7 +449,11 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [i1040gi] p. 13, Single, "You were widowed before January 1, 2025, and didn’t remarry before the end of 2025"; p. 13, Married Filing Jointly, "Your spouse died in 2025 and you didn’t remarry in 2025."; p501 p. 6, Spouse died during the year, "If your spouse died during the year, you are considered married for the whole year for filing status purposes." (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["f1040.status",{"const":"single"}],"op":"test"}
-  (helper) Not filing jointly: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
+  (helper) Not filing jointly: a marriage is possible, you lived in a community property state, were not married at the end of 2025, and were married for part of 2025 while living there (the state asked only of a person who is or has been married)
+      = false
+      cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; 482e9c48)
+      note: taken: {"eq":["household.marriage_possible",{"const":true}],"op":"test"}
+  (helper) Not filing jointly, a marriage possible: lived in a community property state, not married at the end of 2025, and married for part of 2025 while living there
       = false
       cite: [i1040gi] p. 23, Community Property States, "If you and your spouse lived in a community property state, you must usually follow state law to determine what is community income and what is separate income. For details, see Form 8958 and Pub. 555." (2025; printed date 2026-02-25; 482e9c48)
       note: taken: {"eq":["household.community_property",{"const":false}],"op":"test"}
@@ -1098,7 +1106,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
       = false
       cite: [f1040s2] Schedule 2 (2025), line 17n (2025; created 2025-05-08; 64d867b6)
       note: taken: {"eq":["s2.lookback_ask",{"const":false}],"op":"test"}
-  (gate) The return has a Schedule C, or you (or, on a joint return, your spouse) owned a business, farm, rental or share of a partnership or S corporation before 2025 (a contract of a business closed before 2025 can still be adjusted in 2025), or the return lists a source of royalties (property such as a film or book may be depreciated by the income it is expected to earn)
+  (gate) The return has a Schedule C, or you (or, on a joint return, your spouse) owned a business, farm, rental or share of a partnership or S corporation, or had a share in a trust or estate, before 2025 (a contract of a business closed before 2025 can still be adjusted in 2025), or the return lists a source of royalties (property such as a film or book may be depreciated by the income it is expected to earn)
       = false
       cite: [i6251] p. 7, Line 2p, "you may owe or be entitled to a refund of interest for the tax year the contract is completed or adjusted"; f1040s2 Schedule 2 (2025), line 17n, "Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866" (2025 (the revision for tax year 2025, archived from irs-prior after irs.gov posted a later revision); b130e873)
   (helper) The return lists a source of royalties (false when no rental or royalty is reported, where the list is not asked)
@@ -1739,7 +1747,7 @@ Values sheet — tax year 2025 (not a complete return for all filers)
   (helper) In 2025, did you (or, on a joint return, your spouse) pay back supplemental unemployment benefits from an employer's fund in order to qualify for trade readjustment allowances?
       = false
       cite: [i1040gi] p. 99, Line 24e, "Enter repayment of supplemental unemployment benefits under the Trade Act of 1974 (see Pub. 525)"; p525 p. 29, Repayment of benefits, "You may have to repay some of your supplemental unemployment benefits to qualify for trade readjustment allowances under the Trade Act of 1974" (2025; printed date 2026-02-25; 482e9c48)
-  (helper) In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation?
+  (helper) In any year before 2025, did you (or, on a joint return, your spouse) own a business, a farm, a rental property, or a share of a partnership or an S corporation, or have a share in a trust or an estate?
       = false
       cite: [f1040] Form 1040 (2025), lines 8, 10, 13b, 16, 19–20 and 27–31 (2025; created 2025-09-05; 3d31c226)
   (helper) Are you (or, on a joint return, your spouse) carrying a loss from an earlier year into 2025 as a 'net operating loss' deduction (a business, farm, rental or disaster loss, not a capital loss from selling investments)?
@@ -2091,8 +2099,11 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
   s1.nol_limit: chose false (guard 1)
       not taken: guard 0 = false
   household.mfs_community_property: chose false (guard 0)
-  household.cp_not_joint: chose false (guard 1)
+  household.ever_married_if_unmarried_status: chose true (guard 0)
+  household.marriage_possible: chose true (guard 0)
+  household.cp_not_joint_state: chose false (guard 1)
       not taken: guard 0 = false
+  household.cp_not_joint: chose false (guard 0)
   household.cp_marriage_ended: chose false (guard 0)
   scope.household_pay_if_pay: chose false (guard 1)
       not taken: guard 0 = false
@@ -2186,12 +2197,11 @@ Path choices (guard wording per the rendered worksheets in rendered/2025/):
       not taken: guard 0 = false
   s1.jury_to_employer_if_pay: chose $0 (guard 1)
       not taken: guard 0 = false
-  household.marriage_possible: chose true (guard 0)
   household.married: chose false (guard 0)
   household.filing_status_conflict: chose false (guard 0)
   household.spouse_died_this_year_if_ever_married: chose false (guard 0)
   household.widowed_this_year: chose false (guard 0)
-  household.hoh_missed_test2: chose false (guard 1)
+  household.hoh_missed_single_tests: chose false (guard 1)
       not taken: guard 0 = false
   household.hoh_missed_mfs: chose false (guard 1)
       not taken: guard 0 = false
@@ -2406,7 +2416,10 @@ Derivations:
   household.spouses: sum_over(person[taxpayer].role = taxpayer; "spouse" = spouse)
   household.roster_ok: test(household.birth_year_bad = false; household.filer_under16 = false; f1040.status = single; "mfj" = mfj; f1040.status = single; "mfj" = mfj; household.taxpayers = 1; 1 = 1; household.spouses = 0; 0 = 0)
   household.roster_bad: test(household.roster_ok = true; false = false)
-  household.cp_not_joint: choose(household.community_property = false; true = true; household.community_property = false; false = false; household.no = false)
+  household.ever_married_if_unmarried_status: choose(f1040.status = single; "single" = single; household.ever_married = true)
+  household.marriage_possible: choose(f1040.status = single; "single" = single; household.ever_married_if_unmarried_status = true)
+  household.cp_not_joint_state: choose(household.community_property = false; true = true; household.community_property = false; false = false; household.no = false)
+  household.cp_not_joint: choose(household.marriage_possible = true; true = true; household.cp_not_joint_state = false)
   household.cp_marriage_ended: choose(f1040.status = single; "single" = single; household.cp_not_joint = false)
   household.rdp_community_property: test(f1040.status = single; "mfj" = mfj; household.rdp = false; true = true)
   person[taxpayer].box1: sum_over(person[taxpayer].w2[a].box1 = $0)
@@ -2534,7 +2547,6 @@ Derivations:
   f1040.line10: copy(scope.schedule1 = false; s1.line26 = $0)
   f1040.line11a: subtract(f1040.line9 = REFUSED: Form 8949 code Q / Form 6251. Section 1202 distributions require exclusion analysis and may require AMT. Code Q and Form 6251 remain outside scope. (trigger: div.section1202; i1040sd, p. 8, Gain from Form 1099-DIV and Alternative Minimum Tax); f1040.line10 = $0)
   f1040.line11b: copy(f1040.line11a = REFUSED: Form 8949 code Q / Form 6251. Section 1202 distributions require exclusion analysis and may require AMT. Code Q and Form 6251 remain outside scope. (trigger: div.section1202; i1040sd, p. 8, Gain from Form 1099-DIV and Alternative Minimum Tax))
-  household.marriage_possible: choose(f1040.status = single; "single" = single; household.ever_married = true)
   household.married: choose(household.marriage_possible = true; true = true; household.married_dec31 = false)
   household.filing_status_conflict: choose(f1040.status = single; "single" = single; household.married = false)
   household.spouse_died_this_year_if_ever_married: choose(household.marriage_possible = true; true = true; household.spouse_died_this_year = false)
@@ -2542,8 +2554,8 @@ Derivations:
   household.not_married: test(household.married = false; false = false)
   household.unmarried: test(household.not_married = true; true = true)
   household.dependents_any: test(household.dependents_listed = 0; 0 = 0)
-  household.hoh_missed_test2: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
-  household.hoh_missed: test(f1040.status = single; "single" = single; household.unmarried = true; true = true; household.hoh_missed_test2 = false; true = true)
+  household.hoh_missed_single_tests: choose(household.dependents_any = false; true = true; household.dependents_any = false; false = false; household.no = false)
+  household.hoh_missed: test(f1040.status = single; "single" = single; household.unmarried = true; true = true; household.hoh_missed_single_tests = false; true = true)
   household.hoh_missed_mfs: choose(household.mfs = false; true = true; household.mfs = false; false = false; household.no = false)
   household.hoh_fails: test(household.hoh_missed = false; household.hoh_missed_mfs = false; f1040.status = single; "hoh" = hoh)
   household.qss_child_not_all_year: test(household.qss_children_listed = 0; 0 = 0)
