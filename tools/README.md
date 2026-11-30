@@ -110,7 +110,9 @@ tested (`check_all_bg.sh` before it takes its snapshot, so what it writes is in 
 (`CHECK_ALL_PREFLIGHT=done` skips it). It rebuilds when the build is stale (`tools/build_fresh.py`), regenerates the
 derived files the steps compare with what they would write (`reports/bug_status.md`, `docs/COVERAGE.md` and the
 README's coverage table, `reports/<year>/gate_frequencies.md`, `reports/<year>/person_wording.md`, the interview
-coverage report when the run will compare it, and last the figure blocks of `tools/doc_figures.py`), then runs the
+coverage report when the run will compare it, the filer coverage estimate when `estimate.py --check` fails (outside
+the docs tier; under the engines interpreter where one exists), and last the figure blocks of `tools/doc_figures.py`),
+then runs the
 bookkeeping checks that fail in seconds (`check_bug_inventory`, `check_agent_runs`, `check_docs_conventions`,
 `bug_status --check`, `doc_figures --check`), stopping at the first failure. A run therefore never fails because a
 generated file was not regenerated.
@@ -128,7 +130,7 @@ The suite has three tiers, chosen with `--tier` (`tools/check_all.sh --tier full
 - **light** (the default; what a commit on `next` or a lane branch needs): compile, build and render, the engine
   self-check, the federal and New York fixtures, the bookkeeping checks (`check_bug_inventory`, `bug_status`,
   `check_agent_runs`, `check_docs_conventions`, `siblings_check`, `bookkeeping_self_tests`), the checks of generated
-  reports (`gate_frequencies`, `person_wording`, `coverage_tree`, `doc_figures`), the year-label lint
+  reports (`gate_frequencies`, `person_wording`, `coverage_tree`, `filer_coverage`, `doc_figures`), the year-label lint
   (`label_year`, "Year-label lint" below), four checks of seconds that would otherwise fail only at a release
   (`hermetic_env`, `twins`, `refusal_reach`, and `engine_cases`: a sample of the engine differential's generated
   returns evaluated by the build, `generate_cases.py --check-project`), the static guards below, and the interview
@@ -1037,7 +1039,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
   choose the same file) and prints the placeholder, `BUG-NEW-<PREFIX>-<NN>`, which the branch cites
   wherever it would cite an id: other entries, commit messages, docs, code. A committed pending entry is
   never changed or deleted on the branch (a correction is another pending entry that cites it). Ids are
-  given in the merge that brings the entries onto main, by whoever merges: `git merge --no-ff --no-commit
+  given in the merge that brings the entries onto `next`, by whoever merges: `git merge --no-ff --no-commit
   <branch>`, then `python3 tools/new_bug.py --assign`, which appends every pending entry in the tree to the
   inventory in name order (numbers compared as numbers) with the next ids, rewrites each placeholder to its
   id in every file of the tree (tracked or untracked, not ignored), deletes the pending files and prints `BUG-NEW-<name> -> BUG-NNNN` per entry for
@@ -1045,7 +1047,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
   refuses a tree no green run tested, and runs the merge check; `tools/commit_tested.sh` refuses a staged
   index, so it does not conclude a merge). Many findings at one landing go
   the same way: written as pending entries on the branch (one `--pending` call each, in the order they are
-  to be numbered), numbered together by one `--assign`. A single session on main may still append directly
+  to be numbered), numbered together by one `--assign`. A single session on `next` may still append directly
   with `new_bug.py` (no `--pending`).
   Placeholders in `docs/records/` (records kept verbatim) are neither checked nor rewritten by `--assign`.
   A fix proposed and not made (owner decision 2026-11-15) is labelled `- **Proposed fix:**`, with
@@ -1082,8 +1084,10 @@ note and checked once a value is staged, so the relabel goes in with the staging
 - **Docs conventions** (`tools/check_docs_conventions.py`, docs tier): docs/ files are dated unless living, and
   HANDOFF-NEXT-SESSION.md keeps two entries.
 - **Generated figures** (`tools/doc_figures.py`, step `doc_figures`, docs tier, in the last wave): the State figures of
-  HANDOFF-NEXT-SESSION.md and the headline figures of README.md and docs/TRUST.md (bug inventory, task register,
-  scoreboard, filer coverage, citations, `opaque` count, ambiguity register) are written between
+  HANDOFF-NEXT-SESSION.md and every figure of README.md and docs/TRUST.md that a report or register holds (bug
+  inventory, task register, scoreboard, filer coverage and the refusal gates, citations, `opaque` count, ambiguity
+  register, mutation testing, evaluator agreement, engine differential, properties, interview walks, the
+  second-family comparison, the completeness review records) are written between
   `<!-- figures:NAME -->` and `<!-- /figures:NAME -->` from the registers and reports that hold them; prose stays
   outside the markers. `--check` names each stale block; run the tool to rewrite them. The last release is the newest
   `r*` tag reachable from HEAD, so the first commit after a release refreshes the block. `--self-test`
@@ -1158,7 +1162,7 @@ that year's table from its archived source, and the check-all step named beside 
 | `merge_classm.py BASE THEIRS OURS OUT` | Three-way merge of `fixtures/<year>/classm.json` by case id when integrating lanes (coverage expansion protocol 8.4); `--self-test` runs in the bookkeeping group |
 | `propose_params.py` | A year's parameter values read from its archived documents at the places the prior year's citations name (section "Proposing a year's parameters") |
 | `engines/ny_policyengine.py` | The New York differential against PolicyEngine-US, under the engines interpreter (`engines/setup.sh`) |
-| `coverage/estimate.py` | The coverage estimate (spec 2.4), under the engines interpreter with the microdata `coverage/fetch_microdata.sh` downloads once |
+| `coverage/estimate.py` | The coverage estimate (spec 2.4), under the engines interpreter with the microdata `coverage/fetch_microdata.sh` downloads once; `--check` (light tier, step `filer_coverage`; any interpreter with PyYAML) fails when the report's refusal gates are not the forms', `categories.json` changed since the estimate (its hash, recorded in the JSON), or the Markdown is not the JSON's rendering; the preflight reruns the estimate when it fails |
 | `coverage/roadmap.py` | `reports/roadmap.html` from the coverage estimate and the open rows of `TASKS.md` |
 | `ny_fixtures.py` | Writes the New York fixtures from `ny_predict.py`'s predictions, for the year the predictor was transcribed for (section "New York years") |
 | `new_bug.py`, `task_row.py` | Append a `BUG_INVENTORY.md` entry, record a pending one (`--pending`) or number the pending ones at a merge (`--assign`); add or update a `TASKS.md` row (tested by `test_bookkeeping_tools.py`) |

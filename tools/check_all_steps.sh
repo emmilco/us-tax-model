@@ -78,7 +78,7 @@ case "$ny_rc" in
   3) ny_skip="$ny_status" ;;
   *) echo "check-all: tools/jurisdiction.py --ny-status failed" >&2; exit 2 ;;
 esac
-light_steps=" compile build check_self_test bookkeeping_self_tests hermetic_env twins refusal_reach engine_cases check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check gate_frequencies person_wording label_year coverage_tree doc_figures test_fixtures ny_test_fixtures interview_rules interview_coverage tick_groups spouse_phrase year_changes ny_year_changes renamed_ids ny_renamed_ids mutate_arguments ny_mutate_arguments unread_params "
+light_steps=" compile build check_self_test bookkeeping_self_tests hermetic_env twins refusal_reach engine_cases check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check gate_frequencies person_wording label_year coverage_tree filer_coverage doc_figures test_fixtures ny_test_fixtures interview_rules interview_coverage tick_groups spouse_phrase year_changes ny_year_changes renamed_ids ny_renamed_ids mutate_arguments ny_mutate_arguments unread_params "
 docs_steps=" compile build check_bug_inventory bug_status check_agent_runs check_docs_conventions siblings_check bookkeeping_self_tests coverage_tree doc_figures "
 scoped_steps=" interview_rules interview_coverage tick_groups spouse_phrase "
 release_unscoped=" interview_rules "
@@ -357,6 +357,8 @@ step classm_job_seeds "${node[0]}" tools/transcription/test_classm_jobs.mjs "$@"
 step coverage "${node[@]}" coverage "$@"
 # Every refusal gate placed in the decision tree, and docs/COVERAGE.md and the README block current.
 step coverage_tree python3 tools/coverage/tree.py --check "$@"
+# The filer coverage estimate describes the tree: the forms' refusal gates, categories.json, its Markdown.
+step filer_coverage python3 tools/coverage/estimate.py --check "$@"
 # The refusal properties over generated returns; the New York run evaluates every federal and New York line.
 jstep properties --ny "${node[@]}" properties
 step differential "${node[@]}" differential "$@"

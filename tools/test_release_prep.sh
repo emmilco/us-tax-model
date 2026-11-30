@@ -156,6 +156,16 @@ check_at="$(grep -n 'tools/check_bug_inventory.py' "$CALLS" | head -1 | cut -d: 
 regen_at="$(grep -n 'tools/bug_status.py --write' "$CALLS" | head -1 | cut -d: -f1)"
 [ -n "$write_at" ] && [ "${regen_at:-99}" -lt "$write_at" ] && [ "$write_at" -lt "${check_at:-0}" ] \
   || fail "the preflight did not regenerate (bug status, then the figures) before its checks"
+# The filer coverage estimate is rerun only when its check fails, and never in the docs tier.
+grep -qx 'tools/coverage/estimate.py' "$CALLS" && fail "the preflight reran a current filer coverage estimate"
+: > "$CALLS"
+pstatus=0
+(cd "$repo" && PATH="$tmp/bin:$PATH" FAIL="estimate.py --check" bash tools/preflight.sh) > "$tmp/out" 2>&1 || pstatus=$?
+[ "$pstatus" = 0 ] || { fail "preflight failed on a stale estimate (exit $pstatus):"; sed 's/^/  /' "$tmp/out" >&2; }
+grep -qx 'tools/coverage/estimate.py' "$CALLS" || fail "the preflight did not rerun a stale filer coverage estimate"
+: > "$CALLS"
+(cd "$repo" && PATH="$tmp/bin:$PATH" FAIL="estimate.py --check" bash tools/preflight.sh --tier docs) > "$tmp/out" 2>&1 || true
+grep -q 'tools/coverage/estimate.py' "$CALLS" && fail "the docs tier's preflight ran the filer coverage estimate"
 # A fresh build is not rebuilt; a failing regeneration stops the preflight before any check.
 : > "$CALLS"
 pstatus=0
@@ -170,4 +180,4 @@ if [ "$failures" -gt 0 ]; then
   echo "release-prep self-test FAILED: $failures problem(s)" >&2
   exit 1
 fi
-echo "release-prep self-test OK: commands from the steps script, failures collected, --fail-fast, build stop, required lines, New York skip, drift; preflight order and fail-fast"
+echo "release-prep self-test OK: commands from the steps script, failures collected, --fail-fast, build stop, required lines, New York skip, drift; preflight order, the estimate rerun when stale, and fail-fast"

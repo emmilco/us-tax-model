@@ -81,6 +81,7 @@ TESTS = [
     ("check_all_ny_skip_self_test", "code", False, ["bash", "tools/test_check_all_ny_skip.sh"]),
     ("release_prep_self_test", "code", False, ["bash", "tools/test_release_prep.sh"]),
     ("coverage_tree_self_test", "code", True, ["python3", "tools/coverage/tree.py", "--self-test"]),
+    ("filer_coverage_self_test", "code", False, ["python3", "tools/coverage/estimate.py", "--self-test"]),
     ("instruction_cites_self_test", "code", True, ["python3", "tools/check_instruction_cites.py", "--self-test"]),
     ("operands_self_test", "code", True, ["python3", "tools/check_operands.py", "--self-test"]),
     ("signs_self_test", "code", True, ["python3", "tools/check_signs.py", "--self-test"]),
