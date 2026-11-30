@@ -8,8 +8,8 @@ the fixture test compares).
 | Metric | Value |
 | --- | --- |
 | Mutants | 976 |
-| Killed by the checker | 281 |
-| Killed by fixtures | 641 (5 only by class M cases) |
+| Killed by the checker | 298 |
+| Killed by fixtures | 624 (5 only by class M cases) |
 | Surviving | 54 (54 provably equivalent on every input; 0 equivalent on answered inputs only) |
 | Surviving on unobserved lines (among the provably equivalent) | 0 |
 | Mutation score (raw) | 94.5% |
