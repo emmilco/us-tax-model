@@ -19,7 +19,8 @@
 #
 # In the copy, in order (a step whose prerequisite failed is skipped and said so):
 #   compile; build the from-year;
-#   year_diff.py --adopt (copies the definitions, carries the review files, relocates, applies changes/<to>/,
+#   year_diff.py --adopt --allow-unguarded (copies the definitions, carries the review files, relocates, applies
+#     changes/<to>/, lists the year-shared references no guard keeps out of the to-year rather than refusing,
 #     writes the year-literal list and the shared-refs report);
 #   stage research/ty<to>/params-<to>.proposed.yaml as params/<to>.yaml, in the params/<from>.yaml format: staged
 #     values (source final, draft, derived) replace the adopted ones with their cites, new parameters are added,
@@ -285,7 +286,7 @@ if [ $REUSE -eq 1 ]; then
 else
   run build_from compile node engine/dist/main.js build --year "$FROM"
 fi
-run adopt build_from python3 tools/year_diff.py --from "$FROM" --to "$TO" --adopt
+run adopt build_from python3 tools/year_diff.py --from "$FROM" --to "$TO" --adopt --allow-unguarded
 run stage_params adopt python3 "$DEST/stage_params.py" "params/$TO.yaml" "$STAGED_PARAMS"
 run stage_tables adopt stage_tables
 run citations adopt python3 tools/citations.py --strict --year "$TO"

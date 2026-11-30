@@ -141,6 +141,42 @@ class Matching(unittest.TestCase):
         self.assertEqual(C.project_line(values, "x.none"), (None, "missing"))
 
 
+class YearLines(unittest.TestCase):
+    def engines(self):
+        return {"e": {"lines": {"c1": {"f5695.line32": 5, "s3.line5b": 5, "person[taxpayer].se_line12": 7, "f8960.tax": 1}},
+                      "limitations": [{"feature": "furnace", "lines": ["f5695.line32", "s3.line5b"]}],
+                      "pass_through": {"lines": [], "components": {"f5695.line32": "x"}, "unmapped": {"f5695.line13": "y"}},
+                      "components": {"f5695.line32": 2, "s3.line5b": 2}}}
+
+    def run_year(self, year, built):
+        saved = C.Y, C.TAX_LINES, C.NOT_COMPUTED_ALLOW
+        try:
+            C.Y = str(year)
+            engines = self.engines()
+            C.year_lines(engines, built)
+            return engines, C.TAX_LINES, C.NOT_COMPUTED_ALLOW
+        finally:
+            C.Y, C.TAX_LINES, C.NOT_COMPUTED_ALLOW = saved
+
+    def test_engines_year_keeps_everything(self):
+        engines, tax, allow = self.run_year(C.ENGINES_YEAR, {"s3.line5b": {}})
+        self.assertEqual(engines, self.engines())
+        self.assertIn("f5695.line32", tax)
+        self.assertIn("f5695.line13", allow)
+
+    def test_another_year_drops_what_it_does_not_build(self):
+        built = {"s3.line5b": {}, "person.se_line12": {}, "f8960.line17": {}}
+        engines, tax, allow = self.run_year(C.ENGINES_YEAR + 1, built)
+        e = engines["e"]
+        self.assertEqual(e["lines"]["c1"], {"s3.line5b": 5, "person[taxpayer].se_line12": 7, "f8960.tax": 1})
+        self.assertEqual(e["limitations"][0]["lines"], ["s3.line5b"])
+        self.assertEqual((e["pass_through"]["components"], e["pass_through"]["unmapped"]), ({}, {}))
+        self.assertEqual(e["components"], {"s3.line5b": 2})
+        self.assertNotIn("f5695.line32", tax)
+        self.assertNotIn("f5695.line13", allow)
+        self.assertIn("f5695.line32", C.TAX_LINES)  # the module's own sets are restored by the test
+
+
 class Unrounded(unittest.TestCase):
     """The model of an engine that keeps fractions of a cent."""
     LINES = {

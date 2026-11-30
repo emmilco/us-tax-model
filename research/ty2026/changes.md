@@ -332,7 +332,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-26. Schedules B and D, Form 8949: no change beyond wording
 
 - **Kind:** wording only
-- **2026:** `f1040sb` p. 2 (draft): "list the name(s) of the foreign country(ies)"; `f1040sd` and `f8949` (drafts): only the creation date differs from 2025 once years are moved
+- **2026:** `f1040sb` p. 1 (final): "list the name(s) of the foreign country(ies)"; `f1040sd` and `f8949` (drafts): only the creation date differs from 2025 once years are moved
 - **2025:** `f1040sb` p. 1: "list the name(s) of the foreign country(-ies)"
 - **Touches:** none computed (`sb`, `interest`, `div`, `sd`, `sales` labels)
 - **Worklist items:** none of kind (a); their items wait on the 2026 Schedule D and Form 8949 instructions (kind (b))
@@ -933,7 +933,7 @@ Notable points:
 
 - **Kind:** new line or form
 - **2026:** `f8995` p. 2 (draft): "Qualified business income deduction before the minimum deduction for active qualified business income. Enter the smaller of line 10 or line 14" "Minimum deduction for active qualified business income (see instructions)" "Qualified business income deduction. Enter the greater of line 15 or line 16." "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-"
-- **2026:** `i8995` p. 2 (draft): "There is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business income for such taxable year is at least $1,000 with respect to all qualified trades or businesses in which the taxpayer materially participates, within the meaning of section 469(h)." "Form has been revised. Lines 15, 16, and 20 have been added to the Form for the 2026 tax year."; p. 6: "If the smaller of line 10 or 14 is less than $400, enter $400 if the aggregate qualified business income from lines 1i through 1v, column (c) with respect to all qualified trades or businesses in which you materially participated for the taxable year, within the meaning of section 469(h), is at least $1,000."
+- **2026:** `i8995` p. 2 (draft): "There is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified business income for such tax year is at least $1,000 with respect to all qualified trades or businesses in which the taxpayer materially participates, within the meaning of section 469(h)."; p. 6: "Enter $400 if your active qualified business income is at least $1,000." (the draft reposted 2026-11-24, which drops the earlier draft's note on the revised form and moves the $400 rule from Line 17 to Line 16, as the form prints it)
 - **2025:** `f8995` p. 1: "Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on the applicable line of your return (see instructions)" "Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter -0-"
 - **Touches:** f8995.line15, f8995.line16, f8995.line17, f8995.loss, qbi.deduction, qbi.eligible, sc.passive (material participation input); f1040.line13a (2025 QBI reader)
 - **Worklist items:** f8995.line15, qbi.deduction
@@ -993,7 +993,7 @@ Notable points:
 ### C-SCHED-35. QBI: qualified tips excluded from QBI (clarified)
 
 - **Kind:** not encoded
-- **2026:** `i8995` p. 2 (draft): "Any amount with respect to which a deduction is allowable to the taxpayer under section 224(a) for the taxable year is not included in qualified business income."; p. 5: "Do not include any amount with respect to which a deduction is allowable as a qualified tip under section 224(a) for the taxable year."
+- **2026:** `i8995` p. 2 (draft): "Any amount with respect to which a deduction is allowable to the taxpayer under section 224(a) for the tax year is not included in qualified business income."; p. 5: "Do not include any amount with respect to which a deduction is allowable as a qualified tip under section 224(a) for the tax year."
 - **2025:** `i8995` p. 3: "Tip income under section 224 that is excluded from the net profit of the trade or business."
 - **Touches:** none (tips in a trade or business are refused through s1.sc_1a, so sc.qbi never carries a section 224 amount)
 - **Worklist items:** none

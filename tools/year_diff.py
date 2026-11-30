@@ -40,7 +40,9 @@ Nothing is changed: the report points, a person decides.
 amb.2025.x), a year of birth beside a year-moving age parameter, a year next to the from-year,
 a document number, or another year; with the line's moving years moved, as a candidate. It
 lists, too, the year-shared code and tool data that name an id the operations remove
-(tools/year_shared_refs.py). It copies
+(tools/year_shared_refs.py), and refuses, before it writes anything, while one of those is
+unguarded (no filter of its file keeps it out of the to-year; --allow-unguarded, for a rehearsal,
+lists them instead). It copies
 the from-year's definitions (forms, tables, parameters, register,
 interview, the citation rulings, marked "carried" for review, the rulings and baselines
 of the source-coverage checks, the twin declarations, and the input and adapter contract banks) to the to-year
@@ -761,9 +763,10 @@ def copy_definitions(files, f, t):
         q.write_text(convert(p.read_text(encoding="utf-8")), encoding="utf-8")
 
 
-def adopt(from_year, to_year):
+def adopt(from_year, to_year, allow_unguarded=False):
     """Copy the from-year definitions to the to-year (refusing to overwrite), with the
-    year replaced where it names the year, and relocate their pages."""
+    year replaced where it names the year, and relocate their pages. `allow_unguarded` (a rehearsal): list the
+    unguarded year-shared references instead of refusing."""
     f, t = str(from_year), str(to_year)
     pairs = [(ypath("forms", f), ypath("forms", t)), (ypath("tables", f), ypath("tables", t)),
              (jurisdiction.params_file(f), jurisdiction.params_file(t)),
@@ -775,10 +778,17 @@ def adopt(from_year, to_year):
     if not (ypath("sources", t) / "manifest.json").exists():
         sys.exit(f"adopt: archive the {t} sources first (tools/fetch_sources.py --year {t} --fetch)")
     import year_changes
-    if year_changes.check(f, adopting=True, static=True)[0]:
+    status, applied = year_changes.check(f, adopting=True, static=True)
+    if status:
         sys.exit(f"adopt: the operations of {ypath('changes', t).relative_to(ROOT)} do not all apply to the {f} "
                  "definitions, or the tree they produce fails the engine's static checks (above); mend them first")
 
+    import year_shared_refs  # code and tool data kept for every year: each reference to what goes must be guarded
+    shared = year_shared_refs.unguarded(year_shared_refs.references(year_changes.year_tree(f), applied), f)
+    if shared:
+        (print if allow_unguarded else sys.exit)(f"adopt: {len(shared)} reference(s) in year-shared files name ids the {t} operations remove with no "
+                 f"guard keeping them out of {t} (tools/year_shared_refs.py --year {f}): "
+                 + "; ".join(f"{x[0]}:{x[1]} {x[2]}" for x in shared[:5]))
     files = definition_files(pairs)
     missed = unplanned_definitions(files, year_changes.year_tree(f), jurisdiction.interview_dir(f))
     if missed:
@@ -828,11 +838,10 @@ def adopt(from_year, to_year):
           f"for {t}'s text and were not relocated")
     if r.new_params:
         print(f"adopt: the operations read parameters params/{t}.yaml does not define: {', '.join(sorted(r.new_params))}")
-    import year_shared_refs  # code and tool data kept for every year that name what the operations remove
     refs = year_shared_refs.references(year_changes.year_tree(f), r)
     stem = year_shared_refs.write_report(refs, f, t, ypath("reports", t))
     print(f"adopt: {len(refs)} reference(s) in year-shared files name ids the {t} operations remove or gates they "
-          f"retire ({stem.relative_to(ROOT)}.md); each shared file is to be made to serve both years")
+          f"retire, {len(year_shared_refs.unguarded(refs, f))} unguarded ({stem.relative_to(ROOT)}.md)")
 
 
 COVERAGE = ("operands", "consumers", "limits", "instruction_cites", "signs")  # tools/baseline_check.py
@@ -1227,6 +1236,9 @@ def main():
     ap.add_argument("--to", dest="to_year", type=int)
     ap.add_argument("--data", dest="data_year", type=int, help="whose definitions' citations to read (default --from; --to after --adopt)")
     ap.add_argument("--adopt", action="store_true")
+    ap.add_argument("--allow-unguarded", action="store_true",
+                    help="with --adopt, for a rehearsal (year_rehearse.sh): list year-shared references to removed ids "
+                         "that no guard keeps out of the to-year instead of refusing")
     ap.add_argument("--self-test", action="store_true", help="the synthetic check run by check-all (uses --to's archive)")
     a = ap.parse_args()
     if a.self_test:
@@ -1235,7 +1247,7 @@ def main():
         ap.error("--from and --to are required")
     data = a.data_year or a.from_year
     if a.adopt:
-        adopt(a.from_year, a.to_year)
+        adopt(a.from_year, a.to_year, a.allow_unguarded)
         data = a.to_year
     if data not in (a.from_year, a.to_year):
         sys.exit("--data must be --from or --to")

@@ -10,7 +10,10 @@ makes one decision: does anything in the refused column apply to me. The table i
 right for nearly everyone, not exhaustive: every refused category the estimate measures at the
 `threshold` share of returns or more must appear in it, and the rest is left to the interview, which asks
 every gate and refuses with a citation. Its `gates` place every gate in a topic for docs/COVERAGE.md, the
-reference that lists each one with its wording, refusals and sources.
+reference that lists each one with its wording, refusals and sources. The file serves every tax year: a placement
+with `"until": <year>` is for that year and the years before it, one with `"from": <year>` for that year and the
+years after it (a gate a later year's operations retire or add); the others are for every year. Only the year's
+placements are checked and written.
 
     tree.py            write the README table and docs/COVERAGE.md
     tree.py --check    fail if the placement or table does not match the forms and the estimate, or either output is stale
@@ -58,6 +61,16 @@ def load_report(path=FILER_COVERAGE):
         return {}, None
     report = json.loads(path.read_text())
     return {c["id"]: c for c in report.get("categories", [])}, report
+
+
+def placed_in(entry, year):
+    """Whether a placement is for the tax year `year`: within its `from` and `until` years, where it has them."""
+    return int(entry.get("from", year)) <= int(year) <= int(entry.get("until", year))
+
+
+def for_year(placement, year):
+    """The placement with only the gates placed for `year`."""
+    return {**placement, "gates": [e for e in placement["gates"] if placed_in(e, year)]}
 
 
 def validate(gates, placement, categories):
@@ -285,7 +298,7 @@ def main(argv):
     gates = load_gates()
     if not gates:
         raise SystemExit(f"no refusal gates under {CANONICAL.relative_to(ROOT)}; run the build first")
-    placement = json.loads(PLACEMENT.read_text())
+    placement = for_year(json.loads(PLACEMENT.read_text()), Y)
     categories, report = load_report()
     errors = validate(gates, placement, categories)
     if errors:
@@ -355,6 +368,11 @@ def self_test():
     assert cats == ["small"] and rest == [], (cats, rest)
     page = render(gates, base, categories, None)
     assert "- Small: 0.1%" in page and "**`b.one`**: Three?" in page and "#### U" in page, page
+    retired, added = {**two, "gate": "a.gone", "until": 2025}, {**two, "gate": "a.new", "from": 2026}
+    by_year = {**base, "gates": base["gates"] + [retired, added]}
+    assert [e["gate"] for e in for_year(by_year, 2025)["gates"]] == ["a.one", "a.two", "b.one", "a.gone"]
+    assert [e["gate"] for e in for_year(by_year, 2026)["gates"]] == ["a.one", "a.two", "b.one", "a.new"]
+    assert validate(gates, for_year({**base, "gates": base["gates"] + [{**retired, "until": 2024}]}, 2025), categories) == []
     assert splice(f"a {START} old {END} b", "NEW") == "a NEW b"
     try:
         splice("no markers", "NEW")

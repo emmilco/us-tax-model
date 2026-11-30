@@ -2974,6 +2974,7 @@ export function staleEquivalences(table: Record<string, Conditional>, answeredOn
   for (const [id, c] of Object.entries(table)) {
     if (!inRun(id)) continue;
     const m = byId.get(id);
+    if (!m && notOfYear(data, c)) continue;
     if (!m) out.push(`${id}: no mutant has this id any more (its line, operand or parameter changed); remove the argument or rewrite it for the mutant that replaced it`);
     else if (!survivors.has(id)) out.push(`${id}: the mutant is killed; the argument explains nothing; remove it`);
     else if (c.reads !== undefined && c.reads !== m.replacement) out.push(`${id}: the argument says the mutant reads ${c.reads}, but it reads ${m.replacement ?? "no line"}`);
@@ -2981,6 +2982,18 @@ export function staleEquivalences(table: Record<string, Conditional>, answeredOn
   }
   for (const id of answeredOnly) if (inRun(id) && table[id] === undefined) out.push(`${id}: listed as equivalent on answered inputs only, with no keyed argument`);
   return out;
+}
+
+/** The tax year the keyed arguments (EQUIVALENT_IF) are written for. */
+const ARGUMENTS_YEAR = 2025;
+
+/** Whether a keyed argument whose mutant `data` does not generate is about lines the year does not have: in a year other
+ * than ARGUMENTS_YEAR, an argument that pins a line the year lacks (one a later year's operations remove, such as Form
+ * 5695's Part I and II in 2026; tools/year_shared_refs.py lists them) is not that year's argument, and staleEquivalences
+ * skips it. In ARGUMENTS_YEAR no argument is skipped, so a renamed or removed premise is reported there. */
+function notOfYear(data: CanonicalData, c: Conditional): boolean {
+  if (data.params.tax_year === ARGUMENTS_YEAR) return false;
+  return (c.premises ?? []).some((id) => !id.startsWith("param:") && !id.startsWith("def:") && findLine(data, id) === undefined);
 }
 
 // Self-test of staleEquivalences on the real data: a keyed argument that explains a surviving mutant is not reported;

@@ -954,12 +954,22 @@ the to-year less the year placed in service, plus 1, after checking every from-y
   and `engine/src/`, not under a year directory) that name such an id: the id itself (also inside a key such as a
   mutation pin's), an instance id (`dependent[{k}].x`), the local name as a quoted string in a file that builds the
   form's ids from names (`f"f5695.{k}"`: a weaker match), and a coverage-tree `"gate"` placement of a retired gate.
-  It changes nothing: each shared file serves the old year too, so whether it branches by year, skips or drops the
-  id is the adoption lane's judgment. `--adopt` writes the list to `reports/<to>/shared_refs_from_<from>.{json,md}`.
-  `--self-test` (in check-all) plants each kind of reference and each non-reference.
+  It changes nothing: each shared file serves the old year too. A reference is guarded when its file keeps it out
+  of a year that lacks the id: the file is listed in the tool's `GUARDED` with how (the generators drop answers to
+  inputs the year does not declare, `dropUndeclared` and `fit_to_year`; `mutate.ts` skips a keyed argument about
+  lines the year lacks, `notOfYear`; `compare.py` drops the lines the year does not build, `year_lines`, for its
+  own sets and the adapters' maps; test data), each in a year other than the one the file is written for, or the
+  reference is a coverage-tree placement limited to earlier years (`"until": <year>`; `tools/coverage/tree.py`
+  checks and writes a year's placements only, `"from"` and `"until"` bounding a placement). Any other reference is
+  unguarded: `year_changes.py --check` counts them in its note and `year_diff.py --adopt` refuses, before it writes
+  anything, while one is left (`--allow-unguarded`, which `year_rehearse.sh` passes, lists them instead). `--adopt`
+  writes the list, each reference with its guard, to `reports/<to>/shared_refs_from_<from>.{json,md}`.
+  `--self-test` (in check-all) plants each kind of reference and each non-reference, and a guarded and an
+  unguarded reference of each kind.
 - `year_changes.py --record EDITED.yaml` prints the operations that turn the year's form into an edited copy of it,
   as an entry to complete with its change and evidence.
-- `year_diff.py --adopt` refuses to adopt when an operation does not apply or an awaited line is missing, then
+- `year_diff.py --adopt` refuses to adopt when an operation does not apply, an awaited line is missing or a
+  year-shared reference to a removed id is unguarded (above), then
   applies the operations to the relocated copy, block by block: every line, bank entry and profile line no operation
   touches keeps the copy's text. It lists, in `reports/<to>/year_literals_from_<from>.json` (and in the year-diff
   report), every line of the copy that names a year outside a citation (a `locator:` or `quote:` scalar, its

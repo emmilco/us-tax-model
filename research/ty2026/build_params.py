@@ -289,8 +289,8 @@ put("dc.one", 1, "i2441", 4, "Lines 1a through 1e", "Complete lines 1a through 1
     "one entry per care provider, as in 2025; Form 2441 Part I is relaid out as lines 1a to 1e in 2026 (draft)")
 put("f8919.rate_062", R(62, 1000), "f8919", 1, "Form 8919 (2026), line 11", "Multiply line 10 by 0.062 (social security tax rate)")
 put("f8919.rate_0145", R(145, 10000), "f8919", 1, "Form 8919 (2026), line 12", "Multiply line 6 by 0.0145 (Medicare tax rate)")
-put("f4137.rate_062", R(62, 1000), "f4137", 2, "Form 4137 (2026), line 11", "Multiply line 10 by 0.062 (social security tax rate)")
-put("f4137.rate_0145", R(145, 10000), "f4137", 2, "Form 4137 (2026), line 12", "Multiply line 6 by 0.0145 (Medicare tax rate)")
+put("f4137.rate_062", R(62, 1000), "f4137", 1, "Form 4137 (2026), line 11", "Multiply line 10 by 0.062 (social security tax rate)")
+put("f4137.rate_0145", R(145, 10000), "f4137", 1, "Form 4137 (2026), line 12", "Multiply line 6 by 0.0145 (Medicare tax rate)")
 put("s1a.hundred_per_thousand", R(1, 10), "f1040s1a", 2, "Schedule 1-A (2026), lines 13 and 14",
     "Divide line 12 by $1,000. ... Multiply line 13 by $100",
     "$100 for each whole $1,000; lines 25 and 26 (p. 3) print the same for overtime")
@@ -375,10 +375,10 @@ NEW = {
      "placed in service during calendar year 2026 is 20 percent",
      "read by asset.rate40 and scveh.rate40 (C-BUS-04, lane O9); property acquired before January 20, 2025; replaces sc.bonus_rate_40"),
  "qbi.min_deduction": ("NonNegDollars", D(400), "i8995", 2, "What's New, Minimum deduction for active qualified business income",
-     "there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business income for such taxable year is at least $1,000",
+     "there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified business income for such tax year is at least $1,000",
      "section 199A(i)(1)(B); read by the 2026 QBI operations (lane O7)"),
  "qbi.min_active": ("NonNegDollars", D(1000), "i8995", 2, "What's New, Minimum deduction for active qualified business income",
-     "there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate qualified business income for such taxable year is at least $1,000",
+     "there is a minimum qualified business income deduction of $400 for taxpayers whose aggregate active qualified business income for such tax year is at least $1,000",
      "section 199A(i)(2)(A); read by the 2026 QBI operations (lane O7)"),
  "niit.s68_threshold": ("NonNegDollars", {"single": D(640600), "hoh": D(640600), "mfs": D(384350), "mfj": D(768700), "qss": D(768700)},
      "i8960", 21, "Worksheet for the section 68 limitation, line 2",

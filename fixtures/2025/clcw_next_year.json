@@ -2,7 +2,7 @@
   "tax_year": 2025,
   "cases": [
     {
-      "id": "stage20.mut.to2026_short_gain_long_loss",
+      "id": "stage20.mut.to_next_year_short_gain_long_loss",
       "covers": [
         "clcw",
         "clcw_next_year",
@@ -92,12 +92,12 @@
       }
     },
     {
-      "id": "bug0477.clcw26.final_return_long",
+      "id": "bug0477.clcw_next_year.final_return_long",
       "covers": [
         "clcw_next_year"
       ],
       "evidence": "synthetic regression (not class B)",
-      "evidence_note": "BUG-0477, predicted by hand from p550 p. 103 (Decedent's capital loss, \"The decedent's estate cannot deduct any of the loss or carry it over to following years\") before recording: the inputs of stage20.mut.to2026_short_gain_long_loss (single, a $2,000 long-term carryover figured) as the final return of a filer who died in 2025. The question is asked (a carryover is figured on a return other than a joint return); line 13 is still figured ($2,000) but not shown, and the notice says nothing carries to 2026.",
+      "evidence_note": "BUG-0477, predicted by hand from p550 p. 103 (Decedent's capital loss, \"The decedent's estate cannot deduct any of the loss or carry it over to following years\") before recording: the inputs of stage20.mut.to_next_year_short_gain_long_loss (single, a $2,000 long-term carryover figured) as the final return of a filer who died in 2025. The question is asked (a carryover is figured on a return other than a joint return); line 13 is still figured ($2,000) but not shown, and the notice says nothing carries to 2026.",
       "inputs": {
         "$sales": [
           "a",
@@ -145,12 +145,12 @@
       }
     },
     {
-      "id": "bug0477.clcw26.not_final_return",
+      "id": "bug0477.clcw_next_year.not_final_return",
       "covers": [
         "clcw_next_year"
       ],
       "evidence": "synthetic regression (not class B)",
-      "evidence_note": "BUG-0477, predicted by hand before recording: the inputs of stage20.mut.to2026_short_gain_long_loss with the final-return question answered No. Line 13, $2,000, is shown as the carryover to 2026 and no notice is given.",
+      "evidence_note": "BUG-0477, predicted by hand before recording: the inputs of stage20.mut.to_next_year_short_gain_long_loss with the final-return question answered No. Line 13, $2,000, is shown as the carryover to 2026 and no notice is given.",
       "inputs": {
         "$sales": [
           "a",
@@ -190,7 +190,7 @@
       }
     },
     {
-      "id": "bug0477.clcw26.final_return_short",
+      "id": "bug0477.clcw_next_year.final_return_short",
       "covers": [
         "clcw_next_year"
       ],
@@ -229,7 +229,7 @@
       }
     },
     {
-      "id": "bug0477.clcw26.not_final_return_short",
+      "id": "bug0477.clcw_next_year.not_final_return_short",
       "covers": [
         "clcw_next_year"
       ],
