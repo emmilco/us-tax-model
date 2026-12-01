@@ -9,6 +9,8 @@ tracked ledger research/costs/agent_runs.jsonl (checked by tools/check_agent_run
   `Class: mechanical|judgment`, `Year: <tax year>` and `Jurisdiction: us|ny`; refuses mechanical work on a model other
   than Sonnet and judgment work on a model other than Opus; Fable is allowed for both classes. A judgment brief with the
   line `Work: adjudication` (ruling review findings against the sources) may also run on Sonnet (owner, 2026-11-21).
+  A launch the hook allows whose brief lacks a `Budget: <tool calls>` line is not refused; the launching session is
+  reminded to state one (project CLAUDE.md, lane rules).
 - PostToolUse on Agent: appends the run's row (date, description, model, class, year, jurisdiction, agent_id) to the
   pending file.
 - SubagentStop: totals the token usage, tool uses and duration in the agent's transcript into its pending row; a row
@@ -34,6 +36,7 @@ FIELDS = {"class": re.compile(r"\bClass:\**\s*(mechanical|judgment)\b", re.I),
 FAMILY = {"mechanical": "sonnet", "judgment": "opus"}
 ANY_CLASS = ("fable",)  # models allowed for either class
 ADJUDICATION = re.compile(r"\bWork:\**\s*adjudication\b", re.I)  # judgment work Sonnet may also run
+BUDGET = re.compile(r"\bBudget:\**\s*\d+", re.I)
 
 
 def project_dir():
@@ -179,14 +182,26 @@ def finished(payload, rows):
     return None
 
 
+def advice(tool_input):
+    """A reminder for a launch the hook allows, or None: the brief states no tool-call budget."""
+    if BUDGET.search(tool_input.get("prompt") or ""):
+        return None
+    return ("The brief has no `Budget: <tool calls>` line (project CLAUDE.md, lane rules: about 150 for a lane; past "
+            "it the agent commits what is done and reports the rest). Not refused; state one in the next brief.")
+
+
 def main():
     payload = json.load(sys.stdin)
     event = payload.get("hook_event_name")
     if event == "PreToolUse":
-        why = refusal(payload.get("tool_input") or {})
+        tool_input = payload.get("tool_input") or {}
+        why = refusal(tool_input)
         if why:
             print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
                                                      "permissionDecisionReason": why}}))
+        elif advice(tool_input):
+            print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
+                                                     "additionalContext": advice(tool_input)}}))
     elif event == "PostToolUse":
         row = launched(payload)
         locked_rows(lambda rows: rows.append(row))
@@ -217,6 +232,9 @@ def self_test():
         got = refusal(ti)
         if (want is None) != (got is None) or (want and want not in got):
             bad.append((ti, got))
+    if advice({"prompt": ok}) is None or advice({"prompt": ok + "Budget: 150\n"}) is not None \
+            or advice({"prompt": "**Budget:** 80 tool calls"}) is not None:
+        bad.append("budget advice")
     launch = {"tool_input": {"description": "Rule claims", "model": "opus",
                              "prompt": "Class: judgment\nYear: 2025\nJurisdiction: us"},
               "tool_response": {"status": "async_launched", "agentId": "a1", "resolvedModel": "claude-opus-5-5"}}

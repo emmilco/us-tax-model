@@ -306,6 +306,23 @@ tier is below the one the commit needs, if HEAD has moved since the snapshot or 
 regenerated `reports/` and `rendered/` files into the working tree where it still holds
 the snapshot's version.
 
+`tools/check_notify.sh [--commit <file>] [<check_all.sh arguments>]` runs `tools/check_all.sh` in the worktree it is
+run in (light unless `--tier`) and, when the run ends, writes a record in that worktree's git dir
+(`git rev-parse --git-path check-notify`: `log`, `pid` while it runs, and `status` with the keys status, exit, tier,
+tree, seconds, commit, finished and log) and prints it, with the log's last 30 lines on failure, so the
+notification of a background command carries the result. With `--commit <file>`, on green, it runs `git add -A` and
+`git commit -F <file>` only if the working tree is still the tested tree (`commit=` holds the new commit, `none`, or
+`refused: <why>`); the commit passes through the pre-commit hook as any other. One run at a time per worktree.
+`--status` prints the record (or the running check's pid and log); `--wait [--max S]` waits one step of at most 270 s
+for the running check and exits 0 with the record when it has ended, 3 while it still runs. An agent starts it with
+`run_in_background` and does other work or ends its turn meanwhile; a lane whose only remaining step is the commit
+starts it detached with `--commit` and hands back (project CLAUDE.md, background waits).
+
+`tools/wait_step.sh [--max S] --pid <pid> | --file <path> | --until <command>` waits for one condition for at most
+S seconds (240 unless given; above 270 is refused, since an agent's prompt cache lives five minutes), checking every
+5 s; it exits 0 when the condition holds and 3 when the step ends first. A long wait is a series of such calls, with
+other work between them where there is any. `--self-test` on either script checks it (the bookkeeping self-tests).
+
 `tools/release.sh [--push] [--allow-open-bugs] [-F <file>] [<commit>]` makes a release: it promotes a commit of `next` (its tip by
 default) to `main`. HEAD must be that commit, with a clean working tree (on `next`, or detached at an earlier commit of
 `next`), and `main` must be its ancestor. When the commit's exact tree is already release-green (a green full run in
@@ -1193,9 +1210,12 @@ note and checked once a value is staged, so the relabel goes in with the staging
   pattern is covered at once; a Part III line named outside the pattern (`local` in the file) is not seen.
   `tools/siblings.py` lists a line's twin among its fix-siblings from the same file. `--self-test` plants each kind of
   drift on a copy of the year's data.
-- **Claude Code hooks** (`tools/claude_hooks/`): `bash_guard.py` refuses `pgrep -f` waits and hand copies into review data; `agents.py` refuses an agent
+- **Claude Code hooks** (`tools/claude_hooks/`): `bash_guard.py` refuses `pgrep -f` waits, hand copies into review data, and a
+  foreground call that may wait longer than 270 s (a `timeout` above 270000 ms, or `sleep` above 270 s; background
+  calls are not limited); `agents.py` refuses an agent
   launch without an explicit model or without `Class:`, `Year:` and `Jurisdiction:` in its brief (mechanical on Sonnet,
-  judgment on Opus; Fable is allowed for either class), and writes and completes the run's row in the untracked pending file `<git common dir>/agent-runs/pending.jsonl`,
+  judgment on Opus; Fable is allowed for either class), reminds the launching session, without refusing, when the
+  brief has no `Budget: <tool calls>` line, and writes and completes the run's row in the untracked pending file `<git common dir>/agent-runs/pending.jsonl`,
   from which `tools/agent_runs_fold.py` moves finished rows into `research/costs/agent_runs.jsonl` (under "Commit
   guard"). They are enabled per
   clone by `.claude/settings.json` (git-excluded), which holds the following. Each command ends in `|| true`: a deny is

@@ -109,6 +109,7 @@ TESTS = [
     ("build_fresh_self_test", "code", False, ["python3", "tools/build_fresh.py", "--self-test"]),
     ("ny_fixtures_self_test", "code", False, ["python3", "tools/ny_fixtures.py", "--self-test"]),
     ("claude_hooks_self_test", "bookkeeping", False, ["bash", "-c", "python3 tools/claude_hooks/bash_guard.py --self-test && python3 tools/claude_hooks/agents.py --self-test"]),
+    ("wait_tools_self_test", "bookkeeping", False, ["bash", "-c", "bash tools/wait_step.sh --self-test && bash tools/check_notify.sh --self-test"]),
     ("worktree_gc_self_test", "bookkeeping", False, ["python3", "tools/worktree_gc.py", "--self-test"]),
     ("change_scope_self_test", "bookkeeping", False, ["python3", "tools/change_scope.py", "--self-test"]),
     ("worktree_files_self_test", "bookkeeping", False, ["python3", "tools/worktree_files.py", "--self-test"]),

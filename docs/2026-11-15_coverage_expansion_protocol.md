@@ -84,6 +84,11 @@ The map gives:
 1.4 **Write the plan where the lanes will see it.**
 - The plan file is `docs/provisional/lanes/<round>-plan.md`, in the form of `ty26-plan.md`.
 - It labels evidence [V] verified, [T] testimony and [I] inferred.
+- Before lanes are cut, a read-only planning scout checks every row against the base the lanes will branch from: each
+  gate in "Gates replaced" is still a `refuses:` line of the form named, each bug or task the row cites is still open
+  in its register and still reproduces, each form to change exists (or, for a new one, does not), and the work is not
+  already on `next`. A row that fails is corrected or dropped in the plan before a lane is briefed with it; a row the
+  scout confirmed is marked [V], and a lane's brief cites the scout's check rather than the row's original source.
 - It includes the owner's opening decision.
 - Commit it to `main` before cutting lanes. A lane of the TY2026 round worked from its launch message because the
   plan was not in its base (`ty26-o7.md`).
