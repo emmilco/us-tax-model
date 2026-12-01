@@ -20,7 +20,8 @@ grandfather older entries. A pending entry is measured from the commit before th
 its file on this line of history, or from HEAD while the file is uncommitted.
 The review-refresh half of T-150 (fail check-all when a sibling form's logs were not rerun)
 is `--reviews-since <rev>`: it reports sibling forms with no review log changed since <rev>. In `--check`, a changed
-transcription or render log refreshes a sibling form; a changed class M log refreshes the sibling lines the form's
+transcription or render log refreshes a sibling form, and a sibling form whose review logs all answer its current
+subject (the once-per-round guard's test) needs no refresh; a changed class M log refreshes the sibling lines the form's
 transcription review does not compare (helper lines, which only class M reviews). The review refresh is checked only
 for the entries the tree under test adds or changes over HEAD (an inventory entry HEAD lacks, a pending file that is
 new or differs from HEAD's), measured from HEAD; an entry already committed keeps the verdict of the commit that
@@ -363,7 +364,7 @@ def missing_siblings(fix, siblings, checked):
 
 
 def review_logs_due(siblings, logged_forms, year_forms_changed, ids=None, classm_forms=frozenset(),
-                    transcribed=lambda line: True):
+                    transcribed=lambda line: True, current=lambda form: False):
     """The sibling forms whose review log is due but did not change since the entry's base. None is due
     when the change since the base touched no form of the year that defines one of the entry's Fix lines
     (`year_forms_changed` false; the fix is written, for example, as next year's operations in changes/<year>/,
@@ -371,13 +372,42 @@ def review_logs_due(siblings, logged_forms, year_forms_changed, ids=None, classm
     that defines it (`ids`, from index()), which a line id's prefix need not name (tcw defines mfj.*). A form's
     changed transcription or render log refreshes all its sibling lines; its changed class M log refreshes the
     sibling lines its transcription review does not compare (`transcribed` is false: helper lines, whose only line
-    review is class M)."""
+    review is class M). A form whose review logs all answer its current subject (`current`, reviews_current) is not
+    due: the change left what its reviews read unchanged, so a refresh would send the same requests again."""
     if not year_forms_changed:
         return []
     def form(target):
         return ids[target][0]["id"] if ids and target in ids else target.split(".")[0]
-    return sorted({form(t) for t in siblings if form(t) not in logged_forms
-                   and not (form(t) in classm_forms and not transcribed(t))})
+    due = {form(t) for t in siblings if form(t) not in logged_forms
+           and not (form(t) in classm_forms and not transcribed(t))}
+    return sorted(f for f in due if not current(f))
+
+
+REFRESH_KINDS = ("transcription", "render", "classm")
+
+
+def reviews_current(form, kinds=REFRESH_KINDS):
+    """True when `form` has a review log of at least one of `kinds` and every such log answers the form's current
+    subject (the once-per-round guard's test, rerun_all.answered); False when any is stale, unreadable or none exists."""
+    sys.path.insert(0, str(ROOT / "tools" / "transcription"))
+    import families
+    import review_store
+    import rulings
+    import subjects
+    have = 0
+    for kind in kinds:
+        try:
+            if not rulings.has_log(kind, form, families.DEFAULT):
+                continue
+            have += 1
+            state = review_store.state(kind, form, families.DEFAULT, Y)
+            if state is review_store.NO_INDEX:
+                state = subjects.log_state(kind, form, Y, rulings.read_log(kind, form, families.DEFAULT))
+        except Exception:  # a log or document the subject code cannot read is treated as stale
+            return False
+        if state is not None:
+            return False
+    return have > 0
 
 
 def transcribed_lines(form):
@@ -498,6 +528,12 @@ def check(docs, ids):
         return transcribed[form] is None or line in transcribed[form]
     existed = {}
     year_forms_changed = {}
+    current_forms = {}
+
+    def is_current(form):
+        if form not in current_forms:
+            current_forms[form] = reviews_current(form)
+        return current_forms[form]
     assigned_by_merge = merge_verdicts()
     for bug, number, title, fields in bug_entries():
         if (number is not None and number < REQUIRED_FROM) or "Fix" not in fields:
@@ -543,7 +579,7 @@ def check(docs, ids):
         if base not in classm_logged:
             classm_logged[base] = current_docs(changed_logs(base, ("classm",)))
         unrefreshed = review_logs_due(siblings, logged[base], entry_touched(fix, year_forms_changed[base], ids), ids,
-                                      classm_logged[base], is_transcribed)
+                                      classm_logged[base], is_transcribed, is_current)
         if unrefreshed:
             problems.append(f"{bug}: no review log changed since {base} for sibling form(s): "
                             f"{', '.join(unrefreshed)}")
@@ -603,6 +639,8 @@ def self_test(docs, ids):
     assert review_logs_due({"b.helper", "b.y"}, set(), True, None, {"b"}, helper) == ["b"], \
         "a form is due while any of its sibling lines is not refreshed"
     assert review_logs_due({"b.helper"}, set(), True, None, set(), helper) == ["b"], "no changed log refreshes nothing"
+    assert review_logs_due({"a.x", "b.y", "c.z"}, set(), True, current=lambda form: form == "b") == ["a", "c"], \
+        "a sibling form whose logs answer its current subject is not due: a refresh would repeat the same requests"
     assert "person.one" in transcribed_lines("person") and "person.bonus_all" not in transcribed_lines("person"), \
         "person.bonus_all is a helper the transcription review does not compare"
     assert entry_touched({"a.x"}, {"a"}, None) and not entry_touched({"a.x"}, {"b"}, None), \

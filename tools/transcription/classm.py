@@ -19,6 +19,12 @@ A model of another family (families.py) writes <doc>.<family>.md with <doc>.<fam
 its fixtures to fixtures/<year>/classm.<family>.json with the family suffixed to each case id, and
 its raw prompts and responses under reviews/raw/classm/ (tracked: raw_evidence.py) with the same suffix; the Claude
 log and fixtures are untouched. The jobs file (.classm/jobs.json) and dry-run previews stay in the scratch .classm/.
+
+Every case of a document is sent the same system prompt, the instructions followed by the document's IRS text
+(system_for), and a request of its own amounts and lines; the receipt keeps the system prompt as <case>.system.txt.
+With CACHE_MIN_CASES cases or more a Claude run caches the system prompt: the first case runs alone and writes it,
+and the others read it. The dry run prints each request's characters as billed (spend.request_chars), which
+rerun_all.py prices.
 """
 import argparse, datetime, hashlib, json, os, re, subprocess, sys
 from fractions import Fraction
@@ -31,6 +37,7 @@ from taxyear import YEAR, Y, YEAR_ARGS  # noqa: E402
 import jurisdiction  # noqa: E402  (--jurisdiction ny: reviews/ny/<year>/classm/, fixtures/ny/<year>/)
 import families  # noqa: E402
 import rulings  # noqa: E402
+import spend  # noqa: E402
 import subjects  # noqa: E402
 from structured_text import inline, summary  # noqa: E402
 
@@ -42,13 +49,23 @@ LOGS = str(jurisdiction.ypath("reviews", Y, "classm"))
 JOBS_HEAP_MB = 16384
 # The engine's flag for the New York fixtures (classm-jobs seeds its corpus from them).
 ENGINE_ARGS = ["--ny"] if jurisdiction.NY else []
-PROMPT_POLICY = "worked-values-request-bound-v3"
+PROMPT_POLICY = "worked-values-request-bound-v4"
+# A document's IRS text is the system prompt of every one of its cases, and each case's request carries only its own
+# amounts and lines; with at least CACHE_MIN_CASES cases the claude transport caches the system prompt, so the cases
+# after the first read it from the cache. With fewer, writing the cache costs more than it saves.
+CACHE_MIN_CASES = 3
+SOURCE_HEADING = "# IRS text (archived snapshots; page markers show document, revision and page)"
 
 
 def fixture_path(family=families.DEFAULT):
     return str(jurisdiction.ypath("fixtures", Y, families.fixture_name(family)))
 SYSTEM = jurisdiction.system("You work IRS forms and worksheets by hand from the text given to you and the amounts you are "
                              "given. You have no tools and no other sources. Output only the YAML requested.")
+
+
+def system_for(excerpt):
+    """The system prompt of every case of a document: the instructions, then the document's IRS text."""
+    return f"{SYSTEM}\n\n{SOURCE_HEADING}\n\n{excerpt}"
 STATUS_WORDS = {"single": "Single", "mfj": "Married filing jointly", "mfs": "Married filing separately",
                 "hoh": "Head of household", "qss": "Qualifying surviving spouse"}
 
@@ -118,7 +135,7 @@ def given_name(g, fid, job=None):
     return f"{title_of(g['doc'])}: {inline(g['label'])}"
 
 
-def build_prompt(form_doc, excerpt, job):
+def build_prompt(form_doc, job):
     fid = form_doc["id"]
     given = []
     for g in job["given"]:
@@ -137,7 +154,7 @@ def build_prompt(form_doc, excerpt, job):
     # part of the handle (the form shared line numbers take) and is echoed back.
     fill = "\n".join(f'- line {handle(job, l)}: {inline(l["label"])} [value type: {l["type"]}]' for l in job["fill"])
     return jurisdiction.preface(f"""You are filling in one IRS form or worksheet by hand for one taxpayer, working ONLY from the IRS
-text provided below and the amounts given here. Do not rely on memory of the tax law or of any
+text given above (the section headed "IRS text") and the amounts given here. Do not rely on memory of the tax law or of any
 software. Follow the printed line instructions exactly, including every "if zero or less, enter -0-",
 every "smaller of" and "larger of", every skip instruction, and every filing-status choice.
 
@@ -176,14 +193,10 @@ lines:
     work: "<one short line showing the arithmetic or the rule applied>"
 
 No prose before or after the YAML.
-
-# IRS text (archived snapshots; page markers show document, revision and page)
-
-{excerpt}
 """)
 
 
-def build_entry_prompt(form_doc, excerpt, job):
+def build_entry_prompt(form_doc, job):
     """A keyed collection worked once per entry, or one instance of a shared definition."""
     fid = form_doc["id"]
     given = []
@@ -212,7 +225,7 @@ def build_entry_prompt(form_doc, excerpt, job):
         what = ("This document is filled in once per entry (one row or one record per person, employer, sale "
                 "or gift). Each entry below is named by its key; work every listed line for every entry.")
     return jurisdiction.preface(f"""You are working one IRS computation by hand for one taxpayer, working ONLY from the IRS text
-provided below and the amounts given here. Do not rely on memory of the tax law or of any software.
+given above (the section headed "IRS text") and the amounts given here. Do not rely on memory of the tax law or of any software.
 Follow the printed instructions exactly, including every test, every "if zero or less, enter -0-",
 every "smaller of" and "larger of", and every filing-status choice.
 
@@ -253,10 +266,6 @@ lines:
     work: "<one short line citing the rule or the arithmetic>"
 
 No prose before or after the YAML.
-
-# IRS text (archived snapshots; page markers show document, revision and page)
-
-{excerpt}
 """)
 
 
@@ -356,6 +365,20 @@ def same(a, b):
     return a.get("kind") == b.get("kind") and (a.get("cents") == b.get("cents") if a.get("kind") == "money" else a.get("value") == b.get("value"))
 
 
+def keep_system(base, prompt, system):
+    """Store the system prompt beside the receipt of `base` (<base>.system.txt) when that receipt is of this request,
+    so the raw evidence holds the IRS text each case was given."""
+    try:
+        with open(base + ".meta.json", encoding="utf-8") as f:
+            meta = json.load(f)
+    except (OSError, ValueError):
+        return
+    if (meta.get("prompt_sha256"), meta.get("system_sha256")) == tuple(hashlib.sha256(t.encode()).hexdigest()
+                                                                       for t in (prompt, system)):
+        with open(base + ".system.txt", "w", encoding="utf-8") as f:
+            f.write(system)
+
+
 def write_outputs(form_doc, model, jobs, runs, meta_all):
     """One log for the document and the fixture cases for it."""
     os.makedirs(LOGS, exist_ok=True)
@@ -371,7 +394,7 @@ def write_outputs(form_doc, model, jobs, runs, meta_all):
            f"| model requested | {model} |",
            f"| model reported | {', '.join(sorted({m for meta in meta_all.values() for m in meta.get('model_reported', [])})) or '-'} |",
            f"| prompt policy | {PROMPT_POLICY} |",
-           f"| system sha256 | {hashlib.sha256(SYSTEM.encode()).hexdigest()} |",
+           f"| system sha256 | {next(iter(meta_all.values())).get('system_sha256') or '-'} |",
            f"| reasoning effort | {next(iter(meta_all.values())).get('reasoning_effort') or 'provider default'} |",
            f"| output token budget | {next(iter(meta_all.values())).get('request_max_tokens') or 'transport default (65536 for DeepSeek)'} |",
            f"| subject sha256 | {subjects.current('classm', fid, Y)} |",
@@ -508,35 +531,46 @@ def main():
     excerpt, used = excerpt_for(cited, manifest())
     runs, meta_all = {}, {}
     family = families.family_of(a.model)
-    def work(job):
-        prompt = build_entry_prompt(form_doc, excerpt, job) if job.get("kind") else build_prompt(form_doc, excerpt, job)
+    system = system_for(excerpt)
+    cache = len(jobs) >= CACHE_MIN_CASES and family == "claude"
+    def work(job, first=False):
+        prompt = build_entry_prompt(form_doc, job) if job.get("kind") else build_prompt(form_doc, job)
         base = os.path.join(RAW, families.case_id(job["id"], family))
         sha = hashlib.sha256(prompt.encode()).hexdigest()
-        print(f"{job['id']}: prompt {len(prompt):,} chars, {len(job['fill'])} lines to fill, {len(job['given']) + len(job['own_inputs'])} amounts given")
+        priced = spend.request_chars(len(prompt), len(system), ("write" if first else "read") if cache else None)
+        print(f"{job['id']}: prompt {priced:,} chars as billed ({len(system):,} system{', cached' if cache else ''}, "
+              f"{len(prompt):,} case), {len(job['fill'])} lines to fill, {len(job['given']) + len(job['own_inputs'])} amounts given")
         if a.dry_run:
-            with open(preview_path(base), "w", encoding="utf-8") as f:
+            preview = preview_path(base)
+            with open(preview, "w", encoding="utf-8") as f:
                 f.write(prompt)
+            with open(preview[:-len(".prompt.txt")] + ".system.txt", "w", encoding="utf-8") as f:
+                f.write(system)
             return job['id'], None, None
-        text, meta = review_response(prompt, a.model, base, PROMPT_POLICY, a.from_response, SYSTEM, a.reasoning_effort, a.max_output_tokens,
-                                     "classm", job["id"])
+        try:
+            text, meta = review_response(prompt, a.model, base, PROMPT_POLICY, a.from_response, system, a.reasoning_effort,
+                                         a.max_output_tokens, "classm", job["id"], prompt_cache=cache)
+        finally:
+            if not a.from_response:
+                keep_system(base, prompt, system)
         verdicts, parse_error = extract_case(text)
         if parse_error:
             print(f"{job['id']}: reply not parsed ({parse_error}); its lines are MISSING", file=sys.stderr)
         return job['id'], {"verdicts": verdicts, "parse_error": parse_error, "raw": text, "prompt_sha": sha,
                            "used": used}, meta
-    if a.case_jobs == 1:
-        worked = map(work, jobs)
-        for ident, run, meta in worked:
+    def take(results):
+        for ident, run, meta in results:
             if run is not None:
                 runs[ident] = run
                 meta_all[ident] = meta
+    # The first case writes the cache the others read, so it runs alone before any other starts.
+    take([work(jobs[0], first=True)])
+    if a.case_jobs == 1:
+        take(map(work, jobs[1:]))
     else:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=a.case_jobs) as pool:
-            for ident, run, meta in pool.map(work, jobs):
-                if run is not None:
-                    runs[ident] = run
-                    meta_all[ident] = meta
+            take(pool.map(work, jobs[1:]))
     if a.dry_run:
         return
     path, counts = write_outputs(form_doc, a.model, jobs, runs, meta_all)

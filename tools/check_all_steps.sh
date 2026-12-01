@@ -58,9 +58,12 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 tier=light
 print_steps=0
+only=""
 args=()
 while [ "$#" -gt 0 ]; do
   case "$1" in
+    --only) only="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
+    --only=*) only="${1#--only=}"; shift ;;
     --print-steps) print_steps=1; shift ;;
     --tier) tier="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
     --tier=*) tier="${1#--tier=}"; shift ;;
@@ -88,7 +91,13 @@ case "$tier" in
   *) echo "check-all: unknown tier '$tier' (light, full or docs)" >&2; exit 2 ;;
 esac
 release_steps=" interview_length release_completeness ny_release_completeness release_screens ny_release_screens release_false_no ny_release_false_no "
+# only: with --only, the steps run are those named, each of the tier, and the ones the others read (only_always).
+only_always=" compile build check_self_test lean_build "
+in_only() {
+  [ -z "$only" ] || [[ "$only_always" == *" $1 "* ]] || [[ ",$only," == *",$1,"* ]]
+}
 in_tier() {
+  in_only "$1" || return 1
   if [[ "$release_steps" == *" $1 "* ]] && [ "${CHECK_ALL_RELEASE:-}" != 1 ]; then return 1; fi
   case "$tier" in
     full) return 0 ;;
@@ -111,6 +120,13 @@ scope_skip() {
   fi
   return 1
 }
+if [ -n "$only" ] && [ "$print_steps" = 0 ]; then
+  known="$(tools/check_all_steps.sh --tier "$tier" --print-steps "$@" | cut -f1)" || exit 2
+  IFS=, read -r -a wanted <<< "$only"
+  for w in "${wanted[@]}"; do
+    echo "$known" | grep -qxF -- "$w" || { echo "check-all: --only $w: not a step of the $tier tier (tools/check_all_steps.sh --tier $tier --print-steps)" >&2; exit 2; }
+  done
+fi
 node=(node engine/dist/main.js)
 times="$(git rev-parse --git-path check-all-times)"
 run_t0=$(date +%s)
@@ -118,6 +134,7 @@ run_t0=$(date +%s)
 finish() {
   echo "$(( $(date +%s) - run_t0 )) run:$tier" >> "$times"
   echo
+  cp "$times" "$times-$tier" 2>/dev/null || true
   python3 tools/check_times.py "$times" || true
   rm -rf "$logs"
 }
@@ -166,16 +183,58 @@ jstep() {
   step "ny_$name" "$@" $ny ${run_args[@]+"${run_args[@]}"}
 }
 
+# long_steps: the steps that take most of a full run. When a step of the full tier has failed, a long step still
+# running in the same wave is stopped and reported as skipped after the failure (CHECK_ALL_FAILFAST=0 lets it finish):
+# the run fails at the end of the wave in either case, and a green run is still one in which every step ran and passed.
+long_steps=" mutate ny_mutate interview_rules interview_length compare ny_compare engine_differential "
+
+# kill_tree PID: stop PID and everything it started.
+kill_tree() {
+  local all=("$1") i=0 c
+  while [ "$i" -lt "${#all[@]}" ]; do
+    for c in $(pgrep -P "${all[$i]}" 2>/dev/null || true); do all+=("$c"); done
+    i=$((i + 1))
+  done
+  kill "$1" 2>/dev/null || true
+  kill "${all[@]:1}" 2>/dev/null || true
+}
+
 # wave LABEL: wait for the steps started since the last wave (the stage LABEL), record the stage's wall
 # time and its steps, fail each step that passed without a line required of it (tools/step_output.py writes
-# what is missing to the step's log), print the logs in order, and stop the run if any step failed.
+# what is missing to the step's log), print the logs in order, and stop the run if any step failed. The names of
+# the steps that passed are appended to $CHECK_ALL_PASSED_FILE (tools/check_all.sh) before the run stops.
 wave() {
-  local i failed=() passed=() label="$1" joined lacking
+  local i failed=() passed=() cut=() label="$1" joined lacking rcs=() running first
   [ "${#pids[@]}" -gt 0 ] || return 0
-  for i in "${!pids[@]}"; do
-    [ -n "${pids[$i]}" ] || continue
-    if wait "${pids[$i]}"; then passed+=("${names[$i]}"); else failed+=("${names[$i]}"); fi
-  done
+  if [ "$tier" = full ] && [ "${CHECK_ALL_FAILFAST:-1}" != 0 ]; then
+    while :; do
+      running=0; first=""
+      for i in "${!pids[@]}"; do
+        [ -n "${pids[$i]}" ] && [ -z "${rcs[$i]:-}" ] || continue
+        if kill -0 "${pids[$i]}" 2>/dev/null; then running=1; else rcs[$i]=0; wait "${pids[$i]}" || rcs[$i]=$?; fi
+        [ "${rcs[$i]:-0}" = 0 ] || first="${first:+$first }${names[$i]}"
+      done
+      if [ "$running" = 1 ] && [ -n "$first" ]; then
+        for i in "${!pids[@]}"; do
+          [ -n "${pids[$i]}" ] && [ -z "${rcs[$i]:-}" ] && [[ "$long_steps" == *" ${names[$i]} "* ]] || continue
+          kill_tree "${pids[$i]}"; wait "${pids[$i]}" 2>/dev/null || true
+          rcs[$i]=skip; cut+=("${names[$i]}")
+          echo "skipped after failure: ${names[$i]} was stopped when $first failed" >> "$logs/${names[$i]}.log"
+        done
+      fi
+      [ "$running" = 1 ] || break
+      sleep 1
+    done
+    for i in "${!pids[@]}"; do
+      [ -n "${pids[$i]}" ] || continue
+      case "${rcs[$i]}" in 0) passed+=("${names[$i]}") ;; skip) ;; *) failed+=("${names[$i]}") ;; esac
+    done
+  else
+    for i in "${!pids[@]}"; do
+      [ -n "${pids[$i]}" ] || continue
+      if wait "${pids[$i]}"; then passed+=("${names[$i]}"); else failed+=("${names[$i]}"); fi
+    done
+  fi
   joined="${names[*]}"
   echo "$(( $(date +%s) - stage_t0 )) stage:$label ${joined// /,}" >> "$times"
   if lacking="$(python3 tools/step_output.py --logs "$logs" ${passed[@]+"${passed[@]}"})"; then
@@ -189,8 +248,14 @@ wave() {
     echo "== ${names[$i]}"
     cat "$logs/${names[$i]}.log"
   done
+  if [ -n "${CHECK_ALL_PASSED_FILE:-}" ]; then
+    for i in ${passed[@]+"${passed[@]}"}; do
+      case " ${failed[*]-} " in *" $i "*) ;; *) echo "$i" >> "$CHECK_ALL_PASSED_FILE" ;; esac
+    done
+  fi
   names=(); pids=()
   if [ "${#failed[@]}" -gt 0 ]; then
+    [ "${#cut[@]}" -eq 0 ] || echo "check-all: skipped after failure (not run to the end; the run is not green): ${cut[*]}" >&2
     echo "check-all: failed: ${failed[*]}" >&2
     exit 1
   fi

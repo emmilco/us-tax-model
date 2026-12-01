@@ -18,6 +18,10 @@
 # nothing else writes during the run, also adds its tree to the release list, which lets tools/release.sh tag
 # that tree without running the suite again. Start such a run with
 # `CHECK_ALL_RELEASE=1 ENGINE_CACHE=verify tools/check_all_bg.sh --wait --tier full`.
+# `--only STEP[,STEP...]` (or `--only @remaining`: every step not yet recorded as passed) reruns those steps, with the
+# compile and build stages, on a tree whose failed run of the same tier and year is recorded, and writes the green marker
+# only when every step of the tier has then passed on that exact tree (exit 3 when the named steps pass and others have
+# not); on another tree it is a diagnosis and never marks. It never adds to the release list.
 # On the branch next, or in the main worktree on the branch main, it first folds the finished agent-run rows into
 # research/costs/agent_runs.jsonl (tools/agent_runs_fold.py), so they are part of the tree it tests and
 # the commit that follows; AGENT_RUNS_FOLD=0 skips the fold (tools/release.sh sets it).
@@ -27,9 +31,12 @@ cd "$(git rev-parse --show-toplevel)"
 
 orig=("$@")
 tier=light
+only=""
 rest=()
 while [ "$#" -gt 0 ]; do
   case "$1" in
+    --only) only="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
+    --only=*) only="${1#--only=}"; shift ;;
     --tier) tier="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
     --tier=*) tier="${1#--tier=}"; shift ;;
     *) rest+=("$1"); shift ;;
@@ -57,7 +64,29 @@ year="$(year_of "$@")"
 default_year="$(year_of)"
 if [ "${AGENT_RUNS_FOLD:-1}" != 0 ]; then python3 tools/agent_runs_fold.py --if-main || exit 1; fi
 before="$(worktree_tree)"
-tools/check_all_steps.sh --tier "$tier" "$@"
+# The names of the steps this run passes, one per line under the header "<tree> <year>", are kept for the tier
+# (check_all_steps.sh appends each wave's). A rerun of named steps (--only) on the same tree completes the record
+# below; on any other tree it is a diagnosis only and leaves the record alone.
+rec="$(git rev-parse --git-path "check-all-steps-$tier")"
+resume=0
+if [ -n "$only" ]; then
+  if [ -s "$rec" ] && [ "$(head -n 1 "$rec")" = "$before $year" ]; then
+    resume=1
+  else
+    echo "check-all: no recorded $tier run of this exact tree and year (a run that failed with the tree unchanged leaves one):" \
+         "the rerun of $only is a diagnosis, whatever it finds" >&2
+    rec="$(mktemp)"
+    echo "$before $year" > "$rec"
+  fi
+  if [ "$only" = @remaining ]; then
+    only="$(steps_missing "$rec" "$before $year" "$tier" "$@" | paste -sd, -)"
+    [ -n "$only" ] || only=compile
+  fi
+else
+  echo "$before $year" > "$rec"
+fi
+export CHECK_ALL_PASSED_FILE="$rec"
+tools/check_all_steps.sh --tier "$tier" ${only:+--only "$only"} "$@"
 after="$(worktree_tree)"
 
 outside="$(git diff-tree -r --name-only "$before" "$after" | grep -vE '^(reports|rendered)/' || true)"
@@ -75,11 +104,19 @@ if [ "$year" != "$default_year" ]; then
   echo "check-all passed for $year; no green marker written (only a run on the default year, $default_year, is marked green)"
   exit 0
 fi
+if [ -n "$only" ]; then
+  missing="$(steps_missing "$rec" "$before $year" "$tier" "$@" | paste -sd' ' -)"
+  if [ "$resume" != 1 ] || [ -n "$missing" ]; then
+    if [ "$resume" != 1 ]; then why="this rerun is a diagnosis"; else why="not yet passed on this tree: $missing"; fi
+    echo "check-all: the steps named passed; the tree is not marked green: $why" >&2
+    exit 3
+  fi
+fi
 echo "$after" > "$marker"
 record_green "$after" "$tier"
 echo "check-all green ($tier tier): tree $after"
 bg_worktree="$(cd "$(git rev-parse --git-common-dir)" && pwd)/check-all-worktree"
-if [ "$tier" = full ] && release_mode && [ "$(pwd -P)" = "$(cd "$bg_worktree" 2>/dev/null && pwd -P)" ]; then
+if [ -z "$only" ] && [ "$tier" = full ] && release_mode && [ "$(pwd -P)" = "$(cd "$bg_worktree" 2>/dev/null && pwd -P)" ]; then
   record_green "$after" release
   echo "check-all green in release mode: tree $after (tools/release.sh tags it without another run)"
 fi

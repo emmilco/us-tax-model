@@ -34,6 +34,8 @@ import migrate_line_subjects as ML
 import input_context
 import os
 
+T.REUSE_EVIDENCE = ()  # a test request never finds a stored reply outside its own temporary folder
+
 # DeepSeek is a qualified, callable family (families.json): its transport, token budget and comparison
 # paths run here without an override. A test of a family that is not callable (gpt) passes
 # --uncallable-family itself, and FamilyTiers checks the refusal.
@@ -1053,16 +1055,17 @@ class ConcurrentWorkedReceipts(unittest.TestCase):
     def test_concurrent_cases_keep_their_own_prompt_response_and_identity(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp, 'jobs.json')
-            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in (1, 2)]
+            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in (1, 2, 3)]
             path.write_text(json.dumps({'jobs': jobs}))
             barrier = threading.Barrier(2)
-            def reply(prompt, model, base, *args):
-                barrier.wait(timeout=5)
+            def reply(prompt, model, base, *args, **kw):
+                if prompt != 'classm.fake.1':  # the first case runs alone; the others side by side
+                    barrier.wait(timeout=5)
                 return 'lines: []\n# ' + prompt, {'cost_usd': 0}
             with patch.object(M, 'JOBS', str(path)), patch.object(M, 'RAW', temp), \
                     patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake', 'lines': []}), \
                     patch.object(M, 'manifest', return_value={}), patch.object(M, 'excerpt_for', return_value=('SOURCE', [])), \
-                    patch.object(M, 'build_prompt', side_effect=lambda form, excerpt, job: job['id']), \
+                    patch.object(M, 'build_prompt', side_effect=lambda form, job: job['id']), \
                     patch.object(M, 'review_response', side_effect=reply), \
                     patch.object(M, 'write_outputs', return_value=('LOG', {'AGREE': 0, 'DISAGREE': 0, 'SKIPPED': 0, 'MISSING': 0})) as write, \
                     patch.object(sys, 'argv', ['classm.py', '--doc', 'fake', '--model', 'deepseek-flash', '--case-jobs', '2']):
@@ -1596,7 +1599,7 @@ class ClassMReplyHandles(unittest.TestCase):
     def test_prompt_does_not_parenthesise_the_value_type_after_the_line_number(self):
         job = {"given": [], "own_inputs": [], "collections": {}, "status": "single",
                "fill": [{"id": "x.line1", "printed": "1", "label": "Enter the gain", "type": "NonNegDollars"}]}
-        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, "", job)
+        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, job)
         self.assertNotIn("line 1 (NonNegDollars)", prompt)
         self.assertIn("- line 1: Enter the gain [value type: NonNegDollars]", prompt)
 
@@ -1893,12 +1896,12 @@ class ClassMProvenance(unittest.TestCase):
         self.jobs.write_text(json.dumps({"jobs": [self.job]}))
         self.base = str(Path(self.temp.name) / "classm.fake.1.deepseek")
         with patch.object(T, "call_model", return_value=("lines: []", {"model_reported": ["deepseek-v4-pro"]})):
-            T.review_response("AMOUNT 1", "deepseek-v4-pro", self.base, M.PROMPT_POLICY, system=M.SYSTEM)
+            T.review_response("AMOUNT 1", "deepseek-v4-pro", self.base, M.PROMPT_POLICY, system=M.system_for("SOURCE"))
 
     def run_main(self, extra, stale="planted: the build is stale"):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import build_fresh
-        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake", "lines": []}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, e, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
+        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake", "lines": []}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
             try:
                 M.main()
             finally:
@@ -1930,6 +1933,109 @@ class ClassMProvenance(unittest.TestCase):
         self.assertEqual(self.written, 0)
         self.assertTrue(Path(self.base + ".preview.prompt.txt").exists())
         self.assertEqual(saved, {s: Path(self.base + s).read_bytes() for s in saved})
+
+
+class ClassMSharedSource(unittest.TestCase):
+    """Every case of a document gets the document's IRS text as its system prompt; a Claude run of
+    CACHE_MIN_CASES cases or more caches it, with the first case run alone before the others."""
+
+    def run_cases(self, n, model, case_jobs=1, dry=False):
+        calls, active, order = [], [0], []
+        lock = threading.Lock()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, 'jobs.json')
+            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in range(1, n + 1)]
+            path.write_text(json.dumps({'jobs': jobs}))
+            def reply(prompt, model, base, policy, from_response, system, *args, prompt_cache=False, **kw):
+                with lock:
+                    active[0] += 1
+                    order.append((prompt, active[0]))
+                calls.append((prompt, system, prompt_cache))
+                with lock:
+                    active[0] -= 1
+                return 'lines: []', {'cost_usd': 0}
+            out = io.StringIO()
+            with patch.object(M, 'JOBS', str(path)), patch.object(M, 'RAW', temp), \
+                    patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake', 'lines': []}), \
+                    patch.object(M, 'manifest', return_value={}), patch.object(M, 'excerpt_for', return_value=('SOURCE PAGES', [])), \
+                    patch.object(M, 'build_prompt', side_effect=lambda form, job: job['id']), \
+                    patch.object(M, 'review_response', side_effect=reply), \
+                    patch.object(M, 'write_outputs', return_value=('LOG', {'AGREE': 0, 'DISAGREE': 0, 'SKIPPED': 0, 'MISSING': 0})), \
+                    patch.object(sys, 'argv', ['classm.py', '--doc', 'fake', '--model', model, '--case-jobs', str(case_jobs),
+                                               *(['--dry-run'] if dry else [])]), \
+                    contextlib.redirect_stdout(out):
+                try:
+                    M.main()
+                except SystemExit:
+                    pass
+            return calls, order, out.getvalue()
+
+    def test_source_is_the_system_prompt_and_not_in_the_case_request(self):
+        job = {"given": [], "own_inputs": [], "collections": {}, "status": "single",
+               "fill": [{"id": "x.line1", "printed": "1", "label": "Enter the gain", "type": "NonNegDollars"}]}
+        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, job)
+        self.assertNotIn(M.SOURCE_HEADING, prompt)
+        self.assertIn('the IRS\ntext given above (the section headed "IRS text")', prompt)
+        system = M.system_for("PAGE TEXT")
+        self.assertTrue(system.startswith(M.SYSTEM) and system.endswith(M.SOURCE_HEADING + "\n\nPAGE TEXT"))
+
+    def test_three_claude_cases_cache_one_system_and_the_first_runs_alone(self):
+        calls, order, _ = self.run_cases(4, 'claude-opus-5-5', case_jobs=3)
+        self.assertEqual({c[1] for c in calls}, {M.system_for('SOURCE PAGES')})
+        self.assertTrue(all(c[2] for c in calls))
+        self.assertEqual(order[0], ('classm.fake.1', 1))
+
+    def test_fewer_cases_or_another_family_do_not_cache(self):
+        for n, model in ((2, 'claude-opus-5-5'), (4, 'deepseek-flash')):
+            calls, _, _ = self.run_cases(n, model)
+            self.assertEqual(len(calls), n)
+            self.assertFalse(any(c[2] for c in calls), (n, model))
+
+    def test_dry_run_prints_the_characters_as_billed(self):
+        system = len(M.system_for('SOURCE PAGES'))
+        _, _, out = self.run_cases(3, 'claude-opus-5-5', dry=True)
+        sizes = [int(n.replace(',', '')) for n in re.findall(r"prompt ([\d,]+) chars", out)]
+        case = len('classm.fake.1')
+        self.assertEqual(sizes, [M.spend.request_chars(case, system, 'write'), M.spend.request_chars(case, system, 'read'),
+                                 M.spend.request_chars(case, system, 'read')])
+        _, _, out = self.run_cases(2, 'claude-opus-5-5', dry=True)
+        self.assertEqual([int(n.replace(',', '')) for n in re.findall(r"prompt ([\d,]+) chars", out)], [case + system] * 2)
+
+    def test_receipt_keeps_the_system_prompt_of_its_own_request(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = str(Path(temp, 'classm.fake.1'))
+            with patch.object(T, 'call_model', return_value=('lines: []', {'model_reported': ['claude-opus-5-5']})):
+                T.review_response('CASE', 'claude-opus-5-5', base, M.PROMPT_POLICY, system=M.system_for('S'))
+            M.keep_system(base, 'OTHER CASE', M.system_for('S'))
+            self.assertFalse(Path(base + '.system.txt').exists())
+            M.keep_system(base, 'CASE', M.system_for('S'))
+            self.assertEqual(Path(base + '.system.txt').read_text(), M.system_for('S'))
+
+
+class ClaudeTransportCache(unittest.TestCase):
+    def call(self, system, prompt_cache):
+        result = json.dumps({"type": "result", "subtype": "success", "result": "ok", "modelUsage": {}, "total_cost_usd": 0})
+        seen = {}
+        def fake(cmd, **kw):
+            seen["cmd"], seen["env"] = cmd, kw["env"]
+            if "--system-prompt-file" in cmd:
+                seen["file"] = Path(cmd[cmd.index("--system-prompt-file") + 1]).read_text()
+            return subprocess.CompletedProcess(cmd, 0, result, "")
+        with patch.object(T.subprocess, "run", side_effect=fake), patch.dict(os.environ, {"DISABLE_PROMPT_CACHING": "1"}):
+            T._call_claude("P", "claude-opus-5-5", 10, system, prompt_cache)
+        return seen
+
+    def test_caching_is_off_unless_asked(self):
+        self.assertEqual(self.call("S", False)["env"].get("DISABLE_PROMPT_CACHING"), "1")
+        self.assertNotIn("DISABLE_PROMPT_CACHING", self.call("S", True)["env"])
+
+    def test_a_long_system_prompt_is_sent_as_a_file(self):
+        short = self.call("S", False)["cmd"]
+        self.assertEqual(short[short.index("--system-prompt") + 1], "S")
+        long = "x" * (T.SYSTEM_ARG_MAX + 1)
+        seen = self.call(long, True)
+        self.assertNotIn("--system-prompt", seen["cmd"])
+        self.assertEqual(seen["file"], long)
 
 
 class ResponseProvenance(unittest.TestCase):
@@ -2013,6 +2119,96 @@ class ResponseProvenance(unittest.TestCase):
             T.main()
         self.assertTrue(Path(self.base + ".preview.prompt.txt").exists())
         self.assertEqual(before, {suffix: Path(self.base + suffix).read_bytes() for suffix in before})
+
+
+class ReplyReuseAndReasons(unittest.TestCase):
+    """A request a stored receipt answered is not sent again unless forced; every ledger row says why it was made."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.raw = Path(self.temp.name, "raw")
+        (self.raw / "old").mkdir(parents=True)
+        self.base = str(self.raw / "case")
+        self.model = "claude-test"
+        self.env = patch.dict(os.environ, {}, clear=False)
+        self.env.start()
+        for k in (T.RERUN_REASON_ENV, T.CALL_REASON_ENV):
+            os.environ.pop(k, None)
+        self.patches = [patch.object(T, "RAW", str(self.raw)), patch.object(T, "SCRATCH", self.temp.name),
+                        patch.object(T, "REUSE_EVIDENCE", (str(self.raw),))]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.env.stop()
+        self.temp.cleanup()
+
+    def rows(self):
+        path = Path(self.temp.name, T.LEDGER_NAME)
+        return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+
+    def review(self, base=None, prompt="PROMPT", system="SYSTEM", reply="RESPONSE"):
+        def transport(p, model, timeout, system):
+            return reply, {"model_reported": [model], "usage": {}, "cost_usd": 0.5}
+        with patch.object(families, "require_callable"), patch.object(families, "require_selected_model"), \
+                patch.object(T, "_call_claude", side_effect=transport) as call:
+            text, meta = T.review_response(prompt, self.model, base or self.base, T.PROMPT_POLICY, system=system,
+                                           kind="classm", subject="s")
+        return text, meta, call.call_count
+
+    def test_the_same_request_reuses_the_stored_reply_at_no_cost(self):
+        os.environ[T.CALL_REASON_ENV] = "first review"
+        self.assertEqual(self.review()[2], 1)
+        os.environ[T.CALL_REASON_ENV] = "content change"
+        text, meta, calls = self.review(reply="OTHER")
+        self.assertEqual((text, calls, meta["cost_usd"]), ("RESPONSE", 0, 0.0))
+        text, meta, calls = self.review(base=str(self.raw / "old" / "moved"))  # another base finds it by walking
+        self.assertEqual((text, calls), ("RESPONSE", 0))
+        self.assertEqual(Path(str(self.raw / "old" / "moved") + ".response.txt").read_text(), "RESPONSE")
+        self.assertEqual(meta["reused_from"], os.path.relpath(self.base, T.ROOT))
+        first, again, moved = self.rows()
+        self.assertEqual((first["reason"], first["scope"]), ("first review", "whole"))
+        self.assertEqual((again["reason"], again["requested_reason"], again["estimated_cost_usd"], again["transport"]),
+                         ("reused", "content change", 0.0, "reused"))
+        self.assertEqual(again["response_sha256"], first["response_sha256"])
+        self.assertEqual(moved["reason"], "reused")
+
+    def test_a_different_request_or_a_forced_rerun_calls(self):
+        self.review()
+        for kwargs in ({"prompt": "OTHER"}, {"system": "OTHER SYSTEM"}):
+            with self.subTest(**kwargs):
+                self.assertEqual(self.review(base=str(self.raw / "x"), **kwargs)[2], 1)
+        os.environ[T.RERUN_REASON_ENV] = "owner asked"
+        text, _, calls = self.review(reply="FRESH")
+        self.assertEqual((text, calls), ("FRESH", 1))
+        self.assertEqual(self.rows()[-1]["reason"], "force-rerun")
+        self.assertEqual(self.rows()[-1]["rerun_reason"], "owner asked")
+
+    def test_a_truncated_or_edited_receipt_is_not_reused(self):
+        self.review()
+        meta = json.loads(Path(self.base + ".meta.json").read_text())
+        Path(self.base + ".meta.json").write_text(json.dumps({**meta, "finish_reason": "length"}))
+        self.assertEqual(self.review(base=str(self.raw / "y"))[2], 1)
+        Path(str(self.raw / "y") + ".prompt.txt").write_text("PROMPT edited")
+        Path(self.base + ".meta.json").write_text(json.dumps(meta))
+        Path(self.base + ".prompt.txt").write_text("PROMPT edited")
+        self.assertEqual(self.review(base=str(self.raw / "z"))[2], 1)
+
+    def test_a_call_repeating_a_failed_one_is_a_retry(self):
+        os.environ[T.CALL_REASON_ENV] = "content change"
+        with patch.object(families, "require_callable"), patch.object(families, "require_selected_model"), \
+                patch.object(T, "_call_claude", side_effect=RuntimeError("down")):
+            with self.assertRaises(RuntimeError):
+                T.review_response("PROMPT", self.model, self.base, T.PROMPT_POLICY, system="SYSTEM")
+        self.review()
+        failed, retried = self.rows()
+        self.assertEqual((failed["reason"], retried["reason"]), ("content change", "retry"))
+        self.assertEqual(T.call_reason("PROMPT", self.model), "content change", "a later call is not a retry")
+
+    def test_every_reason_is_named(self):
+        for r in ("first review", "content change", "sibling refresh", "force-rerun", "release sample", "retry", "reused"):
+            self.assertIn(r, T.CALL_REASONS)
 
 
 class CostLedger(unittest.TestCase):
@@ -2156,6 +2352,26 @@ class CostSummary(unittest.TestCase):
         self.assertEqual({k: g["estimated_usd"] for k, g in groups.items()},
                          {("2025", "ny"): 8.0, ("2025", "us"): 20.0, ("2026", "ny"): 2.0, ("2026", "us"): 1.0})
         self.assertEqual(groups[("2025", "us")]["unpriced"], 1)
+
+    def test_summary_breaks_spend_down_by_reason(self):
+        import costs
+        rows = [{"reason": "content change", "estimated_cost_usd": 1.0}, {"reason": "sibling refresh: BUG-0950", "estimated_cost_usd": 2.0},
+                {"reason": "reused", "estimated_cost_usd": 0.0}, {"rerun_reason": "owner asked", "estimated_cost_usd": 4.0},
+                {"estimated_cost_usd": 8.0}]
+        groups = costs.summarize(rows, ["reason"])
+        self.assertEqual({k[0]: g["estimated_usd"] for k, g in groups.items()},
+                         {"content change": 1.0, "sibling refresh": 2.0, "reused": 0.0, "force-rerun": 4.0, "unrecorded": 8.0})
+
+    def test_a_reused_reply_does_not_price_a_call(self):
+        import spend
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "costs.jsonl")
+            row = {"outcome": "ok", "tool": "classm.py", "model_requested": "claude-opus-5-5", "prompt_chars": 1000,
+                   "timestamp": "2026-11-30T00:00:00+00:00"}
+            path.write_text("".join(json.dumps({**row, **extra}) + "\n" for extra in
+                                    ({"estimated_cost_usd": 1.0}, {"estimated_cost_usd": 0.0, "reason": "reused"})))
+            fixed, per = spend.prices(str(path))[("classm.py", "claude")]
+        self.assertAlmostEqual(fixed + per * 1000, 1.0)
 
 
 class SourceCatalog(unittest.TestCase):

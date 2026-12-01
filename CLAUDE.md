@@ -88,9 +88,26 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
   changed in what that check verifies. The commit guard still requires a green light-tier record of the exact tree;
   where a rerun would be purely ceremonial, the owner decides (on 2026-11-15, three commits with `--no-verify`). A
   release whose tree is already release-green reruns nothing (`tools/release.sh`).
-- **Background waits (owner decision 2026-11-07; `pgrep -f` refused by tools/claude_hooks/bash_guard.py).** Never wait with `pgrep -f "<pattern>"` (it matches
-  the waiting shell itself, so the wait never ends) or for a marker in the log of a run that may be
-  killed. Wait on a pid or poll `tools/check_all_bg.sh --status`, always with a timeout, one wait per task.
+- **Background waits (owner decision 2026-11-07; wait discipline 2026-11-30; tools/claude_hooks/bash_guard.py refuses
+  `pgrep -f`, a foreground `timeout` above 270 s and `sleep` above 270 s).** An agent's prompt cache lives five minutes
+  after its last request; a longer pause rewrites its whole context at 1.25 times the price, and waits and polls were
+  about 31% of agent spend in the 2026-11-22 to 11-30 transcripts. So:
+  - A run longer than a few minutes (check-all, a mutation or release run, a review batch) goes in the background:
+    `tools/check_notify.sh [--commit MSGFILE]` for check-all, with `run_in_background`; then do other work, or end the
+    turn and resume on the notification, which carries the run's record (`--status` reads it again).
+  - A lane whose only remaining step is the commit hands back with the check running, detached
+    (`nohup tools/check_notify.sh --commit MSGFILE >/dev/null 2>&1 &`), naming its worktree; the coordinator reads the
+    record with `tools/check_notify.sh --status` there (`commit=` says whether the commit was made).
+  - A run queued for a check-all slot can wait an hour (`tools/check_slot.py --status` lists the waiters). Its cost to an
+    agent is per wake, not per minute: never poll a queued or running check, and never watch one with a Monitor
+    (each printed line wakes the agent; bash_guard.py refuses a Monitor on check-all state). Submit it in the
+    background and do other work or end the turn; the one completion notification carries the record.
+  - Only a wait that must block the next step, with nothing else to do, is taken in steps (`tools/check_notify.sh
+    --wait`, `tools/wait_step.sh --pid|--file|--until`; 150 s by default, at most 270 s), never in one long call and
+    never with a bare `sleep` loop.
+  - Never wait with `pgrep -f "<pattern>"` (it matches the waiting shell itself, so the wait never ends) or for a
+    marker in the log of a run that may be killed. Wait on a pid, the record of `check_notify.sh`, or
+    `tools/check_all_bg.sh --status`, one wait per task.
 - **Usage is no longer scarce (owner, 2026-11-22).** The owner is back on Ultra and asked for heavy parallel work with
   agent autonomy. The linear one-unit-at-a-time rule of 2026-11-16 has ended; the parallel-work bullet below governs
   again. The cost rules of the inference-cost bullet (review only what changed, rerun guards, `--approve-cost`) still
@@ -108,9 +125,21 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
     when a new input id collides with one another live branch adds (same id, different definition), and holds `inputs`
     on the integration path (`next`, `integrate*`), one integration at a time (tools/README.md, "Form claims"). A
     stacked lane that edits a form its base lane holds is refused until that claim is released (`claims.py release`).
+  - Tool-call budget. Every brief states `Budget: <tool calls>`, about 150 for a lane (`tools/claude_hooks/agents.py`
+    reminds the launching session when the line is missing; it does not refuse). An agent's cost grows with each call,
+    since every request resends the whole context; past its budget an agent commits what is done, writes what is left
+    into its lane note, and hands back, and a fresh agent continues from the note. Split work into lanes that fit the
+    budget rather than raising it.
   - Scouts before fixes. Read-only adversarial scouts and independent reviews of each lane's diff find most medium and
     high defects for a fraction of a fix lane's cost; fix lanes start from their reports, and every finding is
     reproduced against the archived source before it is fixed.
+  - Verified queue. Before lanes launch, a read-only planning scout checks every row of the wave's queue against the
+    base the lanes branch from: each cited bug or task is still open in its register and still reproduces, each named
+    gate, line or file exists as described, and the row is not already done on `next`. A row that fails is corrected or
+    dropped before a lane is briefed with it; a brief cites the scout's check, not the row's original source.
+  - Coordinator turns. Every coordinator turn resends the whole session. Reply to an interim agent notification only
+    when it changes what the coordinator does; batch status checks into one tool call (one `git log`/`--status` sweep
+    over the worktrees, not one call per lane); and wait for lanes by their completion notifications, not by polling.
   - Integration. One integration agent per batch applies the lanes in order (3-way), assigns pending bug ids, runs one
     light check and makes one commit; `next` is moved only by fast-forward and only if it has not moved meanwhile.
     After a batch that changes forms, run the release-mode full tier once rather than discovering its failures at
@@ -126,6 +155,9 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
   - Machine load. Builds and checks run outside the check slots overload the machine (load above 100 on 18 cores
     stretched a 15-minute build to hours). Keep concurrent building lanes to what the slots admit, and lower the priority
     of non-critical work when an integration is on the critical path.
+  - Check slots. A wave runs no more check-heavy lanes at once than `CHECK_ALL_MAX_RUNS` slots admit (two), counting
+    the integration. A long single-holder job (mutation, a bisect, a full-tier run) holds a slot for its whole run, so
+    it is scheduled when no lane is about to check, or the wave's lanes are cut to the remaining slot.
   - Commits from worktrees: `PATH=~/.pyenv/versions/3.13.6/bin:$PATH git -c core.hooksPath=tools/hooks commit -F <file>`
     (runs the tree's own hook; not a bypass).
   - Wave records: queue, briefs and lane notes go in `.claude/wave-<date>/` (untracked records, not guidance); decisions

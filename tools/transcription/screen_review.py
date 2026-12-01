@@ -368,13 +368,20 @@ def as_sample(flat):
     return unit, smp
 
 
+def unit_form(key, unit, lines):
+    """The form a unit belongs to: a gate's (gates.unit_form), else the screen's own line's."""
+    if key.startswith("gate:"):
+        return gates.unit_form(unit, lines)
+    return lines[key][0] if key in lines else None
+
+
 def plan(sc, lines, mani, records, asked, force, price, model):
     """One entry per selected unit: {screen, subject, n, note, jobs}, as completeness_review.plan."""
     out = []
     for key, unit in sc.items():
         subject = subject_of(key, unit, lines, mani)
         rec = records.get(key)
-        n, beyond = samples.wanted(rec, subject, asked)
+        n, beyond = samples.wanted(rec, subject, asked, unit_form(key, unit, lines))
         entry = {"screen": key, "unit": unit, "subject": subject, "jobs": []}
         if n == 0:
             entry["note"] = "satisfied: its current subject has the milestone's samples"
@@ -433,6 +440,7 @@ def main():
         return
     if a.force_rerun:
         os.environ[spend.REASON_ENV] = a.force_rerun
+    os.environ.setdefault(spend.CALL_REASON_ENV, "release sample")  # the ledger reason of an unforced sample
     by_key = {e["screen"]: e for e in planned if e["jobs"]}
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         results = list(ex.map(lambda j: (j, run_one(j["form"], by_key[j["form"]]["unit"][1], lines, mani, a.model, False, False,

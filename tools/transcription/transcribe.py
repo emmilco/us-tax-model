@@ -1808,6 +1808,13 @@ def preview_path(base):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     return path
 RERUN_REASON_ENV = "REVIEW_RERUN_REASON"  # a forced rerun's reason, recorded in each ledger row it writes
+CALL_REASON_ENV = "REVIEW_CALL_REASON"    # why the calling tool makes its calls (CALL_REASONS), set by that tool
+# The ledger's `reason` for a call: what the calling tool says (CALL_REASON_ENV, or call_model's `reason`), except that a
+# forced rerun is always "force-rerun" and a call repeating one that failed is "retry". A text after a colon names the
+# case ("sibling refresh: BUG-0950"); costs.py --by reason groups on the part before it.
+CALL_REASONS = ("first review", "content change", "sibling refresh", "force-rerun", "release sample", "retry", "reused",
+                "unspecified")
+REUSE_EVIDENCE = (os.path.join(ROOT, "reviews", "raw"), SCRATCH, os.path.join(ROOT, ".classm"))
 PRICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prices.json")
 TOOL_KINDS = {"transcribe.py": "transcription", "render_compare.py": "render", "classm.py": "classm",
               "completeness_review.py": "completeness", "screen_review.py": "screen", "false_no_review.py": "false_no",
@@ -1815,8 +1822,34 @@ TOOL_KINDS = {"transcribe.py": "transcription", "render_compare.py": "render", "
               "transcribe_tables.py": "tables", "transport_check.py": "transport-check"}
 
 
+def call_reason(prompt, model, explicit=None, ledger=None):
+    """The ledger `reason` of a call about to be made (CALL_REASONS): "force-rerun" under RERUN_REASON_ENV; "retry" when
+    the ledger holds a failed call of the same prompt and model and no successful one; else `explicit`, else
+    CALL_REASON_ENV, else "unspecified"."""
+    if os.environ.get(RERUN_REASON_ENV):
+        return "force-rerun"
+    sha = hashlib.sha256(prompt.encode()).hexdigest()
+    failed = ok = False
+    try:
+        with open(ledger or ledger_path(), encoding="utf-8") as f:
+            for line in f:
+                if sha not in line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if r.get("prompt_sha256") == sha and r.get("model_requested") == model and r.get("reason") != "reused":
+                    ok, failed = (True, failed) if r.get("outcome") == "ok" else (ok, True)
+    except OSError:
+        pass
+    if failed and not ok:
+        return "retry"
+    return explicit or os.environ.get(CALL_REASON_ENV) or "unspecified"
+
+
 def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_effort=None, max_output_tokens=None,
-               kind=None, subject=None, year=None, jurisdiction_id=None):
+               kind=None, subject=None, year=None, jurisdiction_id=None, prompt_cache=False, reason=None):
     """One fixed-prompt call; returns (text, meta). The transport follows the model name:
     `claude*` runs `claude -p` in print mode with no tools; `deepseek*` posts to DeepSeek's
     hosted OpenAI-compatible endpoint; `gpt*` runs `codex exec` in an empty read-only scratch
@@ -1827,20 +1860,22 @@ def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_e
     a receipt or meta. kind and subject name the review (transcription, render, classm,
     completeness, screen, false_no) and its form; kind defaults from the calling script. year and
     jurisdiction_id (us or ny) name the tax year and jurisdiction the call is spent on; they default to
-    the run's own (--year, --jurisdiction)."""
+    the run's own (--year, --jurisdiction). prompt_cache lets the claude transport write and read a prompt
+    cache (_call_claude); the other transports ignore it. The row's `reason` is call_reason(prompt, model, reason)."""
     import time
     families.require_callable(model)
     families.require_selected_model(model)
     if not model.startswith("deepseek") and (reasoning_effort is not None or max_output_tokens is not None):
         raise ValueError("reasoning/output-budget options are supported only by the DeepSeek transport")
     if model.startswith("claude"):
-        transport, call = "claude-print", lambda: _call_claude(prompt, model, timeout, system)
+        transport, call = "claude-print", lambda: _call_claude(prompt, model, timeout, system, prompt_cache)
     elif model.startswith("deepseek"):
         transport, call = "deepseek", lambda: _call_deepseek(prompt, model, timeout, system, reasoning_effort, max_output_tokens)
     elif model.startswith("gpt"):
         transport, call = "codex-exec", lambda: _call_codex(prompt, model, timeout, system)
     else:
         raise ValueError(f"no transport for model {model!r}: a model name begins with 'claude', 'deepseek' or 'gpt'")
+    why = call_reason(prompt, model, reason)
     started, clock = datetime.datetime.now(datetime.timezone.utc), time.monotonic()
     meta, outcome, text = None, "ok", None
     try:
@@ -1854,7 +1889,7 @@ def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_e
     finally:
         try:
             record_cost(started, time.monotonic() - clock, model, transport, prompt, system, meta, outcome, kind, subject,
-                        response=text, year=year, jurisdiction_id=jurisdiction_id)
+                        response=text, year=year, jurisdiction_id=jurisdiction_id, reason=why)
         except Exception as ex:  # the ledger must never lose or alter a review result
             print(f"warning: cost ledger not written: {type(ex).__name__}: {ex}", file=sys.stderr)
 
@@ -1911,10 +1946,12 @@ def response_sha256(text):
 
 
 def record_cost(started, seconds, model, transport, prompt, system, meta, outcome, kind=None, subject=None, response=None,
-                year=None, jurisdiction_id=None):
+                year=None, jurisdiction_id=None, reason=None, reused_from=None):
     """Append one JSON line to the cost ledger (ledger_path()): one write() on an O_APPEND descriptor, so lines from
     concurrent processes do not interleave. The row's year (int) and jurisdiction ("us" or "ny") are
-    the arguments, else the run's own: --year (taxyear.YEAR) and --jurisdiction (jurisdiction.J)."""
+    the arguments, else the run's own: --year (taxyear.YEAR) and --jurisdiction (jurisdiction.J). `reason` is why the
+    call was made (CALL_REASONS); `scope` is "lines" for a run given --lines, else "whole". A reply reused from a stored
+    receipt (`reused_from`, its base relative to the repository) is a row of reason "reused" costing nothing."""
     year = YEAR if year is None else year
     jurisdiction_id = jurisdiction.J if jurisdiction_id is None else jurisdiction_id
     if not isinstance(year, int) or isinstance(year, bool) or jurisdiction_id not in jurisdiction.JURISDICTIONS:
@@ -1922,10 +1959,13 @@ def record_cost(started, seconds, model, transport, prompt, system, meta, outcom
     tool = os.path.basename(sys.argv[0]) if sys.argv and sys.argv[0] else "-"
     meta = meta or {}
     usage = meta.get("usage") or {}
-    try:
-        estimated, basis = estimate_cost(model, usage, meta.get("cost_usd"), started)
-    except (OSError, ValueError, KeyError, TypeError) as ex:
-        estimated, basis = None, f"price table unreadable: {type(ex).__name__}"
+    if reused_from is not None:
+        estimated, basis = 0.0, "reused a stored reply; no call made"
+    else:
+        try:
+            estimated, basis = estimate_cost(model, usage, meta.get("cost_usd"), started)
+        except (OSError, ValueError, KeyError, TypeError) as ex:
+            estimated, basis = None, f"price table unreadable: {type(ex).__name__}"
     record = {"timestamp": started.isoformat(timespec="seconds"), "tool": tool,
               "kind": kind or TOOL_KINDS.get(tool, "unknown"), "subject": subject,
               "year": year, "jurisdiction": jurisdiction_id,
@@ -1935,7 +1975,14 @@ def record_cost(started, seconds, model, transport, prompt, system, meta, outcom
               "response_sha256": response_sha256(response) if isinstance(response, str) else None,
               "usage": usage, "cost_usd": meta.get("cost_usd"),
               "estimated_cost_usd": estimated, "price_basis": basis,
-              "duration_s": round(seconds, 3), "outcome": outcome}
+              "duration_s": round(seconds, 3), "outcome": outcome,
+              "reason": "reused" if reused_from is not None else (reason or "unspecified"),
+              "scope": "lines" if "--lines" in (sys.argv or []) else "whole",
+              "system_sha256": hashlib.sha256(system.encode()).hexdigest()}
+    if reused_from is not None:
+        record["reused_from"] = reused_from
+        if reason and reason != "reused":
+            record["requested_reason"] = reason
     if os.environ.get(RERUN_REASON_ENV):
         record["rerun_reason"] = os.environ[RERUN_REASON_ENV]  # rerun_all.py --force-rerun
     granted = families.override()
@@ -1950,14 +1997,28 @@ def record_cost(started, seconds, model, transport, prompt, system, meta, outcom
         os.close(fd)
 
 
-def _call_claude(prompt, model, timeout, system):
+SYSTEM_ARG_MAX = 32_000  # a longer system prompt goes to `claude -p` as a file (the argument list is bounded)
+
+
+def _call_claude(prompt, model, timeout, system, prompt_cache=False):
+    """A review call is one-shot: a prompt cache written for it is read only by a later call that sends the same
+    system prompt, and writing one costs more than plain input, so caching is off unless the caller asks for it
+    (class M sends one form's IRS text as the system prompt of each of its cases)."""
+    import tempfile
     cmd = ["claude", "-p", "--no-session-persistence", "--setting-sources", "", "--tools", "",
-           "--permission-prompts", "none", "--output-format", "json", "--model", model,
-           "--system-prompt", system]
-    # A review call is one-shot: a prompt cache written for it is never read, and writing it costs more than
-    # plain input, so caching is off for these calls (the prompt, model and policy are unchanged).
-    env = dict(os.environ, DISABLE_PROMPT_CACHING="1")
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
+           "--permission-prompts", "none", "--output-format", "json", "--model", model]
+    env = {k: v for k, v in os.environ.items() if k != "DISABLE_PROMPT_CACHING"}
+    if not prompt_cache:
+        env["DISABLE_PROMPT_CACHING"] = "1"
+    with tempfile.TemporaryDirectory(prefix="review-system-") as tmp:
+        if len(system) > SYSTEM_ARG_MAX:
+            path = os.path.join(tmp, "system.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(system)
+            cmd += ["--system-prompt-file", path]
+        else:
+            cmd += ["--system-prompt", system]
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
     if proc.returncode != 0:
         raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[:400]}")
     events = json.loads(proc.stdout)
@@ -2112,9 +2173,54 @@ def _call_deepseek(prompt, model, timeout, system, reasoning_effort=None, max_ou
     return choices[0]["message"]["content"], meta
 
 
+def _receipt_matches(meta_path, prompt, receipt):
+    """Whether the receipt at `meta_path` (<base>.meta.json) answered exactly `receipt`'s request with a whole reply:
+    every receipt field equal (a receipt from before request_max_tokens was recorded has DeepSeek's fixed 65536), the
+    saved prompt equal to `prompt`, a saved response, and no exhausted output budget."""
+    try:
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(meta, dict) or meta.get("prompt_sha256") != receipt["prompt_sha256"]:
+        return False
+    recorded = dict(meta)
+    recorded.setdefault("request_max_tokens", 65536 if receipt["model_requested"].startswith("deepseek") else None)
+    if any(recorded.get(k) != v for k, v in receipt.items() if k != "prompt_policy") or meta.get("finish_reason") == "length":
+        return False
+    base = meta_path[: -len(".meta.json")]
+    try:
+        with open(base + ".prompt.txt", encoding="utf-8") as f:
+            if f.read() != prompt:
+                return False
+        return os.path.isfile(base + ".response.txt")
+    except OSError:
+        return False
+
+
+def stored_reply(prompt, receipt, base=None, roots=None):
+    """The base of a stored receipt that answered this exact request (_receipt_matches), or None: `base` itself first,
+    then every receipt under `roots` (REUSE_EVIDENCE: reviews/raw/ and the scratch folders). None under
+    RERUN_REASON_ENV: a forced rerun always calls."""
+    if os.environ.get(RERUN_REASON_ENV):
+        return None
+    if base and _receipt_matches(base + ".meta.json", prompt, receipt):
+        return base
+    for root in REUSE_EVIDENCE if roots is None else roots:
+        for dirpath, _, files in os.walk(root):
+            for name in files:
+                if name.endswith(".meta.json") and _receipt_matches(os.path.join(dirpath, name), prompt, receipt):
+                    return os.path.join(dirpath, name[: -len(".meta.json")])
+    return None
+
+
 def review_response(prompt, model, base, policy, from_response=False, system=TRANSCRIBE_SYSTEM, reasoning_effort=None, max_output_tokens=None,
-                    kind=None, subject=None):
-    """Bind a raw response to its actual request; a dry run never overwrites this receipt."""
+                    kind=None, subject=None, prompt_cache=False):
+    """Bind a raw response to its actual request; a dry run never overwrites this receipt.
+
+    A request a stored receipt already answered (stored_reply: same prompt, system, model and request options) is not
+    sent again: the stored reply is written as this base's receipt, its meta naming the source (`reused_from`), and the
+    ledger gets a row of reason "reused" costing nothing. A forced rerun (RERUN_REASON_ENV) always calls."""
     receipt = {"prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                "system_sha256": hashlib.sha256(system.encode()).hexdigest(),
                "prompt_policy": policy, "model_requested": model, "reasoning_effort": reasoning_effort,
@@ -2136,9 +2242,31 @@ def review_response(prompt, model, base, policy, from_response=False, system=TRA
         if meta.get("finish_reason") == "length":
             raise ValueError("saved response exhausted its output budget; run a fresh review with a larger --max-output-tokens")
         return text, meta
+    source = stored_reply(prompt, receipt, base)
+    if source is not None:
+        with open(source + ".response.txt", encoding="utf-8") as f:
+            text = f.read()
+        with open(source + ".meta.json", encoding="utf-8") as f:
+            stored = json.load(f)
+        rel = os.path.relpath(source, ROOT)
+        meta = {**stored, **receipt, "reused_from": stored.get("reused_from", rel), "cost_usd": 0.0}
+        if os.path.abspath(source) != os.path.abspath(base):
+            for suffix, value in ((".prompt.txt", prompt), (".response.txt", text),
+                                  (".meta.json", json.dumps(meta, ensure_ascii=False))):
+                with open(base + suffix, "w", encoding="utf-8") as f:
+                    f.write(value)
+        try:
+            record_cost(datetime.datetime.now(datetime.timezone.utc), 0.0, model, "reused", prompt, system,
+                        {"model_reported": stored.get("model_reported")}, "ok", kind, subject or os.path.basename(base),
+                        response=text, reason=call_reason(prompt, model), reused_from=rel)
+        except Exception as ex:  # the ledger must never lose or alter a review result
+            print(f"warning: cost ledger not written: {type(ex).__name__}: {ex}", file=sys.stderr)
+        print(f"{os.path.basename(base)}: reused the stored reply of the same request ({rel}); no call made", file=sys.stderr)
+        return text, meta
     budget_scale = max(1, ((max_output_tokens or DEEPSEEK_MAX_TOKENS) + DEEPSEEK_MAX_TOKENS - 1) // DEEPSEEK_MAX_TOKENS)
     text, meta = call_model(prompt, model, timeout=900 * budget_scale, system=system, reasoning_effort=reasoning_effort,
-                            max_output_tokens=max_output_tokens, kind=kind, subject=subject or os.path.basename(base))
+                            max_output_tokens=max_output_tokens, kind=kind, subject=subject or os.path.basename(base),
+                            prompt_cache=prompt_cache)
     meta = {**meta, **receipt}
     for suffix, value in ((".prompt.txt", prompt), (".response.txt", text),
                           (".meta.json", json.dumps(meta, ensure_ascii=False))):

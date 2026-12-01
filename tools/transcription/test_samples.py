@@ -79,6 +79,51 @@ class SampleTests(unittest.TestCase):
         found, _, _, _ = self._findings({"f": rec(1, grandfathered=True)}, release=True)
         self.assertEqual(found, [])
 
+    SCOPE = [{"id": "scope.k1", "expr": {"op": "input"}},
+             {"id": "scope.schedule1", "expr": {"op": "test", "any": [
+                 {"op": "test", "eq": ["scope.farm", {"const": True}]},
+                 {"op": "test", "eq": ["scope.k1", {"const": True}]}]}},
+             {"id": "scope.ready", "expr": {"op": "test", "eq": [{"const": True}, {"const": True}]},
+              "refuses": [{"when": "scope.schedule1", "form": "Schedule 1", "remedy": "r", "cite": {}}]}]
+
+    def test_the_exemption_holds_only_while_the_scope_refuses_every_k1_return(self):
+        import copy
+        self.assertTrue(samples.refused_by("scope.k1", self.SCOPE))
+        self.assertIsNotNone(samples.exempt("k1p", self.SCOPE))
+        self.assertIsNone(samples.exempt("f8889", self.SCOPE), "a form not behind the refusal is never exempt")
+        lifted = copy.deepcopy(self.SCOPE)
+        lifted[1]["expr"]["any"].pop()                       # scope.k1 no longer feeds the refusal
+        self.assertFalse(samples.refused_by("scope.k1", lifted))
+        narrowed = copy.deepcopy(self.SCOPE)
+        narrowed[2]["refuses"][0]["unless"] = "scope.k1_simple"  # a condition added to the refusal
+        self.assertFalse(samples.refused_by("scope.k1", narrowed))
+        direct = [{"id": "scope.k1", "expr": {"op": "input"}, "refuses": [{"when": "scope.k1", "form": "K-1"}]}]
+        self.assertTrue(samples.refused_by("scope.k1", direct))
+        self.assertFalse(samples.refused_by("scope.k1", []), "no scope document: no exemption")
+
+    def test_the_tree_refuses_every_k1_return(self):
+        self.assertTrue(samples.refused_by("scope.k1", samples._scope_lines()),
+                        "scope.k1 no longer refuses every return: the K-1 forms are sampled again (T-352)")
+
+    def test_an_exempt_unit_is_neither_due_nor_short_and_plans_no_sample(self):
+        with mock.patch.object(samples, "exempt", lambda form, lines=None: "out of scope" if form == "k1p" else None):
+            self.assertEqual(samples.unit_findings("k1p.x", "k1p", S, None, "w", "OK", "r"), [])
+            self.assertEqual(samples.unit_findings("k1p.x", "k1p", S, rec(1, subject="old"), "w", "OK", "r"), [])
+            good = rec(1); good["samples"][0]["verdict"] = "OK"
+            self.assertEqual(samples.unit_findings("k1p.x", "k1p", S, good, "w", "OK", "r"), [], "short of 2: not short")
+            bad = rec(1); bad["samples"][0]["verdict"] = "NARROW"
+            self.assertEqual([f["kind"] for f in samples.unit_findings("k1p.x", "k1p", S, bad, "w", "OK", "r")],
+                             ["unruled"], "an existing sample's findings still need rulings")
+            self.assertEqual([f["kind"] for f in samples.unit_findings("f.x", "f", S, None, "w", "OK", "r")], ["due"])
+            self.assertEqual(samples.wanted(None, S, form="k1p"), (0, False))
+            self.assertEqual(samples.wanted(None, S, asked=1, form="k1p"), (1, True), "a forced sample still runs")
+            self.assertEqual(samples.wanted(None, S, form="f"), (2, False))
+            forms = [{"id": "k1p", "lines": []}]
+            with mock.patch.object(CC, "prompt_for", lambda f, mani: ("prompt", [], S)):
+                found, notes, due, _ = CC.findings(forms, {}, {"k1p": rec(1, subject="old")}, True)
+            self.assertEqual((found, due), ([], []))
+            self.assertTrue(any("exempt" in n for n in notes))
+
     def test_release_refuses_rulings_confirming_open_medium_or_high_bugs(self):
         import bug_status
         inventory = "".join(f"## {b} — t\n\n- **Symptom:** s\n{extra}\n" for b, extra in [

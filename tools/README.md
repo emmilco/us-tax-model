@@ -317,6 +317,26 @@ tier is below the one the commit needs, if HEAD has moved since the snapshot or 
 regenerated `reports/` and `rendered/` files into the working tree where it still holds
 the snapshot's version.
 
+`tools/check_notify.sh [--commit <file>] [<check_all.sh arguments>]` runs `tools/check_all.sh` in the worktree it is
+run in (light unless `--tier`) and, when the run ends, writes a record in that worktree's git dir
+(`git rev-parse --git-path check-notify`: `log`, `pid` while it runs, and `status` with the keys status, exit, tier,
+tree, seconds, commit, finished and log) and prints it, with the log's last 30 lines on failure, so the
+notification of a background command carries the result. With `--commit <file>`, on green, it runs `git add -A` and
+`git commit -F <file>` only if the working tree is still the tested tree (`commit=` holds the new commit, `none`, or
+`refused: <why>`); the commit passes through the pre-commit hook as any other. One run at a time per worktree.
+`--status` prints the record (or the running check's pid and log); `--wait [--max S]` waits one step of at most 270 s
+for the running check and exits 0 with the record when it has ended, 3 while it still runs. An agent starts it with
+`run_in_background` and does other work or ends its turn meanwhile; a lane whose only remaining step is the commit
+starts it detached with `--commit` and hands back (project CLAUDE.md, background waits). The run waits for its
+check-all slot inside `check_all.sh` (`tools/check_slot.py`), so a queued run costs the agent nothing until the one
+notification; a queued or running check is never polled.
+
+`tools/wait_step.sh [--max S] --pid <pid> | --file <path> | --until <command>` waits for one condition for at most
+S seconds (150 unless given, under the 180 s after which Claude Code moves a foreground call to the
+background; above 270 is refused, since an agent's prompt cache lives five minutes), checking every
+5 s; it exits 0 when the condition holds and 3 when the step ends first. A long wait is a series of such calls, with
+other work between them where there is any. `--self-test` on either script checks it (the bookkeeping self-tests).
+
 `tools/release.sh [--push] [--allow-open-bugs] [-F <file>] [<commit>]` makes a release: it promotes a commit of `next` (its tip by
 default) to `main`. HEAD must be that commit, with a clean working tree (on `next`, or detached at an earlier commit of
 `next`), and `main` must be its ancestor. When the commit's exact tree is already release-green (a green full run in
@@ -433,7 +453,7 @@ without one of its lines fails, with what is missing printed under its `== <step
 and their lines: `compare` and `ny_compare`, the Bool-and-enum choose self-test, the planted answers, the time limit and
 the planted differences; `mutate` and `ny_mutate`, the six self-tests of the equivalence reasoning (retargeting,
 whole-dollar parameters, unknown-guard side condition, guarded-figure dominance, premise digest,
-Bool and enum choose); `engine_differential`, the UsTaxes line cache self-test that
+Bool and enum choose), the stale-argument self-test and the case-skip self-test (below); `engine_differential`, the UsTaxes line cache self-test that
 `tools/engines/run.sh` runs (or the line saying that it, or the whole step, was skipped for want of
 the engines); `bookkeeping_self_tests`, the tier path rule's self-test that `hooks/test_green.sh`
 runs. A self-test added inside a step needs a row there. `step_output.py --self-test` (a check-all
@@ -449,9 +469,31 @@ time, its share of the run, and its slowest and next slowest step; then every st
 the slowest of each stage marked with the most that shortening it alone can save; then the self-tests. Stages run
 one after another and the steps of a stage side by side, so a stage lasts as long as its slowest step and the times
 of its steps do not add up. `python3 tools/check_times.py [FILE] [--top N]` prints the summary of the last run
-of this worktree, or of a run's `times` file. Mutation spreads its mutants
+of this worktree, or of a run's `times` file. Each run also keeps its times in `.git/check-all-times-<tier>`, so a
+full run does not replace the light tier's; `python3 tools/check_times.py --tier light` prints the ten slowest steps
+of the last light run (`--top N` for another count).
+
+**Fail-fast and rerunning steps.** In the full tier, when a step has failed, the long steps of the same wave that are
+still running (`mutate`, `ny_mutate`, `interview_rules`, `interview_length`, `compare`, `ny_compare`,
+`engine_differential`) are stopped and reported as "skipped after failure"; the other steps of the wave finish, and the
+run fails at the end of the wave as before. A run in which a step was stopped is never green.
+`CHECK_ALL_FAILFAST=0` lets every step finish. Each run keeps the names of the steps that passed, with the tree and year,
+in `.git/check-all-steps-<tier>`. `tools/check_all.sh [--tier T] --only STEP[,STEP...]` reruns the named steps, with
+`compile`, `build`, `check_self_test` and `lean_build`, on the current tree; `--only @remaining` names every step not
+recorded as passed. When the record is of this exact tree, tier and year and every step of the tier has then passed, the
+green marker is written (exit 0), as for a whole run; when others have not passed it exits 3 and lists them; on any
+other tree the rerun is a diagnosis and never marks (exit 3). It never adds to the release list, and
+`tools/check_all_bg.sh` does not take it. `tools/test_check_all_failfast.sh` is the self-test.
+Mutation spreads its mutants
 over worker threads (`MUTATE_WORKERS`, default `defaultWorkers()` of `engine/src/pool.ts`);
-`MUTATE_WORKERS=1` runs it on one. `interview_length` spreads its returns, and `interview_coverage` the walks of
+`MUTATE_WORKERS=1` runs it on one. A mutant is judged only on the fixture cases it can change: each case is first
+evaluated with the data, and a case that did not evaluate the mutated line (for a parameter or table: no line of a
+document naming it) evaluates the same under the mutant and met its expectations, so it cannot kill and is passed
+over; a case evaluated on every line, or with a line the rule cannot place, is always tried. The case-skip self-test
+evaluates up to 50 passed-over cases of every 97th mutant under the mutant and fails the step if any derives another
+value. The sampled check hands its sites (the lines of the keyed arguments) to the workers from a shared counter,
+the sites with the most lines to compare first; each site's result is the same whichever worker takes it.
+`MUTATE_PHASE_TIMES=1` prints each phase's elapsed wall and CPU seconds to stderr. `interview_length` spreads its returns, and `interview_coverage` the walks of
 its rows, over worker threads (`INTERVIEW_WORKERS`, default `defaultWorkers()`, as for mutate). Each worker builds
 the same list of returns or receives the row, and the results are taken back in list order, so the report, the problems and the exit code are the same for every count; `INTERVIEW_WORKERS=1` runs
 both on one thread. Each self-test checks this on a small set (the first five generated returns; the
@@ -550,6 +592,19 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   into the run summary (`.transcription/rerun_summary.json`, `"forced"`) and, through the
   `REVIEW_RERUN_REASON` environment variable, into each paid call's row of the cost ledger
   (`.transcription/costs.jsonl`, `"rerun_reason"`).
+- **Why each call was made.** Every ledger row has a `reason` (`transcribe.CALL_REASONS`) and a `scope` (`whole`,
+  or `lines` for a run given `--lines`). `rerun_all.py` tells each job's tool, through `REVIEW_CALL_REASON`, "first
+  review" (no log) or "content change" (a stale log), unless the caller set the variable (`REVIEW_CALL_REASON="sibling
+  refresh: BUG-NNNN"`); a forced rerun is "force-rerun"; the sampled-review tools record "release sample"; a call
+  whose prompt and model last failed in the ledger is "retry". `costs.py --by reason` (or `scope`) breaks the spend
+  down by it.
+- **Reply reuse.** A transcription, render or class M request (`transcribe.review_response`) that a stored receipt
+  already answered (the same prompt, system prompt, model and request options; the saved prompt equal, the reply
+  whole) is not sent again: the receipt's own base is checked first, then every receipt under `reviews/raw/`,
+  `.transcription/` and `.classm/`. The stored reply is written as the new base's receipt with `reused_from` naming
+  its source, and the ledger gets a row of reason "reused" costing nothing, which no price fit counts. A forced rerun
+  always calls: `--force-rerun REASON` here, or `REVIEW_RERUN_REASON=<reason>` for a tool run directly. Sampled
+  reviews are not reused (each sample is a fresh draw).
 - **Line-scoped by default.** Transcription and render run with `--lines auto` (only the
   lines whose subject changed). A job runs whole when the tool refuses line scoping (no log
   or no line subjects to merge into, a change outside every compared line, a form with
@@ -559,7 +614,18 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   requests it would send and prints a prompt line for each call (class M: one per case). Each
   call is priced at a fixed cost per call plus a cost per prompt character, fitted (least
   squares) to the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model
-  family in the ledger, so a class M job of six cases carries six fixed parts. The fit is then
+  family in the ledger, so a class M job of six cases carries six fixed parts. A call's
+  characters are its prompt and system prompt, with prompt-cache tokens weighed as they are
+  billed (`spend.billed_chars` for a ledger row from its usage; `spend.request_chars` for a
+  planned request): a cache read at 0.05 of an input token, a one-hour cache write at 2.
+- **Class M shares its IRS text.** Every case of a document is sent the same system prompt,
+  the instructions followed by the document's IRS text, and a request with only its own
+  amounts and lines (`classm.py`, prompt policy `worked-values-request-bound-v4`); each
+  receipt keeps the system prompt beside it (`<case>.system.txt`). A Claude run of three cases
+  or more (`CACHE_MIN_CASES`) turns prompt caching on: the first case runs alone and writes
+  the cache, and the others, side by side under `--case-jobs`, read it. Below three, or for
+  another family, caching stays off (`transcribe._call_claude`, which caches only when asked).
+  A system prompt over `SYSTEM_ARG_MAX` characters is passed to `claude -p` as a file. The fit is then
   checked against the ledger's latest run of that tool and family (its most recent calls no
   more than `RUN_GAP_S`, 30 minutes, apart; at least $0.05, with ten calls before it): where
   that run cost more than a fit over the calls before it predicted, the price is raised by
@@ -831,6 +897,28 @@ so a rewording makes the screen due, and leaves out the help its prompt shows. A
 sampling and satisfies the milestone until its subject changes. Runs are guarded: samples beyond the milestone need
 `--force-rerun REASON`, and an estimate above the owner's $3.00 gate needs `--approve-cost` (`spend.py`, shared with
 `rerun_all.py`).
+
+A unit of a form behind a return-wide refusal (`samples.EXEMPT_BEHIND`: the K-1 forms `k1p`, `k1s` and `f7203` behind
+`scope.k1`) is exempt: it is neither due nor short, the release gate does not ask for a sample, and the tools plan
+none (`--force-rerun` still samples it). The exemption holds only while the canonical scope refuses every return
+that answers the input yes (`samples.refused_by`: a refusal whose `when` is the input, or a test true when any part
+is with the input's yes as a part, and no other condition); when that is no longer so the units are due again
+(T-352's wiring rerun). Existing samples' findings still need rulings.
+
+### Adjudication on Sonnet: calibration
+
+Adjudication may run on Sonnet subject to a calibration against Opus rulings on the same findings (CLAUDE.md,
+inference-cost bullet). `tools/transcription/adjudication_calibration.py` prepares and scores it:
+
+1. `adjudication_calibration.py sample --n 20 --out <dir>` draws ruled findings of the sampled reviews whose rulings
+   name Opus (`--reference`) and whose units are still on the reviewed subject, up to half of them findings ruled
+   defects, into `<dir>/packet.json`; the standing rulings go to `<dir>/key.json`.
+2. A Sonnet agent (`Work: adjudication` in its brief) rules each packet item with the brief and rubric the reference
+   rulings followed, without the key, writing `{"<item id>": {"class": ..., "evidence": ...}}`.
+3. `adjudication_calibration.py compare --key <dir>/key.json --answers <answers>` prints agreement on the class
+   bucket and on defect versus not, the reference defects Sonnet missed, and each disagreement.
+
+The owner decides, on those figures, whether adjudication moves to Sonnet; a missed defect is the costly direction.
 
 ## Interview coverage rows
 
@@ -1137,7 +1225,9 @@ note and checked once a value is staged, so the relabel goes in with the staging
   An entry under test is due only when the tree changes a form of the year (`forms/<year>/<doc>.yaml`) that
   defines one of its Fix lines, so one commit may carry several fixes without each making the others'
   sibling forms due; a changed path under `forms/<year>/` that names no current document (a removed or
-  renamed form) makes every entry under test due.
+  renamed form) makes every entry under test due. A sibling form whose transcription, render and class M logs
+  (those it has, at least one) all answer its current subject (`siblings.reviews_current`, the once-per-round
+  guard's test) is not due: a refresh would send the same requests again.
 - **Bug status** (`tools/bug_status.py`, step `bug_status`, docs tier). The inventory is append-only, so an
   entry's status is derived, never edited in: from its own fields (`Status`, `Disposition`, a fix field), then
   from later entries that close it (a `Closes:` field, or the title conventions older entries used, such as
@@ -1204,9 +1294,12 @@ note and checked once a value is staged, so the relabel goes in with the staging
   pattern is covered at once; a Part III line named outside the pattern (`local` in the file) is not seen.
   `tools/siblings.py` lists a line's twin among its fix-siblings from the same file. `--self-test` plants each kind of
   drift on a copy of the year's data.
-- **Claude Code hooks** (`tools/claude_hooks/`): `bash_guard.py` refuses `pgrep -f` waits and hand copies into review data; `agents.py` refuses an agent
+- **Claude Code hooks** (`tools/claude_hooks/`): `bash_guard.py` refuses `pgrep -f` waits, hand copies into review data, and a
+  foreground call that may wait longer than 270 s (a `timeout` above 270000 ms, or `sleep` above 270 s; background
+  calls are not limited), and a Monitor that watches check-all state (log, record, slots, background runs); `agents.py` refuses an agent
   launch without an explicit model or without `Class:`, `Year:` and `Jurisdiction:` in its brief (mechanical on Sonnet,
-  judgment on Opus; Fable is allowed for either class), and writes and completes the run's row in the untracked pending file `<git common dir>/agent-runs/pending.jsonl`,
+  judgment on Opus; Fable is allowed for either class), reminds the launching session, without refusing, when the
+  brief has no `Budget: <tool calls>` line, and writes and completes the run's row in the untracked pending file `<git common dir>/agent-runs/pending.jsonl`,
   from which `tools/agent_runs_fold.py` moves finished rows into `research/costs/agent_runs.jsonl` (under "Commit
   guard"). They are enabled per
   clone by `.claude/settings.json` (git-excluded), which holds the following. Each command ends in `|| true`: a deny is
@@ -1215,7 +1308,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
 
       {"hooks": {
         "PreToolUse": [
-          {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/bash_guard.py || true"}]},
+          {"matcher": "Bash|Monitor", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/bash_guard.py || true"}]},
           {"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "PostToolUse": [{"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}]}}
