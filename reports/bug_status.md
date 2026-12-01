@@ -5,7 +5,7 @@ and `TASKS-DONE.md`; check-all (`bug_status`) fails when it is not current. Do n
 with a closure entry (see the tool's docstring). The rules that derive a status are in the tool's docstring.
 
 Entries: 1523. open: 44, fixed: 645, closed: 556, record: 278.
-Open: 44, of which 43 are covered by a row of `TASKS.md` and 1 by none.
+Open: 44, of which 44 are covered by a row of `TASKS.md` and 0 by none.
 
 ## Open, covered by a task row
 
@@ -54,9 +54,9 @@ Open: 44, of which 43 are covered by a row of `TASKS.md` and 1 by none.
 | BUG-1519 | sb.account_any / sb.asset_any: a >50% beneficiary of a domestic trust, a grantor trust's non-account foreign assets, signature authority by instruction, an account held in another's name for the filer, and a foreign deferred-pay or provident plan may be answered No | T-367 | only a proposal (Proposed fix field) |
 | BUG-1520 | sa.home_owner: a home held in the filer's revocable trust or single-member LLC may be answered No | T-367 | only a proposal (Proposed fix field) |
 | BUG-1521 | New York line 68 gate (f8863.paid): a separate-return filer who paid tuition for a spouse who is not a dependent, and tuition paid in 2025 for a term starting in early 2026, may be answered No | T-367 | only a proposal (Proposed fix field) |
+| BUG-NEW-lane-e-mutslow-01 | evaluate rebuilds the whole input table on every call (validateInputs) | T-373 | only a proposal (Proposed fix field) |
 
 ## Open, covered by no task row
 
 | Entry | Title | Task rows | Notes |
 | --- | --- | --- | --- |
-| BUG-NEW-lane-e-mutslow-01 | evaluate rebuilds the whole input table on every call (validateInputs) |  | only a proposal (Proposed fix field) |

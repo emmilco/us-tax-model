@@ -2,6 +2,57 @@
 
 Historical; the current entry is the top of `HANDOFF-NEXT-SESSION.md`. Entries are newest first.
 
+# 2026-11-25: released `r2026.11.25.1`, the 2026-11-24 wave (the owner's order of 2026-11-23 worked through; superseded by the entry above where they differ)
+
+**State (2026-11-25).** The release `r2026.11.25.1` is `next`'s tip at the time of release, on `main` and `next`
+(`git describe --tags --match 'r*'`). It holds the 2026-11-24 wave, integrated on `next` in five commits and released
+by the commits after them: `29baf383` (batch 1: tool and
+process fixes, light-tier guards, hermetic self-tests, lints), `1944d1b9` (batch 2a: itemized, rentals, capital and
+business bug lanes), `6b3a9a03` (batch 2b: people, HSA, screens, New York and K-1 bug lanes, and the 2026 lane ty26),
+`fb4ab2f7` (batch 3: tool fixes, wording lows and missed refusals, people fixes, 2026 operations), `b236b273` (the final
+lane: fx-final, two interview-order fixes, the 55 year-drifting helper ids), then the release commits (the agent-run fold,
+the release's sampled reviews ruled, full-tier findings fixed and ruled, this bookkeeping). Each commit's message lists its lanes,
+merge resolutions and reviews. Open bugs went from 118 at the wave's start to 31, every one with a `TASKS.md` row
+(`reports/bug_status.md`); 12 of the 31 are lows the release's sampled reviews found (BUG-1453 to BUG-1464, T-357).
+No open bug of medium or high severity is confirmed by a ruling, and the release allowed none.
+
+**The release's reviews.** Due form reviews (render of dependent, f8863, person and ny_it201; transcription of scope;
+class M of f5695) and the sampled reviews the release gate requires (federal and New York completeness, screens,
+false-no) ran on `claude-opus-5-5` and were adjudicated by Opus agents under RUBRIC2; the K-1 forms' claims are out of
+scope while `scope.k1` refuses (T-352). The full-tier source checks needed rulings for the wave's new consumer pairs and
+limit sentences, and six citation locators were corrected (retirement's exception quotes now cite p590b).
+
+**Coordinator decisions under the owner's grant** (recorded in `.claude/wave-2026-11-24/queue.md` in the main
+checkout, untracked, and in the commit messages): BUG-1161 and BUG-1164 as notices, BUG-0932 a notice, BUG-1144 one help
+sentence; BUG-1089 refuses a registered domestic partner of California, Nevada or Washington not filing jointly;
+BUG-0762 refuses rather than adding a spouse-AGI input; BUG-1212 not a defect (the New York itemize answer is the
+filer's election); BUG-0713 and BUG-1149 stay open as frozen coverage (T-356); BUG-0842 and BUG-0885 became the
+preconditions of T-355; refusal reach moved into the light tier (owner to confirm); no release-mode full run per batch.
+
+**Readings decided under the owner's delegation of 2026-11-24** (each in the register with its alternative and how to
+reverse it): `amb.2025.asset_business_pct`, `amb.2025.f5695_door_ranking`, `amb.2025.carloan_rebate`,
+`amb.2025.vehicle_two_businesses`, `amb.2025.f1116_carry_no_schedule_b`, `amb.2025.rental_not_qbi`,
+`amb.2025.rental_prerental_costs`, `amb.2025.rental_points_on_1098_loan`, `amb.2025.line4a_several`,
+`amb.2025.aoc_form8862_case`, `amb.2025.pfml_benefits_contributions`, `amb.2025.state_medical_leave_benefits`,
+`amb.2025.ftc_foreign_payee_statement`, `amb.2025.carloan_insurance`, `amb.2025.k1p_llc_member`,
+`amb.2025.k1p_prior_with_activity`, `amb.2025.f7203_prorata_places` (`ambiguities/2025.yaml`); `amb.ny.2025.whole_dollars`,
+`amb.ny.2025.small_business_scope`, `amb.ny.2025.withholding_forms` (`ambiguities/ny/2025.yaml`);
+`amb.2026.carloan_heir_original_use` (`changes/2026/carloan.s1a.yaml`).
+
+**Still blocked on the IRS:** the final 2026 documents (i1040gi, i4562, p946, p463, p970, i8995a, i1040sd, p501, p560
+and the other drafts; T-011, T-322, T-328). The 2026 rehearsal builds cleanly with the unpublished documents stood in
+(T-317).
+
+**For the owner:** T-326 (the 2026 preparation decisions taken on the owner's behalf); whether refusal reach stays in
+the light tier (moved there in batch 1; the owner's commit-guard rule of 2026-11-22 had listed it as release-only); the
+Roth path's change (BUG-1416: a joint-return Roth contributor is now tested against the person's own compensation,
+`person.ira_own_comp_over`, instead of the Kay Bailey Hutchison test, which refused every such contributor with
+compensation under $14,000); T-355 (what must be done before the K-1 forms are wired). The owner's grant of 2026-11-22,
+extended through this release, has now been used; whether it continues is the owner's call.
+
+**Records to know:** the wave's coordinator record and every lane's message and state file are in the main checkout's
+`.claude/wave-2026-11-24/` (untracked). Its worktrees are archived.
+
 # 2026-11-24: released `r2026.11.24.1`; next release prioritizes process and tool fixes, then open bugs, then 2026 (superseded by the entry above where they differ)
 
 **State (2026-11-24).** Release `r2026.11.24.1` is `main` = `d63d282a`, pushed with its tag; `next` is `main` plus this
