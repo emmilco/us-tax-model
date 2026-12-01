@@ -2877,11 +2877,13 @@ function judgingCases(baseline: CanonicalData): JudgingCases {
 // Cases other than class M are tried first, so a kill is attributed to class M only when no other case makes it.
 // Among those, mutation.json (small cases built to kill mutants) goes first, then the file named for the mutant's
 // document; any order gives the same outcome, the first kill only ends the search sooner.
-function outcome(baseline: CanonicalData, cases: JudgingCases, m: Mutation): Outcome {
+function outcome(baseline: CanonicalData, cases: JudgingCases, m: Mutation, reads?: CaseReads): Outcome {
   const data = cloneData(baseline);
   m.apply(data);
   if (runChecks(data).errors.length > 0) return "check";
+  const reaches = reads ? mutantReaches(reads, m) : undefined;
   const kills = (c: JudgingCases["all"][number]): boolean => {
+    if (reaches && !reaches(c)) return false;
     const result = evaluate(data, c.inputs, c.targets ?? allTargets(data, c.inputs));
     for (const [key, expected] of Object.entries(c.expect ?? {})) {
       const der = result.derivations.get(key);
@@ -2894,6 +2896,83 @@ function outcome(baseline: CanonicalData, cases: JudgingCases, m: Mutation): Out
   if (files.some((f) => (cases.byFile.get(f) ?? []).some(kills))) return "fixtures";
   const classm = cases.classm.find(kills);
   return classm ? `classm:${classm.id}` : "survives";
+}
+
+// What each case's evaluation reads, so that outcome can pass over the cases a mutant cannot change. evaluate reads a
+// line's expression and refusals only while evaluating that line (each evaluated line is a derivation; of other lines
+// it reads only ids and types, which no mutant changes), a parameter only through an operand that names it, and a table
+// only through an expression that names it. A mutant changes one line, one parameter or one table (its `where`). So a
+// case evaluates the same under the mutant when its evaluation under the data did not evaluate the mutated line or,
+// for a parameter or table, evaluated no line of a document naming it (or naming a table or parameter that names it,
+// to a fixed point); it met its expectations under the data (checked before any mutant runs), so it cannot kill.
+// A case without named targets (evaluated on every line) is always tried.
+interface CaseReads {
+  /** Each case with named targets: the documents whose lines its evaluation under the data evaluated, and its targets'. */
+  byCase: Map<JudgingCases["all"][number], Set<string>>;
+  /** Each case with named targets: the lines its evaluation under the data evaluated, as `<document>.<line>` with a
+   * definition's lines under the definition's id. */
+  linesByCase: Map<JudgingCases["all"][number], Set<string>>;
+  /** The id of every line, as in linesByCase, by the `where` of a mutant of that line. */
+  lineAt: Map<string, string>;
+  /** Every string (key or value) in each document, table and parameter entry. */
+  docStrings: Map<string, Set<string>>;
+  otherStrings: Map<string, Set<string>>;
+}
+
+function stringsIn(n: unknown, out: Set<string>): Set<string> {
+  if (typeof n === "string") out.add(n);
+  else if (Array.isArray(n)) for (const x of n) stringsIn(x, out);
+  else if (n !== null && typeof n === "object") for (const [k, v] of Object.entries(n)) { out.add(k); stringsIn(v, out); }
+  return out;
+}
+
+const docOfKey = (key: string): string => lineOfKey(key).split(/[.#]/)[0]!;
+// A definition's line is keyed `<def>#<local id>` by lineOfKey; its id is `<def>.<local id>`.
+const lineIdOfKey = (key: string): string => lineOfKey(key).replace("#", ".");
+
+function caseReads(baseline: CanonicalData, cases: JudgingCases): CaseReads {
+  // A where that also names a parameter or table is left to the document rule.
+  const named = new Set([...baseline.tables.map((t) => t.id), ...Object.keys(baseline.params.values)]);
+  const lineAt = new Map<string, string>();
+  for (const doc of allDocs(baseline)) for (const line of doc.lines) {
+    const where = `${doc.id}.${line.id}`;
+    if (!named.has(where)) lineAt.set(where, line.id.startsWith(`${doc.id}.`) ? line.id : `${doc.id}.${line.id}`);
+  }
+  const knownLines = new Set(lineAt.values());
+  const knownDocs = new Set(allDocs(baseline).map((d) => d.id));
+  // A case with a key that names no known line or document is always tried.
+  const byCase = new Map<JudgingCases["all"][number], Set<string>>();
+  const linesByCase = new Map<JudgingCases["all"][number], Set<string>>();
+  for (const c of cases.all) {
+    if (!c.targets) continue;
+    const keys = [...c.targets, ...evaluate(baseline, c.inputs, c.targets).derivations.keys()];
+    const docs = new Set(keys.map(docOfKey));
+    const lines = new Set(keys.map(lineIdOfKey));
+    if ([...docs].every((d) => knownDocs.has(d))) byCase.set(c, docs);
+    if ([...lines].every((l) => knownLines.has(l))) linesByCase.set(c, lines);
+  }
+  const docStrings = new Map(allDocs(baseline).map((d) => [d.id, stringsIn(d, new Set())]));
+  const otherStrings = new Map<string, Set<string>>([
+    ...baseline.tables.map((t): [string, Set<string>] => [t.id, stringsIn(t, new Set())]),
+    ...Object.entries(baseline.params.values).map(([name, e]): [string, Set<string>] => [name, stringsIn(e, new Set())]),
+  ]);
+  return { byCase, linesByCase, lineAt, docStrings, otherStrings };
+}
+
+// Whether mutant m can change a case's evaluation: for a line mutant, the case evaluated that line; otherwise it
+// evaluated a line of m's own document or of a document naming m's location or a table or parameter that names it.
+function mutantReaches(reads: CaseReads, m: Mutation): (c: JudgingCases["all"][number]) => boolean {
+  const line = reads.lineAt.get(m.where);
+  if (line !== undefined) return (c) => reads.linesByCase.get(c)?.has(line) ?? true;
+  const names = new Set([m.where]);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [id, strings] of reads.otherStrings) if (!names.has(id) && [...names].some((n) => strings.has(n))) { names.add(id); grew = true; }
+  }
+  const dot = m.where.indexOf(".");
+  const docs = new Set([dot < 0 ? m.where : m.where.slice(0, dot)]);
+  for (const [id, strings] of reads.docStrings) if ([...names].some((n) => strings.has(n))) docs.add(id);
+  return (c) => { const read = reads.byCase.get(c); return read === undefined || [...docs].some((d) => read.has(d)); };
 }
 
 // --ny: only the New York mutants (documents ny_*, parameters ny.*, tables ny_*), judged by the New York fixtures;
@@ -2919,13 +2998,50 @@ function mutantsDigest(muts: Mutation[]): string {
 
 // One worker's share: every `count`-th mutant from `index`, with a digest of the whole
 // mutant list so the main thread can confirm every worker split the same list.
-export function mutantShare(index: number, count: number): { digest: string; outcomes: [number, Outcome][] } {
+export function mutantShare(index: number, count: number): { digest: string } & JudgedShare {
   const baseline = loadCanonical();
-  const cases = judgingCases(baseline);
   const muts = selectMutants(mutations(baseline));
+  return { digest: mutantsDigest(muts), ...judgeShare(baseline, judgingCases(baseline), muts, index, count) };
+}
+
+type JudgedShare = { outcomes: [number, Outcome][]; skipChecked: number; skipProblems: string[] };
+
+function judgeShare(baseline: CanonicalData, cases: JudgingCases, muts: Mutation[], index: number, count: number): JudgedShare {
+  const reads = caseReads(baseline, cases);
   const outcomes: [number, Outcome][] = [];
-  for (let i = index; i < muts.length; i += count) outcomes.push([i, outcome(baseline, cases, muts[i]!)]);
-  return { digest: mutantsDigest(muts), outcomes };
+  let skipChecked = 0;
+  const skipProblems: string[] = [];
+  for (let i = index; i < muts.length; i += count) {
+    outcomes.push([i, outcome(baseline, cases, muts[i]!, reads)]);
+    if (i % SKIP_TEST_EVERY === 0) { const t = skipSelfTest(baseline, cases, reads, muts[i]!); skipChecked += t.checked; skipProblems.push(...t.problems); }
+  }
+  return { outcomes, skipChecked, skipProblems };
+}
+
+// Self-test of the cases outcome passes over: for every SKIP_TEST_EVERY-th mutant, up to SKIP_TEST_CASES of the cases
+// it passes over (spread evenly) are evaluated under the mutant anyway; each must derive the same lines with the same
+// values as under the data.
+const SKIP_TEST_EVERY = 97;
+const SKIP_TEST_CASES = 50;
+
+function skipSelfTest(baseline: CanonicalData, cases: JudgingCases, reads: CaseReads, m: Mutation): { checked: number; problems: string[] } {
+  const reaches = mutantReaches(reads, m);
+  const passed = cases.all.filter((c) => !reaches(c));
+  if (passed.length === 0) return { checked: 0, problems: [] };
+  const data = cloneData(baseline);
+  m.apply(data);
+  const problems: string[] = [];
+  let checked = 0;
+  const step = Math.max(1, Math.floor(passed.length / SKIP_TEST_CASES));
+  for (let j = 0; j < passed.length; j += step) {
+    const c = passed[j]!;
+    checked++;
+    const base = evaluate(baseline, c.inputs, c.targets!).derivations;
+    const mutant = evaluate(data, c.inputs, c.targets!).derivations;
+    const differs = [...new Set([...base.keys(), ...mutant.keys()])].find((k) => base.get(k) === undefined || mutant.get(k) === undefined || normal(base.get(k)!.value) !== normal(mutant.get(k)!.value));
+    if (differs !== undefined) problems.push(`case-skip self-test: ${m.id} passes over ${c.id}, but the mutant changes ${differs}`);
+  }
+  return { checked, problems };
 }
 
 // Workers: MUTATE_WORKERS, or defaultWorkers() of pool.ts (core count less six, and at most an equal
@@ -2935,9 +3051,9 @@ function workerCount(): number {
   return Number.isInteger(set) && set > 0 ? set : defaultWorkers();
 }
 
-async function outcomesOf(baseline: CanonicalData, cases: JudgingCases, muts: Mutation[]): Promise<Outcome[]> {
+async function outcomesOf(baseline: CanonicalData, cases: JudgingCases, muts: Mutation[]): Promise<{ outcomes: Outcome[]; skipChecked: number; skipProblems: string[] }> {
   const count = workerCount();
-  if (count === 1) return muts.map((m) => outcome(baseline, cases, m));
+  if (count === 1) { const share = judgeShare(baseline, cases, muts, 0, 1); return { ...share, outcomes: share.outcomes.map(([, o]) => o) }; }
   const digest = mutantsDigest(muts);
   const shares = await Promise.all(Array.from({ length: count }, (_, index) => new Promise<ReturnType<typeof mutantShare>>((done, fail) => {
     const w = new Worker(new URL("./mutate-worker.js", import.meta.url), { workerData: { year: YEAR, index, count, ny: NY_MODE } });
@@ -2951,7 +3067,7 @@ async function outcomesOf(baseline: CanonicalData, cases: JudgingCases, muts: Mu
     for (const [i, o] of share.outcomes) all[i] = o;
   }
   if (all.some((o) => o === undefined)) throw new Error("mutation workers left mutants unevaluated");
-  return all;
+  return { outcomes: all, skipChecked: shares.reduce((n, s) => n + s.skipChecked, 0), skipProblems: shares.flatMap((s) => s.skipProblems) };
 }
 
 // Whether a mutant id belongs to the New York run: the id embeds the mutant's location, which selectMutants tests.
@@ -3313,13 +3429,16 @@ export function sampledPlan(baseline: CanonicalData, muts: Mutation[], survivors
   return [...bySite].map(([site, e]) => ({ site, ...e }));
 }
 
-/** The sampled check of a share of the plan (every `count`-th site from `index`), for the workers. */
-export function sampledShare(index: number, count: number, plan: SampledPlan, partial: string[]): [string, SampledResult][] {
+/** The sampled check of a share of the plan, for the workers: every `count`-th site from `index`, or, given `next` (a
+ * counter shared by the workers) and `order` (the plan's indices), each site the worker takes next in that order, so
+ * that a worker with cheap sites takes more. */
+export function sampledShare(index: number, count: number, plan: SampledPlan, partial: string[], next?: Int32Array, order?: number[]): [string, SampledResult][] {
   const baseline = loadCanonical();
   const sets = sampleSets(baseline, judgingCases(baseline), new Set(partial));
   const byId = new Map(selectMutants(mutations(baseline)).map((m) => [m.id, m]));
   const out: [string, SampledResult][] = [];
-  for (let i = index; i < plan.length; i += count) {
+  const take = (last: number | undefined): number => next && order ? order[Atomics.add(next, 0, 1)] ?? plan.length : last === undefined ? index : last + count;
+  for (let i = take(undefined); i < plan.length; i = take(i)) {
     const p = plan[i]!;
     const ms = [...p.claimed, ...p.controls].map((id) => byId.get(id)!);
     const started = Date.now();
@@ -3338,8 +3457,12 @@ const CLOSURE_TEST_SETS = 200;
 async function sampledResults(baseline: CanonicalData, plan: SampledPlan, partial: string[]): Promise<Map<string, SampledResult>> {
   const count = Math.min(workerCount(), Math.max(1, plan.length));
   if (count === 1) return new Map(sampledShare(0, 1, plan, partial));
+  const next = new Int32Array(new SharedArrayBuffer(4));
+  // The sites with the most lines to compare first, so that no long site is left to start last.
+  const size = plan.map((p) => { const { watch } = siteLines(baseline, p.site); return new Set(watch.flatMap((w) => [...downstreamOf(baseline, w)])).size * (p.claimed.length + p.controls.length); });
+  const order = plan.map((_, i) => i).sort((a, b) => size[b]! - size[a]! || a - b);
   const shares = await Promise.all(Array.from({ length: count }, (_, index) => new Promise<[string, SampledResult][]>((done, fail) => {
-    const w = new Worker(new URL("./mutate-worker.js", import.meta.url), { workerData: { year: YEAR, index, count, ny: NY_MODE, plan, partial } });
+    const w = new Worker(new URL("./mutate-worker.js", import.meta.url), { workerData: { year: YEAR, index, count, ny: NY_MODE, plan, partial, next, order } });
     w.once("message", done);
     w.once("error", fail);
     w.once("exit", (code) => { if (code !== 0) fail(new Error(`sampled-check worker ${index} exited with ${code}`)); });
@@ -3368,6 +3491,7 @@ export function partialReturnSelfTest(baseline: CanonicalData, cases: JudgingCas
 }
 
 export async function runMutation(): Promise<number> {
+  const T0 = Date.now(); const PH = (l: string) => { if (process.env.MUTATE_PHASE_TIMES) console.error(`phase ${l}: ${((Date.now() - T0) / 1000).toFixed(1)} s wall, ${(process.cpuUsage().user / 1e6).toFixed(1)} s cpu`); };
   const baseline = loadCanonical();
   const fixtureFile = judgingCases(baseline);
 
@@ -3384,14 +3508,17 @@ export async function runMutation(): Promise<number> {
       if (!actual || normal(actual)!==normal(expected)) throw new Error(`mutation baseline mismatch: ${c.id} ${key}`);
     }
   }
+  PH("baseline-checked");
   const muts = selectMutants(mutations(baseline));
   const retarget = retargetSelfTest(baseline, muts);
+  PH("retarget");
   const survivors: Mutation[] = [];
   const classmOnly: { m: Mutation; case: string }[] = [];
   let killedByCheck = 0;
   let killedByFixtures = 0;
 
-  const outcomes = await outcomesOf(baseline, fixtureFile, muts);
+  const { outcomes, skipChecked, skipProblems } = await outcomesOf(baseline, fixtureFile, muts);
+  PH("outcomes");
   muts.forEach((m, i) => {
     if (outcomes[i] === "check") killedByCheck++;
     else if (outcomes[i] === "fixtures") killedByFixtures++;
@@ -3411,6 +3538,7 @@ export async function runMutation(): Promise<number> {
   const everyInput = equivalentSurvivors.filter((s) => !answeredOnly.includes(s));
   // ---- lane mstruct begin ----
   const unobservedSurvivors = everyInput.filter((s) => EQUIVALENT[s.id]!.startsWith("Unobserved line: "));
+  PH("equivalence");
   const unobservedEnds = new Map<string, number>();
   for (const s of unobservedSurvivors) {
     const dot = s.where.indexOf(".");
@@ -3418,6 +3546,7 @@ export async function runMutation(): Promise<number> {
   }
   const unobservedProblems = unobservedLineSelfTest();
   // ---- lane mstruct end ----
+  PH("unobserved");
   const openDefect = survivors.filter((s) => !(s.id in EQUIVALENT) && s.id in OPEN_DEFECT_SURVIVORS);
   const unexplained = survivors.filter((s) => !(s.id in EQUIVALENT) && !(s.id in OPEN_DEFECT_SURVIVORS));
   const inventory = readFileSync(join(ROOT, "BUG_INVENTORY.md"), "utf8");
@@ -3427,12 +3556,16 @@ export async function runMutation(): Promise<number> {
   ]);
   const survivorIds = new Set(survivors.map((s) => s.id));
   const staleArguments = staleEquivalences(EQUIVALENT_IF, ANSWERED_ONLY, baseline, muts, survivorIds);
+  PH("stale");
   const staleTest = staleEquivalenceSelfTest(baseline, muts, survivorIds);
+  PH("staleTest");
   const fixtureKilled = new Set(muts.filter((_, i) => outcomes[i] === "fixtures" || outcomes[i]!.startsWith("classm:")).map((m) => m.id));
   const plan = sampledPlan(baseline, muts, survivorIds, fixtureKilled);
   // Only an argument over answered inputs only reads which sets as given are partial returns.
   const partial = plan.some((p) => p.claimed.some((id) => ANSWERED_ONLY.has(id))) ? partialLabels(baseline, fixtureFile) : [];
+  PH("plan");
   const sampled = await sampledResults(baseline, plan, partial);
+  PH("sampled");
   const sampledProblems: string[] = [];
   const sampledRows: string[] = [];
   let controlsTried = 0, controlsRejected = 0;
@@ -3574,6 +3707,7 @@ export async function runMutation(): Promise<number> {
     }
     report.push("");
   }
+  PH("report");
   const outDir = reportPath();
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "mutation.md"), report.join("\n"));
@@ -3585,17 +3719,22 @@ export async function runMutation(): Promise<number> {
   const wholeProblems = wholeParamSelfTest();
   console.log(`mutation: whole-dollar parameter self-test: ${wholeProblems.length} problems`);
   for (const p of wholeProblems) console.log(`mutation: ${p}`);
+  PH("whole");
   const guardProblems = unknownGuardSelfTest();
   console.log(`mutation: unknown-guard side-condition self-test: ${guardProblems.length} problems`);
   for (const p of guardProblems) console.log(`mutation: ${p}`);
   const figureProblems = guardedFigureSelfTest();
   console.log(`mutation: guarded-figure dominance self-test: ${figureProblems.length} problems`);
   for (const p of figureProblems) console.log(`mutation: ${p}`);
+  PH("guard+figure");
   const digestTest = premiseDigestSelfTest(baseline);
   console.log(`mutation: premise-digest self-test: ${digestTest.tested} edits checked, ${digestTest.problems.length} problems`);
   for (const p of digestTest.problems) console.log(`mutation: ${p}`);
   console.log(`mutation: unobserved-line rule: ${unobservedSurvivors.length} survivors on unobserved lines; self-test ${unobservedProblems.length} problems`);
   for (const p of unobservedProblems) console.log(`mutation: unobserved-line self-test: ${p}`);
+  PH("digest");
+  console.log(`mutation: case-skip self-test: ${skipChecked} passed-over cases evaluated under their mutant, ${skipProblems.length} problems`);
+  for (const p of skipProblems) console.log(`mutation: ${p}`);
   const chooseProblems = scalarChooseSelfTest();
   console.log(`mutation: Bool and enum choose reasoning self-test: ${chooseProblems.length} problems`);
   for (const p of chooseProblems) console.log(`mutation: ${p}`);
@@ -3605,5 +3744,6 @@ export async function runMutation(): Promise<number> {
   for (const p of staleTest.problems) console.log(`mutation: ${p}`);
   console.log(`mutation: sampled check: ${plan.reduce((n, p) => n + p.claimed.length, 0)} keyed arguments on ${plan.length} lines, ${SAMPLED_RETURNS} generated returns and ${fixtureFile.all.length} fixture cases at ${SAMPLED_RATES.length} withholding rates (${partial.length} sets as given are partial returns); known-killed controls rejected ${controlsRejected} of ${controlsTried}; ${sampledProblems.length} problems`);
   for (const p of sampledProblems) console.log(`mutation: sampled check: ${p}`);
-  return sampledProblems.length === 0 && staleArguments.length === 0 && staleTest.problems.length === 0 && unexplained.length === 0 && openDefectProblems.length === 0 && retarget.problems.length === 0 && wholeProblems.length === 0 && guardProblems.length === 0 && figureProblems.length === 0 && digestTest.problems.length === 0 && chooseProblems.length === 0 && unobservedProblems.length === 0 ? 0 : 1;
+  PH("end");
+  return skipProblems.length === 0 && sampledProblems.length === 0 && staleArguments.length === 0 && staleTest.problems.length === 0 && unexplained.length === 0 && openDefectProblems.length === 0 && retarget.problems.length === 0 && wholeProblems.length === 0 && guardProblems.length === 0 && figureProblems.length === 0 && digestTest.problems.length === 0 && chooseProblems.length === 0 && unobservedProblems.length === 0 ? 0 : 1;
 }

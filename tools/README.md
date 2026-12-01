@@ -422,7 +422,7 @@ without one of its lines fails, with what is missing printed under its `== <step
 and their lines: `compare` and `ny_compare`, the Bool-and-enum choose self-test, the planted answers, the time limit and
 the planted differences; `mutate` and `ny_mutate`, the six self-tests of the equivalence reasoning (retargeting,
 whole-dollar parameters, unknown-guard side condition, guarded-figure dominance, premise digest,
-Bool and enum choose); `engine_differential`, the UsTaxes line cache self-test that
+Bool and enum choose), the stale-argument self-test and the case-skip self-test (below); `engine_differential`, the UsTaxes line cache self-test that
 `tools/engines/run.sh` runs (or the line saying that it, or the whole step, was skipped for want of
 the engines); `bookkeeping_self_tests`, the tier path rule's self-test that `hooks/test_green.sh`
 runs. A self-test added inside a step needs a row there. `step_output.py --self-test` (a check-all
@@ -440,7 +440,14 @@ one after another and the steps of a stage side by side, so a stage lasts as lon
 of its steps do not add up. `python3 tools/check_times.py [FILE] [--top N]` prints the summary of the last run
 of this worktree, or of a run's `times` file. Mutation spreads its mutants
 over worker threads (`MUTATE_WORKERS`, default `defaultWorkers()` of `engine/src/pool.ts`);
-`MUTATE_WORKERS=1` runs it on one. `interview_length` spreads its returns, and `interview_coverage` the walks of
+`MUTATE_WORKERS=1` runs it on one. A mutant is judged only on the fixture cases it can change: each case is first
+evaluated with the data, and a case that did not evaluate the mutated line (for a parameter or table: no line of a
+document naming it) evaluates the same under the mutant and met its expectations, so it cannot kill and is passed
+over; a case evaluated on every line, or with a line the rule cannot place, is always tried. The case-skip self-test
+evaluates up to 50 passed-over cases of every 97th mutant under the mutant and fails the step if any derives another
+value. The sampled check hands its sites (the lines of the keyed arguments) to the workers from a shared counter,
+the sites with the most lines to compare first; each site's result is the same whichever worker takes it.
+`MUTATE_PHASE_TIMES=1` prints each phase's elapsed wall and CPU seconds to stderr. `interview_length` spreads its returns, and `interview_coverage` the walks of
 its rows, over worker threads (`INTERVIEW_WORKERS`, default `defaultWorkers()`, as for mutate). Each worker builds
 the same list of returns or receives the row, and the results are taken back in list order, so the report, the problems and the exit code are the same for every count; `INTERVIEW_WORKERS=1` runs
 both on one thread. Each self-test checks this on a small set (the first five generated returns; the
