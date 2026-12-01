@@ -2149,7 +2149,7 @@ class ReplyReuseAndReasons(unittest.TestCase):
         return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
 
     def review(self, base=None, prompt="PROMPT", system="SYSTEM", reply="RESPONSE"):
-        def transport(p, model, timeout, system):
+        def transport(p, model, timeout, system, prompt_cache=False):
             return reply, {"model_reported": [model], "usage": {}, "cost_usd": 0.5}
         with patch.object(families, "require_callable"), patch.object(families, "require_selected_model"), \
                 patch.object(T, "_call_claude", side_effect=transport) as call:
