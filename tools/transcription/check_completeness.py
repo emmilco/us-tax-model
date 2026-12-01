@@ -133,6 +133,11 @@ def findings(forms, mani, records, release=False):
             notes.append(f"{f['id']}: prompt {len(prompt):,} chars exceeds {MAX_CHARS:,}, not reviewed")
             continue
         r = records.get(f["id"])
+        why_exempt = samples.exempt(f["id"])
+        if why_exempt and (not r or r.get("subject_sha") != sha or not samples.satisfied(r)):
+            notes.append(f"{f['id']}: exempt: {why_exempt}; no sample needed")
+        if why_exempt and (not r or r.get("subject_sha") != sha):
+            continue
         if not r or r.get("subject_sha") != sha:
             why = "never reviewed" if not r else "lines, citations or cited pages changed since its samples"
             due.append((f["id"], why))
@@ -149,7 +154,7 @@ def findings(forms, mani, records, release=False):
                 out.append({"kind": "unruled", "line": f"{f['id']}#{k}.{n}", "form": f["id"], "subject": sha,
                             "carry": samples.carry_key(c.get("item"), c.get("quote")),
                             "detail": f"{c.get('effect', '?')}: {c.get('page', '?')}: {c.get('quote', '')[:110]}"})
-        if release and not samples.satisfied(r):
+        if release and not samples.satisfied(r) and not why_exempt:
             out.append({"kind": "short", "line": f["id"], "form": f["id"], "subject": sha,
                         "detail": f"{len(samples.parsed(r))} of {samples.SAMPLES_PER_MILESTONE} sample(s); "
                                   f"run completeness_review.py --forms {f['id']}"})

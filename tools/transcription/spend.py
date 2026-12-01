@@ -24,6 +24,7 @@ import families  # noqa: E402
 COST_GATE_USD = 3.00     # an estimated run above this needs --approve-cost
 PRICE_SAMPLE = 30        # recent ledger calls per (tool, family) the price is fitted to
 REASON_ENV = "REVIEW_RERUN_REASON"   # transcribe.record_cost writes it into the ledger row
+CALL_REASON_ENV = "REVIEW_CALL_REASON"  # transcribe.CALL_REASON_ENV: why a tool's calls are made (the ledger `reason`)
 RUN_GAP_S = 1800         # calls of a tool and family further apart than this belong to different runs
 DRIFT_MIN_PRIOR = 10     # calls before a run needed to fit what the run should have cost
 DRIFT_MIN_USD = 0.05     # a run that cost less than this is too small to measure a drift on
@@ -77,13 +78,14 @@ def drift(rows):
 
 def quote(ledger=None):
     """{(tool, family): {"fixed", "per", "drift"}}: the fit over the most recent PRICE_SAMPLE priced, successful calls
-    of each tool and family in the cost ledger, and the drift of its latest run (None when none is measurable)."""
+    of each tool and family in the cost ledger (a reused reply, which made no call, is not one), and the drift of its latest run (None when none is measurable)."""
     import costs
     import transcribe
     rows, _ = costs.read(ledger or transcribe.ledger_path())
     groups = {}
     for r in rows:
-        if r.get("outcome") == "ok" and r.get("estimated_cost_usd") is not None and (r.get("prompt_chars") or 0) > 0:
+        if (r.get("outcome") == "ok" and r.get("estimated_cost_usd") is not None and (r.get("prompt_chars") or 0) > 0
+                and r.get("reason") != "reused"):
             groups.setdefault((r.get("tool"), families.family_of(r.get("model_requested") or "-")), []).append(r)
     out = {}
     for key, rs in groups.items():

@@ -317,7 +317,7 @@ def plan(forms, mani, records, asked, force, price, model):
             out.append({"form": f["id"], "note": f"prompt {len(prompt):,} chars exceeds {MAX_CHARS:,}", "jobs": []})
             continue
         rec = records.get(f["id"])
-        n, beyond = samples.wanted(rec, subject, asked)
+        n, beyond = samples.wanted(rec, subject, asked, f["id"])
         entry = {"form": f["id"], "subject": subject, "prompt": prompt, "used": used, "n": n, "beyond": beyond, "jobs": []}
         if n == 0:
             entry["note"] = "satisfied: its current subject has the milestone's samples"
@@ -392,6 +392,7 @@ def main():
         return
     if a.force_rerun:
         os.environ[spend.REASON_ENV] = a.force_rerun
+    os.environ.setdefault(spend.CALL_REASON_ENV, "release sample")  # the ledger reason of an unforced sample
     os.makedirs(RAW, exist_ok=True)
     by_form = {e["form"]: e for e in planned if e["jobs"]}
     for e in by_form.values():

@@ -72,6 +72,7 @@ USAGE_LIMIT = re.compile(r"usage limit|hit your (?:\w+ )?limit|(?:hour|weekly|se
 import spend  # noqa: E402
 import build_fresh  # noqa: E402
 from spend import COST_GATE_USD, PRICE_SAMPLE, REASON_ENV, prices, gate  # noqa: E402,F401  (the owner's cost gate)
+CALL_REASON_ENV = "REVIEW_CALL_REASON"  # transcribe.CALL_REASON_ENV: why each call of a job is made
 LINE_SCOPED = ("transcription", "render")
 PROMPT = re.compile(r"prompt ([\d,]+) chars")
 # A tool's refusal of a line-scoped review: the review must run whole.
@@ -153,10 +154,12 @@ def tool_cmd(kind, form, model):
 
 
 def run(kind, form, model, resume=False, reasoning_effort=None, max_output_tokens=None, case_jobs=1, carry=True, lines=None,
-        breaker=None, reason=None):
+        breaker=None, reason=None, state=None):
     family = families.family_of(model) if model else families.DEFAULT
     cmd = tool_cmd(kind, form, model)
-    env = {**os.environ, REASON_ENV: reason} if reason else None
+    env = {**os.environ, REASON_ENV: reason} if reason else dict(os.environ)
+    # The ledger reason of the job's calls, unless the caller names one (REVIEW_CALL_REASON="sibling refresh: BUG-...").
+    env.setdefault(CALL_REASON_ENV, "first review" if state == "no log" else "content change")
     if reasoning_effort:
         cmd += ["--reasoning-effort", reasoning_effort]
     if max_output_tokens is not None:
@@ -397,7 +400,8 @@ def main():
     breaker = Breaker()
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         pending = [ex.submit(run, j["kind"], j["form"], a.model, a.resume, a.reasoning_effort, a.max_output_tokens, a.case_jobs,
-                             not a.no_carry, j["lines"], breaker, a.force_rerun if j["state"] == "current" else None)
+                             not a.no_carry, j["lines"], breaker, a.force_rerun if j["state"] == "current" else None,
+                             j["state"])
                    for j in todo]
         for future in as_completed(pending):
             res = future.result()

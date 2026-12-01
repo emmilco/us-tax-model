@@ -258,7 +258,7 @@ def plan(units, lines, mani, recs, asked, force, price, model):
         form = gates.unit_form(unit, lines)
         held = recs.get(key)
         rec = held[1] if held and held[0] == form else None
-        n, beyond = samples.wanted(rec, subject, asked)
+        n, beyond = samples.wanted(rec, subject, asked, form)
         entry = {"gate": key, "unit": unit, "subject": subject, "jobs": []}
         if n == 0:
             entry["note"] = "satisfied: its current subject has the milestone's samples"
@@ -314,6 +314,7 @@ def main(argv=None):
         return
     if a.force_rerun:
         os.environ[spend.REASON_ENV] = a.force_rerun
+    os.environ.setdefault(spend.CALL_REASON_ENV, "release sample")  # the ledger reason of an unforced sample
     by_key = {e["gate"]: e for e in planned if e["jobs"]}
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         results = list(ex.map(lambda j: (j, run_one(j["form"], by_key[j["form"]]["unit"], lines, mani, a.model, False, False,

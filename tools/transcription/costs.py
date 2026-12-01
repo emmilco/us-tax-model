@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize the paid-call cost ledger (.transcription/costs.jsonl, written by transcribe.call_model).
 
-Usage: costs.py [--by year,jurisdiction,day,family,kind,form,model] [--since YYYY-MM-DD] [--ledger PATH] [--json]
+Usage: costs.py [--by year,jurisdiction,day,family,kind,form,model,reason,scope] [--since YYYY-MM-DD] [--ledger PATH] [--json]
        costs.py --yield [--ledger PATH] [--out PATH]   (cost against rulings and bugs; see review_yield.py)
 
 Each group shows calls, failures, prompt characters, the reported cost (Claude) and the
@@ -13,6 +13,10 @@ Every row written since the ledger gained them carries "year" (int) and "jurisdi
 year reviewed then) and the jurisdiction from the subject: New York when any dot- or
 colon-separated part of the subject begins "ny_" (ny_it201, classm.ny_it201.3), else federal.
 The ledger history is not rewritten; the inference is a reading rule, not a recorded fact.
+
+`reason` groups calls by why they were made (transcribe.CALL_REASONS; the part before any colon): "reused" rows are
+stored replies returned without a call and cost nothing. A row without the field is "force-rerun" when it records a
+rerun_reason, else "unrecorded". `scope` is "whole" or "lines" ("unrecorded" on older rows).
 """
 import argparse, json, os, re, sys
 from collections import defaultdict
@@ -38,13 +42,22 @@ def row_jurisdiction(r):
     return "ny" if any(p.startswith("ny_") for p in parts) else "us"
 
 
+def row_reason(r):
+    """Why the row's call was made, without the case named after a colon; see the module docstring for older rows."""
+    if r.get("reason"):
+        return r["reason"].split(":", 1)[0].strip()
+    return "force-rerun" if r.get("rerun_reason") else "unrecorded"
+
+
 KEYS = {"year": lambda r: str(row_year(r)),
         "jurisdiction": row_jurisdiction,
         "day": lambda r: r.get("timestamp", "")[:10],
         "family": lambda r: families.family_of(r.get("model_requested") or "-"),
         "kind": lambda r: r.get("kind") or "-",
         "form": lambda r: r.get("subject") or "-",
-        "model": lambda r: r.get("model_requested") or "-"}
+        "model": lambda r: r.get("model_requested") or "-",
+        "reason": row_reason,
+        "scope": lambda r: r.get("scope") or "unrecorded"}
 
 
 def read(path):

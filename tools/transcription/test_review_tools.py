@@ -34,6 +34,8 @@ import migrate_line_subjects as ML
 import input_context
 import os
 
+T.REUSE_EVIDENCE = ()  # a test request never finds a stored reply outside its own temporary folder
+
 # DeepSeek is a qualified, callable family (families.json): its transport, token budget and comparison
 # paths run here without an override. A test of a family that is not callable (gpt) passes
 # --uncallable-family itself, and FamilyTiers checks the refusal.
@@ -2015,6 +2017,96 @@ class ResponseProvenance(unittest.TestCase):
         self.assertEqual(before, {suffix: Path(self.base + suffix).read_bytes() for suffix in before})
 
 
+class ReplyReuseAndReasons(unittest.TestCase):
+    """A request a stored receipt answered is not sent again unless forced; every ledger row says why it was made."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.raw = Path(self.temp.name, "raw")
+        (self.raw / "old").mkdir(parents=True)
+        self.base = str(self.raw / "case")
+        self.model = "claude-test"
+        self.env = patch.dict(os.environ, {}, clear=False)
+        self.env.start()
+        for k in (T.RERUN_REASON_ENV, T.CALL_REASON_ENV):
+            os.environ.pop(k, None)
+        self.patches = [patch.object(T, "RAW", str(self.raw)), patch.object(T, "SCRATCH", self.temp.name),
+                        patch.object(T, "REUSE_EVIDENCE", (str(self.raw),))]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.env.stop()
+        self.temp.cleanup()
+
+    def rows(self):
+        path = Path(self.temp.name, T.LEDGER_NAME)
+        return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+
+    def review(self, base=None, prompt="PROMPT", system="SYSTEM", reply="RESPONSE"):
+        def transport(p, model, timeout, system):
+            return reply, {"model_reported": [model], "usage": {}, "cost_usd": 0.5}
+        with patch.object(families, "require_callable"), patch.object(families, "require_selected_model"), \
+                patch.object(T, "_call_claude", side_effect=transport) as call:
+            text, meta = T.review_response(prompt, self.model, base or self.base, T.PROMPT_POLICY, system=system,
+                                           kind="classm", subject="s")
+        return text, meta, call.call_count
+
+    def test_the_same_request_reuses_the_stored_reply_at_no_cost(self):
+        os.environ[T.CALL_REASON_ENV] = "first review"
+        self.assertEqual(self.review()[2], 1)
+        os.environ[T.CALL_REASON_ENV] = "content change"
+        text, meta, calls = self.review(reply="OTHER")
+        self.assertEqual((text, calls, meta["cost_usd"]), ("RESPONSE", 0, 0.0))
+        text, meta, calls = self.review(base=str(self.raw / "old" / "moved"))  # another base finds it by walking
+        self.assertEqual((text, calls), ("RESPONSE", 0))
+        self.assertEqual(Path(str(self.raw / "old" / "moved") + ".response.txt").read_text(), "RESPONSE")
+        self.assertEqual(meta["reused_from"], os.path.relpath(self.base, T.ROOT))
+        first, again, moved = self.rows()
+        self.assertEqual((first["reason"], first["scope"]), ("first review", "whole"))
+        self.assertEqual((again["reason"], again["requested_reason"], again["estimated_cost_usd"], again["transport"]),
+                         ("reused", "content change", 0.0, "reused"))
+        self.assertEqual(again["response_sha256"], first["response_sha256"])
+        self.assertEqual(moved["reason"], "reused")
+
+    def test_a_different_request_or_a_forced_rerun_calls(self):
+        self.review()
+        for kwargs in ({"prompt": "OTHER"}, {"system": "OTHER SYSTEM"}):
+            with self.subTest(**kwargs):
+                self.assertEqual(self.review(base=str(self.raw / "x"), **kwargs)[2], 1)
+        os.environ[T.RERUN_REASON_ENV] = "owner asked"
+        text, _, calls = self.review(reply="FRESH")
+        self.assertEqual((text, calls), ("FRESH", 1))
+        self.assertEqual(self.rows()[-1]["reason"], "force-rerun")
+        self.assertEqual(self.rows()[-1]["rerun_reason"], "owner asked")
+
+    def test_a_truncated_or_edited_receipt_is_not_reused(self):
+        self.review()
+        meta = json.loads(Path(self.base + ".meta.json").read_text())
+        Path(self.base + ".meta.json").write_text(json.dumps({**meta, "finish_reason": "length"}))
+        self.assertEqual(self.review(base=str(self.raw / "y"))[2], 1)
+        Path(str(self.raw / "y") + ".prompt.txt").write_text("PROMPT edited")
+        Path(self.base + ".meta.json").write_text(json.dumps(meta))
+        Path(self.base + ".prompt.txt").write_text("PROMPT edited")
+        self.assertEqual(self.review(base=str(self.raw / "z"))[2], 1)
+
+    def test_a_call_repeating_a_failed_one_is_a_retry(self):
+        os.environ[T.CALL_REASON_ENV] = "content change"
+        with patch.object(families, "require_callable"), patch.object(families, "require_selected_model"), \
+                patch.object(T, "_call_claude", side_effect=RuntimeError("down")):
+            with self.assertRaises(RuntimeError):
+                T.review_response("PROMPT", self.model, self.base, T.PROMPT_POLICY, system="SYSTEM")
+        self.review()
+        failed, retried = self.rows()
+        self.assertEqual((failed["reason"], retried["reason"]), ("content change", "retry"))
+        self.assertEqual(T.call_reason("PROMPT", self.model), "content change", "a later call is not a retry")
+
+    def test_every_reason_is_named(self):
+        for r in ("first review", "content change", "sibling refresh", "force-rerun", "release sample", "retry", "reused"):
+            self.assertIn(r, T.CALL_REASONS)
+
+
 class CostLedger(unittest.TestCase):
     META = {"model_reported": ["deepseek-flash"], "usage": {"prompt_tokens": 1000, "completion_tokens": 100,
             "prompt_cache_hit_tokens": 200, "prompt_cache_miss_tokens": 800}, "cost_usd": None, "transport": "deepseek"}
@@ -2156,6 +2248,26 @@ class CostSummary(unittest.TestCase):
         self.assertEqual({k: g["estimated_usd"] for k, g in groups.items()},
                          {("2025", "ny"): 8.0, ("2025", "us"): 20.0, ("2026", "ny"): 2.0, ("2026", "us"): 1.0})
         self.assertEqual(groups[("2025", "us")]["unpriced"], 1)
+
+    def test_summary_breaks_spend_down_by_reason(self):
+        import costs
+        rows = [{"reason": "content change", "estimated_cost_usd": 1.0}, {"reason": "sibling refresh: BUG-0950", "estimated_cost_usd": 2.0},
+                {"reason": "reused", "estimated_cost_usd": 0.0}, {"rerun_reason": "owner asked", "estimated_cost_usd": 4.0},
+                {"estimated_cost_usd": 8.0}]
+        groups = costs.summarize(rows, ["reason"])
+        self.assertEqual({k[0]: g["estimated_usd"] for k, g in groups.items()},
+                         {"content change": 1.0, "sibling refresh": 2.0, "reused": 0.0, "force-rerun": 4.0, "unrecorded": 8.0})
+
+    def test_a_reused_reply_does_not_price_a_call(self):
+        import spend
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "costs.jsonl")
+            row = {"outcome": "ok", "tool": "classm.py", "model_requested": "claude-opus-5-5", "prompt_chars": 1000,
+                   "timestamp": "2026-11-30T00:00:00+00:00"}
+            path.write_text("".join(json.dumps({**row, **extra}) + "\n" for extra in
+                                    ({"estimated_cost_usd": 1.0}, {"estimated_cost_usd": 0.0, "reason": "reused"})))
+            fixed, per = spend.prices(str(path))[("classm.py", "claude")]
+        self.assertAlmostEqual(fixed + per * 1000, 1.0)
 
 
 class SourceCatalog(unittest.TestCase):

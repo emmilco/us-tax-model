@@ -622,7 +622,7 @@ def plan(inputs, ctx, recs, asked, force, price, model):
         sha = ctx.subject(inp)
         held = recs.get(inp)
         rec = held[1] if held and held[0] == ctx.lines[inp][0] else None
-        n, beyond = samples.wanted(rec, sha, asked)
+        n, beyond = samples.wanted(rec, sha, asked, ctx.lines[inp][0])
         entry = {"input": inp, "subject": sha, "jobs": []}
         if n == 0:
             entry["note"] = "satisfied: its current subject has the milestone's samples"
@@ -662,6 +662,7 @@ def review(a, ctx):
         return
     if a.force_rerun:
         os.environ[spend.REASON_ENV] = a.force_rerun
+    os.environ.setdefault(spend.CALL_REASON_ENV, "release sample")  # the ledger reason of an unforced sample
     by_key = {e["input"]: e for e in planned if e["jobs"]}
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         results = list(ex.map(lambda j: (j, run_one(j["form"], ctx, a.model, False, False, j["k"],

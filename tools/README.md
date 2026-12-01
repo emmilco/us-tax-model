@@ -539,6 +539,19 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   into the run summary (`.transcription/rerun_summary.json`, `"forced"`) and, through the
   `REVIEW_RERUN_REASON` environment variable, into each paid call's row of the cost ledger
   (`.transcription/costs.jsonl`, `"rerun_reason"`).
+- **Why each call was made.** Every ledger row has a `reason` (`transcribe.CALL_REASONS`) and a `scope` (`whole`,
+  or `lines` for a run given `--lines`). `rerun_all.py` tells each job's tool, through `REVIEW_CALL_REASON`, "first
+  review" (no log) or "content change" (a stale log), unless the caller set the variable (`REVIEW_CALL_REASON="sibling
+  refresh: BUG-NNNN"`); a forced rerun is "force-rerun"; the sampled-review tools record "release sample"; a call
+  whose prompt and model last failed in the ledger is "retry". `costs.py --by reason` (or `scope`) breaks the spend
+  down by it.
+- **Reply reuse.** A transcription, render or class M request (`transcribe.review_response`) that a stored receipt
+  already answered (the same prompt, system prompt, model and request options; the saved prompt equal, the reply
+  whole) is not sent again: the receipt's own base is checked first, then every receipt under `reviews/raw/`,
+  `.transcription/` and `.classm/`. The stored reply is written as the new base's receipt with `reused_from` naming
+  its source, and the ledger gets a row of reason "reused" costing nothing, which no price fit counts. A forced rerun
+  always calls: `--force-rerun REASON` here, or `REVIEW_RERUN_REASON=<reason>` for a tool run directly. Sampled
+  reviews are not reused (each sample is a fresh draw).
 - **Line-scoped by default.** Transcription and render run with `--lines auto` (only the
   lines whose subject changed). A job runs whole when the tool refuses line scoping (no log
   or no line subjects to merge into, a change outside every compared line, a form with
@@ -820,6 +833,28 @@ so a rewording makes the screen due, and leaves out the help its prompt shows. A
 sampling and satisfies the milestone until its subject changes. Runs are guarded: samples beyond the milestone need
 `--force-rerun REASON`, and an estimate above the owner's $3.00 gate needs `--approve-cost` (`spend.py`, shared with
 `rerun_all.py`).
+
+A unit of a form behind a return-wide refusal (`samples.EXEMPT_BEHIND`: the K-1 forms `k1p`, `k1s` and `f7203` behind
+`scope.k1`) is exempt: it is neither due nor short, the release gate does not ask for a sample, and the tools plan
+none (`--force-rerun` still samples it). The exemption holds only while the canonical scope refuses every return
+that answers the input yes (`samples.refused_by`: a refusal whose `when` is the input, or a test true when any part
+is with the input's yes as a part, and no other condition); when that is no longer so the units are due again
+(T-352's wiring rerun). Existing samples' findings still need rulings.
+
+### Adjudication on Sonnet: calibration
+
+Adjudication may run on Sonnet subject to a calibration against Opus rulings on the same findings (CLAUDE.md,
+inference-cost bullet). `tools/transcription/adjudication_calibration.py` prepares and scores it:
+
+1. `adjudication_calibration.py sample --n 20 --out <dir>` draws ruled findings of the sampled reviews whose rulings
+   name Opus (`--reference`) and whose units are still on the reviewed subject, up to half of them findings ruled
+   defects, into `<dir>/packet.json`; the standing rulings go to `<dir>/key.json`.
+2. A Sonnet agent (`Work: adjudication` in its brief) rules each packet item with the brief and rubric the reference
+   rulings followed, without the key, writing `{"<item id>": {"class": ..., "evidence": ...}}`.
+3. `adjudication_calibration.py compare --key <dir>/key.json --answers <answers>` prints agreement on the class
+   bucket and on defect versus not, the reference defects Sonnet missed, and each disagreement.
+
+The owner decides, on those figures, whether adjudication moves to Sonnet; a missed defect is the costly direction.
 
 ## Interview coverage rows
 
@@ -1126,7 +1161,9 @@ note and checked once a value is staged, so the relabel goes in with the staging
   An entry under test is due only when the tree changes a form of the year (`forms/<year>/<doc>.yaml`) that
   defines one of its Fix lines, so one commit may carry several fixes without each making the others'
   sibling forms due; a changed path under `forms/<year>/` that names no current document (a removed or
-  renamed form) makes every entry under test due.
+  renamed form) makes every entry under test due. A sibling form whose transcription, render and class M logs
+  (those it has, at least one) all answer its current subject (`siblings.reviews_current`, the once-per-round
+  guard's test) is not due: a refresh would send the same requests again.
 - **Bug status** (`tools/bug_status.py`, step `bug_status`, docs tier). The inventory is append-only, so an
   entry's status is derived, never edited in: from its own fields (`Status`, `Disposition`, a fix field), then
   from later entries that close it (a `Closes:` field, or the title conventions older entries used, such as

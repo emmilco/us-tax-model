@@ -171,7 +171,7 @@ class Guards(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.ledger = ledger(os.path.join(self.temp.name, "costs.jsonl"))
-        self.calls, self.dry_calls = [], []
+        self.calls, self.dry_calls, self.why = [], [], {}
 
     def main(self, states, extra=(), dry_out=None, kinds="transcription", stale=None):
         """Run rerun_all over the forms of `states` ({form: answered() result}); `dry_out(cmd)` answers dry runs;
@@ -185,6 +185,7 @@ class Guards(unittest.TestCase):
                 return dry_out(cmd) if dry_out else dry()
             self.calls.append((form, cmd[cmd.index("--lines") + 1] if "--lines" in cmd else None,
                                (kw.get("env") or {}).get(RA.REASON_ENV)))
+            self.why[form] = (kw.get("env") or {}).get(RA.CALL_REASON_ENV)
             return proc(0, "agree")
         argv = ["rerun_all.py", "--kinds", kinds, "--jobs", "1", "--no-carry", "--summary", summary,
                 "--ledger", self.ledger, *extra]
@@ -197,6 +198,15 @@ class Guards(unittest.TestCase):
                 RA.main()
         rows = json.loads(Path(summary).read_text()) if os.path.exists(summary) else None
         return done.exception.code, out.getvalue(), rows
+
+    def test_each_job_tells_its_calls_why_they_are_made(self):
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(RA.CALL_REASON_ENV, None)
+            self.main({"a": "no log", "b": "the transcription log reviewed an earlier form of b"})
+            self.assertEqual(self.why, {"a": "first review", "b": "content change"})
+            os.environ[RA.CALL_REASON_ENV] = "sibling refresh: BUG-0950"
+            self.main({"c": "the transcription log reviewed an earlier form of c"})
+            self.assertEqual(self.why["c"], "sibling refresh: BUG-0950")
 
     def test_a_log_that_answers_its_subject_is_not_rerun_unless_forced_with_a_reason(self):
         code, out, rows = self.main({"a": None, "b": "the transcription log reviewed an earlier form of b"})

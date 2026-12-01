@@ -138,6 +138,7 @@ READERS = {
 WALKERS = {
     ("tools/ny_fixtures.py", "ls-files"): "git ls-files --error-unmatch on its one output path, to refuse overwriting a tracked file; not a walk",
     ("tools/engines/engine_cache.py", ".rglob("): "hashes tools/engines, the installed engines under .engines/ and its own cache; reads no docs-tier path",
+    ("tools/transcription/transcribe.py", "os.walk("): "stored_reply walks reviews/raw/ and the scratch folders for a receipt answering a paid review request; run by the review tools, not a check-all step",
     ("tools/transcription/rename_carry.py", "os.walk("): "puts ids back in a scratch copy of forms/, rendered/, canonical/, interview/ and ambiguities/; run by hand, not a check-all step",
     ("tools/transcription/rename_carry.py", "ls-tree"): "lists sources/ at the --from revision; run by hand",
     ("tools/transcription/rename_carry.py", "--name-only"): "the ls-tree listing above",

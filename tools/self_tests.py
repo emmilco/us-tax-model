@@ -90,6 +90,7 @@ TESTS = [
     ("limits_self_test", "code", True, ["python3", "tools/check_limits.py", "--self-test"]),
     ("twins_self_test", "code", True, ["python3", "tools/check_twins.py", "--self-test"]),
     ("completeness_self_test", "code", True, ["python3", "tools/transcription/check_completeness.py", "--self-test"]),
+    ("adjudication_calibration_self_test", "code", False, ["python3", "tools/transcription/adjudication_calibration.py", "--self-test"]),
     ("ny_predict_self_test", "code", False, ["python3", "tools/ny_predict.py", "--self-test"]),
     ("review_yield_tests", "code", False, ["python3", "tools/transcription/test_review_yield.py"]),
     ("question_review_self_test", "code", False, ["python3", "tools/transcription/question_review.py", "--self-test"]),

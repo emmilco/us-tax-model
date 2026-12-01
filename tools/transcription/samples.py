@@ -14,6 +14,11 @@ subject is reviewed by SAMPLES_PER_MILESTONE independent samples, and their find
   subject changes.
 - A change to the reviewer's instructions does not make a subject due; it applies at the subject's next sample.
 - A finding whose item and normalised quote equal those of a ruled finding on the same subject carries that ruling.
+- A unit of a form behind a return-wide refusal (EXEMPT_BEHIND; today the K-1 forms while `scope.k1` refuses every
+  return with a K-1, T-352) is `exempt`: it is neither due nor short and plans no sample, because no return reaches it.
+  The exemption holds only while the refusal does (refused_by): when the canonical scope no longer refuses every
+  return the input answers yes, the units are due again with nothing to change here. Its existing samples' findings
+  still need rulings, and --force-rerun still samples it.
 - A ruling that confirms an open bug of medium or high severity (or of none recorded) counts as ruled between releases,
   but a release is refused while one stands unless `--allow-open-bugs` is given, and the release records them
   (`open_defects`, `release_open_bugs`).
@@ -22,6 +27,62 @@ import json
 import re
 
 SAMPLES_PER_MILESTONE = 1   # parsed samples a subject needs per release (the consolidation charter, section 4)
+# Forms no return reaches while the scope input refuses every return that answers it yes: {form: scope input}.
+EXEMPT_BEHIND = {"k1p": "scope.k1", "k1s": "scope.k1", "f7203": "scope.k1"}
+_REFUSED = {}
+
+
+def _scope_lines(year=None):
+    """The scope document's lines for the year: canonical/<year>/scope.json when built, else forms/<year>/scope.yaml,
+    else none."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    if year is None:
+        from taxyear import Y as year
+    built, source = root / "canonical" / str(year) / "scope.json", root / "forms" / str(year) / "scope.yaml"
+    if built.exists():
+        doc = json.loads(built.read_text(encoding="utf-8"))
+    elif source.exists():
+        import yaml
+        doc = yaml.safe_load(source.read_text(encoding="utf-8"))
+    else:
+        return []
+    doc = (doc or {}).get("form", doc) or {}
+    return [l for l in doc.get("lines") or [] if isinstance(l, dict)]
+
+
+def _is_yes(test, flag):
+    return test == {"op": "test", "eq": [flag, {"const": True}]}
+
+
+def refused_by(flag, lines=None):
+    """Whether the scope refuses every return with `flag` answered yes: some line's refusal has `when` naming `flag`
+    itself, or a line whose expression is a test that is true when any of its parts is and has `flag` = true as one
+    part. Any other shape (a condition added, the refusal or the part removed) is not recognised, and the exemption
+    it supports lapses."""
+    if lines is None:
+        if flag not in _REFUSED:
+            _REFUSED[flag] = refused_by(flag, _scope_lines())
+        return _REFUSED[flag]
+    by_id = {l.get("id"): l for l in lines}
+    for line in lines:
+        for refusal in line.get("refuses") or []:
+            if not isinstance(refusal, dict) or set(refusal) - {"when", "form", "remedy", "cite"}:
+                continue
+            when = refusal.get("when")
+            expr = (by_id.get(when) or {}).get("expr") or {}
+            if when == flag or (expr.get("op") == "test" and set(expr) == {"op", "any"}
+                                and any(_is_yes(t, flag) for t in expr.get("any") or [])):
+                return True
+    return False
+
+
+def exempt(form, lines=None):
+    """The reason a unit of `form` needs no sample (EXEMPT_BEHIND, while refused_by holds), or None."""
+    flag = EXEMPT_BEHIND.get(form)
+    if flag and refused_by(flag, lines):
+        return f"out of scope while {flag} refuses every return that answers it yes"
+    return None
 
 
 def parsed(record):
@@ -34,10 +95,11 @@ def satisfied(record):
     return bool(record.get("grandfathered")) or len(parsed(record)) >= SAMPLES_PER_MILESTONE
 
 
-def wanted(record, subject, asked=None):
-    """(samples to run, whether that goes beyond the milestone). `asked` is an explicit --samples count."""
+def wanted(record, subject, asked=None, form=None):
+    """(samples to run, whether that goes beyond the milestone). `asked` is an explicit --samples count. A unit of an
+    exempt form (exempt) needs none, so any sample of it goes beyond the milestone."""
     have = len(parsed(record)) if record and record.get("subject_sha") == subject else 0
-    full = bool(record and record.get("subject_sha") == subject and record.get("grandfathered"))
+    full = bool(record and record.get("subject_sha") == subject and record.get("grandfathered")) or bool(exempt(form))
     need = 0 if full else max(SAMPLES_PER_MILESTONE - have, 0)
     n = need if asked is None else asked
     return n, n > need
@@ -54,7 +116,13 @@ def carry_key(item, quote):
 def unit_findings(key, form, sha, r, why_changed, ok, rerun):
     """The findings of one reviewed unit (a screen, a gate) whose samples each give a verdict: `due` when its record
     is missing or on another subject; one `unruled` (`<key>#<k>`) per parsed sample whose verdict is not `ok`; `short`
-    when it lacks the milestone's samples. `rerun` is the command that samples it."""
+    when it lacks the milestone's samples. `rerun` is the command that samples it. A unit of an exempt form (exempt) is
+    neither due nor short; its current samples' findings stand as for any unit."""
+    why_exempt = exempt(form)
+    if why_exempt and (not r or r.get("subject_sha") != sha or not satisfied(r)):
+        print(f"  exempt: {key} ({form}): {why_exempt}; no sample needed")
+    if why_exempt and (not r or r.get("subject_sha") != sha):
+        return []
     if not r or r.get("subject_sha") != sha:
         why = "never reviewed" if not r else why_changed
         return [{"kind": "due", "line": key, "form": form, "subject": sha, "detail": f"{why}; run {rerun}"}]
@@ -67,7 +135,7 @@ def unit_findings(key, form, sha, r, why_changed, ok, rerun):
                         "carry": (smp.get("verdict"), norm(json.dumps(smp.get("findings") or [], sort_keys=True))),
                         "detail": f"verdict {smp.get('verdict')} with {len(smp.get('findings') or [])} finding(s); "
                                   f"adjudicate and rule with subject_sha {sha[:12]}"})
-    if not satisfied(r):
+    if not satisfied(r) and not why_exempt:
         out.append({"kind": "short", "line": key, "form": form, "subject": sha,
                     "detail": f"{len(parsed(r))} of {SAMPLES_PER_MILESTONE} sample(s); run {rerun}"})
     return out
