@@ -548,7 +548,18 @@ enforces these rules (self-tests: `tools/transcription/test_rerun_all.py`):
   requests it would send and prints a prompt line for each call (class M: one per case). Each
   call is priced at a fixed cost per call plus a cost per prompt character, fitted (least
   squares) to the last `PRICE_SAMPLE` (30) successful priced calls of the same tool and model
-  family in the ledger, so a class M job of six cases carries six fixed parts. The fit is then
+  family in the ledger, so a class M job of six cases carries six fixed parts. A call's
+  characters are its prompt and system prompt, with prompt-cache tokens weighed as they are
+  billed (`spend.billed_chars` for a ledger row from its usage; `spend.request_chars` for a
+  planned request): a cache read at 0.05 of an input token, a one-hour cache write at 2.
+- **Class M shares its IRS text.** Every case of a document is sent the same system prompt,
+  the instructions followed by the document's IRS text, and a request with only its own
+  amounts and lines (`classm.py`, prompt policy `worked-values-request-bound-v4`); each
+  receipt keeps the system prompt beside it (`<case>.system.txt`). A Claude run of three cases
+  or more (`CACHE_MIN_CASES`) turns prompt caching on: the first case runs alone and writes
+  the cache, and the others, side by side under `--case-jobs`, read it. Below three, or for
+  another family, caching stays off (`transcribe._call_claude`, which caches only when asked).
+  A system prompt over `SYSTEM_ARG_MAX` characters is passed to `claude -p` as a file. The fit is then
   checked against the ledger's latest run of that tool and family (its most recent calls no
   more than `RUN_GAP_S`, 30 minutes, apart; at least $0.05, with ten calls before it): where
   that run cost more than a fit over the calls before it predicted, the price is raised by

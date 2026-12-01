@@ -1053,16 +1053,17 @@ class ConcurrentWorkedReceipts(unittest.TestCase):
     def test_concurrent_cases_keep_their_own_prompt_response_and_identity(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp, 'jobs.json')
-            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in (1, 2)]
+            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in (1, 2, 3)]
             path.write_text(json.dumps({'jobs': jobs}))
             barrier = threading.Barrier(2)
-            def reply(prompt, model, base, *args):
-                barrier.wait(timeout=5)
+            def reply(prompt, model, base, *args, **kw):
+                if prompt != 'classm.fake.1':  # the first case runs alone; the others side by side
+                    barrier.wait(timeout=5)
                 return 'lines: []\n# ' + prompt, {'cost_usd': 0}
             with patch.object(M, 'JOBS', str(path)), patch.object(M, 'RAW', temp), \
                     patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake', 'lines': []}), \
                     patch.object(M, 'manifest', return_value={}), patch.object(M, 'excerpt_for', return_value=('SOURCE', [])), \
-                    patch.object(M, 'build_prompt', side_effect=lambda form, excerpt, job: job['id']), \
+                    patch.object(M, 'build_prompt', side_effect=lambda form, job: job['id']), \
                     patch.object(M, 'review_response', side_effect=reply), \
                     patch.object(M, 'write_outputs', return_value=('LOG', {'AGREE': 0, 'DISAGREE': 0, 'SKIPPED': 0, 'MISSING': 0})) as write, \
                     patch.object(sys, 'argv', ['classm.py', '--doc', 'fake', '--model', 'deepseek-flash', '--case-jobs', '2']):
@@ -1596,7 +1597,7 @@ class ClassMReplyHandles(unittest.TestCase):
     def test_prompt_does_not_parenthesise_the_value_type_after_the_line_number(self):
         job = {"given": [], "own_inputs": [], "collections": {}, "status": "single",
                "fill": [{"id": "x.line1", "printed": "1", "label": "Enter the gain", "type": "NonNegDollars"}]}
-        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, "", job)
+        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, job)
         self.assertNotIn("line 1 (NonNegDollars)", prompt)
         self.assertIn("- line 1: Enter the gain [value type: NonNegDollars]", prompt)
 
@@ -1893,12 +1894,12 @@ class ClassMProvenance(unittest.TestCase):
         self.jobs.write_text(json.dumps({"jobs": [self.job]}))
         self.base = str(Path(self.temp.name) / "classm.fake.1.deepseek")
         with patch.object(T, "call_model", return_value=("lines: []", {"model_reported": ["deepseek-v4-pro"]})):
-            T.review_response("AMOUNT 1", "deepseek-v4-pro", self.base, M.PROMPT_POLICY, system=M.SYSTEM)
+            T.review_response("AMOUNT 1", "deepseek-v4-pro", self.base, M.PROMPT_POLICY, system=M.system_for("SOURCE"))
 
     def run_main(self, extra, stale="planted: the build is stale"):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         import build_fresh
-        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake", "lines": []}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, e, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
+        with patch.object(build_fresh, "stale", return_value=stale), patch.object(M, "JOBS", str(self.jobs)), patch.object(M, "RAW", self.temp.name), patch.object(M.subprocess, "run") as build, patch.object(M, "load_form", return_value={"id": "fake", "lines": []}), patch.object(M, "manifest", return_value={}), patch.object(M, "excerpt_for", return_value=("SOURCE", [])), patch.object(M, "build_prompt", side_effect=lambda f, j: f"AMOUNT {j['own_inputs'][0]}"), patch.object(M, "write_outputs", return_value=("LOG", {"AGREE": 0, "DISAGREE": 0, "SKIPPED": 0, "MISSING": 0})) as write, patch.object(sys, "argv", ["classm.py", "--doc", "fake", "--model", "deepseek-v4-pro", *extra]), patch.object(T, "call_model", side_effect=AssertionError("must stay offline")):
             try:
                 M.main()
             finally:
@@ -1930,6 +1931,109 @@ class ClassMProvenance(unittest.TestCase):
         self.assertEqual(self.written, 0)
         self.assertTrue(Path(self.base + ".preview.prompt.txt").exists())
         self.assertEqual(saved, {s: Path(self.base + s).read_bytes() for s in saved})
+
+
+class ClassMSharedSource(unittest.TestCase):
+    """Every case of a document gets the document's IRS text as its system prompt; a Claude run of
+    CACHE_MIN_CASES cases or more caches it, with the first case run alone before the others."""
+
+    def run_cases(self, n, model, case_jobs=1, dry=False):
+        calls, active, order = [], [0], []
+        lock = threading.Lock()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, 'jobs.json')
+            jobs = [{'id': f'classm.fake.{i}', 'doc': 'fake', 'fill': [], 'given': [], 'own_inputs': []} for i in range(1, n + 1)]
+            path.write_text(json.dumps({'jobs': jobs}))
+            def reply(prompt, model, base, policy, from_response, system, *args, prompt_cache=False, **kw):
+                with lock:
+                    active[0] += 1
+                    order.append((prompt, active[0]))
+                calls.append((prompt, system, prompt_cache))
+                with lock:
+                    active[0] -= 1
+                return 'lines: []', {'cost_usd': 0}
+            out = io.StringIO()
+            with patch.object(M, 'JOBS', str(path)), patch.object(M, 'RAW', temp), \
+                    patch.object(M.subprocess, 'run'), patch.object(M, 'load_form', return_value={'id': 'fake', 'lines': []}), \
+                    patch.object(M, 'manifest', return_value={}), patch.object(M, 'excerpt_for', return_value=('SOURCE PAGES', [])), \
+                    patch.object(M, 'build_prompt', side_effect=lambda form, job: job['id']), \
+                    patch.object(M, 'review_response', side_effect=reply), \
+                    patch.object(M, 'write_outputs', return_value=('LOG', {'AGREE': 0, 'DISAGREE': 0, 'SKIPPED': 0, 'MISSING': 0})), \
+                    patch.object(sys, 'argv', ['classm.py', '--doc', 'fake', '--model', model, '--case-jobs', str(case_jobs),
+                                               *(['--dry-run'] if dry else [])]), \
+                    contextlib.redirect_stdout(out):
+                try:
+                    M.main()
+                except SystemExit:
+                    pass
+            return calls, order, out.getvalue()
+
+    def test_source_is_the_system_prompt_and_not_in_the_case_request(self):
+        job = {"given": [], "own_inputs": [], "collections": {}, "status": "single",
+               "fill": [{"id": "x.line1", "printed": "1", "label": "Enter the gain", "type": "NonNegDollars"}]}
+        prompt = M.build_prompt({"id": "x", "title": "T", "tax_year": 2025, "lines": job["fill"]}, job)
+        self.assertNotIn(M.SOURCE_HEADING, prompt)
+        self.assertIn('the IRS\ntext given above (the section headed "IRS text")', prompt)
+        system = M.system_for("PAGE TEXT")
+        self.assertTrue(system.startswith(M.SYSTEM) and system.endswith(M.SOURCE_HEADING + "\n\nPAGE TEXT"))
+
+    def test_three_claude_cases_cache_one_system_and_the_first_runs_alone(self):
+        calls, order, _ = self.run_cases(4, 'claude-opus-5-5', case_jobs=3)
+        self.assertEqual({c[1] for c in calls}, {M.system_for('SOURCE PAGES')})
+        self.assertTrue(all(c[2] for c in calls))
+        self.assertEqual(order[0], ('classm.fake.1', 1))
+
+    def test_fewer_cases_or_another_family_do_not_cache(self):
+        for n, model in ((2, 'claude-opus-5-5'), (4, 'deepseek-flash')):
+            calls, _, _ = self.run_cases(n, model)
+            self.assertEqual(len(calls), n)
+            self.assertFalse(any(c[2] for c in calls), (n, model))
+
+    def test_dry_run_prints_the_characters_as_billed(self):
+        system = len(M.system_for('SOURCE PAGES'))
+        _, _, out = self.run_cases(3, 'claude-opus-5-5', dry=True)
+        sizes = [int(n.replace(',', '')) for n in re.findall(r"prompt ([\d,]+) chars", out)]
+        case = len('classm.fake.1')
+        self.assertEqual(sizes, [M.spend.request_chars(case, system, 'write'), M.spend.request_chars(case, system, 'read'),
+                                 M.spend.request_chars(case, system, 'read')])
+        _, _, out = self.run_cases(2, 'claude-opus-5-5', dry=True)
+        self.assertEqual([int(n.replace(',', '')) for n in re.findall(r"prompt ([\d,]+) chars", out)], [case + system] * 2)
+
+    def test_receipt_keeps_the_system_prompt_of_its_own_request(self):
+        with tempfile.TemporaryDirectory() as temp:
+            base = str(Path(temp, 'classm.fake.1'))
+            with patch.object(T, 'call_model', return_value=('lines: []', {'model_reported': ['claude-opus-5-5']})):
+                T.review_response('CASE', 'claude-opus-5-5', base, M.PROMPT_POLICY, system=M.system_for('S'))
+            M.keep_system(base, 'OTHER CASE', M.system_for('S'))
+            self.assertFalse(Path(base + '.system.txt').exists())
+            M.keep_system(base, 'CASE', M.system_for('S'))
+            self.assertEqual(Path(base + '.system.txt').read_text(), M.system_for('S'))
+
+
+class ClaudeTransportCache(unittest.TestCase):
+    def call(self, system, prompt_cache):
+        result = json.dumps({"type": "result", "subtype": "success", "result": "ok", "modelUsage": {}, "total_cost_usd": 0})
+        seen = {}
+        def fake(cmd, **kw):
+            seen["cmd"], seen["env"] = cmd, kw["env"]
+            if "--system-prompt-file" in cmd:
+                seen["file"] = Path(cmd[cmd.index("--system-prompt-file") + 1]).read_text()
+            return subprocess.CompletedProcess(cmd, 0, result, "")
+        with patch.object(T.subprocess, "run", side_effect=fake), patch.dict(os.environ, {"DISABLE_PROMPT_CACHING": "1"}):
+            T._call_claude("P", "claude-opus-5-5", 10, system, prompt_cache)
+        return seen
+
+    def test_caching_is_off_unless_asked(self):
+        self.assertEqual(self.call("S", False)["env"].get("DISABLE_PROMPT_CACHING"), "1")
+        self.assertNotIn("DISABLE_PROMPT_CACHING", self.call("S", True)["env"])
+
+    def test_a_long_system_prompt_is_sent_as_a_file(self):
+        short = self.call("S", False)["cmd"]
+        self.assertEqual(short[short.index("--system-prompt") + 1], "S")
+        long = "x" * (T.SYSTEM_ARG_MAX + 1)
+        seen = self.call(long, True)
+        self.assertNotIn("--system-prompt", seen["cmd"])
+        self.assertEqual(seen["file"], long)
 
 
 class ResponseProvenance(unittest.TestCase):

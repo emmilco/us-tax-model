@@ -8,7 +8,9 @@ A planned job is a dict with `run` (bool), `usd` (the estimate, or None when the
 ledger cannot price, is refused unless --approve-cost DOLLARS is at least the estimate.
 
 The estimate prices each call as a fixed cost plus a cost per prompt character, fitted to the recent calls of the
-same tool and model family in the cost ledger (.transcription/costs.jsonl); a job of several calls (class M: one per
+same tool and model family in the cost ledger (.transcription/costs.jsonl). A call's characters are its prompt and
+system prompt, with prompt-cache reads and writes weighed as they are billed (billed_chars for a ledger row,
+request_chars for a planned request, which classm.py prints in its dry run); a job of several calls (class M: one per
 case) is the sum of its calls. The fit is then checked against the latest run in the ledger (that tool and family's
 most recent calls with no gap over RUN_GAP_S): where that run cost more than a fit over the calls before it predicted,
 the price is raised by that factor (the drift), so a price that moved (a peak rate, longer replies) is quoted at the
@@ -27,13 +29,50 @@ REASON_ENV = "REVIEW_RERUN_REASON"   # transcribe.record_cost writes it into the
 RUN_GAP_S = 1800         # calls of a tool and family further apart than this belong to different runs
 DRIFT_MIN_PRIOR = 10     # calls before a run needed to fit what the run should have cost
 DRIFT_MIN_USD = 0.05     # a run that cost less than this is too small to measure a drift on
+# Prompt-cache tokens as multiples of an uncached input token, as claude -p's reported costs bill them.
+CACHE_READ = 0.05
+CACHE_WRITE_1H = 2.0
+CACHE_WRITE_5M = 1.25
+
+
+def request_chars(prompt_chars, system_chars=0, cache=None):
+    """The characters a request is priced as: its prompt and system prompt, weighed as they are billed. `cache` is
+    None (caching off), "write" (the call writes the whole request to the one-hour cache) or "read" (the system
+    prompt is read from the cache and the prompt written to it)."""
+    if cache is None:
+        return prompt_chars + system_chars
+    if cache == "write":
+        return round(CACHE_WRITE_1H * (prompt_chars + system_chars))
+    if cache == "read":
+        return round(CACHE_READ * system_chars + CACHE_WRITE_1H * prompt_chars)
+    raise ValueError(f"unknown cache use {cache!r}")
+
+
+def billed_chars(row):
+    """A ledger row's prompt and system characters, weighed by the prompt-cache tokens its usage reports (the claude
+    transport's per-model usage); a row with no cache tokens is its plain characters."""
+    chars = row["prompt_chars"] + (row.get("system_chars") or 0)
+    usage = row.get("usage") or {}
+    per_model = [u for u in usage.values() if isinstance(u, dict)] if isinstance(usage, dict) else []
+    plain = read = w1h = w5m = written = 0
+    for u in per_model:
+        plain += u.get("inputTokens") or 0
+        read += u.get("cacheReadInputTokens") or 0
+        w1h += u.get("cacheCreationEphemeral1hInputTokens") or 0
+        w5m += u.get("cacheCreationEphemeral5mInputTokens") or 0
+        written += u.get("cacheCreationInputTokens") or 0
+    if not (read or written):
+        return chars
+    w1h += max(0, written - w1h - w5m)  # creation not split by lifetime is priced as the dearer one
+    total = plain + read + w1h + w5m
+    return chars * (plain + CACHE_READ * read + CACHE_WRITE_1H * w1h + CACHE_WRITE_5M * w5m) / total
 
 
 def fit(rows):
-    """(fixed USD per call, USD per prompt character): least squares over the rows. A call costs more than its prompt
+    """(fixed USD per call, USD per prompt character): least squares over the rows' billed_chars. A call costs more than its prompt
     (the reply), so a rate per character alone underprices small prompts; a fit that would be negative falls back to
     the mean rate per character with no fixed part."""
-    x = [r["prompt_chars"] for r in rows]
+    x = [billed_chars(r) for r in rows]
     y = [r["estimated_cost_usd"] for r in rows]
     rate = sum(y) / sum(x)
     mx, my = sum(x) / len(x), sum(y) / len(y)
@@ -69,7 +108,7 @@ def drift(rows):
         actual = sum(r["estimated_cost_usd"] for r in run)
         if len(prior) >= DRIFT_MIN_PRIOR and actual >= DRIFT_MIN_USD:
             fixed, per = fit(prior[-PRICE_SAMPLE:])
-            predicted = sum(fixed + per * r["prompt_chars"] for r in run)
+            predicted = sum(fixed + per * billed_chars(r) for r in run)
             return actual / predicted if predicted > 0 else None
         end = start
     return None

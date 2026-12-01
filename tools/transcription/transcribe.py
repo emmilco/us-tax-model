@@ -1816,7 +1816,7 @@ TOOL_KINDS = {"transcribe.py": "transcription", "render_compare.py": "render", "
 
 
 def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_effort=None, max_output_tokens=None,
-               kind=None, subject=None, year=None, jurisdiction_id=None):
+               kind=None, subject=None, year=None, jurisdiction_id=None, prompt_cache=False):
     """One fixed-prompt call; returns (text, meta). The transport follows the model name:
     `claude*` runs `claude -p` in print mode with no tools; `deepseek*` posts to DeepSeek's
     hosted OpenAI-compatible endpoint; `gpt*` runs `codex exec` in an empty read-only scratch
@@ -1827,14 +1827,15 @@ def call_model(prompt, model, timeout=900, system=TRANSCRIBE_SYSTEM, reasoning_e
     a receipt or meta. kind and subject name the review (transcription, render, classm,
     completeness, screen, false_no) and its form; kind defaults from the calling script. year and
     jurisdiction_id (us or ny) name the tax year and jurisdiction the call is spent on; they default to
-    the run's own (--year, --jurisdiction)."""
+    the run's own (--year, --jurisdiction). prompt_cache lets the claude transport write and read a prompt
+    cache (_call_claude); the other transports ignore it."""
     import time
     families.require_callable(model)
     families.require_selected_model(model)
     if not model.startswith("deepseek") and (reasoning_effort is not None or max_output_tokens is not None):
         raise ValueError("reasoning/output-budget options are supported only by the DeepSeek transport")
     if model.startswith("claude"):
-        transport, call = "claude-print", lambda: _call_claude(prompt, model, timeout, system)
+        transport, call = "claude-print", lambda: _call_claude(prompt, model, timeout, system, prompt_cache)
     elif model.startswith("deepseek"):
         transport, call = "deepseek", lambda: _call_deepseek(prompt, model, timeout, system, reasoning_effort, max_output_tokens)
     elif model.startswith("gpt"):
@@ -1950,14 +1951,28 @@ def record_cost(started, seconds, model, transport, prompt, system, meta, outcom
         os.close(fd)
 
 
-def _call_claude(prompt, model, timeout, system):
+SYSTEM_ARG_MAX = 32_000  # a longer system prompt goes to `claude -p` as a file (the argument list is bounded)
+
+
+def _call_claude(prompt, model, timeout, system, prompt_cache=False):
+    """A review call is one-shot: a prompt cache written for it is read only by a later call that sends the same
+    system prompt, and writing one costs more than plain input, so caching is off unless the caller asks for it
+    (class M sends one form's IRS text as the system prompt of each of its cases)."""
+    import tempfile
     cmd = ["claude", "-p", "--no-session-persistence", "--setting-sources", "", "--tools", "",
-           "--permission-prompts", "none", "--output-format", "json", "--model", model,
-           "--system-prompt", system]
-    # A review call is one-shot: a prompt cache written for it is never read, and writing it costs more than
-    # plain input, so caching is off for these calls (the prompt, model and policy are unchanged).
-    env = dict(os.environ, DISABLE_PROMPT_CACHING="1")
-    proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
+           "--permission-prompts", "none", "--output-format", "json", "--model", model]
+    env = {k: v for k, v in os.environ.items() if k != "DISABLE_PROMPT_CACHING"}
+    if not prompt_cache:
+        env["DISABLE_PROMPT_CACHING"] = "1"
+    with tempfile.TemporaryDirectory(prefix="review-system-") as tmp:
+        if len(system) > SYSTEM_ARG_MAX:
+            path = os.path.join(tmp, "system.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(system)
+            cmd += ["--system-prompt-file", path]
+        else:
+            cmd += ["--system-prompt", system]
+        proc = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
     if proc.returncode != 0:
         raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[:400]}")
     events = json.loads(proc.stdout)
@@ -2113,7 +2128,7 @@ def _call_deepseek(prompt, model, timeout, system, reasoning_effort=None, max_ou
 
 
 def review_response(prompt, model, base, policy, from_response=False, system=TRANSCRIBE_SYSTEM, reasoning_effort=None, max_output_tokens=None,
-                    kind=None, subject=None):
+                    kind=None, subject=None, prompt_cache=False):
     """Bind a raw response to its actual request; a dry run never overwrites this receipt."""
     receipt = {"prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                "system_sha256": hashlib.sha256(system.encode()).hexdigest(),
@@ -2138,7 +2153,8 @@ def review_response(prompt, model, base, policy, from_response=False, system=TRA
         return text, meta
     budget_scale = max(1, ((max_output_tokens or DEEPSEEK_MAX_TOKENS) + DEEPSEEK_MAX_TOKENS - 1) // DEEPSEEK_MAX_TOKENS)
     text, meta = call_model(prompt, model, timeout=900 * budget_scale, system=system, reasoning_effort=reasoning_effort,
-                            max_output_tokens=max_output_tokens, kind=kind, subject=subject or os.path.basename(base))
+                            max_output_tokens=max_output_tokens, kind=kind, subject=subject or os.path.basename(base),
+                            prompt_cache=prompt_cache)
     meta = {**meta, **receipt}
     for suffix, value in ((".prompt.txt", prompt), (".response.txt", text),
                           (".meta.json", json.dumps(meta, ensure_ascii=False))):

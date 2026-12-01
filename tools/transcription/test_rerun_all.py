@@ -306,6 +306,19 @@ class Guards(unittest.TestCase):
         self.assertEqual(spend.fit([{"prompt_chars": 10, "estimated_cost_usd": 1.0}, {"prompt_chars": 20, "estimated_cost_usd": 0.5}]),
                          (0.0, 1.5 / 30), "a negative slope falls back to the mean rate")
 
+    def test_cache_tokens_weigh_the_characters_a_call_is_priced_by(self):
+        import spend
+        plain = {"prompt_chars": 100, "system_chars": 20, "usage": {"claude-opus-5-5": {"inputTokens": 30}}}
+        self.assertEqual(spend.billed_chars(plain), 120)
+        self.assertEqual(spend.billed_chars({"prompt_chars": 100}), 100)
+        read = {"prompt_chars": 10, "system_chars": 90, "usage": {"claude-opus-5-5": {
+            "inputTokens": 0, "cacheReadInputTokens": 90, "cacheCreationInputTokens": 10,
+            "cacheCreationEphemeral1hInputTokens": 10, "cacheCreationEphemeral5mInputTokens": 0}}}
+        self.assertAlmostEqual(spend.billed_chars(read), 100 * (spend.CACHE_READ * 90 + spend.CACHE_WRITE_1H * 10) / 100)
+        self.assertAlmostEqual(spend.billed_chars(read), spend.request_chars(10, 90, "read"), delta=1)
+        self.assertEqual(spend.request_chars(10, 90), 100)
+        self.assertEqual(spend.request_chars(10, 90, "write"), 200)
+
     def test_a_class_m_job_is_priced_per_case_call(self):
         # classm.py makes one call per case, and its dry run prints one prompt line per case: each call carries the
         # fixed part, not one per job.
