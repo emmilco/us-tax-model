@@ -2,6 +2,9 @@
 """Where a check-all run spent its time: a summary of the times tools/check_all_steps.sh records.
 
     check_times.py [FILE] [--top N]     FILE: .git/check-all-times of this worktree by default
+    check_times.py --tier T [--top N]   the last run of tier T (light, full or docs) in this worktree, from
+                                        .git/check-all-times-T (kept by each run, so a full run does not
+                                        replace the light tier's); --top defaults to 10
     check_times.py --self-test
 
 FILE holds one line per timed thing, wall time in whole seconds first, in the order each finished:
@@ -137,17 +140,22 @@ def self_test():
 def main(argv):
     if "--self-test" in argv:
         return self_test()
-    top, paths, i = None, [], 0
+    top, paths, i, tier = None, [], 0, None
     while i < len(argv):
-        if argv[i] == "--top" and i + 1 < len(argv) and argv[i + 1].isdigit():
+        if argv[i] == "--tier" and i + 1 < len(argv) and argv[i + 1] in ("light", "full", "docs"):
+            tier = argv[i + 1]; i += 2
+        elif argv[i] == "--top" and i + 1 < len(argv) and argv[i + 1].isdigit():
             top = int(argv[i + 1]); i += 2
         elif argv[i].startswith("-"):
             sys.exit(f"check_times: unknown argument {argv[i]!r}\n{__doc__}")
         else:
             paths.append(argv[i]); i += 1
-    if len(paths) > 1:
-        sys.exit(f"check_times: one file at most\n{__doc__}")
-    path = paths[0] if paths else subprocess.run(["git", "rev-parse", "--git-path", "check-all-times"], capture_output=True,
+    if len(paths) > 1 or (paths and tier):
+        sys.exit(f"check_times: one file at most, and not with --tier\n{__doc__}")
+    if tier and top is None:
+        top = 10
+    name = "check-all-times" + (f"-{tier}" if tier else "")
+    path = paths[0] if paths else subprocess.run(["git", "rev-parse", "--git-path", name], capture_output=True,
                                                  text=True, check=True).stdout.strip()
     try:
         with open(path, encoding="utf-8") as f:

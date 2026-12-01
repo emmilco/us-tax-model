@@ -438,7 +438,22 @@ time, its share of the run, and its slowest and next slowest step; then every st
 the slowest of each stage marked with the most that shortening it alone can save; then the self-tests. Stages run
 one after another and the steps of a stage side by side, so a stage lasts as long as its slowest step and the times
 of its steps do not add up. `python3 tools/check_times.py [FILE] [--top N]` prints the summary of the last run
-of this worktree, or of a run's `times` file. Mutation spreads its mutants
+of this worktree, or of a run's `times` file. Each run also keeps its times in `.git/check-all-times-<tier>`, so a
+full run does not replace the light tier's; `python3 tools/check_times.py --tier light` prints the ten slowest steps
+of the last light run (`--top N` for another count).
+
+**Fail-fast and rerunning steps.** In the full tier, when a step has failed, the long steps of the same wave that are
+still running (`mutate`, `ny_mutate`, `interview_rules`, `interview_length`, `compare`, `ny_compare`,
+`engine_differential`) are stopped and reported as "skipped after failure"; the other steps of the wave finish, and the
+run fails at the end of the wave as before. A run in which a step was stopped is never green.
+`CHECK_ALL_FAILFAST=0` lets every step finish. Each run keeps the names of the steps that passed, with the tree and year,
+in `.git/check-all-steps-<tier>`. `tools/check_all.sh [--tier T] --only STEP[,STEP...]` reruns the named steps, with
+`compile`, `build`, `check_self_test` and `lean_build`, on the current tree; `--only @remaining` names every step not
+recorded as passed. When the record is of this exact tree, tier and year and every step of the tier has then passed, the
+green marker is written (exit 0), as for a whole run; when others have not passed it exits 3 and lists them; on any
+other tree the rerun is a diagnosis and never marks (exit 3). It never adds to the release list, and
+`tools/check_all_bg.sh` does not take it. `tools/test_check_all_failfast.sh` is the self-test.
+Mutation spreads its mutants
 over worker threads (`MUTATE_WORKERS`, default `defaultWorkers()` of `engine/src/pool.ts`);
 `MUTATE_WORKERS=1` runs it on one. `interview_length` spreads its returns, and `interview_coverage` the walks of
 its rows, over worker threads (`INTERVIEW_WORKERS`, default `defaultWorkers()`, as for mutate). Each worker builds

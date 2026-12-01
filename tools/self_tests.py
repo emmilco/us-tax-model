@@ -80,6 +80,7 @@ TESTS = [
     ("year_ids_self_test", "code", False, ["python3", "tools/check_year_ids.py", "--self-test"]),
     ("jurisdiction_self_test", "code", False, ["python3", "tools/jurisdiction.py", "--self-test"]),
     ("check_all_ny_skip_self_test", "code", False, ["bash", "tools/test_check_all_ny_skip.sh"]),
+    ("check_all_failfast_self_test", "code", False, ["bash", "tools/test_check_all_failfast.sh"]),
     ("release_prep_self_test", "code", False, ["bash", "tools/test_release_prep.sh"]),
     ("coverage_tree_self_test", "code", True, ["python3", "tools/coverage/tree.py", "--self-test"]),
     ("filer_coverage_self_test", "code", False, ["python3", "tools/coverage/estimate.py", "--self-test"]),

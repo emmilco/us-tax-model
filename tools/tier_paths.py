@@ -64,6 +64,7 @@ READERS = {
     ("tools/release_prep.sh", "reports/bug_status.md"): ("none", "the step's name and its command, tools/bug_status.py --check"),
     ("tools/test_release_prep.sh", "reports/bug_status.md"): ("none", "the stub's expected call tools/bug_status.py --check"),
     ("tools/self_tests.py", "reports/bug_status.md"): ("none", "the self-test row runs tools/bug_status.py --self-test, which reads no file"),
+    ("tools/check_times.py", "docs/*"): ("none", "the tier name docs in its usage text and --tier choices; no docs/ path is read"),
     ("tools/check_bug_inventory.py", "docs/*"): ("none", "the exclusion pathspec docs/records (and its comment): placeholders there are skipped, not read"),
     ("tools/doc_figures.py", "reports/bug_status.md"): ("docs", ["doc_figures"]),
     ("tools/new_bug.py", "bug_pending/*"): ("docs", ["bookkeeping_self_tests"]),

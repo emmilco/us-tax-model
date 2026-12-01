@@ -123,3 +123,17 @@ tree_accepted() {
   required_tier "$@" || return 1
   is_tier_green "$REQUIRED" "$1"
 }
+
+# steps_missing RECORD KEY TIER [ARGS...]: the steps of TIER (tools/check_all_steps.sh --print-steps ARGS, a step
+# the year or the scope skips left out) whose names RECORD, a file of the header KEY and then the names of the
+# steps that passed on that tree, does not list. A record under another header lists everything as missing.
+steps_missing() {
+  local rec="$1" key="$2" tier="$3" required
+  shift 3
+  required="$(tools/check_all_steps.sh --tier "$tier" --print-steps "$@" | awk -F'\t' '$2 != "skip" { print $1 }')" || return 1
+  if [ -s "$rec" ] && [ "$(head -n 1 "$rec")" = "$key" ]; then
+    echo "$required" | grep -vxF -f <(tail -n +2 "$rec"; echo /dev/null) || true
+  else
+    echo "$required"
+  fi
+}
