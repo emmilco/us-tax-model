@@ -11,6 +11,9 @@
   request, and a longer pause rewrites the whole context. Refused in the foreground: a Bash `timeout` above 270000 ms,
   and `sleep` above 270 s. A long run goes in the background (`run_in_background`, tools/check_notify.sh), and a
   wait on it is taken in steps of at most 270 s (tools/wait_step.sh). Background calls are not limited.
+- A Monitor does not watch check-all state (its log, record, slots or the background runs): each line it prints wakes
+  the agent, and a run queued for a slot can wait an hour. `tools/check_notify.sh` with `run_in_background` gives one
+  notification when the run ends.
 
 Text a command only writes or prints (heredoc bodies; quoted strings for the `pgrep` rule) is not judged. Reads the
 hook payload on stdin; prints a deny decision, or nothing to let the call proceed.
@@ -57,6 +60,18 @@ def copy_targets(command):
     return out
 
 
+CHECK_STATE = re.compile(r"check[-_](all|notify|slot)|check-all-bg|check_all_bg")
+
+
+def check_monitor(tool_input):
+    """The reason to refuse a Monitor that watches check-all state, or None."""
+    if CHECK_STATE.search(tool_input.get("command") or ""):
+        return ("a Monitor on check-all state wakes the agent on every line it prints, and a queued run can wait an hour "
+                "for a slot; run `tools/check_notify.sh` with `run_in_background` instead: one notification when the "
+                "run ends, its record in the notification (project CLAUDE.md, background waits).")
+    return None
+
+
 def long_wait(tool_input):
     """The reason to refuse a foreground call that may wait longer than STEP_S seconds, or None."""
     if tool_input.get("run_in_background"):
@@ -89,7 +104,10 @@ def decide(command):
 def main():
     payload = json.load(sys.stdin)
     tool_input = payload.get("tool_input") or {}
-    why = decide(tool_input.get("command", "")) or long_wait(tool_input)
+    if payload.get("tool_name") == "Monitor":
+        why = check_monitor(tool_input)
+    else:
+        why = decide(tool_input.get("command", "")) or long_wait(tool_input)
     if why:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
                                                  "permissionDecisionReason": why}}))
@@ -123,6 +141,11 @@ if __name__ == "__main__":
                  ({"command": "echo 'sleep 900'"}, False),
                  ({"command": "ls", "timeout": "bad"}, False)]
         bad += [ti for ti, want in waits if bool(long_wait(ti)) != want]
+        monitors = [({"command": "while true; do tools/check_all_bg.sh --status; sleep 5; done"}, True),
+                    ({"command": "tail -f .git/worktrees/x/check-notify/log | grep --line-buffered FAIL"}, True),
+                    ({"command": "until python3 tools/check_slot.py --status | grep -q free; do sleep 2; done"}, True),
+                    ({"command": "tail -f server.log | grep --line-buffered ERROR"}, False)]
+        bad += [ti for ti, want in monitors if bool(check_monitor(ti)) != want]
         print("bash_guard self-test: " + ("ok" if not bad else f"FAILED: {bad}"))
         sys.exit(1 if bad else 0)
     sys.exit(main())

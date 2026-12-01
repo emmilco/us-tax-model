@@ -6,7 +6,7 @@
 #                                                                        then write the record; with --commit, on
 #                                                                        green, `git add -A` and `git commit -F MSGFILE`
 #   tools/check_notify.sh --status            this worktree's latest record, or the running check's pid and log
-#   tools/check_notify.sh --wait [--max S]    one wait step (tools/wait_step.sh, at most 270 s) on the running check;
+#   tools/check_notify.sh --wait [--max S]    one wait step (tools/wait_step.sh; 170 s, at most 270 s) on the running check;
 #                                             exit 0 with the record when it has ended, 3 while it still runs
 #   tools/check_notify.sh --self-test
 #
@@ -73,7 +73,7 @@ case "${1:-}" in
   --status) show; exit $? ;;
   --wait)
     shift
-    max=240
+    max=170
     if [ "${1:-}" = --max ]; then max="${2:-}"; shift 2 || true; fi
     case "$max" in ''|*[!0-9]*) echo "check_notify: --max takes whole seconds" >&2; exit 2 ;; esac
     [ "$max" -le 270 ] || { echo "check_notify: --max is at most 270 s; wait in steps" >&2; exit 2; }

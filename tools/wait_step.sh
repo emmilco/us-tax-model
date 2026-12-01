@@ -7,7 +7,7 @@
 #   tools/wait_step.sh [--max SECONDS] --until COMMAND  until `bash -c COMMAND` exits 0
 #   tools/wait_step.sh --self-test
 #
-# SECONDS is 240 unless given, and at most 270. The condition is checked every 5 seconds (at the end of the step
+# SECONDS is 170 unless given (Claude Code moves a foreground call to the background after 180 s), and at most 270. The condition is checked every 5 seconds (at the end of the step
 # too). Exit 0 when the condition holds, 3 when the step ended first ("still waiting after N s"), 2 on bad usage.
 # Call it again for the next step; between steps the agent may do other work.
 set -euo pipefail
@@ -42,7 +42,7 @@ self_test() {
   if [ "${#bad[@]}" = 0 ]; then echo "wait_step self-test: ok"; else echo "wait_step self-test: FAILED: ${bad[*]}"; exit 1; fi
 }
 
-max=240 kind="" what=""
+max=170 kind="" what=""
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --self-test) self_test; exit 0 ;;

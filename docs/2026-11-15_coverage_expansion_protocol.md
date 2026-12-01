@@ -41,7 +41,7 @@ protocol starts only when the owner opens it, and that decision is recorded in t
 
 ## 1. Intake: choosing and scoping an area
 
-The coordinator does this on `main` before any lane exists. The output is the round plan.
+The coordinator does this on `next` before any lane exists. The output is the round plan.
 
 1.1 **Rank candidates by measured gain.**
 - Read `reports/<year>/filer_coverage.md`, section "Coverage gained by each group", for the greedy order spec 2.4
@@ -90,8 +90,8 @@ The map gives:
   already on `next`. A row that fails is corrected or dropped in the plan before a lane is briefed with it; a row the
   scout confirmed is marked [V], and a lane's brief cites the scout's check rather than the row's original source.
 - It includes the owner's opening decision.
-- Commit it to `main` before cutting lanes. A lane of the TY2026 round worked from its launch message because the
-  plan was not in its base (`ty26-o7.md`).
+- Commit it to `next` before cutting lanes (no commit is made on `main`; project CLAUDE.md, commit guard). A lane of
+  the TY2026 round worked from its launch message because the plan was not in its base (`ty26-o7.md`).
 - Add one `TASKS.md` row for the round: `python3 tools/task_row.py add --task ... --source ... --due ...`.
 
 ---

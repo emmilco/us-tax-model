@@ -316,10 +316,13 @@ notification of a background command carries the result. With `--commit <file>`,
 `--status` prints the record (or the running check's pid and log); `--wait [--max S]` waits one step of at most 270 s
 for the running check and exits 0 with the record when it has ended, 3 while it still runs. An agent starts it with
 `run_in_background` and does other work or ends its turn meanwhile; a lane whose only remaining step is the commit
-starts it detached with `--commit` and hands back (project CLAUDE.md, background waits).
+starts it detached with `--commit` and hands back (project CLAUDE.md, background waits). The run waits for its
+check-all slot inside `check_all.sh` (`tools/check_slot.py`), so a queued run costs the agent nothing until the one
+notification; a queued or running check is never polled.
 
 `tools/wait_step.sh [--max S] --pid <pid> | --file <path> | --until <command>` waits for one condition for at most
-S seconds (240 unless given; above 270 is refused, since an agent's prompt cache lives five minutes), checking every
+S seconds (170 unless given, under the 180 s after which Claude Code moves a foreground call to the
+background; above 270 is refused, since an agent's prompt cache lives five minutes), checking every
 5 s; it exits 0 when the condition holds and 3 when the step ends first. A long wait is a series of such calls, with
 other work between them where there is any. `--self-test` on either script checks it (the bookkeeping self-tests).
 
@@ -1212,7 +1215,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
   drift on a copy of the year's data.
 - **Claude Code hooks** (`tools/claude_hooks/`): `bash_guard.py` refuses `pgrep -f` waits, hand copies into review data, and a
   foreground call that may wait longer than 270 s (a `timeout` above 270000 ms, or `sleep` above 270 s; background
-  calls are not limited); `agents.py` refuses an agent
+  calls are not limited), and a Monitor that watches check-all state (log, record, slots, background runs); `agents.py` refuses an agent
   launch without an explicit model or without `Class:`, `Year:` and `Jurisdiction:` in its brief (mechanical on Sonnet,
   judgment on Opus; Fable is allowed for either class), reminds the launching session, without refusing, when the
   brief has no `Budget: <tool calls>` line, and writes and completes the run's row in the untracked pending file `<git common dir>/agent-runs/pending.jsonl`,
@@ -1224,7 +1227,7 @@ note and checked once a value is staged, so the relabel goes in with the staging
 
       {"hooks": {
         "PreToolUse": [
-          {"matcher": "Bash", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/bash_guard.py || true"}]},
+          {"matcher": "Bash|Monitor", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/bash_guard.py || true"}]},
           {"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "PostToolUse": [{"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}]}}

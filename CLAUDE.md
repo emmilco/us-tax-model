@@ -98,8 +98,13 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
   - A lane whose only remaining step is the commit hands back with the check running, detached
     (`nohup tools/check_notify.sh --commit MSGFILE >/dev/null 2>&1 &`), naming its worktree; the coordinator reads the
     record with `tools/check_notify.sh --status` there (`commit=` says whether the commit was made).
-  - With nothing else to do, wait in steps of at most 270 s (`tools/check_notify.sh --wait`, `tools/wait_step.sh
-    --pid|--file|--until`), never in one long call and never with a bare `sleep` loop.
+  - A run queued for a check-all slot can wait an hour (`tools/check_slot.py --status` lists the waiters). Its cost to an
+    agent is per wake, not per minute: never poll a queued or running check, and never watch one with a Monitor
+    (each printed line wakes the agent; bash_guard.py refuses a Monitor on check-all state). Submit it in the
+    background and do other work or end the turn; the one completion notification carries the record.
+  - Only a wait that must block the next step, with nothing else to do, is taken in steps (`tools/check_notify.sh
+    --wait`, `tools/wait_step.sh --pid|--file|--until`; 170 s by default, at most 270 s), never in one long call and
+    never with a bare `sleep` loop.
   - Never wait with `pgrep -f "<pattern>"` (it matches the waiting shell itself, so the wait never ends) or for a
     marker in the log of a run that may be killed. Wait on a pid, the record of `check_notify.sh`, or
     `tools/check_all_bg.sh --status`, one wait per task.
@@ -150,6 +155,9 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
   - Machine load. Builds and checks run outside the check slots overload the machine (load above 100 on 18 cores
     stretched a 15-minute build to hours). Keep concurrent building lanes to what the slots admit, and lower the priority
     of non-critical work when an integration is on the critical path.
+  - Check slots. A wave runs no more check-heavy lanes at once than `CHECK_ALL_MAX_RUNS` slots admit (two), counting
+    the integration. A long single-holder job (mutation, a bisect, a full-tier run) holds a slot for its whole run, so
+    it is scheduled when no lane is about to check, or the wave's lanes are cut to the remaining slot.
   - Commits from worktrees: `PATH=~/.pyenv/versions/3.13.6/bin:$PATH git -c core.hooksPath=tools/hooks commit -F <file>`
     (runs the tree's own hook; not a bypass).
   - Wave records: queue, briefs and lane notes go in `.claude/wave-<date>/` (untracked records, not guidance); decisions
