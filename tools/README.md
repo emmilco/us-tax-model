@@ -87,6 +87,17 @@ the cost ledger. What remains there:
 
 `.extraction-review/` and `.direct-file/` are scratch as well.
 
+Agent usage is counted once per API response (a response is written as one transcript line per content block, each
+repeating its usage; lines sharing a message id are one response), and a finished row carries `usd_est`, the list-price
+USD from `tools/claude_hooks/agent_prices.json` (Opus and Fable input and output fitted from the review ledger; cache
+multipliers and Sonnet assumed; the row's `price_source` says so). The ledger is append-only, so rows written before
+the response-once count keep their usage summed per line, which overstates cache-read, cache-write and output tokens
+(median about 1.7x on the rows since 2026-11-22). `python3 tools/agent_costs.py recount [--since DATE]` recomputes each
+row from its transcript under `~/.claude/projects` and shows old beside corrected (rows whose transcript is gone are
+listed as uncorrected); `coordinator` prices the main sessions, which have no ledger row; `report` gives agent and
+coordinator $ by week, agent $ by class and model, and the waits (gaps over 5 minutes, after which the next response
+rewrites the cache) with the cache-write tokens that follow them.
+
 The agent-run ledger, `research/costs/agent_runs.jsonl`, is tracked, but no hook writes it: the Claude Code hook
 (`tools/claude_hooks/agents.py`, under "Process hooks") writes each agent run's row to the untracked pending file
 `<git common dir>/agent-runs/pending.jsonl`, shared by every worktree of the clone, and totals the row when the agent

@@ -96,6 +96,8 @@ READERS = {
     ("tools/agent_runs_fold.py", "research/audits/*"): ("none", "the quoted component is research/costs"),
     ("tools/check_all.sh", "research/costs/*"): ("none", "a comment on the agent-run fold, which runs before the tree is taken, not as a step"),
     ("tools/check_all_bg.sh", "research/costs/*"): ("none", "a comment on the agent-run fold, which runs before the snapshot is taken, not as a step"),
+    ("tools/agent_costs.py", "research/costs/*"): ("none", "a report; it reads the ledger and writes nothing in the tree; its self-test uses a temporary directory"),
+    ("tools/agent_costs.py", "research/audits/*"): ("none", "the quoted component is research/costs"),
     ("tools/claude_hooks/agents.py", "research/costs/*"): ("none", "a Claude Code hook writes the ledger; its self-test uses a temporary directory"),
     ("tools/claude_hooks/agents.py", "research/audits/*"): ("none", "the quoted component is research/costs"),
     # Pinned open-defect survivors must name an open entry.

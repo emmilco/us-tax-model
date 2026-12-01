@@ -146,22 +146,78 @@ def launched(payload):
     return row
 
 
-def transcript_totals(path):
-    """(usage totals, tool uses, duration in ms) over an agent transcript (JSONL of messages)."""
-    usage, tools, stamps = {}, 0, []
-    for line in open(path, encoding="utf-8"):
+PRICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "agent_prices.json")
+
+
+def price_for(model, prices=None):
+    """(family, price dict) of a model name (opus, fable or sonnet by substring), or (None, None) when unpriced."""
+    table = (prices or json.load(open(PRICES, encoding="utf-8")))["models"]
+    name = (model or "").lower()
+    fam = next((f for f in table if f in name), None)
+    return fam, table.get(fam)
+
+
+def usd_est(usage, model, prices=None):
+    """List-price USD of a usage dict for a model, or None when the model is unpriced. Cache writes of the 1-hour
+    lifetime (key `cache_creation_1h_input_tokens`, a part of `cache_creation_input_tokens`) cost the 1-hour rate."""
+    _, p = price_for(model, prices)
+    if p is None:
+        return None
+    write = usage.get("cache_creation_input_tokens", 0)
+    w1h = min(usage.get("cache_creation_1h_input_tokens", 0), write)
+    return round((usage.get("input_tokens", 0) * p["input"] + usage.get("cache_read_input_tokens", 0) * p["cache_read"]
+                  + usage.get("output_tokens", 0) * p["output"] + (write - w1h) * p["cache_write_5m"]
+                  + w1h * p["cache_write_1h"]) / 1e6, 6)
+
+
+def read_messages(path):
+    """The API responses of a transcript (JSONL of messages), in order, each once: a response is written as one line
+    per content block, every line repeating the response's usage and id, so lines sharing a message id (else request
+    id) are one response. Each is {key, ts, model, usage (flat ints, plus cache_creation_1h_input_tokens), tools (tool-use
+    ids)}; usage is the largest value seen per field across the response's lines."""
+    out, index = [], {}
+    for n, line in enumerate(open(path, encoding="utf-8")):
         try:
             m = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if m.get("timestamp"):
-            stamps.append(m["timestamp"])
         msg = m.get("message") or {}
-        if m.get("type") == "assistant" and isinstance(msg, dict):
-            for k, v in (msg.get("usage") or {}).items():
-                if isinstance(v, int):
-                    usage[k] = usage.get(k, 0) + v
-            tools += sum(1 for c in msg.get("content") or [] if isinstance(c, dict) and c.get("type") == "tool_use")
+        if m.get("type") != "assistant" or not isinstance(msg, dict):
+            continue
+        key = msg.get("id") or m.get("requestId") or f"line{n}"
+        rec = index.get(key)
+        if rec is None:
+            rec = index[key] = {"key": key, "ts": m.get("timestamp"), "model": msg.get("model"), "usage": {}, "tools": []}
+            out.append(rec)
+        u = msg.get("usage") or {}
+        flat = {k: v for k, v in u.items() if isinstance(v, int) and not isinstance(v, bool)}
+        cc = u.get("cache_creation")
+        if isinstance(cc, dict) and isinstance(cc.get("ephemeral_1h_input_tokens"), int):
+            flat["cache_creation_1h_input_tokens"] = cc["ephemeral_1h_input_tokens"]
+        for k, v in flat.items():
+            rec["usage"][k] = max(rec["usage"].get(k, 0), v)
+        for c in msg.get("content") or []:
+            if isinstance(c, dict) and c.get("type") == "tool_use":
+                tid = c.get("id") or f"{key}#{len(rec['tools'])}"
+                if tid not in rec["tools"]:
+                    rec["tools"].append(tid)
+    return out
+
+
+def transcript_totals(path):
+    """(usage totals, tool uses, duration in ms) over an agent transcript: usage counted once per API response."""
+    usage, tools, stamps = {}, 0, []
+    for line in open(path, encoding="utf-8"):
+        try:
+            ts = json.loads(line).get("timestamp")
+        except json.JSONDecodeError:
+            continue
+        if ts:
+            stamps.append(ts)
+    for rec in read_messages(path):
+        for k, v in rec["usage"].items():
+            usage[k] = usage.get(k, 0) + v
+        tools += len(rec["tools"])
     ms = None
     if len(stamps) >= 2:
         t = sorted(datetime.datetime.fromisoformat(s.replace("Z", "+00:00")) for s in stamps)
@@ -176,6 +232,9 @@ def finished(payload, rows):
     if row is None or not path or not os.path.exists(path):
         return False
     row["usage"], row["tool_uses"], row["duration_ms"] = transcript_totals(path)
+    est = usd_est(row["usage"], row.get("model"))
+    if est is not None:
+        row["usd_est"], row["price_source"] = est, json.load(open(PRICES, encoding="utf-8"))["price_source"]
     return None
 
 
@@ -221,7 +280,8 @@ def self_test():
                              "prompt": "Class: judgment\nYear: 2025\nJurisdiction: us"},
               "tool_response": {"status": "async_launched", "agentId": "a1", "resolvedModel": "claude-opus-5-5"}}
     want = {"model": "claude-opus-5-5", "class": "judgment", "year": 2025, "jurisdiction": "us", "agent_id": "a1",
-            "usage": {"input_tokens": 20, "output_tokens": 10}, "tool_uses": 2, "duration_ms": 30000}
+            "usage": {"input_tokens": 20, "output_tokens": 10}, "tool_uses": 2, "duration_ms": 30000,
+            "usd_est": 0.00028}
     for repo in (True, False):
         with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": d}):
             d = os.path.realpath(d)
@@ -238,15 +298,22 @@ def self_test():
                 bad.append(("launch row", repo, rows))
             tp = os.path.join(d, "t.jsonl")
             with open(tp, "w") as f:
-                for ts in ("2026-11-10T10:00:00Z", "2026-11-10T10:00:30Z"):
+                # Response m1 spans a thinking line and a tool-use line repeating one usage; m2 is a single line.
+                for ts, mid, block in (("2026-11-10T10:00:00Z", "m1", {"type": "thinking"}),
+                                       ("2026-11-10T10:00:01Z", "m1", {"type": "tool_use", "id": "t1"}),
+                                       ("2026-11-10T10:00:30Z", "m2", {"type": "tool_use", "id": "t2"})):
                     f.write(json.dumps({"type": "assistant", "timestamp": ts, "message": {
-                        "usage": {"input_tokens": 10, "output_tokens": 5}, "content": [{"type": "tool_use"}]}}) + "\n")
+                        "id": mid, "usage": {"input_tokens": 10, "output_tokens": 5}, "content": [block]}}) + "\n")
             locked_rows(lambda rows: finished({"agent_id": "a1", "agent_transcript_path": tp}, rows))
             rows = read_rows(expect)
             if len(rows) != 1 or not is_finished(rows[0]) or any(rows[0].get(k) != v for k, v in want.items()):
                 bad.append(("stopped row", repo, rows))
             if repo and os.path.exists(tracked_ledger(d)):
                 bad.append(("the hook wrote the tracked ledger in a repository", d))
+    u = {"input_tokens": 1_000_000, "cache_creation_input_tokens": 1_000_000, "cache_creation_1h_input_tokens": 400_000,
+         "cache_read_input_tokens": 1_000_000, "output_tokens": 1_000_000}
+    if abs(usd_est(u, "claude-opus-5-5") - 30.6) > 1e-9 or usd_est(u, "gpt-x") is not None:
+        bad.append(("usd_est", usd_est(u, "claude-opus-5-5")))
     print("agents hook self-test: " + ("ok" if not bad else f"FAILED: {bad}"))
     return 1 if bad else 0
 
