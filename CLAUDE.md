@@ -89,8 +89,9 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
   where a rerun would be purely ceremonial, the owner decides (on 2026-11-15, three commits with `--no-verify`). A
   release whose tree is already release-green reruns nothing (`tools/release.sh`).
 - **Background waits (owner decision 2026-11-07; wait discipline 2026-11-30; tools/claude_hooks/bash_guard.py refuses
-  `pgrep -f`, a foreground `timeout` above 270 s and `sleep` above 270 s).** An agent's prompt cache lives five minutes
-  after its last request; a longer pause rewrites its whole context at 1.25 times the price, and waits and polls were
+  `pgrep -f`, a foreground `timeout` above 270 s and `sleep` above 270 s).** A subagent's prompt cache lives five minutes
+  after its last request and the main session's one hour (QMS 7.6; the cache writes recorded in session transcripts); a
+  longer pause rewrites the whole context at 1.25 times (five-minute cache) or 2 times (one-hour cache) the input price, and waits and polls were
   about 31% of agent spend in the 2026-11-22 to 11-30 transcripts. So:
   - A run longer than a few minutes (check-all, a mutation or release run, a review batch) goes in the background:
     `tools/check_notify.sh [--commit MSGFILE]` for check-all, with `run_in_background`; then do other work, or end the
