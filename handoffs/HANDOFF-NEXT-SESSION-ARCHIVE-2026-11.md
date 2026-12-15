@@ -2,6 +2,58 @@
 
 Historical; the current entry is the top of `HANDOFF-NEXT-SESSION.md`. Entries are newest first.
 
+# 2026-11-30: released `r2026.11.30.1`, the 2026-11-25 wave (backlog clearance; tracked review evidence; superseded by the entry above where they differ)
+
+**State (2026-11-30).** The release `r2026.11.30.1` is `next`'s tip at the time of release, on `main` and `next`
+(`git describe --tags --match 'r*'`). It holds the 2026-11-25 wave, integrated on `next` in three steps and released by
+the commit after them: `b30437d9` (batch w2a: lanes infra, claimsfix, tools, docs, ty26c), `01295ef1` (batch w2b: lanes
+corpus, lows-af, lows-gr, lows-sz, lows-ny), `ff52a518` (lane iorder: interview order, keyed generated returns, gated
+inputs, year-guarded baselines, its mutation reports and the T-276 sweep), then the release commit (agent-run fold, the
+release's reviews ruled, three medium wording defects fixed, release-prep findings, this bookkeeping). Each commit's
+message lists its lanes, merge resolutions and reviews. Open bugs: 43, every one with a `TASKS.md` row
+(`reports/bug_status.md`), none of medium or high severity confirmed by a ruling; the release allowed none.
+
+**Raw review evidence is tracked.** The raw model requests, replies and metadata the review records name live under
+`reviews/raw/` (tools/README.md, "Raw review evidence and the scratch folders"); every review tool writes its receipt
+there, and the light step `raw_evidence` fails on a record naming a raw file the tree does not hold. `.transcription/`
+and `.classm/` are scratch, but for the cost ledger. A fresh clone of the published `main`, with `npm install` and no
+local data, runs every light-tier check green (checked after w2a, after w2b and on the released `main`).
+`worktree_data.py clone` copies only what checks read; engine intermediates are deleted after each run.
+
+**Claims.** Lanes commit as they go on their own branches; the `inputs` claim is held only on the integration path
+(`next`, `integrate*`), and a lane commit is refused only for a new input id another live branch defines differently
+(`CLAUDE.md`, "How a wave of lanes runs"). This wave's lanes still ran staged-only; the next wave's lanes commit.
+
+**The release's reviews** (claude-opus-5-5, $46.29 in the cost ledger): class M of person, whole form ($31.86; 10
+disagreements, all the model summing W-2 box 1 where `person.wages` is boxes 3 and 7, ruled model error); the sampled
+reviews the gate required: completeness of 14 federal forms and `ny_it201` (63 claims), 43 screen and 35 false-no samples
+federal and New York ($13.90); five units again after the fixes below ($0.53). Adjudicated by five Opus agents and the
+release agent under RUBRIC2. Three medium defects found and fixed in wording: BUG-1498 (New York line 68 asked only
+whether the filer or spouse paid tuition), BUG-1508 (a home owner's boat, camper or mobile-home loan interest, which no
+Form 1098 shows), BUG-1518 (a nonbusiness bad debt left off the sales roster). BUG-1500 (New York late payment) was
+proposed medium and filed low by the release agent: line 75 holds only estimated and extension payments. 21 lows filed
+open (BUG-1499 to BUG-1521 less the three fixed) and given to T-367; BUG-1522 records that BUG-1458 is fixed.
+
+**The efficiency list (owner, 2026-11-30), from the next wave on:** smaller lanes (context size drives the cache reads);
+a planning scout that checks every row and bug against the tree before lanes launch; no paid review whose outcome is
+mechanical, exempted in the rule (T-369); line-scoped class M (T-370); integrators commit before long waits and keep a
+state file; one review round per form per lane. Measured since 2026-11-24 before this release: 783 paid review calls,
+$245.00 (class M $103); 46 agent runs.
+
+**Readings decided under the owner's delegation of 2026-11-24** (each registered with its alternative and how to reverse
+it): `amb.2025.household_carer_relative_home` (BUG-1436, wording only; `ambiguities/2025.yaml`),
+`amb.ny.2025.foreign_no_w2` (BUG-0424: foreign earned income without a Form W-2 refuses; `ambiguities/ny/2025.yaml`),
+and the 2026 operations for Schedule 1 line 14's moving expenses (C-PRI-11: `scope.armed_forces` also asks about the
+intelligence community, so a Yes reaches the moving refusal, rather than a separate intelligence-community screen;
+`changes/2026/scope.moving.yaml`).
+
+**Waiting on the owner:** T-326; whether refusal reach stays in the light tier; the Roth path's own-compensation test
+(BUG-1416); T-355; T-354; T-312; T-305. **Waiting on the IRS:** the final 2026 documents (T-011, T-322, T-328; the
+archive refresh of 2026-11-30 brought the final Schedule B and Form 4137, and reposted drafts of i8995 and i6251).
+
+**Records to know:** the wave's coordinator record (`queue.md`, with the efficiency list), lane message files and the
+release state file are in the main checkout's `.claude/wave-2026-11-25/` (untracked). Its lane worktrees are archived.
+
 # 2026-11-25: released `r2026.11.25.1`, the 2026-11-24 wave (the owner's order of 2026-11-23 worked through; superseded by the entry above where they differ)
 
 **State (2026-11-25).** The release `r2026.11.25.1` is `next`'s tip at the time of release, on `main` and `next`

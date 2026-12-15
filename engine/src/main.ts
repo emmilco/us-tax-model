@@ -18,6 +18,9 @@
 //   node engine/dist/main.js conjecture            test the Tax Table conjecture
 //   node engine/dist/main.js properties            check the data-level properties over generated returns
 //   node engine/dist/main.js properties --ny       the refusal properties over generated returns with New York answers
+//   node engine/dist/main.js mutate [--ny] [--whole] [--base REF]
+//                                                  mutation run; by hand scoped to the branch's changed lines
+//                                                  (mutation-scope.ts), --whole for every mutant (check-all)
 //   node engine/dist/main.js mutate-arguments [--ny] [--self-test]
 //                                                  the keyed equivalence arguments of mutate.ts on the build, no run
 //   node engine/dist/main.js classm-jobs [--docs a,b] write the class M hand-work jobs (branch-covering cases)
@@ -221,7 +224,7 @@ if (command === "review-stage5") {
 } else if (command === "compare") {
   process.exit(process.argv.includes("--corpus-self-test") ? corpusSelfTest() : compareEvaluators());
 } else if (command === "mutate") {
-  process.exit(await runMutation());
+  process.exit(await runMutation(process.argv.slice(3)));
 } else if (command === "mutate-arguments") {
   process.exit(mutationArguments(process.argv.slice(3)));
 } else if (command === "properties") {
@@ -260,7 +263,7 @@ if (command === "review-stage5") {
   runCheckSelfTest();
 } else {
   console.error(
-    "usage: main.js [--year N] build | render | eval --inputs <file> [--json|--html] [--target <lines>] | eval --batch <file> | interview start|advance|answer --log <file> | serve --dir <dir> [--port N] [--vetting <file>] | test-serve | vetting-report [--write] [--file <file>] [--self-test] | conjecture | fixture-inputs --cases <file> [--ny] [--defaults <file> ...] | test-fixtures | test-integration | coverage | properties [--ny] | mutate | mutate-arguments [--ny] [--self-test] | compare | check-self-test | interview-rules | interview-length [--write] | interview-words [--write] | draft-walk [--personas <dir>] [--out <dir>] [--only <name>] [--summary] [--self-test] | tick-groups [--self-test] | spouse-phrase [--forms a,b] [--self-test] | spouse-wording --self-test | spouse-wording --report [--check]",
+    "usage: main.js [--year N] build | render | eval --inputs <file> [--json|--html] [--target <lines>] | eval --batch <file> | interview start|advance|answer --log <file> | serve --dir <dir> [--port N] [--vetting <file>] | test-serve | vetting-report [--write] [--file <file>] [--self-test] | conjecture | fixture-inputs --cases <file> [--ny] [--defaults <file> ...] | test-fixtures | test-integration | coverage | properties [--ny] | mutate [--ny] [--whole] [--base REF] | mutate-arguments [--ny] [--self-test] | compare | check-self-test | interview-rules | interview-length [--write] | interview-words [--write] | draft-walk [--personas <dir>] [--out <dir>] [--only <name>] [--summary] [--self-test] | tick-groups [--self-test] | spouse-phrase [--forms a,b] [--self-test] | spouse-wording --self-test | spouse-wording --report [--check]",
   );
   process.exit(2);
 }

@@ -116,6 +116,7 @@ TESTS = [
     ("change_scope_self_test", "bookkeeping", False, ["python3", "tools/change_scope.py", "--self-test"]),
     ("worktree_files_self_test", "bookkeeping", False, ["python3", "tools/worktree_files.py", "--self-test"]),
     ("raw_move_self_test", "bookkeeping", False, ["python3", "tools/transcription/raw_move.py", "--self-test"]),
+    ("irs_watch_self_test", "code", False, ["python3", "-I", "tools/irs_watch.py", "--self-test"]),
 ]
 GROUPS = ("bookkeeping", "code")
 

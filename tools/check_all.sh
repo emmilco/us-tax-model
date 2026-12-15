@@ -46,17 +46,24 @@ set -- ${rest[@]+"${rest[@]}"}
 marker="$(marker_of "$tier")" || exit 2
 refuse_sizing_env || exit 2
 
+# The preflight's seconds and the time the run asked for a slot go to the ledger of runs (tools/check_times.py --record).
 if [ -z "${CHECK_ALL_SLOT:-}" ] && [ "${CHECK_ALL_PREFLIGHT:-}" != done ]; then
+  pre_t0=$(date +%s)
   tools/preflight.sh --tier "$tier" "$@" || exit 1
-  export CHECK_ALL_PREFLIGHT=done
+  export CHECK_ALL_PREFLIGHT=done CHECK_ALL_PREFLIGHT_S=$(( $(date +%s) - pre_t0 ))
 fi
 
 # At most CHECK_ALL_MAX_RUNS runs execute at once on the machine (tools/check_slot.py): wait for a
 # slot, then run again from the top holding it. A run started by check_all_bg.sh already holds one.
 if [ -z "${CHECK_ALL_SLOT:-}" ]; then
+  CHECK_ALL_SLOT_T0=$(date +%s)
+  export CHECK_ALL_SLOT_T0
   exec python3 tools/check_slot.py --tier "$tier" -- "$0" ${orig[@]+"${orig[@]}"}
 fi
 
+# Kept for the ledger of runs and taken out of the environment, which the build and step caches key on.
+preflight_s="${CHECK_ALL_PREFLIGHT_S:-}"; slot_t0="${CHECK_ALL_SLOT_T0:-}"
+unset CHECK_ALL_PREFLIGHT_S CHECK_ALL_SLOT_T0
 rm -f "$marker"
 timeout 300 python3 tools/worktree_gc.py check || true  # listed, not failed: a release fails on it (release.sh)
 year_of() { python3 -I -c 'import sys; sys.path.insert(0, "tools"); import taxyear; print(taxyear.Y)' "$@"; }
@@ -86,7 +93,14 @@ else
   echo "$before $year" > "$rec"
 fi
 export CHECK_ALL_PASSED_FILE="$rec"
-tools/check_all_steps.sh --tier "$tier" ${only:+--only "$only"} "$@"
+# What the ledger of runs records about the run beyond its steps (tools/check_times.py --record), passed in a file, not
+# the environment, which the build and step caches key on.
+run_info="$(mktemp)"
+printf 'tree=%s\nonly=%s\npreflight_s=%s\nslot_t0=%s\n' "$before" "$only" "$preflight_s" "$slot_t0" > "$run_info"
+steps_rc=0
+tools/check_all_steps.sh --tier "$tier" ${only:+--only "$only"} --run-info "$run_info" "$@" || steps_rc=$?
+rm -f "$run_info"
+[ "$steps_rc" = 0 ] || exit "$steps_rc"
 after="$(worktree_tree)"
 
 outside="$(git diff-tree -r --name-only "$before" "$after" | grep -vE '^(reports|rendered)/' || true)"

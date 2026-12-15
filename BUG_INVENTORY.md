@@ -17704,3 +17704,38 @@ Note on `ss.hoh` (`fixtures/2025/s3.json`): the T-269 draft said a truthful `hou
 - **Caught by:** the release agent of wave 2026-11-25 (claude-opus-5-5, judgment), 2026-11-30: reports/bug_status.md listed BUG-1458 open with no task row, because BUG-1488's Closes field reads 'BUG-1458 and BUG-1426, in part' and the partial applied to both.
 - **Evidence:** forms/2025/sc.yaml: sc.at_risk_prior is an input asked of every business and sc.line1 refuses when it is Yes (remedy 'A business with Form 6198 on an earlier return, or a loss held back because amounts were not at risk, can carry that loss into 2025 ...'), which is the proposed fix of BUG-1458; BUG-1458 names no K-1 part (that part is BUG-1426's, open under T-367).
 - **Tags:** sc, closure, fixed
+
+## BUG-1523 — evaluate rebuilds the whole input table on every call (validateInputs)
+
+- **Caught by:** lane e-mutslow (claude-opus-5-5, judgment), 2026-12-01: CPU profiles of mutate's judging and sampled check.
+- **Symptom:** engine/src/eval.ts evaluate calls validateInputs(data, inputs) on every call, which walks every line of every document to build the table of legal input keys and, for each document visited, filters all of data.forms for its child collections. In mutate it is 14 to 22% of the judging CPU and 8% of the sampled check's; every evaluate-heavy step (interview_rules, interview_length, compare, the fixtures) pays it on every evaluation. No result is wrong.
+- **Where:** engine/src/eval.ts validateInputs.
+- **Proposed fix:** Build the per-document input lines and the children of each collection once per data object (a WeakMap keyed on the data, as interview.ts does for its indexes), or check each input key against its own document instead of building the whole table; the errors thrown must stay the same.
+- **Severity:** low
+- **Tags:** performance, eval, tools, open
+
+## BUG-1524 — The step build of a check-all run never reuses the preflight's build: CHECK_ALL_PASSED_FILE is in the cache key
+
+- **Caught by:** lane light-times (claude-opus-5-5, judgment), 2026-12-15: two build-cache records of one light run in this worktree, 09:05 (the preflight's build) and 09:14 (the step build), 579 probes each, every probe equal, the context digests different. That run also exported this lane's first-draft ledger variables (since moved to a file), so the observation alone does not isolate CHECK_ALL_PASSED_FILE; the code does (below), and the next light run of this lane, without those variables, is the confirming observation.
+- **Symptom:** tools/check_all.sh exports CHECK_ALL_PASSED_FILE after the preflight and before the steps. engine/src/build-cache.ts contextDigest and stepContext hash the whole environment less IGNORED_ENV, which does not list CHECK_ALL_PASSED_FILE, so the step build (and every step-cache command, e.g. the step interview-coverage against the preflight's interview-coverage --write) has another context than the preflight's and builds again. Measured on a cold worktree at load 59 to 85 on 18 cores: preflight build 618 s, then the step build 405 s, about 40% of that run. tools/README.md says the preflight's build and the step's are one. No result is wrong; the cost is time.
+- **Where:** engine/src/build-cache.ts IGNORED_ENV; tools/check_all.sh (export CHECK_ALL_PASSED_FILE).
+- **Proposed fix:** Add CHECK_ALL_PASSED_FILE to IGNORED_ENV (no engine command reads it; only check_all_steps.sh wave() writes to it), or pass it to check_all_steps.sh as an argument. Then confirm on a light run that the step build prints the reuse line and the step-cache steps reuse the preflight's runs; the build-cache self-test could plant a variable set between two builds.
+- **Severity:** low
+- **Tags:** performance, check-all, build cache, tools, open
+
+## BUG-1525 — The light tier skips the interview checks when only their baselines change: change_scope.py ignores tools/, which holds interview_rules_baseline.json and spouse_phrase_baseline.json
+
+- **Caught by:** lane light-times (claude-opus-5-5, judgment), 2026-12-15, reading the step cache's records of a light run: interview-coverage and tick-groups each read tools/interview_rules_baseline.json (a probe of their stored runs); engine/src/interview-rules.ts and spouse-phrase.ts read tools/interview_rules_baseline.json and tools/spouse_phrase_baseline.json.
+- **Symptom:** tools/change_scope.py classifies every path under tools/ as not read by the interview checks (IGNORED). A change to only tools/interview_rules_baseline.json or tools/spouse_phrase_baseline.json gives scope none, so the light tier skips interview_rules, interview_coverage, tick_groups and spouse_phrase, and a tree whose baseline no longer matches (an entry removed, a stale hold left) records light green; the release's full run is the first to fail. The same shape as f09d00dc (light green, full red). Not observed; found by reading.
+- **Where:** tools/change_scope.py IGNORED and classify().
+- **Proposed fix:** Classify the two baseline files as all (or as the forms their entries name) before the tools/ prefix is ignored, and add a case to change_scope.py --self-test. More generally, derive the set from what the steps read (the step cache records it) rather than from a hand list.
+- **Severity:** low
+- **Tags:** check-all, light tier, scoping, tools, open
+
+## BUG-1526 — Closure: BUG-1523 is fixed (validateInputs builds its input table once per data object)
+
+- **Closes:** BUG-1523
+- **Closure:** fixed
+- **Evidence:** lane tool-rows (claude-opus-5-5, judgment), 2026-12-15. engine/src/eval.ts validateInputs keeps one input table per data object (WeakMap): each form's input lines by key suffix, its child collections, the keys of forms outside any collection and the collections visited outside any entry, in visiting order; a call checks the rosters in the same order and looks each key up by its entry prefix (up to its last bracket) or in the fixed table, and keeps the old one-table walk where a key could split two ways. Same outcome (no error, or the same message) under the old and the new function on 32,450 input sets: every federal and New York fixture case and perturbations of each (a value of the wrong type, negative or Bool, an unknown key before and after a bad value, a roster emptied, repeated, with a bad key, or with an extra entry; 27,753 rejected). Timing in one process, interleaved, 4 fresh copies of the data x 3,245 cases: 18.2 s old, 6.6 s new (load 110 to 237). The light tier (fixtures, New York fixtures, engine cases, interview checks unscoped) was green on 4b7ece6f; the whole mutation run on that build is compared with reports/2025/mutation.md in docs/provisional/lanes/tool-rows.md.
+- **Fixed in:** 4b7ece6f (lane tool-rows; T-373)
+- **Tags:** performance, eval, tools

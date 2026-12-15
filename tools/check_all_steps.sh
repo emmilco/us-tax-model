@@ -25,6 +25,8 @@
 # wave1 to wave3) as "<seconds> stage:<label> <its steps>", and the run's as "<seconds> run:<tier>". When the
 # run ends, passed or failed, tools/check_times.py prints the summary of that file: the stages, which run
 # one after another, and the steps by time, each with its stage, since the steps of a stage run side by side.
+# The run is also appended, with its tree, branch and changed paths, to the ledger of runs that every worktree of the
+# clone shares, <git common dir>/check-times/runs.jsonl, which outlives the worktree (tools/check_times.py --ledger).
 #
 # A check that runs for both jurisdictions is declared once, with jstep: its New York
 # run is the step ny_<name>, the same command with the New York flag.
@@ -49,6 +51,8 @@
 # engine and compares, as tools/release.sh does). docs runs docs_steps: compile, the build without render, and the
 # checks that read the bookkeeping paths of tools/docs_paths.txt (tools/tier_paths.py lists every reader of them).
 #
+# --run-info FILE (tools/check_all.sh) gives what the ledger of runs records beyond the steps, as key=value lines.
+#
 # --print-steps lists the tier's steps instead of running them, in the order declared, one per line: the step's
 # name, a tab, and its command quoted for eval (printf %q; a command that is a function of this script, such as
 # build_and_render, is printed by its name). For a New York step the year skips, the line is its name,
@@ -59,12 +63,14 @@ cd "$(git rev-parse --show-toplevel)"
 tier=light
 print_steps=0
 only=""
+run_info=""
 args=()
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --only) only="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
     --only=*) only="${1#--only=}"; shift ;;
     --print-steps) print_steps=1; shift ;;
+    --run-info) run_info="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
     --tier) tier="${2:-}"; shift; [ "$#" -gt 0 ] && shift ;;
     --tier=*) tier="${1#--tier=}"; shift ;;
     *) args+=("$1"); shift ;;
@@ -130,14 +136,22 @@ fi
 node=(node engine/dist/main.js)
 times="$(git rev-parse --git-path check-all-times)"
 run_t0=$(date +%s)
-# finish: on exit, however the run ends, record the run's time and print the summary of the times.
+# finish: on exit, however the run ends, record the run's time, append the run to the clone's ledger of runs
+# (tools/check_times.py --record) and print the summary of the times.
 finish() {
+  local rc=$?
   echo "$(( $(date +%s) - run_t0 )) run:$tier" >> "$times"
   echo
   cp "$times" "$times-$tier" 2>/dev/null || true
+  python3 tools/check_times.py --record "$times" --tier "$tier" --exit "$rc" --year "$year" \
+    ${scope_rec:+--scope "$scope_rec"} ${load0:+--load "$load0"} ${run_info:+--info "$run_info"} \
+    || echo "check-all: the run was not added to the ledger of runs (tools/check_times.py --record)" >&2
   python3 tools/check_times.py "$times" || true
   rm -rf "$logs"
 }
+load0="$(python3 -c 'import os; print(f"{os.getloadavg()[0]:.1f}")' 2>/dev/null || true)"
+scope_rec=""
+[ "$tier" != light ] || scope_rec="$scope"
 if [ "$print_steps" = 0 ]; then
   : > "$times"
   logs="$(mktemp -d)"
@@ -432,7 +446,7 @@ jstep properties --ny "${node[@]}" properties
 step differential "${node[@]}" differential "$@"
 step engine_differential tools/engines/run.sh "$@"
 # New York mutants are killed only by the New York fixtures (the federal run takes federal mutants only).
-jstep mutate --ny "${node[@]}" mutate
+jstep mutate --ny "${node[@]}" mutate --whole
 jstep compare --ny "${node[@]}" compare
 wave wave2
 

@@ -473,6 +473,15 @@ of this worktree, or of a run's `times` file. Each run also keeps its times in `
 full run does not replace the light tier's; `python3 tools/check_times.py --tier light` prints the ten slowest steps
 of the last light run (`--top N` for another count).
 
+These files are per worktree and go when a lane's worktree is archived, so every run, of every tier and worktree, is
+also appended to a ledger shared by the clone, `<git common dir>/check-times/runs.jsonl` (not tracked), one JSON line
+per run when the steps end, passed or failed: date, tier, year, the tested tree (from `tools/check_all.sh`), HEAD,
+branch, worktree, the paths the tree changes against HEAD (a count per path prefix and the first 200), the light
+tier's interview scope, the load average at the start, the run's, each stage's, each step's and each self-test's wall
+seconds, the preflight's seconds and the wait for a check-all slot, the exit status and `passed` or `failed` (passed is not green: `check_all.sh` may still refuse the marker).
+`python3 tools/check_times.py --ledger [--tier T] [--last N]` lists the runs; with `--summary`, each step's median and
+maximum across them (`--top N`). A failed append is reported and does not fail the run.
+
 **Fail-fast and rerunning steps.** In the full tier, when a step has failed, the long steps of the same wave that are
 still running (`mutate`, `ny_mutate`, `interview_rules`, `interview_length`, `compare`, `ny_compare`,
 `engine_differential`) are stopped and reported as "skipped after failure"; the other steps of the wave finish, and the
@@ -502,6 +511,36 @@ compute by state: interview-length the status and reachable inputs of each state
 interview-coverage each answer applied, by the answers given before it, since walks that have answered alike so far
 (the minimal returns; every row's background answers) meet the same states. Both are functions of the built data,
 the bank and the state, so what is kept is what would be computed again.
+
+**Scoped direct runs.** check-all's full tier runs `node engine/dist/main.js mutate --whole` (and `--ny`), every
+mutant; a release's run is therefore unchanged. Run by hand without `--whole`, `mutate` is scoped to what the branch
+changed (`engine/src/mutation-scope.ts`). The base is the merge base of HEAD and `next` (`--base REF` names another); on
+`next`, `main` or a detached HEAD the run is whole. The changed paths are those of `git diff --name-only <base>` (the
+working tree, uncommitted changes included) and the untracked files:
+
+- a form file of the year (federal or New York): the lines whose YAML differs, added or removed; every line of the
+  document when anything outside its lines differs (its id, kind, collection, parameters, title);
+- a fixture file of the year, the question bank or a coverage row file: every line of the forms named on the file's
+  changed lines (input keys and expectations, read as `tools/change_scope.py` reads them);
+- a path no mutation run reads (tools, docs, reports, reviews, sources, research, the root Markdown files, another
+  year's forms, fixtures, parameters and tables): nothing;
+- any other path (the engine, the parameters or tables of the year, the schema, the interview profiles, `years.json`):
+  the whole run, printed with the path that forced it.
+
+Each changed line brings into scope itself, the lines, parameters and tables its YAML names before and after the
+change, and the lines of the current build whose expression, refusal gates, display condition or gate name it (one step
+each way). A mutant is judged when its location is in scope (a line, a parameter, a rate table). The keyed arguments,
+`ANSWERED_ONLY` and the open-defect survivors are checked for the scoped mutants only; that every argument's mutant
+is still generated, reads the named line and still holds is checked by `mutate-arguments` in the light tier. The scoped
+run writes its report to the worktree's git directory (`mutation-scoped.md`, `mutation-scoped-ny.md`), never over
+`reports/<year>/mutation.md`, and fails on the same problems as the whole run, restricted to its mutants. The scope's
+self-test (synthetic data: a changed line, a reworded line, a document field, a fixture, ignored paths, a whole-run
+path, the options) runs in `mutate-arguments --self-test` (check-all `self_tests`).
+
+Limits: a scoped run is a lane's early warning, not the evidence. It does not judge a mutant two or more steps from a
+changed line whose outcome the change moves (a line whose only killing case reads it through the changed line), a
+mutant that only a changed or removed fixture case killed on a form the case's changed lines do not name, or the
+stale-argument test of a killed argument outside the scope. The release's whole run judges every one.
 
 A surviving mutant must be explained, by a structural rule checked against the data or by
 a hand-written equivalence argument keyed by the mutant's id (`EQUIVALENT_IF` in
@@ -1313,6 +1352,27 @@ note and checked once a value is staged, so the relabel goes in with the staging
         "PostToolUse": [{"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}]}}
 
+## Watching for posted publications
+
+`tools/irs_watch.py` answers "has anything posted?" for the year being prepared, with no inference: it asks
+irs.gov and tax.ny.gov for headers (curl, in parallel), downloads only what may be news into a temporary directory,
+reads the first pages with pdftotext and prints a plain-text report. It watches the catalog's draft rows (their
+final address `irs-pdf/<id>.pdf` and their draft address), the gating ids `tools/irs_watch.json` lists for the
+year that the catalog does not hold yet, and the New York documents of the prior year's New York catalog at their
+addresses with the year substituted. Catalog, manifest, years and the gating list are read from `next` by default
+(`--ref`), since the main checkout lags `next` until a release; the year defaults to one past the newest adopted.
+News: a final (the first year printed is the year; IRS placeholder pages and earlier editions are not), a
+catalogued draft whose bytes differ from the manifest's (a newer Last-Modified with the same bytes is not), a
+new draft of a gating id that prints the year first, a New York document that is not the "not yet available" page, and a
+downloaded PDF with no readable year. State (headers seen, what was mailed) is in
+`<git common dir>/irs-watch/state.json`, untracked; an item is mailed again only when its bytes change.
+`--notify` mails the report through `notify send` only when there is news, one mail per run; `--dry-run` sends
+nothing and writes no state; exit 1 only on the watcher's own failure (with `--notify`, one failure mail).
+`--self-test` (check-all `self_tests`, light tier) runs on canned headers and texts, no network.
+The watcher only detects: archiving what it reports is the refresh lane's work (T-322; ADOPTION.md of the year,
+step 1). `tools/launchd/com.emmilco.tax-irs-watch.plist` is a template for a weekly run from the main checkout
+(pyenv Python 3.13.6, log in `.git/irs-watch.log`); no tool installs it.
+
 ## Scripts run by hand
 
 These scripts are not run by check-all; each is run deliberately, and its own header says how. Every other script
@@ -1321,6 +1381,7 @@ that year's table from its archived source, and the check-all step named beside 
 
 | Script | What it is for |
 |---|---|
+| `irs_watch.py` | Weekly check for posted IRS and New York publications (section "Watching for posted publications"); `--self-test` runs in the code group |
 | `extract_tax_table.py` | The Tax Table from `i1040gi.pdf` into `tables/<year>/tax_table.yaml` (yearly) |
 | `extract_macrs_tables.py` | The MACRS tables of Pub. 946 into `tables/<year>/macrs_gds.yaml` (yearly; checked by `check_macrs_tables.py`) |
 | `extract_realty_tables.py` | Tables A-6 and A-7a of Pub. 946 (mid-month straight line, real property) into `tables/<year>/macrs_mm.yaml` (yearly; `--check` in check-all compares a fresh extraction and checks every month column totals 100%) |

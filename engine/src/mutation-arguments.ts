@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { loadCanonical } from "./canonical.js";
 import { argumentProblems } from "./mutate.js";
+import { mutationScopeSelfTest } from "./mutation-scope.js";
 import { NY_MODE } from "./year.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -44,6 +45,10 @@ function selfTest(): number {
   checks.push(["the other jurisdiction's listed argument is not stale", r.stale.length === 0]);
   r = compareWithList([], ["operand.ny_it201.ny_it201.x.y"], true);
   checks.push(["a New York listed argument is stale in the New York run", r.stale.length === 1]);
+  // The scope of a direct mutation run (mutation-scope.ts), on synthetic data.
+  const scopeProblems = mutationScopeSelfTest();
+  checks.push(["the scope of a direct mutation run (mutation-scope.ts)", scopeProblems.length === 0]);
+  for (const p of scopeProblems) console.error(`mutate-arguments self-test: ${p}`);
   const bad = checks.filter(([, ok]) => !ok).map(([what]) => what);
   for (const what of bad) console.error(`mutate-arguments self-test: ${what}: wrong`);
   console.log(`mutate-arguments self-test: ${bad.length === 0 ? "ok" : "FAILED"} (${checks.length} checks)`);

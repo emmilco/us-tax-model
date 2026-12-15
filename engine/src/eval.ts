@@ -845,13 +845,70 @@ export function safeNumber(n: bigint): number {
   return v;
 }
 
+/** What validateInputs needs of the data's documents, independent of the inputs. */
+interface InputTable {
+  /** Each form's input lines, keyed by the part of the input key after the document's prefix (".local"), in line
+   * order (a repeated id keeps its last line, as the key table always did). */
+  inputs: Map<FormDoc, Map<string, Line>>;
+  /** The forms whose collection's parent each form is, in data order. */
+  children: Map<FormDoc, FormDoc[]>;
+  /** The input keys of the forms outside any collection (each its own prefix). */
+  fixed: Map<string, Line>;
+  /** The collections visited outside any entry, in visiting order: those under a form outside any collection, with
+   * that form's id as the parent prefix, and the top-level collections (parent null). */
+  roots: [FormDoc, string | null][];
+  /** Whether a key splits one way only into an entry's prefix and a line's part: no fixed key and no line's part holds
+   * a bracket, so a key under an entry is its prefix up to its last "]" and the rest. Otherwise validateInputs gathers
+   * every key in one table, in visiting order. */
+  split: boolean;
+}
+
+/** One table per data object, built at its first validation. The data is not edited after it is first evaluated (a
+ * mutant or a planted edit is applied to a fresh copy); an input line's type is read from the line itself on every
+ * call, so an edit of a type is seen. */
+const inputTables = new WeakMap<CanonicalData, InputTable>();
+
+function inputTable(data: CanonicalData): InputTable {
+  let table = inputTables.get(data);
+  if (table) return table;
+  const inputs = new Map<FormDoc, Map<string, Line>>();
+  const children = new Map<FormDoc, FormDoc[]>();
+  const byParent = new Map<string, FormDoc[]>();
+  for (const d of data.forms) {
+    const parent = d.collection?.parent;
+    if (parent) byParent.set(parent, [...(byParent.get(parent) ?? []), d]);
+  }
+  for (const doc of data.forms) {
+    inputs.set(doc, new Map(doc.lines.filter((l) => l.expr.op === "input").map((l) => ["." + l.id.slice(doc.id.length + 1), l] as const)));
+    children.set(doc, byParent.get(doc.id) ?? []);
+  }
+  const fixed = new Map<string, Line>();
+  const roots: [FormDoc, string | null][] = [];
+  for (const doc of data.forms) {
+    if (!doc.collection) {
+      for (const [suffix, line] of inputs.get(doc)!) fixed.set(doc.id + suffix, line);
+      for (const child of children.get(doc)!) roots.push([child, doc.id]);
+    } else if (!doc.collection.parent) roots.push([doc, null]);
+  }
+  const bracket = (k: string) => k.includes("[") || k.includes("]");
+  const split = ![...fixed.keys()].some(bracket) && ![...inputs.values()].some((m) => [...m.keys()].some(bracket));
+  table = { inputs, children, fixed, roots, split };
+  inputTables.set(data, table);
+  return table;
+}
+
 /** Validate all supplied inputs, including values on currently unselected branches. */
 export function validateInputs(data: CanonicalData, inputs: Inputs): void {
+  const table = inputTable(data);
+  // The listed entries, each by its key prefix ("person[a].f8889[hsa]"); or, where keys do not split one way, every
+  // legal key, set in visiting order (the later wins).
+  const entries = new Map<string, FormDoc[]>();
   const legal = new Map<string, Line>();
   const rosters = new Set<string>();
   const visit = (doc: FormDoc, prefix: string): void => {
-    for (const line of doc.lines) if (line.expr.op === "input") legal.set(prefix + "." + line.id.slice(doc.id.length + 1), line);
-    for (const child of data.forms.filter(d => d.collection?.parent === doc.id)) visitCollection(child, prefix);
+    if (table.split) entries.set(prefix, [...(entries.get(prefix) ?? []), doc]);
+    else for (const [suffix, line] of table.inputs.get(doc)!) legal.set(prefix + suffix, line);
+    for (const child of table.children.get(doc)!) visitCollection(child, prefix);
   };
   const visitCollection = (doc: FormDoc, parent: string | null): void => {
     const rk = `$${doc.id}${parent ? "@" + parent : ""}`;
@@ -865,13 +922,26 @@ export function validateInputs(data: CanonicalData, inputs: Inputs): void {
     if (implicit && (raw.length !== 1 || raw[0] !== implicit)) throw new Error(`${rk}: an implicit collection has the one entry ${JSON.stringify([implicit])}; got ${JSON.stringify(raw)}`);
     for (const k of raw) visit(doc, `${parent ? parent + "." : ""}${doc.id}[${k}]`);
   };
-  for (const doc of data.forms) {
-    if (!doc.collection) visit(doc, doc.id);
-    else if (!doc.collection.parent) visitCollection(doc, null);
+  if (table.split) {
+    for (const [doc, parent] of table.roots) visitCollection(doc, parent);
+  } else {
+    for (const doc of data.forms) {
+      if (!doc.collection) visit(doc, doc.id);
+      else if (!doc.collection.parent) visitCollection(doc, null);
+    }
   }
+  const lineOf = (key: string): Line | undefined => {
+    if (!table.split) return legal.get(key);
+    const end = key.lastIndexOf("]");
+    if (end < 0) return table.fixed.get(key);
+    // Two entries with one prefix (possible only with dots in document ids): the later document's line wins.
+    let line: Line | undefined;
+    for (const doc of entries.get(key.slice(0, end + 1)) ?? []) line = table.inputs.get(doc)!.get(key.slice(end + 1)) ?? line;
+    return line;
+  };
   for (const [key, raw] of Object.entries(inputs)) {
     if (rosters.has(key)) continue;
-    const line = legal.get(key);
+    const line = lineOf(key);
     if (!line) throw new Error(`${key}: input is not declared or belongs to an unlisted collection entry`);
     if (raw === null) continue;
     if (line.type === "Bool" ? typeof raw !== "boolean" : line.type.startsWith("Enum(") ? !data.params.enums[line.type.slice(5, -1)]!.values.includes(raw as string) : typeof raw !== "number" || !Number.isSafeInteger(raw) || (line.type !== "Dollars" && raw < 0)) throw new Error(`${key}: invalid ${line.type} input`);

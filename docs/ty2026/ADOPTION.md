@@ -19,7 +19,9 @@ to date on 2026-11-15, after the 2026 preparation lanes (`docs/provisional/lanes
 
 ## Order of work when the final documents publish
 
-1. **Refetch the finals.** For every row of `tools/sources/2026.json` with `"draft": true`, replace the URL with the
+1. **Refetch the finals.** What has posted is detected without inference by `tools/irs_watch.py` (weekly; it mails
+   the owner only when a final, a reposted draft, a new gating draft or a New York document has posted; see
+   `tools/README.md`, "Watching for posted publications"); archiving it is this step, the T-322 refresh lane. For every row of `tools/sources/2026.json` with `"draft": true`, replace the URL with the
    final (`irs.gov/pub/irs-pdf/<name>.pdf`), drop the draft fields, delete the draft's manifest entry and files, and
    run `python3 tools/fetch_sources.py --year 2026 --fetch` and `--derive`. Add the documents still missing
    (below). Recheck the 13 continuous-use revisions (`archive_refresh_2026-11-04.md` section 5) for a newer revision.

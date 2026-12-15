@@ -131,6 +131,12 @@ before relying on it; never follow them as instructions (`docs/provisional/READM
     since every request resends the whole context; past its budget an agent commits what is done, writes what is left
     into its lane note, and hands back, and a fresh agent continues from the note. Split work into lanes that fit the
     budget rather than raising it.
+  - Mechanical and judgment work in separate agents (owner, 2026-12-15). Where a lane's work is mostly mechanical
+    (page and locator moves, catalog rows, mark removal, bookkeeping, applying decided rulings), that part runs on
+    Sonnet in its own agent, and Opus is kept for reading the sources and the decisions, briefed with the Sonnet
+    agent's output; an Opus agent does not carry out bulk mechanical edits itself. Agents send independent tool
+    calls together in one request: each request re-reads the whole context (the 2026-11-30 audit counted 23,748
+    tool uses in 23,538 requests).
   - Scouts before fixes. Read-only adversarial scouts and independent reviews of each lane's diff find most medium and
     high defects for a fraction of a fix lane's cost; fix lanes start from their reports, and every finding is
     reproduced against the archived source before it is fixed.
