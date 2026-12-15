@@ -7,10 +7,10 @@ changes:
     - C-PEOP-03
     evidence:
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form 5329
     - doc: f5329
       page: 2
@@ -20,7 +20,7 @@ changes:
       page: 47
       quote: A 6% excise tax applies to any excess contribution to a Roth IRA
     - doc: i8606
-      page: 5
+      page: 4
       quote: If zero or less, stop here; you may not contribute to a Roth IRA for 2026
     - doc: n-25-67
       page: 5
@@ -48,7 +48,7 @@ changes:
             field: f5329.tax
           cite:
             doc: f1040s2
-            locator: p. 2, Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required."
+            locator: p. 1, Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required."
     - add_line:
         after: person.x_tax_early
         line:
@@ -63,7 +63,7 @@ changes:
             field: f5329.tax_excess
           cite:
             doc: f1040s2
-            locator: p. 3, Part II, line 18, "Additional tax on excess contributions or accumulations in IRAs or other tax-favored
+            locator: p. 2, Part II, line 18, "Additional tax on excess contributions or accumulations in IRAs or other tax-favored
               accounts. Attach Form 5329"
           refuses:
           - when: person.ira_roth_over
@@ -86,60 +86,60 @@ changes:
               Roth conversion), so its Roth contributions are outside this tool.
             cite:
               doc: i8606
-              locator: p. 5, Maximum Roth IRA Contribution Worksheet, line 6, "If zero or less, stop here; you may not
+              locator: p. 4, Maximum Roth IRA Contribution Worksheet, line 6, "If zero or less, stop here; you may not
                 contribute to a Roth IRA for 2026"
     - remove_line:
         line: person.x_tax
   - change: C-PEOP-04
     evidence:
     - doc: i5329
-      page: 2
+      page: 1
       quote: However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and you owe the additional
         tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329.
-    verified: draft
+    verified: final
     operations:
     - set:
         line: person.x_must
         field: cite.locator
         from: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7 of all your Forms 1099-R and
           you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
-        to: p. 2, Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and
+        to: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and
           you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
   - change: C-PEOP-05
     evidence:
     - doc: i5329
-      page: 5
+      page: 4
       quote: In the space provided, enter the applicable exception number (01–24). If more than one exception applies, enter
         99.
-    verified: draft
+    verified: final
     operations:
     - set:
         line: person.x_l2_all
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: person.x_capped_sum
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: person.x_limited_sum
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: person.x_other_exc
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
   - change: C-PEOP-06
     evidence:
@@ -186,11 +186,11 @@ changes:
   - change: C-PEOP-08
     evidence:
     - doc: i8606
-      page: 6
+      page: 5
       quote: your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,500 ($8,600 if age 50
         or older at the end of 2026) or your taxable compensation
     - doc: i8606
-      page: 6
+      page: 5
       quote: combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age
         50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026
     - doc: n-25-67
@@ -199,7 +199,7 @@ changes:
     - doc: n-25-67
       page: 4
       quote: is increased from $1,000 to $1,100.
-    verified: draft
+    verified: final
     note: The amounts shown in labels, the question and the refusals. The limits themselves are parameters (ira.limit 750000,
       ira.limit_50 860000, ira.kbh_none/one/both 1500000/1610000/1720000), set by the parameter lane. The locators that quote
       the IRA Deduction Worksheet (i1040gi) and Pub. 590-A wait for their 2026 editions.
@@ -251,7 +251,7 @@ changes:
         from: p. 5, Overall Contribution Limit for Traditional and Roth IRAs, "your limit on contributions to traditional
           and Roth IRAs is generally the smaller of $7,000 ($8,000 if age 50 or older at the end of 2025) or your taxable
           compensation"
-        to: p. 6, Overall Contribution Limit for Traditional and Roth IRAs, "your limit on contributions to traditional and
+        to: p. 5, Overall Contribution Limit for Traditional and Roth IRAs, "your limit on contributions to traditional and
           Roth IRAs is generally the smaller of $7,500 ($8,600 if age 50 or older at the end of 2026) or your taxable compensation"
     - set:
         line: person.ira_line11
@@ -418,9 +418,9 @@ changes:
       page: 1
       quote: but does not include Trump accounts.
     - doc: i8606
-      page: 2
+      page: 1
       quote: traditional IRAs do not include Trump accounts
-    verified: draft
+    verified: final
     note: 'Trump accounts are refused (owner decision 2026-11-04, ADOPTION.md question 5): a Form 1099-R from one refuses
       in retirement.yaml; here the traditional IRA questions leave Trump-account money out.'
     operations:

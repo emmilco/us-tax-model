@@ -12,12 +12,12 @@ changes:
       page: 13
       quote: (1) Business 76 cents per mile
     - doc: i1040sc
-      page: 7
+      page: 6
       quote: Multiply your business miles driven from January 1, 2026, to June 30, 2026, by 72.5 cents per mile
     - doc: i1040sc
-      page: 7
+      page: 6
       quote: Multiply your business miles driven from July 1, 2026, to December 31, 2026, by 76 cents per mile
-    verified: draft
+    verified: final
     note: 'The questions are added here: the proposal left them to adoption. The two periods take the place of scveh.miles_business
       in the bank and the profiles.'
     operations:
@@ -35,7 +35,7 @@ changes:
             source: The miles you drove this vehicle for this business (not commuting) from January 1, 2026, to June 30, 2026
           cite:
             doc: i1040sc
-            locator: p. 7 (draft), Line 9, "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by
+            locator: p. 6, Line 9, "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by
               72.5 cents per mile"
     - add_line:
         after: scveh.miles_business_h1
@@ -50,7 +50,7 @@ changes:
               2026
           cite:
             doc: i1040sc
-            locator: p. 7 (draft), Line 9, "Multiply your business miles driven from July 1, 2026, to December 31, 2026, by
+            locator: p. 6, Line 9, "Multiply your business miles driven from July 1, 2026, to December 31, 2026, by
               76 cents per mile"
     - set:
         line: scveh.miles_business
@@ -100,7 +100,7 @@ changes:
             count: scveh.miles_business_h1
           cite:
             doc: i1040sc
-            locator: p. 7 (draft), Line 9, "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by
+            locator: p. 6, Line 9, "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by
               72.5 cents per mile"
     - add_line:
         after: scveh.miles_h1_dollars
@@ -115,7 +115,7 @@ changes:
             count: scveh.miles_business_h2
           cite:
             doc: i1040sc
-            locator: p. 7 (draft), Line 9, "Multiply your business miles driven from July 1, 2026, to December 31, 2026, by
+            locator: p. 6, Line 9, "Multiply your business miles driven from July 1, 2026, to December 31, 2026, by
               76 cents per mile"
     - add_line:
         after: scveh.miles_h2_dollars
@@ -132,7 +132,7 @@ changes:
           cite:
             doc: n-26-10
             locator: p. 3, section 3, "The standard mileage rate for transportation or travel expenses for 2026 is 72.5 cents
-              per mile for all miles of business use"; i1040sc p. 7 (draft), Line 9
+              per mile for all miles of business use"; i1040sc p. 7, Line 9
           ambiguity: amb.2025.multiplication_subcent
     - add_line:
         after: scveh.smr_h1
@@ -171,7 +171,7 @@ changes:
         line: scveh.smr_amount
         field: cite.locator
         from: p. 6, Line 9, "Multiply the number of business miles driven by 0.70"
-        to: 'p. 7 (draft), Line 9, the two products: "by 72.5 cents per mile" and "by 76 cents per mile"'
+        to: 'p. 6, Line 9, the two products: "by 72.5 cents per mile" and "by 76 cents per mile"'
     - add_question:
         input: scveh.miles_business_h1
         like: scveh.miles_business
@@ -187,16 +187,16 @@ changes:
   - change: C-BUS-02
     evidence:
     - doc: i1040sc
-      page: 9
+      page: 8
       quote: Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in your trade or business
     - doc: i1040sc
-      page: 9
+      page: 8
       quote: allocate the vehicle loan interest between its business use and personal use
     - doc: i1040sc
-      page: 7
+      page: 6
       quote: Report the business-use portion of vehicle loan interest on line 16b, regardless of whether you use the business
         standard mileage rate or the actual costs of operating your vehicle
-    verified: draft
+    verified: final
     note: Schedule C line 16b (sc.vehicle_interest, changes/2026/sc.yaml) sums this line over the business's vehicles.
     operations:
     - add_line:
@@ -214,10 +214,10 @@ changes:
               if none
           cite:
             doc: i1040sc
-            locator: p. 9, Line 16b, "Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in
+            locator: p. 8, Line 16b, "Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in
               your trade or business", "allocate the vehicle loan interest between its business use and personal use" and
               "If you claim a deduction on Schedule 1-A (Form 1040) for vehicle loan interest, then you can’t claim a deduction
-              for that same interest on Schedule C"; p. 7, Line 9, "Report the business-use portion of vehicle loan interest
+              for that same interest on Schedule C"; p. 6, Line 9, "Report the business-use portion of vehicle loan interest
               on line 16b, regardless of whether you use the business standard mileage rate or the actual costs of operating
               your vehicle"
     - add_question:

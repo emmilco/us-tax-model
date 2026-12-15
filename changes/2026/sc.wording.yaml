@@ -5,38 +5,38 @@ changes:
   - change: C-BUS-03
     evidence:
     - doc: i1040sc
-      page: 8
+      page: 7
       quote: See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13.
     - doc: i1040sc
-      page: 9
+      page: 8
       quote: Line 20a. If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business-use portion
         of your rental cost.
-    verified: draft
+    verified: final
     operations:
     - set:
         line: sc.line13
         field: cite.locator
         from: p. 7, Line 13, "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13";
           i4562 p. 13, Part IV, line 22
-        to: p. 8, Line 13, "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13"; i4562
+        to: p. 7, Line 13, "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13"; i4562
           p. 13, Part IV, line 22
     - set:
         line: sc.line20a
         field: cite.locator
         from: p. 8, Lines 20a and 20b, "If you rented or leased vehicles, machinery, or equipment, enter on line 20a the
           business portion of your rental cost"
-        to: p. 9, Lines 20a and 20b, "If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business-use
+        to: p. 8, Lines 20a and 20b, "If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business-use
           portion of your rental cost"
   - change: C-BUS-05
     evidence:
     - doc: i1040sc
-      page: 10
+      page: 9
       quote: They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs of
         telephone calls.
     - doc: i1040sc
-      page: 10
+      page: 9
       quote: The amount of the deduction is $5 a day
-    verified: draft
+    verified: final
     note: Also sc.line24a_if_travel_meals, whose citation quotes the same sentence.
     operations:
     - set:
@@ -77,13 +77,13 @@ changes:
           exceeds 1 year", "you cannot deduct travel expenses for your spouse, your dependent, or any other individual unless"
           and "held outside the North American area unless"; p. 9, Line 24b, "you can use the standard meal allowance for
           your daily meals and incidental expenses"
-        to: p. 10, Line 24a, "you can use an optional method for deducting incidental expenses only if you did not pay or
+        to: p. 9, Line 24a, "you can use an optional method for deducting incidental expenses only if you did not pay or
           incur meal expenses on a day you were traveling away from your tax home", "The amount of the deduction is $5 a
           day", "They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs
           of telephone calls" and "You cannot use this method on any day that you use the standard meal allowance", "You
           can’t deduct expenses paid or incurred in connection with employment away from home if that period of employment
           exceeds 1 year", "you cannot deduct travel expenses for your spouse, your dependent, or any other individual unless"
-          and "held outside the North American area unless"; p. 10, Line 24b, "you can use the standard meal allowance for
+          and "held outside the North American area unless"; p. 9, Line 24b, "you can use the standard meal allowance for
           your daily meals and incidental expenses"
     - set:
         line: sc.line24a_if_travel_meals
@@ -96,48 +96,51 @@ changes:
           exceeds 1 year", "you cannot deduct travel expenses for your spouse, your dependent, or any other individual unless"
           and "held outside the North American area unless"; p. 9, Line 24b, "you can use the standard meal allowance for
           your daily meals and incidental expenses"
-        to: p. 10, Line 24a, "you can use an optional method for deducting incidental expenses only if you did not pay or
+        to: p. 9, Line 24a, "you can use an optional method for deducting incidental expenses only if you did not pay or
           incur meal expenses on a day you were traveling away from your tax home", "The amount of the deduction is $5 a
           day", "They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs
           of telephone calls" and "You cannot use this method on any day that you use the standard meal allowance", "You
           can’t deduct expenses paid or incurred in connection with employment away from home if that period of employment
           exceeds 1 year", "you cannot deduct travel expenses for your spouse, your dependent, or any other individual unless"
-          and "held outside the North American area unless"; p. 10, Line 24b, "you can use the standard meal allowance for
+          and "held outside the North American area unless"; p. 9, Line 24b, "you can use the standard meal allowance for
           your daily meals and incidental expenses"
   - change: C-BUS-08
     evidence:
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Enter the total salaries and wages for the tax year reduced by the amount of the following credit(s), if applicable.
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Work Opportunity Credit (Form 5884).
     - doc: i1040sc
-      page: 11
+      page: 10
+      quote: Empowerment Zone Employment Credit (Form 8844).
+    - doc: i1040sc
+      page: 10
       quote: Credit for Employer Differential Wage Payments (Form 8932).
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Employer Credit for Paid Family and Medical Leave (Form 8994).
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: The energy efficient commercial buildings deduction is available only for property for which construction began
         before July 1, 2026.
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: Qualified sound recording productions that are produced and recorded in the United States have been added to
         the types of property for which certain production costs may be deductible provided the production commences before
-        January 1, 2026, in tax years ending after July 4, 2025.
+        January 1, 2026, and in a tax year ending after July 4, 2025.
     - doc: i1040sc
-      page: 10
+      page: 9
       quote: See the Instructions for Form 4562-B for more information on amortization.
     - doc: i1040sc
-      page: 10
+      page: 9
       quote: But some licenses, such as liquor licenses, may have to be amortized.
     - doc: i1040sc
-      page: 15
+      page: 14
       quote: prior year unallowed passive activity losses
     - doc: i1040sc
-      page: 7
+      page: 6
       quote: If you use the installment method, attach a statement to your return.
     - doc: i8995
       page: 3
@@ -150,7 +153,7 @@ changes:
       page: 7
       quote: Compensation for services performed outside the United States
     - doc: i1040sc
-      page: 17
+      page: 16
       quote: If your business began in 2026, you can elect to deduct up to $5,000 of certain business startup costs.
     - doc: i1040sc
       page: 17
@@ -162,10 +165,10 @@ changes:
       page: 8
       quote: $62,000 64,000 66,000
     verified: draft
-    note: 'Form 8844 is dropped from the credits the question names (the 2026 line 26 list is Forms 5884, 8932 and 8994;
-      the screen still refuses on the other forms it names). The What''s New pointers of the citation are re-quoted from
-      the 2026 p. 2; the p. 1 research and experimental expenditures pointer is not printed in 2026 and is replaced by the
-      energy efficient commercial buildings pointer (the 2026 p. 17 sentence on amortizing research costs is not quoted).
+    note: 'The credits the question names are kept, Form 8844 included: the final 2026 line 26 list (p. 10) is Forms 5884,
+      8844, 8932 and 8994 (the draft of 2026-10-08 had dropped Form 8844). The What''s New pointers of the citation are re-quoted from
+      the 2026 p. 1 (final); the p. 1 research and experimental expenditures pointer is not printed in 2026 and is replaced by the
+      energy efficient commercial buildings pointer (the 2026 p. 16 sentence on amortizing research costs is not quoted).
       Unquoted page pointers (p. 3, p. 5, p. 6 Line 6 and Medicaid, p. 7, p. 8, p. 9 Line 23 headings, p. 10 Lines 26 and
       27a) and the p463 and i4562 parts are left as they are: the 2026 pages are not verified. The two refusals added to
       the 2025 screen (pay for work done outside the United States; start-up costs over $5,000 of a business begun in the
@@ -205,7 +208,7 @@ changes:
 
           - depletion (line 12)
           - the energy efficient commercial buildings deduction (Form 7205)
-          - wages or benefits reduced by an employment credit (Forms 5884, 8846, 8932, 8941 or 8994)
+          - wages or benefits reduced by an employment credit (Forms 5884, 8844, 8846, 8932, 8941 or 8994)
           - business interest limited by Form 8990
           - recapture of depreciation or section 179 on listed property, recapture of section 179 on other property no longer used more than 50% in the business, or an inclusion amount for leased property
           - extraterritorial income (Form 8873)
@@ -254,7 +257,7 @@ changes:
 
           - depletion (line 12)
           - the energy efficient commercial buildings deduction (Form 7205)
-          - wages or benefits reduced by an employment credit (Forms 5884, 8846, 8932, 8941 or 8994)
+          - wages or benefits reduced by an employment credit (Forms 5884, 8844, 8846, 8932, 8941 or 8994)
           - business interest limited by Form 8990
           - recapture of depreciation or section 179 on listed property, recapture of section 179 on other property no longer used more than 50% in the business, or an inclusion amount for leased property
           - extraterritorial income (Form 8873)
@@ -295,18 +298,18 @@ changes:
           began in 2025, you can elect to deduct up to $5,000 of certain business startup costs", "Your remaining
           startup costs can be amortized over a 180-month period", "For amortization that begins in 2025, complete and
           attach Form 4562"
-        to: p. 2, What's New, "The energy efficient commercial buildings deduction is available only for property for
+        to: p. 1, What's New, "The energy efficient commercial buildings deduction is available only for property for
           which construction began before July 1, 2026."; p. 3, Capital Construction Fund; p. 5, Part I; p. 6, Medicaid
           waiver payments and Installment sales; p. 6, Line 6; p. 7, Lines 12 and 14 (including 'If you made
           contributions on your behalf as a self-employed person to a dependent care assistance program, complete Form
-          2441, Parts I and III'); p. 8, Lines 16a and 16b; p. 9, Line 23; p. 10, Lines 26 and 27a; p. 2, What's New,
+          2441, Parts I and III'); p. 8, Lines 16a and 16b; p. 9, Line 23; p. 10, Lines 26 and 27a; p. 1, What's New,
           "Qualified sound recording productions that are produced and recorded in the United States have been added to
           the types of property for which certain production costs may be deductible provided the production commences
-          before January 1, 2026, in tax years ending after July 4, 2025."; p. 2, "a sporadic activity, a not-for-profit
-          activity, or a hobby does not qualify as a business" and p. 3, "unless you have elected to treat the domestic
-          LLC as a corporation"; p. 6, Line 6, recapture; p. 15, Line 31, "prior year unallowed passive activity
-          losses"; p. 7, Installment sales, "If you use the installment method, attach a statement to your return"; p.
-          10, Line 23, "But some licenses, such as liquor licenses, may have to be amortized"; p. 10, Line 24a, "Other
+          before January 1, 2026, and in a tax year ending after July 4, 2025."; p. 1, "a sporadic activity, a not-for-profit
+          activity, or a hobby does not qualify as a business"; p. 2, "unless you have elected to treat the domestic
+          LLC as a corporation"; p. 6, Line 6, recapture; p. 14, Line 31, "prior year unallowed passive activity
+          losses"; p. 6, Installment sales, "If you use the installment method, attach a statement to your return"; p.
+          9, Line 23, "But some licenses, such as liquor licenses, may have to be amortized"; p. 9, Line 24a, "Other
           rules apply to luxury water travel"; p463 p. 12, Luxury Water Travel, "there is a daily limit on the amount
           you can deduct"; i8995 p. 4, "QBI doesn’t include any of the following", "Income that isn’t effectively
           connected with the conduct of a trade or business within the United States"; i1116 p. 7, "Foreign source
@@ -314,7 +317,7 @@ changes:
           the section 179 property is not used predominantly (more than 50%) in your trade or business at any time
           before the end of the property’s recovery period"; i8995 p. 3, "there is a presumption that you’re providing
           services as an employee for purposes of section 199A for the 3-year period after ceasing to be an employee",
-          and p. 3, Determining if information reported on your Form 1099-PATR is included in QBI; i1040sc p. 17,
+          and p. 3, Determining if information reported on your Form 1099-PATR is included in QBI; i1040sc p. 16,
           Business startup costs, "If your business began in 2026, you can elect to deduct up to $5,000 of certain
           business startup costs", "Your remaining startup costs can be amortized over a 180-month period", "For
           amortization that begins in 2026, complete and attach Form 4562-B"
@@ -322,7 +325,7 @@ changes:
         line: sc.line27a
         field: cite.locator
         from: p. 10, Line 27a (Form 7205 is refused by the screen of this Schedule C)
-        to: p. 11, Line 27a (Form 7205 is refused by the screen of this Schedule C)
+        to: p. 10, Line 27a (Form 7205 is refused by the screen of this Schedule C)
     - set_question:
         input: sc.special
         field: prompt
@@ -355,7 +358,7 @@ changes:
 
           - it deducts depletion (of a mine, an oil or gas well, timber or other natural deposits)
           - it claims the deduction for energy-saving work on a commercial building (Form 7205)
-          - it claims a tax credit for employing certain workers or for their benefits (Forms 5884, 8846, 8932, 8941 or 8994)
+          - it claims a tax credit for employing certain workers or for their benefits (Forms 5884, 8844, 8846, 8932, 8941 or 8994)
           - its interest deduction is limited by Form 8990
           - property depreciated or expensed in an earlier year (equipment, a vehicle, a building improvement) dropped to half or less business use in 2026
           - you lease a car, truck or van for 30 days or more that was worth more than $62,000 when the lease began (less for a lease that began before 2024), or lease a motorcycle, boat, aircraft, truck over 6,000 pounds, camera or other recreation-type equipment used half or less for the business (an “inclusion amount”)

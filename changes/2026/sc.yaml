@@ -14,22 +14,22 @@ changes:
       page: 1
       quote: Total expenses before expenses for business use of home. Add lines 8 through 27b
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest.
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: New Line 16c, Other interest. Use line 16c to report interest not claimed on line 16a or 16b.
     - doc: i1040sc
-      page: 9
+      page: 8
       quote: If you did not receive a Form 1098, enter the interest on line 16c
     - doc: i1040sc
-      page: 9
+      page: 8
       quote: include your share of the interest on line 16c
     - doc: i1040sc
-      page: 7
+      page: 6
       quote: 'Report the business-use portion of these expenses as follows: vehicle loan interest on line 16b and personal
         property taxes on your vehicle on line 23'
-    verified: draft
+    verified: final
     note: 'The new printed line 16b is the sum over the business''s vehicles of scveh.loan_interest (changes/2026/scveh.yaml,
       C-BUS-02); the line that was 16b keeps its id sc.interest_other and is printed 16c. The business-use portion is asked, not
       figured: the 2026 text says to allocate the interest between business and personal use without naming a method, and
@@ -41,7 +41,7 @@ changes:
         field: cite.locator
         from: p. 8, Lines 16a and 16b, How to report; p. 14, Line 30, "You can’t deduct any excess mortgage interest, excess
           real estate taxes, or excess casualty losses on Schedule C for this home"
-        to: p. 9, Line 16a, How to report; p. 15, Line 30, "You can’t deduct any excess mortgage interest, excess real estate
+        to: p. 8, Line 16a, How to report; p. 14, Line 30, "You can’t deduct any excess mortgage interest, excess real estate
           taxes, or excess casualty losses on Schedule C for this home"
     - add_line:
         after: sc.line16a
@@ -56,9 +56,9 @@ changes:
             field: scveh.loan_interest
           cite:
             doc: i1040sc
-            locator: p. 9, Line 16b, "Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in
+            locator: p. 8, Line 16b, "Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in
               your trade or business" and "Deduct only the business-use portion of the vehicle loan interest on Schedule C
-              (Form 1040)"; p. 7, Line 9, "Report the business-use portion of vehicle loan interest on line 16b, regardless
+              (Form 1040)"; p. 6, Line 9, "Report the business-use portion of vehicle loan interest on line 16b, regardless
               of whether you use the business standard mileage rate or the actual costs of operating your vehicle"
     - set:
         line: sc.interest_other
@@ -84,9 +84,9 @@ changes:
         from: p. 8, Lines 16a and 16b, "If you paid interest in 2025 that also applies to future years, deduct only the part
           that applies to 2025" and "include your share of the interest on line 16b"; p. 14, Line 30, "You can’t deduct any
           excess mortgage interest, excess real estate taxes, or excess casualty losses on Schedule C for this home"
-        to: p. 9, Line 16c, "Enter any business-related interest not listed on line 16a or 16b"; Line 16a, "If you did not
+        to: p. 8, Line 16c, "Enter any business-related interest not listed on line 16a or 16b"; Line 16a, "If you did not
           receive a Form 1098, enter the interest on line 16c", "include your share of the interest on line 16c" and "If you
-          paid interest in 2026 that also applies to future years, deduct only the part that applies to 2026"; p. 15, Line
+          paid interest in 2026 that also applies to future years, deduct only the part that applies to 2026"; p. 14, Line
           30, "You can’t deduct any excess mortgage interest, excess real estate taxes, or excess casualty losses on Schedule
           C for this home"
     - set:
@@ -116,10 +116,10 @@ changes:
           and "Contributions to a state unemployment insurance fund, or paid family and medical leave program disability benefit
           fund if they are considered taxes under state law"; p. 14, Line 30, "You can’t deduct any excess mortgage interest,
           excess real estate taxes, or excess casualty losses on Schedule C for this home"
-        to: 'p. 10, Line 23, "Licenses and regulatory fees for your trade or business paid each year to state or local governments"
+        to: 'p. 9, Line 23, "Licenses and regulatory fees for your trade or business paid each year to state or local governments"
           and "Contributions to a state unemployment insurance fund, or paid family and medical leave program disability benefit
-          fund if they are considered taxes under state law"; p. 7, Line 9, "Report the business-use portion of these expenses
-          as follows: vehicle loan interest on line 16b and personal property taxes on your vehicle on line 23"; p. 15, Line
+          fund if they are considered taxes under state law"; p. 6, Line 9, "Report the business-use portion of these expenses
+          as follows: vehicle loan interest on line 16b and personal property taxes on your vehicle on line 23"; p. 14, Line
           30, "You can’t deduct any excess mortgage interest, excess real estate taxes, or excess casualty losses on Schedule
           C for this home"'
     - set:
@@ -241,21 +241,21 @@ changes:
   - change: C-BUS-04
     evidence:
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: You can fully deduct the following meal expenses
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Meals provided to crew members on certain commercial fishing vessels and at other qualifying facilities
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Meals that are part of goods or services sold in a bona fide transaction for adequate and full consideration
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: may not deduct costs paid or incurred after 2025 for the operation of an employer-operated eating facility
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: However no deduction is allowed for expenses paid or incurred after 2025 by an employer
-    verified: draft
+    verified: final
     note: 'The full-deduction list follows the 2026 text (two cases reworded, two added) and keeps the Pub. 463 cases of the
       2025 question (client-reimbursed contractor meals, employee recreation, food for the public), whose 2026 edition is
       not archived: amb.2025.meals_full_exceptions is to be re-ruled when p463 for 2026 is archived. Section 274(o) meals
@@ -288,9 +288,9 @@ changes:
         from: pp. 9–10, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
           following conditions are met"), Standard meal allowance, Amount of deduction ("including meals incurred while away
           from home on business"); p. 9, Line 24a, "Do not include entertainment expenses on this line"
-        to: pp. 10–11, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
+        to: pp. 9–10, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
           following conditions are met"), Standard meal allowance, Amount of deduction ("including meals incurred while away
-          from home on business"); p. 10, Line 24a, "Do not include entertainment expenses on this line"; p. 11, Meals furnished
+          from home on business"); p. 9, Line 24a, "Do not include entertainment expenses on this line"; p. 10, Meals furnished
           to employees for the convenience of the employer, "may not deduct costs paid or incurred after 2025 for the operation
           of an employer-operated eating facility"
     - set:
@@ -299,9 +299,9 @@ changes:
         from: pp. 9–10, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
           following conditions are met"), Standard meal allowance, Amount of deduction ("including meals incurred while away
           from home on business"); p. 9, Line 24a, "Do not include entertainment expenses on this line"
-        to: pp. 10–11, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
+        to: pp. 9–10, Line 24b, Business meal expenses ("You can deduct a percentage of the actual cost of a meal if the
           following conditions are met"), Standard meal allowance, Amount of deduction ("including meals incurred while away
-          from home on business"); p. 10, Line 24a, "Do not include entertainment expenses on this line"; p. 11, Meals furnished
+          from home on business"); p. 9, Line 24a, "Do not include entertainment expenses on this line"; p. 10, Meals furnished
           to employees for the convenience of the employer, "may not deduct costs paid or incurred after 2025 for the operation
           of an employer-operated eating facility"
     - set:
@@ -345,7 +345,7 @@ changes:
           person and reported on Form 1099-NEC" and Daycare providers, "If you receive reimbursement under a food program
           of the Department of Agriculture, only deduct the cost of food that exceeds reimbursement"; p587 p. 13, Meals, "You
           can deduct as a business expense 100% of the actual cost of food consumed by your daycare recipients"
-        to: p. 11, Line 24b, Amount of deduction, "You can fully deduct the following meal expenses", "Meals provided to an
+        to: p. 10, Line 24b, Amount of deduction, "You can fully deduct the following meal expenses", "Meals provided to an
           employee if you include the value of the meals in the employee’s wages subject to withholding", "Meals provided
           to a nonemployee to the extent the value is includible in the recipient’s gross income and properly reported on
           Form 1099-NEC", "Meals provided to crew members on certain commercial fishing vessels and at other qualifying facilities"
@@ -372,7 +372,7 @@ changes:
           person and reported on Form 1099-NEC" and Daycare providers, "If you receive reimbursement under a food program
           of the Department of Agriculture, only deduct the cost of food that exceeds reimbursement"; p587 p. 13, Meals, "You
           can deduct as a business expense 100% of the actual cost of food consumed by your daycare recipients"
-        to: p. 11, Line 24b, Amount of deduction, "You can fully deduct the following meal expenses", "Meals provided to an
+        to: p. 10, Line 24b, Amount of deduction, "You can fully deduct the following meal expenses", "Meals provided to an
           employee if you include the value of the meals in the employee’s wages subject to withholding", "Meals provided
           to a nonemployee to the extent the value is includible in the recipient’s gross income and properly reported on
           Form 1099-NEC", "Meals provided to crew members on certain commercial fishing vessels and at other qualifying facilities"
@@ -403,9 +403,9 @@ changes:
   - change: C-BUS-06
     evidence:
     - doc: i1040sc
-      page: 11
+      page: 10
       quote: Space used for storage is allowed only if the residence is the sole fixed location of your business
-    verified: draft
+    verified: final
     note: The storage condition (the home the sole fixed location of the business) is in the 2025 definitions too, cited there
       to Pub. 587 (2025) p. 3, which the 2025 i1040sc refers to; for 2026 the instructions state it themselves (p. 11), so these
       operations move the citations to the 2026 i1040sc and change the year. The tick-box label of sc.ho_uses and the
@@ -417,7 +417,7 @@ changes:
         from: p. 10, Line 30, Business use of your home; Simplified method, "used regularly and exclusively for business, regularly
           for daycare, or regularly for storage"; Pub. 587 referenced; p587 p. 3, Storage of inventory or product samples, "Your
           home is the only fixed location of your trade or business"
-        to: p. 11, Line 30, Business use of your home; Simplified method, "Space used for storage is allowed only if the residence
+        to: p. 10, Line 30, Business use of your home; Simplified method, "Space used for storage is allowed only if the residence
           is the sole fixed location of your business"; Pub. 587 referenced
     - set:
         line: sc.ho_sqft
@@ -431,7 +431,7 @@ changes:
         field: cite.locator
         from: p. 12, Simplified Method Worksheet, line 2, and line 30 entry spaces; p. 10, Simplified method; p587 p. 3, Storage
           of inventory or product samples, "Your home is the only fixed location of your trade or business"
-        to: p. 14, Simplified Method Worksheet, line 2, and line 30 entry spaces; p. 11, Simplified method, "Space used for
+        to: p. 13, Simplified Method Worksheet, line 2, and line 30 entry spaces; p. 10, Simplified method, "Space used for
           storage is allowed only if the residence is the sole fixed location of your business"
     - set_question:
         input: sc.ho_uses

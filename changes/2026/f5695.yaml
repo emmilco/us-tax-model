@@ -5,7 +5,7 @@ changes:
   - change: C-CRED-01
     evidence:
     - doc: f5695
-      page: 2
+      page: 1
       quote: Carryforward of Residential Energy Credit
     - doc: i5695
       page: 2
@@ -161,13 +161,13 @@ changes:
   - change: C-CRED-03
     evidence:
     - doc: f5695
-      page: 2
+      page: 1
       quote: Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line 16
     - doc: f5695
-      page: 2
+      page: 1
       quote: Residential clean energy credit. Enter the smaller of line 1 or line 2. Also include this amount on
     - doc: f5695
-      page: 2
+      page: 1
       quote: Credit carryforward to 2027. If line 3 is less than line 1, subtract line 3 from
     - doc: i5695
       page: 2
@@ -192,7 +192,7 @@ changes:
         line: f5695.zero
         field: cite.locator
         from: Form 5695 (2025), lines 5b, 11, 18b to 20d, 22d to 26c, 29h and 32
-        to: 'Form 5695 (2026), line 1 (draft): zero when there is no carryforward from 2025'
+        to: 'Form 5695 (2026), line 1: zero when there is no carryforward from 2025'
     - set:
         line: f5695.carry
         field: label
@@ -209,7 +209,7 @@ changes:
         from: Form 5695 (2025), line 12; i5695 p. 1, Purpose of Form, "Also use Form 5695 to take any residential clean energy
           credit carryforward from 2024"; i1040gi p. 13, Married Filing Jointly, "A married couple filing jointly report their
           combined income and deduct their combined allowable expenses on one return"
-        to: Form 5695 (2026), line 1 (draft), "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form
+        to: Form 5695 (2026), line 1, "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form
           5695, line 16"; i5695 p. 2 (draft), Purpose of Form, "Use Form 5695 to take any residential clean energy credit
           carryforward from 2025 or to carry the unused portion of the residential clean energy credit to 2027"; i1040gi p.
           13, Married Filing Jointly, "A married couple filing jointly report their combined income and deduct their combined
@@ -227,7 +227,7 @@ changes:
         from: Form 5695 (2025), line 12; i5695 p. 1, Purpose of Form, "Also use Form 5695 to take any residential clean energy
           credit carryforward from 2024"; i1040gi p. 13, Married Filing Jointly, "A married couple filing jointly report their
           combined income and deduct their combined allowable expenses on one return"
-        to: Form 5695 (2026), line 1 (draft), "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form
+        to: Form 5695 (2026), line 1, "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form
           5695, line 16"; i5695 p. 2 (draft), Purpose of Form, "Use Form 5695 to take any residential clean energy credit
           carryforward from 2025 or to carry the unused portion of the residential clean energy credit to 2027"; i1040gi p.
           13, Married Filing Jointly, "A married couple filing jointly report their combined income and deduct their combined
@@ -299,7 +299,7 @@ changes:
         from: Form 5695 (2025), line 12; i5695 p. 1, Purpose of Form, "Also use Form 5695 to take any residential clean energy
           credit carryforward from 2024"; i1040gi p. 13, Married Filing Jointly, "A married couple filing jointly report their
           combined income and deduct their combined allowable expenses on one return"
-        to: Form 5695 (2026), line 1 (draft); i5695 p. 2 (draft), Purpose of Form, "Use Form 5695 to take any residential
+        to: Form 5695 (2026), line 1; i5695 p. 2 (draft), Purpose of Form, "Use Form 5695 to take any residential
           clean energy credit carryforward from 2025 or to carry the unused portion of the residential clean energy credit
           to 2027"; i1040gi p. 13, Married Filing Jointly, "A married couple filing jointly report their combined income and
           deduct their combined allowable expenses on one return"
@@ -310,7 +310,7 @@ changes:
           your 2024 Form 5695, line 16"; i5695 p. 1, Purpose of Form, "Also use Form 5695 to take any residential clean energy
           credit carryforward from 2024"; i1040gi p. 13, Married Filing Jointly, "A married couple filing jointly report their
           combined income and deduct their combined allowable expenses on one return"
-        to: p. 2 (draft), line 1, "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line
+        to: p. 1, line 1, "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line
           16"; i5695 p. 2 (draft), Purpose of Form, "Use Form 5695 to take any residential clean energy credit carryforward
           from 2025 or to carry the unused portion of the residential clean energy credit to 2027"; i1040gi p. 13, Married
           Filing Jointly, "A married couple filing jointly report their combined income and deduct their combined allowable
@@ -340,7 +340,7 @@ changes:
         line: f5695.rce_credit
         field: cite.locator
         from: Form 5695 (2025), line 15
-        to: Form 5695 (2026), line 3 (draft)
+        to: Form 5695 (2026), line 3
     - set:
         line: f5695.carry_out
         field: printed
@@ -380,7 +380,7 @@ changes:
   - change: C-CRED-04
     evidence:
     - doc: f5695
-      page: 2
+      page: 1
       quote: Limitation based on tax liability. Enter the amount from the Residential Clean Energy Credit Limit
     - doc: i5695
       page: 2
@@ -506,7 +506,7 @@ changes:
       page: 5
       quote: c. Residential clean energy credit, Form 5695.
     - doc: f5695
-      page: 2
+      page: 1
       quote: Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line 16
     verified: draft
     note: 'The Form 5695 side (lane O3b has the Schedule 8812 side): f5695.claiming_part1 keeps its id (read by s8812.clwb_complete)

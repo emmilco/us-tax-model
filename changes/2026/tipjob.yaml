@@ -5,18 +5,18 @@ changes:
   - change: C-SCHED-03
     evidence:
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Qualified tips received as an employee.
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: (iii) Qualified tips included in Form W-2, box 12, code “TP” (see instructions)
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Add lines 4a through 4e, column (v)
     - doc: iw2w3
       page: 23
       quote: Code TP—Total amount of cash tips reported to the employer
-    verified: draft
+    verified: final
     note: The worksheet's columns (b) to (d) are the 2026 form's line 4 columns (iii) to (v). The question now names W-2 box
       12 code TP, as column (iii) does; the 2025 help's Form 4070 alternative and its $176,100 test are not on the 2026 form
       and are dropped (the 2026 i1040gi may restore an alternative).
@@ -48,7 +48,7 @@ changes:
         field: cite.locator
         from: p. 104, Qualified Tips From More Than One Employer Worksheet, column (b); pp. 103-104, paragraphs 1 through
           3
-        to: Schedule 1-A (2026), line 4, column (iii) (draft), "Qualified tips included in Form W-2, box 12, code “TP” (see
+        to: Schedule 1-A (2026), line 4, column (iii), "Qualified tips included in Form W-2, box 12, code “TP” (see
           instructions)"; iw2w3 p. 23, Box 12—Codes, "Code TP—Total amount of cash tips reported to the employer"
     - set:
         line: tipjob.amount
@@ -71,7 +71,7 @@ changes:
         field: cite.locator
         from: p. 104, Qualified Tips From More Than One Employer Worksheet, column (b); pp. 103-104, paragraphs 1 through
           3
-        to: Schedule 1-A (2026), line 4, column (iii) (draft), "Qualified tips included in Form W-2, box 12, code “TP” (see
+        to: Schedule 1-A (2026), line 4, column (iii), "Qualified tips included in Form W-2, box 12, code “TP” (see
           instructions)"
     - set:
         line: tipjob.col_c
@@ -92,7 +92,7 @@ changes:
         line: tipjob.col_c
         field: cite.locator
         from: p. 104, Qualified Tips From More Than One Employer Worksheet, column (c)
-        to: Schedule 1-A (2026), line 4, column (iv) (draft), "Qualified tips included in Form 4137, line 1, column (c). If
+        to: Schedule 1-A (2026), line 4, column (iv), "Qualified tips included in Form 4137, line 1, column (c). If
           Form 4137 is not filed, enter -0-."
     - set:
         line: tipjob.col_d
@@ -113,7 +113,7 @@ changes:
         line: tipjob.col_d
         field: cite.locator
         from: p. 104, Qualified Tips From More Than One Employer Worksheet, column (d)
-        to: Schedule 1-A (2026), line 4, column (v) (draft), "Enter the larger of column (iii) or column (iv)."
+        to: Schedule 1-A (2026), line 4, column (v), "Enter the larger of column (iii) or column (iv)."
     - set_form:
         field: collection.cite
         from:
@@ -122,7 +122,7 @@ changes:
             employer)
         to:
           doc: f1040s1a
-          locator: Schedule 1-A (2026), line 4 (draft), rows 4a through 4e, "Qualified tips received as an employee."
+          locator: Schedule 1-A (2026), line 4, rows 4a through 4e, "Qualified tips received as an employee."
     - set_question:
         input: tipjob.tips
         field: help

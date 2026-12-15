@@ -175,18 +175,18 @@ put("f5329.cap_abuse", D(10500), N, 5, "section 72(t)(2)(K)(ii)(I), distribution
 put("ctc.threshold", ST(200000, 400000, 200000, 200000, 200000), "f1040s8812", 1, "Schedule 8812 (2026), line 9",
     "Married filing jointly—$400,000 . . . . . . . . . . . . . . . . . . . . . . • All other filing statuses—$200,000")
 put("ptc.months", 12, "i1095a", 2, "Part III", "Add the amounts on lines 21 through 32 and enter on line 33.", "structural: twelve monthly lines")
-put("s1a.tips_max", D(25000), "f1040s1a", 2, "Schedule 1-A (2026), Part II", "Enter the smaller of the amount on line 8 or $25,000",
+put("s1a.tips_max", D(25000), "f1040s1a", 1, "Schedule 1-A (2026), Part II", "Enter the smaller of the amount on line 8 or $25,000",
     "Schedule 1-A is renumbered in 2026 (SCHED section of the change map)")
-put("s1a.ot_max_other", D(12500), "f1040s1a", 3, "Schedule 1-A (2026), Part III", "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)")
-put("s1a.ot_max_joint", D(25000), "f1040s1a", 3, "Schedule 1-A (2026), Part III", "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)")
-put("s1a.car_max", D(10000), "f1040s1a", 4, "Schedule 1-A (2026), Part IV", "Enter the smaller of the amount on line 29 or $10,000")
-put("s1a.senior_amount", D(6000), "f1040s1a", 4, "Schedule 1-A (2026), Part V", "Subtract line 40 from $6,000.")
-put("s1a.senior_rate", R(6, 100), "f1040s1a", 4, "Schedule 1-A (2026), Part V", "Multiply line 39 by 6% (0.06)")
-put("medicare.threshold", {"single": D(200000), "hoh": D(200000), "qss": D(200000), "mfj": D(250000), "mfs": D(125000)}, "f8959", 2,
+put("s1a.ot_max_other", D(12500), "f1040s1a", 2, "Schedule 1-A (2026), Part III", "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)")
+put("s1a.ot_max_joint", D(25000), "f1040s1a", 2, "Schedule 1-A (2026), Part III", "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)")
+put("s1a.car_max", D(10000), "f1040s1a", 3, "Schedule 1-A (2026), Part IV", "Enter the smaller of the amount on line 29 or $10,000")
+put("s1a.senior_amount", D(6000), "f1040s1a", 3, "Schedule 1-A (2026), Part V", "Subtract line 40 from $6,000.")
+put("s1a.senior_rate", R(6, 100), "f1040s1a", 3, "Schedule 1-A (2026), Part V", "Multiply line 39 by 6% (0.06)")
+put("medicare.threshold", {"single": D(200000), "hoh": D(200000), "qss": D(200000), "mfj": D(250000), "mfs": D(125000)}, "f8959", 1,
     "Form 8959 (2026), lines 5, 9 and 14",
     "jointly . . . . . . . . . . . . . . . $250,000 Married filing separately . . . . . . . . . . . . . . $125,000 5 Single, Head of household, or Qualifying surviving spouse . . . $200,000")
-put("medicare.additional_rate", R(9, 1000), "f8959", 2, "Form 8959 (2026), line 7", "Multiply line 6 by 0.9% (0.009).")
-put("medicare.regular_rate", R(145, 10000), "f8959", 2, "Form 8959 (2026), line 21", "Multiply line 20 by 1.45% (0.0145).")
+put("medicare.additional_rate", R(9, 1000), "f8959", 1, "Form 8959 (2026), line 7", "Multiply line 6 by 0.9% (0.009).")
+put("medicare.regular_rate", R(145, 10000), "f8959", 1, "Form 8959 (2026), line 21", "Multiply line 20 by 1.45% (0.0145).")
 put("niit.threshold", {"single": D(200000), "hoh": D(200000), "mfs": D(125000), "mfj": D(250000), "qss": D(250000)}, "i8960", 3,
     "Application to Individuals", "Married filing jointly or Qualifying surviving spouse is $250,000. • Married filing separately is $125,000. • Single or Head of household is $200,000.")
 put("niit.rate", R(38, 1000), "i8960", 3, "Application to Individuals", "must pay 3.8% of the smaller of")
@@ -198,15 +198,15 @@ put("sd.loss_limit", {"single": -D(3000), "mfj": -D(3000), "mfs": -D(1500), "hoh
 put("sa.medical_rate", R(75, 1000), "f1040sa", 2, "Schedule A (2026), line 3", "Multiply line 2 by 7.5% (0.075)")
 put("f5329.cap_emergency", D(1000), "p590b", 29, "Emergency personal expense distributions", "must not exceed the lesser of $1,000 or your total interest in the IRA minus $1,000.")
 
-put("sc.ho_rate", D(5), "i1040sc", 14, "Simplified Method Worksheet, line 3a", "3a. Maximum allowable amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3a. $5")
+put("sc.ho_rate", D(5), "i1040sc", 13, "Simplified Method Worksheet, line 3a", "3a. Maximum allowable amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3a. $5")
 
 put("ira.limit_50", D(8600), "i1099r", 22, "IRA regular contribution limit",
     "The annual IRA regular contribution limit of $7,500 is increased to $8,600 for participants age 50 or older",
-    "the 2025 value cites the IRA Deduction Worksheet (Form 1040 instructions, not posted); n-25-67 (final) prints the parts ($7,500 and the $1,100 catch-up), the i8606 draft (p. 6) the same $8,600")
+    "the 2025 value cites the IRA Deduction Worksheet (Form 1040 instructions, not posted); n-25-67 (final) prints the parts ($7,500 and the $1,100 catch-up), the final i8606 (p. 5) the same $8,600")
 KBH = "combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age 50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026"
-put("ira.kbh_none", D(15000), "i8606", 6, "Kay Bailey Hutchison Spousal IRA limit", KBH)
-put("ira.kbh_one", D(16100), "i8606", 6, "Kay Bailey Hutchison Spousal IRA limit", KBH)
-put("ira.kbh_both", D(17200), "i8606", 6, "Kay Bailey Hutchison Spousal IRA limit", KBH)
+put("ira.kbh_none", D(15000), "i8606", 5, "Kay Bailey Hutchison Spousal IRA limit", KBH)
+put("ira.kbh_one", D(16100), "i8606", 5, "Kay Bailey Hutchison Spousal IRA limit", KBH)
+put("ira.kbh_both", D(17200), "i8606", 5, "Kay Bailey Hutchison Spousal IRA limit", KBH)
 
 # ---- IRA deduction reduction (Pub. 590-A Worksheet 1-2, draft; the encoded worksheet is the Form 1040 instructions'
 # IRA Deduction Worksheet, not posted, which figures the same reduction) ----
@@ -275,9 +275,9 @@ put("f1116.exception_ceiling", {"single": D(201775), "mfs": D(201775), "hoh": D(
 put("f8582.special_max", {"single": D(25000), "mfj": D(25000), "mfs": D(12500), "hoh": D(25000), "qss": D(25000)}, "i8582", 5,
     "Special allowance for rental real estate activities",
     "The maximum special allowance is: • $25,000 for single individuals and married individuals filing a joint return for the tax year; • $12,500 for married individuals who file separate returns",
-    "f8582 p. 2 (draft), line 8, prints \"Do not enter more than $25,000\"")
+    "f8582 p. 1 (final), line 8, prints \"Do not enter more than $25,000\"")
 put("f8582.phaseout_end", {"single": D(150000), "mfj": D(150000), "mfs": D(75000), "hoh": D(150000), "qss": D(150000)}, "i8582", 12,
-    "Line 5", "enter $75,000 on line 5 instead of $150,000", "f8582 p. 2 (draft), line 5, prints \"Enter $150,000\"")
+    "Line 5", "enter $75,000 on line 5 instead of $150,000", "f8582 p. 1 (final), line 5, prints \"Enter $150,000\"")
 put("dc.exclusion_max_mfs", D(3750), "i2441", 7, "Line 21",
     "married employees filing separate returns, the maximum amount is increased to $3,750 (previously $2,500)",
     "What's New (p. 2) prints the same amount; the separate-return half of dc.exclusion_max ($7,500)")
@@ -291,10 +291,10 @@ put("f8919.rate_062", R(62, 1000), "f8919", 1, "Form 8919 (2026), line 11", "Mul
 put("f8919.rate_0145", R(145, 10000), "f8919", 1, "Form 8919 (2026), line 12", "Multiply line 6 by 0.0145 (Medicare tax rate)")
 put("f4137.rate_062", R(62, 1000), "f4137", 1, "Form 4137 (2026), line 11", "Multiply line 10 by 0.062 (social security tax rate)")
 put("f4137.rate_0145", R(145, 10000), "f4137", 1, "Form 4137 (2026), line 12", "Multiply line 6 by 0.0145 (Medicare tax rate)")
-put("s1a.hundred_per_thousand", R(1, 10), "f1040s1a", 2, "Schedule 1-A (2026), lines 13 and 14",
+put("s1a.hundred_per_thousand", R(1, 10), "f1040s1a", 1, "Schedule 1-A (2026), lines 13 and 14",
     "Divide line 12 by $1,000. ... Multiply line 13 by $100",
     "$100 for each whole $1,000; lines 25 and 26 (p. 3) print the same for overtime")
-put("s1a.two_hundred_per_thousand", R(1, 5), "f1040s1a", 4, "Schedule 1-A (2026), line 35", "Multiply line 34 by $200",
+put("s1a.two_hundred_per_thousand", R(1, 5), "f1040s1a", 3, "Schedule 1-A (2026), line 35", "Multiply line 34 by $200",
     "$200 for each $1,000 (line 34, rounded up)")
 put("f1116.high_tax_rate", R(37, 100), RP, 11, "section 4.01, Tax Rate Tables (the highest rate of section 1)",
     "plus 37% of the excess over $640,600",
@@ -302,7 +302,7 @@ put("f1116.high_tax_rate", R(37, 100), RP, 11, "section 4.01, Tax Rate Tables (t
 
 put("f5329.simple_rate", R(25, 100), "f5329", 1, "Form 5329 (2026), line 4",
     "include 25% of that amount on line 4 instead of 10%",
-    "the i5329 draft (p. 6, Line 4) prints \"you must multiply that amount by 25% instead of 10%.\"")
+    "the final i5329 (p. 5, Line 4) prints \"you must multiply that amount by 25% instead of 10%.\"")
 
 # ---- Values a final source fixes (audit of 2026-11-22) ----
 put("sdtw.ordinary_ceiling", ST(201775, 403550, 201775, 201750), RP, 11, "section 4.01, Tax Rate Tables",
@@ -321,6 +321,14 @@ put("clcw.prior_limit", D(3000), "f1040sd", 3, "Schedule D (2026), line 21", "($
     "the capital loss limit of section 1211(b), not indexed: the Capital Loss Carryover Worksheet (i1040sd 2026, not posted) reads the prior year's limit, the same $3,000; the quote sd.loss_limit cites")
 put("clcw.prior_limit_mfs", D(1500), "f1040sd", 3, "Schedule D (2026), line 21", "($3,000), or if married filing separately, ($1,500)",
     "as clcw.prior_limit, for married filing separately")
+
+# ---- Structural counts whose 2025 citation quotes nothing, placed in the final 2026 editions ----
+put("person.one", P25["values"]["person.one"]["value"], "f1040", 1,
+    "Form 1040 (2026), page 1, one entry for you and, if joint return, one for your spouse", "Your first name and middle initial",
+    "a count of one per person named on page 1, as the 2025 citation (Form 1040 (2025), page 1), which quotes nothing")
+put("rental.one", P25["values"]["rental.one"]["value"], "i1040se", 6, "Line 1a",
+    "For rental real estate property only, show the street address",
+    "a count of one per property, each property its own column of line 1a; the 2025 citation (p. 5, Line 1a) quotes nothing")
 
 # Values not printed as one figure in their quote: check_params.py checks the quote on its page, not the amount.
 DERIVED_V = {
@@ -491,7 +499,7 @@ def mechanical(pid, p25):
     if page is None:
         return None
     e.update(cite={"doc": ev["doc"], "locator": f"p. {page}, read by tools/propose_params.py", "quote": quote},
-             source="draft" if ev.get("draft") else "final",
+             source="draft" if MAN.get(ev["doc"], {}).get("draft") else "final",
              note="read by tools/propose_params.py at the place the 2025 citation names")
     return e
 

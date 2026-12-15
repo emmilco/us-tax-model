@@ -96,7 +96,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-01. Form 1040 line 12f: charitable contribution deduction for non-itemizers
 
 - **Kind:** new line or form
-- **2026:** `f1040` p. 3 (draft): "12f Charitable contribution deduction for non-itemizers (see instructions)"; "14 Add lines 12e, 12f, 13a, and 13b"
+- **2026:** `f1040` p. 2: "12f Charitable contribution deduction for non-itemizers (see instructions)"; "14 Add lines 12e, 12f, 13a, and 13b"
 - **2026 (statute, final):** `plaw-119-21` p. 165: "by striking ‘‘$300 ($600’’ and inserting ‘‘$1,000 ($2,000’’" (section 70424, amending section 170(p)); p. 165: "exceeds 0.5 percent of the taxpayer’s contribution base" (section 70425, which section 70425(a)(3) coordinates with section 170(p))
 - **2025:** `f1040` p. 2: "Add lines 12e, 13a, and 13b" (no line 12f)
 - **Touches:** `f1040.line14`; a new line (`f1040.line12f`) and its inputs; `sa.itemizes` and `sa.deduction` (the deduction applies only when the standard deduction is taken)
@@ -106,7 +106,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-02. Form 1040 lines 13a and 13b exchange places; Schedule 1-A total moves to line 44
 
 - **Kind:** new line or form (renumbering)
-- **2026:** `f1040` p. 3 (draft): "13a Additional deductions from Schedule 1-A, line 44"; "13b Qualified business income deduction from Form 8995 or Form 8995-A"
+- **2026:** `f1040` p. 2: "13a Additional deductions from Schedule 1-A, line 44"; "13b Qualified business income deduction from Form 8995 or Form 8995-A"
 - **2025:** `f1040` p. 2: "13a Qualified business income deduction from Form 8995 or Form 8995-A"; "Additional deductions from Schedule 1-A, line 38"
 - **Touches:** `f1040.line13a`, `f1040.line13b` (the ids keep their meaning; their `printed` fields exchange), `f1040.line14`; `scope.ready` (its quote "Additional deductions from Schedule 1-A, line 38"); every reader that names "line 13a" or "line 13b" in a label or citation (Schedule A line 18 reads both, C-PRI-18; Form 8995/8995-A and Schedule 1-A worksheets, SCHED section)
 - **Worklist items:** `f1040.line13b`, `scope.ready` (line), `scope.ready` (refusal)
@@ -115,7 +115,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-03. Form 1040 lines 24a, 24b and 24c: Form 1062 installment (new form)
 
 - **Kind:** new line or form
-- **2026:** `f1040` p. 3 (draft): "24a Add lines 22 and 23. This is your total tax"; "24b Enter amount from Form 1062, line 15"; "24c Add lines 24a and 24b"; "If line 33 is more than line 24c, subtract line 24c from line 33"; "Subtract line 33 from line 24c"
+- **2026:** `f1040` p. 2: "24a Add lines 22 and 23. This is your total tax"; "24b Enter amount from Form 1062, line 15"; "24c Add lines 24a and 24b"; "If line 33 is more than line 24c, subtract line 24c from line 33"; "Subtract line 33 from line 24c"
 - **2025:** `f1040` p. 2: "Add lines 22 and 23. This is your total tax"; "If line 33 is more than line 24, subtract line 24 from line 33"
 - **Touches:** `f1040.line24` (becomes 24a), new lines 24b and 24c, `f1040.line34`, `f1040.line37`; Schedule 3-A line 3 reads line 24a (C-PRI-05)
 - **Worklist items:** none
@@ -135,7 +135,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-05. Schedule 3-A and Form 1040 lines 32a to 32c: federal public benefit
 
 - **Kind:** new line or form (rule; draft)
-- **2026:** `f1040` p. 3 (draft): "32b Amount from Schedule 3-A"; "32c Subtract line 32b from line 32a"; "33 Add lines 25d, 26, and 32c"; `f1040s3a` p. 2 (draft): "Complete Schedule 3-A (Form 1040) only if you are claiming the earned income credit (EIC), additional child tax credit (ACTC), refundable American opportunity credit, or refundable adoption credit"; "Subtract line 5 from line 2. This is your federal public benefit"; "Do you want to receive your federal public benefit?"; "Are you or your spouse a U.S. citizen, U.S. national, or qualified alien? See instructions"
+- **2026:** `f1040` p. 2: "32b Amount from Schedule 3-A"; "32c Subtract line 32b from line 32a"; "33 Add lines 25d, 26, and 32c"; `f1040s3a` p. 2 (draft): "Complete Schedule 3-A (Form 1040) only if you are claiming the earned income credit (EIC), additional child tax credit (ACTC), refundable American opportunity credit, or refundable adoption credit"; "Subtract line 5 from line 2. This is your federal public benefit"; "Do you want to receive your federal public benefit?"; "Are you or your spouse a U.S. citizen, U.S. national, or qualified alien? See instructions"
 - **2025:** `f1040` p. 2: "Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits"
 - **Touches:** `f1040.line32` (becomes 32a), new lines 32b and 32c, `f1040.line33`; Schedule 3-A lines 1a to 8 (a new form definition) reading `f1040.line32`, `f1040.line31`, `f1040.line24` (24a) and Schedule 2 line 20 (renumbered Schedule 2, SCHED section); the person facts for citizenship or qualified-alien status (C-PRI-06)
 - **Worklist items:** none
@@ -145,7 +145,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-06. Form 1040 page 1: work-authorization question
 
 - **Kind:** new line or form (question; draft)
-- **2026:** `f1040` p. 2 (draft): "At the time you file your return, are you, and your spouse if filing jointly, a U.S. citizen, U.S. national, or an alien lawfully authorized to work in the U.S.? (see instructions)"
+- **2026:** `f1040` p. 1: "At the time you file your return, are you, and your spouse if filing jointly, a U.S. citizen, U.S. national, or an alien lawfully authorized to work in the U.S.? (see instructions)"
 - **2025:** no counterpart
 - **Touches:** `person` (a new question per filer); no 2025 line computes from it
 - **Worklist items:** none
@@ -154,7 +154,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-07. Form 1040 line 28: the ACTC opt-out box is not printed
 
 - **Kind:** new line or form (a box removed)
-- **2026:** `f1040` p. 3 (draft): "28 Additional child tax credit (ACTC) from Schedule 8812"
+- **2026:** `f1040` p. 2: "28 Additional child tax credit (ACTC) from Schedule 8812"
 - **2025:** `f1040` p. 2: "If you do not want to claim the ACTC, check here"
 - **Touches:** `f1040.line28_box`
 - **Worklist items:** none
@@ -163,7 +163,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-08. Form 1040: labels reworded
 
 - **Kind:** wording only
-- **2026:** `f1040` p. 3 (draft): "29 Refundable American opportunity credit from Form 8863, line 8"; "23 Additional taxes, including self-employment tax, from Schedule 2, line 21"; p. 2: "If a joint return, spouse’s first name and middle initial"
+- **2026:** `f1040` p. 2: "29 Refundable American opportunity credit from Form 8863, line 8"; "23 Additional taxes, including self-employment tax, from Schedule 2, line 21"; p. 1: "If a joint return, spouse’s first name and middle initial"
 - **2025:** `f1040` p. 2: "American opportunity credit from Form 8863, line 8"; "Other taxes, including self-employment tax, from Schedule 2, line 21"; p. 1: "If joint return, spouse’s first name and middle initial"
 - **Touches:** `f1040.line29`, `f1040.line23` (labels); the enum `person_role` and the refusal `f1040.line1a` (their quote "If joint return, spouse’s first name and middle initial")
 - **Worklist items:** `f1040.line1a` (refusal), `person_role` (enum)
@@ -172,7 +172,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-09. Form 1040: dates that move with the year
 
 - **Kind:** wording only (year constants)
-- **2026:** `f1040` p. 3 (draft): "Were born before January 2, 1962"; "Amount of line 34 you want applied to your 2027 estimated tax"
+- **2026:** `f1040` p. 2: "Were born before January 2, 1962"; "Amount of line 34 you want applied to your 2027 estimated tax"
 - **2025:** `f1040` p. 2: "Were born before January 2, 1961"
 - **Touches:** the age questions and their readers (`sa.age65`, `sa.boxes_age65`, the person age facts; `--adopt` lists year-bearing ids), `f1040.line36`
 - **Worklist items:** none of kind (a) (the year diff moves years before comparing)
@@ -181,7 +181,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-10. Standard deduction, tax rate schedules and other Rev. Proc. amounts
 
 - **Kind:** amount (parameter)
-- **2026:** `f1040` p. 3 (draft): "$16,100", "$32,200", "$24,150" (the standard deduction margin box); the final amounts are in `rp-25-32` (section 4.14; section 4.01 for the rate tables), proposed in step 4
+- **2026:** `f1040` p. 2: "$16,100", "$32,200", "$24,150" (the standard deduction margin box); the final amounts are in `rp-25-32` (section 4.14; section 4.01 for the rate tables), proposed in step 4
 - **2025:** `f1040` p. 2: "$15,750"
 - **Touches:** `sa.standard_base` and the bracket, Tax Computation Worksheet and capital-gain parameters (step 4, `research/ty2026/params-2026.proposed.yaml`); the Tax Table (`tables/2025/tax_table.yaml`, which waits on the 2026 Form 1040 instructions)
 - **Worklist items:** none in this section (the parameters' items are in step 4)
@@ -190,7 +190,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-11. Schedule 1: sub-line numbers printed in full; line 14 reworded
 
 - **Kind:** wording only
-- **2026:** `f1040s1` p. 2 (draft): "8b Gambling"; p. 3: "14 Moving expenses for members of the Armed Forces and the intelligence community"
+- **2026:** `f1040s1` p. 1: "8b Gambling"; p. 2: "14 Moving expenses for members of the Armed Forces and the intelligence community"
 - **2025:** `f1040s1` p. 2: "Moving expenses for members of the Armed Forces. Attach Form 3903"; p. 1: "b Gambling" (the sub-lines are printed with their letter only)
 - **Touches:** labels of `s1.line1`, `s1.line2a`, `s1.line8b`, `s1.line8c`, `s1.line8f`, `s1.line8g`, `s1.line11`, `s1.line18`, `s1.line19a`, `s1.line20`, `s1.line24a`, `s1.cod_figured`; line 14 is refused through `scope.schedule1` (the Schedule 1 screen lists line 14 among the adjustments it refuses)
 - **Worklist items:** `s1.cod_figured`, `s1.line1`, `s1.line11`, `s1.line18`, `s1.line19a`, `s1.line20`, `s1.line24a`, `s1.line2a`, `s1.line8b`, `s1.line8c`, `s1.line8f`, `s1.line8g`, `scope.schedule1`
@@ -350,7 +350,7 @@ What's New section; their changes were read line by line against the 2025 forms 
 ### C-PRI-28. Enumerations whose citations moved
 
 - **Kind:** wording only, except `early_exception` (rule)
-- **2026:** `i2441` p. 4 (draft): "enter their SSN or individual taxpayer identification number (ITIN)", "LAFCP", "See Attached Statement" (Form 2441 Part I now uses lines 1a to 1e, CRED section); `i5329` p. 5 (draft): "In the space provided, enter the applicable exception number (01–24). If more than one exception applies, enter 99."; `f8962` p. 2 (draft): "Check the appropriate box for the federal poverty table used"
+- **2026:** `i2441` p. 4 (draft): "enter their SSN or individual taxpayer identification number (ITIN)", "LAFCP", "See Attached Statement" (Form 2441 Part I now uses lines 1a to 1e, CRED section); `i5329` p. 4: "In the space provided, enter the applicable exception number (01–24). If more than one exception applies, enter 99."; `f8962` p. 2 (draft): "Check the appropriate box for the federal poverty table used"
 - **2025:** `i2441` p. 3: "If the care provider is an individual, enter their SSN or individual taxpayer identification number (ITIN)"; `i5329` p. 5: "In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99."
 - **Touches:** enums `dc_tin_kind` (requote and relocate), `early_exception` (a new value `e24`: on `i5329` p. 6 (draft) exception 24 is "Distributions for qualified long-term care distributions"; PEOP section), `ptc_fpl_table` (relocate: the quote is printed on 2026 p. 2 of a draft), `retirement_account` (figures near the citation in `f1099r`; wording)
 - **Worklist items:** `dc_tin_kind`, `early_exception`, `ptc_fpl_table`, `retirement_account`
@@ -511,7 +511,7 @@ Notable points:
 ### C-SCHED-01. Schedule 1-A renumbered; total moves to Form 1040 line 13a
 
 - **Kind:** new line or form
-- **2026:** `f1040s1a` p. 2 (draft): "Subtract line 11 from line 10. If zero or less, enter the amount from line 9 on line 15" "Multiply line 13 by $100" "Qualified tips deduction. Subtract line 14 from line 9. If zero or less, enter -0-"; p. 3: "Subtract line 23 from line 22. If zero or less, enter the amount from line 21 on line 27" "Multiply line 25 by $100" "Qualified overtime compensation deduction. Subtract line 26 from line 21. If zero or less, enter -0-"; p. 4: "Subtract line 32 from line 31. If zero or less, enter the amount from line 30 on line 36" "Multiply line 34 by $200" "Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41" "Subtract line 40 from $6,000. If zero or less, enter -0-" "Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a"
+- **2026:** `f1040s1a` p. 1: "Subtract line 11 from line 10. If zero or less, enter the amount from line 9 on line 15" "Multiply line 13 by $100" "Qualified tips deduction. Subtract line 14 from line 9. If zero or less, enter -0-"; p. 2: "Subtract line 23 from line 22. If zero or less, enter the amount from line 21 on line 27" "Multiply line 25 by $100" "Qualified overtime compensation deduction. Subtract line 26 from line 21. If zero or less, enter -0-"; p. 3: "Subtract line 32 from line 31. If zero or less, enter the amount from line 30 on line 36" "Multiply line 34 by $200" "Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41" "Subtract line 40 from $6,000. If zero or less, enter -0-" "Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a"
 - **2025:** `f1040s1a` p. 1: "Subtract line 9 from line 8. If zero or less, enter the amount from line 7 on line 13" "Multiply line 11 by $100" "Qualified tips deduction. Subtract line 12 from line 7. If zero or less, enter -0-" "Subtract line 17 from line 16. If zero or less, enter the amount from line 15 on line 21" "Multiply line 19 by $100" "Qualified overtime compensation deduction. Subtract line 20 from line 15. If zero or less, enter -0-"; p. 2: "Subtract line 26 from line 25. If zero or less, enter the amount from line 24 on line 30" "Multiply line 28 by $200" "Subtract line 32 from line 31. If zero or less, enter $6,000 on line 35" "Subtract line 34 from $6,000. If zero or less, enter -0-" "Add lines 13, 21, 30, and 37. Enter here and on Form 1040 or 1040-SR, line 13b, or on Form 1040-NR, line 13c"
 - **Touches:** s1a.line6 … s1a.line38 (every printed line from 6 on, and their helpers): s1a.line10_pos, s1a.line12_calc, s1a.line13, s1a.line18_pos, s1a.line20_calc, s1a.line21, s1a.line27_pos, s1a.line29_calc, s1a.line33_over, s1a.line33_pos, s1a.line35_calc, s1a.line38; f1040.line13b (reader of s1a.line38)
 - **Worklist items:** s1a.line10_pos, s1a.line12_calc, s1a.line13, s1a.line18_pos, s1a.line20_calc, s1a.line21, s1a.line27_pos, s1a.line29_calc, s1a.line33_over, s1a.line33_pos, s1a.line35_calc
@@ -528,7 +528,7 @@ Notable points:
 ### C-SCHED-02. Schedule 1-A dollar limits and rates unchanged (cited at new line numbers)
 
 - **Kind:** wording only
-- **2026:** `f1040s1a` p. 2 (draft): "Enter the smaller of the amount on line 8 or $25,000" "Enter $150,000 ($300,000 if married filing jointly)"; p. 3: "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)"; p. 4: "Enter the smaller of the amount on line 29 or $10,000" "Enter $100,000 ($200,000 if married filing jointly)" "Enter $75,000 ($150,000 if married filing jointly)" "Multiply line 39 by 6% (0.06)" "Subtract line 40 from $6,000"
+- **2026:** `f1040s1a` p. 1: "Enter the smaller of the amount on line 8 or $25,000" "Enter $150,000 ($300,000 if married filing jointly)"; p. 2: "Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)"; p. 3: "Enter the smaller of the amount on line 29 or $10,000" "Enter $100,000 ($200,000 if married filing jointly)" "Enter $75,000 ($150,000 if married filing jointly)" "Multiply line 39 by 6% (0.06)" "Subtract line 40 from $6,000"
 - **2025:** `f1040s1a` p. 1: "Enter the smaller of the amount on line 6 or $25,000" "Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)"; p. 2: "Enter the smaller of the amount on line 23 or $10,000" "Multiply line 33 by 6% (0.06)" "Subtract line 34 from $6,000"
 - **Touches:** params s1a.tips_max, s1a.base_other, s1a.base_joint, s1a.ot_max_other, s1a.ot_max_joint, s1a.car_max, s1a.car_base_other, s1a.car_base_joint, s1a.senior_amount, s1a.senior_base_other, s1a.senior_base_joint, s1a.senior_rate, s1a.hundred_per_thousand, s1a.two_hundred_per_thousand
 - **Worklist items:** s1a.tips_max, s1a.ot_max_joint, s1a.ot_max_other, s1a.car_max, s1a.senior_amount, s1a.senior_rate
@@ -541,7 +541,7 @@ Notable points:
 ### C-SCHED-03. Schedule 1-A Part II: employee tips entered per employer from W-2 box 12 code TP
 
 - **Kind:** new line or form
-- **2026:** `f1040s1a` p. 2 (draft): "4 Qualified tips received as an employee." "(iii) Qualified tips included in Form W-2, box 12, code “TP” (see instructions)" "(iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-." "(v) Enter the larger of column (iii) or column (iv)." "Add lines 4a through 4e, column (v)"
+- **2026:** `f1040s1a` p. 1: "4 Qualified tips received as an employee." "(iii) Qualified tips included in Form W-2, box 12, code “TP” (see instructions)" "(iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-." "(v) Enter the larger of column (iii) or column (iv)." "Add lines 4a through 4e, column (v)"
 - **2025:** `f1040s1a` p. 1: "Enter qualified tips included on Form W-2, box 7, but see the instructions if Form W-2, box 5 is more than $176,100 or you received tips that are not subject to social security and Medicare taxes" "If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b"
 - **Touches:** s1a.line4a, s1a.line4a_calc, s1a.line4b, s1a.line4b_calc, s1a.line4c, s1a.line4c_calc, s1a.line4c_one, s1a.tip_employers, s1a.tip_total, s1a.tip_reported, s1a.tip_multi, tipjob.amount, tipjob.col_c, tipjob.col_d, tipjob.mixed
 - **Worklist items:** s1a.line4c_one
@@ -558,7 +558,7 @@ Notable points:
 ### C-SCHED-04. Schedule 1-A Part II: trade-or-business tips entered per business with Forms 1099 columns
 
 - **Kind:** new line or form
-- **2026:** `f1040s1a` p. 2 (draft): "6 Qualified tips received in the course of a trade or business." "(xiii) Enter the smaller of column (v) or column (xii)." "Add lines 6a through 6e, column (xiii)" "Add lines 5 and 7"
+- **2026:** `f1040s1a` p. 1: "6 Qualified tips received in the course of a trade or business." "(xiii) Enter the smaller of column (v) or column (xii)." "Add lines 6a through 6e, column (xiii)" "Add lines 5 and 7"
 - **2025:** `f1040s1a` p. 1: "Qualified tip amount included in Form 1099-NEC, box 1; Form 1099-MISC, box 3; or Form 1099-K, box 1a. Do not enter more than the net profit from the trade or business."
 - **Touches:** s1a.line5, s1a.line5_calc, s1a.line6, s1a.line6_calc; refusal gate s1.sc_1a (on s1a.line13)
 - **Worklist items:** none
@@ -573,7 +573,7 @@ Notable points:
 ### C-SCHED-05. Schedule 1-A Part III: overtime entered per employer from W-2 box 12 code TT, and per payer from Forms 1099
 
 - **Kind:** new line or form
-- **2026:** `f1040s1a` p. 3 (draft): "16 Qualified overtime compensation reported on Form W-2." "(iii) Qualified overtime compensation included in Form W-2, box 12, code “TT” (see instructions)" "Add lines 16a through 16e, column (iii)" "18 Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC." "Add lines 18a through 18e, column (iv)" "Add lines 17 and 19"
+- **2026:** `f1040s1a` p. 2: "16 Qualified overtime compensation reported on Form W-2." "(iii) Qualified overtime compensation included in Form W-2, box 12, code “TT” (see instructions)" "Add lines 16a through 16e, column (iii)" "18 Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC." "Add lines 18a through 18e, column (iv)" "Add lines 17 and 19"
 - **2025:** `f1040s1a` p. 1: "Qualified overtime compensation included in Form W-2, box 1. If you received qualified overtime compensation not reported on Form W-2, box 1, see instructions" "Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3 (see instructions)" "Add lines 14a and 14b"
 - **Touches:** s1a.line14a, s1a.line14a_calc, s1a.line14b, s1a.line14b_calc, s1a.line14c, s1a.line14c_calc, s1a.line15 (now 21); otjob.col_b, otjob.method, otjob.statement, otjob.figured, otjob.refused, otjob.by_third, otjob.by_half, otjob.by_quarter; params s1a.ot_third, s1a.ot_half, s1a.ot_quarter
 - **Worklist items:** none
@@ -590,7 +590,7 @@ Notable points:
 ### C-SCHED-06. Schedule 1-A Part IV: Form 1098-VLI named; original-use and final-assembly questions per VIN
 
 - **Kind:** new line or form
-- **2026:** `f1040s1a` p. 4 (draft): "Certain vehicle loan interest paid in 2026 should be reported to you on Form 1098-VLI, box 1." "Did the original use of this vehicle start with you, or your spouse if married filing jointly (a used vehicle does not qualify)?" "Did final assembly of this vehicle occur within the United States (see instructions for information on how to determine final assembly)?"
+- **2026:** `f1040s1a` p. 3: "Certain vehicle loan interest paid in 2026 should be reported to you on Form 1098-VLI, box 1." "Did the original use of this vehicle start with you, or your spouse if married filing jointly (a used vehicle does not qualify)?" "Did final assembly of this vehicle occur within the United States (see instructions for information on how to determine final assembly)?"
 - **2025:** `f1040s1a` p. 2: "Column (iii) is the total QPVLI paid in 2025 less the amounts reported in column (ii). See instructions."
 - **Touches:** carloan.requirements, carloan.vehicle, carloan.eligible, carloan.interest, carloan.col_iii, s1a.line23_total
 - **Worklist items:** none
@@ -603,7 +603,7 @@ Notable points:
 ### C-SCHED-07. Schedule C interest on a Schedule 1-A vehicle loan: rule restated under new Schedule C line 16b
 
 - **Kind:** wording only
-- **2026:** `i1040sc` p. 9 (draft): "Deduct only the business-use portion of the vehicle loan interest on Schedule C (Form 1040)." "If you claim a deduction on Schedule 1-A (Form 1040) for vehicle loan interest, then you can’t claim a deduction for that same interest on Schedule C."; p. 2: "New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest."
+- **2026:** `i1040sc` p. 8: "Deduct only the business-use portion of the vehicle loan interest on Schedule C (Form 1040)." "If you claim a deduction on Schedule 1-A (Form 1040) for vehicle loan interest, then you can’t claim a deduction for that same interest on Schedule C."; p. 1: "New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest."
 - **2025:** `i1040sc` p. 6: "If you use your vehicle for both business and personal" ... "then you can’t claim a deduction for that same interest on Schedule C."
 - **Touches:** carloan.col_ii_input, carloan.sc_interest, carloan.col_ii
 - **Worklist items:** carloan.col_ii_input
@@ -617,7 +617,7 @@ Notable points:
 ### C-SCHED-08. Schedule 1-A Part V: birth-date cutoff moves to January 2, 1962
 
 - **Kind:** wording only
-- **2026:** `f1040s1a` p. 4 (draft): "If you have a valid social security number (see instructions) and were born before January 2, 1962," "your spouse was born before January 2, 1962, enter the amount from line 41"
+- **2026:** `f1040s1a` p. 3: "If you have a valid social security number (see instructions) and were born before January 2, 1962," "your spouse was born before January 2, 1962, enter the amount from line 41"
 - **2025:** `f1040s1a` p. 2: "If you have a valid social security number (see instructions) and were born before January 2, 1961," "your spouse was born before January 2, 1961, enter the amount from line 35"
 - **Touches:** s1a.line36a, s1a.line36b, s1a.line36a_senior, s1a.line36b_senior, s1a.senior_count, s1a.senior_any, s1a.spouse_senior, s1a.spouse_senior_count, s1a.died_before_65, s1a.spouse_died_before_65, s1a.senior_decedent, s1a.spouse_senior_decedent
 - **Worklist items:** s1a.line36b
@@ -631,7 +631,7 @@ Notable points:
 ### C-SCHED-09. Schedule 1-A captions and Part III caution (wording)
 
 - **Kind:** wording only
-- **2026:** `f1040s1a` p. 2 (draft): "These tips must have been received in an occupation listed at www.irs.gov/TippedOccupations."; p. 3: "See instructions to learn more about what is qualified overtime compensation."
+- **2026:** `f1040s1a` p. 1: "These tips must have been received in an occupation listed at www.irs.gov/TippedOccupations."; p. 2: "See instructions to learn more about what is qualified overtime compensation."
 - **2025:** `f1040s1a` p. 1: "These tips must have been received in an occupation listed at IRS.gov/TippedOccupations."
 - **Touches:** none (caption text only; s1a.part2 and s1a.part3 cite i1040gi)
 - **Worklist items:** none (context for the s1a items in C-SCHED-01)
@@ -640,7 +640,7 @@ Notable points:
 ### C-SCHED-10. Schedule 2 laid out again: Part II split into Sections A–C; line 21 formula changes
 
 - **Kind:** new line or form
-- **2026:** `f1040s2` p. 2 (draft): "4 Self-employment tax. Attach Schedule SE." "6 Net investment income tax. Attach Form 8960" "13c Additional tax on HSA distributions. Attach Form 8889"; p. 3: "14 Total additional income taxes. Add lines 13a through 13z" "15 Add lines 4 through 11 and line 14" "20 Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c" "Add lines 15 and 20. These are your total additional taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
+- **2026:** `f1040s2` p. 1: "4 Self-employment tax. Attach Schedule SE." "6 Net investment income tax. Attach Form 8960" "13c Additional tax on HSA distributions. Attach Form 8889"; p. 2: "14 Total additional income taxes. Add lines 13a through 13z" "15 Add lines 4 through 11 and line 14" "20 Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c" "Add lines 15 and 20. These are your total additional taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
 - **2025:** `f1040s2` p. 1: "12 Net investment income tax. Attach Form 8960"; p. 2: "Additional tax on HSA distributions. Attach Form 8889" "18 Total additional taxes. Add lines 17a through 17z" "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b"
 - **Touches:** s2.line4, s2.line8, s2.line8_box, s2.line11, s2.line12, s2.line17c, s2.line18, s2.line21, s2.other, s2.line1a, s2.line1z, s2.line2, s2.line3
 - **Worklist items:** s2.line21, s2.line1a
@@ -669,9 +669,9 @@ Notable points:
 ### C-SCHED-11. Form 5329 taxes split between Schedule 2 line 5 (early distributions) and new line 18 (excess contributions)
 
 - **Kind:** rule (definition change)
-- **2026:** `f1040s2` p. 2 (draft): "5 Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here"; p. 3: "18 Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form 5329"
+- **2026:** `f1040s2` p. 1: "5 Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here"; p. 2: "18 Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form 5329"
 - **2026:** `f5329` p. 1 (draft): "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 5"; p. 3: "Include this amount on Schedule 2 (Form 1040), line 18"
-- **2026:** `i5329` p. 2 (draft): "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329. Instead, see the instructions for Schedule 2 (Form 1040), line 5,"
+- **2026:** `i5329` p. 1: "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329. Instead, see the instructions for Schedule 2 (Form 1040), line 5,"
 - **2025:** `f1040s2` p. 1: "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here"
 - **2025:** `i5329` p. 1: "However, if distribution code 1 is correctly shown in box 7 of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
 - **Touches:** s2.line8, s2.line8_box, s2.line8_file, s2.line8_must, person.x_tax, f5329.tax, f5329.l4, f5329.l49, s2.line21
@@ -687,7 +687,7 @@ Notable points:
 ### C-SCHED-12. Schedule 3: line 5a from Form 5695 line 3; line 5b "Reserved"; line 8 drops 5b
 
 - **Kind:** rule (definition change)
-- **2026:** `f1040s3` p. 2 (draft): "5a Residential clean energy credit from Form 5695, line 3" "5b Reserved for future use" "Add lines 1 through 4, 5a, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20"
+- **2026:** `f1040s3` p. 1: "5a Residential clean energy credit from Form 5695, line 3" "5b Reserved for future use" "Add lines 1 through 4, 5a, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20"
 - **2025:** `f1040s3` p. 1: "Residential clean energy credit from Form 5695, line 15" "Energy efficient home improvement credit from Form 5695, line 32" "Add lines 1 through 4, 5a, 5b, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20"
 - **Touches:** s3.line5a, s3.line5b, s3.line8, s3.line10; f5695.line15, f5695.line32 (readers); s8812.clw_a2 (C-SCHED-23)
 - **Worklist items:** s3.line10
@@ -700,9 +700,9 @@ Notable points:
 ### C-SCHED-13. Form 8959 reordered: wages+RRTA total (line 12) to Schedule 2 line 17b; SE tax (line 18) to Schedule 2 line 11
 
 - **Kind:** new line or form
-- **2026:** `f8959` p. 2 (draft): "8 RRTA compensation and tips from Form(s) W-2, box 14a (see instructions)" "Additional Medicare Tax on RRTA compensation. Multiply line 10 by 0.9% (0.009)." "Add lines 7 and 11. Also enter this amount on Schedule 2 (Form 1040), line 17b, or Form 1040-SS, Part I, line 5b." "Subtract line 15 from line 14. If zero or less, enter -0-" "Subtract line 16 from line 13. If zero or less, enter -0-" "Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009). Enter here and on Schedule 2 (Form 1040), line 11, or Form 1040-SS, Part I, line 5a."
-- **2026:** `i8959` p. 2 (draft): "Form 8959 has been revised to report Additional Medicare Tax on Medicare wages and Railroad Retirement Tax Act (RRTA) compensation separately from Additional Medicare Tax on self-employment income."
-- **2026:** `f1040s2` p. 2 (draft): "Additional Medicare Tax on self-employment income. Attach Form 8959"; p. 3: "Additional Medicare tax on Medicare wages and RRTA compensation."
+- **2026:** `f8959` p. 1: "8 RRTA compensation and tips from Form(s) W-2, box 14a (see instructions)" "Additional Medicare Tax on RRTA compensation. Multiply line 10 by 0.9% (0.009)." "Add lines 7 and 11. Also enter this amount on Schedule 2 (Form 1040), line 17b, or Form 1040-SS, Part I, line 5b." "Subtract line 15 from line 14. If zero or less, enter -0-" "Subtract line 16 from line 13. If zero or less, enter -0-" "Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009). Enter here and on Schedule 2 (Form 1040), line 11, or Form 1040-SS, Part I, line 5a."
+- **2026:** `i8959` p. 1: "Form 8959 has been revised to report Additional Medicare Tax on Medicare wages and Railroad Retirement Tax Act (RRTA) compensation separately from Additional Medicare Tax on self-employment income."
+- **2026:** `f1040s2` p. 1: "Additional Medicare Tax on self-employment income. Attach Form 8959"; p. 2: "Additional Medicare tax on Medicare wages and RRTA compensation."
 - **2025:** `f8959` p. 1: "Subtract line 10 from line 9. If zero or less, enter -0-" "Subtract line 11 from line 8. If zero or less, enter -0-" "Additional Medicare Tax on self-employment income. Multiply line 12 by 0.9% (0.009)." "Multiply line 16 by 0.9% (0.009)." "Add lines 7, 13, and 17. Also include this amount on Schedule 2 (Form 1040), line 11"
 - **Touches:** f8959.line8, f8959.line9, f8959.line10, f8959.line11, f8959.line12, f8959.line13, f8959.line14, f8959.line15, f8959.line16, f8959.line17, f8959.line18, s2.line11, s2.line21, s8812.amt_ws7 (C-SCHED-22)
 - **Worklist items:** f8959.line11, f8959.line12, f8959.line13, f8959.line17, f8959.line18
@@ -717,8 +717,8 @@ Notable points:
 ### C-SCHED-14. Additional Medicare Tax thresholds unchanged
 
 - **Kind:** wording only
-- **2026:** `f8959` p. 2 (draft): "Enter the following amount for your filing status:" "$250,000" "$125,000" "$200,000" "Multiply line 6 by 0.9% (0.009)" "Multiply line 20 by 1.45% (0.0145)"
-- **2026:** `i8959` p. 2 (draft): "Note: The threshold amounts below aren’t indexed for inflation."; p. 4: "$250,000 threshold and Judy’s RRTA compensation isn’t"
+- **2026:** `f8959` p. 1: "Enter the following amount for your filing status:" "$250,000" "$125,000" "$200,000" "Multiply line 6 by 0.9% (0.009)" "Multiply line 20 by 1.45% (0.0145)"
+- **2026:** `i8959` p. 1: "Note: The threshold amounts below aren’t indexed for inflation."; p. 3: "$250,000 threshold and Judy’s RRTA compensation isn’t"
 - **2025:** `f8959` p. 1: "Enter the following amount for your filing status:" "$250,000" "$125,000" "$200,000" "Multiply line 6 by 0.9% (0.009)"
 - **Touches:** medicare.threshold, medicare.additional_rate, medicare.regular_rate, f8959.line5, f8959.line9, f8959.line15
 - **Worklist items:** medicare.threshold
@@ -732,7 +732,7 @@ Notable points:
 ### C-SCHED-15. Form 8959 instructions: dates and W-2 box 14a (wording)
 
 - **Kind:** wording only
-- **2026:** `i8959` p. 2 (draft): "Your employer is required to furnish Form W-2, Wage and Tax Statement, to you no later than February 1, 2027." "(box 14a) is greater than $200,000."
+- **2026:** `i8959` p. 1: "Your employer is required to furnish Form W-2, Wage and Tax Statement, to you no later than February 1, 2027." "(box 14a) is greater than $200,000."
 - **2025:** `i8959` p. 1: "required to furnish Form W-2, Wage and Tax Statement, to you no later than February 2, 2026." "(box 14) is greater than $200,000."
 - **Touches:** none (f8959.line14/f8959.line23 RRTA inputs are zero unless refused through f8959.unsupported; only the label box changes)
 - **Worklist items:** none (context for the f8959 items in C-SCHED-13)
@@ -1046,7 +1046,7 @@ Notable points:
 ### C-SCHED-39. Schedule 3: new line 13e (Form 1062 line 14) among other payments; lines 9–12 unchanged
 
 - **Kind:** new line or form
-- **2026:** `f1040s3` p. 2 (draft): "13e Total section 1062 applicable net tax liability. Enter amount from Form 1062," "Net premium tax credit. Attach Form 8962" "Total other payments or refundable credits. Add lines 13a through 13z" "Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31"
+- **2026:** `f1040s3` p. 1: "13e Total section 1062 applicable net tax liability. Enter amount from Form 1062," "Net premium tax credit. Attach Form 8962" "Total other payments or refundable credits. Add lines 13a through 13z" "Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31"
 - **2025:** `f1040s3` p. 1: "Net premium tax credit. Attach Form 8962" "Total other payments or refundable credits. Add lines 13a through 13z" "Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31"
 - **Touches:** s3.line14 (supplied subtotal), s3.line15, s3.line9
 - **Worklist items:** s3.line9
@@ -1201,7 +1201,7 @@ instructions point instead to Fact Sheet 2025-05, which is also not archived.
 ### C-CRED-01. Form 5695 becomes a carryforward-only form
 
 - **Kind:** new line or form
-- **2026:** `f5695` p. 2 (draft): "Carryforward of Residential Energy Credit"; `i5695` p. 2 (draft): "Termination of credits. You can’t claim residential clean energy credits for expenditures made after December 31, 2025. You can’t claim energy efficient home improvement credits for expenditures or property placed in service after December 31, 2025."
+- **2026:** `f5695` p. 1: "Carryforward of Residential Energy Credit"; `i5695` p. 2 (draft): "Termination of credits. You can’t claim residential clean energy credits for expenditures made after December 31, 2025. You can’t claim energy efficient home improvement credits for expenditures or property placed in service after December 31, 2025."
 - **2025:** `f5695` p. 1: "Residential Energy Credits"; `i5695` p. 1: "Use Form 5695 to figure and take your residential energy credits."
 - **Touches:** the whole of `forms/2025/f5695.yaml` (form title and note); `scope.credits` (its label names "the residential energy credits (Form 5695)")
 - **Worklist items:** none directly (the items are in C-CRED-02 to C-CRED-09)
@@ -1219,7 +1219,7 @@ instructions point instead to Fact Sheet 2025-05, which is also not archived.
 ### C-CRED-03. Carryforward lines renumbered and rolled forward (2025 lines 12, 13, 15, 16 become lines 1, 3, 4)
 
 - **Kind:** new line or form
-- **2026:** `f5695` p. 2 (draft): "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line 16"; `f5695` p. 2 (draft): "Residential clean energy credit. Enter the smaller of line 1 or line 2. Also include this amount on Schedule 3 (Form 1040), line 5a"; `f5695` p. 2 (draft): "Credit carryforward to 2027. If line 3 is less than line 1, subtract line 3 from line 1"; `i5695` p. 2 (draft): "Use Form 5695 to take any residential clean energy credit carryforward from 2025 or to carry the unused portion of the residential clean energy credit to 2027."; `i5695` p. 2 (draft): "If you can’t use all of the credit because of the tax liability limit (that is, line 2 is less than line 1), you can carry the unused portion of the credit to 2027."
+- **2026:** `f5695` p. 1: "Credit carryforward from 2025. Enter the amount, if any, from your 2025 Form 5695, line 16"; `f5695` p. 1: "Residential clean energy credit. Enter the smaller of line 1 or line 2. Also include this amount on Schedule 3 (Form 1040), line 5a"; `f5695` p. 1: "Credit carryforward to 2027. If line 3 is less than line 1, subtract line 3 from line 1"; `i5695` p. 2 (draft): "Use Form 5695 to take any residential clean energy credit carryforward from 2025 or to carry the unused portion of the residential clean energy credit to 2027."; `i5695` p. 2 (draft): "If you can’t use all of the credit because of the tax liability limit (that is, line 2 is less than line 1), you can carry the unused portion of the credit to 2027."
 - **2025:** `f5695` p. 1: "Credit carryforward from 2024. Enter the amount, if any, from your 2024 Form 5695, line 16"; `f5695` p. 1: "Add lines 6b, 11, and 12"; `f5695` p. 1: "Residential clean energy credit. Enter the smaller of line 13 or line 14. Also include this amount on Schedule 3 (Form 1040), line 5a"; `i5695` p. 1: "Also use Form 5695 to take any residential clean energy credit carryforward from 2024 or to carry the unused portion of the residential clean energy credit to 2026."; `i5695` p. 5: "If you can't use all of the credit because of the tax liability limit (that is, line 14 is less than line 13), you can carry the unused portion of the credit to 2026."
 - **Touches:** `f5695.part1_any`, `f5695.line12`, `f5695.line13`, `f5695.line14`, `f5695.line15`, `f5695.line16`
 - **Notes:** Re-encode as 2026 line 1 (input: 2025 Form 5695 line 16), line 2 (worksheet, C-CRED-04), line 3 = smaller of line 1 and line 2 (to Schedule 3 line 5a), line 4 = line 1 less line 3; 2025 line 13 (the sum of lines 6b, 11 and 12) has no counterpart because line 1 is the only source. `f5695.part1_any` becomes a carryforward-only question ("from line 16 of your 2025 Form 5695"). The 2026 text names only the 2025 line 16 carryforward; it does not say whether a 2024 carryforward still unused after 2025 is reached other than through 2025 line 16 (which already includes it, being line 13 less line 15).
@@ -1659,7 +1659,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-01. Form 1040 spouse name line: "If a joint return"
 
 - **Kind:** wording only
-- **2026:** `f1040` p. 2 (draft): "If a joint return, spouse’s first name and middle initial"
+- **2026:** `f1040` p. 1: "If a joint return, spouse’s first name and middle initial"
 - **2025:** `f1040` p. 1: "If joint return, spouse’s first name and middle initial"
 - **Touches:** household.persons, household.roster_bad, household.roster_ok, household.spouses, household.taxpayers, person, person.role (and the enum person_role)
 - **Worklist items:** household.persons, household.roster_bad, household.roster_ok, household.spouses, household.taxpayers, person, person.role
@@ -1682,7 +1682,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-03. Form 5329 taxes now go to Schedule 2 line 5 (early distributions) and line 18 (excess contributions)
 
 - **Kind:** rule (definition change)
-- **2026:** `f5329` p. 1 (draft): "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 5" ... `f1040s2` p. 2 (draft): "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here" ... `f1040s2` p. 3 (draft): "Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts."
+- **2026:** `f5329` p. 1 (draft): "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 5" ... `f1040s2` p. 1: "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here" ... `f1040s2` p. 2: "Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts."
 - **2025:** `f5329` p. 1: "Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 8"
 - **Touches:** f5329.l4, f5329.rate10, f5329.tax10, f5329.tax, f5329.l49, person.x_tax, s2.line8, s2.line8_file, s2.line8_box
 - **Worklist items:** f5329.l4, f5329.rate10, f5329.tax10
@@ -1695,7 +1695,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-04. Form 1099-R box 7 becomes boxes 7a–7d (code in 7a, IRA/SEP/SIMPLE box in 7b, Trump account 7c, excess earnings 7d)
 
 - **Kind:** new line or form
-- **2026:** `i1099r` p. 1: "We renumbered box 7 and the “IRA/SEP/SIMPLE” checkbox to boxes 7a and 7b and we added boxes 7c (Trump account) and 7d (Earnings on excess contributions)." ... `f1099r` p. 9: "Box 7b. If the IRA/SEP/SIMPLE box is checked, you’ve received a traditional IRA (other than a Trump account), SEP, or SIMPLE distribution." ... `i5329` p. 2 (draft): "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
+- **2026:** `i1099r` p. 1: "We renumbered box 7 and the “IRA/SEP/SIMPLE” checkbox to boxes 7a and 7b and we added boxes 7c (Trump account) and 7d (Earnings on excess contributions)." ... `f1099r` p. 9: "Box 7b. If the IRA/SEP/SIMPLE box is checked, you’ve received a traditional IRA (other than a Trump account), SEP, or SIMPLE distribution." ... `i5329` p. 1: "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
 - **2025:** `f1099r` p. 9: "If the IRA/SEP/SIMPLE box is checked, you’ve received a traditional IRA, SEP, or SIMPLE distribution." ... `i5329` p. 1: "However, if distribution code 1 is correctly shown in box 7 of all your Forms 1099-R and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
 - **Touches:** retirement.account, retirement.code, retirement.bad_code, retirement.code_screen, f5329, f5329.files, f5329.must, f5329.one, person.x_must, s2.line8_must (enums retirement_account, retirement_code)
 - **Worklist items:** retirement.account, retirement.bad_code, retirement.code_screen, f5329, f5329.files, f5329.must, f5329.one, person.x_must
@@ -1710,7 +1710,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-05. New early-distribution exception 24: qualified long-term care distributions (exception range 01–24)
 
 - **Kind:** rule (definition change)
-- **2026:** `i5329` p. 5 (draft): "exception number (01–24). If more than one exception applies, enter 99." ... `i5329` p. 2 (draft): "Beginning with distributions made after December 29, 2025, a distribution from your employer’s defined contribution plan for or with respect to certified long-term care insurance is not subject to the 10% additional tax on early distributions if certain requirements are met." ... `i5329` p. 6 (draft): "if the individual covered by the long-term care coverage is the spouse of the employee, this exception applies only if the employee and employee’s spouse file a joint return." ... `n-25-67` p. 5: "The limitation under section 401(a)(39)(B)(i)(III) on a qualified long-term care distribution from a qualified defined contribution plan with respect to certified long-term care insurance remains $2,600."
+- **2026:** `i5329` p. 4: "exception number (01–24). If more than one exception applies, enter 99." ... `i5329` p. 1: "Beginning with distributions made after December 29, 2025, a distribution from your employer’s defined contribution plan for or with respect to certified long-term care insurance is not subject to the 10% additional tax on early distributions if certain requirements are met." ... `i5329` p. 5: "if the individual covered by the long-term care coverage is the spouse of the employee, this exception applies only if the employee and employee’s spouse file a joint return." ... `n-25-67` p. 5: "The limitation under section 401(a)(39)(B)(i)(III) on a qualified long-term care distribution from a qualified defined contribution plan with respect to certified long-term care insurance remains $2,600."
 - **2025:** `i5329` p. 5: "In the space provided, enter the applicable exception number (01–23). If more than one exception applies, enter 99."
 - **Touches:** f5329.l2, retirement.early_screen, retirement.screen_refused, retirement.exception, retirement.has_exception, retirement.exc_amount, retirement.exc_capped, retirement.l2, retirement.wrong_kind, person.x_capped_sum, person.x_l2_all, person.x_limited_sum, person.x_other_exc (enum early_exception)
 - **Worklist items:** f5329.l2, retirement.early_screen, retirement.screen_refused, retirement.exception, retirement.has_exception, retirement.exc_amount, retirement.exc_capped, retirement.l2, person.x_capped_sum, person.x_l2_all, person.x_limited_sum, person.x_other_exc
@@ -1738,7 +1738,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-07. Birth-or-adoption and first-time-homebuyer sentences reworded
 
 - **Kind:** wording only
-- **2026:** `i5329` p. 6 (draft): "A qualified distribution from an applicable eligible retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted." ... `p590b` p. 29 (draft): "Generally, you are a first-time homebuyer if you had no present interest in a main home during the 2-year period ending on the date of acquisition of the home that the distribution is being used to buy, build, or rebuild. If you are married, your spouse must also meet this no-ownership requirement."
+- **2026:** `i5329` p. 5: "A qualified distribution from an applicable eligible retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted." ... `p590b` p. 29 (draft): "Generally, you are a first-time homebuyer if you had no present interest in a main home during the 2-year period ending on the date of acquisition of the home that the distribution is being used to buy, build, or rebuild. If you are married, your spouse must also meet this no-ownership requirement."
 - **2025:** `i5329` p. 5: "A qualified distribution from a retirement plan for the birth or adoption of a child is a distribution of up to $5,000 if made during the 1-year period beginning on the date your child was born or adopted." ... `p590b` p. 28: "you are a first-time homebuyer if you had no present interest in a main home during the 2-year period ending on the date of acquisition of the home which the distribution is being used to buy, build, or rebuild. If you are married, your spouse must also meet this no-ownership requirement."
 - **Touches:** retirement.is_e19, retirement.l2_e19, retirement.exception, f5329.cap_birth, f5329.cap_first_home
 - **Worklist items:** retirement.is_e19, retirement.l2_e19
@@ -1749,7 +1749,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-08. IRA contribution limit $7,000/$8,000 → $7,500/$8,600; spousal compensation thresholds
 
 - **Kind:** amount (parameter)
-- **2026:** `i8606` p. 6 (draft): "your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,500 ($8,600 if age 50 or older at the end of 2026) or your taxable compensation" ... `n-25-67` p. 4: "is increased from $7,000 to $7,500." ... `i8606` p. 6 (draft): "combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age 50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026"
+- **2026:** `i8606` p. 5: "your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,500 ($8,600 if age 50 or older at the end of 2026) or your taxable compensation" ... `n-25-67` p. 4: "is increased from $7,000 to $7,500." ... `i8606` p. 5: "combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age 50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026"
 - **2025:** `i8606` p. 5: "your limit on contributions to traditional and Roth IRAs is generally the smaller of $7,000 ($8,000 if age 50 or older at the end of 2025) or your taxable compensation" ... `i8606` p. 5: "combined taxable compensation of both you and your spouse is less than $14,000 ($15,000 if one spouse is age 50 or older at the end of 2025; $16,000 if both spouses are age 50 or older at the end of 2025"
 - **Touches:** ira.all_total, person.ira_own_total, ira.limit, ira.limit_50, ira.kbh_none, ira.kbh_one, ira.kbh_both
 - **Worklist items:** ira.all_total, person.ira_own_total
@@ -1761,7 +1761,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-09. IRA deduction and Roth MAGI phase-outs for 2026
 
 - **Kind:** amount (parameter)
-- **2026:** `n-25-67` p. 4: "For married couples filing jointly, if the spouse who makes the IRA contribution is an active participant, the income phase-out range is between $129,000 and $149,000, increased from between $126,000 and $146,000. For an IRA contributor who is not an active participant and is married to someone who is an active participant, the deduction is phased out if the couple’s income is between $242,000 and $252,000, increased from between $236,000 and $246,000." ... `i8606` p. 2 (draft): "$91,000 if single, head of household, or married filing separately and you didn’t live with your spouse at any time in 2026"
+- **2026:** `n-25-67` p. 4: "For married couples filing jointly, if the spouse who makes the IRA contribution is an active participant, the income phase-out range is between $129,000 and $149,000, increased from between $126,000 and $146,000. For an IRA contributor who is not an active participant and is married to someone who is an active participant, the deduction is phased out if the couple’s income is between $242,000 and $252,000, increased from between $236,000 and $246,000." ... `i8606` p. 1: "$91,000 if single, head of household, or married filing separately and you didn’t live with your spouse at any time in 2026"
 - **2025:** `i8606` p. 1: "$146,000 if married filing jointly or qualifying surviving spouse; • $89,000 if single, head of household, or married filing separately and you didn’t live with your spouse at any time in 2025"
 - **Touches:** ira.line2, ira.line2_not_covered
 - **Worklist items:** none (What's New item in i8606)
@@ -1773,7 +1773,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-10. Form 8606 line 2: "-0-" becomes "zero"; Total Basis Chart rows move a year
 
 - **Kind:** wording only
-- **2026:** `i8606` p. 10 (draft): "However, you may need to enter an amount that is more than zero (even if this is the first year you are required to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the following."
+- **2026:** `i8606` p. 9: "However, you may need to enter an amount that is more than zero (even if this is the first year you are required to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the following."
 - **2025:** `i8606` p. 9: "However, you may need to enter an amount that is more than -0- (even if this is the first year you are required to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the following."
 - **Touches:** person.ira_basis_adjusted, person.ira_8606_line2, person.ira_basis_gate
 - **Worklist items:** person.ira_basis_adjusted, person.ira_8606_line2
@@ -1783,7 +1783,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-11. Trump accounts: a new kind of traditional IRA, excluded from Form 8606 and taxed on new Form 5329 Parts X–XI
 
 - **Kind:** rule (definition change)
-- **2026:** `f8606` p. 1 (draft): "Note: Except where stated otherwise, “traditional IRA” includes traditional SEP IRAs and traditional SIMPLE IRAs but does not include Trump accounts." ... `i8606` p. 2 (draft): "traditional IRAs do not include Trump accounts, a type of traditional IRA introduced in PL-119-21, the One Big Beautiful Bill Act." ... `f5329` p. 1 (draft): "from a qualified retirement plan (including an IRA and Trump account (after the growth period of the Trump account))" ... `f5329` p. 3 (draft): "Additional Tax on Excess Contributions to Trump Accounts During the Growth Period."
+- **2026:** `f8606` p. 1 (draft): "Note: Except where stated otherwise, “traditional IRA” includes traditional SEP IRAs and traditional SIMPLE IRAs but does not include Trump accounts." ... `i8606` p. 1: "traditional IRAs do not include Trump accounts, a type of traditional IRA introduced in PL-119-21, the One Big Beautiful Bill Act." ... `f5329` p. 1 (draft): "from a qualified retirement plan (including an IRA and Trump account (after the growth period of the Trump account))" ... `f5329` p. 3 (draft): "Additional Tax on Excess Contributions to Trump Accounts During the Growth Period."
 - **2025:** `f8606` p. 1: "Note: Except where stated otherwise, “traditional IRA” includes traditional SEP IRAs and traditional SIMPLE IRAs." (no Trump account counterpart)
 - **Touches:** retirement.account (enum retirement_account), retirement.bad_code, person.ira_contrib, person.ira_basis, person.ira_8606_line2
 - **Worklist items:** none (What's New items in i8606, p590b and the f8606/f5329 form faces)
@@ -1928,7 +1928,7 @@ items"; the coverage table and `worklist.json` give 16, and 33 could not be repr
 ### C-PEOP-23. Items waiting on the 2026 Instructions for Form 1040 (i1040gi not archived)
 
 - **Kind:** waiting for a 2026 source (kind (b); owner decision 2026-11-04: not counted as wording only)
-- **2026:** no counterpart: i1040gi has no 2026 edition archived. For the lines read, `f1040` p. 2 (draft) prints "IRA distributions" and "Pensions and annuities" (lines 4a and 5a) and a new "PSO" box on line 5c
+- **2026:** no counterpart: i1040gi has no 2026 edition archived. For the lines read, `f1040` p. 1 prints "IRA distributions" and "Pensions and annuities" (lines 4a and 5a) and a new "PSO" box on line 5c
 - **2025:** `i1040gi` (pages as cited by each item: pp. 17–19, 26–30, 39–43, 95, 98)
 - **Touches:** dependent.tin, person.tin, household.credit_disallowed, household.married, person.sav_trad, person.sav_claimed, retirement.account, retirement.annuity, retirement.rollover, retirement.special, retirement.recovered, retirement.amount_a, retirement.taxable
 - **Worklist items:** dependent.tin, person.tin, household.credit_disallowed, household.married, person.sav_trad, retirement.amount_a, retirement.taxable
@@ -2167,7 +2167,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-01. Business standard mileage rate: 72.5 cents to June 30, 76 cents from July 1, 2026
 
 - **Kind:** rule (definition change)
-- **2026:** `n-26-10` p. 3: "The standard mileage rate for transportation or travel expenses for 2026 is 72.5 cents per mile for all miles of business use (business standard mileage rate)."; `irb26-29` p. 13: "(1) Business 76 cents per mile" and "The revised standard mileage rates set forth in this announcement apply to deductible transportation expenses paid or incurred for business, medical, or moving expense purposes on or after July 1, 2026"; `i1040sc` p. 7 (draft): "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by 72.5 cents per mile; • Multiply your business miles driven from July 1, 2026, to December 31, 2026, by 76 cents per mile"
+- **2026:** `n-26-10` p. 3: "The standard mileage rate for transportation or travel expenses for 2026 is 72.5 cents per mile for all miles of business use (business standard mileage rate)."; `irb26-29` p. 13: "(1) Business 76 cents per mile" and "The revised standard mileage rates set forth in this announcement apply to deductible transportation expenses paid or incurred for business, medical, or moving expense purposes on or after July 1, 2026"; `i1040sc` p. 6: "Multiply your business miles driven from January 1, 2026, to June 30, 2026, by 72.5 cents per mile; • Multiply your business miles driven from July 1, 2026, to December 31, 2026, by 76 cents per mile"
 - **2025:** `n-25-05` p. 2: "The standard mileage rate for transportation or travel expenses for 2025 is 70 cents per mile for all miles of business use (business standard mileage rate)."; `i1040sc` p. 6: "Multiply the number of business miles driven by 0.70."
 - **Touches:** `sc.mileage_rate` (param), `scveh.rate`, `scveh.smr_amount`, `scveh.miles_business`, `scveh.line9_standard`, `scveh.line9`
 - **Worklist items:** sc.mileage_rate, scveh.rate, scveh.smr_amount
@@ -2177,7 +2177,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-02. Schedule C line 16 split: new 16b "Vehicle loan", 16c "Other"
 
 - **Kind:** new line or form
-- **2026:** `f1040sc` p. 1: "Vehicle loan" (the line 16b caption; the text layer separates the line numbers from the captions); `i1040sc` p. 2 (draft): "New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest." and "New Line 16c, Other interest. Use line 16c to report interest not claimed on line 16a or 16b."; `i1040sc` p. 9 (draft): "Line 16b. Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in your trade or business. Include all deductible vehicle loan interest allocable to business use ... If you use your vehicle for both business and personal purposes, allocate the vehicle loan interest between its business use and personal use. Deduct only the business-use portion of the vehicle loan interest on Schedule C (Form 1040)." and "If you did not receive a Form 1098, enter the interest on line 16c." and "include your share of the interest on line 16c" and "If you claim a deduction on Schedule 1-A (Form 1040) for vehicle loan interest, then you can’t claim a deduction for that same interest on Schedule C."; `i1040sc` p. 7 (draft): "Report the business-use portion of vehicle loan interest on line 16b, regardless of whether you use the business standard mileage rate or the actual costs of operating your vehicle." and, under the standard mileage rate, "Report the business-use portion of these expenses as follows: vehicle loan interest on line 16b and personal property taxes on your vehicle on line 23."
+- **2026:** `f1040sc` p. 1: "Vehicle loan" (the line 16b caption; the text layer separates the line numbers from the captions); `i1040sc` p. 1: "New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest." and "New Line 16c, Other interest. Use line 16c to report interest not claimed on line 16a or 16b."; `i1040sc` p. 8: "Line 16b. Enter interest paid or accrued on debt incurred to purchase a vehicle that is used in your trade or business. Include all deductible vehicle loan interest allocable to business use ... If you use your vehicle for both business and personal purposes, allocate the vehicle loan interest between its business use and personal use. Deduct only the business-use portion of the vehicle loan interest on Schedule C (Form 1040)." and "If you did not receive a Form 1098, enter the interest on line 16c." and "include your share of the interest on line 16c" and "If you claim a deduction on Schedule 1-A (Form 1040) for vehicle loan interest, then you can’t claim a deduction for that same interest on Schedule C."; `i1040sc` p. 6: "Report the business-use portion of vehicle loan interest on line 16b, regardless of whether you use the business standard mileage rate or the actual costs of operating your vehicle." and, under the standard mileage rate, "Report the business-use portion of these expenses as follows: vehicle loan interest on line 16b and personal property taxes on your vehicle on line 23."
 - **2025:** `f1040sc` p. 1: "b Other ... 16b"; `i1040sc` p. 8: "If you did not receive a Form 1098, enter the interest on line 16b." and "include your share of the interest on line 16b."; `i1040sc` p. 7: "If you use your vehicle for both business and personal purposes and you claimed a deduction in 2025 on Schedule 1-A (Form 1040) for the vehicle loan interest allocable to your personal use, then you can’t claim a deduction for that same interest on Schedule C."
 - **Touches:** `sc.line16a` (cite), `sc.line16b`, `sc.line28`, `sc.line28_pre179`, `sc.line23` (source text), `scveh.operating` (source excludes interest), `carloan.col_ii_input` (outside this group), `amb.2025.vehicle_business_pct`
 - **Worklist items:** sc.line16b
@@ -2186,7 +2186,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-03. Line 9 and line 20a vehicle text reworded ("business-use portion"); Schedule 1-A caution moved
 
 - **Kind:** wording only
-- **2026:** `i1040sc` p. 7 (draft): "Include on line 9 the business-use portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.; and Report the business-use portion of theses expenses as follows: depreciation on line 13, vehicle loan interest on line 16b, rent or lease payments on line 20a, and personal property taxes on your vehicle on line 23." and "Add to this amount your parking fees and tolls and enter the total on line 9." and "You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle."; `i1040sc` p. 9 (draft): "Line 20a. If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business-use portion of your rental cost."; `i1040sc` p. 8 (draft): "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13."
+- **2026:** `i1040sc` p. 6: "Include on line 9 the business-use portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.; and Report the business-use portion of theses expenses as follows: depreciation on line 13, vehicle loan interest on line 16b, rent or lease payments on line 20a, and personal property taxes on your vehicle on line 23." and "Add to this amount your parking fees and tolls and enter the total on line 9." and "You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle."; `i1040sc` p. 8: "Line 20a. If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business-use portion of your rental cost."; `i1040sc` p. 7: "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13."
 - **2025:** `i1040sc` p. 7: "Include on line 9 the business portion of expenses for gasoline, oil, repairs, insurance, license plates, etc.; and • Show depreciation on line 13 and rent or lease payments on line 20a."; `i1040sc` p. 6: "Add to this amount your parking fees and tolls; and • Enter the total on line 9." and "You can’t use actual expenses for a leased vehicle if you previously used the standard mileage rate for that vehicle."; `i1040sc` p. 8: "If you rented or leased vehicles, machinery, or equipment, enter on line 20a the business portion of your rental cost."; `i1040sc` p. 7: "See the Instructions for Form 4562 and Pub. 946 to figure the amount to enter on line 13."
 - **Touches:** `scveh.is_actual_owned`, `scveh.operating`, `scveh.operating_business`, `scveh.line9_standard`, `scveh.lease`, `scveh.lease_smr_before`, `scveh.lease_business` (refusal), `sc.line20a`, `sc.line13`
 - **Worklist items:** scveh.is_actual_owned, scveh.operating, scveh.operating_business, scveh.line9_standard, scveh.lease, sc.line20a, sc.line13, scveh.lease_smr_before, scveh.lease_business
@@ -2195,7 +2195,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-04. Business meals: new section 274(o) disallowance and a new list of fully deductible meals
 
 - **Kind:** rule (definition change)
-- **2026:** `i1040sc` p. 2 (draft): "However no deduction is allowed for expenses paid or incurred after 2025 by an employer, including a sole proprietor, for meals provided to employees at an employer-operated facility or meals provided for the convenience of the employer."; `i1040sc` p. 11 (draft): "You can fully deduct the following meal expenses. • Meals provided to an employee if you include the value of the meals in the employee’s wages subject to withholding. • Meals provided to a nonemployee to the extent the value is includible in the recipient’s gross income and properly reported on Form 1099-NEC. • Meals provided to crew members on certain commercial fishing vessels and at other qualifying facilities. • Meals that are part of goods or services sold in a bona fide transaction for adequate and full consideration, such as food purchased to prepare meals for restaurant or catering customers, including meals consumed by employees at the worksite. See chapter 5 of Pub. 15, for details and other exceptions and Pub. 463." and "In general, an employer, including a sole proprietor, may not deduct costs paid or incurred after 2025 for the operation of an employer-operated eating facility ... and meals provided to employees for the convenience of the employer."
+- **2026:** `i1040sc` p. 1: "However no deduction is allowed for expenses paid or incurred after 2025 by an employer, including a sole proprietor, for meals provided to employees at an employer-operated facility or meals provided for the convenience of the employer."; `i1040sc` p. 10: "You can fully deduct the following meal expenses. • Meals provided to an employee if you include the value of the meals in the employee’s wages subject to withholding. • Meals provided to a nonemployee to the extent the value is includible in the recipient’s gross income and properly reported on Form 1099-NEC. • Meals provided to crew members on certain commercial fishing vessels and at other qualifying facilities. • Meals that are part of goods or services sold in a bona fide transaction for adequate and full consideration, such as food purchased to prepare meals for restaurant or catering customers, including meals consumed by employees at the worksite. See chapter 5 of Pub. 15, for details and other exceptions and Pub. 463." and "In general, an employer, including a sole proprietor, may not deduct costs paid or incurred after 2025 for the operation of an employer-operated eating facility ... and meals provided to employees for the convenience of the employer."
 - **2025:** `i1040sc` p. 10: "However, you can fully deduct meals and incidentals furnished or reimbursed to an employee if you properly treat the expense as wages subject to withholding. You can also fully deduct meals and incidentals provided to a nonemployee to the extent the expenses are includible in the gross income of that person and reported on Form 1099-NEC. See chapter 5 of Pub. 15, Employer’s Tax Guide, for details and other exceptions. See also chapter 8 of Pub. 334."
 - **Touches:** `sc.meals_100`, `sc.meals_50`, `sc.line24b`, `sc.meals_rate`, `sc.meals_rate_dot`, `amb.2025.meals_full_exceptions`
 - **Worklist items:** sc.meals_100
@@ -2204,7 +2204,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-05. Line 24a incidental expenses: "telegrams" dropped
 
 - **Kind:** wording only
-- **2026:** `i1040sc` p. 10 (draft): "They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs of telephone calls."
+- **2026:** `i1040sc` p. 9: "They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs of telephone calls."
 - **2025:** `i1040sc` p. 9: "They do not include expenses for laundry, cleaning and pressing of clothing, lodging taxes, or the costs of telegrams or telephone calls."
 - **Touches:** `sc.line24a`
 - **Worklist items:** sc.line24a
@@ -2213,7 +2213,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-06. Simplified method: storage space allowed only if the home is the sole fixed location
 
 - **Kind:** rule (definition change)
-- **2026:** `i1040sc` p. 11 (draft): "Space used for storage is allowed only if the residence is the sole fixed location of your business."
+- **2026:** `i1040sc` p. 10: "Space used for storage is allowed only if the residence is the sole fixed location of your business."
 - **2025:** no counterpart (`i1040sc` p. 10, Simplified method, has no such sentence: "In most cases, you’ll figure your deduction by multiplying the area (measured in square feet) used regularly and exclusively for business, regularly for daycare, or regularly for storage of inventory or product samples, by $5. The area you use to figure your deduction cannot exceed 300 square feet.")
 - **Touches:** `sc.ho_uses`, `sc.ho_sqft`
 - **Worklist items:** none (found in the 2026 text; not a worklist item)
@@ -2222,7 +2222,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-07. Simplified Method Worksheet line 5: unchanged
 
 - **Kind:** wording only
-- **2026:** `i1040sc` p. 14 (draft): "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
+- **2026:** `i1040sc` p. 13: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
 - **2025:** `i1040sc` p. 12: "Allowable expenses using the simplified method. Enter the smaller of line 1 or line 4 here and include that amount on Schedule C, line 30. If zero or less, enter -0-"
 - **Touches:** `sc.ho_line5_lim`, `sc.ho_line5`, `sc.ho_rate`
 - **Worklist items:** sc.ho_line5_lim
@@ -2231,16 +2231,16 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-08. The `sc.special` screen: items reworded, dropped or dated in 2026
 
 - **Kind:** wording only
-- **2026:** `i1040sc` p. 11 (draft): "Enter the total salaries and wages for the tax year reduced by the amount of the following credit(s), if applicable. • Work Opportunity Credit (Form 5884). • Credit for Employer Differential Wage Payments (Form 8932). • Employer Credit for Paid Family and Medical Leave (Form 8994)."; p. 7: "If you make this election, enter the amount of interest on Schedule 2 (Form 1040), line 7."; p. 3: "• Form 4562-B to claim amortization that began in 2026."; p. 2: "The energy efficient commercial buildings deduction is available only for property for which construction began before July 1, 2026." and "Qualified sound recording productions that are produced and recorded in the United States have been added to the types of property for which certain production costs may be deductible provided the production commences before January 1, 2026, in tax years ending after July 4, 2025."; p. 10: "See the Instructions for Form 4562-B for more information on amortization."
+- **2026:** `i1040sc` p. 10: "Enter the total salaries and wages for the tax year reduced by the amount of the following credit(s), if applicable. • Work Opportunity Credit (Form 5884). • Empowerment Zone Employment Credit (Form 8844). • Credit for Employer Differential Wage Payments (Form 8932). • Employer Credit for Paid Family and Medical Leave (Form 8994)."; p. 6: "If you make this election, enter the amount of interest on Schedule 2 (Form 1040), line 7."; p. 2: "• Form 4562-B to claim amortization that began in 2026."; p. 1: "The energy efficient commercial buildings deduction is available only for property for which construction began before July 1, 2026." and "Qualified sound recording productions that are produced and recorded in the United States have been added to the types of property for which certain production costs may be deductible provided the production commences before January 1, 2026, and in a tax year ending after July 4, 2025."; p. 9: "See the Instructions for Form 4562-B for more information on amortization."
 - **2025:** `i1040sc` p. 10: "• Work Opportunity Credit (Form 5884). • Empowerment Zone Employment Credit (Form 8844). • Credit for Employer Differential Wage Payments (Form 8932). • Employer Credit for Paid Family and Medical Leave (Form 8994)."; p. 6: "If you make this election, include the interest in the total on Schedule 2 (Form 1040), line 14, and enter the amount of interest and “453(l)(3)” on the line next to the entry space."; p. 1: "Domestic research and experimental expenditures. Beginning in 2025, you can deduct your domestic research and experimental expenditures as current business expenses or you can elect to capitalize and amortize the expenditures ratable over a period of 60 months or more." and "You may be eligible to deduct up to $150,000 of qualified sound recording production costs. This applies to costs starting after July 4, 2025, but before January 1, 2026."
 - **Touches:** `sc.special`, `sc.screened`, `sc.line27a`
 - **Worklist items:** sc.special
-- **Notes:** Nothing computed changes: every item the screen names still leads to refusal. Update the question (Form 8844 is no longer named for line 26; 2026 p. 17 still says research and experimentation costs may be amortized, "see sections 174 and 174A") and refresh the cite's page numbers (2025 p. N is generally 2026 p. N+1) and its p. 1 What's New pointers, which are not printed in 2026. The `i8995` part of the cite still holds (`i8995` p. 3 (draft): "there is a presumption that you’re providing services as an employee for purposes of section 199A for the 3-year period after ceasing to be an employee"); the `p463` p. 12 and `i4562` p. 4 parts have no 2026 edition archived. The installment-interest location (Schedule 2 line 7) matters only to the Schedule 2 group.
+- **Notes:** Nothing computed changes: every item the screen names still leads to refusal. Update the question (the 2026 draft of 2026-10-08 no longer named Form 8844 for line 26; the final, p. 10, names it again, so the question keeps it; 2026 p. 16 still says research and experimentation costs may be amortized, "see sections 174 and 174A") and refresh the cite's page numbers (2025 p. N is generally 2026 p. N in the final, p. N+1 in the draft) and its p. 1 What's New pointers, which are not printed in 2026. The `i8995` part of the cite still holds (`i8995` p. 3 (draft): "there is a presumption that you’re providing services as an employee for purposes of section 199A for the 3-year period after ceasing to be an employee"); the `p463` p. 12 and `i4562` p. 4 parts have no 2026 edition archived. The installment-interest location (Schedule 2 line 7) matters only to the Schedule 2 group.
 
 ### C-BUS-09. Section 179 limits: $2,560,000, $4,090,000, SUV $32,000
 
 - **Kind:** amount (parameter)
-- **2026:** `rp-25-32` p. 21: "the aggregate cost of any § 179 property that a taxpayer elects to treat as an expense cannot exceed $2,560,000 and, under § 179(b)(5)(A), the cost of any sport utility vehicle that may be taken into account under § 179 cannot exceed $32,000. Under § 179(b)(2), the $2,560,000 limitation under § 179(b)(1) is reduced (but not below zero) by the amount by which the cost of § 179 property placed in service during the 2026 taxable year exceeds $4,090,000."; `i1040sc` p. 2 (draft): "For 2026, the maximum section 179 expense deduction is $2,560,000. This limit is reduced by the amount by which the cost of section 179 property placed in service during the tax year exceeds $4,090,000."
+- **2026:** `rp-25-32` p. 21: "the aggregate cost of any § 179 property that a taxpayer elects to treat as an expense cannot exceed $2,560,000 and, under § 179(b)(5)(A), the cost of any sport utility vehicle that may be taken into account under § 179 cannot exceed $32,000. Under § 179(b)(2), the $2,560,000 limitation under § 179(b)(1) is reduced (but not below zero) by the amount by which the cost of § 179 property placed in service during the 2026 taxable year exceeds $4,090,000."; `i1040sc` p. 1: "For 2026, the maximum section 179 expense deduction is $2,560,000. This limit is reduced by the amount by which the cost of section 179 property placed in service during the tax year exceeds $4,090,000."
 - **2025:** `i4562` p. 1: "by the amount by which the cost of section 179 property placed in service during the tax year exceeds $4,000,000. Also, the maximum section 179 expense deduction for sport utility vehicles (SUVs) placed in service in tax years beginning in 2025 is $31,300."; `i1040sc` p. 1: "Beginning in 2025, the maximum section 179 expense deduction is $2.5 million."
 - **Touches:** `s179.max`, `s179.threshold`, `s179.suv_limit` (params); `s179.line1`, `s179.line3`, `scveh.suv_cap`
 - **Worklist items:** none (What's New item)
@@ -2258,7 +2258,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-11. Form 4562 Part II line 14 becomes 14a–14d; line 22 sum; Part VI moves to Form 4562-B
 
 - **Kind:** new line or form
-- **2026:** `f4562` p. 2 (draft): "14a Special depreciation allowance for certain qualified property (other than listed property) under section 168(k) 14a 14b Special depreciation allowance for certain specified plants bearing fruits and nuts under section 168(k)(5) 14b 14c Special depreciation allowance for qualified reuse and recycle property under section 168(m) . . . 14c 14d Special depreciation allowance for certain qualified production property under section 168(n) (attach statement) 14d" and "19k Qualified production property 39 yrs. MM S/L"; `f4562` p. 3 (draft): "22 Total. Add amounts from line 12, lines 14a through 14d, lines 15 through 17, lines 19 and 20 in column (g), and line 21."; `i1040sc` p. 3 (draft): "• Form 4562-B to claim amortization that began in 2026."
+- **2026:** `f4562` p. 2 (draft): "14a Special depreciation allowance for certain qualified property (other than listed property) under section 168(k) 14a 14b Special depreciation allowance for certain specified plants bearing fruits and nuts under section 168(k)(5) 14b 14c Special depreciation allowance for qualified reuse and recycle property under section 168(m) . . . 14c 14d Special depreciation allowance for certain qualified production property under section 168(n) (attach statement) 14d" and "19k Qualified production property 39 yrs. MM S/L"; `f4562` p. 3 (draft): "22 Total. Add amounts from line 12, lines 14a through 14d, lines 15 through 17, lines 19 and 20 in column (g), and line 21."; `i1040sc` p. 2: "• Form 4562-B to claim amortization that began in 2026."
 - **2025:** `f4562` p. 1: "14 Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year. See instructions"; `f4562` p. 2: "22 Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21."; `f4562` p. 3: "Part VI Amortization"
 - **Touches:** `f4562.line14`, `f4562.line22`, `sc.dep_other`, `sc.f14`, `asset.bonus`, `asset.screen`
 - **Worklist items:** sc.dep_other
@@ -2267,7 +2267,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-12. Special depreciation allowance: 20% (not 40%) for property acquired before January 20, 2025
 
 - **Kind:** amount (parameter)
-- **2026:** `rp-26-15` p. 2: "Accordingly, the applicable percentage for qualified property acquired after September 27, 2017, and before January 20, 2025, and placed in service during calendar year 2026 is 20 percent."; `i1040sc` p. 2 (draft): "Certain qualified property acquired and placed in service after January 19, 2025, may be eligible for 100% bonus depreciation."
+- **2026:** `rp-26-15` p. 2: "Accordingly, the applicable percentage for qualified property acquired after September 27, 2017, and before January 20, 2025, and placed in service during calendar year 2026 is 20 percent."; `i1040sc` p. 1: "Certain qualified property acquired and placed in service after January 19, 2025, may be eligible for 100% bonus depreciation."
 - **2025:** `i4562` p. 6: "Certain qualified property (defined below) acquired after September 27, 2017, and before January 20, 2025 (other than property with a long production period and certain aircraft), is limited to a special depreciation allowance of 40% of the depreciable basis of the property." and "However, you can elect to take a 40% special depreciation allowance for certain qualified property (60% for property with a long production period and certain aircraft), instead of the 100% special depreciation allowance in the first tax year ending after January 19, 2025."
 - **Touches:** `sc.bonus_rate_40` (param), `asset.rate40`, `asset.bonus_forty`, `asset.bonus_fullcase`, `asset.bonus_choice`, `asset.after_jan19`, `scveh.rate40`, `scveh.bonus_forty`, `scveh.bonus_choice`, `scveh.after_jan19`
 - **Worklist items:** none (Reminder and rp-26-15 item)
@@ -2303,7 +2303,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-16. Form 7206 line 2 long-term care premium limits
 
 - **Kind:** amount (parameter)
-- **2026:** `f7206` p. 1 (draft): "$500— if that person is age 40 or younger $930— if age 41 to 50 $1,860— if age 51 to 60 $4,960— if age 61 to 70 $6,200— if age 71 or older"; `i7206` p. 3 (draft): "a. Age 40 or younger — $500. b. Age 41 to 50 — $930. c. Age 51 to 60 — $1,860. d. Age 61 to 70 — $4,960. e. Age 71 or older — $6,200."
+- **2026:** `f7206` p. 1 (draft): "$500— if that person is age 40 or younger $930— if age 41 to 50 $1,860— if age 51 to 60 $4,960— if age 61 to 70 $6,200— if age 71 or older"; `i7206` p. 2: "a. Age 40 or younger — $500. b. Age 41 to 50 — $930. c. Age 51 to 60 — $1,860. d. Age 61 to 70 — $4,960. e. Age 71 or older — $6,200."
 - **2025:** `f7206` p. 1: "$480— if that person is age 40 or younger $900— if age 41 to 50 $1,800— if age 51 to 60 $4,810— if age 61 to 70 $6,020— if age 71 or older"
 - **Touches:** table `ltc_limit`, `ltc.limit`, `ltc.amount`
 - **Worklist items:** none
@@ -2313,7 +2313,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-17. Form 7206 and its instructions: years only; i1040gi cites unverifiable
 
 - **Kind:** wording only
-- **2026:** `f7206` p. 1 (draft): "Amounts for any month you were eligible to participate in a health plan subsidized by your employer or your spouse’s employer or the employer of either your dependent or your child who was under the age of 27 at the end of 2026."; `i7206` p. 3 (draft): "See Pub. 974 if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit."
+- **2026:** `f7206` p. 1 (draft): "Amounts for any month you were eligible to participate in a health plan subsidized by your employer or your spouse’s employer or the employer of either your dependent or your child who was under the age of 27 at the end of 2026."; `i7206` p. 2: "See Pub. 974 if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit."
 - **2025:** `f7206` p. 1: "Amounts for any month you were eligible to participate in a health plan subsidized by your employer or your spouse’s employer or the employer of either your dependent or your child who was under the age of 27 at the end of 2025."; `i7206` p. 2: "See Pub. 974 if the insurance plan was considered to be established under your business and was obtained through the Marketplace, and advance payments of the premium tax credit were made or you are claiming the premium tax credit."
 - **Touches:** `sc.f7206_line1` (line and refusal), `sc.hi_screen`, `sc.hi_uses`, `sc.hi_screened`
 - **Worklist items:** sc.f7206_line1 (line), sc.f7206_line1 (refusal), sc.hi_screen
@@ -2322,7 +2322,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-BUS-18. Schedule E, Form 8582, the K-1s and Form 6198: archived, not encoded
 
 - **Kind:** not encoded
-- **2026:** `i1040se` p. 2 (draft): "New line 13a—Vehicle loan. Use line 13a to report the business-use portion of your vehicle loan interest."; `f1040se` p. 2 (draft): "13a Vehicle loan ... 13a 13b Other ... 13b"; `i1120ssk` p. 2 (draft): "Code BA is added to report domestic research and experimental expenditures needed when making a section 59(e) election."
+- **2026:** `i1040se` p. 1: "New line 13a—Vehicle loan. Use line 13a to report the business-use portion of your vehicle loan interest."; `f1040se` p. 1: "13a Vehicle loan ... 13a 13b Other ... 13b"; `i1120ssk` p. 2 (draft): "Code BA is added to report domestic research and experimental expenditures needed when making a section 59(e) election."
 - **2025:** `f1040se` p. 1: "13 Other interest ... 13" (no vehicle-loan line)
 - **Touches:** `scope.schedule1` (refusal), `sc.passive` (line G), `sc.loss_allowed` (Form 6198 refusal)
 - **Worklist items:** none
@@ -2332,7 +2332,7 @@ cannot be re-verified for 2026 and are flagged in the entries.
 ### C-X1SCHE-RENTAL-01. Schedule E line 13 split into 13a (vehicle loan) and 13b (other)
 
 - **Kind:** relabel
-- **2026:** `f1040se` p. 2 (draft): "13a Vehicle loan", "13b Other"; `i1040se` p. 2 (draft): "New line 13a—Vehicle loan."
+- **2026:** `f1040se` p. 1: "13a Vehicle loan", "13b Other"; `i1040se` p. 1: "New line 13a—Vehicle loan."
 - **2025:** `f1040se` p. 1: "13 Other interest"
 - **Touches:** `rental.line13` (printed 13b, label "Other"); line 13a not encoded (`rental.vehicle` refuses car and truck costs)
 - **Notes:** lane x1-sche (coverage wave X1); supersedes the Schedule E part of C-BUS-18 for Part I rentals.
@@ -2404,7 +2404,7 @@ in section 71304).
 ### C-X2-S2-01. Schedule 2 lines 5, 6 and 7 (Forms 4137 and 8919) renumbered 16a, 16b and 16c; line 16c added on line 20
 
 - **Kind:** renumbered lines
-- **2026:** `f1040s2` p. 3 (draft): "16a Social security and Medicare tax on unreported tip income. Attach Form 4137" "16b Uncollected social security and Medicare tax on wages. Attach Form 8919" "16c Total additional social security and Medicare tax. Add lines 16a and 16b" "20 Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c"
+- **2026:** `f1040s2` p. 2: "16a Social security and Medicare tax on unreported tip income. Attach Form 4137" "16b Uncollected social security and Medicare tax on wages. Attach Form 8919" "16c Total additional social security and Medicare tax. Add lines 16a and 16b" "20 Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c"
 - **2025:** `f1040s2` p. 1: "5 Social security and Medicare tax on unreported tip income. Attach Form 4137" "6 Uncollected social security and Medicare tax on wages. Attach Form 8919" "7 Total additional social security and Medicare tax. Add lines 5 and 6"
 - **Touches:** s2.line5, s2.line6, s2.line7, s2.line20 (added by C-SCHED-10)
 - **Worklist items:** none (coverage expansion, lane x2-paynow2)

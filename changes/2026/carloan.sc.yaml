@@ -5,9 +5,9 @@ changes:
   - change: C-BUS-02
     evidence:
     - doc: i1040sc
-      page: 2
+      page: 1
       quote: New Line 16b, Vehicle loan interest. Use line 16b to report the business-use portion of your vehicle loan interest.
-    verified: draft
+    verified: final
     note: 'Column (ii) stays an input per loan: a loan entry (carloan) and a business''s vehicle (scveh) are separate collections
       that no line may join (spec 4.4), so it is not read from Schedule C line 16b. The citation of carloan.col_ii_input (the
       caution moved to i1040sc p. 9, Line 16b) is left to C-SCHED-07 (wording lane), so the two files do not set the same

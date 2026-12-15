@@ -5,18 +5,18 @@ changes:
   - change: C-SCHED-12
     evidence:
     - doc: f1040s3
-      page: 2
+      page: 1
       quote: 5a Residential clean energy credit from Form 5695, line 3
     - doc: f1040s3
-      page: 2
+      page: 1
       quote: 5b Reserved for future use
     - doc: f1040s3
-      page: 2
+      page: 1
       quote: Add lines 1 through 4, 5a, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20
     - doc: f5695
-      page: 2
+      page: 1
       quote: Residential clean energy credit. Enter the smaller of line 1 or line 2. Also include this amount on
-    verified: draft
+    verified: final
     note: 'Line 5a keeps reading f5695.rce_credit, the credit line that Form 5695''s renumbering (C-CRED-03) prints as line 3.
       Line 5b stays as a zero line printed "Reserved for future use" rather than being removed: f5695.rce_ws2 still reads
       it until the Form 5695 operations (C-CRED-04) rewrite that worksheet, and f5695.part2_any and f5695.line32, which it
@@ -31,7 +31,7 @@ changes:
         line: s3.line5a
         field: cite.locator
         from: Schedule 3 (2025), line 5a (zero when Form 5695 Part I is not completed)
-        to: Schedule 3 (2026), line 5a (draft), "Residential clean energy credit from Form 5695, line 3" (zero when Form 5695
+        to: Schedule 3 (2026), line 5a, "Residential clean energy credit from Form 5695, line 3" (zero when Form 5695
           is not completed)
     - set:
         line: s3.line5b
@@ -63,7 +63,7 @@ changes:
         line: s3.line5b
         field: cite.locator
         from: Schedule 3 (2025), line 5b (zero when Form 5695 Part II is not completed)
-        to: Schedule 3 (2026), line 5b (draft), "Reserved for future use"
+        to: Schedule 3 (2026), line 5b, "Reserved for future use"
     - set:
         line: s3.line8
         field: label
@@ -90,10 +90,10 @@ changes:
   - change: C-SCHED-39
     evidence:
     - doc: f1040s3
-      page: 2
+      page: 1
       quote: 13e Total section 1062 applicable net tax liability. Enter amount from Form 1062,
     - doc: f1040s3
-      page: 2
+      page: 1
       quote: Total other payments or refundable credits. Add lines 13a through 13z
     - doc: f1062
       page: 2
@@ -209,7 +209,7 @@ changes:
             on Schedule 3 line 13e, which this tool does not prepare.
           cite:
             doc: f1040s3
-            locator: Schedule 3 (2026), line 13e (draft), "Total section 1062 applicable net tax liability. Enter amount from
+            locator: Schedule 3 (2026), line 13e, "Total section 1062 applicable net tax liability. Enter amount from
               Form 1062, line 14"
         - when: s3.repaid_income
           form: Repayment of income of an earlier year (Schedule 3 line 13b or Schedule A line 16)

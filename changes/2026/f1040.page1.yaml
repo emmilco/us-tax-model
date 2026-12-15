@@ -5,10 +5,10 @@ changes:
   - change: C-PRI-06
     evidence:
     - doc: f1040
-      page: 2
+      page: 1
       quote: At the time you file your return, are you, and your spouse if filing jointly, a U.S. citizen, U.S. national,
         or an alien lawfully authorized to work in the U.S.?
-    verified: draft
+    verified: final
     note: The draft prints the question and a Yes or No for you and for your spouse; it does not say what the answer feeds,
       and the 2026 instructions it points to are not posted. The answer is asked once per person and printed; no line computes
       from it until the instructions say what it changes. It is not Schedule 3-A line 8's qualified-alien question and is
@@ -38,7 +38,7 @@ changes:
                 - const: true
           cite: &id001
             doc: f1040
-            locator: 'Form 1040 (2026), page 1, Other Information (draft), "At the time you file your return, are you, and
+            locator: 'Form 1040 (2026), page 1, Other Information, "At the time you file your return, are you, and
               your spouse if filing jointly, a U.S. citizen, U.S. national, or an alien lawfully authorized to work in the
               U.S.? (see instructions) You: Yes No Spouse: Yes No"'
     - add_line:

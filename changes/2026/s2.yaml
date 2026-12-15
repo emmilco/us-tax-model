@@ -5,37 +5,37 @@ changes:
   - change: C-SCHED-10
     evidence:
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: Net investment income tax. Attach Form 8960
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: 13c Additional tax on HSA distributions. Attach Form 8889
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 14 Total additional income taxes. Add lines 13a through 13z
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 15 Add lines 4 through 11 and line 14
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 17d Total other employment taxes. Add lines 17a through 17c
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 20 Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: Add lines 15 and 20. These are your total additional taxes. Enter here and on Form 1040 or 1040-SR, line 23
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 17a Household employment taxes. Attach Schedule H
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: 13b Recapture of federal mortgage subsidy
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 13n Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866
     - doc: i8960
-      page: 23
+      page: 24
       quote: include this amount on Schedule 2 (Form 1040), line 6
     verified: draft
     note: 'Part II is laid out again in Sections A to C. Ids are kept, so a line that moves is a set of printed: s2.tax_favored_accounts
@@ -49,54 +49,54 @@ changes:
         line: s2.w2_marks
         field: cite.locator
         from: Schedule 2 (2025), lines 5, 13, 17h and 17k
-        to: Schedule 2 (2026), lines 16a, 17c, 13h and 13k (draft)
+        to: Schedule 2 (2026), lines 16a, 17c, 13h and 13k
     - set:
         line: s2.household_help
         field: cite.locator
         from: Schedule 2 (2025), line 9, "Household employment taxes. Attach Schedule H"
-        to: Schedule 2 (2026), line 17a (draft), "Household employment taxes. Attach Schedule H"
+        to: Schedule 2 (2026), line 17a, "Household employment taxes. Attach Schedule H"
     - set:
         line: s2.household_employee
         field: cite.locator
         from: Schedule 2 (2025), line 9, "Household employment taxes. Attach Schedule H"
-        to: Schedule 2 (2026), line 17a (draft), "Household employment taxes. Attach Schedule H"
+        to: Schedule 2 (2026), line 17a, "Household employment taxes. Attach Schedule H"
     - set:
         line: s2.household_employee_if_help
         field: cite.locator
         from: Schedule 2 (2025), line 9, "Household employment taxes. Attach Schedule H"
-        to: Schedule 2 (2026), line 17a (draft), "Household employment taxes. Attach Schedule H"
+        to: Schedule 2 (2026), line 17a, "Household employment taxes. Attach Schedule H"
     - set:
         line: s2.mortgage_subsidy
         field: cite.locator
         from: Schedule 2 (2025), line 17b
-        to: Schedule 2 (2026), line 13b (draft)
+        to: Schedule 2 (2026), line 13b
     - set:
         line: s2.hsa_testing
         field: cite.locator
         from: Schedule 2 (2025), line 17d
-        to: Schedule 2 (2026), line 13d (draft)
+        to: Schedule 2 (2026), line 13d
     - set:
         line: s2.credit_recapture
         field: cite.locator
         from: Schedule 2 (2025), lines 1d, 1e, 1f, 1y, 16, 17a, 17z and 19
-        to: Schedule 2 (2026), lines 1d, 1e, 1f, 1y, 9, 10, 13a and 13z (draft)
+        to: Schedule 2 (2026), lines 1d, 1e, 1f, 1y, 9, 10, 13a and 13z
     - set:
         line: s2.lookback
         field: cite.locator
         from: Schedule 2 (2025), line 17n
-        to: Schedule 2 (2026), line 13n (draft)
+        to: Schedule 2 (2026), line 13n
     - set:
         line: s2.lookback_if_business
         field: cite.locator
         from: Schedule 2 (2025), line 17n
-        to: Schedule 2 (2026), line 13n (draft)
+        to: Schedule 2 (2026), line 13n
     - set:
         line: s2.other_tax
         field: cite.locator
         from: 'Schedule 2 (2025), lines 1y, 17h to 17m and 17z; p590b p. 26, Recapture tax for changes in distribution method
           under equal payment exception, "Report the recapture tax (including the interest on the deferral periods) on line
           4 of Form 5329"'
-        to: 'Schedule 2 (2026), lines 1y, 13h to 13m and 13z (draft); p590b p. 27 (draft), Recapture tax for changes in distribution
+        to: 'Schedule 2 (2026), lines 1y, 13h to 13m and 13z; p590b p. 27 (draft), Recapture tax for changes in distribution
           method under equal payment exception, "Report the recapture tax (including the interest on the deferral periods)
           on line 4 of Form 5329"'
     - set:
@@ -108,7 +108,7 @@ changes:
         line: s2.niit
         field: cite.locator
         from: Schedule 2 (2025), lines 2, 3, 11, 12 and 21
-        to: Schedule 2 (2026), line 6 (draft), "Net investment income tax. Attach Form 8960"; i8960 p. 23 (draft), Line 17,
+        to: Schedule 2 (2026), line 6, "Net investment income tax. Attach Form 8960"; i8960 p. 24 (draft), Line 17,
           "include this amount on Schedule 2 (Form 1040), line 6"
     - set:
         line: s2.hsa_distribution_tax
@@ -129,7 +129,7 @@ changes:
         line: s2.other_additional_total
         field: cite.locator
         from: Schedule 2 (2025), line 18 (the other line 17 items are refused by s2.other)
-        to: Schedule 2 (2026), line 14 (draft), "Total additional income taxes. Add lines 13a through 13z" (the other line
+        to: Schedule 2 (2026), line 14, "Total additional income taxes. Add lines 13a through 13z" (the other line
           13 items are refused by s2.other)
     - add_line:
         after: s2.other_additional_total
@@ -148,7 +148,7 @@ changes:
             - s2.other_additional_total
           cite:
             doc: f1040s2
-            locator: Schedule 2 (2026), line 15 (draft), "Add lines 4 through 11 and line 14"
+            locator: Schedule 2 (2026), line 15, "Add lines 4 through 11 and line 14"
     - add_line:
         after: s2.line15
         line:
@@ -161,7 +161,7 @@ changes:
             from: s2.line17b
           cite:
             doc: f1040s2
-            locator: Schedule 2 (2026), line 17d (draft), "Total other employment taxes. Add lines 17a through 17c"
+            locator: Schedule 2 (2026), line 17d, "Total other employment taxes. Add lines 17a through 17c"
     - add_line:
         after: s2.line17d
         line:
@@ -177,7 +177,7 @@ changes:
             - s2.excess_contrib
           cite:
             doc: f1040s2
-            locator: Schedule 2 (2026), line 20 (draft), "Total additional employment and other taxes. Add lines 16c, 17d,
+            locator: Schedule 2 (2026), line 20, "Total additional employment and other taxes. Add lines 16c, 17d,
               18, and 19c"
     - set:
         line: s2.line21
@@ -201,17 +201,17 @@ changes:
         line: s2.line21
         field: cite.locator
         from: Schedule 2 (2025), line 21, "Add lines 4, 7 through 16, 18, and 19. These are your total other taxes"
-        to: Schedule 2 (2026), line 21 (draft), "Add lines 15 and 20. These are your total additional taxes"
+        to: Schedule 2 (2026), line 21, "Add lines 15 and 20. These are your total additional taxes"
   - change:
     - C-SCHED-11
     - C-PEOP-03
     evidence:
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: 5 Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check
         here
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 18 Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form
         5329
     - doc: f5329
@@ -221,9 +221,9 @@ changes:
       page: 2
       quote: Include this amount on Schedule 2 (Form 1040), line 18
     - doc: i5329
-      page: 2
+      page: 1
       quote: if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R
-    verified: draft
+    verified: final
     note: 'The Form 5329 taxes split: line 5 (was 8) takes the early-distribution tax (Form 5329 line 4, and Part II line
       8, refused), with its "if not required" box; the new line 18 (id s2.excess_contrib, as s2.other_additional_total is the kept id of line
       14) takes the excess-contribution taxes (line 49 in the slice). Each reads a per-person total the Form 5329 side of
@@ -235,14 +235,14 @@ changes:
         field: cite.locator
         from: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7 of all your Forms 1099-R and
           you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
-        to: p. 2 (draft), Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R
+        to: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R
           and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
     - set:
         line: s2.tax_favored_accounts_file
         field: cite.locator
         from: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7 of all your Forms 1099-R and
           you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
-        to: p. 2 (draft), Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R
+        to: p. 1, Who Must File, "However, if distribution code 1 is correctly shown in box 7a of all your Forms 1099-R
           and you owe the additional tax on the full amount shown on each Form 1099-R, you don’t have to file Form 5329."
     - set:
         line: s2.tax_favored_accounts
@@ -259,7 +259,7 @@ changes:
         field: cite.locator
         from: p. 1, Part II, line 8, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
           If not required, check here"
-        to: p. 2 (draft), Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
+        to: p. 1, Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
           If not required, check here"; f5329 p. 1, line 4, "Include this amount on Schedule 2 (Form 1040), line 5"
     - set:
         line: s2.tax_favored_accounts_box
@@ -277,8 +277,8 @@ changes:
         from: p. 1, Part II, line 8, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
           If not required, check here"; i1040gi p. 112, Line 8, "Also check the box on line 8 to indicate that you don’t have
           to file Form 5329."
-        to: p. 2 (draft), Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
-          If not required, check here"; i5329 p. 2 (draft), Who Must File, "you don’t have to file Form 5329. Instead, see
+        to: p. 1, Part II, line 5, "Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.
+          If not required, check here"; i5329 p. 1, Who Must File, "you don’t have to file Form 5329. Instead, see
           the instructions for Schedule 2 (Form 1040), line 5"
     - add_line:
         after: s2.line17d
@@ -294,25 +294,25 @@ changes:
             field: person.x_tax_excess
           cite:
             doc: f1040s2
-            locator: Schedule 2 (2026), line 18 (draft), "Additional tax on excess contributions or accumulations in IRAs
+            locator: Schedule 2 (2026), line 18, "Additional tax on excess contributions or accumulations in IRAs
               or other tax-favored accounts. Attach Form 5329"; f5329 p. 2, "Include this amount on Schedule 2 (Form
               1040), line 18"
   - change: C-SCHED-13
     evidence:
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: 11 Additional Medicare Tax on self-employment income. Attach Form 8959
     - doc: f1040s2
-      page: 3
+      page: 2
       quote: 17b Additional Medicare tax on Medicare wages and RRTA compensation
     - doc: f8959
-      page: 2
+      page: 1
       quote: Add lines 7 and 11. Also enter this amount on Schedule 2 (Form 1040), line 17b
     - doc: f8959
-      page: 2
+      page: 1
       quote: Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009). Enter here and on Schedule
         2 (Form 1040), line 11
-    verified: draft
+    verified: final
     note: 'Form 8959 keeps its ids through the renumbering (changes/2026/f8959.yaml): line 18 (self-employment) is f8959.se_tax
       and line 12 (wages and RRTA) is f8959.total_tax. Line 11 reads the first; the new line 17b the second.'
     operations:
@@ -330,8 +330,8 @@ changes:
         line: s2.line11
         field: cite.locator
         from: Schedule 2 (2025), lines 2, 3, 11, 12 and 21
-        to: Schedule 2 (2026), line 11 (draft), "Additional Medicare Tax on self-employment income. Attach Form 8959"; f8959
-          p. 2 (draft), line 18, "Enter here and on Schedule 2 (Form 1040), line 11"
+        to: Schedule 2 (2026), line 11, "Additional Medicare Tax on self-employment income. Attach Form 8959"; f8959
+          p. 1, line 18, "Enter here and on Schedule 2 (Form 1040), line 11"
     - add_line:
         after: s2.line15
         line:
@@ -344,8 +344,8 @@ changes:
             from: f8959.total_tax
           cite:
             doc: f1040s2
-            locator: Schedule 2 (2026), line 17b (draft), "Additional Medicare tax on Medicare wages and RRTA compensation.
-              Attach Form 8959"; f8959 p. 2 (draft), line 12, "Also enter this amount on Schedule 2 (Form 1040), line 17b"
+            locator: Schedule 2 (2026), line 17b, "Additional Medicare tax on Medicare wages and RRTA compensation.
+              Attach Form 8959"; f8959 p. 1, line 12, "Also enter this amount on Schedule 2 (Form 1040), line 17b"
   - change: C-PEOP-12
     evidence:
     - doc: f8962
@@ -353,7 +353,7 @@ changes:
       quote: Excess advance payment of PTC. If line 25 is greater than line 24, subtract line 24 from line 25. Enter the difference
         here and on Schedule 2 (Form 1040), line 1a
     - doc: f1040s2
-      page: 2
+      page: 1
       quote: 1a Excess advance premium tax credit repayment. Attach Form 8962
     verified: draft
     note: 'The repayment limitation is repealed: line 1a reads Form 8962 line 27, which the Form 8962 side of C-PEOP-12 keeps
@@ -394,7 +394,7 @@ changes:
         from: p. 1, Part I, line 1a, "Excess advance premium tax credit repayment. Attach Form 8962"; i1040gi p. 111, "If
           the advance credit payments were more than the premium tax credit you can claim, the amount you must repay will
           be shown on Form 8962, line 29."
-        to: p. 2 (draft), Part I, line 1a, "Excess advance premium tax credit repayment. Attach Form 8962"; f8962 p. 2 (draft),
+        to: p. 1, Part I, line 1a, "Excess advance premium tax credit repayment. Attach Form 8962"; f8962 p. 2 (draft),
           line 27, "Excess advance payment of PTC. If line 25 is greater than line 24, subtract line 24 from line 25. Enter
           the difference here and on Schedule 2 (Form 1040), line 1a"
   - change:
@@ -600,7 +600,7 @@ changes:
       quote: you may elect to include in AMTI the excess of the stock’s FMV (determined without regard to any lapse restriction)
         over the exercise price upon the transfer to you
     - doc: i1099int
-      page: 3
+      page: 2
       quote: For a specified private activity bond with OID, report the tax-exempt OID in box 11 on Form 1099-OID and the
         tax-exempt stated interest in boxes 8 and 9 on Form 1099-INT
     verified: draft
@@ -629,6 +629,6 @@ changes:
           OID, report the tax-exempt OID in box 11 on Form 1099-OID, and the tax-exempt stated interest in boxes 8 and 9 on
           Form 1099-INT"'
         to: 'p. 4 (draft), Line 2g—Interest From Private Activity Bonds, "Each payer of this type of interest should send you
-          a Form 1099-INT showing the amount of this interest in box 9"; i1099int p. 3 (draft), "For a specified private activity
+          a Form 1099-INT showing the amount of this interest in box 9"; i1099int p. 2, "For a specified private activity
           bond with OID, report the tax-exempt OID in box 11 on Form 1099-OID and the tax-exempt stated interest in boxes 8
           and 9 on Form 1099-INT"'

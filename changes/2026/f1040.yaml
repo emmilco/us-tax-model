@@ -5,12 +5,12 @@ changes:
   - change: C-PRI-01
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 12f Charitable contribution deduction for non-itemizers (see instructions)
     - doc: f1040
-      page: 3
+      page: 2
       quote: 14 Add lines 12e, 12f, 13a, and 13b
-    verified: draft
+    verified: final
     note: 'Mended from the proposal: the gate reads sa.line11_if_gifts, since main gates sa.line11 (formal gates rule: only
       its gate line reads a gated input).'
     operations:
@@ -34,7 +34,7 @@ changes:
               - const: 0
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 12f (draft), "Charitable contribution deduction for non-itemizers (see instructions)"
+            locator: Form 1040 (2026), line 12f, "Charitable contribution deduction for non-itemizers (see instructions)"
     - add_line:
         after: f1040.gate.nonitemizer_gifts
         line:
@@ -47,7 +47,7 @@ changes:
             from: sa.zero
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 12f (draft), "Charitable contribution deduction for non-itemizers (see instructions)"
+            locator: Form 1040 (2026), line 12f, "Charitable contribution deduction for non-itemizers (see instructions)"
           refuses:
           - when: f1040.gate.nonitemizer_gifts
             form: The charitable contribution deduction for non-itemizers (Form 1040, line 12f)
@@ -78,12 +78,12 @@ changes:
   - change: C-PRI-02
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 13a Additional deductions from Schedule 1-A, line 44
     - doc: f1040
-      page: 3
+      page: 2
       quote: 13b Qualified business income deduction from Form 8995 or Form 8995-A
-    verified: draft
+    verified: final
     operations:
     - set:
         line: f1040.qbi_deduction
@@ -94,7 +94,7 @@ changes:
         line: f1040.qbi_deduction
         field: cite.locator
         from: Form 1040 (2025), line 13a
-        to: Form 1040 (2026), line 13b (draft)
+        to: Form 1040 (2026), line 13b
     - set:
         line: f1040.s1a_deductions
         field: printed
@@ -110,7 +110,7 @@ changes:
         field: cite.locator
         from: Form 1040 (2025), line 13b; i1040gi p. 34, Line 13b, "enter on line 13b the amount, if any, from Schedule 1-A,
           line 38"
-        to: Form 1040 (2026), line 13a (draft), "Additional deductions from Schedule 1-A, line 44"
+        to: Form 1040 (2026), line 13a, "Additional deductions from Schedule 1-A, line 44"
   - change: C-PRI-18
     evidence:
     - doc: f1040sa
@@ -222,12 +222,12 @@ changes:
   - change: C-PRI-08
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 29 Refundable American opportunity credit from Form 8863, line 8
     - doc: f1040
-      page: 3
+      page: 2
       quote: 23 Additional taxes, including self-employment tax, from Schedule 2, line 21
-    verified: draft
+    verified: final
     operations:
     - set:
         line: f1040.line23
@@ -242,7 +242,7 @@ changes:
   - change: C-PRI-04
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 24b Enter amount from Form 1062, line 15
     - doc: i1062
       page: 2
@@ -267,7 +267,7 @@ changes:
             from: sa.zero
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 24b (draft), "Enter amount from Form 1062, line 15"
+            locator: Form 1040 (2026), line 24b, "Enter amount from Form 1062, line 15"
           refuses:
           - when: s3.farmland_deferral_if_sold
             form: Form 1062 (installment payment of tax on a sale of qualified farmland property)
@@ -278,18 +278,18 @@ changes:
   - change: C-PRI-03
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 24a Add lines 22 and 23. This is your total tax
     - doc: f1040
-      page: 3
+      page: 2
       quote: 24c Add lines 24a and 24b
     - doc: f1040
-      page: 3
+      page: 2
       quote: If line 33 is more than line 24c, subtract line 24c from line 33
     - doc: f1040
-      page: 3
+      page: 2
       quote: Subtract line 33 from line 24c
-    verified: draft
+    verified: final
     operations:
     - set:
         line: f1040.line24
@@ -300,7 +300,7 @@ changes:
         line: f1040.line24
         field: cite.locator
         from: Form 1040 (2025), line 24
-        to: Form 1040 (2026), line 24a (draft)
+        to: Form 1040 (2026), line 24a
     - add_line:
         after: f1040.line24b
         line:
@@ -315,7 +315,7 @@ changes:
             - f1040.line24b
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 24c (draft), "Add lines 24a and 24b"
+            locator: Form 1040 (2026), line 24c, "Add lines 24a and 24b"
     - set:
         line: f1040.line34
         field: label
@@ -339,24 +339,24 @@ changes:
   - change: C-PRI-07
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 28 Additional child tax credit (ACTC) from Schedule 8812
-    verified: draft
+    verified: final
     operations:
     - remove_line:
         line: f1040.line28_box
   - change: C-PRI-05
     evidence:
     - doc: f1040
-      page: 3
+      page: 2
       quote: 32b Amount from Schedule 3-A
     - doc: f1040
-      page: 3
+      page: 2
       quote: 32c Subtract line 32b from line 32a
     - doc: f1040
-      page: 3
+      page: 2
       quote: 33 Add lines 25d, 26, and 32c
-    verified: draft
+    verified: final
     note: 'Mended for the interview redraft: line 26 is asked beneath f1040.estimated_any, so line 33 reads its gate line
       f1040.line26_if_estimated (formal gates rule: only its gate line reads a gated input).'
     operations:
@@ -374,7 +374,7 @@ changes:
         line: f1040.line32
         field: cite.locator
         from: Form 1040 (2025), line 32
-        to: Form 1040 (2026), line 32a (draft), "Add lines 27a, 28, 29, 30, and 31"
+        to: Form 1040 (2026), line 32a, "Add lines 27a, 28, 29, 30, and 31"
     - add_line:
         after: f1040.line32
         line:
@@ -387,7 +387,7 @@ changes:
             from: s3a.line8
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 32b (draft), "Amount from Schedule 3-A"
+            locator: Form 1040 (2026), line 32b, "Amount from Schedule 3-A"
     - add_line:
         after: f1040.line32b
         line:
@@ -401,7 +401,7 @@ changes:
             take: f1040.line32b
           cite:
             doc: f1040
-            locator: Form 1040 (2026), line 32c (draft), "Subtract line 32b from line 32a"
+            locator: Form 1040 (2026), line 32c, "Subtract line 32b from line 32a"
     - set:
         line: f1040.line33
         field: label

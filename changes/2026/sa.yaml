@@ -244,19 +244,31 @@ changes:
     evidence:
     - doc: f1040sa
       page: 3
-      quote: 13 Enter the amount from line 6 of the Charitable Contribution Limitation Worksheet
+      quote: 13 Reserved
     - doc: f1040sa
       page: 3
       quote: 14 Carryover from prior year
     - doc: f1040sa
       page: 3
-      quote: 15 Add lines 13 and 14
+      quote: 15 Enter the amount from line 7 of the Charitable Contribution Limitation Worksheet
+    - doc: i1040sca
+      page: 14
+      quote: 4. Add lines 1, 2, and 3
+    - doc: i1040sca
+      page: 14
+      quote: 7. Subtract line 6 from line 4. Enter the amount here and on Schedule A, line 15.
     - doc: plaw-119-21
       page: 165
       quote: exceeds 0.5 percent of the taxpayer’s contribution base
     verified: draft
     note: 'Mended from the proposal: main gates sa.line11 (sa.line11_if_gifts), so sa.gifts_total adds the gate line, and
-      sa.gifts_deduction is expected to read sa.line11_if_gifts.'
+      sa.gifts_deduction is expected to read sa.line11_if_gifts. The operations follow the Schedule A draft of 2026-06-08
+      (line 13 the worksheet amount after the 0.5% floor, line 15 lines 13 plus 14). The draft reposted 2026-12-10 reserves
+      line 13 and enters on line 15 the Charitable Contribution Limitation Worksheet''s line 7 (i1040sca draft p. 14), which
+      applies the floor to lines 11, 12 and 14 together, the third reading of amb.2026.gift_floor_base. The amounts agree
+      for every return the tool prepares, since a carryover is refused (sa.gift_carryover_amount is zero); the printed
+      numbers, labels and locators are to be re-encoded against the final Schedule A and instructions (deferred by the owner,
+      2026-12-15: no draft-resting rework).'
     operations:
     - set:
         line: sa.charity_limited

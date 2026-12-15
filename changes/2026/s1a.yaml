@@ -5,21 +5,21 @@ changes:
   - change: C-SCHED-01
     evidence:
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Subtract line 11 from line 10. If zero or less, enter the amount from line 9 on line 15
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Qualified overtime compensation deduction. Subtract line 26 from line 21. If zero or less, enter -0-
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Add lines 28a and 28b, column (iii)
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a
-    verified: draft
+    verified: final
     note: 'Renumbering of every line from 2025 line 6 on (6 to 8, 7 to 9, ..., 38 to 44); labels and the Schedule 1-A citations
       follow the 2026 draft''s numbers. Citations to the 2025 i1040gi are left as they are: no 2026 i1040gi is archived, so
       their pages and words wait for it. The decedent window (the died_before_65 lines) waits for the same reason. The Form
@@ -46,7 +46,7 @@ changes:
         line: s1a.tips_total_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 6
-        to: Schedule 1-A (2026), line 8 (draft)
+        to: Schedule 1-A (2026), line 8
     - set:
         line: s1a.tips_total
         field: printed
@@ -66,7 +66,7 @@ changes:
         line: s1a.tips_capped_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 7
-        to: Schedule 1-A (2026), line 9 (draft)
+        to: Schedule 1-A (2026), line 9
     - set:
         line: s1a.tips_capped
         field: printed
@@ -81,7 +81,7 @@ changes:
         line: s1a.tips_magi_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 8
-        to: Schedule 1-A (2026), line 10 (draft)
+        to: Schedule 1-A (2026), line 10
     - set:
         line: s1a.tips_magi
         field: printed
@@ -91,12 +91,12 @@ changes:
         line: s1a.tips_threshold_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 9
-        to: Schedule 1-A (2026), line 11 (draft)
+        to: Schedule 1-A (2026), line 11
     - set:
         line: s1a.joint
         field: cite.locator
         from: Schedule 1-A (2025), lines 9, 15, 17 and 32, "if married filing jointly"
-        to: Schedule 1-A (2026), lines 11, 21, 23 and 38 (draft), "if married filing jointly"
+        to: Schedule 1-A (2026), lines 11, 21, 23 and 38, "if married filing jointly"
     - set:
         line: s1a.tips_threshold
         field: printed
@@ -111,7 +111,7 @@ changes:
         line: s1a.tips_over_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 10
-        to: Schedule 1-A (2026), line 12 (draft)
+        to: Schedule 1-A (2026), line 12
     - set:
         line: s1a.tips_over
         field: printed
@@ -131,7 +131,7 @@ changes:
         line: s1a.tips_magi_over
         field: cite.locator
         from: Schedule 1-A (2025), line 10, "If zero or less"
-        to: Schedule 1-A (2026), line 12 (draft), "If zero or less"
+        to: Schedule 1-A (2026), line 12, "If zero or less"
     - set:
         line: s1a.tips_over_pos
         field: label
@@ -142,7 +142,7 @@ changes:
         field: cite.locator
         from: Schedule 1-A (2025), line 10, "Subtract line 9 from line 8. If zero or less, enter the amount from line 7 on
           line 13"
-        to: Schedule 1-A (2026), line 12 (draft), "Subtract line 11 from line 10. If zero or less, enter the amount from line
+        to: Schedule 1-A (2026), line 12, "Subtract line 11 from line 10. If zero or less, enter the amount from line
           9 on line 15"
     - set:
         line: s1a.line11_thousands
@@ -155,7 +155,7 @@ changes:
         line: s1a.line11_thousands
         field: cite.locator
         from: Schedule 1-A (2025), line 11 (the whole number of $1,000 units, kept as that many thousands of dollars)
-        to: Schedule 1-A (2026), line 13 (draft) (the whole number of $1,000 units, kept as that many thousands of dollars)
+        to: Schedule 1-A (2026), line 13 (the whole number of $1,000 units, kept as that many thousands of dollars)
     - set:
         line: s1a.tips_reduction_calc
         field: label
@@ -165,7 +165,7 @@ changes:
         line: s1a.tips_reduction_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 12, "Multiply line 11 by $100"
-        to: Schedule 1-A (2026), line 14 (draft), "Multiply line 13 by $100"
+        to: Schedule 1-A (2026), line 14, "Multiply line 13 by $100"
     - set:
         line: s1a.tips_reduction
         field: printed
@@ -185,7 +185,7 @@ changes:
         line: s1a.tips_deduction_figured
         field: cite.locator
         from: Schedule 1-A (2025), line 13
-        to: Schedule 1-A (2026), line 15 (draft)
+        to: Schedule 1-A (2026), line 15
     - set:
         line: s1a.tips_deduction_amount
         field: label
@@ -215,7 +215,7 @@ changes:
         line: s1a.tips_deduction
         field: cite.locator
         from: Schedule 1-A (2025), line 13; i1040gi p. 101, "Fill out Schedule 1-A, Part II, only if"
-        to: Schedule 1-A (2026), line 15 (draft); i1040gi p. 101, "Fill out Schedule 1-A, Part II, only if"
+        to: Schedule 1-A (2026), line 15; i1040gi p. 101, "Fill out Schedule 1-A, Part II, only if"
     - set:
         line: s1a.ot_capped_calc
         field: label
@@ -225,7 +225,7 @@ changes:
         line: s1a.ot_capped_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 15
-        to: Schedule 1-A (2026), line 21 (draft)
+        to: Schedule 1-A (2026), line 21
     - set:
         line: s1a.ot_capped
         field: printed
@@ -240,7 +240,7 @@ changes:
         line: s1a.ot_magi_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 16
-        to: Schedule 1-A (2026), line 22 (draft)
+        to: Schedule 1-A (2026), line 22
     - set:
         line: s1a.ot_magi
         field: printed
@@ -250,7 +250,7 @@ changes:
         line: s1a.ot_threshold_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 17
-        to: Schedule 1-A (2026), line 23 (draft)
+        to: Schedule 1-A (2026), line 23
     - set:
         line: s1a.ot_threshold
         field: printed
@@ -265,7 +265,7 @@ changes:
         line: s1a.ot_over_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 18
-        to: Schedule 1-A (2026), line 24 (draft)
+        to: Schedule 1-A (2026), line 24
     - set:
         line: s1a.ot_over
         field: printed
@@ -285,7 +285,7 @@ changes:
         line: s1a.ot_magi_over
         field: cite.locator
         from: Schedule 1-A (2025), line 18, "If zero or less"
-        to: Schedule 1-A (2026), line 24 (draft), "If zero or less"
+        to: Schedule 1-A (2026), line 24, "If zero or less"
     - set:
         line: s1a.ot_over_pos
         field: label
@@ -296,7 +296,7 @@ changes:
         field: cite.locator
         from: Schedule 1-A (2025), line 18, "Subtract line 17 from line 16. If zero or less, enter the amount from line 15
           on line 21"
-        to: Schedule 1-A (2026), line 24 (draft), "Subtract line 23 from line 22. If zero or less, enter the amount from line
+        to: Schedule 1-A (2026), line 24, "Subtract line 23 from line 22. If zero or less, enter the amount from line
           21 on line 27"
     - set:
         line: s1a.line19_thousands
@@ -309,7 +309,7 @@ changes:
         line: s1a.line19_thousands
         field: cite.locator
         from: Schedule 1-A (2025), line 19 (the whole number of $1,000 units, kept as that many thousands of dollars)
-        to: Schedule 1-A (2026), line 25 (draft) (the whole number of $1,000 units, kept as that many thousands of dollars)
+        to: Schedule 1-A (2026), line 25 (the whole number of $1,000 units, kept as that many thousands of dollars)
     - set:
         line: s1a.ot_reduction_calc
         field: label
@@ -319,7 +319,7 @@ changes:
         line: s1a.ot_reduction_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 20, "Multiply line 19 by $100"
-        to: Schedule 1-A (2026), line 26 (draft), "Multiply line 25 by $100"
+        to: Schedule 1-A (2026), line 26, "Multiply line 25 by $100"
     - set:
         line: s1a.ot_reduction
         field: printed
@@ -339,7 +339,7 @@ changes:
         line: s1a.ot_deduction_figured
         field: cite.locator
         from: Schedule 1-A (2025), line 21
-        to: Schedule 1-A (2026), line 27 (draft)
+        to: Schedule 1-A (2026), line 27
     - set:
         line: s1a.ot_deduction_amount
         field: label
@@ -369,7 +369,7 @@ changes:
         line: s1a.ot_deduction
         field: cite.locator
         from: Schedule 1-A (2025), line 21; i1040gi p. 106, "Fill out Schedule 1-A, Part III, only if"
-        to: Schedule 1-A (2026), line 27 (draft); i1040gi p. 106, "Fill out Schedule 1-A, Part III, only if"
+        to: Schedule 1-A (2026), line 27; i1040gi p. 106, "Fill out Schedule 1-A, Part III, only if"
     - set:
         line: s1a.vli_total_all
         field: label
@@ -389,7 +389,7 @@ changes:
         line: s1a.vli_total
         field: cite.locator
         from: Schedule 1-A (2025), line 23
-        to: Schedule 1-A (2026), line 29 (draft)
+        to: Schedule 1-A (2026), line 29
     - set:
         line: s1a.vli_capped_calc
         field: label
@@ -399,7 +399,7 @@ changes:
         line: s1a.vli_capped_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 24
-        to: Schedule 1-A (2026), line 30 (draft)
+        to: Schedule 1-A (2026), line 30
     - set:
         line: s1a.vli_capped
         field: printed
@@ -414,7 +414,7 @@ changes:
         line: s1a.vli_magi_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 25
-        to: Schedule 1-A (2026), line 31 (draft)
+        to: Schedule 1-A (2026), line 31
     - set:
         line: s1a.vli_magi
         field: printed
@@ -424,7 +424,7 @@ changes:
         line: s1a.vli_threshold_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 26
-        to: Schedule 1-A (2026), line 32 (draft)
+        to: Schedule 1-A (2026), line 32
     - set:
         line: s1a.vli_threshold
         field: printed
@@ -439,7 +439,7 @@ changes:
         line: s1a.vli_over_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 27
-        to: Schedule 1-A (2026), line 33 (draft)
+        to: Schedule 1-A (2026), line 33
     - set:
         line: s1a.vli_over
         field: printed
@@ -459,7 +459,7 @@ changes:
         line: s1a.vli_magi_over
         field: cite.locator
         from: Schedule 1-A (2025), line 27, "If zero or less"
-        to: Schedule 1-A (2026), line 33 (draft), "If zero or less"
+        to: Schedule 1-A (2026), line 33, "If zero or less"
     - set:
         line: s1a.vli_over_pos
         field: label
@@ -470,7 +470,7 @@ changes:
         field: cite.locator
         from: Schedule 1-A (2025), line 27, "Subtract line 26 from line 25. If zero or less, enter the amount from line 24
           on line 30"
-        to: Schedule 1-A (2026), line 33 (draft), "Subtract line 32 from line 31. If zero or less, enter the amount from line
+        to: Schedule 1-A (2026), line 33, "Subtract line 32 from line 31. If zero or less, enter the amount from line
           30 on line 36"
     - set:
         line: s1a.line28_thousands
@@ -483,7 +483,7 @@ changes:
         line: s1a.line28_thousands
         field: cite.locator
         from: Schedule 1-A (2025), line 28 (the whole number of $1,000 units, kept as that many thousands of dollars)
-        to: Schedule 1-A (2026), line 34 (draft) (the whole number of $1,000 units, kept as that many thousands of dollars)
+        to: Schedule 1-A (2026), line 34 (the whole number of $1,000 units, kept as that many thousands of dollars)
     - set:
         line: s1a.vli_reduction_calc
         field: label
@@ -493,7 +493,7 @@ changes:
         line: s1a.vli_reduction_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 29, "Multiply line 28 by $200"
-        to: Schedule 1-A (2026), line 35 (draft), "Multiply line 34 by $200"
+        to: Schedule 1-A (2026), line 35, "Multiply line 34 by $200"
     - set:
         line: s1a.vli_reduction
         field: printed
@@ -513,7 +513,7 @@ changes:
         line: s1a.vli_deduction_figured
         field: cite.locator
         from: Schedule 1-A (2025), line 30
-        to: Schedule 1-A (2026), line 36 (draft)
+        to: Schedule 1-A (2026), line 36
     - set:
         line: s1a.vli_deduction_amount
         field: label
@@ -533,7 +533,7 @@ changes:
         line: s1a.senior_magi_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 31
-        to: Schedule 1-A (2026), line 37 (draft)
+        to: Schedule 1-A (2026), line 37
     - set:
         line: s1a.senior_magi
         field: printed
@@ -543,7 +543,7 @@ changes:
         line: s1a.senior_threshold_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 32
-        to: Schedule 1-A (2026), line 38 (draft)
+        to: Schedule 1-A (2026), line 38
     - set:
         line: s1a.senior_threshold
         field: printed
@@ -558,7 +558,7 @@ changes:
         line: s1a.senior_over_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 33
-        to: Schedule 1-A (2026), line 39 (draft)
+        to: Schedule 1-A (2026), line 39
     - set:
         line: s1a.senior_over
         field: printed
@@ -578,7 +578,7 @@ changes:
         line: s1a.senior_magi_over
         field: cite.locator
         from: Schedule 1-A (2025), line 33, "If zero or less, enter $6,000 on line 35"
-        to: Schedule 1-A (2026), line 39 (draft), "If zero or less, enter $6,000 on line 41"
+        to: Schedule 1-A (2026), line 39, "If zero or less, enter $6,000 on line 41"
     - set:
         line: s1a.senior_over_pos
         field: label
@@ -588,7 +588,7 @@ changes:
         line: s1a.senior_over_pos
         field: cite.locator
         from: Schedule 1-A (2025), line 33, "Subtract line 32 from line 31. If zero or less, enter $6,000 on line 35"
-        to: Schedule 1-A (2026), line 39 (draft), "Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41"
+        to: Schedule 1-A (2026), line 39, "Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41"
     - set:
         line: s1a.senior_reduction_calc
         field: label
@@ -598,7 +598,7 @@ changes:
         line: s1a.senior_reduction_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 34
-        to: Schedule 1-A (2026), line 40 (draft)
+        to: Schedule 1-A (2026), line 40
     - set:
         line: s1a.senior_reduction
         field: printed
@@ -618,7 +618,7 @@ changes:
         line: s1a.senior_phased_figured
         field: cite.locator
         from: Schedule 1-A (2025), line 35
-        to: Schedule 1-A (2026), line 41 (draft)
+        to: Schedule 1-A (2026), line 41
     - set:
         line: s1a.senior_phased_calc
         field: label
@@ -629,7 +629,7 @@ changes:
         field: cite.locator
         from: Schedule 1-A (2025), line 35, "Subtract line 34 from $6,000. If zero or less, enter -0-", line 33, "If zero
           or less, enter $6,000 on line 35"
-        to: Schedule 1-A (2026), line 41 (draft), "Subtract line 40 from $6,000. If zero or less, enter -0-", line 39, "If
+        to: Schedule 1-A (2026), line 41, "Subtract line 40 from $6,000. If zero or less, enter -0-", line 39, "If
           zero or less, enter $6,000 on line 41"
     - set:
         line: s1a.senior_phased
@@ -645,7 +645,7 @@ changes:
         line: s1a.senior_you_born
         field: cite.locator
         from: Schedule 1-A (2025), line 36a
-        to: Schedule 1-A (2026), line 42a (draft)
+        to: Schedule 1-A (2026), line 42a
     - set:
         line: s1a.senior_you
         field: printed
@@ -655,12 +655,12 @@ changes:
         line: s1a.senior_you
         field: cite.locator
         from: Schedule 1-A (2025), line 36a
-        to: Schedule 1-A (2026), line 42a (draft)
+        to: Schedule 1-A (2026), line 42a
     - set:
         line: s1a.senior_spouse_born
         field: cite.locator
         from: Schedule 1-A (2025), line 36b
-        to: Schedule 1-A (2026), line 42b (draft)
+        to: Schedule 1-A (2026), line 42b
     - set:
         line: s1a.senior_spouse
         field: printed
@@ -671,7 +671,7 @@ changes:
         field: cite.locator
         from: Schedule 1-A (2025), line 36b; i1040gi p. 110, "The maximum amount of the enhanced deduction for seniors is
           $6,000 per person"
-        to: Schedule 1-A (2026), line 42b (draft); i1040gi p. 110, "The maximum amount of the enhanced deduction for seniors
+        to: Schedule 1-A (2026), line 42b; i1040gi p. 110, "The maximum amount of the enhanced deduction for seniors
           is $6,000 per person"
     - set:
         line: s1a.senior_deduction
@@ -687,7 +687,7 @@ changes:
         line: s1a.senior_deduction
         field: cite.locator
         from: Schedule 1-A (2025), line 37
-        to: Schedule 1-A (2026), line 43 (draft)
+        to: Schedule 1-A (2026), line 43
     - set:
         line: s1a.total_deductions
         field: printed
@@ -702,105 +702,105 @@ changes:
         line: s1a.total_deductions
         field: cite.locator
         from: Schedule 1-A (2025), line 38
-        to: Schedule 1-A (2026), line 44 (draft)
+        to: Schedule 1-A (2026), line 44
   - change: C-SCHED-02
     evidence:
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Enter the smaller of the amount on line 8 or $25,000
     - doc: f1040s1a
       page: 2
       quote: Enter $150,000 ($300,000 if married filing jointly)
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Enter the smaller of the amount on line 29 or $10,000
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Enter $100,000 ($200,000 if married filing jointly)
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Enter $75,000 ($150,000 if married filing jointly)
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: Subtract line 40 from $6,000. If zero or less, enter -0-
-    verified: draft
+    verified: final
     note: The limits are printed unchanged; only the lines that cite them move. Their values stay with the parameter lane.
     operations:
     - set:
         line: s1a.tips_max
         field: cite.locator
         from: Schedule 1-A (2025), line 7, $25,000
-        to: Schedule 1-A (2026), line 9 (draft), $25,000
+        to: Schedule 1-A (2026), line 9, $25,000
     - set:
         line: s1a.base_other
         field: cite.locator
         from: Schedule 1-A (2025), lines 9 and 17, $150,000
-        to: Schedule 1-A (2026), lines 11 and 23 (draft), $150,000
+        to: Schedule 1-A (2026), lines 11 and 23, $150,000
     - set:
         line: s1a.base_joint
         field: cite.locator
         from: Schedule 1-A (2025), lines 9 and 17, $300,000
-        to: Schedule 1-A (2026), lines 11 and 23 (draft), $300,000
+        to: Schedule 1-A (2026), lines 11 and 23, $300,000
     - set:
         line: s1a.ot_max_other
         field: cite.locator
         from: Schedule 1-A (2025), line 15, $12,500
-        to: Schedule 1-A (2026), line 21 (draft), $12,500
+        to: Schedule 1-A (2026), line 21, $12,500
     - set:
         line: s1a.ot_max_joint
         field: cite.locator
         from: Schedule 1-A (2025), line 15, $25,000
-        to: Schedule 1-A (2026), line 21 (draft), $25,000
+        to: Schedule 1-A (2026), line 21, $25,000
     - set:
         line: s1a.ot_max
         field: cite.locator
         from: Schedule 1-A (2025), line 15
-        to: Schedule 1-A (2026), line 21 (draft)
+        to: Schedule 1-A (2026), line 21
     - set:
         line: s1a.car_max
         field: cite.locator
         from: Schedule 1-A (2025), line 24, $10,000
-        to: Schedule 1-A (2026), line 30 (draft), $10,000
+        to: Schedule 1-A (2026), line 30, $10,000
     - set:
         line: s1a.car_base_other
         field: cite.locator
         from: Schedule 1-A (2025), line 26, $100,000
-        to: Schedule 1-A (2026), line 32 (draft), $100,000
+        to: Schedule 1-A (2026), line 32, $100,000
     - set:
         line: s1a.car_base_joint
         field: cite.locator
         from: Schedule 1-A (2025), line 26, $200,000
-        to: Schedule 1-A (2026), line 32 (draft), $200,000
+        to: Schedule 1-A (2026), line 32, $200,000
     - set:
         line: s1a.senior_base_other
         field: cite.locator
         from: Schedule 1-A (2025), line 32, $75,000
-        to: Schedule 1-A (2026), line 38 (draft), $75,000
+        to: Schedule 1-A (2026), line 38, $75,000
     - set:
         line: s1a.senior_base_joint
         field: cite.locator
         from: Schedule 1-A (2025), line 32, $150,000
-        to: Schedule 1-A (2026), line 38 (draft), $150,000
+        to: Schedule 1-A (2026), line 38, $150,000
     - set:
         line: s1a.senior_amount
         field: cite.locator
         from: Schedule 1-A (2025), lines 33 and 35, $6,000
-        to: Schedule 1-A (2026), lines 39 and 41 (draft), $6,000
+        to: Schedule 1-A (2026), lines 39 and 41, $6,000
   - change: C-SCHED-03
     evidence:
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Qualified tips received as an employee.
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: (iii) Qualified tips included in Form W-2, box 12, code “TP” (see instructions)
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Add lines 4a through 4e, column (v)
-    verified: draft
+    verified: final
     note: 'Lines 4a to 4c (W-2 box 7, Form 4137, and the one-employer or worksheet amount) are replaced by employer rows 4a
       to 4e, which the tipjob collection already is: line 5 (id s1a.tips_employee, the line that fed the total before) now adds column
       (v) of every row. The one-employer path and the worksheet''s column (b) total go. Form 4137 stays refused through tipjob.col_c
@@ -838,7 +838,7 @@ changes:
         line: s1a.tip_total
         field: cite.locator
         from: p. 104, Qualified Tips From More Than One Employer Worksheet, line 2
-        to: Schedule 1-A (2026), line 4, column (v) (draft), "Enter the larger of column (iii) or column (iv)"; Part II caution,
+        to: Schedule 1-A (2026), line 4, column (v), "Enter the larger of column (iii) or column (iv)"; Part II caution,
           "You and/or your spouse who received qualified tips must have a valid social security number to claim the deduction"
     - set:
         line: s1a.tips_employee_calc
@@ -876,7 +876,7 @@ changes:
         line: s1a.tips_employee_calc
         field: cite.locator
         from: p. 104, Schedule 1-A, line 4c, and the Qualified Tips From More Than One Employer Worksheet
-        to: Schedule 1-A (2026), line 5 (draft), "Add lines 4a through 4e, column (v)"
+        to: Schedule 1-A (2026), line 5, "Add lines 4a through 4e, column (v)"
     - set:
         line: s1a.tips_employee
         field: printed
@@ -893,7 +893,7 @@ changes:
         field: cite.locator
         from: 'p. 1, line 4a, "Enter qualified tips included on Form W-2, box 7"; fw2 p. 7, Box 6, "all Medicare wages and
           tips shown in box 5"'
-        to: 'Schedule 1-A (2026), line 4, column (iii) (draft), "Qualified tips included in Form W-2, box 12, code “TP” (see
+        to: 'Schedule 1-A (2026), line 4, column (iii), "Qualified tips included in Form W-2, box 12, code “TP” (see
           instructions)"; iw2w3 p. 23, "Code TP—Total amount of cash tips reported to the employer"; p. 19, Box 5, "Be sure
           to enter tips that the employee reported"; fw2 p. 7, Box 6, "all Medicare wages and tips shown in box 5"'
     - set:
@@ -901,7 +901,7 @@ changes:
         field: cite.locator
         from: 'p. 1, line 4a, "Enter qualified tips included on Form W-2, box 7"; fw2 p. 7, Box 6, "all Medicare wages and
           tips shown in box 5"'
-        to: 'Schedule 1-A (2026), line 4, column (iii) (draft), "Qualified tips included in Form W-2, box 12, code “TP” (see
+        to: 'Schedule 1-A (2026), line 4, column (iii), "Qualified tips included in Form W-2, box 12, code “TP” (see
           instructions)"; iw2w3 p. 23, "Code TP—Total amount of cash tips reported to the employer"; p. 19, Box 5, "Be sure
           to enter tips that the employee reported"; fw2 p. 7, Box 6, "all Medicare wages and tips shown in box 5"'
     - set:
@@ -922,19 +922,19 @@ changes:
             them. Correct the tip amounts or the Forms W-2.
           cite:
             doc: f1040s1a
-            locator: 'Schedule 1-A (2026), line 4, column (iii) (draft), "Qualified tips included in Form W-2, box 12, code “TP” (see instructions)"; iw2w3 p. 23, "Code TP—Total amount of cash tips reported to the employer"; p. 19, Box 5, "Be sure to enter tips that the employee reported"; fw2 p. 7, Box 6, "all Medicare wages and tips shown in box 5"'
+            locator: 'Schedule 1-A (2026), line 4, column (iii), "Qualified tips included in Form W-2, box 12, code “TP” (see instructions)"; iw2w3 p. 23, "Code TP—Total amount of cash tips reported to the employer"; p. 19, Box 5, "Be sure to enter tips that the employee reported"; fw2 p. 7, Box 6, "all Medicare wages and tips shown in box 5"'
   - change: C-SCHED-04
     evidence:
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Qualified tips received in the course of a trade or business.
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Add lines 6a through 6e, column (xiii)
     - doc: f1040s1a
-      page: 2
+      page: 1
       quote: Add lines 5 and 7
-    verified: draft
+    verified: final
     note: Tips in a trade or business stay refused through s1.sc_1a and scope.schedule1; only the line numbers and the refusals'
       form text change (rows 6a to 6e, total line 7).
     operations:
@@ -1008,21 +1008,21 @@ changes:
   - change: C-SCHED-05
     evidence:
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Qualified overtime compensation reported on Form W-2.
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Add lines 16a through 16e, column (iii)
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Qualified overtime compensation reported on Form 1099-MISC or 1099-NEC.
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Add lines 18a through 18e, column (iv)
     - doc: f1040s1a
-      page: 3
+      page: 2
       quote: Add lines 17 and 19
-    verified: draft
+    verified: final
     note: 'Line 14a (W-2) becomes employer rows 16a to 16e with total line 17 (id s1a.ot_w2); line 14b (Forms 1099) becomes
       payer rows 18a to 18e with total line 19, still refused; line 14c becomes line 20. The otjob methods of figuring the
       overtime premium (2025 i1040gi, Notice 2025-69) are kept: whether they survive a W-2 code TT waits for the 2026 i1040gi.'
@@ -1043,7 +1043,7 @@ changes:
         field: cite.locator
         from: p. 108, Schedule 1-A, line 14a, and the Qualified Overtime Compensation From More Than One Employer Worksheet,
           line 2
-        to: Schedule 1-A (2026), line 17 (draft), "Add lines 16a through 16e, column (iii)"; Part III caution, "You and/or
+        to: Schedule 1-A (2026), line 17, "Add lines 16a through 16e, column (iii)"; Part III caution, "You and/or
           your spouse who received the qualified overtime compensation must have a valid social security number to claim this
           deduction"
     - set:
@@ -1110,7 +1110,7 @@ changes:
         line: s1a.ot_total_calc
         field: cite.locator
         from: Schedule 1-A (2025), line 14c
-        to: Schedule 1-A (2026), line 20 (draft)
+        to: Schedule 1-A (2026), line 20
     - set:
         line: s1a.ot_total
         field: printed
@@ -1149,12 +1149,12 @@ changes:
   - change: C-SCHED-08
     evidence:
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: If you have a valid social security number (see instructions) and were born before January 2, 1962,
     - doc: f1040s1a
-      page: 4
+      page: 3
       quote: your spouse was born before January 2, 1962, enter the amount from line 41
-    verified: draft
+    verified: final
     note: The birth-date cutoff in the labels moves to January 2, 1962. The decedent window (born from January 2, 1960, to
       January 1, 1961, dying before 65) has no 2026 text and waits for the 2026 i1040gi.
     operations:

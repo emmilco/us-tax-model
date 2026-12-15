@@ -5,15 +5,15 @@ changes:
   - change: C-PEOP-01
     evidence:
     - doc: f1040
-      page: 2
+      page: 1
       quote: If a joint return, spouse’s first name and middle initial
     - doc: f1040
-      page: 2
+      page: 1
       quote: Your first name and middle initial
     - doc: f1040
-      page: 2
+      page: 1
       quote: Married filing jointly (even if only one had income)
-    verified: draft
+    verified: final
     note: 'The person collection citation only. person.role carries the same quote but is not changed: it is an input with
       no bank question, which the check refuses to see touched.'
     operations:
@@ -26,18 +26,18 @@ changes:
   - change: C-PEOP-10
     evidence:
     - doc: i8606
-      page: 10
+      page: 9
       quote: However, you may need to enter an amount that is more than zero (even if this is the first year you are required
         to file Form 8606) or increase or decrease the amount from the chart if your basis changed because of any of the
         following.
     - doc: i8606
-      page: 10
+      page: 9
       quote: a year after 2023 and before 2026
     - doc: i8606
-      page: 10
+      page: 9
       quote: the amount from line 14 of that Form 8606 as adjusted to include the amount from line 6 of the Line 15c Worksheet,
         if any
-    verified: draft
+    verified: final
     note: Citations only. The questions that name years ("before 2025" in person.ira_basis and its label) are year literals,
       not taken here.
     operations:
@@ -48,15 +48,15 @@ changes:
           required to file Form 8606) or increase or decrease the amount from the chart"; p. 9, Total Basis Chart, "the
           amount from line 14 of that Form 8606 as adjusted to include the amount from line 6 of the Line 15c Worksheet,
           if any"
-        to: p. 10, Line 2, "you may need to enter an amount that is more than zero (even if this is the first year you are
-          required to file Form 8606) or increase or decrease the amount from the chart"; p. 10, Total Basis Chart, "the
+        to: p. 9, Line 2, "you may need to enter an amount that is more than zero (even if this is the first year you are
+          required to file Form 8606) or increase or decrease the amount from the chart"; p. 9, Total Basis Chart, "the
           amount from line 14 of that Form 8606 as adjusted to include the amount from line 6 of the Line 15c Worksheet,
           if any"
     - set:
         line: person.ira_basis_gate
         field: cite.locator
         from: p. 9, Line 2, "increase or decrease the amount from the chart"
-        to: p. 10, Line 2, "increase or decrease the amount from the chart"
+        to: p. 9, Line 2, "increase or decrease the amount from the chart"
     - set:
         line: person.ira_8606_line2
         field: refuses
@@ -76,14 +76,14 @@ changes:
             a transfer incident to divorce or a rollover of a nontaxable part of a qualified plan is outside this tool.
           cite:
             doc: i8606
-            locator: p. 10, Line 2, "you may need to enter an amount that is more than zero (even if this is the first year
+            locator: p. 9, Line 2, "you may need to enter an amount that is more than zero (even if this is the first year
               you are required to file Form 8606) or increase or decrease the amount from the chart"
     - set:
         line: person.ira_basis
         field: cite.locator
         from: p. 9, Line 2, "Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise,
           use the Total Basis Chart to find the amount to enter on line 2"
-        to: p. 10, Line 2, "Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise,
+        to: p. 9, Line 2, "Generally, if this is the first year you are required to file Form 8606, enter -0-. Otherwise,
           use the Total Basis Chart to find the amount to enter on line 2"
   - change: C-PEOP-19
     evidence:

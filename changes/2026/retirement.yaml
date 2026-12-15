@@ -128,16 +128,16 @@ changes:
     evidence:
     - &id004
       doc: i5329
-      page: 5
+      page: 4
       quote: In the space provided, enter the applicable exception number (01–24). If more than one exception applies, enter
         99.
     - &id002
       doc: i5329
-      page: 2
+      page: 1
       quote: Beginning with distributions made after December 29, 2025, a distribution from your employer’s defined contribution
         plan for or with respect to certified long-term care insurance is not subject to the 10% additional tax on early distributions
         if certain requirements are met.
-    verified: draft
+    verified: final
     note: 'Exception 24 is not built: a qualified long-term care distribution, which in 2025 was refused only when made December
       30 or 31, is refused whenever it is one, through retirement.early_screen. Building it would need the value e24 in the
       enum early_exception, the joint-return condition for spouse coverage and the cap of the smallest of premiums, 10% of
@@ -163,8 +163,8 @@ changes:
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
-          exception number (01–24). If more than one exception applies, enter 99."; p. 2, What's New, "Beginning with distributions
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+          exception number (01–24). If more than one exception applies, enter 99."; p. 1, What's New, "Beginning with distributions
           made after December 29, 2025, a distribution from your employer’s defined contribution plan for or with respect
           to certified long-term care insurance is not subject to the 10% additional tax on early distributions if certain
           requirements are met."
@@ -173,14 +173,14 @@ changes:
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: retirement.has_exception
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: retirement.exc_amount
@@ -191,7 +191,7 @@ changes:
           connection with the enrollment or attendance at an elementary or secondary public, private, or religious school" and "Tutors
           or teachers tutoring or providing educational classes outside of the home must not be related to the student and meet the
           following requirements."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception
           number (01–24). If more than one exception applies, enter 99."; p590b p. 28, Additional qualified education expenses in
           connection with elementary and secondary tuition, "Qualified higher education expenses include the following expenses in
           connection with the enrollment or attendance at an elementary or secondary public, private, or religious school" and "Tutors
@@ -202,14 +202,14 @@ changes:
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set:
         line: retirement.l2
         field: cite.locator
         from: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–23). If more than one exception applies, enter 99."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable
           exception number (01–24). If more than one exception applies, enter 99."
     - set_question:
         input: retirement.early_screen
@@ -249,7 +249,7 @@ changes:
     evidence:
     - *id001
     - *id002
-    verified: draft
+    verified: final
     note: 'The three refusal lists of a Form 1099-R (rolled, taxable, amount_a, which shared one list by a YAML alias): the
       Trump account refusal first, so it is told when the account is answered; box 7a in the code refusal''s locator; the
       long-term care distribution in the screen refusal''s remedy.'
@@ -362,7 +362,7 @@ changes:
             Form 5329 or Form 8915-F rules this tool does not apply.
           cite:
             doc: i5329
-            locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude."
+            locator: p. 4, Line 2, "Enter on line 2 the amount that you can exclude."
         - when: retirement.annuity_rollover
           form: Pub. 575 (rollover of a pension or annuity figured by the Simplified Method)
           remedy: A rollover from a pension or annuity whose taxable part is figured with the Simplified Method is outside
@@ -405,7 +405,7 @@ changes:
             Form 5329 or Form 8915-F rules this tool does not apply.
           cite:
             doc: i5329
-            locator: p. 5, Line 2, "Enter on line 2 the amount that you can exclude."
+            locator: p. 4, Line 2, "Enter on line 2 the amount that you can exclude."
         - when: retirement.annuity_rollover
           form: Pub. 575 (rollover of a pension or annuity figured by the Simplified Method)
           remedy: A rollover from a pension or annuity whose taxable part is figured with the Simplified Method is outside
@@ -459,14 +459,14 @@ changes:
           on the date on which your child was born or the date on which the legal adoption of your child was finalized" and "an eligible
           adoptee is any individual (other than the child of the taxpayer’s spouse) who has not reached age 18 or is physically or
           mentally incapable of self-support."
-        to: p. 5, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception
+        to: p. 4, Line 2, "Enter on line 2 the amount that you can exclude.", "In the space provided, enter the applicable exception
           number (01–24). If more than one exception applies, enter 99.", "Qualified retirement plan distributions (doesn’t apply
           to IRAs) you received after separation from service when the separation from service occurs in or after the year you reach
           age 55 (age 50 for qualified public safety employees and private sector firefighters) or 25 years of service under the plan,
           whichever is earlier.", "(if from an employer plan, payments must begin after separation from service)", "You are considered
           disabled if you can furnish proof that you can’t do any substantial gainful activity because of your physical or mental
           condition.", "Distributions due to death (doesn’t apply to modified endowment contracts).", "IRA distributions made for
-          qualified higher education expenses."; p. 6, Line 2, "Distributions that are made on or after the date on which your physician
+          qualified higher education expenses."; p. 5, Line 2, "Distributions that are made on or after the date on which your physician
           has certified that you have a terminal illness or physical condition that can reasonably be expected to result in death
           in 84 months or less after the date of the certification." and "A distribution made from an applicable eligible retirement
           plan and made to an individual during the 1-year period beginning on any date on which the individual is a victim of domestic

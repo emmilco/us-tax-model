@@ -1564,9 +1564,13 @@ params:
       note: 2025 quote printed unchanged in the 2026 edition
     person.one:
       type: Count
-      value: null
-      source: none
-      note: 2025 source `f1040` has no 2026 edition archived and no other archived 2026 source prints this value
+      value: 1
+      cite:
+        doc: f1040
+        locator: p. 1, Form 1040 (2026), page 1, one entry for you and, if joint return, one for your spouse
+        quote: Your first name and middle initial
+      source: final
+      note: a count of one per person named on page 1, as the 2025 citation (Form 1040 (2025), page 1), which quotes nothing
     ss.one:
       type: Count
       value: null
@@ -1650,7 +1654,7 @@ params:
         locator: p. 1, Form 5329 (2026), line 4
         quote: include 25% of that amount on line 4 instead of 10%
       source: final
-      note: the i5329 draft (p. 6, Line 4) prints "you must multiply that amount by 25% instead of 10%."
+      note: the final i5329 (p. 5, Line 4) prints "you must multiply that amount by 25% instead of 10%."
     f5329.excess_rate:
       type: Rate
       value:
@@ -1870,10 +1874,10 @@ params:
         mfs: 12500000
       cite:
         doc: f8959
-        locator: p. 2, Form 8959 (2026), lines 5, 9 and 14
+        locator: p. 1, Form 8959 (2026), lines 5, 9 and 14
         quote: jointly . . . . . . . . . . . . . . . $250,000 Married filing separately . . . . . . . . . . . . . . $125,000
           5 Single, Head of household, or Qualifying surviving spouse . . . $200,000
-      source: draft
+      source: final
     hsa.additional_rate:
       type: Rate
       value:
@@ -1892,9 +1896,9 @@ params:
         den: 1000
       cite:
         doc: f8959
-        locator: p. 2, Form 8959 (2026), line 7
+        locator: p. 1, Form 8959 (2026), line 7
         quote: Multiply line 6 by 0.9% (0.009).
-      source: draft
+      source: final
     medicare.regular_rate:
       type: Rate
       value:
@@ -1902,9 +1906,9 @@ params:
         den: 10000
       cite:
         doc: f8959
-        locator: p. 2, Form 8959 (2026), line 21
+        locator: p. 1, Form 8959 (2026), line 21
         quote: Multiply line 20 by 1.45% (0.0145).
-      source: draft
+      source: final
     sa.medical_rate:
       type: Rate
       value:
@@ -2390,9 +2394,9 @@ params:
       value: 2500000
       cite:
         doc: f1040s1a
-        locator: p. 2, Schedule 1-A (2026), Part II
+        locator: p. 1, Schedule 1-A (2026), Part II
         quote: Enter the smaller of the amount on line 8 or $25,000
-      source: draft
+      source: final
       note: Schedule 1-A is renumbered in 2026 (SCHED section of the change map)
     s1a.base_other:
       type: NonNegDollars
@@ -2401,7 +2405,7 @@ params:
         doc: f1040s1a
         locator: p. 2, Schedule 1-A (2026)
         quote: Enter $150,000 ($300,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.base_joint:
       type: NonNegDollars
@@ -2410,7 +2414,7 @@ params:
         doc: f1040s1a
         locator: p. 2, Schedule 1-A (2026)
         quote: Enter $150,000 ($300,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.hundred_per_thousand:
       type: Rate
@@ -2419,26 +2423,26 @@ params:
         den: 10
       cite:
         doc: f1040s1a
-        locator: p. 2, Schedule 1-A (2026), lines 13 and 14
+        locator: p. 1, Schedule 1-A (2026), lines 13 and 14
         quote: Divide line 12 by $1,000. ... Multiply line 13 by $100
-      source: draft
+      source: final
       note: $100 for each whole $1,000; lines 25 and 26 (p. 3) print the same for overtime
     s1a.ot_max_other:
       type: NonNegDollars
       value: 1250000
       cite:
         doc: f1040s1a
-        locator: p. 3, Schedule 1-A (2026), Part III
+        locator: p. 2, Schedule 1-A (2026), Part III
         quote: Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)
-      source: draft
+      source: final
     s1a.ot_max_joint:
       type: NonNegDollars
       value: 2500000
       cite:
         doc: f1040s1a
-        locator: p. 3, Schedule 1-A (2026), Part III
+        locator: p. 2, Schedule 1-A (2026), Part III
         quote: Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)
-      source: draft
+      source: final
     s1a.ot_third:
       type: Rate
       value: null
@@ -2459,26 +2463,26 @@ params:
       value: 1000000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026), Part IV
+        locator: p. 3, Schedule 1-A (2026), Part IV
         quote: Enter the smaller of the amount on line 29 or $10,000
-      source: draft
+      source: final
     s1a.car_base_other:
       type: NonNegDollars
       value: 10000000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026)
+        locator: p. 3, Schedule 1-A (2026)
         quote: Enter $100,000 ($200,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.car_base_joint:
       type: NonNegDollars
       value: 20000000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026)
+        locator: p. 3, Schedule 1-A (2026)
         quote: Enter $100,000 ($200,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.two_hundred_per_thousand:
       type: Rate
@@ -2487,35 +2491,35 @@ params:
         den: 5
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026), line 35
+        locator: p. 3, Schedule 1-A (2026), line 35
         quote: Multiply line 34 by $200
-      source: draft
+      source: final
       note: $200 for each $1,000 (line 34, rounded up)
     s1a.senior_amount:
       type: NonNegDollars
       value: 600000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026), Part V
+        locator: p. 3, Schedule 1-A (2026), Part V
         quote: Subtract line 40 from $6,000.
-      source: draft
+      source: final
     s1a.senior_base_other:
       type: NonNegDollars
       value: 7500000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026)
+        locator: p. 3, Schedule 1-A (2026)
         quote: Enter $75,000 ($150,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.senior_base_joint:
       type: NonNegDollars
       value: 15000000
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026)
+        locator: p. 3, Schedule 1-A (2026)
         quote: Enter $75,000 ($150,000 if married filing jointly)
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     s1a.senior_rate:
       type: Rate
@@ -2524,17 +2528,17 @@ params:
         den: 100
       cite:
         doc: f1040s1a
-        locator: p. 4, Schedule 1-A (2026), Part V
+        locator: p. 3, Schedule 1-A (2026), Part V
         quote: Multiply line 39 by 6% (0.06)
-      source: draft
+      source: final
     sc.one:
       type: Count
       value: 1
       cite:
         doc: i1040sc
-        locator: p. 4, Line A
+        locator: p. 3, Line A
         quote: complete a separate Schedule C for each business
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     sc.meals_rate:
       type: Rate
@@ -2543,9 +2547,9 @@ params:
         den: 100
       cite:
         doc: i1040sc
-        locator: p. 11, Line 24b
+        locator: p. 10, Line 24b
         quote: In most cases, you can deduct only 50% of your business meal expenses
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     sc.meals_rate_dot:
       type: Rate
@@ -2554,28 +2558,28 @@ params:
         den: 100
       cite:
         doc: i1040sc
-        locator: p. 11, Line 24b
+        locator: p. 10, Line 24b
         quote: for individuals subject to the Department of Transportation (DOT) hours of service limits, the percentage is
           increased to 80%
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     sc.ho_rate:
       type: NonNegDollars
       value: 500
       cite:
         doc: i1040sc
-        locator: p. 14, Simplified Method Worksheet, line 3a
+        locator: p. 13, Simplified Method Worksheet, line 3a
         quote: 3a. Maximum allowable amount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
           . . . . . . . . . . . . . . . . . . . . . . . . . 3a. $5
-      source: draft
+      source: final
     sc.ho_max_sqft:
       type: Count
       value: 300
       cite:
         doc: i1040sc
-        locator: p. 14, Simplified Method Worksheet
+        locator: p. 13, Simplified Method Worksheet
         quote: Don't enter more than 300 square feet
-      source: draft
+      source: final
       note: 2025 quote printed unchanged in the 2026 edition
     sc.one_cent:
       type: NonNegDollars
@@ -2906,7 +2910,7 @@ params:
         quote: The annual IRA regular contribution limit of $7,500 is increased to $8,600 for participants age 50 or older
       source: final
       note: the 2025 value cites the IRA Deduction Worksheet (Form 1040 instructions, not posted); n-25-67 (final) prints
-        the parts ($7,500 and the $1,100 catch-up), the i8606 draft (p. 6) the same $8,600
+        the parts ($7,500 and the $1,100 catch-up), the final i8606 (p. 5) the same $8,600
     ira.line2:
       type: NonNegDollars
       value:
@@ -3037,28 +3041,28 @@ params:
       value: 1500000
       cite:
         doc: i8606
-        locator: p. 6, Kay Bailey Hutchison Spousal IRA limit
+        locator: p. 5, Kay Bailey Hutchison Spousal IRA limit
         quote: combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age
           50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026
-      source: draft
+      source: final
     ira.kbh_one:
       type: NonNegDollars
       value: 1610000
       cite:
         doc: i8606
-        locator: p. 6, Kay Bailey Hutchison Spousal IRA limit
+        locator: p. 5, Kay Bailey Hutchison Spousal IRA limit
         quote: combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age
           50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026
-      source: draft
+      source: final
     ira.kbh_both:
       type: NonNegDollars
       value: 1720000
       cite:
         doc: i8606
-        locator: p. 6, Kay Bailey Hutchison Spousal IRA limit
+        locator: p. 5, Kay Bailey Hutchison Spousal IRA limit
         quote: combined taxable compensation of both you and your spouse is less than $15,000 ($16,100 if one spouse is age
           50 or older at the end of 2026; $17,200 if both spouses are age 50 or older at the end of 2026
-      source: draft
+      source: final
     ira.roth_start_joint:
       type: NonNegDollars
       value: 24200000
@@ -3078,9 +3082,14 @@ params:
       source: final
     rental.one:
       type: Count
-      value: null
-      source: none
-      note: 2025 source `i1040se` has no 2026 edition archived and no other archived 2026 source prints this value
+      value: 1
+      cite:
+        doc: i1040se
+        locator: p. 6, Line 1a
+        quote: For rental real estate property only, show the street address
+      source: final
+      note: a count of one per property, each property its own column of line 1a; the 2025 citation (p. 5, Line 1a) quotes
+        nothing
     rental.day_cents:
       type: NonNegDollars
       value: null
@@ -3101,9 +3110,9 @@ params:
       value: 15
       cite:
         doc: i1040se
-        locator: p. 7, read by tools/propose_params.py
+        locator: p. 6, read by tools/propose_params.py
         quote: if you did use the unit as a home and rented the unit out for fewer than 15 days in 2026
-      source: draft
+      source: final
       note: read by tools/propose_params.py at the place the 2025 citation names
     f8582.phaseout_end:
       type: NonNegDollars
@@ -3118,7 +3127,7 @@ params:
         locator: p. 12, Line 5
         quote: enter $75,000 on line 5 instead of $150,000
       source: draft
-      note: f8582 p. 2 (draft), line 5, prints "Enter $150,000"
+      note: f8582 p. 1 (final), line 5, prints "Enter $150,000"
     f8582.special_max:
       type: NonNegDollars
       value:
@@ -3133,7 +3142,7 @@ params:
         quote: 'The maximum special allowance is: • $25,000 for single individuals and married individuals filing a joint
           return for the tax year; • $12,500 for married individuals who file separate returns'
       source: draft
-      note: f8582 p. 2 (draft), line 8, prints "Do not enter more than $25,000"
+      note: f8582 p. 1 (final), line 8, prints "Do not enter more than $25,000"
     f8582.rate:
       type: Rate
       value:
@@ -3141,9 +3150,9 @@ params:
         den: 100
       cite:
         doc: f8582
-        locator: p. 2, read by tools/propose_params.py
+        locator: p. 1, read by tools/propose_params.py
         quote: multiply line 7 by 50% (0.50)
-      source: draft
+      source: final
       note: read by tools/propose_params.py at the place the 2025 citation names
     f8582.exception_magi:
       type: NonNegDollars
@@ -3363,7 +3372,6 @@ params:
   - smw.table2_210
   - qc.age_limit
   - qc.student_age_limit
-  - person.one
   - ss.one
   - ss.zero
   - sales.zero
@@ -3422,7 +3430,6 @@ params:
   - ret.match_rate
   - ret.nonelective_rate
   - savers.no_credit
-  - rental.one
   - rental.day_cents
   - rental.tenth_cents
   - rental.home_days
