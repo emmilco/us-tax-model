@@ -473,6 +473,15 @@ of this worktree, or of a run's `times` file. Each run also keeps its times in `
 full run does not replace the light tier's; `python3 tools/check_times.py --tier light` prints the ten slowest steps
 of the last light run (`--top N` for another count).
 
+These files are per worktree and go when a lane's worktree is archived, so every run, of every tier and worktree, is
+also appended to a ledger shared by the clone, `<git common dir>/check-times/runs.jsonl` (not tracked), one JSON line
+per run when the steps end, passed or failed: date, tier, year, the tested tree (from `tools/check_all.sh`), HEAD,
+branch, worktree, the paths the tree changes against HEAD (a count per path prefix and the first 200), the light
+tier's interview scope, the load average at the start, the run's, each stage's, each step's and each self-test's wall
+seconds, the preflight's seconds and the wait for a check-all slot, the exit status and `passed` or `failed` (passed is not green: `check_all.sh` may still refuse the marker).
+`python3 tools/check_times.py --ledger [--tier T] [--last N]` lists the runs; with `--summary`, each step's median and
+maximum across them (`--top N`). A failed append is reported and does not fail the run.
+
 **Fail-fast and rerunning steps.** In the full tier, when a step has failed, the long steps of the same wave that are
 still running (`mutate`, `ny_mutate`, `interview_rules`, `interview_length`, `compare`, `ny_compare`,
 `engine_differential`) are stopped and reported as "skipped after failure"; the other steps of the wave finish, and the

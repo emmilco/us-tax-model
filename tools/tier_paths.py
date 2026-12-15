@@ -150,6 +150,7 @@ WALKERS = {
     ("tools/rename_ids.py", ".rglob("): "the files of fixtures/<year>, interview/<year>/coverage and interview/<year>/personas only",
     ("tools/archive_text.py", 'glob("tools/**'): "its self-test scans tools/**/*.py",
     ("tools/check_all.sh", "--name-only"): "the run's guard: paths changed during the run, not an input of a step",
+    ("tools/check_times.py", "--name-only"): "git diff-tree of HEAD against the tested tree, recorded in the ledger of runs when the steps end; not an input of a step",
     ("tools/change_scope.py", "--name-only"): "git diff-tree of HEAD against the working tree's tree: the paths a change touches, not an input of a step",
     ("tools/commit_tested.sh", "--name-only"): "commits a tested tree; not a check-all step",
     ("tools/claims.py", "--name-only"): "pre-commit: the forms a commit changes, and those other branches changed (input id collisions); its self-test uses a temporary repository",
