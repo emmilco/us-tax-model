@@ -19,7 +19,8 @@
 // by the whole run of the release's full tier.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 import type { CanonicalData } from "./types.js";
 import { YEAR } from "./year.js";
@@ -138,7 +139,7 @@ export function mutationScope(data: CanonicalData, base?: string): MutationScope
     ...git(["ls-files", "--others", "--exclude-standard"]).split("\n"),
   ].filter(Boolean))].sort();
   const show = (p: string): string | null => { try { return git(["show", `${ref}:${p}`]); } catch { return null; } };
-  const now = (p: string): string | null => { try { return execFileSync("cat", [p], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }); } catch { return null; } };
+  const now = (p: string): string | null => existsSync(join(ROOT, p)) ? readFileSync(join(ROOT, p), "utf8") : null;
   const changes: Change[] = paths.filter((p) => !ignored(p)).map((p) => {
     if (formFile(YEAR).test(p)) return { path: p, before: show(p), after: now(p), diffLines: [] };
     if (!keyedFile(YEAR).test(p)) return { path: p, before: null, after: null, diffLines: [] };

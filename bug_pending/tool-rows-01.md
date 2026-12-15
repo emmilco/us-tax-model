@@ -1,0 +1,7 @@
+## BUG-NEW-tool-rows-01 — Closure: BUG-NEW-lane-e-mutslow-01 is fixed (validateInputs builds its input table once per data object)
+
+- **Closes:** BUG-NEW-lane-e-mutslow-01
+- **Closure:** fixed
+- **Evidence:** lane tool-rows (claude-opus-5-5, judgment), 2026-12-15. engine/src/eval.ts validateInputs keeps one input table per data object (WeakMap): each form's input lines by key suffix, its child collections, the keys of forms outside any collection and the collections visited outside any entry, in visiting order; a call checks the rosters in the same order and looks each key up by its entry prefix (up to its last bracket) or in the fixed table, and keeps the old one-table walk where a key could split two ways. Same outcome (no error, or the same message) under the old and the new function on 32,450 input sets: every federal and New York fixture case and perturbations of each (a value of the wrong type, negative or Bool, an unknown key before and after a bad value, a roster emptied, repeated, with a bad key, or with an extra entry; 27,753 rejected). Timing in one process, interleaved, 4 fresh copies of the data x 3,245 cases: 18.2 s old, 6.6 s new (load 110 to 237). The light tier (fixtures, New York fixtures, engine cases, interview checks unscoped) was green on 4b7ece6f; the whole mutation run on that build is compared with reports/2025/mutation.md in docs/provisional/lanes/tool-rows.md.
+- **Fixed in:** 4b7ece6f (lane tool-rows; T-373)
+- **Tags:** performance, eval, tools
