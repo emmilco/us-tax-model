@@ -1313,6 +1313,27 @@ note and checked once a value is staged, so the relabel goes in with the staging
         "PostToolUse": [{"matcher": "Agent|Task", "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}],
         "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/tools/claude_hooks/agents.py || true"}]}]}}
 
+## Watching for posted publications
+
+`tools/irs_watch.py` answers "has anything posted?" for the year being prepared, with no inference: it asks
+irs.gov and tax.ny.gov for headers (curl, in parallel), downloads only what may be news into a temporary directory,
+reads the first pages with pdftotext and prints a plain-text report. It watches the catalog's draft rows (their
+final address `irs-pdf/<id>.pdf` and their draft address), the gating ids `tools/irs_watch.json` lists for the
+year that the catalog does not hold yet, and the New York documents of the prior year's New York catalog at their
+addresses with the year substituted. Catalog, manifest, years and the gating list are read from `next` by default
+(`--ref`), since the main checkout lags `next` until a release; the year defaults to one past the newest adopted.
+News: a final (the first year printed is the year; IRS placeholder pages and earlier editions are not), a
+catalogued draft whose bytes differ from the manifest's (a newer Last-Modified with the same bytes is not), a
+new draft of a gating id that prints the year first, a New York document that is not the "not yet available" page, and a
+downloaded PDF with no readable year. State (headers seen, what was mailed) is in
+`<git common dir>/irs-watch/state.json`, untracked; an item is mailed again only when its bytes change.
+`--notify` mails the report through `notify send` only when there is news, one mail per run; `--dry-run` sends
+nothing and writes no state; exit 1 only on the watcher's own failure (with `--notify`, one failure mail).
+`--self-test` (check-all `self_tests`, light tier) runs on canned headers and texts, no network.
+The watcher only detects: archiving what it reports is the refresh lane's work (T-322; ADOPTION.md of the year,
+step 1). `tools/launchd/com.emmilco.tax-irs-watch.plist` is a template for a weekly run from the main checkout
+(pyenv Python 3.13.6, log in `.git/irs-watch.log`); no tool installs it.
+
 ## Scripts run by hand
 
 These scripts are not run by check-all; each is run deliberately, and its own header says how. Every other script
@@ -1321,6 +1342,7 @@ that year's table from its archived source, and the check-all step named beside 
 
 | Script | What it is for |
 |---|---|
+| `irs_watch.py` | Weekly check for posted IRS and New York publications (section "Watching for posted publications"); `--self-test` runs in the code group |
 | `extract_tax_table.py` | The Tax Table from `i1040gi.pdf` into `tables/<year>/tax_table.yaml` (yearly) |
 | `extract_macrs_tables.py` | The MACRS tables of Pub. 946 into `tables/<year>/macrs_gds.yaml` (yearly; checked by `check_macrs_tables.py`) |
 | `extract_realty_tables.py` | Tables A-6 and A-7a of Pub. 946 (mid-month straight line, real property) into `tables/<year>/macrs_mm.yaml` (yearly; `--check` in check-all compares a fresh extraction and checks every month column totals 100%) |

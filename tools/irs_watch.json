@@ -1,0 +1,6 @@
+{
+  "about": "Documents tools/irs_watch.py watches for a tax year beyond its catalog: IRS ids (irs-pdf/<id>.pdf and irs-dft/<id>--dft.pdf) that gate the year's adoption and are not yet in tools/sources/<year>.json. An id that enters the catalog is watched from its catalog row instead, so the list needs no pruning.",
+  "2026": {
+    "us": ["i8949", "i4562", "p463", "p501", "p526", "p946", "p970"]
+  }
+}

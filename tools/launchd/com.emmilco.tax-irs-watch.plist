@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template, not installed by any tool. Weekly run of tools/irs_watch.py from the main checkout; it mails the
+     owner (notify) only when an IRS or New York publication has posted. To install: copy to ~/Library/LaunchAgents/
+     and run launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.emmilco.tax-irs-watch.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.emmilco.tax-irs-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/elliotmilco/.pyenv/versions/3.13.6/bin/python3</string>
+    <string>tools/irs_watch.py</string>
+    <string>--notify</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/elliotmilco/Documents/GitHub/tax-formalization</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>1</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>17</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/elliotmilco/Documents/GitHub/tax-formalization/.git/irs-watch.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/elliotmilco/Documents/GitHub/tax-formalization/.git/irs-watch.log</string>
+</dict>
+</plist>
