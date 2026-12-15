@@ -2,6 +2,7 @@
 // checker and every fixture case against each mutant, and publish the
 // mutation score with the surviving mutations listed.
 
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defaultWorkers } from "./pool.js";
 import { join, resolve } from "node:path";
@@ -19,6 +20,7 @@ import { interviewStatus, loadInterview, type InterviewData } from "./interview.
 import type { CanonicalData, Expr, FormDoc, Line, ParamEntry, TableDoc, ValueType } from "./types.js";
 import { NY_MODE, YEAR } from "./year.js";
 import { nyPath, reportName, reportPath, yearPath } from "./year.js";
+import { mutationScope, scopeArgs } from "./mutation-scope.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 
@@ -2985,11 +2987,12 @@ export function argumentProblems(data: CanonicalData): string[] {
   return staleEquivalences(EQUIVALENT_IF, ANSWERED_ONLY, data, muts, new Set(muts.map((m) => m.id)));
 }
 
-function selectMutants(muts: Mutation[]): Mutation[] {
+function selectMutants(muts: Mutation[], sites?: ReadonlySet<string>): Mutation[] {
   // Each jurisdiction's run takes only its own mutants: the federal fixtures never read a New York line, so a
   // New York mutant can be killed only by the New York fixtures (`mutate --ny`, its own check-all step).
+  // A scoped run (mutation-scope.ts) takes, of those, the mutants whose location is in its scope.
   const ny = (m: Mutation): boolean => /\bny[_.]/.test(m.where);
-  return NY_MODE ? muts.filter(ny) : muts.filter((m) => !ny(m));
+  return (NY_MODE ? muts.filter(ny) : muts.filter((m) => !ny(m))).filter((m) => sites === undefined || sites.has(m.where));
 }
 
 function mutantsDigest(muts: Mutation[]): string {
@@ -2998,9 +3001,9 @@ function mutantsDigest(muts: Mutation[]): string {
 
 // One worker's share: every `count`-th mutant from `index`, with a digest of the whole
 // mutant list so the main thread can confirm every worker split the same list.
-export function mutantShare(index: number, count: number): { digest: string } & JudgedShare {
+export function mutantShare(index: number, count: number, sites?: string[]): { digest: string } & JudgedShare {
   const baseline = loadCanonical();
-  const muts = selectMutants(mutations(baseline));
+  const muts = selectMutants(mutations(baseline), sites === undefined ? undefined : new Set(sites));
   return { digest: mutantsDigest(muts), ...judgeShare(baseline, judgingCases(baseline), muts, index, count) };
 }
 
@@ -3051,12 +3054,12 @@ function workerCount(): number {
   return Number.isInteger(set) && set > 0 ? set : defaultWorkers();
 }
 
-async function outcomesOf(baseline: CanonicalData, cases: JudgingCases, muts: Mutation[]): Promise<{ outcomes: Outcome[]; skipChecked: number; skipProblems: string[] }> {
+async function outcomesOf(baseline: CanonicalData, cases: JudgingCases, muts: Mutation[], sites?: ReadonlySet<string>): Promise<{ outcomes: Outcome[]; skipChecked: number; skipProblems: string[] }> {
   const count = workerCount();
   if (count === 1) { const share = judgeShare(baseline, cases, muts, 0, 1); return { ...share, outcomes: share.outcomes.map(([, o]) => o) }; }
   const digest = mutantsDigest(muts);
   const shares = await Promise.all(Array.from({ length: count }, (_, index) => new Promise<ReturnType<typeof mutantShare>>((done, fail) => {
-    const w = new Worker(new URL("./mutate-worker.js", import.meta.url), { workerData: { year: YEAR, index, count, ny: NY_MODE } });
+    const w = new Worker(new URL("./mutate-worker.js", import.meta.url), { workerData: { year: YEAR, index, count, ny: NY_MODE, ...(sites ? { sites: [...sites] } : {}) } });
     w.once("message", done);
     w.once("error", fail);
     w.once("exit", (code) => { if (code !== 0) fail(new Error(`mutation worker ${index} exited with ${code}`)); });
@@ -3490,7 +3493,7 @@ export function partialReturnSelfTest(baseline: CanonicalData, cases: JudgingCas
   return problems;
 }
 
-export async function runMutation(): Promise<number> {
+export async function runMutation(args: string[] = []): Promise<number> {
   const T0 = Date.now(); const PH = (l: string) => { if (process.env.MUTATE_PHASE_TIMES) console.error(`phase ${l}: ${((Date.now() - T0) / 1000).toFixed(1)} s wall, ${(process.cpuUsage().user / 1e6).toFixed(1)} s cpu`); };
   const baseline = loadCanonical();
   const fixtureFile = judgingCases(baseline);
@@ -3509,7 +3512,15 @@ export async function runMutation(): Promise<number> {
     }
   }
   PH("baseline-checked");
-  const muts = selectMutants(mutations(baseline));
+  // A direct run is scoped to the lines its branch changed (mutation-scope.ts); check-all's full tier passes --whole.
+  const scopeOpts = scopeArgs(args);
+  const scope = scopeOpts.whole ? undefined : mutationScope(baseline, scopeOpts.base);
+  const sites = scope === undefined || "whole" in scope ? undefined : scope.sites;
+  if (scope !== undefined && "whole" in scope) console.log(`mutation: whole run: ${scope.whole}`);
+  if (scope !== undefined && !("whole" in scope)) console.log(`mutation: scoped run against ${scope.base.slice(0, 12)}: ${scope.changed.length} changed lines in ${scope.paths.length} changed paths, ${scope.sites.size} lines, parameters and tables in scope (--whole runs every mutant; the release's full tier does)`);
+  const muts = selectMutants(mutations(baseline), sites);
+  const mutIds = new Set(muts.map((m) => m.id));
+  const scoped = (id: string): boolean => sites === undefined || mutIds.has(id);
   const retarget = retargetSelfTest(baseline, muts);
   PH("retarget");
   const survivors: Mutation[] = [];
@@ -3517,7 +3528,7 @@ export async function runMutation(): Promise<number> {
   let killedByCheck = 0;
   let killedByFixtures = 0;
 
-  const { outcomes, skipChecked, skipProblems } = await outcomesOf(baseline, fixtureFile, muts);
+  const { outcomes, skipChecked, skipProblems } = await outcomesOf(baseline, fixtureFile, muts, sites);
   PH("outcomes");
   muts.forEach((m, i) => {
     if (outcomes[i] === "check") killedByCheck++;
@@ -3550,12 +3561,15 @@ export async function runMutation(): Promise<number> {
   const openDefect = survivors.filter((s) => !(s.id in EQUIVALENT) && s.id in OPEN_DEFECT_SURVIVORS);
   const unexplained = survivors.filter((s) => !(s.id in EQUIVALENT) && !(s.id in OPEN_DEFECT_SURVIVORS));
   const inventory = readFileSync(join(ROOT, "BUG_INVENTORY.md"), "utf8");
-  const openDefectProblems = Object.entries(OPEN_DEFECT_SURVIVORS).flatMap(([id, bug]) => [
+  const openDefectProblems = Object.entries(OPEN_DEFECT_SURVIVORS).filter(([id]) => scoped(id)).flatMap(([id, bug]) => [
     ...(survivors.some((s) => s.id === id) ? [] : [`${id}: listed for ${bug} but no longer survives; remove the entry`]),
     ...(new RegExp(`^## ${bug} — .*\\(open\\)$`, "m").test(inventory) ? [] : [`${id}: ${bug} is not an open entry in BUG_INVENTORY.md`]),
   ]);
   const survivorIds = new Set(survivors.map((s) => s.id));
-  const staleArguments = staleEquivalences(EQUIVALENT_IF, ANSWERED_ONLY, baseline, muts, survivorIds);
+  // A scoped run checks the keyed arguments of its own mutants; mutate-arguments (light tier) checks every argument's
+  // mutant is still generated and still holds, and the whole run that each is still a survivor.
+  const staleArguments = staleEquivalences(sites === undefined ? EQUIVALENT_IF : Object.fromEntries(Object.entries(EQUIVALENT_IF).filter(([id]) => scoped(id))),
+    sites === undefined ? ANSWERED_ONLY : new Set([...ANSWERED_ONLY].filter(scoped)), baseline, muts, survivorIds);
   PH("stale");
   const staleTest = staleEquivalenceSelfTest(baseline, muts, survivorIds);
   PH("staleTest");
@@ -3595,6 +3609,7 @@ export async function runMutation(): Promise<number> {
   const report: string[] = [];
   report.push("# Mutation score — implemented worksheets");
   report.push("");
+  if (scope !== undefined && !("whole" in scope)) report.push(`Scoped run: only the mutants of the lines changed against ${scope.base} and the lines next to them (engine/src/mutation-scope.ts); not the release's report.`, "");
   report.push("Single-atom mutations applied to the canonical data; a mutant is killed if the");
   report.push("build-time checker fails on it or if any fixture case's value changes. Fixture");
   report.push("expectations are the recorded values checked in the previous run (the same values");
@@ -3708,11 +3723,13 @@ export async function runMutation(): Promise<number> {
     report.push("");
   }
   PH("report");
-  const outDir = reportPath();
+  // A scoped run's report goes to the git directory, never over the whole run's tracked report.
+  const outDir = sites === undefined ? reportPath() : resolve(ROOT, execFileSync("git", ["rev-parse", "--git-dir"], { cwd: ROOT, encoding: "utf8" }).trim());
+  const reportFile = join(outDir, sites === undefined ? "mutation.md" : `mutation-scoped${NY_MODE ? "-ny" : ""}.md`);
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(join(outDir, "mutation.md"), report.join("\n"));
+  writeFileSync(reportFile, report.join("\n"));
   console.log(`mutation: ${total} mutants, killed by checker ${killedByCheck}, by fixtures ${killedByFixtures} (${classmOnly.length} only by class M cases), surviving ${survivors.length} (${everyInput.length} equivalent on every input, ${answeredOnly.length} on answered inputs only; score ${(score * 100).toFixed(1)}%, adjusted ${(adjustedEvery * 100).toFixed(1)}% on every input, ${(adjusted * 100).toFixed(1)}% with answered-only)`);
-  console.log(`report: ${reportName("mutation.md")}`);
+  console.log(`report: ${sites === undefined ? reportName("mutation.md") : reportFile}`);
   for (const p of openDefectProblems) console.log(`mutation: ${p}`);
   console.log(`mutation: retargeting self-test: ${retarget.tested} pinned arguments retargeted and rejected, ${retarget.problems.length} problems`);
   for (const p of retarget.problems) console.log(`mutation: ${p}`);

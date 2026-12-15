@@ -503,6 +503,36 @@ interview-coverage each answer applied, by the answers given before it, since wa
 (the minimal returns; every row's background answers) meet the same states. Both are functions of the built data,
 the bank and the state, so what is kept is what would be computed again.
 
+**Scoped direct runs.** check-all's full tier runs `node engine/dist/main.js mutate --whole` (and `--ny`), every
+mutant; a release's run is therefore unchanged. Run by hand without `--whole`, `mutate` is scoped to what the branch
+changed (`engine/src/mutation-scope.ts`). The base is the merge base of HEAD and `next` (`--base REF` names another); on
+`next`, `main` or a detached HEAD the run is whole. The changed paths are those of `git diff --name-only <base>` (the
+working tree, uncommitted changes included) and the untracked files:
+
+- a form file of the year (federal or New York): the lines whose YAML differs, added or removed; every line of the
+  document when anything outside its lines differs (its id, kind, collection, parameters, title);
+- a fixture file of the year, the question bank or a coverage row file: every line of the forms named on the file's
+  changed lines (input keys and expectations, read as `tools/change_scope.py` reads them);
+- a path no mutation run reads (tools, docs, reports, reviews, sources, research, the root Markdown files, another
+  year's forms, fixtures, parameters and tables): nothing;
+- any other path (the engine, the parameters or tables of the year, the schema, the interview profiles, `years.json`):
+  the whole run, printed with the path that forced it.
+
+Each changed line brings into scope itself, the lines, parameters and tables its YAML names before and after the
+change, and the lines of the current build whose expression, refusal gates, display condition or gate name it (one step
+each way). A mutant is judged when its location is in scope (a line, a parameter, a rate table). The keyed arguments,
+`ANSWERED_ONLY` and the open-defect survivors are checked for the scoped mutants only; that every argument's mutant
+is still generated, reads the named line and still holds is checked by `mutate-arguments` in the light tier. The scoped
+run writes its report to the worktree's git directory (`mutation-scoped.md`, `mutation-scoped-ny.md`), never over
+`reports/<year>/mutation.md`, and fails on the same problems as the whole run, restricted to its mutants. The scope's
+self-test (synthetic data: a changed line, a reworded line, a document field, a fixture, ignored paths, a whole-run
+path, the options) runs in `mutate-arguments --self-test` (check-all `self_tests`).
+
+Limits: a scoped run is a lane's early warning, not the evidence. It does not judge a mutant two or more steps from a
+changed line whose outcome the change moves (a line whose only killing case reads it through the changed line), a
+mutant that only a changed or removed fixture case killed on a form the case's changed lines do not name, or the
+stale-argument test of a killed argument outside the scope. The release's whole run judges every one.
+
 A surviving mutant must be explained, by a structural rule checked against the data or by
 a hand-written equivalence argument keyed by the mutant's id (`EQUIVALENT_IF` in
 `engine/src/mutate.ts`). A hand-written argument names its premises and is pinned to a

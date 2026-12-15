@@ -5,8 +5,8 @@
 import "./build-cache.js";
 import { parentPort, workerData } from "node:worker_threads";
 
-const { year, index, count, ny, plan, partial, next, order } = workerData as { year: number; index: number; count: number; ny?: boolean; plan?: unknown; partial?: string[]; next?: Int32Array; order?: number[] };
+const { year, index, count, ny, plan, partial, next, order, sites } = workerData as { year: number; index: number; count: number; ny?: boolean; plan?: unknown; partial?: string[]; next?: Int32Array; order?: number[]; sites?: string[] };
 process.argv.push("--year", String(year));
 if (ny) process.argv.push("--ny");
 const { mutantShare, sampledShare } = await import("./mutate.js");
-parentPort!.postMessage(plan === undefined ? mutantShare(index, count) : sampledShare(index, count, plan as Parameters<typeof sampledShare>[2], partial ?? [], next, order));
+parentPort!.postMessage(plan === undefined ? mutantShare(index, count, sites) : sampledShare(index, count, plan as Parameters<typeof sampledShare>[2], partial ?? [], next, order));

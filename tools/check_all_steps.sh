@@ -432,7 +432,7 @@ jstep properties --ny "${node[@]}" properties
 step differential "${node[@]}" differential "$@"
 step engine_differential tools/engines/run.sh "$@"
 # New York mutants are killed only by the New York fixtures (the federal run takes federal mutants only).
-jstep mutate --ny "${node[@]}" mutate
+jstep mutate --ny "${node[@]}" mutate --whole
 jstep compare --ny "${node[@]}" compare
 wave wave2
 

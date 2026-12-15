@@ -47,6 +47,8 @@ _KEY = ("none", "a dictionary key named docs, not a path")
 READERS = {
     ("engine/src/draft-walk.ts", "docs/*"): ("none", "its default --out for walk transcripts, docs/provisional/walks/; its self-test (draft_walk_self_test) writes to a temporary directory and no step reads the transcripts"),
     ("engine/src/tick-groups.ts", "docs/*"): _COMMENT,
+    ("engine/src/mutation-scope.ts", "TASKS.md"): ("none", "a path of its self-test's synthetic change list (a path a mutation run ignores); the file is not read"),
+    ("engine/src/mutation-scope.ts", "docs/*"): ("none", "a prefix of the paths a mutation run ignores, and a path of its self-test's synthetic change list; nothing under docs/ is read"),
     ("engine/src/tick-groups-check.ts", "docs/*"): ("none", "a problem message names docs/provisional/lanes/tick.md; the file is not read"),
     ("tools/extract_ny_household_tables.py", "docs/*"): ("none", "a table header it writes names docs/ny/DECISIONS.md; the file is not read"),
     ("tools/check_bug_inventory.py", "BUG_INVENTORY.md"): ("docs", ["check_bug_inventory"]),
@@ -139,6 +141,8 @@ READERS = {
 
 # (file, idiom) -> why the enumeration stays inside named, non-allowlisted directories.
 WALKERS = {
+    ("engine/src/mutation-scope.ts", "--name-only"): "a direct mutate run (by hand, without --whole) lists the paths changed against its base; check-all's mutate step passes --whole and lists nothing",
+    ("engine/src/mutation-scope.ts", "ls-files"): "the untracked files of a direct mutate run's scope, as for --name-only",
     ("tools/ny_fixtures.py", "ls-files"): "git ls-files --error-unmatch on its one output path, to refuse overwriting a tracked file; not a walk",
     ("tools/engines/engine_cache.py", ".rglob("): "hashes tools/engines, the installed engines under .engines/ and its own cache; reads no docs-tier path",
     ("tools/transcription/transcribe.py", "os.walk("): "stored_reply walks reviews/raw/ and the scratch folders for a receipt answering a paid review request; run by the review tools, not a check-all step",
